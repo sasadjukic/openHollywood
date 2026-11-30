@@ -48,9 +48,9 @@ class OpenAIModelSpec(BaseModel):
 
 
 def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
-    """Reviewed 2026-11-02; availability is intersected with GET /v1/models."""
+    """Availability is intersected with GET /v1/models at discovery time."""
     records: list[OpenAIModelSpec] = []
-    for identifier, snapshot, context, input_rate, cached, output, efforts, multiplier in (
+    for identifier, snapshot, context, input_rate, cached, output, efforts, multiplier, as_of in (
         (
             "gpt-5.4-nano",
             "2026-03-17",
@@ -60,6 +60,7 @@ def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
             "1.25",
             ("none", "low", "medium", "high", "xhigh"),
             "1",
+            "2026-11-02",
         ),
         (
             "gpt-5.4",
@@ -70,6 +71,7 @@ def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
             "15.00",
             ("none", "low", "medium", "high", "xhigh"),
             "1",
+            "2026-11-02",
         ),
         (
             "gpt-5.6-luna",
@@ -80,6 +82,7 @@ def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
             "1.20",
             ("none", "low", "medium", "high", "xhigh", "max"),
             "1.25",
+            "2026-11-02",
         ),
         (
             "gpt-6.1-sol",
@@ -90,6 +93,18 @@ def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
             "10.00",
             ("low", "medium", "high", "xhigh", "max"),
             "1.25",
+            "2026-11-02",
+        ),
+        (
+            "gpt-6.1-terra",
+            None,
+            1_050_000,
+            "1.00",
+            "0.05",
+            "5.00",
+            ("none", "low", "medium", "high", "xhigh", "max"),
+            "1.25",
+            "2026-11-28",
         ),
     ):
         exact = f"{identifier}-{snapshot}" if snapshot else identifier
@@ -109,7 +124,7 @@ def builtin_model_specs() -> dict[str, OpenAIModelSpec]:
                         "cached_input_usd_per_million": cached,
                         "output_usd_per_million": output,
                         "input_charge_multiplier": multiplier,
-                        "pricing_version": "openai-standard-2026-11-02",
+                        "pricing_version": f"openai-standard-{as_of}",
                     }
                 )
             )

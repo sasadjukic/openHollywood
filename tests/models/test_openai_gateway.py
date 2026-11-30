@@ -90,7 +90,16 @@ def gateway(handler: Callable[[httpx.Request], httpx.Response]) -> OpenAIGateway
     )
 
 
-async def test_stateless_schema_settings_provenance_and_reasoning_cost() -> None:
+@pytest.mark.parametrize(
+    "model,reported_model,expected_cost",
+    [
+        ("gpt-5.4-nano", "gpt-5.4-nano-2026-03-17", Decimal("0.0000378")),
+        ("gpt-6.1-terra", "gpt-6.1-terra", Decimal("0.000177")),
+    ],
+)
+async def test_stateless_schema_settings_provenance_and_reasoning_cost(
+    model: str, reported_model: str, expected_cost: Decimal
+) -> None:
     calls: list[dict[str, Any]] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
@@ -99,9 +108,9 @@ async def test_stateless_schema_settings_provenance_and_reasoning_cost() -> None
         calls.append(body)
         if req.url.path.endswith("input_tokens"):
             return httpx.Response(200, json={"input_tokens": 100})
-        return httpx.Response(200, json=payload())
+        return httpx.Response(200, json={**payload(), "model": reported_model})
 
-    original = request()
+    original = replace(request(), model_identifier=model)
     async with gateway(handler) as client:
         result = await client.generate(original)
     count, body = calls
@@ -121,9 +130,9 @@ async def test_stateless_schema_settings_provenance_and_reasoning_cost() -> None
     assert result.usage.output_tokens == 20  # Already includes reasoning; never add twice.
     assert result.usage.reasoning_tokens == 12
     assert result.usage.cached_input_tokens == 40
-    assert result.estimated_cost_usd == Decimal("0.0000378")
+    assert result.estimated_cost_usd == expected_cost
     assert result.cost_basis is ModelCostBasis.UNKNOWN  # Rate estimate is not a bill.
-    assert result.provider_model_identifier == "gpt-5.4-nano-2026-03-17"
+    assert result.provider_model_identifier == reported_model
     assert result.metadata["omitted_portable_settings"] == ["seed"]
     assert "do-not-persist" not in repr(result)
     assert SECRET not in repr(result)
@@ -301,6 +310,7 @@ async def test_catalog_intersects_account_access_and_reviewed_text_capabilities(
                 "data": [
                     {"id": "gpt-5.4"},
                     {"id": "gpt-6.1-sol"},
+                    {"id": "gpt-6.1-terra"},
                     {"id": "embedding-model"},
                     {"id": "gpt-5.4-pro"},
                     {"id": "future-model"},
@@ -309,7 +319,11 @@ async def test_catalog_intersects_account_access_and_reviewed_text_capabilities(
         )
     ) as client:
         models = await client.list_models()
-        assert [model.model_identifier for model in models] == ["gpt-5.4", "gpt-6.1-sol"]
+        assert [model.model_identifier for model in models] == [
+            "gpt-5.4",
+            "gpt-6.1-sol",
+            "gpt-6.1-terra",
+        ]
         assert (await client.capabilities("gpt-6.1-sol")).supports_structured_output
 
 

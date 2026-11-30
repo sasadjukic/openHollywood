@@ -14,6 +14,7 @@ from open_hollywood_api.services.model_profiles import (
     ModelProfileStore,
 )
 from open_hollywood_engine.models import (
+    REGISTERED_SPECIALIST_ROLES,
     ModelCapabilities,
     ModelDeployment,
     ModelDescriptor,
@@ -22,6 +23,7 @@ from open_hollywood_engine.models import (
     ModelProfileMode,
     ModelRequest,
     ModelResponse,
+    ModelSelection,
 )
 from sqlalchemy import Engine
 
@@ -141,21 +143,24 @@ async def test_presets_seed_in_product_order_without_model_guesses(
     assert profiles[2]["role_assignments"]["story_bible_maintainer"] == "local"
 
 
-async def test_configure_and_activate_local_preset_routes_every_role(
+@pytest.mark.parametrize(
+    "mode,selection",
+    [
+        (ModelProfileMode.LOCAL, ModelSelection("ollama", "qwen3:8b", ModelDeployment.LOCAL)),
+        (ModelProfileMode.CLOUD, ModelSelection("openai", "gpt-6.1-terra", ModelDeployment.CLOUD)),
+    ],
+)
+async def test_configure_and_activate_preset_routes_every_role(
     model_profile_client: tuple[AsyncClient, ModelProfileStore],
+    mode: ModelProfileMode,
+    selection: ModelSelection,
 ) -> None:
     client, store = model_profile_client
-    profile_id = BUILTIN_PROFILE_IDS[ModelProfileMode.LOCAL]
+    profile_id = BUILTIN_PROFILE_IDS[mode]
 
     configured = await client.put(
         f"/api/v1/model-profiles/{profile_id}",
-        json={
-            "local_model": {
-                "provider": "ollama",
-                "model_identifier": "qwen3:8b",
-                "deployment": "local",
-            }
-        },
+        json={f"{mode.value}_model": selection.to_data()},
     )
     activated = await client.post(f"/api/v1/model-profiles/{profile_id}/activate")
 
@@ -163,18 +168,8 @@ async def test_configure_and_activate_local_preset_routes_every_role(
     assert configured.json()["is_complete"] is True
     assert activated.status_code == 200
     assert activated.json()["is_default"] is True
-    selection = store.resolve_role(profile_id, "character_architect")
-    assert selection.model_identifier == "qwen3:8b"
-    assert selection.deployment is ModelDeployment.LOCAL
-    assert (
-        store.resolve_role(
-            profile_id,
-            "character_actor",
-        ).model_identifier
-        == "qwen3:8b"
-    )
-    assert store.resolve_role(profile_id, "scene_writer").model_identifier == "qwen3:8b"
-    assert store.resolve_role(profile_id, "continuity_supervisor").model_identifier == "qwen3:8b"
+    for role in REGISTERED_SPECIALIST_ROLES:
+        assert store.resolve_role(profile_id, role) == selection
 
 
 async def test_incomplete_hybrid_preset_cannot_be_activated(

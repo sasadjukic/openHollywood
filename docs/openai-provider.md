@@ -42,17 +42,19 @@ with reviewed text-generation, structured-output, limits and pricing records.
 Listing a model does not prove that a generation will succeed under the account's
 billing limits, regional access or permissions.
 
-Reviewed IDs as of 2026-11-02:
+The picker offers these reviewed models when the project has access.
 
 | Models | Effective default reasoning | Notes |
 |---|---|---|
 | `gpt-5.6-luna` | `none` | Economical connectivity test model |
 | `gpt-6.1-sol` | `low` | Premium model; does not support disabling reasoning |
+| `gpt-6.1-terra` | `none` | The harness explicitly disables reasoning for calls with thinking off. The provider default is `medium`. |
 | `gpt-5.4`, `gpt-5.4-2026-03-05` | `none` | Alias and exact snapshot |
 | `gpt-5.4-nano`, `gpt-5.4-nano-2026-03-17` | `none` | Deprecated upstream; offered only while account-visible |
 
 Reviewed sources: [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna),
 [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol),
+[GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra),
 [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4), and
 [GPT-5.4 nano](https://developers.openai.com/api/docs/models/gpt-5.4-nano).
 
