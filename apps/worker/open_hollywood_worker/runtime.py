@@ -32,7 +32,6 @@ from sqlalchemy.orm import Session, sessionmaker
 LOGGER = logging.getLogger(__name__)
 INTERACTIVE_EXECUTION_KIND = "interactive"
 INTERACTIVE_CONSTRAINTS: dict[str, object] = {
-    "category": "interactive",
     "genres": ["fiction"],
     "intended_maturity": "standard_fiction",
     "target_word_count": {"minimum": 2_500, "maximum": 5_000},

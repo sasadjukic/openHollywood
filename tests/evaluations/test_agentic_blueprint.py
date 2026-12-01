@@ -244,7 +244,12 @@ async def test_agentic_case_runs_real_blueprint_graph_to_durable_approval(
     assert prepared.interrupt_id is not None
     assert len(gateway.requests) == 6
     assert all(request.response_schema is not None for request in gateway.requests)
-    assert all(request.invocation.prompt_template_version == "9" for request in gateway.requests)
+    assert all(request.invocation.prompt_template_version == "10" for request in gateway.requests)
+    for request in gateway.requests:
+        assert "Plan a linear short story." in request.messages[0].content
+        assert "one sequence of events to one ending" in request.messages[0].content
+        constraints = json.loads(request.messages[-1].content)["frozen_benchmark_constraints"]
+        assert constraints["category"] == prompt.category.value
     brief_payload = json.loads(gateway.requests[0].messages[-1].content)
     assert brief_payload["output_invariants"] == {
         "application_assembles_authoritative_fields": [

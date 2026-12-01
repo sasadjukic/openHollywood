@@ -73,7 +73,7 @@ from open_hollywood_api.persistence.secret_policy import active_secret_guard
 from open_hollywood_api.services.structured_output import normalize_json_document
 from open_hollywood_api.services.workflow_cancellation import finish_cleanup, tracked_invocation
 
-BLUEPRINT_MODEL_PROMPT_VERSION = "9"
+BLUEPRINT_MODEL_PROMPT_VERSION = "10"
 
 
 class _SpecialistContractError(ValueError):
@@ -390,6 +390,9 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     "benchmark_constraints",
                 )
             )
+            # Older browser runs stored their execution mode among the creative constraints.
+            if constraints.get("category") == "interactive":
+                del constraints["category"]
             revision_instruction = None
             if task.human_decision_id is not None:
                 decision = session.get(HumanDecision, task.human_decision_id)
@@ -759,6 +762,8 @@ def _messages(
 ) -> tuple[ModelMessage, ...]:
     system = (
         "You are a registered Open Hollywood Story Blueprint specialist. "
+        "Plan a linear short story. The characters make the decisions, and the reader "
+        "follows one sequence of events to one ending. "
         f"{instruction} Return only one JSON value conforming exactly to the supplied "
         "schema. Do not include Markdown, commentary, hidden reasoning, or undeclared fields. "
         "If retry_context is present, correct every reported structural error and make the "

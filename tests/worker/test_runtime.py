@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import Callable
 from pathlib import Path
 from threading import Event
@@ -132,6 +133,13 @@ async def test_worker_claims_browser_story_and_completes_production(
             with session_factory.begin() as session:
                 legacy_run = session.get(WorkflowRun, created.workflow_run_id)
                 assert legacy_run is not None
+                constraints = legacy_run.input_state["benchmark_constraints"]
+                assert "category" not in constraints
+                # Retry a saved pre-v10 interactive run through the ordinary planning gateway.
+                legacy_run.input_state = {
+                    **legacy_run.input_state,
+                    "benchmark_constraints": {**constraints, "category": "interactive"},
+                }
                 legacy_run.budget = RunBudget().to_data()
             initial_integrations = sum(
                 request.invocation.specialist_role == "blueprint_integrator"
@@ -163,6 +171,9 @@ async def test_worker_claims_browser_story_and_completes_production(
                 )
                 == initial_integrations + 1
             )
+            retry_payload = json.loads(gateway.requests[-1].messages[-1].content)
+            assert retry_payload["frozen_user_premise"] == premise
+            assert retry_payload["frozen_benchmark_constraints"] == constraints
             blueprint = await blueprint_service.inspect(active_blueprint_run_id)
             assert blueprint.awaiting_approval is True
             assert blueprint.interrupt_id is not None
