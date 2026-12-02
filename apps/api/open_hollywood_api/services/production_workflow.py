@@ -88,6 +88,7 @@ MAX_PRODUCTION_GRAPH_STEPS = 128
 AGENTIC_BENCHMARK_PRODUCTION_MAX_REVISION_CYCLES = 2
 LOCAL_PRODUCTION_INPUT_TOKEN_BUDGET = 20_000
 CLOUD_PRODUCTION_INPUT_TOKEN_BUDGET = 24_000
+OPENAI_PRODUCTION_PER_CALL_INPUT_TOKENS = 96_000
 
 
 @dataclass(frozen=True, slots=True)
@@ -499,16 +500,25 @@ class SceneProductionService:
                 if production_run is not None
                 else None
             )
+            cloud_model = profile_configuration.models[ModelDeployment.CLOUD]
+            average_input_tokens = (
+                CLOUD_PRODUCTION_INPUT_TOKEN_BUDGET
+                if cloud_model is not None
+                else LOCAL_PRODUCTION_INPUT_TOKEN_BUDGET
+            )
+            per_call_input_tokens = average_input_tokens
+            if frozen_budget is not None:
+                per_call_input_tokens = frozen_budget.per_call_input_tokens
+            elif (
+                blueprint_run.input_state.get("execution_kind") == "interactive"
+                and profile_configuration.role_assignments["scene_critic"] is ModelDeployment.CLOUD
+                and cloud_model is not None
+                and cloud_model.provider == "openai"
+            ):
+                # A critic sends the draft, its evidence and the structured schema in one call.
+                per_call_input_tokens = OPENAI_PRODUCTION_PER_CALL_INPUT_TOKENS
             call_budget = ModelCallBudget(
-                max_input_tokens=(
-                    frozen_budget.per_call_input_tokens
-                    if frozen_budget is not None
-                    else (
-                        CLOUD_PRODUCTION_INPUT_TOKEN_BUDGET
-                        if profile_configuration.models[ModelDeployment.CLOUD] is not None
-                        else LOCAL_PRODUCTION_INPUT_TOKEN_BUDGET
-                    )
-                ),
+                max_input_tokens=per_call_input_tokens,
                 max_output_tokens=(
                     frozen_budget.per_call_output_tokens if frozen_budget is not None else 8_000
                 ),
@@ -552,11 +562,11 @@ class SceneProductionService:
                 ),
                 maximum_revision_cycles=(AGENTIC_BENCHMARK_PRODUCTION_MAX_REVISION_CYCLES),
             )
-            budget = RunBudget(
+            budget = frozen_budget or RunBudget(
                 max_graph_steps=provisional.max_graph_steps,
                 max_model_calls=_maximum_production_model_calls(provisional),
                 max_input_tokens=(
-                    _maximum_production_model_calls(provisional) * call_budget.max_input_tokens
+                    _maximum_production_model_calls(provisional) * average_input_tokens
                 ),
                 max_output_tokens=(
                     _maximum_production_model_calls(provisional) * call_budget.max_output_tokens

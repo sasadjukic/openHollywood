@@ -1154,13 +1154,13 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 run.budget,
                 default_max_graph_steps=production.max_graph_steps,
             )
-            call_budget = production.call_budget
-            if (
-                call_budget.max_input_tokens != budget.per_call_input_tokens
-                or call_budget.max_output_tokens != budget.per_call_output_tokens
-                or call_budget.max_cost_usd != budget.per_call_cost_usd
-            ):
-                raise SceneProductionError("production call budget does not match its frozen run")
+            # A resumed graph still carries the budget from its first checkpoint. The
+            # run-control record is authoritative for both reservations and dispatch.
+            call_budget = ModelCallBudget(
+                max_input_tokens=budget.per_call_input_tokens,
+                max_output_tokens=budget.per_call_output_tokens,
+                max_cost_usd=budget.per_call_cost_usd,
+            )
             resolved_input_references = input_references
             inputs = _load_inputs(session, resolved_input_references)
             if operation in {_Operation.CONTINUITY, _Operation.ADJUDICATION}:

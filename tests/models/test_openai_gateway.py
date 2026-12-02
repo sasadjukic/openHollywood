@@ -13,6 +13,7 @@ from uuid import uuid4
 
 import httpx
 import pytest
+from jsonschema import Draft202012Validator
 from open_hollywood_engine.models import (
     InvocationContext,
     MessageRole,
@@ -157,7 +158,7 @@ async def test_premium_reasoning_model_uses_reviewed_settings() -> None:
     assert result.estimated_cost_usd == Decimal("0.000354")
 
 
-@pytest.mark.parametrize("kind", ["output", "input", "dollars", "context"])
+@pytest.mark.parametrize("kind", ["output", "input", "model_input", "dollars", "context"])
 async def test_preflight_never_dispatches_over_budget_generation(kind: str) -> None:
     calls: list[str] = []
 
@@ -177,9 +178,20 @@ async def test_preflight_never_dispatches_over_budget_generation(kind: str) -> N
             client._specs[candidate.model_identifier] = spec.model_copy(
                 update={"context_window": 200}
             )
+        if kind == "model_input":
+            spec = client.model_spec(candidate.model_identifier)
+            client._specs[candidate.model_identifier] = spec.model_copy(
+                update={"max_input_tokens": 99}
+            )
         with pytest.raises(ModelGatewayError) as caught:
             await client.generate(candidate)
     assert caught.value.code is ModelGatewayErrorCode.BUDGET_EXCEEDED
+    if kind == "input":
+        assert caught.value.metadata["counted_input_tokens"] == 1001
+        assert "per-call input limit is 1,000" in str(caught.value)
+    if kind == "model_input":
+        assert caught.value.metadata["counted_input_tokens"] == 100
+        assert "model input limit is 99" in str(caught.value)
     assert all(path.endswith("input_tokens") for path in calls)
 
 
@@ -387,6 +399,78 @@ def test_schema_conversion_keeps_application_models_validatable() -> None:
         assert schema["required"] == list(schema["properties"])
     with pytest.raises(ModelGatewayError):
         strict_response_schema({"type": "object", "additionalProperties": {"type": "string"}})
+
+
+def test_critic_transports_linked_repairs_and_independent_advice() -> None:
+    from open_hollywood_api.services.production_critic_links import bind_craft_repair_schema
+    from open_hollywood_api.services.production_model_executor import _Operation, _output_schema
+
+    original = _output_schema(_Operation.CRITIQUE, continuity_schema_variant=None)
+    issue = original["$defs"]["CritiqueIssue"]
+    bind_craft_repair_schema(
+        issue, [{"category": "dialogue", "severity": "blocking", "test_id": "repair-1"}]
+    )
+    wire = strict_response_schema(original, scene_critic=True)
+    assert "allOf" in issue
+    assert "uniqueItems" not in json.dumps(wire)
+    alternatives = wire["$defs"]["CritiqueIssue"]["anyOf"]
+    independent, repeated, linked = (alt["properties"] for alt in alternatives)
+    assert independent["recommendation"] == {"type": "string", "minLength": 1}
+    assert (
+        independent["repair_test_id"] == independent["assignment_finding_ref"] == {"type": "null"}
+    )
+    assert repeated["recommendation"] == repeated["repair_test_id"] == {"type": "null"}
+    assert "boundary" in repeated["assignment_finding_ref"]["enum"]
+    assert linked["category"]["enum"] == ["dialogue"]
+    assert linked["severity"]["enum"] == ["blocking"]
+    assert linked["repair_test_id"]["enum"] == ["repair-1"]
+    assert linked["assignment_finding_ref"] == {"type": "null"}
+    assert set(independent) == set(repeated) == set(linked) == set(issue["properties"])
+    Draft202012Validator.check_schema(wire)
+    assert strict_response_schema(
+        {"type": "object", "properties": {"empty": {"type": "array", "maxItems": 0}}},
+        scene_critic=True,
+    )["properties"]["empty"] == {"type": "array", "maxItems": 0, "items": {"type": "string"}}
+    issue["allOf"].append({"not": {"type": "object"}})
+    with pytest.raises(ModelGatewayError):
+        strict_response_schema(original, scene_critic=True)
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+async def test_critic_checks_original_unique_items_after_metered_response(duplicate: bool) -> None:
+    refs = ["first", "first" if duplicate else "second"]
+    calls = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        schema = json.loads(req.content)["text"]["format"]["schema"]
+        calls.append(schema)
+        assert "uniqueItems" not in schema["properties"]["refs"]
+        if req.url.path.endswith("input_tokens"):
+            return httpx.Response(200, json={"input_tokens": 100})
+        data = payload()
+        data["output"][1]["content"][0]["text"] = json.dumps({"refs": refs})
+        return httpx.Response(200, json=data)
+
+    candidate = replace(
+        request(),
+        invocation=InvocationContext("scene_critic", "61"),
+        response_schema={
+            "type": "object",
+            "properties": {
+                "refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": True}
+            },
+            "required": ["refs"],
+        },
+    )
+    async with gateway(handler) as client:
+        if duplicate:
+            with pytest.raises(ModelGatewayError) as err:
+                await client.generate(candidate)
+            assert err.value.code is ModelGatewayErrorCode.INVALID_RESPONSE
+            assert err.value.response is not None and err.value.response.usage.output_tokens == 20
+        else:
+            assert json.loads((await client.generate(candidate)).content)["refs"] == refs
+    assert len(calls) == 2 and calls[0] == calls[1]
 
 
 def test_safe_explicit_catalog_extension(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

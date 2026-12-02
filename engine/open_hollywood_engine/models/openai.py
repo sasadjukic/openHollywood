@@ -12,6 +12,9 @@ from time import monotonic
 from typing import Any, Self
 
 import httpx
+from jsonschema import Draft202012Validator
+from referencing import Registry
+from referencing.exceptions import Unresolvable
 
 from open_hollywood_engine.models.contracts import (
     JsonValue,
@@ -153,8 +156,17 @@ class OpenAIGateway:
             },
         )
         input_tokens = _integer(counted.get("input_tokens"))
-        if input_tokens > min(budget.max_input_tokens, spec.max_input_tokens):
-            raise _budget("Counted input exceeds the call or reviewed model input limit")
+        metadata["counted_input_tokens"] = input_tokens
+        if input_tokens > spec.max_input_tokens:
+            raise _budget(
+                f"OpenAI counted {input_tokens:,} input tokens. "
+                f"The reviewed model input limit is {spec.max_input_tokens:,}."
+            )
+        if input_tokens > budget.max_input_tokens:
+            raise _budget(
+                f"OpenAI counted {input_tokens:,} input tokens. "
+                f"The per-call input limit is {budget.max_input_tokens:,}."
+            )
         if input_tokens + budget.max_output_tokens > spec.context_window:
             raise _budget("Input and output reservation exceed the model context window")
         reserved = _cost(spec, input_tokens, budget.max_output_tokens)
@@ -162,7 +174,6 @@ class OpenAIGateway:
             raise _budget("Counted input and output reservation exceed the call dollar budget")
         metadata.update(
             {
-                "counted_input_tokens": input_tokens,
                 "reserved_cost_usd": str(reserved),
                 "request_sha256": hashlib.sha256(
                     json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
@@ -185,6 +196,26 @@ class OpenAIGateway:
                 retryable=False,
                 response=response,
             )
+        if request.response_schema is not None and "original_critic_schema_sha256" in metadata:
+            validator = Draft202012Validator(dict(request.response_schema), registry=Registry())
+            try:
+                valid = validator.is_valid(json.loads(response.content))
+            except Unresolvable:
+                raise ModelGatewayError(
+                    ModelGatewayErrorCode.UNSUPPORTED_CAPABILITY,
+                    "The scene critique schema contains an unresolved reference",
+                    retryable=False,
+                    response=response,
+                ) from None
+            except ValueError:
+                valid = False
+            if not valid:
+                raise ModelGatewayError(
+                    ModelGatewayErrorCode.INVALID_RESPONSE,
+                    "The scene critique does not satisfy its original output schema",
+                    retryable=True,
+                    response=response,
+                )
         return response
 
     def _body(
@@ -474,7 +505,10 @@ def render_responses_body(
                 "type": "json_schema",
                 "name": "open_hollywood_output",
                 "strict": True,
-                "schema": strict_response_schema(request.response_schema),
+                "schema": strict_response_schema(
+                    request.response_schema,
+                    scene_critic=request.invocation.specialist_role == "scene_critic",
+                ),
             }
         }
     metadata: dict[str, JsonValue] = {
@@ -491,4 +525,9 @@ def render_responses_body(
         metadata["schema_sha256"] = hashlib.sha256(
             json.dumps(body["text"], sort_keys=True).encode()
         ).hexdigest()
+        if request.invocation.specialist_role == "scene_critic":
+            assert request.response_schema is not None
+            metadata["original_critic_schema_sha256"] = hashlib.sha256(
+                json.dumps(dict(request.response_schema), sort_keys=True).encode()
+            ).hexdigest()
     return body, metadata

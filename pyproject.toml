@@ -24,6 +24,7 @@ dev = [
   "pypdf>=6.10.0,<7.0",
   "pytest>=8.4.1,<9.0",
   "ruff>=0.12.4,<1.0",
+  "types-jsonschema>=4.26.0.20261006",
 ]
 
 [project.optional-dependencies]

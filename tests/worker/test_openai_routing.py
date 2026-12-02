@@ -7,12 +7,13 @@ from uuid import uuid4
 
 import pytest
 from open_hollywood_api.persistence.database import create_session_factory
-from open_hollywood_api.persistence.models import AgentInvocation, RunStatus
+from open_hollywood_api.persistence.models import AgentInvocation, RunStatus, WorkflowRun
 from open_hollywood_api.services.blueprint_model_executor import ProfileRoutedBlueprintNodeExecutor
 from open_hollywood_api.services.blueprint_workflow import BlueprintWorkflowService
 from open_hollywood_api.services.model_profiles import BUILTIN_PROFILE_IDS, ModelProfileStore
 from open_hollywood_api.services.production_model_executor import ProfileRoutedProductionExecutor
 from open_hollywood_api.services.production_workflow import SceneProductionService
+from open_hollywood_api.services.run_controls import RunControlStore
 from open_hollywood_api.services.workspace import WorkspaceStore
 from open_hollywood_engine.evaluations import load_benchmark_corpus
 from open_hollywood_engine.models import (
@@ -24,7 +25,14 @@ from open_hollywood_engine.models import (
     ModelSelection,
     ProviderModelGateway,
 )
-from open_hollywood_engine.workflows import BlueprintDecisionAction, BlueprintHumanDecision
+from open_hollywood_engine.workflows import (
+    BlueprintDecisionAction,
+    BlueprintHumanDecision,
+    RunControlAction,
+    RunControlCommand,
+    SceneCritiqueResult,
+    SceneCritiqueTask,
+)
 from open_hollywood_worker.runtime import WorkflowWorker
 from sqlalchemy import Engine, select
 
@@ -92,6 +100,16 @@ async def test_openai_profiles_preserve_blueprint_checkpoint_and_route_productio
         premise=premise,
         title="Synthetic provider routing",
     )
+
+    class FailFirstCritique(ProfileRoutedProductionExecutor):
+        failed = False
+
+        async def critique(self, task: SceneCritiqueTask) -> SceneCritiqueResult:
+            if not self.failed:
+                self.failed = True
+                raise RuntimeError("Simulated critic failure before dispatch")
+            return await super().critique(task)
+
     async with (
         BlueprintWorkflowService(
             migrated_database_path,
@@ -101,7 +119,7 @@ async def test_openai_profiles_preserve_blueprint_checkpoint_and_route_productio
         SceneProductionService(
             database_path=migrated_database_path,
             session_factory=factory,
-            executor=ProfileRoutedProductionExecutor(session_factory=factory, gateway=router),
+            executor=FailFirstCritique(session_factory=factory, gateway=router),
         ) as production,
     ):
         worker = WorkflowWorker(
@@ -130,6 +148,39 @@ async def test_openai_profiles_preserve_blueprint_checkpoint_and_route_productio
                 ),
             )
             await _wait_for(
+                lambda: _production_status(factory, created.workflow_run_id) is RunStatus.FAILED,
+                timeout_seconds=15,
+            )
+            blueprint_ref = next(
+                ref for ref in paused.artifacts if ref.kind.value == "story_blueprint"
+            )
+            run = await production.prepare(created.workflow_run_id, blueprint_ref)
+            expected_input_limit = 96_000 if mode is ModelProfileMode.CLOUD else 24_000
+            assert run.call_budget.max_input_tokens == expected_input_limit
+            with factory() as session:
+                saved = session.get(WorkflowRun, run.workflow_run_id)
+                assert saved is not None
+                budget = saved.budget
+                assert budget["per_call_input_tokens"] == expected_input_limit
+                assert budget["max_input_tokens"] == budget["max_model_calls"] * 24_000
+                assert budget["per_call_cost_usd"] == "0.20"
+            RunControlStore(factory).update_budget(
+                run.workflow_run_id,
+                RunControlCommand(
+                    id=uuid4(),
+                    action=RunControlAction.UPDATE_BUDGET,
+                    budget_updates={"per_call_input_tokens": 19_000},
+                ),
+                default_max_graph_steps=run.max_graph_steps,
+            )
+            await production.queue_retry_from_node(
+                run.workflow_run_id,
+                RunControlCommand(
+                    id=uuid4(), action=RunControlAction.RETRY_FROM_NODE, target_node="critique"
+                ),
+            )
+            worker.wake()
+            await _wait_for(
                 lambda: _production_status(factory, created.workflow_run_id) is RunStatus.SUCCEEDED,
                 timeout_seconds=15,
             )
@@ -137,6 +188,12 @@ async def test_openai_profiles_preserve_blueprint_checkpoint_and_route_productio
             await worker.stop()
             await router.close()
     assert any(item.invocation.specialist_role == "scene_writer" for item in cloud.requests)
+    critics = [
+        r
+        for r in [*cloud.requests, *local.requests]
+        if r.invocation.specialist_role == "scene_critic"
+    ]
+    assert critics and all(r.budget.max_input_tokens == 19_000 for r in critics)
     assert bool(local.requests) is (mode is ModelProfileMode.HYBRID)
     with factory() as session:
         rows = session.scalars(select(AgentInvocation).where(AgentInvocation.provider == "openai"))
