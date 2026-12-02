@@ -18,6 +18,7 @@ from open_hollywood_api.persistence.models import (
 )
 from open_hollywood_api.services.blueprint_workflow import BlueprintWorkflowService
 from open_hollywood_api.services.production_workflow import SceneProductionService
+from open_hollywood_api.story_intake import message_premise
 from open_hollywood_engine.artifacts import ArtifactKind
 from open_hollywood_engine.evaluations import canonical_sha256
 from open_hollywood_engine.models import ModelProfileConfiguration
@@ -333,9 +334,9 @@ class WorkflowWorker:
             (candidate for candidate in run.messages if candidate.sequence_number == sequence),
             None,
         )
-        if message is None or not message.content.strip():
+        if message is None or not (premise := message_premise(message)).strip():
             raise RuntimeError("interactive workflow premise is unavailable")
-        return message.content
+        return premise
 
     @staticmethod
     def _record_waiting_for_profile(session: Session, run: WorkflowRun) -> None:

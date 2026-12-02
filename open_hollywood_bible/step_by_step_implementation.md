@@ -116,6 +116,15 @@ Evidence:
 contracts, and API/React tests. Ruff, mypy, 178 pytest tests, Prettier, ESLint,
 TypeScript, 7 Vitest tests, and the production build pass.
 
+On 2026-12-02 the composer gained a file picker for one UTF-8 Markdown or
+plain-text story reference up to 24 KiB. The user can attach a file alone or
+add a note of up to 10,000 characters. The timeline shows the filename above
+the note. Blueprint planning reads the exact saved reference version, and the
+story header shows the model's interpretation from the initial Creative Brief.
+Earlier stories with a saved brief can display their summary on reopening.
+Verification passed across 3,131 Python tests, 50 web tests, and a Chrome
+upload and reload check at desktop and mobile widths.
+
 The browser-runtime correction now composes FastAPI with one sequential local
 workflow worker instead of launching the storage-only API. The worker claims
 only ordinary queued stories, freezes the active complete Local, Cloud, or

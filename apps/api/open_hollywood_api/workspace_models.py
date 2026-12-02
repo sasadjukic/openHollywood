@@ -5,10 +5,10 @@ from __future__ import annotations
 from dataclasses import asdict
 from datetime import datetime
 from decimal import Decimal
-from typing import Any, Literal
+from typing import Any, Literal, Self
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from open_hollywood_api.services.workspace import (
     ArtifactRecord,
@@ -21,6 +21,7 @@ from open_hollywood_api.services.workspace import (
     ProjectWorkspaceRecord,
     WorkflowRunRecord,
 )
+from open_hollywood_api.story_intake import StoryAttachment
 
 
 class WorkspaceModel(BaseModel):
@@ -60,17 +61,20 @@ class CreateStoryProjectRequest(WorkspaceModel):
     """Idempotent first-premise command for a new short-prose project."""
 
     request_id: UUID
-    premise: str = Field(min_length=1, max_length=10_000)
+    premise: str = Field(default="", max_length=10_000)
     title: str | None = Field(default=None, max_length=200)
+    attachment: StoryAttachment | None = None
 
     @field_validator("premise")
     @classmethod
     def normalize_premise(cls, value: str) -> str:
-        """Reject whitespace-only premises and persist a normalized value."""
-        normalized = value.strip()
-        if not normalized:
-            raise ValueError("premise must not be empty")
-        return normalized
+        return value.strip()
+
+    @model_validator(mode="after")
+    def require_story_input(self) -> Self:
+        if not self.premise and self.attachment is None:
+            raise ValueError("provide a story premise or attach a reference file")
+        return self
 
     @field_validator("title")
     @classmethod
@@ -98,6 +102,7 @@ class WorkspaceMessage(WorkspaceModel):
     sequence_number: int
     role: str
     content: str
+    attachment_name: str | None = None
     created_at: datetime
 
     @classmethod
@@ -201,6 +206,7 @@ class ProjectWorkspace(WorkspaceModel):
     """Persisted project shell consumed by the three-panel client."""
 
     project: ProjectSummary
+    request_summary: str | None = None
     conversations: list[WorkspaceConversation]
     workflow_runs: list[WorkspaceRun]
     artifacts: list[WorkspaceArtifact]
@@ -213,6 +219,7 @@ class ProjectWorkspace(WorkspaceModel):
         return cls(
             saved_assessment_view=saved_assessment_view,
             project=ProjectSummary.from_record(record.project),
+            request_summary=record.request_summary,
             conversations=[
                 WorkspaceConversation.from_record(conversation)
                 for conversation in record.conversations

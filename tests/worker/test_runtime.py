@@ -8,7 +8,7 @@ from collections.abc import Callable
 from pathlib import Path
 from threading import Event
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -35,6 +35,7 @@ from open_hollywood_api.services.production_model_executor import (
 from open_hollywood_api.services.production_workflow import SceneProductionService
 from open_hollywood_api.services.workflow_commands import QueuedWorkflowCommandService
 from open_hollywood_api.services.workspace import WorkspaceStore
+from open_hollywood_api.story_intake import StoryAttachment
 from open_hollywood_engine.artifacts import ArtifactKind
 from open_hollywood_engine.evaluations import load_benchmark_corpus
 from open_hollywood_engine.models import (
@@ -72,12 +73,18 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
+@pytest.mark.parametrize("file_only", [False, True])
 async def test_worker_claims_browser_story_and_completes_production(
     migrated_database_path: Path,
     database_engine: Engine,
+    file_only: bool,
 ) -> None:
     session_factory = create_session_factory(database_engine)
     premise = "A courier pigeon discovers that the city's drones are exchanging secrets."
+    attachment = None
+    if file_only:
+        attachment = StoryAttachment(filename="Pigeon Express.md", content=(premise + "\n") * 180)
+        premise = "Develop a short story from the attached story reference."
     prompt = load_benchmark_corpus(CORPUS_PATH).prompts[0]
     gateway = ProductionFixtureGateway(premise, prompt)
     profile_store = ModelProfileStore(session_factory)
@@ -95,8 +102,9 @@ async def test_worker_claims_browser_story_and_completes_production(
     profile_store.activate_profile(local_profile_id)
     created = WorkspaceStore(session_factory).create_story_project(
         request_id=uuid4(),
-        premise=premise,
+        premise="" if file_only else premise,
         title="Pigeon Express",
+        attachment=attachment,
     )
     blueprint_executor = ProfileRoutedBlueprintNodeExecutor(
         session_factory=session_factory,
@@ -133,6 +141,27 @@ async def test_worker_claims_browser_story_and_completes_production(
             with session_factory.begin() as session:
                 legacy_run = session.get(WorkflowRun, created.workflow_run_id)
                 assert legacy_run is not None
+                if attachment:
+                    version_id = UUID(legacy_run.input_state["story_reference_version_id"])
+                    for request in gateway.requests:
+                        if request.invocation.specialist_role in {
+                            "brief_architect",
+                            "premise_architect",
+                            "world_builder",
+                            "character_architect",
+                        }:
+                            assert version_id in request.invocation.input_artifact_version_ids
+                            inputs = json.loads(request.messages[-1].content)["input_artifacts"]
+                            assert any(
+                                item["content"] == attachment.model_dump() for item in inputs
+                            )
+                        else:
+                            assert version_id not in request.invocation.input_artifact_version_ids
+                    assert (
+                        WorkspaceStore(session_factory)
+                        .get_project_workspace(created.project_id)
+                        .request_summary
+                    )
                 constraints = legacy_run.input_state["benchmark_constraints"]
                 assert "category" not in constraints
                 # Retry a saved pre-v10 interactive run through the ordinary planning gateway.

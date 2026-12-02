@@ -8,6 +8,7 @@ import type {
   ProjectSummary,
   RunBudgetPatch,
   RunControlAction,
+  StoryAttachment,
   WorkspaceArtifact,
   WorkspaceRun,
   WorkflowEventEnvelope,
@@ -53,6 +54,7 @@ export function App() {
   );
   const [instruction, setInstruction] = useState("");
   const [premise, setPremise] = useState("");
+  const [attachment, setAttachment] = useState<StoryAttachment | null>(null);
   const [storyTitle, setStoryTitle] = useState("");
   const [retryNode, setRetryNode] = useState("");
   const [isCreatingStory, setCreatingStory] = useState(false);
@@ -337,6 +339,7 @@ export function App() {
     mutationFn: () => {
       intakeRequestId.current ??= crypto.randomUUID();
       return startStoryProject({
+        attachment: attachment ?? undefined,
         premise: premise.trim(),
         requestId: intakeRequestId.current,
         title: storyTitle.trim() || undefined,
@@ -347,6 +350,7 @@ export function App() {
       setRequestedRunId(created.workflow_run_id);
       await queryClient.invalidateQueries({ queryKey: projectsQueryKey });
       setPremise("");
+      setAttachment(null);
       setStoryTitle("");
       intakeRequestId.current = null;
       setCreatingStory(false);
@@ -584,6 +588,11 @@ export function App() {
         <main className="story-workspace">
           {!readOnlyWorkspace && selectedProjectId === null && (
             <StoryIntake
+              attachment={attachment}
+              onAttachmentChange={(value) => {
+                intakeRequestId.current = null;
+                setAttachment(value);
+              }}
               error={
                 createProjectMutation.error instanceof Error
                   ? createProjectMutation.error.message
@@ -628,7 +637,9 @@ export function App() {
                     {humanize(workspace.project.story_format)}
                   </p>
                   <h1>{workspace.project.name}</h1>
-                  <p>{workspace.project.description}</p>
+                  {workspace.request_summary && (
+                    <p>{workspace.request_summary}</p>
+                  )}
                 </div>
                 <div className="story-actions">
                   {!readOnlyWorkspace && (
@@ -1307,24 +1318,77 @@ function WorkspaceUnavailable({
 }
 
 function StoryIntake({
+  attachment,
   error,
   isPending,
+  onAttachmentChange,
   onPremiseChange,
   onSubmit,
   onTitleChange,
   premise,
   title,
 }: {
+  attachment: StoryAttachment | null;
   error: string | null;
   isPending: boolean;
+  onAttachmentChange: (value: StoryAttachment | null) => void;
   onPremiseChange: (value: string) => void;
   onSubmit: () => void;
   onTitleChange: (value: string) => void;
   premise: string;
   title: string;
 }) {
-  const canSubmit = premise.trim().length > 0 && !isPending;
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [isReading, setReading] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const canSubmit =
+    Boolean(premise.trim() || attachment) && !isPending && !isReading;
   const premiseInput = useRef<HTMLTextAreaElement>(null);
+
+  async function attachFile(file: File) {
+    setFileError(null);
+    setReading(true);
+    try {
+      if (
+        !/^.+\.(md|markdown|txt)$/i.test(file.name) ||
+        file.name.length > 200
+      ) {
+        throw new Error(
+          "Choose a Markdown or plain-text file with a filename of 200 characters or fewer.",
+        );
+      }
+      if (file.size > 24 * 1024) {
+        throw new Error("Choose a file of 24 KiB or less.");
+      }
+      let content: string;
+      try {
+        content = new TextDecoder("utf-8", { fatal: true }).decode(
+          await file.arrayBuffer(),
+        );
+      } catch {
+        throw new Error("The file could not be read as UTF-8 text.");
+      }
+      if (
+        !content.trim() ||
+        Array.from(content).some(
+          (c) => c.charCodeAt(0) < 32 && !"\r\n\t".includes(c),
+        )
+      ) {
+        throw new Error("Choose a file containing readable text.");
+      }
+      if (fileInput.current) {
+        onAttachmentChange({ filename: file.name, content });
+      }
+    } catch (cause) {
+      setFileError(
+        cause instanceof Error
+          ? cause.message
+          : "The file could not be attached.",
+      );
+    } finally {
+      setReading(false);
+    }
+  }
 
   useLayoutEffect(() => {
     const textarea = premiseInput.current;
@@ -1368,6 +1432,7 @@ function StoryIntake({
         <label className="story-title-field">
           <span>Working title</span>
           <input
+            disabled={isPending}
             maxLength={200}
             onChange={(event) => {
               onTitleChange(event.target.value);
@@ -1377,21 +1442,71 @@ function StoryIntake({
             value={title}
           />
         </label>
+        {attachment && (
+          <div aria-live="polite">
+            <span className="attachment-chip">
+              <span>{attachment.filename}</span>
+              <button
+                aria-label={`Remove ${attachment.filename}`}
+                disabled={isPending || isReading}
+                onClick={() => {
+                  setFileError(null);
+                  onAttachmentChange(null);
+                }}
+                type="button"
+              >
+                ×
+              </button>
+            </span>
+          </div>
+        )}
         <label className="premise-field">
           <span>Story premise</span>
           <textarea
             autoFocus
+            disabled={isPending}
             maxLength={10_000}
             onChange={(event) => {
               onPremiseChange(event.target.value);
             }}
-            placeholder="A brand-new stroller waits outside an abandoned, windowless building..."
+            placeholder={
+              attachment
+                ? "Add any details for the specialists (optional)…"
+                : "A brand-new stroller waits outside an abandoned, windowless building..."
+            }
             ref={premiseInput}
             rows={1}
             value={premise}
           />
         </label>
         <div className="premise-composer-footer">
+          <div className="attachment-controls">
+            <input
+              accept=".md,.markdown,.txt"
+              aria-label="Story reference file"
+              hidden
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = "";
+                if (file) void attachFile(file);
+              }}
+              ref={fileInput}
+              type="file"
+            />
+            <button
+              aria-label="Attach a story reference"
+              className="attach-button"
+              disabled={isPending || isReading}
+              onClick={() => fileInput.current?.click()}
+              title="Attach a Markdown or plain-text file"
+              type="button"
+            >
+              +
+            </button>
+            <span>
+              {isReading ? "Reading file…" : "Markdown or text · 24 KiB max"}
+            </span>
+          </div>
           <span>{premise.length.toLocaleString()} / 10,000</span>
           <button
             className="primary-action"
@@ -1401,6 +1516,11 @@ function StoryIntake({
             {isPending ? "Creating story…" : "Create Story Blueprint"}
           </button>
         </div>
+        {fileError && (
+          <p role="alert" className="decision-error">
+            {fileError}
+          </p>
+        )}
         {error && <p className="decision-error">{error}</p>}
       </form>
     </section>

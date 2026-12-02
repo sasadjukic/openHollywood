@@ -87,7 +87,10 @@ function MessageItem({
         <span>{label}</span>
         <time dateTime={item.createdAt}>{formatTime(item.createdAt)}</time>
       </div>
-      <p>{item.message.content}</p>
+      {item.message.attachment_name && (
+        <span className="attachment-chip">{item.message.attachment_name}</span>
+      )}
+      {item.message.content && <p>{item.message.content}</p>}
     </li>
   );
 }

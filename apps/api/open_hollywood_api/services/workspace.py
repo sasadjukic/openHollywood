@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any, overload
-from uuid import UUID
+from uuid import UUID, uuid4
 
+from open_hollywood_engine.evaluations import canonical_sha256
 from open_hollywood_engine.workflows import (
     BLUEPRINT_RETRYABLE_NODES,
     DEFAULT_MAX_GRAPH_STEPS,
@@ -41,6 +43,7 @@ from open_hollywood_api.persistence.models import (
     project_deletion_requests,
 )
 from open_hollywood_api.services.run_controls import run_usage
+from open_hollywood_api.story_intake import STORY_REFERENCE, StoryAttachment
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +73,7 @@ class MessageRecord:
     sequence_number: int
     role: str
     content: str
+    attachment_name: str | None
     created_at: datetime
 
 
@@ -139,6 +143,7 @@ class ProjectWorkspaceRecord:
     """Complete persisted project shell, excluding full artifact bodies."""
 
     project: ProjectSummaryRecord
+    request_summary: str | None
     conversations: tuple[ConversationRecord, ...]
     workflow_runs: tuple[WorkflowRunRecord, ...]
     artifacts: tuple[ArtifactRecord, ...]
@@ -223,8 +228,21 @@ class WorkspaceStore:
         request_id: UUID,
         premise: str,
         title: str | None,
+        attachment: StoryAttachment | None = None,
     ) -> CreatedStoryProjectRecord:
         """Persist one project, conversation, premise, and queued blueprint run."""
+        attachment_attributes = (
+            {
+                "attachment_name": attachment.filename,
+                "attachment_sha256": canonical_sha256(attachment.model_dump()),
+            }
+            if attachment is not None
+            else {}
+        )
+        title_source = premise or "Untitled story"
+        if attachment is not None and not premise:
+            title_source = attachment.filename.rsplit(".", 1)[0]
+        working_title = title or _working_title(title_source)
         with self._session_factory.begin() as session:
             existing_run = session.scalar(
                 select(WorkflowRun)
@@ -235,7 +253,12 @@ class WorkspaceStore:
                 )
             )
             if existing_run is not None:
-                _require_matching_intake(existing_run, premise=premise, title=title)
+                _require_matching_intake(
+                    existing_run,
+                    premise=premise,
+                    title=working_title,
+                    attachment_sha256=attachment_attributes.get("attachment_sha256"),
+                )
                 return CreatedStoryProjectRecord(
                     project_id=existing_run.project_id,
                     workflow_run_id=existing_run.id,
@@ -243,14 +266,30 @@ class WorkspaceStore:
                 )
 
             project = Project(
-                name=title or _working_title(premise),
-                description=_project_description(premise),
+                name=working_title,
                 story_format="short_prose",
             )
             conversation = Conversation(
                 project=project,
                 title="Story development",
             )
+            input_state: dict[str, object] = {"premise_message_sequence": 1}
+            if attachment is not None:
+                version = ArtifactVersion(
+                    id=uuid4(),
+                    artifact=Artifact(
+                        project=project,
+                        artifact_key=STORY_REFERENCE,
+                        artifact_type=STORY_REFERENCE,
+                        title=attachment.filename,
+                    ),
+                    version_number=1,
+                    schema_version="1",
+                    content=attachment.model_dump(),
+                    content_sha256=attachment_attributes["attachment_sha256"],
+                )
+                session.add(version)
+                input_state["story_reference_version_id"] = str(version.id)
             workflow_run = WorkflowRun(
                 id=request_id,
                 project=project,
@@ -258,7 +297,7 @@ class WorkspaceStore:
                 workflow_name=STORY_BLUEPRINT_WORKFLOW_NAME,
                 graph_version=STORY_BLUEPRINT_GRAPH_VERSION,
                 status=RunStatus.PENDING,
-                input_state={"premise_message_sequence": 1},
+                input_state=input_state,
                 budget={},
             )
             conversation.messages.append(
@@ -266,6 +305,7 @@ class WorkspaceStore:
                     sequence_number=1,
                     role=MessageRole.USER,
                     content=premise,
+                    attributes=attachment_attributes,
                     workflow_run=workflow_run,
                 )
             )
@@ -386,6 +426,7 @@ class WorkspaceStore:
                 raise WorkspaceProjectNotFoundError(str(project_id))
             return ProjectWorkspaceRecord(
                 project=_project_summary(project),
+                request_summary=_request_summary(project),
                 conversations=tuple(
                     _conversation_record(conversation)
                     for conversation in sorted(
@@ -471,6 +512,24 @@ def _project_summary(project: Project) -> ProjectSummaryRecord:
     )
 
 
+def _request_summary(project: Project) -> str | None:
+    # The initial brief interprets the user's request before any blueprint revisions.
+    for artifact in project.artifacts:
+        if artifact.artifact_type == "creative_brief" and artifact.versions:
+            interpretation = artifact.versions[0].content.get("interpretation")
+            if isinstance(interpretation, str) and interpretation.strip():
+                summary = " ".join(interpretation.split())
+                if len(summary) <= 240:
+                    return summary
+                # Older briefs can span several sentences. Prefer a complete thought.
+                prefix = summary[:240]
+                sentences = re.split(r"(?<=[.!?])\s+", prefix)
+                if len(sentences) > 1:
+                    return " ".join(sentences[:-1])
+                return (prefix.rpartition(" ")[0] or prefix[:239]) + "…"
+    return None
+
+
 def _conversation_record(conversation: Conversation) -> ConversationRecord:
     return ConversationRecord(
         id=conversation.id,
@@ -483,6 +542,7 @@ def _conversation_record(conversation: Conversation) -> ConversationRecord:
                 sequence_number=message.sequence_number,
                 role=message.role.value,
                 content=message.content,
+                attachment_name=message.attributes.get("attachment_name"),
                 created_at=_as_utc(message.created_at),
             )
             for message in sorted(
@@ -633,7 +693,8 @@ def _require_matching_intake(
     workflow_run: WorkflowRun,
     *,
     premise: str,
-    title: str | None,
+    title: str,
+    attachment_sha256: str | None,
 ) -> None:
     conversation = workflow_run.conversation
     messages = conversation.messages if conversation is not None else []
@@ -641,13 +702,13 @@ def _require_matching_intake(
         (message for message in messages if message.sequence_number == 1),
         None,
     )
-    expected_title = title or _working_title(premise)
     if (
         workflow_run.workflow_name != STORY_BLUEPRINT_WORKFLOW_NAME
         or initial_message is None
         or initial_message.role is not MessageRole.USER
         or initial_message.content != premise
-        or workflow_run.project.name != expected_title
+        or initial_message.attributes.get("attachment_sha256") != attachment_sha256
+        or workflow_run.project.name != title
     ):
         raise WorkspaceRequestConflictError(
             "request_id is already associated with a different story"
@@ -659,12 +720,6 @@ def _working_title(premise: str) -> str:
     words = first_line.split()
     title = " ".join(words[:8]).rstrip(".,;:!?-—")
     return title[:200] or "Untitled story"
-
-
-def _project_description(premise: str) -> str:
-    if len(premise) <= 280:
-        return premise
-    return f"{premise[:277].rstrip()}..."
 
 
 @overload

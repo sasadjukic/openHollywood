@@ -516,9 +516,19 @@
       "CreateStoryProjectRequest": {
         "description": "Idempotent first-premise command for a new short-prose project.",
         "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoryAttachment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "premise": {
+            "default": "",
             "maxLength": 10000,
-            "minLength": 1,
             "title": "Premise",
             "type": "string"
           },
@@ -540,7 +550,7 @@
             "title": "Title"
           }
         },
-        "required": ["request_id", "premise"],
+        "required": ["request_id"],
         "title": "CreateStoryProjectRequest",
         "type": "object"
       },
@@ -1055,6 +1065,17 @@
           },
           "project": {
             "$ref": "#/components/schemas/ProjectSummary"
+          },
+          "request_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Summary"
           },
           "saved_assessment_view": {
             "default": "Q008",
@@ -2043,6 +2064,27 @@
         "title": "ServiceStatus",
         "type": "object"
       },
+      "StoryAttachment": {
+        "additionalProperties": false,
+        "description": "A single UTF-8 text file carried inline by the local intake command.",
+        "properties": {
+          "content": {
+            "maxLength": 24576,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "filename": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": ["filename", "content"],
+        "title": "StoryAttachment",
+        "type": "object"
+      },
       "Usage": {
         "additionalProperties": false,
         "properties": {
@@ -2338,6 +2380,17 @@
       "WorkspaceMessage": {
         "description": "One persisted message in sequence order.",
         "properties": {
+          "attachment_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attachment Name"
+          },
           "content": {
             "title": "Content",
             "type": "string"

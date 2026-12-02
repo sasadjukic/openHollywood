@@ -612,6 +612,46 @@ textarea:focus-visible {
   font-size: 0.68rem;
 }
 
+.attachment-controls,
+.attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attachment-controls {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.premise-composer-footer .attach-button {
+  width: 40px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 1.25rem;
+}
+
+.attachment-chip {
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--blue);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.attachment-chip button {
+  padding: 2px 5px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .premise-composer-footer button {
   min-height: 40px;
   padding: 9px 16px;

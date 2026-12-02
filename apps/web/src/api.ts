@@ -36,6 +36,7 @@ import {
   type RunControlAction,
   type RunControlResponse,
   type ServiceStatus,
+  type StoryAttachment,
   type WorkflowEventPage,
 } from "@open-hollywood/contracts";
 import { client } from "@open-hollywood/contracts/client";
@@ -61,12 +62,14 @@ export async function fetchProjects(): Promise<ProjectList> {
 }
 
 export async function startStoryProject(input: {
+  attachment?: StoryAttachment;
   premise: string;
   requestId: string;
   title?: string;
 }): Promise<CreateStoryProjectResponse> {
   const result = await createStoryProject({
     body: {
+      attachment: input.attachment,
       premise: input.premise,
       request_id: input.requestId,
       title: input.title,

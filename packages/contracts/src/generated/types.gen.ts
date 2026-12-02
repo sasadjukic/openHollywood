@@ -318,10 +318,11 @@ export type ConfigureModelProfileRequest = {
  * Idempotent first-premise command for a new short-prose project.
  */
 export type CreateStoryProjectRequest = {
+  attachment?: StoryAttachment | null;
   /**
    * Premise
    */
-  premise: string;
+  premise?: string;
   /**
    * Request Id
    */
@@ -674,6 +675,10 @@ export type ProjectWorkspace = {
    */
   conversations: Array<WorkspaceConversation>;
   project: ProjectSummary;
+  /**
+   * Request Summary
+   */
+  request_summary?: string | null;
   /**
    * Saved Assessment View
    */
@@ -1237,6 +1242,22 @@ export type ServiceStatus = {
 };
 
 /**
+ * StoryAttachment
+ *
+ * A single UTF-8 text file carried inline by the local intake command.
+ */
+export type StoryAttachment = {
+  /**
+   * Content
+   */
+  content: string;
+  /**
+   * Filename
+   */
+  filename: string;
+};
+
+/**
  * Usage
  */
 export type Usage = {
@@ -1448,6 +1469,10 @@ export type WorkspaceEvaluation = {
  * One persisted message in sequence order.
  */
 export type WorkspaceMessage = {
+  /**
+   * Attachment Name
+   */
+  attachment_name?: string | null;
   /**
    * Content
    */

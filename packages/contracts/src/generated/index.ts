@@ -153,6 +153,7 @@ export type {
   RunUsageView,
   ServiceState,
   ServiceStatus,
+  StoryAttachment,
   StreamWorkflowRunEventsData,
   StreamWorkflowRunEventsError,
   StreamWorkflowRunEventsErrors,

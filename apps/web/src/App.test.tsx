@@ -218,114 +218,163 @@ function configureWorkspaceApi(options?: {
 }
 
 describe("App", () => {
-  it("opens an empty library as a usable workspace and creates the first story", async () => {
-    const user = userEvent.setup();
-    let storyCreated = false;
-    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
-      const request = input instanceof Request ? input : null;
-      const url = request?.url ?? requestUrl(input);
-      const method = request?.method ?? init?.method ?? "GET";
+  it.each([false, true])(
+    "creates a story (with file: %s)",
+    async (withFile) => {
+      const user = userEvent.setup();
+      const reference =
+        "# Story Bible\n" + "The light remembers.\n".repeat(650);
+      let storyCreated = false;
+      const fetchMock = vi.fn(
+        (input: RequestInfo | URL, init?: RequestInit) => {
+          const request = input instanceof Request ? input : null;
+          const url = request?.url ?? requestUrl(input);
+          const method = request?.method ?? init?.method ?? "GET";
 
-      if (url.endsWith("/api/v1/health")) {
-        return Promise.resolve(
-          jsonResponse({
-            api_version: "0.1.0",
-            service: "open-hollywood-api",
-            state: "ok",
-          }),
-        );
-      }
-      if (url.endsWith("/api/v1/projects") && method === "POST") {
-        storyCreated = true;
-        return Promise.resolve(
-          jsonResponse(
-            {
-              project_id: projectId,
-              status: "pending",
-              workflow_run_id: runId,
-            },
-            201,
-          ),
-        );
-      }
-      if (url.endsWith("/api/v1/projects")) {
-        return Promise.resolve(
-          jsonResponse({
-            projects: storyCreated ? [workspaceResponse().project] : [],
-          }),
-        );
-      }
-      if (url.includes(`/api/v1/projects/${projectId}/workspace`)) {
-        return Promise.resolve(jsonResponse(workspaceResponse()));
-      }
-      if (url.endsWith(`/api/v1/projects/${projectId}/exports`)) {
-        return Promise.resolve(
-          jsonResponse({
-            available_formats: [],
-            project_id: projectId,
-            source_versions: [],
-            unavailable_reason: "The story is not complete yet.",
-          }),
-        );
-      }
-      if (url.includes(`/api/v1/workflow-runs/${runId}/events`)) {
-        return Promise.resolve(
-          jsonResponse({ events: [], has_more: false, next_after: 0 }),
-        );
-      }
-      if (url.includes(`/api/v1/artifact-versions/${versionId}`)) {
-        return Promise.resolve(jsonResponse(artifactDetailResponse()));
-      }
-      return Promise.resolve(new Response("Not found", { status: 404 }));
-    });
-    client.setConfig({ baseUrl: "http://api.test", fetch: fetchMock });
-
-    renderApp();
-
-    expect(
-      await screen.findByRole("heading", {
-        name: "What should the studio create?",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("navigation", {
-        name: "Story projects and artifacts",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Model setup" }),
-    ).toBeInTheDocument();
-
-    await user.type(
-      screen.getByRole("textbox", { name: "Working title" }),
-      "The Untouched Stroller",
-    );
-    await user.type(
-      screen.getByRole("textbox", { name: "Story premise" }),
-      "A pristine stroller waits outside an abandoned building.",
-    );
-    await user.click(
-      screen.getByRole("button", { name: "Create Story Blueprint" }),
-    );
-
-    expect(
-      await screen.findByRole("heading", { name: "The Untouched Stroller" }),
-    ).toBeInTheDocument();
-    const createRequest = fetchMock.mock.calls.find(([input, init]) => {
-      const request = input instanceof Request ? input : null;
-      return (
-        requestUrl(input).endsWith("/api/v1/projects") &&
-        (request?.method ?? init?.method) === "POST"
+          if (url.endsWith("/api/v1/health")) {
+            return Promise.resolve(
+              jsonResponse({
+                api_version: "0.1.0",
+                service: "open-hollywood-api",
+                state: "ok",
+              }),
+            );
+          }
+          if (url.endsWith("/api/v1/projects") && method === "POST") {
+            storyCreated = true;
+            return Promise.resolve(
+              jsonResponse(
+                {
+                  project_id: projectId,
+                  status: "pending",
+                  workflow_run_id: runId,
+                },
+                201,
+              ),
+            );
+          }
+          if (url.endsWith("/api/v1/projects")) {
+            return Promise.resolve(
+              jsonResponse({
+                projects: storyCreated ? [workspaceResponse().project] : [],
+              }),
+            );
+          }
+          if (url.includes(`/api/v1/projects/${projectId}/workspace`)) {
+            const workspace = workspaceResponse();
+            const firstMessage = workspace.conversations[0]?.messages[0];
+            if (withFile && firstMessage) {
+              firstMessage.attachment_name = "Story Bible.md";
+            }
+            return Promise.resolve(jsonResponse(workspace));
+          }
+          if (url.endsWith(`/api/v1/projects/${projectId}/exports`)) {
+            return Promise.resolve(
+              jsonResponse({
+                available_formats: [],
+                project_id: projectId,
+                source_versions: [],
+                unavailable_reason: "The story is not complete yet.",
+              }),
+            );
+          }
+          if (url.includes(`/api/v1/workflow-runs/${runId}/events`)) {
+            return Promise.resolve(
+              jsonResponse({ events: [], has_more: false, next_after: 0 }),
+            );
+          }
+          if (url.includes(`/api/v1/artifact-versions/${versionId}`)) {
+            return Promise.resolve(jsonResponse(artifactDetailResponse()));
+          }
+          return Promise.resolve(new Response("Not found", { status: 404 }));
+        },
       );
-    })?.[0];
-    expect(createRequest).toBeInstanceOf(Request);
-    await expect(
-      (createRequest as Request).clone().json(),
-    ).resolves.toMatchObject({
-      premise: "A pristine stroller waits outside an abandoned building.",
-      title: "The Untouched Stroller",
-    });
-  });
+      client.setConfig({ baseUrl: "http://api.test", fetch: fetchMock });
+
+      renderApp();
+
+      expect(
+        await screen.findByRole("heading", {
+          name: "What should the studio create?",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("navigation", {
+          name: "Story projects and artifacts",
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Model setup" }),
+      ).toBeInTheDocument();
+
+      await user.type(
+        screen.getByRole("textbox", { name: "Working title" }),
+        "The Untouched Stroller",
+      );
+      if (withFile) {
+        const input = screen.getByLabelText("Story reference file");
+        const submit = screen.getByRole("button", {
+          name: "Create Story Blueprint",
+        });
+        const file = new File([reference], "Story Bible.md");
+        await user.upload(
+          input,
+          new File(["x".repeat(24 * 1024 + 1)], "Long.txt"),
+        );
+        expect(await screen.findByRole("alert")).toHaveTextContent("24 KiB");
+        expect(submit).toBeDisabled();
+        await user.upload(input, file);
+        await user.click(
+          await screen.findByRole("button", { name: "Remove Story Bible.md" }),
+        );
+        expect(submit).toBeDisabled();
+        await user.upload(input, file);
+        expect(await screen.findByText("Story Bible.md")).toBeInTheDocument();
+        expect(submit).toBeEnabled();
+        expect(
+          screen.getByRole("textbox", { name: "Story premise" }),
+        ).toHaveValue("");
+      }
+      await user.type(
+        screen.getByRole("textbox", { name: "Story premise" }),
+        "A pristine stroller waits outside an abandoned building.",
+      );
+      await user.click(
+        screen.getByRole("button", { name: "Create Story Blueprint" }),
+      );
+
+      expect(
+        await screen.findByRole("heading", { name: "The Untouched Stroller" }),
+      ).toBeInTheDocument();
+      const createRequest = fetchMock.mock.calls.find(([input, init]) => {
+        const request = input instanceof Request ? input : null;
+        return (
+          requestUrl(input).endsWith("/api/v1/projects") &&
+          (request?.method ?? init?.method) === "POST"
+        );
+      })?.[0];
+      expect(createRequest).toBeInstanceOf(Request);
+      await expect(
+        (createRequest as Request).clone().json(),
+      ).resolves.toMatchObject({
+        premise: "A pristine stroller waits outside an abandoned building.",
+        title: "The Untouched Stroller",
+        ...(withFile
+          ? { attachment: { filename: "Story Bible.md", content: reference } }
+          : {}),
+      });
+      if (withFile) {
+        const timeline = screen.getByRole("list", {
+          name: "Conversation and workflow activity",
+        });
+        expect(
+          within(timeline).getByText("Story Bible.md").nextElementSibling,
+        ).toHaveTextContent(
+          "A pristine stroller waits outside an abandoned building.",
+        );
+      }
+    },
+  );
 
   it("renders the persisted three-panel story workspace", async () => {
     configureWorkspaceApi();
@@ -335,6 +384,12 @@ describe("App", () => {
     expect(
       await screen.findByRole("heading", { name: "The Untouched Stroller" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText("A woman investigates an abandoned stroller."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("**Genre:** Supernatural horror"),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByText(
         "A pristine stroller waits outside an abandoned building.",
@@ -749,7 +804,7 @@ function workspaceResponse(): ProjectWorkspace {
     project: {
       artifact_count: 1,
       conversation_count: 1,
-      description: "A supernatural horror story.",
+      description: "**Genre:** Supernatural horror",
       id: projectId,
       latest_workflow_run_id: runId,
       latest_workflow_name: "story_blueprint",
@@ -760,6 +815,7 @@ function workspaceResponse(): ProjectWorkspace {
       story_format: "short_prose",
       updated_at: now,
     },
+    request_summary: "A woman investigates an abandoned stroller.",
     workflow_runs: [
       {
         active_interrupt_id: "interrupt-1",

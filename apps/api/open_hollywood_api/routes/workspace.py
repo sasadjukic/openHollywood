@@ -48,6 +48,7 @@ async def create_story_project(
                 request_id=request.request_id,
                 premise=request.premise,
                 title=request.title,
+                attachment=request.attachment,
             )
         )
     except WorkspaceRequestConflictError as error:

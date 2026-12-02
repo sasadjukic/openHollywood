@@ -367,6 +367,108 @@ async def test_reused_intake_request_id_rejects_different_story(
     assert conflicting.status_code == 409
 
 
+@pytest.mark.parametrize("note", ["Keep the ending ambiguous.", ""])
+async def test_story_reference_is_an_idempotent_version_separate_from_the_note(
+    database_engine: Engine, note: str
+) -> None:
+    sessions = create_session_factory(database_engine)
+    transport = ASGITransport(app=create_app(workspace_store=WorkspaceStore(sessions)))
+    content = "# The Lighthouse\n" + "The light remembers.\n" * 650
+    attachment = {"filename": "The Lighthouse.md", "content": content}
+    request = {
+        "request_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "premise": note,
+        "attachment": attachment,
+    }
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        created = await client.post("/api/v1/projects", json=request)
+        assert created.status_code == 201
+        replay = await client.post("/api/v1/projects", json=request)
+        assert replay.json() == created.json()
+        for change in [{"content": content + "!"}, {"filename": "Another.md"}]:
+            conflict = await client.post(
+                "/api/v1/projects", json={**request, "attachment": {**attachment, **change}}
+            )
+            assert conflict.status_code == 409
+
+        project_id = created.json()["project_id"]
+        workspace = (await client.get(f"/api/v1/projects/{project_id}/workspace")).json()
+        message = workspace["conversations"][0]["messages"][0]
+        assert message["attachment_name"] == attachment["filename"]
+        assert message["content"] == note
+        assert content not in str(workspace)
+        assert workspace["request_summary"] is None
+        if not note:
+            assert workspace["project"]["name"] == "The Lighthouse"
+        (artifact,) = workspace["artifacts"]
+        version = (
+            await client.get(f"/api/v1/artifact-versions/{artifact['active_version_id']}")
+        ).json()
+        assert version["content"] == attachment
+
+
+@pytest.mark.parametrize(
+    ("note", "filename", "content"),
+    [
+        ("x" * 10_001, "story.md", "valid reference"),
+        ("", "../story.md", "valid reference"),
+        ("", "story.pdf", "unsupported"),
+        ("", "story.txt", "    "),
+        ("", "story.txt", "binary\x00text"),
+        ("", "story.md", "é" * 12_289),
+    ],
+    ids=["long-note", "path", "format", "blank", "binary", "byte-limit"],
+)
+async def test_invalid_story_intake_is_rejected_before_queueing(
+    database_engine: Engine, note: str, filename: str, content: str
+) -> None:
+    sessions = create_session_factory(database_engine)
+    transport = ASGITransport(app=create_app(workspace_store=WorkspaceStore(sessions)))
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post(
+            "/api/v1/projects",
+            json={
+                "request_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+                "premise": note,
+                "attachment": {"filename": filename, "content": content},
+            },
+        )
+    assert response.status_code == 422
+    with sessions() as session:
+        assert session.scalar(select(func.count(WorkflowRun.id))) == 0
+
+
+async def test_existing_story_header_uses_first_model_interpretation(
+    database_engine: Engine,
+) -> None:
+    project_id, _, _ = _persist_workspace(database_engine)
+    sessions = create_session_factory(database_engine)
+    with sessions.begin() as session:
+        project = session.get(Project, project_id)
+        assert project is not None
+        project.description = "**Genre:** Supernatural horror **The Premise:** A lighthouse keeper…"
+        brief = Artifact(
+            project=project,
+            artifact_key="brief_creative_brief",
+            artifact_type="creative_brief",
+            title="Creative Brief",
+        )
+        initial = "A grieving keeper hears a voice in the fog. " + "The fog thickens " * 16
+        for number, interpretation in enumerate([initial, "A revised interpretation."], start=1):
+            brief.versions.append(
+                ArtifactVersion(
+                    version_number=number,
+                    schema_version="1",
+                    content={"interpretation": interpretation},
+                    content_sha256=str(number) * 64,
+                )
+            )
+        session.add(brief)
+    assert WorkspaceStore(sessions).get_project_workspace(project_id).request_summary == (
+        "A grieving keeper hears a voice in the fog."
+    )
+
+
 async def test_stopped_project_can_be_deleted_with_its_durable_workspace(
     database_engine: Engine,
 ) -> None:
