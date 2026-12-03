@@ -699,7 +699,8 @@ textarea:focus-visible {
 
 .story-header {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 12px 28px;
   align-items: flex-start;
   justify-content: space-between;
   padding: 28px clamp(24px, 4vw, 52px) 24px;
@@ -708,6 +709,8 @@ textarea:focus-visible {
 
 .story-header > div:first-child {
   min-width: 0;
+  flex: 1 1 22rem;
+  overflow-wrap: anywhere;
 }
 
 .story-kicker {
@@ -717,14 +720,11 @@ textarea:focus-visible {
 
 .story-header h1 {
   margin: 0;
-  overflow: hidden;
   font-family: var(--serif);
   font-size: clamp(1.8rem, 3vw, 2.65rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.05;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .story-header > div:first-child > p:last-child {
@@ -737,7 +737,9 @@ textarea:focus-visible {
 
 .story-actions {
   display: flex;
+  max-width: 100%;
   flex: 0 0 auto;
+  flex-wrap: wrap;
   gap: 22px;
   align-items: flex-start;
 }
@@ -1803,18 +1805,12 @@ textarea:focus-visible {
 
 @container story (max-width: 560px) {
   .story-header {
-    flex-direction: column;
     gap: 12px;
     padding-inline: 20px;
   }
 
-  .story-header > div:first-child,
   .story-actions {
     width: 100%;
-  }
-
-  .story-actions {
-    flex-wrap: wrap;
     justify-content: space-between;
   }
 

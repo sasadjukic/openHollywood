@@ -12,6 +12,8 @@ complete only when its deliverables exist and the relevant checks pass. Update t
 - [x] **Producer's manual trial · 2026-12-03.** All three checks passed on *Called Off*. Both the Edit link and the logline text opened the editor, and Cancel restored the previous wording. Save showed the new version immediately, without a refresh. After blueprint approval, the story completed production. [Step 1 trial](producer_revision_plan.md#1-edit-one-blueprint-field-and-take-it-through-production)
 - [x] **Workspace follow-up · 2026-12-03.** The producer can drag either panel divider, adjust it with the keyboard, and restore its default width. The browser remembers the layout. A [Chrome regression](../apps/web/e2e/workspace-panels.mjs) exercises resizing with a blueprint open, reloading, and opening the inspector on a phone-sized screen. The dev command now loads the Vite configuration natively. Vite reported ready in 249 ms on a local warm start.
 
+The producer confirmed fast startup and working dividers, then reported a clipped title and a single-word column of summary text on *Called Off*. The header now moves its controls below the story text when space runs short. The Chrome regression reproduced the clipping at a 692 px center-panel width with exports and the attempt selector visible, then passed with the fix.
+
 Steps 2–7 remain planned.
 
 ## Status legend

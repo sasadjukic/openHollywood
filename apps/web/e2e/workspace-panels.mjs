@@ -35,6 +35,14 @@ try {
     versions: [version],
   };
   const logline = "The ferryman recognizes his final passenger.";
+  const summary =
+    "A ferryman on the last crossing of the night recognizes a passenger and must decide whether to turn back before they reach the opposite shore.";
+  const finishedRun = {
+    status: "succeeded",
+    budget: {},
+    usage: {},
+    retryable_nodes: [],
+  };
   const responses = {
     health: {
       service: "open-hollywood-api",
@@ -46,8 +54,23 @@ try {
       project,
       artifacts: [blueprint],
       conversations: [],
-      workflow_runs: [],
+      request_summary: summary,
+      workflow_runs: [
+        {
+          ...finishedRun,
+          id: "production",
+          workflow_name: "scene_production",
+          current_node: "accept",
+        },
+        {
+          ...finishedRun,
+          id: "planning",
+          workflow_name: "story_blueprint",
+          current_node: "approval",
+        },
+      ],
     },
+    events: { events: [] },
     exports: { available_formats: ["markdown", "docx", "pdf"] },
     [version.id]: {
       artifact: blueprint,
@@ -85,6 +108,25 @@ try {
       },
       [navigation, story, artifact],
     );
+    const header = page.locator(".story-header");
+    await header.getByRole("combobox", { name: "Workflow attempt" }).waitFor();
+    await header.getByRole("link", { name: "Markdown" }).waitFor();
+    const title = header.getByRole("heading", { name: project.name });
+    const paragraph = header.getByText(summary, { exact: true });
+    assert.ok(
+      await title.evaluate((el) => el.clientWidth >= el.scrollWidth),
+      `Story title clipped at a ${story}px panel width`,
+    );
+    const lines = await paragraph.evaluate((el) =>
+      Math.round(
+        el.getBoundingClientRect().height /
+          parseFloat(getComputedStyle(el).lineHeight),
+      ),
+    );
+    assert.ok(
+      lines <= 5,
+      `Story summary occupies ${lines} lines at a ${story}px panel width`,
+    );
   }
   async function drag(divider, distance) {
     const { x, y, width, height } = await divider.boundingBox();
@@ -97,7 +139,9 @@ try {
 
   await checkWidths(252, 812, 420);
   await page.getByText(logline, { exact: true }).waitFor();
-  await drag(inspector, -180);
+  await drag(inspector, -120);
+  await checkWidths(252, 692, 540);
+  await drag(inspector, -60);
   await drag(library, 80);
   await checkWidths(332, 552, 600);
   await page.reload();
@@ -106,11 +150,6 @@ try {
   await checkWidths(332, 568, 584);
   await inspector.press("End");
   await checkWidths(332, 420, 732);
-  const heading = page.getByRole("heading", { name: project.name });
-  assert.ok(
-    await heading.evaluate((el) => el.clientWidth >= el.scrollWidth),
-    "Resizing should leave the story title readable",
-  );
   await inspector.dblclick();
   await library.press("Home");
   await checkWidths(200, 864, 420);
@@ -132,6 +171,18 @@ try {
   await checkWidths(216, 848, 420);
   await library.press("Enter");
   await checkWidths(252, 812, 420);
+  await page.setViewportSize({ width: 1800, height: 900 });
+  await checkWidths(252, 1112, 420);
+  const title = await page
+    .getByRole("heading", { name: project.name })
+    .boundingBox();
+  const exports = await page
+    .getByRole("region", { name: "Story exports" })
+    .boundingBox();
+  assert.ok(
+    exports.x >= title.x + title.width,
+    "Wide panels show the controls beside the story",
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Workspace panel dragging, keyboard resizing, reset, persistence and responsive layouts passed.",
