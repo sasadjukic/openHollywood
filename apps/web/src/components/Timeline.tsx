@@ -160,10 +160,20 @@ function eventPresentation(event: WorkflowEventEnvelope) {
       };
     case "workflow.blueprint.approved":
       return {
-        detail: "The accepted version is now canonical story truth.",
+        detail:
+          typeof event.payload.version_number === "number"
+            ? `Production uses Story Blueprint v${String(event.payload.version_number)}.`
+            : "The accepted version is now canonical story truth.",
         mark: "★",
         title: "Story Blueprint approved",
         tone: "approved",
+      };
+    case "workflow.blueprint.logline_edited":
+      return {
+        detail: `Story Blueprint v${String(event.payload.version_number)} is ready for your review.`,
+        mark: "◇",
+        title: "You edited the logline",
+        tone: "human",
       };
     case "workflow.forked":
       return {

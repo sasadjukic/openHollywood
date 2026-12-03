@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -56,6 +56,10 @@ from open_hollywood_api.persistence.models import (
     WorkflowRunControl,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.blueprint_review import (
+    BlueprintWorkflowRunError as BlueprintWorkflowRunError,
+)
+from open_hollywood_api.services.blueprint_review import current_review, save_logline
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -92,10 +96,6 @@ class _QueuedBlueprintRetry:
     command_id: UUID
     target_node: BlueprintNode
     seed_artifacts: tuple[ArtifactReference, ...]
-
-
-class BlueprintWorkflowRunError(RuntimeError):
-    """Raised for unknown, incompatible, or invalid workflow transitions."""
 
 
 class SqlAlchemyBlueprintWorkflowObserver(BlueprintWorkflowObserver):
@@ -391,7 +391,7 @@ class BlueprintWorkflowService:
         graph, _ = self._require_open()
         max_steps, _ = self._run_configuration(workflow_run_id)
         source_snapshot = await graph.aget_state(_graph_config(workflow_run_id, max_steps))
-        source_artifacts = artifact_references_from_state(_snapshot_state(source_snapshot))
+        source_artifacts = self._review_execution(workflow_run_id, source_snapshot).artifacts
         source_checkpoint_id = _checkpoint_id(source_snapshot)
         seed_artifacts = initial_blueprint_retry_state(
             workflow_run_id,
@@ -466,6 +466,12 @@ class BlueprintWorkflowService:
         self._run_configuration(workflow_run_id)
         return await self._execution_from_current_state(workflow_run_id)
 
+    def edit_logline(
+        self, workflow_run_id: UUID, interrupt_id: str, parent_id: UUID, logline: str
+    ) -> UUID:
+        with self._session_factory.begin() as session:
+            return save_logline(session, workflow_run_id, interrupt_id, parent_id, logline)
+
     async def resume(
         self,
         workflow_run_id: UUID,
@@ -490,8 +496,8 @@ class BlueprintWorkflowService:
                 f"workflow cannot accept a human decision from status {status.value}"
             )
         snapshot = await graph.aget_state(config)
-        interrupt_value = _single_interrupt(snapshot)
-        if interrupt_value.id != decision.interrupt_id:
+        review = self._review_execution(workflow_run_id, snapshot)
+        if review.interrupt_id != decision.interrupt_id:
             raise BlueprintWorkflowRunError("decision does not match the active interrupt")
         if existing_decision is None:
             self._record_decision(
@@ -502,12 +508,17 @@ class BlueprintWorkflowService:
 
         await self._observer.decision_received(workflow_run_id, decision)
         if decision.action is BlueprintDecisionAction.FORK:
-            return await self._fork(workflow_run_id, decision, snapshot)
+            return await self._fork(workflow_run_id, decision, snapshot, review.artifacts)
 
+        payload = decision.resume_payload()
+        if decision.interrupt_id != _single_interrupt(snapshot).id:
+            payload["reviewed_blueprint_version_id"] = str(
+                _single_blueprint(review.artifacts).version_id
+            )
         try:
             result = await self._invoke(
                 workflow_run_id,
-                Command(resume=decision.resume_payload()),
+                Command(resume=payload),
                 config=config,
             )
         except Exception as exc:
@@ -632,7 +643,7 @@ class BlueprintWorkflowService:
         graph, checkpointer = self._require_open()
         max_steps, _ = self._run_configuration(workflow_run_id)
         source_snapshot = await graph.aget_state(_graph_config(workflow_run_id, max_steps))
-        source_state = _snapshot_state(source_snapshot)
+        source_artifacts = self._review_execution(workflow_run_id, source_snapshot).artifacts
         source_checkpoint_id = _checkpoint_id(source_snapshot)
 
         with self._session_factory.begin() as session:
@@ -688,7 +699,7 @@ class BlueprintWorkflowService:
             else:
                 retry_state = initial_blueprint_retry_state(
                     child_run_id,
-                    artifact_references_from_state(source_state),
+                    source_artifacts,
                     target,
                     command.id,
                 )
@@ -711,9 +722,8 @@ class BlueprintWorkflowService:
         workflow_run_id: UUID,
         decision: BlueprintHumanDecision,
         source_snapshot: StateSnapshot,
+        source_artifacts: tuple[ArtifactReference, ...],
     ) -> BlueprintWorkflowExecution:
-        source_state = _snapshot_state(source_snapshot)
-        source_artifacts = artifact_references_from_state(source_state)
         source_checkpoint_id = _checkpoint_id(source_snapshot)
         child_run_id = self._create_fork_run(
             workflow_run_id,
@@ -800,11 +810,20 @@ class BlueprintWorkflowService:
     ) -> HumanDecision:
         try:
             with self._session_factory.begin() as session:
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
                 existing = session.get(HumanDecision, decision.id)
                 if existing is not None:
                     _require_same_decision(existing, workflow_run_id, decision)
                     session.expunge(existing)
                     return existing
+                run = _require_run(session, workflow_run_id)
+                review = current_review(run.events)
+                if (
+                    run.status is not RunStatus.PAUSED
+                    or review is None
+                    or review.interrupt_id != decision.interrupt_id
+                ):
+                    raise BlueprintWorkflowRunError("decision does not match the active interrupt")
                 interrupt_decision = session.scalar(
                     select(HumanDecision).where(
                         HumanDecision.workflow_run_id == workflow_run_id,
@@ -922,6 +941,7 @@ class BlueprintWorkflowService:
                 "workflow.blueprint.approved",
                 {
                     "artifact": _artifact_payload(blueprint),
+                    "version_number": version.version_number,
                     "decision_id": _state_decision_id_from_run(session, workflow_run_id),
                 },
                 source="human",
@@ -935,13 +955,32 @@ class BlueprintWorkflowService:
         max_steps, _ = self._run_configuration(workflow_run_id)
         config = _graph_config(workflow_run_id, max_steps)
         snapshot = await graph.aget_state(config)
-        checkpoint_id = _checkpoint_id(snapshot)
+        return self._review_execution(workflow_run_id, snapshot)
+
+    def _review_execution(
+        self, workflow_run_id: UUID, snapshot: StateSnapshot
+    ) -> BlueprintWorkflowExecution:
         state = _snapshot_state(snapshot)
         artifacts = artifact_references_from_state(state)
         interrupt_id = snapshot.interrupts[0].id if snapshot.interrupts else None
+        if interrupt_id is not None:
+            with self._session_factory() as session:
+                review = current_review(_require_run(session, workflow_run_id).events)
+            if (
+                review
+                and review.graph_interrupt_id == interrupt_id
+                and review.version_id is not None
+            ):
+                interrupt_id = review.interrupt_id
+                artifacts = tuple(
+                    replace(ref, version_id=review.version_id)
+                    if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                    else ref
+                    for ref in artifacts
+                )
         return BlueprintWorkflowExecution(
             workflow_run_id=workflow_run_id,
-            checkpoint_id=checkpoint_id,
+            checkpoint_id=_checkpoint_id(snapshot),
             artifacts=artifacts,
             awaiting_approval=interrupt_id is not None,
             interrupt_id=interrupt_id,

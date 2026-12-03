@@ -139,6 +139,7 @@ class WorkspaceRun(WorkspaceModel):
     pause_reason: str | None
     current_node: str | None
     active_interrupt_id: str | None
+    review_blueprint_version_id: UUID | None = None
     started_at: datetime | None
     completed_at: datetime | None
     updated_at: datetime
@@ -254,6 +255,7 @@ class ArtifactVersionDetail(WorkspaceModel):
     selected_version: ArtifactVersionSummary
     content: dict[str, Any]
     content_sha256: str
+    previous_logline: str | None = None
     evaluations: list[WorkspaceEvaluation]
 
     @classmethod
@@ -266,6 +268,7 @@ class ArtifactVersionDetail(WorkspaceModel):
             selected_version=ArtifactVersionSummary.from_record(record.selected_version),
             content=record.content,
             content_sha256=record.content_sha256,
+            previous_logline=record.previous_logline,
             evaluations=[
                 WorkspaceEvaluation.from_record(evaluation) for evaluation in record.evaluations
             ],

@@ -425,6 +425,17 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 if decision is None:
                     raise BlueprintWorkflowError("Blueprint human decision does not exist")
                 revision_instruction = decision.instruction
+                if decision.action == "revise" and task.node is BlueprintNode.INTEGRATION:
+                    reviewed = tuple(
+                        ref
+                        for ref in task.reviewed_artifacts
+                        if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                    )
+                    for artifact in _load_artifact_inputs(session, reviewed):
+                        logline = artifact["content"]["logline"]
+                        if logline != _single_input(inputs, ArtifactKind.PREMISE)["logline"]:
+                            inputs += ({**artifact, "content": {"logline": logline}},)
+                            invocation_input_ids += (UUID(artifact["artifact_version_id"]),)
             fingerprint = canonical_sha256(
                 {
                     "workflow_run_id": str(task.workflow_run_id),
@@ -959,7 +970,7 @@ def _materialize_output(
     try:
         return StoryBlueprint(
             creative_brief=brief,
-            logline=premise.logline,
+            logline=_integration_logline(execution.inputs, premise),
             thematic_thesis=premise.thematic_thesis,
             world_summary=output.world_summary,
             characters=tuple(
@@ -1114,7 +1125,7 @@ def _validate_output(
                 "Story Blueprint changed the authoritative Creative Brief"
             )
         if (
-            output.logline != premise.logline
+            output.logline != _integration_logline(execution.inputs, premise)
             or output.thematic_thesis != premise.thematic_thesis
             or output.central_conflict != premise.central_conflict
             or output.story_arc != premise.story_arc
@@ -1161,6 +1172,13 @@ def _validate_output(
             raise _SpecialistContractError(
                 "Blueprint critique target does not match its exact input"
             )
+
+
+def _integration_logline(inputs: tuple[dict[str, Any], ...], premise: Premise) -> str:
+    for item in inputs:
+        if item["artifact_kind"] == ArtifactKind.STORY_BLUEPRINT.value:
+            return str(item["content"]["logline"])
+    return premise.logline
 
 
 def _single_input(

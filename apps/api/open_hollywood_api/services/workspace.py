@@ -42,6 +42,7 @@ from open_hollywood_api.persistence.models import (
     langgraph_writes,
     project_deletion_requests,
 )
+from open_hollywood_api.services.blueprint_review import current_review, edit_event
 from open_hollywood_api.services.run_controls import run_usage
 from open_hollywood_api.story_intake import STORY_REFERENCE, StoryAttachment
 
@@ -99,6 +100,7 @@ class WorkflowRunRecord:
     pause_reason: str | None
     current_node: str | None
     active_interrupt_id: str | None
+    review_blueprint_version_id: UUID | None
     started_at: datetime | None
     completed_at: datetime | None
     updated_at: datetime
@@ -171,6 +173,7 @@ class ArtifactVersionDetailRecord:
     content: dict[str, Any]
     content_sha256: str
     evaluations: tuple[EvaluationRecord, ...]
+    previous_logline: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -474,11 +477,21 @@ class WorkspaceStore:
             )
             if version is None:
                 raise WorkspaceArtifactVersionNotFoundError(str(artifact_version_id))
+            previous_logline = None
+            if (
+                version.artifact.artifact_type == "story_blueprint"
+                and version.parent_version_id
+                and version.created_by_invocation_id is None
+                and edit_event(session, version.id)
+                and version.parent_version is not None
+            ):
+                previous_logline = version.parent_version.content.get("logline")
             return ArtifactVersionDetailRecord(
                 artifact=_artifact_record(version.artifact),
                 selected_version=_version_summary(version),
                 content=dict(version.content),
                 content_sha256=version.content_sha256,
+                previous_logline=previous_logline,
                 evaluations=tuple(
                     _evaluation_record(evaluation)
                     for evaluation in sorted(
@@ -554,6 +567,11 @@ def _conversation_record(conversation: Conversation) -> ConversationRecord:
 
 
 def _workflow_run_record(workflow_run: WorkflowRun) -> WorkflowRunRecord:
+    review = (
+        current_review(workflow_run.events)
+        if workflow_run.pause_reason is RunPauseReason.HUMAN_APPROVAL
+        else None
+    )
     return WorkflowRunRecord(
         id=workflow_run.id,
         parent_workflow_run_id=workflow_run.parent_workflow_run_id,
@@ -564,11 +582,8 @@ def _workflow_run_record(workflow_run: WorkflowRun) -> WorkflowRunRecord:
             workflow_run.pause_reason.value if workflow_run.pause_reason is not None else None
         ),
         current_node=workflow_run.current_node,
-        active_interrupt_id=(
-            _active_interrupt_id(workflow_run.events)
-            if workflow_run.pause_reason is RunPauseReason.HUMAN_APPROVAL
-            else None
-        ),
+        active_interrupt_id=review.interrupt_id if review else None,
+        review_blueprint_version_id=review.version_id if review else None,
         started_at=_as_utc(workflow_run.started_at),
         completed_at=_as_utc(workflow_run.completed_at),
         updated_at=_as_utc(workflow_run.updated_at),
@@ -631,15 +646,6 @@ def _retryable_nodes(workflow_run: WorkflowRun) -> tuple[str, ...]:
     ):
         return (current_node,)
     return ()
-
-
-def _active_interrupt_id(events: list[WorkflowEvent]) -> str | None:
-    for event in reversed(events):
-        if event.event_type != "workflow.awaiting_approval":
-            continue
-        interrupt_id = event.payload.get("interrupt_id")
-        return interrupt_id if isinstance(interrupt_id, str) else None
-    return None
 
 
 def _artifact_record(artifact: Artifact) -> ArtifactRecord:

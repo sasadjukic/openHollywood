@@ -4,10 +4,12 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from open_hollywood_engine.secrets import SecretLeakError
 
 from open_hollywood_api.blueprint_models import (
     BlueprintDecisionRequest,
     BlueprintDecisionResponse,
+    BlueprintLoglineEdit,
 )
 from open_hollywood_api.dependencies import get_blueprint_workflow_service
 from open_hollywood_api.services.blueprint_workflow import (
@@ -16,7 +18,7 @@ from open_hollywood_api.services.blueprint_workflow import (
 )
 
 router = APIRouter(
-    prefix="/workflow-runs/{workflow_run_id}/decisions",
+    prefix="/workflow-runs/{workflow_run_id}",
     tags=["blueprint-decisions"],
 )
 BlueprintServiceDependency = Annotated[
@@ -26,7 +28,7 @@ BlueprintServiceDependency = Annotated[
 
 
 @router.post(
-    "",
+    "/decisions",
     operation_id="submitBlueprintDecision",
     response_model=BlueprintDecisionResponse,
     responses={
@@ -55,3 +57,19 @@ async def submit_blueprint_decision(
             detail=str(error),
         ) from error
     return BlueprintDecisionResponse.from_domain(result)
+
+
+@router.put("/blueprint/logline", operation_id="saveBlueprintLogline", response_model=UUID)
+def save_blueprint_logline(
+    workflow_run_id: UUID, request: BlueprintLoglineEdit, service: BlueprintServiceDependency
+) -> UUID:
+    """Save a local human revision and return its immutable version ID."""
+    try:
+        return service.edit_logline(
+            workflow_run_id, request.interrupt_id, request.parent_version_id, request.logline
+        )
+    except BlueprintWorkflowRunError as error:
+        code = 404 if str(error).startswith("unknown workflow run") else 409
+        raise HTTPException(code, detail=str(error)) from error
+    except SecretLeakError as error:
+        raise HTTPException(422, detail="The logline contains credential material.") from error

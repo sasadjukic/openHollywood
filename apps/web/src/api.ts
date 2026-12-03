@@ -15,6 +15,7 @@ import {
   listProjectExports,
   listProjects,
   listWorkflowRunEvents,
+  saveBlueprintLogline,
   submitBlueprintDecision,
   type ArtifactVersionDetail,
   type ArtifactProvenance,
@@ -215,6 +216,23 @@ export interface SubmitDecisionInput {
   instruction?: string;
   interruptId: string;
   workflowRunId: string;
+}
+
+export async function saveLogline(input: {
+  workflowRunId: string;
+  interruptId: string;
+  parentVersionId: string;
+  logline: string;
+}) {
+  const result = await saveBlueprintLogline({
+    path: { workflow_run_id: input.workflowRunId },
+    body: {
+      interrupt_id: input.interruptId,
+      parent_version_id: input.parentVersionId,
+      logline: input.logline,
+    },
+  });
+  return requireData(result, "The logline could not be saved.");
 }
 
 export async function submitDecision(

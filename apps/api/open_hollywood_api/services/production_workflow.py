@@ -71,6 +71,7 @@ from open_hollywood_api.persistence.models import (
     WorkflowRun,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.blueprint_review import matches_approved_lineage
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -425,11 +426,9 @@ class SceneProductionService:
                 raise SceneProductionWorkflowRunError(
                     "scene production requires an approved Blueprint artifact"
                 )
-            invocation = blueprint_version.created_by_invocation
             if (
-                invocation is None
-                or invocation.workflow_run_id != blueprint_run_id
-                or approved_blueprint.kind is not ArtifactKind.STORY_BLUEPRINT
+                approved_blueprint.kind is not ArtifactKind.STORY_BLUEPRINT
+                or not matches_approved_lineage(session, blueprint_run, blueprint_version)
             ):
                 raise SceneProductionWorkflowRunError(
                     "approved Blueprint lineage does not match its workflow run"

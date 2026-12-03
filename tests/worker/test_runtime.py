@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from open_hollywood_api.app import create_app
 from open_hollywood_api.persistence.database import create_session_factory
 from open_hollywood_api.persistence.models import (
     AgentInvocation,
@@ -32,7 +33,10 @@ from open_hollywood_api.services.model_profiles import (
 from open_hollywood_api.services.production_model_executor import (
     ProfileRoutedProductionExecutor,
 )
-from open_hollywood_api.services.production_workflow import SceneProductionService
+from open_hollywood_api.services.production_workflow import (
+    SceneProductionService,
+    SceneProductionWorkflowRunError,
+)
 from open_hollywood_api.services.workflow_commands import QueuedWorkflowCommandService
 from open_hollywood_api.services.workspace import WorkspaceStore
 from open_hollywood_api.story_intake import StoryAttachment
@@ -73,12 +77,17 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
-@pytest.mark.parametrize("file_only", [False, True])
+@pytest.mark.parametrize(
+    "scenario", ["premise", "attachment", "composer_after_edit", "evaluation_retry"]
+)
 async def test_worker_claims_browser_story_and_completes_production(
     migrated_database_path: Path,
     database_engine: Engine,
-    file_only: bool,
+    scenario: str,
 ) -> None:
+    file_only = scenario == "attachment"
+    edit_logline = scenario != "premise"
+    retry_node = "evaluation" if scenario == "evaluation_retry" else "integration"
     session_factory = create_session_factory(database_engine)
     premise = "A courier pigeon discovers that the city's drones are exchanging secrets."
     attachment = None
@@ -184,7 +193,7 @@ async def test_worker_claims_browser_story_and_completes_production(
                 RunControlCommand(
                     id=uuid4(),
                     action=RunControlAction.RETRY_FROM_NODE,
-                    target_node="integration",
+                    target_node=retry_node,
                 ),
             )
             assert retry.command_status is RunControlStatus.PENDING
@@ -193,18 +202,48 @@ async def test_worker_claims_browser_story_and_completes_production(
             await _wait_for(
                 lambda: _run_status(session_factory, active_blueprint_run_id) is RunStatus.PAUSED
             )
-            assert (
-                sum(
-                    request.invocation.specialist_role == "blueprint_integrator"
-                    for request in gateway.requests
-                )
-                == initial_integrations + 1
-            )
+            assert sum(
+                request.invocation.specialist_role == "blueprint_integrator"
+                for request in gateway.requests
+            ) == initial_integrations + int(retry_node == "integration")
             retry_payload = json.loads(gateway.requests[-1].messages[-1].content)
             assert retry_payload["frozen_user_premise"] == premise
             assert retry_payload["frozen_benchmark_constraints"] == constraints
             blueprint = await blueprint_service.inspect(active_blueprint_run_id)
             assert blueprint.awaiting_approval is True
+            assert blueprint.interrupt_id is not None
+            if edit_logline:
+                original = next(
+                    ref for ref in blueprint.artifacts if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                )
+                request_count = len(gateway.requests)
+                edited_id = await _edit_review_logline(
+                    blueprint_service,
+                    session_factory,
+                    created.project_id,
+                    active_blueprint_run_id,
+                    blueprint.interrupt_id,
+                    original.version_id,
+                )
+                blueprint = await blueprint_service.inspect(active_blueprint_run_id)
+                assert blueprint.interrupt_id == str(edited_id)
+                assert len(gateway.requests) == request_count
+                if scenario == "composer_after_edit":
+                    blueprint = await blueprint_service.resume(
+                        active_blueprint_run_id,
+                        BlueprintHumanDecision(
+                            id=uuid4(),
+                            interrupt_id=str(edited_id),
+                            action=BlueprintDecisionAction.REVISE,
+                            instruction="Clarify the setting while keeping the logline.",
+                        ),
+                    )
+                    assert edited_id in gateway.requests[-2].invocation.input_artifact_version_ids
+                    edited_id = next(
+                        ref.version_id
+                        for ref in blueprint.artifacts
+                        if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                    )
             assert blueprint.interrupt_id is not None
             await blueprint_service.resume(
                 active_blueprint_run_id,
@@ -220,6 +259,9 @@ async def test_worker_claims_browser_story_and_completes_production(
                     is RunStatus.SUCCEEDED
                 )
             )
+            if edit_logline:
+                with pytest.raises(SceneProductionWorkflowRunError, match="lineage"):
+                    await production_service.prepare(active_blueprint_run_id, original)
         finally:
             await worker.stop()
 
@@ -244,6 +286,15 @@ async def test_worker_claims_browser_story_and_completes_production(
         )
         assert production_run is not None
         assert production_run.status is RunStatus.SUCCEEDED
+        if edit_logline:
+            assert production_run.input_state["approved_blueprint_version_id"] == str(edited_id)
+            assert any(
+                request.invocation.specialist_role == "scene_writer"
+                and edited_id in request.invocation.input_artifact_version_ids
+                and "A courier pigeon must choose whose secret to carry."
+                in request.messages[-1].content
+                for request in gateway.requests[request_count:]
+            )
         invocation_count = session.scalar(select(func.count(AgentInvocation.id)))
         scene_count = session.scalar(
             select(func.count(Artifact.id)).where(
@@ -252,6 +303,67 @@ async def test_worker_claims_browser_story_and_completes_production(
         )
         assert invocation_count is not None and invocation_count > 0
         assert scene_count is not None and scene_count >= 3
+
+
+async def _edit_review_logline(
+    service: BlueprintWorkflowService,
+    sessions: sessionmaker[Session],
+    project_id: UUID,
+    run_id: UUID,
+    interrupt_id: str,
+    parent_id: UUID,
+) -> UUID:
+    workspace = WorkspaceStore(sessions)
+    parent = workspace.get_artifact_version(parent_id)
+    app = create_app(blueprint_workflow_service=service, workspace_store=workspace)
+    path = f"/api/v1/workflow-runs/{run_id}"
+    body = {
+        "interrupt_id": interrupt_id,
+        "parent_version_id": str(parent_id),
+        "logline": "A courier pigeon learns a secret.",
+    }
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        first, duplicate = await asyncio.gather(
+            client.put(f"{path}/blueprint/logline", json=body),
+            client.put(f"{path}/blueprint/logline", json=body),
+        )
+        assert first.status_code == duplicate.status_code == 200
+        assert first.json() == duplicate.json()
+        stale = await client.put(f"{path}/blueprint/logline", json={**body, "logline": "Old tab."})
+        assert stale.status_code == 409
+        old_approval = await client.post(
+            f"{path}/decisions",
+            json={
+                "action": "approve",
+                "decision_id": str(uuid4()),
+                "interrupt_id": interrupt_id,
+            },
+        )
+        assert old_approval.status_code == 409
+        edit = (await client.get(f"/api/v1/artifact-versions/{first.json()}")).json()
+        assert edit["content"] == {**parent.content, "logline": body["logline"]}
+        assert edit["previous_logline"] == parent.content["logline"]
+        assert edit["selected_version"]["parent_version_id"] == str(parent_id)
+        assert edit["selected_version"]["model_identifier"] is None
+        assert workspace.get_artifact_version(parent_id).content == parent.content
+        reloaded = (await client.get(f"/api/v1/projects/{project_id}/workspace")).json()
+        run = next(r for r in reloaded["workflow_runs"] if r["id"] == str(run_id))
+        assert run["review_blueprint_version_id"] == first.json()
+        assert run["active_interrupt_id"] == first.json()
+        assert run["status"] == "paused"
+        second = await client.put(
+            f"{path}/blueprint/logline",
+            json={
+                "interrupt_id": run["active_interrupt_id"],
+                "parent_version_id": first.json(),
+                "logline": "A courier pigeon must choose whose secret to carry.",
+            },
+        )
+        assert second.status_code == 200
+        assert (
+            workspace.get_artifact_version(UUID(second.json())).previous_logline == body["logline"]
+        )
+        return UUID(second.json())
 
 
 @pytest.mark.parametrize("operator_stop", [False, True])

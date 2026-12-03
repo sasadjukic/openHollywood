@@ -256,22 +256,26 @@ class BlueprintDecisionResume:
 
     decision_id: UUID
     action: BlueprintDecisionAction
+    reviewed_blueprint_version_id: UUID | None = None
 
     @classmethod
     def from_payload(cls, payload: Any) -> BlueprintDecisionResume:
         """Validate the coordination-only value returned by an interrupt."""
         if not isinstance(payload, dict):
             raise BlueprintStateError("human decision payload must be an object")
-        if set(payload) != {"decision_id", "action"}:
-            raise BlueprintStateError(
-                "human decision payload must contain only decision_id and action"
-            )
+        if set(payload) - {"reviewed_blueprint_version_id"} != {"decision_id", "action"}:
+            raise BlueprintStateError("human decision payload contains invalid coordination fields")
         try:
             decision_id = UUID(payload["decision_id"])
             action = BlueprintDecisionAction(payload["action"])
+            edited_id = (
+                UUID(payload["reviewed_blueprint_version_id"])
+                if "reviewed_blueprint_version_id" in payload
+                else None
+            )
         except (KeyError, TypeError, ValueError) as exc:
             raise BlueprintStateError("human decision payload is invalid") from exc
-        return cls(decision_id=decision_id, action=action)
+        return cls(decision_id=decision_id, action=action, reviewed_blueprint_version_id=edited_id)
 
 
 class BlueprintNodeExecutor(Protocol):

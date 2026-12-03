@@ -16,6 +16,15 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from open_hollywood_api.services.blueprint_workflow import BlueprintWorkflowExecution
 
 
+class BlueprintLoglineEdit(BaseModel):
+    """Replace the logline of the exact blueprint open for human review."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+    interrupt_id: str = Field(min_length=1, max_length=200)
+    parent_version_id: UUID
+    logline: str = Field(min_length=1, max_length=10_000)
+
+
 class BlueprintDecisionRequest(BaseModel):
     """One idempotent command resolving the active blueprint interrupt."""
 

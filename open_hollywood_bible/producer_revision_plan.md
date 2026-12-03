@@ -1,0 +1,61 @@
+# Producer-directed revisions for short fiction
+
+**Proposed sequence · 2026-12-02.** Begin with a change a producer can try in minutes. Build up to the point where they can read a fifth draft, recognize the direction they gave on the second, and return to the first whenever they choose. Implementation status belongs in the [project tracker](step_by_step_implementation.md).
+
+The normal path still has one required human decision, Story Blueprint approval. After production, the producer can finish with the delivered story, **Request a rewrite** under the approved blueprint, or **Revisit blueprint** to change the story's direction. Both actions start from the version on screen. The product contract already describes final review and the effect of changing an approved blueprint. [Product contract](product_contract_and_benchmarks.md) · [Artifact review design](ui_ux.md)
+
+## 1. Edit one blueprint field and take it through production
+
+Start with the logline at the existing approval checkpoint. Click the text in the right panel, edit, and choose **Save** or **Cancel**. Saving creates an immutable, human-authored successor locally with zero model calls. Show the previous wording and keep the composer available. Approval applies to the saved version.
+
+The production handoff recognizes a recorded human edit, validates its parentage, and binds the approved version to the production run. Repeating a save returns the same version. An outdated tab receives a conflict when it tries to save different wording or approve its old version. [Production handoff](../apps/api/open_hollywood_api/services/production_workflow.py) · [Logline editing decision](../docs/adr/0068-producer-logline-edits.md)
+
+**Manual trial.** Replace the logline with a sentence you already have in mind. Cancel once, save once, reload, then approve. Can you tell what you authored and which version went into production? Engineering checks the recorded inputs and model-call count.
+
+## 2. Edit the planning artifacts you actually review
+
+Extend the same interaction to character, world, and scene-plan content. Make it work from the artifact selected in the lower-left list as well as from its section in the blueprint. A change made in either place must appear in the assembled blueprint the producer approves. Prior versions stay available in history. Preserve internal references and show any broken references with the affected field. When a change calls another creative choice into question, let the producer resolve it directly or give the agents a note.
+
+**Manual trial.** Change one character's motivation from their dossier, then read the blueprint and the scene that relies on it. Use the composer for a second change where you know the desired effect but haven't found the wording. Report where either interaction made you repeat yourself.
+
+## 3. Commission Draft 2 and compare it with Draft 1
+
+Add **Request a rewrite** to a completed story. The producer selects the source draft, gives a whole-story or scene-specific note, and can name something to preserve. Run a bounded rewrite using the source prose, approved blueprint, relevant story bible, and notes. Start with one conservative route that checks all downstream continuity affected by the change. Give each request its own budget, cancellation and restart behavior.
+
+Deliver a separate candidate with a readable comparison. Let the producer keep it as the current draft, keep the earlier draft, or start another pass from either. Record the exact blueprint and ordered scene versions for each draft. Reading and exporting Draft 1 after Draft 2 must still produce Draft 1. The current export service selects the latest approved scene versions in the project, so draft selection must reach the renderer. Exercise duplicate requests, interrupted runs and projects completed before this feature. [Export assembly](../apps/api/open_hollywood_api/services/exports.py)
+
+**Manual trial.** Use a real note you had after reading *Innocence*. Read Draft 2 as a story before opening the diff. Which draft would you keep, where did the note land, and which passage would you want back? A preference for Draft 1 is a useful result.
+
+## 4. Give a passage note or supply the words yourself
+
+Let the producer select text in the right panel and attach a note, make an exact replacement, or provide example wording for a rewrite. Label the two uses of supplied prose **Keep my wording** and **Use this as an example**. Bind selections to an exact draft, scene and passage so repeated phrases and later edits cannot move a note silently.
+
+Save a direct correction locally with human authorship and no model call. Make it readable in its own draft version. If the producer commissions a rewrite, carry protected wording forward and show changes outside the selected passage in the comparison. A change to a story fact must identify the continuity work it needs before the revised draft becomes current. The existing correction proposal and writer experiments provide cases where a small request changed a neighboring passage. [Precise human corrections, step 11](../docs/story_quality/story-quality-implementation-guide-2026-10-05.md#step-11-support-precise-human-corrections) · [Writer edit scope](../issues/006-writer-edit-scope.md)
+
+**Manual trial.** Replace one line of dialogue exactly and give a second line as a voice example. Read both in the next rewrite. Check whether the first survived verbatim, the second helped the writer find the voice, and the surrounding scene still reads well.
+
+## 5. Return to pre-production from a finished draft
+
+Add **Revisit blueprint** beside **Request a rewrite**. Open a working copy of the blueprint that produced the selected draft, linked to both. Let the producer edit it or request model changes through the familiar checkpoint. Show the proposed production scope and why. Approval starts a new production run on this branch. The producer can leave the working copy and return to the completed story at any time.
+
+Start with a safe option to redraft the full story when the implications are broad. Carry the source draft and the producer's keep notes into the new assignment. Build the branch's story bible against the new blueprint and accepted scenes. Scope draft selection, approvals and exports to the branch so exploring a different ending cannot displace the original.
+
+**Manual trial.** Revisit *Innocence* from the draft that gave you the idea. Make the structural change you wanted, review the proposed scope, and approve it. Compare the two versions at the earliest scene where the new direction should be felt and again at the ending.
+
+## 6. Carry creative direction across later rewrites
+
+Give each story a short, inspectable record of the producer's direction. Let them keep a note for later drafts, attach an accepted or rejected example and its reason, limit it to a scene or branch, and amend or retire it. Carry the relevant active entries into each writer assignment within its context budget. New explicit direction takes precedence. Choosing a draft alone does not establish which of its qualities the producer liked. Pin the exact direction used for each run so switching models or reopening an older draft preserves its history. [Preference design, step 12](../docs/story_quality/story-quality-implementation-guide-2026-10-05.md#step-12-remember-preferences-deliberately)
+
+**Manual trial.** On Draft 2, record something you want the writer to keep doing. On a later pass, give an exception for one scene. By Draft 4 or 5, can you recognize the preference in a new passage and the exception where you asked for it? Check a different project for accidental carryover.
+
+## 7. Reuse unaffected work and measure the result
+
+Refine the scope preview using feedback from the earlier trials. For each scene, explain whether its existing prose can carry forward, it needs a continuity check, or it needs rewriting. Account for who knows what, motivation, and setup and payoff across scenes. Let the producer widen the assignment. Rebuild or recheck the affected story-bible history before publishing the new draft, and retain a full-redraft option when the consequences are uncertain.
+
+**Manual trial.** Use *Between Floors* for two contrasting requests. Tighten a late exchange, then separately change which passenger first understands the voice. Compare the predicted scope with what actually changed, the calls and cost for each, and whether the consequences read convincingly. Reuse earns its place when it saves work and the resulting story still holds together. [Between Floors reading copy and run record](../docs/benchmark_reports/terra-linear-trio-2026-12-01.md)
+
+## How manual feedback changes the plan
+
+After each slice, engineering supplies a runnable path and records the source and result versions, checks performed, and model usage where applicable. The producer can respond in ordinary language. One sentence about an awkward interaction or a passage worth keeping is enough. Add observations beneath the relevant step with the date, draft, and resulting decision. Use that feedback to adjust the current slice or reorder the next one. Mention ties, regressions and abandoned experiments alongside improvements.
+
+Each implementation slice includes the necessary SQLite migrations, generated API contract updates and applicable repository checks. Verify normal autonomous drafting alongside the new path. Update the authoritative tracker with evidence as slices land. For literary comparisons, gather the producer's reading first and show mechanical evidence afterward.

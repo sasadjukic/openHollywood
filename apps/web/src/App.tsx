@@ -27,6 +27,7 @@ import {
   fetchWorkflowEvents,
   projectExportUrl,
   removeStoryProject,
+  saveLogline,
   saveModelProfile,
   selectModelProfile,
   startStoryProject,
@@ -53,6 +54,11 @@ export function App() {
     null,
   );
   const [instruction, setInstruction] = useState("");
+  const [loglineDraft, setLoglineDraft] = useState<{
+    versionId: string;
+    interruptId: string;
+    text: string;
+  } | null>(null);
   const [premise, setPremise] = useState("");
   const [attachment, setAttachment] = useState<StoryAttachment | null>(null);
   const [storyTitle, setStoryTitle] = useState("");
@@ -174,7 +180,14 @@ export function App() {
       }
       return fetchProjectExports(selectedProjectId);
     },
-    queryKey: ["project-exports", selectedProjectId],
+    queryKey: [
+      "project-exports",
+      selectedProjectId,
+      workspaceLatestRun?.workflow_name === "scene_production" &&
+      workspaceLatestRun.status === "succeeded"
+        ? workspaceLatestRun.id
+        : null,
+    ],
     refetchInterval: (query) => {
       if (
         !query.state.data ||
@@ -225,16 +238,57 @@ export function App() {
     artifacts[0] ??
     null;
   const selectedArtifactId = selectedArtifact?.id ?? null;
+  const reviewVersionId = activeRun?.review_blueprint_version_id;
+  const reviewToken = activeRun?.active_interrupt_id;
+  const reviewArtifact = workspace?.artifacts.find(
+    (artifact) =>
+      artifact.artifact_type === "story_blueprint" &&
+      artifact.versions.some((v) => v.id === reviewVersionId),
+  );
+  const reviewVersion = reviewArtifact?.versions.find(
+    (v) => v.id === reviewVersionId,
+  );
   const selectedVersion =
     selectedArtifact?.versions.find(
       (version) => version.id === requestedVersionId,
     ) ??
+    (selectedArtifactId === reviewArtifact?.id ? reviewVersion : undefined) ??
     selectedArtifact?.versions.find(
       (version) => version.id === selectedArtifact.active_version_id,
     ) ??
     selectedArtifact?.versions[0] ??
     null;
   const selectedVersionId = selectedVersion?.id ?? null;
+  const canEditLogline =
+    !readOnlyWorkspace &&
+    !!activeRun?.active_interrupt_id &&
+    activeRun.status === "paused" &&
+    selectedVersionId === reviewVersionId &&
+    selectedArtifact?.id === reviewArtifact?.id;
+  const editingLogline =
+    !!loglineDraft &&
+    loglineDraft.versionId === selectedVersionId &&
+    loglineDraft.interruptId === activeRun?.active_interrupt_id;
+
+  const loglineMutation = useMutation({
+    mutationFn: (
+      input: Parameters<typeof saveLogline>[0] & { projectId: string },
+    ) => saveLogline(input),
+    onSuccess: async (_id, input) => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["workspace", input.projectId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["workflow-events", input.workflowRunId],
+        }),
+      ]);
+      setRequestedVersionId((id) => (id === input.parentVersionId ? null : id));
+      setLoglineDraft((draft) =>
+        draft?.interruptId === input.interruptId ? null : draft,
+      );
+    },
+  });
 
   const artifactDetailQuery = useQuery({
     enabled: selectedVersionId !== null,
@@ -732,11 +786,24 @@ export function App() {
                     }
                     instruction={instruction}
                     isPending={decisionMutation.isPending}
+                    blocked={
+                      (!!loglineDraft &&
+                        loglineDraft.interruptId === reviewToken) ||
+                      loglineMutation.isPending ||
+                      (!!reviewVersion &&
+                        selectedArtifactId === reviewArtifact?.id &&
+                        selectedVersionId !== reviewVersion.id)
+                    }
+                    versionNumber={reviewVersion?.version_number}
                     onChange={setInstruction}
                     onDecision={(action) => {
                       decisionMutation.mutate(action);
                     }}
                     onReview={() => {
+                      if (reviewArtifact && reviewVersion) {
+                        setRequestedArtifactId(reviewArtifact.id);
+                        setRequestedVersionId(reviewVersion.id);
+                      }
                       setInspectorOpen(true);
                     }}
                   />
@@ -746,6 +813,45 @@ export function App() {
         </main>
 
         <ArtifactInspector
+          loglineEditor={
+            canEditLogline &&
+            reviewToken &&
+            selectedVersionId &&
+            selectedProjectId
+              ? {
+                  value: editingLogline ? loglineDraft.text : null,
+                  busy: loglineMutation.isPending || decisionMutation.isPending,
+                  error:
+                    loglineMutation.variables?.interruptId ===
+                      activeRun.active_interrupt_id &&
+                    loglineMutation.error instanceof Error
+                      ? loglineMutation.error.message
+                      : null,
+                  onChange: (value) => {
+                    loglineMutation.reset();
+                    setLoglineDraft(
+                      value === null
+                        ? null
+                        : {
+                            versionId: selectedVersionId,
+                            interruptId: reviewToken,
+                            text: value,
+                          },
+                    );
+                  },
+                  onSave: () => {
+                    if (editingLogline)
+                      loglineMutation.mutate({
+                        projectId: selectedProjectId,
+                        workflowRunId: activeRun.id,
+                        interruptId: loglineDraft.interruptId,
+                        parentVersionId: loglineDraft.versionId,
+                        logline: loglineDraft.text,
+                      });
+                  },
+                }
+              : undefined
+          }
           assessmentView={workspace?.saved_assessment_view}
           projectId={selectedProjectId}
           artifact={selectedArtifact}
@@ -1179,6 +1285,8 @@ function numericValue(
 }
 
 function DecisionComposer({
+  blocked,
+  versionNumber,
   error,
   instruction,
   isPending,
@@ -1186,6 +1294,8 @@ function DecisionComposer({
   onDecision,
   onReview,
 }: {
+  blocked: boolean;
+  versionNumber?: number;
   error: string | null;
   instruction: string;
   isPending: boolean;
@@ -1203,7 +1313,9 @@ function DecisionComposer({
         <div>
           <p className="eyebrow">Human checkpoint</p>
           <h2 id="decision-heading">
-            The Story Blueprint needs your decision.
+            {versionNumber
+              ? `Review Story Blueprint v${String(versionNumber)}.`
+              : "The Story Blueprint needs your decision."}
           </h2>
         </div>
         <button className="text-button" type="button" onClick={onReview}>
@@ -1225,7 +1337,7 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending}
+          disabled={!hasInstruction || isPending || blocked}
           onClick={() => {
             onDecision("revise");
           }}
@@ -1235,7 +1347,7 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending}
+          disabled={!hasInstruction || isPending || blocked}
           onClick={() => {
             onDecision("reject");
           }}
@@ -1245,7 +1357,7 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending}
+          disabled={!hasInstruction || isPending || blocked}
           onClick={() => {
             onDecision("fork");
           }}
@@ -1255,7 +1367,7 @@ function DecisionComposer({
         <button
           className="primary-action"
           type="button"
-          disabled={isPending}
+          disabled={isPending || blocked}
           onClick={() => {
             onDecision("approve");
           }}

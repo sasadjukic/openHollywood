@@ -17,6 +17,7 @@ import { Q013Assessment } from "./SavedAssessment";
 import type { ReviewPanelProps } from "./artifactSelection";
 
 interface ArtifactInspectorProps {
+  loglineEditor?: LoglineEditor;
   artifact: WorkspaceArtifact | null;
   detail: ArtifactVersionDetail | undefined;
   isLoading: boolean;
@@ -29,6 +30,14 @@ interface ArtifactInspectorProps {
   assessmentView?: ProjectWorkspace["saved_assessment_view"];
 }
 
+interface LoglineEditor {
+  value: string | null;
+  busy: boolean;
+  error: string | null;
+  onChange: (value: string | null) => void;
+  onSave: () => void;
+}
+
 export function ArtifactInspector(props: ArtifactInspectorProps) {
   return (
     <SelectedArtifactInspector
@@ -39,6 +48,7 @@ export function ArtifactInspector(props: ArtifactInspectorProps) {
 }
 
 function SelectedArtifactInspector({
+  loglineEditor,
   artifact,
   detail,
   isLoading,
@@ -155,6 +165,8 @@ function SelectedArtifactInspector({
               <>
                 {!showAssessment && (
                   <ArtifactContent
+                    loglineEditor={loglineEditor}
+                    previousLogline={boundDetail.previous_logline}
                     artifactType={artifact.artifact_type}
                     content={boundDetail.content}
                   />
@@ -190,14 +202,24 @@ function ArtifactSkeleton() {
 }
 
 function ArtifactContent({
+  loglineEditor,
+  previousLogline,
   artifactType,
   content,
 }: {
+  loglineEditor?: LoglineEditor;
+  previousLogline?: string | null;
   artifactType: string;
   content: Record<string, unknown>;
 }) {
   if (artifactType === "story_blueprint") {
-    return <BlueprintContent content={content} />;
+    return (
+      <BlueprintContent
+        content={content}
+        editor={loglineEditor}
+        previousLogline={previousLogline}
+      />
+    );
   }
 
   return (
@@ -209,7 +231,16 @@ function ArtifactContent({
   );
 }
 
-function BlueprintContent({ content }: { content: Record<string, unknown> }) {
+function BlueprintContent({
+  content,
+  editor,
+  previousLogline,
+}: {
+  content: Record<string, unknown>;
+  editor?: LoglineEditor;
+  previousLogline?: string | null;
+}) {
+  const logline = readString(content.logline, "Untitled story direction");
   const brief = asRecord(content.creative_brief);
   const characters = asRecordArray(content.characters);
   const scenes = asRecordArray(content.scene_plans);
@@ -221,7 +252,80 @@ function BlueprintContent({ content }: { content: Record<string, unknown> }) {
     <article className="blueprint">
       <section className="blueprint-lead">
         <p className="eyebrow">Logline</p>
-        <h3>{readString(content.logline, "Untitled story direction")}</h3>
+        {editor && editor.value !== null ? (
+          <form
+            className="logline-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              editor.onSave();
+            }}
+          >
+            <textarea
+              aria-label="Edit logline"
+              autoFocus
+              rows={4}
+              maxLength={10000}
+              value={editor.value}
+              disabled={editor.busy}
+              onChange={(event) => {
+                editor.onChange(event.target.value);
+              }}
+            />
+            <div className="decision-actions">
+              <button
+                type="submit"
+                className="primary-action"
+                disabled={
+                  editor.busy ||
+                  !editor.value.trim() ||
+                  editor.value.trim() === logline
+                }
+              >
+                {editor.busy ? "Saving…" : "Save"}
+              </button>
+              <button
+                type="button"
+                className="secondary-action"
+                disabled={editor.busy}
+                onClick={() => {
+                  editor.onChange(null);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+            {editor.error && (
+              <p role="alert" className="decision-error">
+                {editor.error}
+              </p>
+            )}
+          </form>
+        ) : (
+          <h3>
+            {editor ? (
+              <button
+                type="button"
+                className="editable-logline"
+                aria-label={`Edit logline: ${logline}`}
+                disabled={editor.busy}
+                onClick={() => {
+                  editor.onChange(logline);
+                }}
+              >
+                {logline}
+                <span aria-hidden="true">Edit</span>
+              </button>
+            ) : (
+              logline
+            )}
+          </h3>
+        )}
+        {previousLogline && (
+          <details className="logline-history">
+            <summary>Your logline edit · Previous wording</summary>
+            <p>{previousLogline}</p>
+          </details>
+        )}
         <div className="chip-row">
           {asStringArray(brief.genres).map((genre) => (
             <span key={genre}>{genre}</span>
@@ -406,11 +510,19 @@ function VersionContext({ detail }: { detail: ArtifactVersionDetail }) {
       <dl className="provenance-grid">
         <div>
           <dt>Created by</dt>
-          <dd>{humanize(version.specialist_role ?? "workflow")}</dd>
+          <dd>
+            {detail.previous_logline
+              ? "You"
+              : humanize(version.specialist_role ?? "workflow")}
+          </dd>
         </div>
         <div>
           <dt>Model</dt>
-          <dd>{version.model_identifier ?? "Deterministic step"}</dd>
+          <dd>
+            {detail.previous_logline
+              ? "No model call"
+              : (version.model_identifier ?? "Deterministic step")}
+          </dd>
         </div>
         <div>
           <dt>Created</dt>

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Awaitable, Callable
+from dataclasses import replace
 from typing import Annotated, Any, TypedDict
 from uuid import UUID
 
@@ -304,8 +305,16 @@ def _approval_node(
                 }
             )
         )
+        if resumed.reviewed_blueprint_version_id is not None:
+            artifacts = tuple(
+                replace(ref, version_id=resumed.reviewed_blueprint_version_id)
+                if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                else ref
+                for ref in artifacts
+            )
         await observer.node_completed(workflow_run_id, BlueprintNode.APPROVAL, artifacts)
         return {
+            "artifacts": [_artifact_to_state(ref) for ref in artifacts],
             "awaiting_approval": False,
             "completed_nodes": [BlueprintNode.APPROVAL.value],
             "human_decision_id": str(resumed.decision_id),

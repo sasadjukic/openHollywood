@@ -57,6 +57,9 @@ import type {
   ListWorkflowRunEventsData,
   ListWorkflowRunEventsErrors,
   ListWorkflowRunEventsResponses,
+  SaveBlueprintLoglineData,
+  SaveBlueprintLoglineErrors,
+  SaveBlueprintLoglineResponses,
   StreamWorkflowRunEventsData,
   StreamWorkflowRunEventsErrors,
   StreamWorkflowRunEventsResponse,
@@ -354,6 +357,31 @@ export const getProjectWorkspace = <ThrowOnError extends boolean = false>(
     GetProjectWorkspaceErrors,
     ThrowOnError
   >({ url: "/api/v1/projects/{project_id}/workspace", ...options });
+
+/**
+ * Save Blueprint Logline
+ *
+ * Save a local human revision and return its immutable version ID.
+ */
+export const saveBlueprintLogline = <ThrowOnError extends boolean = false>(
+  options: Options<SaveBlueprintLoglineData, ThrowOnError>,
+): RequestResult<
+  SaveBlueprintLoglineResponses,
+  SaveBlueprintLoglineErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SaveBlueprintLoglineResponses,
+    SaveBlueprintLoglineErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/workflow-runs/{workflow_run_id}/blueprint/logline",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
 
 /**
  * Pause, resume, stop, retry, or update a run budget

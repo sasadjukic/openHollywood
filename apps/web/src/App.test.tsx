@@ -33,6 +33,7 @@ function configureWorkspaceApi(options?: {
   controlError?: string;
   workspace?: ReturnType<typeof workspaceResponse>;
   workspaceAfterApproval?: ReturnType<typeof workspaceResponse>;
+  exportsAfterApprovalOnly?: boolean;
 }) {
   let projectDeleted = false;
   let blueprintApproved = false;
@@ -122,7 +123,10 @@ function configureWorkspaceApi(options?: {
     if (url.endsWith(`/api/v1/projects/${projectId}/exports`)) {
       return Promise.resolve(
         jsonResponse({
-          available_formats: ["markdown", "pdf", "docx"],
+          available_formats:
+            options?.exportsAfterApprovalOnly && !blueprintApproved
+              ? []
+              : ["markdown", "pdf", "docx"],
           project_id: projectId,
           source_versions: [
             {
@@ -496,6 +500,103 @@ describe("App", () => {
     });
   });
 
+  it("cancels or saves a logline and approves its exact saved version after reopening", async () => {
+    const user = userEvent.setup();
+    const workspace = workspaceResponse();
+    const run = workspace.workflow_runs[0];
+    const artifact = workspace.artifacts[0];
+    const parent = artifact?.versions[0];
+    if (!run || !artifact || !parent)
+      throw new Error("Missing blueprint review fixture.");
+    run.review_blueprint_version_id = parent.id;
+    const original = artifactDetailResponse().content.logline;
+    const replacement = "The empty stroller knows the way home.";
+    const editId = "99999999-1111-4444-8888-999999999999";
+    const baseFetch = configureWorkspaceApi({ workspace });
+    const writes: unknown[] = [];
+    client.setConfig({
+      fetch: async (input, init) => {
+        const url = requestUrl(input);
+        if (url.endsWith("/blueprint/logline") && input instanceof Request) {
+          writes.push(await input.clone().json());
+          artifact.versions.unshift({
+            ...parent,
+            id: editId,
+            parent_version_id: parent.id,
+            version_number: 3,
+          });
+          artifact.active_version_id =
+            run.review_blueprint_version_id =
+            run.active_interrupt_id =
+              editId;
+          return jsonResponse(editId);
+        }
+        if (url.endsWith(`/artifact-versions/${editId}`)) {
+          const detail = artifactDetailResponse();
+          return jsonResponse({
+            ...detail,
+            artifact,
+            selected_version: artifact.versions[0],
+            previous_logline: original,
+            content: { ...detail.content, logline: replacement },
+            evaluations: [],
+          });
+        }
+        return baseFetch(input, init);
+      },
+    });
+    const mounted = renderApp();
+    const start = () => screen.findByRole("button", { name: /^Edit logline:/ });
+    await user.click(await start());
+    expect(
+      screen.getByRole("button", { name: "Approve blueprint" }),
+    ).toBeDisabled();
+    await user.clear(screen.getByRole("textbox", { name: "Edit logline" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(writes).toEqual([]);
+    await user.click(await start());
+    const field = screen.getByRole("textbox", { name: "Edit logline" });
+    expect(field).toHaveValue(original);
+    await user.clear(field);
+    await user.type(field, replacement);
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Your logline edit · Previous wording");
+    expect(writes).toEqual([
+      {
+        interrupt_id: "interrupt-1",
+        parent_version_id: parent.id,
+        logline: replacement,
+      },
+    ]);
+    mounted.unmount();
+    renderApp();
+    expect(await start()).toHaveTextContent(replacement);
+    await user.click(screen.getByText("Your logline edit · Previous wording"));
+    expect(screen.getByText(original)).toBeVisible();
+    await user.selectOptions(screen.getByLabelText("Version"), parent.id);
+    expect(
+      screen.getByRole("button", { name: "Approve blueprint" }),
+    ).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Review artifact" }));
+    await user.click(screen.getByRole("button", { name: "Approve blueprint" }));
+    await waitFor(() => {
+      expect(
+        baseFetch.mock.calls.some(([input]) =>
+          requestUrl(input).endsWith("/decisions"),
+        ),
+      ).toBe(true);
+    });
+    const decision = baseFetch.mock.calls.find(([input]) =>
+      requestUrl(input).endsWith("/decisions"),
+    )?.[0];
+    if (!(decision instanceof Request))
+      throw new Error("Missing approval request.");
+    expect(await decision.clone().json()).toMatchObject({
+      action: "approve",
+      interrupt_id: editId,
+    });
+  });
+
   it("follows production after approval and preserves manual run selection", async () => {
     const user = userEvent.setup();
     configureWorkspaceApi({
@@ -520,6 +621,26 @@ describe("App", () => {
 
     expect(selector).toHaveValue(runId);
     expect(screen.getByText("Story Blueprint at Approval")).toBeInTheDocument();
+  });
+
+  it("refreshes the export links when production completes between workspace polls", async () => {
+    const user = userEvent.setup();
+    const completed = workspaceWithRunningProduction();
+    const production = completed.workflow_runs[0];
+    if (!production) throw new Error("Missing production fixture.");
+    production.status = "succeeded";
+    completed.project.latest_workflow_status = "succeeded";
+    configureWorkspaceApi({
+      workspaceAfterApproval: completed,
+      exportsAfterApprovalOnly: true,
+    });
+    renderApp();
+    await screen.findByText("Markdown");
+    expect(screen.queryByRole("link", { name: "Markdown" })).toBeNull();
+    await user.click(
+      await screen.findByRole("button", { name: "Approve blueprint" }),
+    );
+    expect(await screen.findByRole("link", { name: "Markdown" })).toBeVisible();
   });
 
   it("submits a durable stop command from the active run controls", async () => {

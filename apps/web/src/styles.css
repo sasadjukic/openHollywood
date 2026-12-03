@@ -1106,7 +1106,8 @@ textarea:focus-visible {
   margin: 0 auto;
 }
 
-.decision-composer textarea {
+.decision-composer textarea,
+.logline-form textarea {
   width: 100%;
   min-height: 72px;
   padding: 12px 14px;
@@ -1301,6 +1302,34 @@ textarea:focus-visible {
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.25;
+}
+
+.editable-logline {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.editable-logline span,
+.logline-history summary {
+  color: var(--blue);
+  font:
+    0.78rem system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+.editable-logline span {
+  margin-left: 0.65rem;
+  text-decoration: underline;
+}
+
+.logline-history {
+  margin-top: 12px;
+  color: var(--silver);
 }
 
 .chip-row {

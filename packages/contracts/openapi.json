@@ -188,6 +188,17 @@
             "title": "Evaluations",
             "type": "array"
           },
+          "previous_logline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Logline"
+          },
           "selected_version": {
             "$ref": "#/components/schemas/ArtifactVersionSummary"
           }
@@ -378,6 +389,32 @@
           "interrupt_id"
         ],
         "title": "BlueprintDecisionResponse",
+        "type": "object"
+      },
+      "BlueprintLoglineEdit": {
+        "additionalProperties": false,
+        "description": "Replace the logline of the exact blueprint open for human review.",
+        "properties": {
+          "interrupt_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Interrupt Id",
+            "type": "string"
+          },
+          "logline": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Logline",
+            "type": "string"
+          },
+          "parent_version_id": {
+            "format": "uuid",
+            "title": "Parent Version Id",
+            "type": "string"
+          }
+        },
+        "required": ["interrupt_id", "parent_version_id", "logline"],
+        "title": "BlueprintLoglineEdit",
         "type": "object"
       },
       "CatalogModel": {
@@ -2560,6 +2597,18 @@
             "title": "Retryable Nodes",
             "type": "array"
           },
+          "review_blueprint_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Blueprint Version Id"
+          },
           "started_at": {
             "anyOf": [
               {
@@ -3324,6 +3373,60 @@
         },
         "summary": "Load one persisted creative workspace",
         "tags": ["workspace"]
+      }
+    },
+    "/api/v1/workflow-runs/{workflow_run_id}/blueprint/logline": {
+      "put": {
+        "description": "Save a local human revision and return its immutable version ID.",
+        "operationId": "saveBlueprintLogline",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workflow Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlueprintLoglineEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Saveblueprintlogline",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Blueprint Logline",
+        "tags": ["blueprint-decisions"]
       }
     },
     "/api/v1/workflow-runs/{workflow_run_id}/controls": {

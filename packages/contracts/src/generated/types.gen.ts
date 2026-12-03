@@ -138,6 +138,10 @@ export type ArtifactVersionDetail = {
    * Evaluations
    */
   evaluations: Array<WorkspaceEvaluation>;
+  /**
+   * Previous Logline
+   */
+  previous_logline?: string | null;
   selected_version: ArtifactVersionSummary;
 };
 
@@ -239,6 +243,26 @@ export type BlueprintDecisionResponse = {
    * Workflow Run Id
    */
   workflow_run_id: string;
+};
+
+/**
+ * BlueprintLoglineEdit
+ *
+ * Replace the logline of the exact blueprint open for human review.
+ */
+export type BlueprintLoglineEdit = {
+  /**
+   * Interrupt Id
+   */
+  interrupt_id: string;
+  /**
+   * Logline
+   */
+  logline: string;
+  /**
+   * Parent Version Id
+   */
+  parent_version_id: string;
 };
 
 /**
@@ -1556,6 +1580,10 @@ export type WorkspaceRun = {
    */
   retryable_nodes: Array<string>;
   /**
+   * Review Blueprint Version Id
+   */
+  review_blueprint_version_id?: string | null;
+  /**
    * Started At
    */
   started_at: string | null;
@@ -2088,6 +2116,40 @@ export type GetProjectWorkspaceResponses = {
 
 export type GetProjectWorkspaceResponse =
   GetProjectWorkspaceResponses[keyof GetProjectWorkspaceResponses];
+
+export type SaveBlueprintLoglineData = {
+  body: BlueprintLoglineEdit;
+  path: {
+    /**
+     * Workflow Run Id
+     */
+    workflow_run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/workflow-runs/{workflow_run_id}/blueprint/logline";
+};
+
+export type SaveBlueprintLoglineErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SaveBlueprintLoglineError =
+  SaveBlueprintLoglineErrors[keyof SaveBlueprintLoglineErrors];
+
+export type SaveBlueprintLoglineResponses = {
+  /**
+   * Response Saveblueprintlogline
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type SaveBlueprintLoglineResponse =
+  SaveBlueprintLoglineResponses[keyof SaveBlueprintLoglineResponses];
 
 export type ControlWorkflowRunData = {
   body: RunControlRequest;
