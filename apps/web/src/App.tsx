@@ -36,6 +36,7 @@ import {
 import { ArtifactInspector } from "./components/ArtifactInspector";
 import { ModelSettings } from "./components/ModelSettings";
 import { Timeline } from "./components/Timeline";
+import { WorkspacePanels } from "./components/WorkspacePanels";
 import { readOnlyWorkspace } from "./workspaceMode";
 
 const serviceQueryKey = ["service-status"] as const;
@@ -471,8 +472,9 @@ export function App() {
         }}
       />
 
-      <div className="workspace-grid">
+      <WorkspacePanels>
         <nav
+          id="story-navigation"
           className={`workspace-nav ${isNavigationOpen ? "workspace-nav--open" : ""}`}
           aria-label="Story projects and artifacts"
         >
@@ -864,7 +866,7 @@ export function App() {
           onSelectVersion={setRequestedVersionId}
           selectedVersionId={selectedVersionId}
         />
-      </div>
+      </WorkspacePanels>
 
       {(isNavigationOpen || isInspectorOpen) && (
         <button

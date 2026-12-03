@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
-    "dev": "vite",
+    "dev": "vite --configLoader native",
     "format": "prettier --write . --ignore-path ../../.gitignore",
     "format:check": "prettier --check . --ignore-path ../../.gitignore",
     "lint": "eslint src",

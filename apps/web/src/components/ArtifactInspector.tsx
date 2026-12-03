@@ -84,6 +84,7 @@ function SelectedArtifactInspector({
     artifact?.artifact_type === "scene_draft";
   return (
     <aside
+      id="artifact-inspector"
       className={`artifact-inspector ${isOpen ? "artifact-inspector--open" : ""}`}
       aria-label="Artifact inspector"
     >

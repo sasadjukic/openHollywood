@@ -9,7 +9,10 @@ complete only when its deliverables exist and the relevant checks pass. Update t
 
 - [x] **Step 1 · 2026-12-03.** At blueprint approval, the producer can edit the logline, cancel, save a human-authored version with zero model calls, reload and inspect its previous wording. Approval binds production to that exact blueprint. The [worker integration tests](../tests/worker/test_runtime.py) cover duplicate saves, stale edits and approvals, successive edits, composer revision and scene-writer input. The [workspace tests](../apps/web/src/App.test.tsx) cover cancel, save, version selection, reload and approval. A Chrome trial with a disposable SQLite database and fixture gateway reached finished story exports and confirmed the writer received the edited sentence. [Decision](../docs/adr/0068-producer-logline-edits.md)
   All 3,133 Python tests and 52 frontend tests passed, along with Ruff, strict mypy, Prettier, ESLint, TypeScript and the production build.
-- [ ] **Producer's manual trial and feedback.** Follow the [step 1 trial](producer_revision_plan.md#1-edit-one-blueprint-field-and-take-it-through-production) on a story awaiting approval. Steps 2–7 remain planned.
+- [x] **Producer's manual trial · 2026-12-03.** All three checks passed on *Called Off*. Both the Edit link and the logline text opened the editor, and Cancel restored the previous wording. Save showed the new version immediately, without a refresh. After blueprint approval, the story completed production. [Step 1 trial](producer_revision_plan.md#1-edit-one-blueprint-field-and-take-it-through-production)
+- [x] **Workspace follow-up · 2026-12-03.** The producer can drag either panel divider, adjust it with the keyboard, and restore its default width. The browser remembers the layout. A [Chrome regression](../apps/web/e2e/workspace-panels.mjs) exercises resizing with a blueprint open, reloading, and opening the inspector on a phone-sized screen. The dev command now loads the Vite configuration natively. Vite reported ready in 249 ms on a local warm start.
+
+Steps 2–7 remain planned.
 
 ## Status legend
 
