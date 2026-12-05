@@ -14,7 +14,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.types import Command, Interrupt, StateSnapshot
-from open_hollywood_engine.artifacts import ArtifactKind
+from open_hollywood_engine.artifacts import ArtifactKind, StoryBlueprint
 from open_hollywood_engine.workflows import (
     BLUEPRINT_NODE_DEFINITIONS,
     BLUEPRINT_RETRYABLE_NODES,
@@ -22,6 +22,7 @@ from open_hollywood_engine.workflows import (
     STORY_BLUEPRINT_GRAPH_VERSION,
     STORY_BLUEPRINT_WORKFLOW_NAME,
     ArtifactReference,
+    BlueprintCastChange,
     BlueprintCompiledGraph,
     BlueprintDecisionAction,
     BlueprintGraphState,
@@ -68,6 +69,7 @@ from open_hollywood_api.services.blueprint_review import (
     planning_sources,
     save_review_edit,
 )
+from open_hollywood_api.services.cast_revisions import validate_cast_change
 from open_hollywood_api.services.planning_edits import BlueprintPlanningEdit, checked_source_field
 from open_hollywood_api.services.run_controls import (
     RunControlError,
@@ -938,7 +940,20 @@ class BlueprintWorkflowService:
                     raise BlueprintWorkflowRunError(
                         "the active interrupt already has a different decision"
                     )
-                if decision.target is not None:
+                if isinstance(decision.target, BlueprintCastChange):
+                    blueprint = session.get(ArtifactVersion, review.version_id)
+                    if blueprint is None:
+                        raise BlueprintWorkflowRunError("The reviewed blueprint is unavailable.")
+                    active_secret_guard().ensure_safe(
+                        decision.target.model_dump(), destination="cast revision"
+                    )
+                    try:
+                        validate_cast_change(
+                            decision.target, StoryBlueprint.model_validate(blueprint.content)
+                        )
+                    except ValueError as error:
+                        raise BlueprintWorkflowRunError(str(error)) from error
+                elif decision.target is not None:
                     blueprint = session.get(ArtifactVersion, review.version_id)
                     if blueprint is None:
                         raise BlueprintWorkflowRunError("The reviewed blueprint is unavailable.")

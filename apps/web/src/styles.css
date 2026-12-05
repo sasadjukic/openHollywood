@@ -1147,10 +1147,12 @@ textarea:focus-visible {
   margin: 0 auto 10px;
 }
 
-.field-note-target select {
+.field-note-target select,
+.field-note-target input {
   margin-inline-start: 8px;
-  font: inherit;
-  color: inherit;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
   background: var(--panel-deep);
 }
 

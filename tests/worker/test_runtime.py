@@ -26,7 +26,10 @@ from open_hollywood_api.persistence.models import (
 from open_hollywood_api.services.blueprint_model_executor import (
     ProfileRoutedBlueprintNodeExecutor,
 )
-from open_hollywood_api.services.blueprint_workflow import BlueprintWorkflowService
+from open_hollywood_api.services.blueprint_workflow import (
+    BlueprintWorkflowRunError,
+    BlueprintWorkflowService,
+)
 from open_hollywood_api.services.exports import ProjectExportStore
 from open_hollywood_api.services.model_profiles import (
     BUILTIN_PROFILE_IDS,
@@ -53,6 +56,7 @@ from open_hollywood_engine.models import (
 )
 from open_hollywood_engine.workflows import (
     SCENE_PRODUCTION_WORKFLOW_NAME,
+    BlueprintCastChange,
     BlueprintDecisionAction,
     BlueprintFieldTarget,
     BlueprintHumanDecision,
@@ -84,6 +88,40 @@ class ProducerNotesGateway(ProductionFixtureGateway):
         if role not in {"character_architect", "blueprint_integrator"}:
             return response
         payload = json.loads(request.messages[-1].content)
+        change = payload["output_invariants"].get("cast_change")
+        if change:
+            if role == "character_architect":
+                result: dict[str, Any] = {"new_relationships": []}
+                if change["operation"] == "add":
+                    result["character"] = {
+                        **self.blueprint.characters[0].model_dump(),
+                        "id": "zz_gary",
+                        "name": change["character"],
+                    }
+                    result["new_relationships"] = [
+                        {
+                            **self.blueprint.relationships[0].model_dump(),
+                            "id": "gary_rival",
+                            "source_character_id": "zz_gary",
+                            "target_character_id": self.blueprint.characters[0].id,
+                        }
+                    ]
+            else:
+                result = {"edits": []}
+                if change["operation"] == "add":
+                    result["edits"] = [
+                        {
+                            "section": section,
+                            "item_id": item,
+                            "field": "character_ids",
+                            "value": ["zz_gary"],
+                        }
+                        for section, item in (
+                            ("scene_plans", self.blueprint.scene_plans[0].id),
+                            ("beats", self.blueprint.beats[0].id),
+                        )
+                    ]
+            return replace(response, content=json.dumps(result))
         if "revise_field" in payload["output_invariants"]:
             return replace(
                 response,
@@ -121,7 +159,8 @@ def anyio_backend() -> str:
 
 
 @pytest.mark.parametrize(
-    "scenario", ["premise", "attachment", "composer_after_edit", "evaluation_retry"]
+    "scenario",
+    ["premise", "attachment", "composer_after_edit", "evaluation_retry", "cast_add", "cast_remove"],
 )
 async def test_worker_claims_browser_story_and_completes_production(
     migrated_database_path: Path,
@@ -140,7 +179,7 @@ async def test_worker_claims_browser_story_and_completes_production(
     prompt = load_benchmark_corpus(CORPUS_PATH).prompts[0]
     gateway = (
         ProducerNotesGateway(premise, prompt)
-        if scenario == "composer_after_edit"
+        if scenario in {"composer_after_edit", "cast_add", "cast_remove"}
         else ProductionFixtureGateway(premise, prompt)
     )
     profile_store = ModelProfileStore(session_factory)
@@ -336,6 +375,83 @@ async def test_worker_claims_browser_story_and_completes_production(
                         for ref in blueprint.artifacts
                         if ref.kind is ArtifactKind.STORY_BLUEPRINT
                     )
+            if scenario in {"cast_add", "cast_remove"}:
+                store = WorkspaceStore(session_factory)
+                before = store.get_artifact_version(edited_id)
+                calls = len(gateway.requests)
+                assert blueprint.interrupt_id
+                command = BlueprintHumanDecision(
+                    id=uuid4(),
+                    interrupt_id=blueprint.interrupt_id,
+                    action=BlueprintDecisionAction.REVISE,
+                    target=BlueprintCastChange(operation="add", character="Gary"),
+                    instruction="Give Gary a rivalry with the courier in scene one.",
+                )
+                with pytest.raises(BlueprintWorkflowRunError, match="already in the reviewed cast"):
+                    await blueprint_service.resume(
+                        active_blueprint_run_id,
+                        replace(
+                            command,
+                            id=uuid4(),
+                            target=BlueprintCastChange(
+                                operation="add", character=before.content["characters"][0]["name"]
+                            ),
+                        ),
+                    )
+                assert len(gateway.requests) == calls
+                blueprint = await blueprint_service.resume(active_blueprint_run_id, command)
+                assert await blueprint_service.resume(active_blueprint_run_id, command) == blueprint
+                assert blueprint.interrupt_id and blueprint.awaiting_approval
+                edited_id = next(
+                    ref.version_id
+                    for ref in blueprint.artifacts
+                    if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                )
+                added = store.get_artifact_version(edited_id)
+                assert added.content["characters"] == [
+                    *before.content["characters"],
+                    {
+                        **gateway.blueprint.characters[0].model_dump(mode="json"),
+                        "id": "zz_gary",
+                        "name": "Gary",
+                    },
+                ]
+                assert added.content["creative_brief"] == {
+                    **before.content["creative_brief"],
+                    "target_significant_character_count": len(before.content["characters"]) + 1,
+                }
+                assert "zz_gary" in added.content["scene_plans"][0]["character_ids"]
+                assert "zz_gary" in added.content["beats"][0]["character_ids"]
+                assert added.planning_sources and before.planning_sources
+                assert all(
+                    added.planning_sources[key] == value
+                    for key, value in before.planning_sources.items()
+                )
+                if scenario == "cast_remove":
+                    cast_review = blueprint
+                    blueprint = await blueprint_service.resume(
+                        active_blueprint_run_id,
+                        replace(
+                            command,
+                            id=uuid4(),
+                            interrupt_id=blueprint.interrupt_id,
+                            target=BlueprintCastChange(operation="remove", character="zz_gary"),
+                            instruction="Cut Gary and his rivalry.",
+                        ),
+                    )
+                    assert blueprint.awaiting_approval
+                    edited_id = next(
+                        ref.version_id
+                        for ref in blueprint.artifacts
+                        if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                    )
+                    removed = store.get_artifact_version(edited_id)
+                    assert removed.content == before.content
+                    assert removed.planning_sources == before.planning_sources
+                    assert (
+                        store.get_artifact_version(added.selected_version.id).content
+                        == added.content
+                    )
             assert blueprint.interrupt_id is not None
             await blueprint_service.resume(
                 active_blueprint_run_id,
@@ -354,6 +470,18 @@ async def test_worker_claims_browser_story_and_completes_production(
             if edit_logline:
                 with pytest.raises(SceneProductionWorkflowRunError, match="lineage"):
                     await production_service.prepare(active_blueprint_run_id, original)
+            if scenario == "cast_remove":
+                calls = len(gateway.requests)
+                restored_run = blueprint_service.queue_blueprint_continuation(
+                    created.project_id, added.selected_version.id, uuid4()
+                )
+                await _wait_for(
+                    lambda: _run_status(session_factory, restored_run) is RunStatus.PAUSED
+                )
+                restored = await blueprint_service.inspect(restored_run)
+                assert restored.awaiting_approval
+                assert set(restored.artifacts) == set(cast_review.artifacts)
+                assert len(gateway.requests) == calls
             if scenario == "composer_after_edit":
                 # Return to an earlier producer edit after both revision and production.
                 calls = len(gateway.requests)
@@ -468,6 +596,14 @@ async def test_worker_claims_browser_story_and_completes_production(
             assert production_run.input_state["approved_blueprint_version_id"] == str(edited_id)
             approved = session.get(ArtifactVersion, edited_id)
             assert approved is not None
+            if scenario == "cast_add":
+                assert added.planning_sources
+                assert any(
+                    req.invocation.specialist_role == "scene_writer"
+                    and added.planning_sources["character_zz_gary"]
+                    in req.invocation.input_artifact_version_ids
+                    for req in gateway.requests
+                )
             assert approved.content["characters"][0]["motivation"] == "To repay the old ferryman."
             if scenario != "composer_after_edit":
                 assert approved.content["scene_plans"][0]["required_elements"] == [

@@ -6,7 +6,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
 from types import MappingProxyType
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -213,6 +213,15 @@ class BlueprintNodeResult:
     """Validated artifact references emitted by a specialist execution."""
 
     artifacts: tuple[ArtifactReference, ...]
+    retired_keys: tuple[str, ...] = ()
+
+
+class BlueprintCastChange(BaseModel):
+    """An explicit addition by name or removal by stable character ID."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True)
+    operation: Literal["add", "remove"]
+    character: str = Field(min_length=1, max_length=100)
 
 
 class BlueprintFieldTarget(BaseModel):
@@ -231,11 +240,11 @@ class BlueprintHumanDecision:
     interrupt_id: str
     action: BlueprintDecisionAction
     instruction: str | None = None
-    target: BlueprintFieldTarget | None = None
+    target: BlueprintFieldTarget | BlueprintCastChange | None = None
 
     def __post_init__(self) -> None:
         if self.target is not None and self.action is not BlueprintDecisionAction.REVISE:
-            raise ValueError("Only Revise accepts a field target.")
+            raise ValueError("Only Revise accepts a revision target.")
         if not self.interrupt_id or not self.interrupt_id.strip():
             raise ValueError("interrupt_id must not be empty")
         normalized = self.instruction.strip() if self.instruction is not None else None
@@ -255,12 +264,17 @@ class BlueprintHumanDecision:
             raise ValueError("approve does not accept an instruction")
         object.__setattr__(self, "instruction", normalized)
 
-    def resume_payload(self) -> dict[str, str]:
+    def resume_payload(self) -> dict[str, Any]:
         """Return the JSON-safe value supplied to LangGraph's interrupt."""
         return {
             "decision_id": str(self.id),
             "action": self.action.value,
-            **({"revision_source_key": self.target.artifact_key} if self.target else {}),
+            **(
+                {"revision_source_key": self.target.artifact_key}
+                if isinstance(self.target, BlueprintFieldTarget)
+                else {}
+            ),
+            **({"revise_cast": True} if isinstance(self.target, BlueprintCastChange) else {}),
         }
 
 
@@ -273,6 +287,7 @@ class BlueprintDecisionResume:
     reviewed_blueprint_version_id: UUID | None = None
     planning_versions: Mapping[str, UUID] = field(default_factory=dict)
     revision_source_key: str | None = None
+    revise_cast: bool = False
 
     @classmethod
     def from_payload(cls, payload: Any) -> BlueprintDecisionResume:
@@ -283,6 +298,7 @@ class BlueprintDecisionResume:
             "reviewed_blueprint_version_id",
             "planning_versions",
             "revision_source_key",
+            "revise_cast",
         } != {
             "decision_id",
             "action",
@@ -292,6 +308,11 @@ class BlueprintDecisionResume:
             decision_id = UUID(payload["decision_id"])
             action = BlueprintDecisionAction(payload["action"])
             source_key = payload.get("revision_source_key")
+            revise_cast = payload.get("revise_cast", False)
+            if not isinstance(revise_cast, bool) or (
+                revise_cast and (source_key or action is not BlueprintDecisionAction.REVISE)
+            ):
+                raise ValueError("invalid cast revision")
             if source_key is not None and (
                 not isinstance(source_key, str)
                 or not source_key
@@ -320,6 +341,7 @@ class BlueprintDecisionResume:
             reviewed_blueprint_version_id=edited_id,
             planning_versions=planning_versions,
             revision_source_key=source_key,
+            revise_cast=revise_cast,
         )
 
 

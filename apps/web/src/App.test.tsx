@@ -866,6 +866,84 @@ describe("App", () => {
     });
   });
 
+  it.each(["add", "remove"])(
+    "sends an explicit %s cast revision from the checkpoint",
+    async (operation) => {
+      const user = userEvent.setup();
+      const workspace = workspaceResponse();
+      const run = workspace.workflow_runs[0];
+      if (!run) throw new Error("Missing blueprint run");
+      run.review_blueprint_version_id = versionId;
+      const baseFetch = configureWorkspaceApi({ workspace });
+      client.setConfig({
+        fetch: (input, init) => {
+          if (requestUrl(input).includes("/artifact-versions/")) {
+            const detail = artifactDetailResponse();
+            return Promise.resolve(
+              jsonResponse({
+                ...detail,
+                content: {
+                  ...detail.content,
+                  characters: ["Mara", "Ren", "Ivo"].map((name) => ({
+                    id: name.toLowerCase(),
+                    name,
+                  })),
+                  beats: [
+                    {
+                      id: "signal",
+                      title: "Signal lost",
+                      character_ids: ["ren"],
+                    },
+                  ],
+                },
+              }),
+            );
+          }
+          return baseFetch(input, init);
+        },
+      });
+      renderApp();
+      await user.selectOptions(
+        await screen.findByLabelText("Revision scope"),
+        operation,
+      );
+      const revise = screen.getByRole("button", {
+        name: "Revise cast and blueprint",
+      });
+      expect(revise).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Regenerate" })).toBeDisabled();
+      await user.click(
+        screen.getByRole("textbox", { name: "Revision instruction" }),
+      );
+      await user.paste("Give the lost signal to the courier.");
+      if (operation === "add") {
+        const name = screen.getByLabelText("New character’s name");
+        await user.click(name);
+        await user.paste("Mara");
+        expect(revise).toBeDisabled();
+        await user.clear(name);
+        await user.paste("Gary");
+      } else {
+        await user.selectOptions(
+          screen.getByLabelText("Character to remove"),
+          "ren",
+        );
+        await user.click(screen.getByText("Referenced in 1 planning item"));
+        expect(screen.getByText(/Beat · Signal lost/i)).toBeVisible();
+      }
+      await user.click(revise);
+      const request = baseFetch.mock.calls.find(([input]) =>
+        requestUrl(input).endsWith("/decisions"),
+      )?.[0];
+      expect(request).toBeInstanceOf(Request);
+      await expect((request as Request).clone().json()).resolves.toMatchObject({
+        action: "revise",
+        target: { operation, character: operation === "add" ? "Gary" : "ren" },
+        instruction: "Give the lost signal to the courier.",
+      });
+    },
+  );
+
   it("follows production after approval and preserves manual run selection", async () => {
     const user = userEvent.setup();
     configureWorkspaceApi({

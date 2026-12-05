@@ -12,7 +12,7 @@ from langchain_core.runnables import Runnable, RunnableLambda
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
-from langgraph.types import RetryPolicy, interrupt
+from langgraph.types import Overwrite, RetryPolicy, interrupt
 
 from open_hollywood_engine.artifacts import ArtifactKind
 from open_hollywood_engine.workflows.contracts import (
@@ -55,6 +55,7 @@ class BlueprintGraphState(TypedDict, total=False):
     human_decision_id: str
     human_action: str
     revision_source_key: str | None
+    revise_cast: bool
     retry_node: str
     run_control_id: str
 
@@ -265,6 +266,11 @@ def _specialist_node(
         workflow_run_id = _workflow_run_id(state)
         await observer.node_started(workflow_run_id, definition.node)
         inputs = _select_inputs(state, definition)
+        cast_change = (
+            state.get("revise_cast") and definition.node is BlueprintNode.CHARACTER_SPECIALIST
+        )
+        if cast_change:
+            inputs = _select_inputs(state, BLUEPRINT_NODE_DEFINITIONS[BlueprintNode.INTEGRATION])
         source = None
         if state.get("revision_source_key") and definition.node in {
             BlueprintNode.CHARACTER_SPECIALIST,
@@ -290,22 +296,49 @@ def _specialist_node(
                 reviewed_artifacts=_reviewed_artifacts(state),
             )
         )
-        if source is None:
+        if cast_change:
+            if sum(ref.kind is ArtifactKind.CREATIVE_BRIEF for ref in result.artifacts) != 1:
+                raise BlueprintStateError("cast revision must update the brief's character count")
+        elif source is None:
             _validate_outputs(definition, result)
         elif len(result.artifacts) != 1 or (
             result.artifacts[0].kind,
             result.artifacts[0].artifact_key,
         ) != (source.kind, source.artifact_key):
             raise BlueprintStateError("field revision must return its selected artifact")
+        retired = set(result.retired_keys)
+        if retired and not cast_change:
+            raise BlueprintStateError("only a cast revision may retire planning inputs")
+        if definition.node is BlueprintNode.PREMISE and state.get("human_action") in {
+            BlueprintDecisionAction.REJECT,
+            BlueprintDecisionAction.FORK,
+        }:
+            # The two specialists about to run supply complete collections, with possibly
+            # different IDs. Keep the exact brief and reviewed blueprint/critique for lineage.
+            retired.update(
+                ref.artifact_key
+                for ref in artifact_references_from_state(state)
+                if ref.kind
+                in {
+                    ArtifactKind.CHARACTER,
+                    ArtifactKind.RELATIONSHIP,
+                    ArtifactKind.LOCATION,
+                    ArtifactKind.WORLD_RULE,
+                }
+            )
         await observer.node_completed(
             workflow_run_id,
             definition.node,
             result.artifacts,
         )
-        return {
-            "artifacts": [_artifact_to_state(artifact) for artifact in result.artifacts],
-            "completed_nodes": [definition.node.value],
-        }
+        outputs = [_artifact_to_state(ref) for ref in result.artifacts]
+        if retired:
+            kept = [ref for ref in state["artifacts"] if ref["artifact_key"] not in retired]
+            return {
+                "artifacts": Overwrite(_merge_artifact_states(kept, outputs)),
+                "completed_nodes": [definition.node.value],
+            }
+        return {"artifacts": outputs, "completed_nodes": [definition.node.value]}
 
     return execute
 
@@ -355,6 +388,7 @@ def _approval_node(
             "human_decision_id": str(resumed.decision_id),
             "human_action": resumed.action.value,
             "revision_source_key": resumed.revision_source_key,
+            "revise_cast": resumed.revise_cast,
         }
 
     return approval
@@ -482,6 +516,8 @@ def _route_after_approval(state: BlueprintGraphState) -> str:
     if raw_action is None:
         raise BlueprintStateError("approval completed without a human action")
     try:
+        if raw_action == BlueprintDecisionAction.REVISE and state.get("revise_cast"):
+            return BlueprintNode.CHARACTER_SPECIALIST.value
         if raw_action == BlueprintDecisionAction.REVISE and state.get("revision_source_key"):
             for ref in artifact_references_from_state(state):
                 if ref.artifact_key != state["revision_source_key"]:

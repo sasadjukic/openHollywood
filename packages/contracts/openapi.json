@@ -336,6 +336,26 @@
         "title": "ArtifactVersionSummary",
         "type": "object"
       },
+      "BlueprintCastChange": {
+        "additionalProperties": false,
+        "description": "An explicit addition by name or removal by stable character ID.",
+        "properties": {
+          "character": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Character",
+            "type": "string"
+          },
+          "operation": {
+            "enum": ["add", "remove"],
+            "title": "Operation",
+            "type": "string"
+          }
+        },
+        "required": ["operation", "character"],
+        "title": "BlueprintCastChange",
+        "type": "object"
+      },
       "BlueprintDecisionAction": {
         "description": "Human choices accepted at the mandatory Story Blueprint interrupt.",
         "enum": ["approve", "revise", "reject", "fork"],
@@ -378,9 +398,13 @@
                 "$ref": "#/components/schemas/BlueprintFieldTarget"
               },
               {
+                "$ref": "#/components/schemas/BlueprintCastChange"
+              },
+              {
                 "type": "null"
               }
-            ]
+            ],
+            "title": "Target"
           }
         },
         "required": ["decision_id", "interrupt_id", "action"],

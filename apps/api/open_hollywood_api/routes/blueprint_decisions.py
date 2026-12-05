@@ -57,6 +57,8 @@ async def submit_blueprint_decision(
             status_code=status.HTTP_409_CONFLICT,
             detail=str(error),
         ) from error
+    except SecretLeakError as error:
+        raise HTTPException(422, detail="The decision contains credential material.") from error
     return BlueprintDecisionResponse.from_domain(result)
 
 

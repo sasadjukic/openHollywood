@@ -26,7 +26,7 @@ import {
   type Q013InspectorView,
   type ArtifactSelection,
   type BlueprintDecisionAction,
-  type BlueprintFieldTarget,
+  type BlueprintDecisionRequest,
   type BlueprintDecisionResponse,
   type ConfigureModelProfileRequest,
   type CreateStoryProjectResponse,
@@ -239,7 +239,7 @@ export interface SubmitDecisionInput {
   action: BlueprintDecisionAction;
   decisionId: string;
   instruction?: string;
-  target?: BlueprintFieldTarget;
+  target?: BlueprintDecisionRequest["target"];
   interruptId: string;
   workflowRunId: string;
 }

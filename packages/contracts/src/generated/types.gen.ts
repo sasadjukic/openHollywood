@@ -204,6 +204,22 @@ export type ArtifactVersionSummary = {
 };
 
 /**
+ * BlueprintCastChange
+ *
+ * An explicit addition by name or removal by stable character ID.
+ */
+export type BlueprintCastChange = {
+  /**
+   * Character
+   */
+  character: string;
+  /**
+   * Operation
+   */
+  operation: "add" | "remove";
+};
+
+/**
  * BlueprintDecisionAction
  *
  * Human choices accepted at the mandatory Story Blueprint interrupt.
@@ -229,7 +245,10 @@ export type BlueprintDecisionRequest = {
    * Interrupt Id
    */
   interrupt_id: string;
-  target?: BlueprintFieldTarget | null;
+  /**
+   * Target
+   */
+  target?: BlueprintFieldTarget | BlueprintCastChange | null;
 };
 
 /**

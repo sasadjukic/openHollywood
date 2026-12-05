@@ -37,6 +37,7 @@ export type {
   ArtifactSelection,
   ArtifactVersionDetail,
   ArtifactVersionSummary,
+  BlueprintCastChange,
   BlueprintDecisionAction,
   BlueprintDecisionRequest,
   BlueprintDecisionResponse,

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
+  BlueprintCastChange,
   BlueprintDecisionAction,
   ModelProfileSummary,
   ModelSelectionInput,
@@ -271,6 +272,15 @@ export function App() {
   const reviewDetail = openReview ? reviewDetailQuery.data : undefined;
   const acceptedSceneIds = new Set(activeRun?.accepted_scene_version_ids);
   const artifacts = (workspace?.artifacts ?? []).filter((artifact) => {
+    if (
+      reviewDetail?.planning_sources &&
+      Object.keys(reviewDetail.planning_sources).length &&
+      ["character", "relationship", "location", "world_rule"].includes(
+        artifact.artifact_type,
+      )
+    ) {
+      return !!reviewDetail.planning_sources[artifact.artifact_key];
+    }
     if (artifact.artifact_type === "scene_draft" && acceptedSceneIds.size) {
       return artifact.versions.some((version) =>
         acceptedSceneIds.has(version.id),
@@ -417,7 +427,13 @@ export function App() {
   });
 
   const decisionMutation = useMutation({
-    mutationFn: (action: BlueprintDecisionAction) => {
+    mutationFn: ({
+      action,
+      castChange,
+    }: {
+      action: BlueprintDecisionAction;
+      castChange?: BlueprintCastChange;
+    }) => {
       if (!activeRun?.active_interrupt_id) {
         throw new Error("This run is not waiting for a human decision.");
       }
@@ -427,14 +443,15 @@ export function App() {
         decisionId: crypto.randomUUID(),
         instruction: action === "approve" ? undefined : trimmedInstruction,
         target:
-          action === "revise" && noteItem
+          castChange ??
+          (action === "revise" && noteItem
             ? { artifact_key: noteItem.key, field: note.field }
-            : undefined,
+            : undefined),
         interruptId: activeRun.active_interrupt_id,
         workflowRunId: activeRun.id,
       });
     },
-    onSuccess: async (_result, action) => {
+    onSuccess: async (_result, { action }) => {
       if (action === "approve") {
         setRequestedRunId(null);
         setRequestedArtifactId(null);
@@ -1003,6 +1020,8 @@ export function App() {
                 activeRun?.status === "paused" &&
                 activeRun.active_interrupt_id && (
                   <DecisionComposer
+                    key={`${reviewToken ?? ""}/${noteItem?.key ?? ""}`}
+                    items={items}
                     fieldTarget={
                       noteItem
                         ? {
@@ -1062,8 +1081,8 @@ export function App() {
                             },
                       );
                     }}
-                    onDecision={(action) => {
-                      decisionMutation.mutate(action);
+                    onDecision={(action, castChange) => {
+                      decisionMutation.mutate({ action, castChange });
                     }}
                     onReview={() => {
                       if (reviewArtifact && reviewVersion) {
@@ -1596,6 +1615,7 @@ function numericValue(
 }
 
 function DecisionComposer({
+  items,
   fieldTarget,
   noteInput,
   reviewLabel,
@@ -1608,6 +1628,7 @@ function DecisionComposer({
   onDecision,
   onReview,
 }: {
+  items: ReturnType<typeof planningItems>;
   fieldTarget?: {
     item: ReturnType<typeof planningItems>[number];
     field: string;
@@ -1622,10 +1643,42 @@ function DecisionComposer({
   instruction: string;
   isPending: boolean;
   onChange: (value: string) => void;
-  onDecision: (action: BlueprintDecisionAction) => void;
+  onDecision: (
+    action: BlueprintDecisionAction,
+    castChange?: BlueprintCastChange,
+  ) => void;
   onReview: () => void;
 }) {
   const hasInstruction = instruction.trim().length > 0;
+  const [scope, setScope] = useState<"" | BlueprintCastChange["operation"]>("");
+  const [character, setCharacter] = useState("");
+  const cast = items.filter((item) => item.section === "characters");
+  const nameTaken =
+    scope === "add" &&
+    cast.some(
+      (item) => item.title.toLowerCase() === character.trim().toLowerCase(),
+    );
+  const affected =
+    scope === "remove" && character
+      ? items.filter(
+          ({ content }) =>
+            [
+              "character_ids",
+              "relevant_character_ids",
+              "associated_character_ids",
+            ].some(
+              (field) =>
+                Array.isArray(content[field]) &&
+                content[field].includes(character),
+            ) ||
+            [
+              "source_character_id",
+              "target_character_id",
+              "point_of_view_character_id",
+            ].some((field) => content[field] === character),
+        )
+      : [];
+  const targeted = !!fieldTarget || !!scope;
   return (
     <section className="decision-composer" aria-labelledby="decision-heading">
       <div className="decision-heading">
@@ -1675,11 +1728,90 @@ function DecisionComposer({
             Use as blueprint note
           </button>
         </div>
+      ) : cast.length > 0 ? (
+        <div className="field-note-target">
+          <label>
+            Revision scope
+            <select
+              value={scope}
+              disabled={isPending}
+              onChange={(event) => {
+                const value = event.target.value;
+                setScope(value === "add" || value === "remove" ? value : "");
+                setCharacter("");
+              }}
+            >
+              <option value="">Story plan</option>
+              <option value="add" disabled={cast.length >= 5}>
+                Add a character{cast.length >= 5 ? " (maximum five)" : ""}
+              </option>
+              <option value="remove" disabled={cast.length <= 2}>
+                Remove a character{cast.length <= 2 ? " (minimum two)" : ""}
+              </option>
+            </select>
+          </label>
+          {scope === "add" && (
+            <label>
+              New character’s name
+              <input
+                value={character}
+                maxLength={100}
+                disabled={isPending}
+                onChange={(event) => {
+                  setCharacter(event.target.value);
+                }}
+              />
+            </label>
+          )}
+          {scope === "remove" && (
+            <label>
+              Character to remove
+              <select
+                value={character}
+                disabled={isPending}
+                onChange={(event) => {
+                  setCharacter(event.target.value);
+                }}
+              >
+                <option value="">Choose a character</option>
+                {cast.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
       ) : null}
+      {nameTaken && (
+        <p className="decision-error">
+          A character with that name is already in the cast.
+        </p>
+      )}
+      {affected.length > 0 && (
+        <details className="revision-scope">
+          <summary>
+            Referenced in {affected.length} planning{" "}
+            {affected.length === 1 ? "item" : "items"}
+          </summary>
+          <ul>
+            {affected.map((item) => (
+              <li key={item.key}>
+                {humanize(item.kind)} · {item.title}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <p className="revision-scope" id="revision-scope">
-        {fieldTarget
-          ? "To reveal this detail in the story, say when or how the reader should discover it."
-          : "To change a dossier field, open the artifact and choose Add a revision note."}
+        {scope === "add"
+          ? "Describe the character’s role and where they should enter the story."
+          : scope === "remove"
+            ? "Describe which actions to cut or give to another character."
+            : fieldTarget
+              ? "To reveal this detail in the story, say when or how the reader should discover it."
+              : "To change a dossier field, open the artifact and choose Add a revision note."}
       </p>
       <label>
         <span className="sr-only">Revision instruction</span>
@@ -1691,9 +1823,11 @@ function DecisionComposer({
             onChange(event.target.value);
           }}
           placeholder={
-            fieldTarget
-              ? "Describe the change to this field…"
-              : "Describe a change to the beats, scene plans or world summary…"
+            scope
+              ? "Give the writer your cast revision note…"
+              : fieldTarget
+                ? "Describe the change to this field…"
+                : "Describe a change to the beats, scene plans or world summary…"
           }
           rows={3}
         />
@@ -1706,18 +1840,28 @@ function DecisionComposer({
             !hasInstruction ||
             isPending ||
             blocked ||
-            (!!fieldTarget && !fieldTarget.field)
+            (!!fieldTarget && !fieldTarget.field) ||
+            (!!scope && (!character.trim() || nameTaken))
           }
           onClick={() => {
-            onDecision("revise");
+            onDecision(
+              "revise",
+              scope
+                ? { operation: scope, character: character.trim() }
+                : undefined,
+            );
           }}
         >
-          {fieldTarget ? "Revise field and blueprint" : "Revise"}
+          {scope
+            ? "Revise cast and blueprint"
+            : fieldTarget
+              ? "Revise field and blueprint"
+              : "Revise"}
         </button>
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending || blocked || !!fieldTarget}
+          disabled={!hasInstruction || isPending || blocked || targeted}
           onClick={() => {
             onDecision("reject");
           }}
@@ -1727,7 +1871,7 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending || blocked || !!fieldTarget}
+          disabled={!hasInstruction || isPending || blocked || targeted}
           onClick={() => {
             onDecision("fork");
           }}
@@ -1737,7 +1881,7 @@ function DecisionComposer({
         <button
           className="primary-action"
           type="button"
-          disabled={isPending || blocked || !!fieldTarget}
+          disabled={isPending || blocked || targeted}
           onClick={() => {
             onDecision("approve");
           }}

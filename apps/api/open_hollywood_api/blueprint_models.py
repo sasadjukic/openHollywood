@@ -8,6 +8,7 @@ from uuid import UUID
 from open_hollywood_engine.artifacts import ArtifactKind
 from open_hollywood_engine.workflows import (
     ArtifactReference,
+    BlueprintCastChange,
     BlueprintDecisionAction,
     BlueprintFieldTarget,
     BlueprintHumanDecision,
@@ -35,7 +36,7 @@ class BlueprintDecisionRequest(BaseModel):
     interrupt_id: str = Field(min_length=1, max_length=200)
     action: BlueprintDecisionAction
     instruction: str | None = Field(default=None, max_length=10_000)
-    target: BlueprintFieldTarget | None = None
+    target: BlueprintFieldTarget | BlueprintCastChange | None = None
 
     @model_validator(mode="after")
     def validate_domain_contract(self) -> Self:

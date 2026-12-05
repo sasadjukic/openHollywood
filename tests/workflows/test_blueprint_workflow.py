@@ -438,9 +438,20 @@ async def test_reject_regenerates_from_premise_with_active_version_replacement(
     migrated_database_path: Path,
     database_engine: Engine,
 ) -> None:
+    class RecastingExecutor(PersistingExecutor):
+        def _persist_output(
+            self,
+            task: BlueprintNodeTask,
+            kind: ArtifactKind,
+            index: int,
+        ) -> ArtifactReference:
+            if task.human_decision_id and kind is ArtifactKind.CHARACTER:
+                index += 2  # A full regeneration chose two fresh character IDs.
+            return super()._persist_output(task, kind, index)
+
     session_factory = _session_factory(database_engine)
     workflow_run_id = _persist_run(session_factory)
-    executor = PersistingExecutor(session_factory)
+    executor = RecastingExecutor(session_factory)
 
     async with BlueprintWorkflowService(
         migrated_database_path,
@@ -469,6 +480,13 @@ async def test_reject_regenerates_from_premise_with_active_version_replacement(
         BlueprintNode.EVALUATION,
     ]
     assert rejected.awaiting_approval is True
+    old_cast = {
+        ref.artifact_key for ref in interrupted.artifacts if ref.kind is ArtifactKind.CHARACTER
+    }
+    new_cast = {
+        ref.artifact_key for ref in rejected.artifacts if ref.kind is ArtifactKind.CHARACTER
+    }
+    assert len(new_cast) == 2 and new_cast.isdisjoint(old_cast)
     assert len(rejected.artifacts) == 9
     assert len({artifact.artifact_key for artifact in rejected.artifacts}) == 9
     with session_factory() as session:

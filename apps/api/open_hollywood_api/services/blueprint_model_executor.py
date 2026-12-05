@@ -47,6 +47,7 @@ from open_hollywood_engine.workflows import (
     DEFAULT_MAX_GRAPH_STEPS,
     STORY_BLUEPRINT_GRAPH_VERSION,
     ArtifactReference,
+    BlueprintCastChange,
     BlueprintNode,
     BlueprintNodeExecutor,
     BlueprintNodeResult,
@@ -71,6 +72,13 @@ from open_hollywood_api.persistence.models import (
     agent_invocation_inputs,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.cast_revisions import (
+    CastAddition,
+    CastRelationships,
+    cast_outputs,
+    remove_plan_references,
+    retired_cast_keys,
+)
 from open_hollywood_api.services.planning_edits import (
     PlanningField,
     PlanningValue,
@@ -170,12 +178,16 @@ class _PlanRevision(_StructuredOutput):
         description="Supply only when beats must be added, removed or reordered.",
     )
 
-    def apply(self, baseline: dict[str, Any]) -> _IntegrationOutput:
+    def apply(
+        self, baseline: dict[str, Any], removed_character: str | None = None
+    ) -> _IntegrationOutput:
         plan = dict(baseline)
         if self.replacement_beats is not None:
             plan["beats"] = [beat.model_dump(mode="json") for beat in self.replacement_beats]
         for edit in self.edits:
             plan = edit.apply(plan)
+        if removed_character is not None:
+            plan = remove_plan_references(plan, removed_character)
         return _IntegrationOutput.model_validate(
             {key: plan[key] for key in _IntegrationOutput.model_fields}
         )
@@ -256,7 +268,24 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
 
         execution = await asyncio.to_thread(self._load_execution, task)
         instruction = _NODE_INSTRUCTIONS[task.node]
-        if execution.source_field is not None:
+        change = execution.cast_change
+        reviewed_cast = None
+        retired: tuple[str, ...] = ()
+        if change and task.node is BlueprintNode.CHARACTER_SPECIALIST:
+            reviewed_cast = StoryBlueprint.model_validate(
+                _single_input(execution.inputs, ArtifactKind.STORY_BLUEPRINT)
+            )
+            retired = retired_cast_keys(change, reviewed_cast)
+            output_model = CastAddition if change.operation == "add" else CastRelationships
+            instruction = (
+                "Create a dossier with the exact requested name, a fresh stable snake_case ID "
+                "and relationships relevant to their role. Return only the new material."
+                if change.operation == "add"
+                else "The application removes the selected dossier and its relationships. "
+                "Return only new relationships needed among the surviving cast, with fresh IDs. "
+                "Ensure at least one relationship remains. Existing relationships carry forward."
+            )
+        elif execution.source_field is not None:
             output_model = _FieldAnswer
             instruction = (
                 "Revise only the selected artifact field using the producer's note. Return its "
@@ -272,12 +301,21 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 "in the relevant scene's required_elements. A character secret can remain "
                 "private unless the producer wants it on the page."
             )
+            if change:
+                instruction += (
+                    " Give the new character their requested role in the beats and scenes. "
+                    "Include their ID in the participant lists wherever they appear."
+                    if change.operation == "add"
+                    else " Reassign or cut the removed character's actions and prose mentions "
+                    "according to the note. Every beat and scene needs a surviving participant. "
+                    "Reassign the point of view where appropriate."
+                )
         existing = await asyncio.to_thread(
             self._replay,
             execution.task_fingerprint,
         )
         if existing is not None:
-            return existing
+            return BlueprintNodeResult(artifacts=existing.artifacts, retired_keys=retired)
         response_schema = _response_schema(
             node=task.node,
             output_model=output_model,
@@ -292,6 +330,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             constraints=execution.constraints,
             schema=response_schema,
             source_field=execution.source_field,
+            cast_change=change,
             revising_plan=execution.revising_plan,
             retry_context=(
                 {
@@ -343,7 +382,14 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             parsed_output = output_model.model_validate_json(
                 normalize_json_document(response.content)
             )
-            if isinstance(parsed_output, _FieldAnswer):
+            outputs: tuple[tuple[ArtifactKind, BaseModel], ...]
+            if isinstance(parsed_output, CastRelationships):
+                assert change and reviewed_cast
+                try:
+                    outputs = cast_outputs(change, reviewed_cast, parsed_output)
+                except ValueError as error:
+                    raise _SpecialistContractError(str(error)) from error
+            elif isinstance(parsed_output, _FieldAnswer):
                 assert execution.source_field is not None
                 source = next(
                     item
@@ -362,13 +408,12 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     )
                 edited = field.validate_edit(baseline, parsed_output.value)
                 kind = ArtifactKind(source["artifact_kind"])
-                outputs: tuple[tuple[ArtifactKind, BaseModel], ...] = (
-                    (kind, ARTIFACT_SCHEMAS[kind].model_validate(field.item(edited))),
-                )
+                outputs = ((kind, ARTIFACT_SCHEMAS[kind].model_validate(field.item(edited))),)
             else:
                 if isinstance(parsed_output, _PlanRevision):
                     parsed_output = parsed_output.apply(
-                        _single_input(execution.inputs, ArtifactKind.STORY_BLUEPRINT)
+                        _single_input(execution.inputs, ArtifactKind.STORY_BLUEPRINT),
+                        change.character if change and change.operation == "remove" else None,
                     )
                 output = _materialize_output(task.node, parsed_output, execution)
                 _validate_output(task, output, execution)
@@ -438,7 +483,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 response=response,
             )
             raise RetryableSpecialistError(failure_message) from error
-        return BlueprintNodeResult(artifacts=references)
+        return BlueprintNodeResult(artifacts=references, retired_keys=retired)
 
     def _load_execution(self, task: BlueprintNodeTask) -> _Execution:
         with self._session_factory() as session:
@@ -514,6 +559,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 del constraints["category"]
             revision_instruction = None
             source_field = None
+            cast_change = None
             revising_plan = False
             if task.human_decision_id is not None:
                 decision = session.get(HumanDecision, task.human_decision_id)
@@ -522,12 +568,18 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 revision_instruction = decision.instruction
                 if decision.action == "revise":
                     revising_plan = task.node is BlueprintNode.INTEGRATION
-                    if task.node in {
+                    if (
+                        decision.revision_target
+                        and "operation" in decision.revision_target
+                        and (revising_plan or task.node is BlueprintNode.CHARACTER_SPECIALIST)
+                    ):
+                        cast_change = BlueprintCastChange.model_validate(decision.revision_target)
+                    elif task.node in {
                         BlueprintNode.CHARACTER_SPECIALIST,
                         BlueprintNode.WORLD_SPECIALIST,
                     }:
                         source_field = decision.revision_target
-                if revising_plan or source_field:
+                if revising_plan or source_field or cast_change:
                     reviewed = tuple(
                         ref
                         for ref in task.reviewed_artifacts
@@ -535,14 +587,21 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     )
                     for artifact in _load_artifact_inputs(session, reviewed):
                         if revising_plan:
+                            reviewed_content = artifact["content"]
                             artifact = {
                                 **artifact,
                                 "content": {
-                                    key: artifact["content"][key]
+                                    key: reviewed_content[key]
                                     for key in ("logline", "world_summary", "beats", "scene_plans")
                                 },
                             }
-                            if decision.revision_target:
+                            if cast_change and cast_change.operation == "remove":
+                                artifact["content"]["removed_character_name"] = next(
+                                    c["name"]
+                                    for c in reviewed_content["characters"]
+                                    if c["id"] == cast_change.character
+                                )
+                            elif decision.revision_target and not cast_change:
                                 artifact["content"]["revised_source_field"] = (
                                     decision.revision_target
                                 )
@@ -585,6 +644,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 inputs=inputs,
                 revision_instruction=revision_instruction,
                 source_field=source_field,
+                cast_change=cast_change,
                 revising_plan=revising_plan,
                 constraints=constraints,
                 input_version_ids=invocation_input_ids,
@@ -708,7 +768,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     ref.artifact_key: ref.version_id
                     for ref in (*task.input_artifacts, *task.reviewed_artifacts)
                 }
-                if execution.source_field or execution.revising_plan
+                if execution.source_field or execution.revising_plan or execution.cast_change
                 else {}
             )
             references = tuple(
@@ -865,6 +925,7 @@ class _Execution:
         inputs: tuple[dict[str, Any], ...],
         revision_instruction: str | None,
         source_field: dict[str, str] | None,
+        cast_change: BlueprintCastChange | None,
         revising_plan: bool,
         constraints: dict[str, object],
         input_version_ids: tuple[UUID, ...],
@@ -884,6 +945,7 @@ class _Execution:
         self.inputs = inputs
         self.revision_instruction = revision_instruction
         self.source_field = source_field
+        self.cast_change = cast_change
         self.revising_plan = revising_plan
         self.constraints = constraints
         self.input_version_ids = input_version_ids
@@ -941,9 +1003,12 @@ def _messages(
     schema: dict[str, Any],
     retry_context: dict[str, object] | None,
     source_field: dict[str, str] | None = None,
+    cast_change: BlueprintCastChange | None = None,
     revising_plan: bool = False,
 ) -> tuple[ModelMessage, ...]:
-    if source_field is not None:
+    if source_field is not None or (
+        cast_change and task.node is BlueprintNode.CHARACTER_SPECIALIST
+    ):
         # The specialist already receives the source, premise and brief. The full reviewed
         # blueprint stays available for validating the field and its references.
         inputs = tuple(
@@ -1002,6 +1067,16 @@ def _messages(
     elif revising_plan:
         invariants = cast(dict[str, object], payload["output_invariants"])
         invariants["generate_only"] = ["edits", "replacement_beats"]
+    if cast_change:
+        if task.node is BlueprintNode.CHARACTER_SPECIALIST:
+            count = len(_input_identifiers(inputs, ArtifactKind.CHARACTER))
+            payload["output_invariants"] = {
+                "revised_significant_character_count": count
+                + (1 if cast_change.operation == "add" else -1)
+            }
+        cast(dict[str, object], payload["output_invariants"])["cast_change"] = (
+            cast_change.model_dump()
+        )
     user = json.dumps(
         payload,
         ensure_ascii=False,
@@ -1287,6 +1362,15 @@ def _validate_output(
             )
         return
     if isinstance(output, StoryBlueprint):
+        change = execution.cast_change
+        if change and change.operation == "add":
+            added = next(
+                character for character in output.characters if character.name == change.character
+            )
+            if not any(added.id in scene.character_ids for scene in output.scene_plans):
+                raise _SpecialistContractError(
+                    "Include the added character in the relevant scene participants."
+                )
         authoritative_brief = CreativeBrief.model_validate(
             _single_input(execution.inputs, ArtifactKind.CREATIVE_BRIEF)
         )
@@ -1436,6 +1520,8 @@ def _artifact_key(
     output: BaseModel,
 ) -> str:
     identifier = getattr(output, "id", None)
+    if kind is ArtifactKind.CREATIVE_BRIEF:
+        return f"{BlueprintNode.BRIEF.value}_{kind.value}"
     if isinstance(identifier, str):
         return f"{kind.value}_{identifier}"
     return f"{node.value}_{kind.value}"

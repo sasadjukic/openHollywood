@@ -24,6 +24,8 @@ Extend the same interaction to character, world, and scene-plan content. Make it
 
 **Continue from a saved blueprint.** Open Story Blueprint, choose a version in the inspector and select **Continue from this version**. It opens a linked attempt at approval using the saved brief, premise, specialist artifacts and critique. Reopening makes zero model calls. The previous attempt remains in history. The control is available when the review and its inputs can be recovered. On *The Deep Frequency*, try v4, open Mara Vale's Secrets, then give the beat and scene note using **Revise**.
 
+**Cast revision trial.** At the checkpoint, select **Add a character** under **Revision scope**, enter the name, and say what they should do and in which scene. Choose **Revise cast and blueprint**. Check the new dossier, relationship changes, and scene participants. To try removal, select **Remove a character**, choose the name, open the list of referenced planning items, and say who takes over their actions or which moments to cut. Compare both versions in the inspector before approving.
+
 ## 3. Commission Draft 2 and compare it with Draft 1
 
 Add **Request a rewrite** to a completed story. The producer selects the source draft, gives a whole-story or scene-specific note, and can name something to preserve. Run a bounded rewrite using the source prose, approved blueprint, relevant story bible, and notes. Start with one conservative route that checks all downstream continuity affected by the change. Give each request its own budget, cancellation and restart behavior.
