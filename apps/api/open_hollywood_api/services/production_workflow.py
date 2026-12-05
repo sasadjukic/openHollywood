@@ -293,6 +293,53 @@ class SceneProductionService:
                 error,
             )
             raise
+        return await self._execute_prepared(production, graph, checkpointer)
+
+    async def execute_rewrite(self, run_id: UUID) -> SceneProductionWorkflowExecution:
+        """Resume the candidate's own graph using the source draft's exact approval."""
+        graph, checkpointer = self._require_open()
+        try:
+            production = await asyncio.to_thread(self._prepare_rewrite, run_id)
+        except Exception as error:
+            await asyncio.to_thread(self._fail_run, run_id, error)
+            raise
+        return await self._execute_prepared(production, graph, checkpointer)
+
+    def _prepare_rewrite(self, run_id: UUID) -> SceneProductionInput:
+        with self._session_factory() as session:
+            run = _require_run(session, run_id)
+            source = (
+                session.get(WorkflowRun, run.parent_workflow_run_id)
+                if run.parent_workflow_run_id
+                else None
+            )
+            if (
+                source is None
+                or source.project_id != run.project_id
+                or source.status is not RunStatus.SUCCEEDED
+                or source.workflow_name != SCENE_PRODUCTION_WORKFLOW_NAME
+                or "producer_rewrite" not in run.input_state
+                or source.input_state.get("approved_blueprint_version_id")
+                != run.input_state.get("approved_blueprint_version_id")
+            ):
+                raise SceneProductionWorkflowRunError("The source draft lineage is unavailable.")
+            blueprint_run_id = _uuid_input(source.input_state, "blueprint_workflow_run_id")
+            version = session.get(
+                ArtifactVersion, _uuid_input(source.input_state, "approved_blueprint_version_id")
+            )
+            if version is None:
+                raise SceneProductionWorkflowRunError(
+                    "The source draft's blueprint is unavailable."
+                )
+            reference = _reference(version)
+        return self._materialize_handoff(blueprint_run_id, reference, rewrite_run_id=run_id)
+
+    async def _execute_prepared(
+        self,
+        production: SceneProductionInput,
+        graph: ProductionCompiledGraph,
+        checkpointer: AsyncSqliteSaver,
+    ) -> SceneProductionWorkflowExecution:
         max_steps, status = self._run_configuration(production.workflow_run_id)
         if status is RunStatus.SUCCEEDED:
             return await self.inspect(production.workflow_run_id)
@@ -410,6 +457,8 @@ class SceneProductionService:
         self,
         blueprint_run_id: UUID,
         approved_blueprint: ArtifactReference,
+        *,
+        rewrite_run_id: UUID | None = None,
     ) -> SceneProductionInput:
         with self._session_factory.begin() as session:
             blueprint_run = _require_run(session, blueprint_run_id)
@@ -422,7 +471,10 @@ class SceneProductionService:
                 approved_blueprint,
                 project_id=blueprint_run.project_id,
             )
-            if blueprint_version.artifact.status is not ArtifactStatus.APPROVED:
+            if (
+                rewrite_run_id is None
+                and blueprint_version.artifact.status is not ArtifactStatus.APPROVED
+            ):
                 raise SceneProductionWorkflowRunError(
                     "scene production requires an approved Blueprint artifact"
                 )
@@ -488,11 +540,13 @@ class SceneProductionService:
             )
             run_seed = _integer_input(blueprint_run.input_state, "run_seed")
             constraints = dict(_mapping_input(blueprint_run.input_state, "benchmark_constraints"))
-            production_run_id = uuid5(
+            production_run_id = rewrite_run_id or uuid5(
                 blueprint_run_id,
                 "agentic-scene-production-workflow",
             )
             production_run = session.get(WorkflowRun, production_run_id)
+            if rewrite_run_id and production_run is None:
+                raise SceneProductionWorkflowRunError("The rewrite request is unavailable.")
             frozen_budget = (
                 RunBudget.from_data(
                     production_run.budget,
@@ -611,6 +665,8 @@ class SceneProductionService:
                             f"Blueprint workflow input {optional_key!r} must be text"
                         )
                     expected_input[optional_key] = optional_value
+            if rewrite_run_id and production_run:
+                expected_input["producer_rewrite"] = production_run.input_state["producer_rewrite"]
             if production_run is None:
                 production_run = WorkflowRun(
                     id=production_run_id,
@@ -642,7 +698,9 @@ class SceneProductionService:
                     )
             elif (
                 production_run.project_id != blueprint_run.project_id
-                or production_run.parent_workflow_run_id != blueprint_run_id
+                or (
+                    not rewrite_run_id and production_run.parent_workflow_run_id != blueprint_run_id
+                )
                 or production_run.workflow_name != SCENE_PRODUCTION_WORKFLOW_NAME
                 or production_run.graph_version != SCENE_PRODUCTION_GRAPH_VERSION
                 or production_run.input_state != expected_input

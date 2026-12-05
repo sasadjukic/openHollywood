@@ -209,6 +209,7 @@ class ProjectWorkspace(WorkspaceModel):
     """Persisted project shell consumed by the three-panel client."""
 
     project: ProjectSummary
+    current_draft_run_id: UUID | None = None
     request_summary: str | None = None
     conversations: list[WorkspaceConversation]
     workflow_runs: list[WorkspaceRun]
@@ -222,6 +223,7 @@ class ProjectWorkspace(WorkspaceModel):
         return cls(
             saved_assessment_view=saved_assessment_view,
             project=ProjectSummary.from_record(record.project),
+            current_draft_run_id=record.current_draft_run_id,
             request_summary=record.request_summary,
             conversations=[
                 WorkspaceConversation.from_record(conversation)

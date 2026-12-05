@@ -50,6 +50,7 @@ from open_hollywood_api.services.blueprint_review import (
     planning_sources,
 )
 from open_hollywood_api.services.run_controls import run_usage
+from open_hollywood_api.services.story_drafts import StoryDraftStore
 from open_hollywood_api.story_intake import STORY_REFERENCE, StoryAttachment
 
 
@@ -157,6 +158,7 @@ class ProjectWorkspaceRecord:
     conversations: tuple[ConversationRecord, ...]
     workflow_runs: tuple[WorkflowRunRecord, ...]
     artifacts: tuple[ArtifactRecord, ...]
+    current_draft_run_id: UUID | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -221,6 +223,7 @@ class WorkspaceStore:
 
     def __init__(self, session_factory: sessionmaker[Session]) -> None:
         self._session_factory = session_factory
+        self.drafts = StoryDraftStore(session_factory)
 
     def list_projects(self) -> tuple[ProjectSummaryRecord, ...]:
         """Return newest-updated projects with durable workspace counts."""
@@ -440,6 +443,9 @@ class WorkspaceStore:
                 raise WorkspaceProjectNotFoundError(str(project_id))
             return ProjectWorkspaceRecord(
                 project=_project_summary(project),
+                current_draft_run_id=UUID(project.settings["current_draft_run_id"])
+                if project.settings.get("current_draft_run_id")
+                else None,
                 request_summary=_request_summary(project),
                 conversations=tuple(
                     _conversation_record(conversation)

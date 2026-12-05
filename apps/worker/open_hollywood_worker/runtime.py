@@ -45,6 +45,7 @@ INTERACTIVE_CONSTRAINTS: dict[str, object] = {
 class _CandidateKind(StrEnum):
     BLUEPRINT = "blueprint"
     PRODUCTION = "production"
+    REWRITE = "rewrite"
 
 
 @dataclass(frozen=True, slots=True)
@@ -157,6 +158,9 @@ class WorkflowWorker:
                         self._active_tasks.pop(run_id, None)
 
     async def _execute(self, candidate: _Candidate) -> None:
+        if candidate.kind is _CandidateKind.REWRITE:
+            await self._production_service.execute_rewrite(candidate.workflow_run_id)
+            return
         if candidate.kind is _CandidateKind.BLUEPRINT:
             await self._blueprint_service.execute(candidate.workflow_run_id)
             return
@@ -218,7 +222,9 @@ class WorkflowWorker:
                 if not self._claim_pending_run(session, run):
                     continue
                 return _Candidate(
-                    kind=_CandidateKind.PRODUCTION,
+                    kind=_CandidateKind.REWRITE
+                    if "producer_rewrite" in run.input_state
+                    else _CandidateKind.PRODUCTION,
                     workflow_run_id=run.id,
                     blueprint_run_id=parent_id,
                     control_run_ids=(run.id,),

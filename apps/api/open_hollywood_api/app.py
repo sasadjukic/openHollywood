@@ -24,6 +24,7 @@ from open_hollywood_api.routes.model_profiles import router as model_profiles_ro
 from open_hollywood_api.routes.q008_inspector import router as q008_inspector_router
 from open_hollywood_api.routes.q013_inspector import router as q013_inspector_router
 from open_hollywood_api.routes.run_controls import router as run_controls_router
+from open_hollywood_api.routes.story_drafts import router as story_drafts_router
 from open_hollywood_api.routes.workflow_events import router as workflow_events_router
 from open_hollywood_api.routes.workspace import router as workspace_router
 from open_hollywood_api.services.artifact_provenance import ArtifactProvenanceService
@@ -193,6 +194,7 @@ def create_app(
     application.include_router(q008_inspector_router, prefix="/api/v1")
     application.include_router(q013_inspector_router, prefix="/api/v1")
     application.include_router(exports_router, prefix="/api/v1")
+    application.include_router(story_drafts_router, prefix="/api/v1")
     application.include_router(model_profiles_router, prefix="/api/v1")
     application.include_router(run_controls_router, prefix="/api/v1")
     return application

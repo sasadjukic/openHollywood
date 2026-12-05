@@ -1,0 +1,482 @@
+import type {
+  DraftSummary,
+  ProducerNote,
+  RewriteRequest,
+  WorkspaceRun,
+} from "@open-hollywood/contracts";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import {
+  fetchDraftComparison,
+  fetchDraftLibrary,
+  fetchStoryDraft,
+  keepStoryDraft,
+  requestStoryRewrite,
+} from "../api";
+
+interface ReaderProps {
+  projectId: string;
+  title: string;
+  runId?: string;
+  runs: WorkspaceRun[];
+  isOpen: boolean;
+  onClose: () => void;
+  onSelect: (id: string) => void;
+}
+
+function draftLabel(drafts: DraftSummary[], id: string) {
+  return `Draft ${String(drafts.findIndex((d) => d.run_id === id) + 1)}`;
+}
+
+export function DraftReader({
+  projectId,
+  title,
+  runId,
+  runs,
+  isOpen,
+  onClose,
+  onSelect,
+}: ReaderProps) {
+  const queryClient = useQueryClient();
+  const [view, setView] = useState<"read" | "rewrite" | "compare">("read");
+  const [comparisonId, setComparisonId] = useState<string>();
+  const completed = runs.filter(
+    (r) => r.workflow_name === "scene_production" && r.status === "succeeded",
+  );
+  const shelf = useQuery({
+    queryKey: [
+      "draft-library",
+      projectId,
+      completed
+        .map((r) => r.id)
+        .sort()
+        .join("/"),
+    ],
+    queryFn: () => fetchDraftLibrary(projectId),
+  });
+  const drafts = shelf.data?.drafts ?? [];
+  const id = runId ?? shelf.data?.current_run_id;
+  const draft = drafts.find((d) => d.run_id === id);
+  const source =
+    draft?.source_run_id ??
+    runs.find((r) => r.id === id)?.parent_workflow_run_id;
+  const baseline =
+    comparisonId ??
+    draft?.source_run_id ??
+    drafts.find((d) => d.run_id !== id)?.run_id;
+  const manuscript = useQuery({
+    queryKey: ["manuscript", projectId, id],
+    enabled: !!draft,
+    queryFn: () => {
+      if (!draft) throw new Error("Choose a completed draft.");
+      return fetchStoryDraft(projectId, draft.run_id);
+    },
+  });
+  const diff = useQuery({
+    queryKey: ["draft-comparison", projectId, baseline, id],
+    enabled: view === "compare" && !!draft && !!baseline,
+    queryFn: () => {
+      if (!draft || !baseline) throw new Error("Choose two completed drafts.");
+      return fetchDraftComparison(projectId, baseline, draft.run_id);
+    },
+  });
+  const keep = useMutation({
+    mutationFn: (target: string) => keepStoryDraft(projectId, target),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["draft-library", projectId],
+        }),
+        queryClient.invalidateQueries({ queryKey: ["workspace", projectId] }),
+        queryClient.invalidateQueries({
+          queryKey: ["project-exports", projectId],
+        }),
+      ]);
+    },
+  });
+  const waiting = runs.find((r) => r.id === id);
+  function select(target: string) {
+    setView("read");
+    setComparisonId(undefined);
+    onSelect(target);
+  }
+  return (
+    <aside
+      id="artifact-inspector"
+      className={`artifact-inspector draft-reader ${isOpen ? "artifact-inspector--open" : ""}`}
+      aria-label="Full story draft"
+    >
+      <header className="inspector-header">
+        <div>
+          <p className="panel-label">Full draft</p>
+          <h2>{title}</h2>
+        </div>
+        <button type="button" className="text-button" onClick={onClose}>
+          Close
+        </button>
+      </header>
+      {shelf.isPending ? (
+        <p className="draft-message">Loading drafts…</p>
+      ) : shelf.error ? (
+        <p role="alert">{shelf.error.message}</p>
+      ) : !draft ? (
+        <div className="draft-message" role="status">
+          <p>
+            {!id || waiting?.status === "succeeded"
+              ? "The saved manuscript is unavailable."
+              : waiting?.status === "failed"
+                ? (waiting.failure_detail ??
+                  waiting.error_message ??
+                  "The rewrite failed.")
+                : waiting?.status === "cancelled"
+                  ? "The rewrite was stopped."
+                  : waiting?.status === "paused"
+                    ? "The rewrite is paused."
+                    : "The rewrite is in production."}
+          </p>
+          {source && drafts.some((d) => d.run_id === source) && (
+            <button
+              className="secondary-action"
+              onClick={() => {
+                select(source);
+              }}
+            >
+              Read source draft
+            </button>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="artifact-toolbar draft-toolbar">
+            <label>
+              Manuscript
+              <select
+                aria-label="Manuscript draft"
+                value={draft.run_id}
+                onChange={(e) => {
+                  select(e.target.value);
+                }}
+              >
+                {drafts.map((d) => (
+                  <option key={d.run_id} value={d.run_id}>
+                    {draftLabel(drafts, d.run_id)}
+                    {shelf.data.current_run_id === d.run_id ? " · Current" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {shelf.data.current_run_id !== id && (
+              <button
+                className="text-button"
+                disabled={keep.isPending}
+                onClick={() => {
+                  keep.mutate(draft.run_id);
+                }}
+              >
+                Keep as current draft
+              </button>
+            )}
+          </div>
+          {keep.error && <p role="alert">{keep.error.message}</p>}
+          <div className="draft-actions" aria-label="Manuscript views">
+            <button
+              aria-pressed={view === "read"}
+              onClick={() => {
+                setView("read");
+              }}
+            >
+              Read
+            </button>
+            {drafts.length > 1 && (
+              <button
+                aria-pressed={view === "compare"}
+                onClick={() => {
+                  setView("compare");
+                }}
+              >
+                Compare drafts
+              </button>
+            )}
+            {draft.can_rewrite && (
+              <button
+                aria-pressed={view === "rewrite"}
+                onClick={() => {
+                  setView("rewrite");
+                }}
+              >
+                Request a rewrite
+              </button>
+            )}
+          </div>
+          <div
+            hidden={view === "rewrite" && !!manuscript.data}
+            className="inspector-scroll draft-body"
+            key={`${draft.run_id}/${view}`}
+          >
+            {draft.source_run_id && draft.direction && (
+              <details className="draft-direction">
+                <summary>
+                  Producer notes from {draftLabel(drafts, draft.source_run_id)}
+                </summary>
+                <ul>
+                  {draft.direction.notes.map((n, i) => (
+                    <li key={i}>
+                      <strong>
+                        {n.scene_number
+                          ? `Scene ${String(n.scene_number)}`
+                          : "Whole story"}
+                      </strong>{" "}
+                      · {n.text}
+                    </li>
+                  ))}
+                </ul>
+                {draft.direction.preserve && (
+                  <p>Keep · {draft.direction.preserve}</p>
+                )}
+              </details>
+            )}
+            {view === "compare" ? (
+              <>
+                <label>
+                  Compare {draftLabel(drafts, draft.run_id)} with{" "}
+                  <select
+                    aria-label="Comparison draft"
+                    value={baseline}
+                    onChange={(e) => {
+                      setComparisonId(e.target.value);
+                    }}
+                  >
+                    {drafts
+                      .filter((d) => d.run_id !== id)
+                      .map((d) => (
+                        <option key={d.run_id} value={d.run_id}>
+                          {draftLabel(drafts, d.run_id)}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                {diff.isPending ? (
+                  <p>Comparing drafts…</p>
+                ) : diff.error ? (
+                  <p role="alert">{diff.error.message}</p>
+                ) : (
+                  <>
+                    <p>
+                      {diff.data.filter((s) => s.changed).length} of{" "}
+                      {diff.data.length} scenes changed.
+                    </p>
+                    {diff.data.map((s, i) => (
+                      <details
+                        className="draft-change"
+                        key={s.scene_id}
+                        open={s.changed}
+                      >
+                        <summary>
+                          {i + 1}. {s.after_title ?? s.before_title}
+                          {s.changed ? "" : " · Unchanged"}
+                        </summary>
+                        {s.before_title &&
+                          s.after_title &&
+                          s.before_title !== s.after_title && (
+                            <p>Earlier title · {s.before_title}</p>
+                          )}
+                        {s.blocks.map((b, j) =>
+                          b.kind === "kept" ? (
+                            <details key={j}>
+                              <summary>Unchanged text</summary>
+                              <p className="draft-prose">
+                                {b.paragraphs.join("\n")}
+                              </p>
+                            </details>
+                          ) : (
+                            <div
+                              className={`draft-diff draft-diff--${b.kind}`}
+                              key={j}
+                            >
+                              <strong>
+                                {b.kind === "added" ? "Added" : "Removed"}
+                              </strong>
+                              <p className="draft-prose">
+                                {b.paragraphs.join("\n")}
+                              </p>
+                            </div>
+                          ),
+                        )}
+                      </details>
+                    ))}
+                  </>
+                )}
+              </>
+            ) : manuscript.isPending ? (
+              <p>Opening manuscript…</p>
+            ) : manuscript.error ? (
+              <p role="alert">{manuscript.error.message}</p>
+            ) : view === "read" ? (
+              manuscript.data.scenes.map((s) => (
+                <section key={s.version_id} className="draft-scene">
+                  <h3>
+                    {s.scene_number}. {s.title}
+                  </h3>
+                  <div className="draft-prose">{s.prose}</div>
+                </section>
+              ))
+            ) : null}
+          </div>
+          {draft.can_rewrite && manuscript.data && (
+            <div
+              key={draft.run_id}
+              hidden={view !== "rewrite"}
+              className="inspector-scroll draft-body"
+            >
+              <RewriteForm
+                projectId={projectId}
+                draftId={draft.run_id}
+                label={draftLabel(drafts, draft.run_id)}
+                scenes={manuscript.data.scenes}
+                onQueued={async (newId) => {
+                  await queryClient.invalidateQueries({
+                    queryKey: ["workspace", projectId],
+                  });
+                  select(newId);
+                }}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </aside>
+  );
+}
+
+function RewriteForm({
+  projectId,
+  draftId,
+  label,
+  scenes,
+  onQueued,
+}: {
+  projectId: string;
+  draftId: string;
+  label: string;
+  scenes: { scene_number: number; title: string }[];
+  onQueued: (id: string) => Promise<void>;
+}) {
+  const [notes, setNotes] = useState<ProducerNote[]>([{ text: "" }]);
+  const [preserve, setPreserve] = useState("");
+  const lastRequest = useRef<{ body: string; id: string } | null>(null);
+  const submit = useMutation({
+    mutationFn: (direction: RewriteRequest) => {
+      const body = JSON.stringify(direction);
+      if (lastRequest.current?.body !== body)
+        lastRequest.current = { body, id: crypto.randomUUID() };
+      return requestStoryRewrite(
+        projectId,
+        draftId,
+        lastRequest.current.id,
+        direction,
+      );
+    },
+    onSuccess: onQueued,
+  });
+  function update(i: number, n: ProducerNote) {
+    setNotes(notes.map((old, index) => (index === i ? n : old)));
+  }
+  return (
+    <form
+      className="rewrite-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (notes.every((n) => n.text.trim()) && !submit.isPending)
+          submit.mutate({
+            notes: notes.map((n) => ({ ...n, text: n.text.trim() })),
+            preserve: preserve.trim() || null,
+          });
+      }}
+    >
+      <h3>Rewrite {label}</h3>
+      <p>
+        Give up to three focused notes. The writer revisits each scene under the
+        approved blueprint and checks continuity through the ending.
+      </p>
+      <fieldset disabled={submit.isPending}>
+        {notes.map((n, i) => (
+          <div key={i} className="rewrite-note">
+            <label>
+              Note {i + 1}
+              <select
+                aria-label={`Scope for note ${String(i + 1)}`}
+                value={n.scene_number ?? ""}
+                onChange={(e) => {
+                  update(i, {
+                    ...n,
+                    scene_number: e.target.value
+                      ? Number(e.target.value)
+                      : null,
+                  });
+                }}
+              >
+                <option value="">Whole story</option>
+                {scenes.map((s) => (
+                  <option key={s.scene_number} value={s.scene_number}>
+                    {s.scene_number}. {s.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <textarea
+              aria-label={`Producer note ${String(i + 1)}`}
+              rows={3}
+              required
+              maxLength={1000}
+              value={n.text}
+              onChange={(e) => {
+                update(i, { ...n, text: e.target.value });
+              }}
+            />
+            {notes.length > 1 && (
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  setNotes(notes.filter((_, index) => index !== i));
+                }}
+              >
+                Remove note {i + 1}
+              </button>
+            )}
+          </div>
+        ))}
+        {notes.length < 3 && (
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => {
+              setNotes([...notes, { text: "" }]);
+            }}
+          >
+            Add another note
+          </button>
+        )}
+        <label>
+          What should the writer keep? (optional)
+          <textarea
+            rows={2}
+            maxLength={1000}
+            value={preserve}
+            onChange={(e) => {
+              setPreserve(e.target.value);
+            }}
+          />
+        </label>
+        <button
+          className="primary-action"
+          type="submit"
+          disabled={notes.some((n) => !n.text.trim()) || submit.isPending}
+        >
+          {submit.isPending ? "Requesting…" : "Start rewrite"}
+        </button>
+      </fieldset>
+      {submit.error && <p role="alert">{submit.error.message}</p>}
+    </form>
+  );
+}

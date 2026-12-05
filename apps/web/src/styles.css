@@ -1249,6 +1249,106 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--border);
 }
 
+.manuscript-actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.read-draft-button {
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.read-draft-button:disabled {
+  color: var(--muted-dim);
+  cursor: not-allowed;
+}
+
+.draft-toolbar,
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.draft-actions {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.draft-actions button,
+.draft-body select,
+.rewrite-form textarea {
+  padding: 6px 9px;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--panel-deep);
+  color: var(--text);
+}
+
+.draft-actions button {
+  cursor: pointer;
+}
+.draft-actions button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.draft-message {
+  padding: 0 20px;
+}
+.draft-body {
+  padding: 18px clamp(14px, 4%, 36px);
+}
+.draft-scene,
+.draft-change {
+  max-width: 66ch;
+  margin: 0 auto 24px;
+}
+.draft-scene h3 {
+  font: 600 1.2rem var(--serif);
+}
+.draft-prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1.04rem/1.75 var(--serif);
+}
+.draft-direction,
+.draft-change summary {
+  margin-bottom: 14px;
+}
+.draft-reader summary {
+  cursor: pointer;
+}
+.draft-diff {
+  padding: 8px 12px;
+  margin-block: 10px;
+  border-inline-start: 3px solid var(--blue);
+}
+.draft-diff--removed {
+  border-color: var(--pink);
+}
+.rewrite-form fieldset,
+.rewrite-form label,
+.rewrite-note {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.rewrite-form fieldset {
+  border: 0;
+  padding: 0;
+  gap: 14px;
+}
+.rewrite-form textarea {
+  width: 100%;
+  resize: vertical;
+}
+.rewrite-form button {
+  justify-self: start;
+}
+
 .panel-label {
   margin: 0 0 5px;
 }

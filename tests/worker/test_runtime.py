@@ -42,6 +42,7 @@ from open_hollywood_api.services.production_workflow import (
     SceneProductionService,
     SceneProductionWorkflowRunError,
 )
+from open_hollywood_api.services.run_controls import RunControlStore
 from open_hollywood_api.services.workflow_commands import QueuedWorkflowCommandService
 from open_hollywood_api.services.workspace import WorkspaceStore
 from open_hollywood_api.story_intake import StoryAttachment
@@ -158,9 +159,36 @@ def anyio_backend() -> str:
     return "asyncio"
 
 
+class RewriteGateway(ProductionFixtureGateway):
+    interrupted: bool = False
+
+    async def generate(self, request: ModelRequest) -> ModelResponse:
+        payload = json.loads(request.messages[-1].content)
+        packet = payload.get("producer_rewrite")
+        if packet and request.invocation.specialist_role == "scene_writer":
+            if payload["assignment"]["unit_number"] == 2 and not self.interrupted:
+                self.interrupted = True
+                await asyncio.Event().wait()
+            response = await super().generate(request)
+            content = json.loads(response.content)
+            content["prose"] = packet["source_scene"]["prose"]
+            if packet["notes"]:
+                content["prose"] += "\n\nThe pigeon folded the letter into a little boat."
+            return replace(response, content=json.dumps(content))
+        return await super().generate(request)
+
+
 @pytest.mark.parametrize(
     "scenario",
-    ["premise", "attachment", "composer_after_edit", "evaluation_retry", "cast_add", "cast_remove"],
+    [
+        "premise",
+        "attachment",
+        "composer_after_edit",
+        "evaluation_retry",
+        "cast_add",
+        "cast_remove",
+        "rewrite",
+    ],
 )
 async def test_worker_claims_browser_story_and_completes_production(
     migrated_database_path: Path,
@@ -168,7 +196,7 @@ async def test_worker_claims_browser_story_and_completes_production(
     scenario: str,
 ) -> None:
     file_only = scenario == "attachment"
-    edit_logline = scenario != "premise"
+    edit_logline = scenario not in {"premise", "rewrite"}
     retry_node = "evaluation" if scenario == "evaluation_retry" else "integration"
     session_factory = create_session_factory(database_engine)
     premise = "A courier pigeon discovers that the city's drones are exchanging secrets."
@@ -182,6 +210,8 @@ async def test_worker_claims_browser_story_and_completes_production(
         if scenario in {"composer_after_edit", "cast_add", "cast_remove"}
         else ProductionFixtureGateway(premise, prompt)
     )
+    if scenario == "rewrite":
+        gateway = RewriteGateway(premise, prompt)
     profile_store = ModelProfileStore(session_factory)
     profile_store.list_profiles()
     local_profile_id = BUILTIN_PROFILE_IDS[ModelProfileMode.LOCAL]
@@ -470,6 +500,10 @@ async def test_worker_claims_browser_story_and_completes_production(
             if edit_logline:
                 with pytest.raises(SceneProductionWorkflowRunError, match="lineage"):
                     await production_service.prepare(active_blueprint_run_id, original)
+            if isinstance(gateway, RewriteGateway):
+                await _exercise_manuscript_rewrites(
+                    session_factory, created.project_id, gateway, worker
+                )
             if scenario == "cast_remove":
                 calls = len(gateway.requests)
                 restored_run = blueprint_service.queue_blueprint_continuation(
@@ -647,6 +681,109 @@ async def test_worker_claims_browser_story_and_completes_production(
         )
         assert invocation_count is not None and invocation_count > 0
         assert scene_count is not None and scene_count >= 3
+
+
+async def _exercise_manuscript_rewrites(
+    session_factory: sessionmaker[Session],
+    project_id: UUID,
+    gateway: RewriteGateway,
+    worker: WorkflowWorker,
+) -> None:
+    store = WorkspaceStore(session_factory)
+    exports = ProjectExportStore(session_factory)
+    app = create_app(workspace_store=store)
+    path = f"/api/v1/projects/{project_id}/drafts"
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        library = (await client.get(path)).json()
+        source_id = library["current_run_id"]
+        first = (await client.get(f"{path}/{source_id}")).json()
+        first_export = exports.render(project_id, "markdown")
+        request_path = f"{path}/{source_id}/rewrites/{uuid4()}"
+        rewrite_request = {
+            "notes": [{"scene_number": 2, "text": "Let the pigeon fold the letter."}],
+            "preserve": "Keep the ending.",
+        }
+        assert (await client.put(request_path, json={"notes": []})).status_code == 422
+        assert (
+            await client.put(
+                request_path, json={"notes": [{"scene_number": 8, "text": "Change it"}]}
+            )
+        ).status_code == 409
+        assert (
+            await client.get(path.replace(str(project_id), str(uuid4())) + f"/{source_id}")
+        ).status_code == 409
+        one, two = await asyncio.gather(
+            client.put(request_path, json=rewrite_request),
+            client.put(request_path, json=rewrite_request),
+        )
+        assert one.status_code == two.status_code == 200 and one.json() == two.json()
+        candidate_id = UUID(one.json())
+        assert (
+            await client.put(request_path, json={"notes": [{"text": "A different request."}]})
+        ).status_code == 409
+        await _wait_for(lambda: gateway.interrupted, timeout_seconds=20)
+        await worker.stop()
+        assert exports.render(project_id, "markdown").content == first_export.content
+        await worker.start()
+        await _wait_for(
+            lambda: _run_status(session_factory, candidate_id) is RunStatus.SUCCEEDED,
+            timeout_seconds=25,
+        )
+        candidate = (await client.get(f"{path}/{candidate_id}")).json()
+        assert candidate["blueprint_version_id"] == first["blueprint_version_id"]
+        assert (await client.get(f"{path}/{source_id}")).json() == first
+        assert (await client.get(path)).json()["current_run_id"] == source_id
+        compare = (await client.get(f"{path}/{candidate_id}/comparison/{source_id}")).json()
+        assert [i for i, row in enumerate(compare, 1) if row["changed"]] == [2]
+        assert candidate["scenes"][1]["prose"].endswith("a little boat.")
+        for r in gateway.requests:
+            payload = json.loads(r.messages[-1].content)
+            if r.invocation.specialist_role != "scene_writer" or "producer_rewrite" not in payload:
+                continue
+            number = payload["assignment"]["unit_number"]
+            packet = payload["producer_rewrite"]
+            assert packet["preserve"] == rewrite_request["preserve"]
+            assert packet["notes"] == (["Let the pigeon fold the letter."] if number == 2 else [])
+            assert (
+                UUID(first["scenes"][number - 1]["version_id"])
+                in r.invocation.input_artifact_version_ids
+            )
+        assert (await client.put(f"{path}/{candidate_id}/selection")).status_code == 200
+        assert exports.render(project_id, "markdown").content != first_export.content
+        assert (
+            exports.render(project_id, "markdown", UUID(source_id)).content == first_export.content
+        )
+        assert (await client.put(f"{path}/{source_id}/selection")).status_code == 200
+        assert exports.render(project_id, "markdown").content == first_export.content
+        third = await client.put(
+            f"{path}/{candidate_id}/rewrites/{uuid4()}",
+            json={"notes": [{"text": "Bring the letter motif forward."}]},
+        )
+        assert third.status_code == 200
+        third_id = UUID(third.json())
+        await _wait_for(
+            lambda: _run_status(session_factory, third_id) is RunStatus.SUCCEEDED,
+            timeout_seconds=25,
+        )
+        rounds = (await client.get(path)).json()
+        assert rounds["current_run_id"] == source_id
+        assert rounds["drafts"][-1]["source_run_id"] == str(candidate_id)
+        with session_factory() as session:
+            third_run = session.get(WorkflowRun, third_id)
+            assert third_run is not None
+            assert third_run.input_state["producer_rewrite"]["source_scenes"] == {
+                s["scene_id"]: s["version_id"] for s in candidate["scenes"]
+            }
+        assert (await client.get(f"{path}/{candidate_id}")).json() == candidate
+        await worker.stop()
+        cancelled = await client.put(f"{path}/{source_id}/rewrites/{uuid4()}", json=rewrite_request)
+        assert cancelled.status_code == 200
+        cancelled_id = UUID(cancelled.json())
+        RunControlStore(session_factory).stop(
+            cancelled_id, RunControlCommand(id=uuid4(), action=RunControlAction.STOP)
+        )
+        assert _run_status(session_factory, cancelled_id) is RunStatus.CANCELLED
+        assert (await client.get(path)).json() == rounds
 
 
 async def _edit_review(

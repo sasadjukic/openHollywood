@@ -60,3 +60,4 @@ tradeoffs. Status values are `Proposed`, `Accepted`, `Superseded`, or `Rejected`
 | [0067](0067-observed-saved-review-publication.md) | One observed saved-review delivery across exact artifact selections | Accepted for the local Q008 publisher |
 | [0068](0068-producer-logline-edits.md) | Producer logline edits at blueprint review | Accepted |
 | [0069](0069-producer-planning-edits.md) | Direct edits to planning artifacts at blueprint review | Accepted |
+| [0070](0070-producer-directed-story-rewrites.md) | Commission and compare rewrites of a completed short story | Accepted |

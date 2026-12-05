@@ -1200,6 +1200,12 @@ The manifest reports the exact immutable scene-version IDs used. A project
 that does not yet form a complete, contiguous manuscript reports no available
 formats, and a direct download attempt returns `409 Conflict`.
 
+Choose **Read full draft** beside the exports to open a finished story in the
+inspector. **Request a rewrite** accepts one to three whole-story or scene notes
+and an optional detail to preserve. Read the resulting draft or use **Compare
+drafts** to review the changes. **Keep as current draft** sets the default for
+reading and export. Earlier drafts remain in the manuscript selector.
+
 When a FastAPI route or response model changes, regenerate the shared SDK:
 
 ```powershell

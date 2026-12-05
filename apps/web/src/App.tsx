@@ -36,6 +36,7 @@ import {
   submitDecision,
 } from "./api";
 import { ArtifactInspector } from "./components/ArtifactInspector";
+import { DraftReader } from "./components/DraftReader";
 import { ModelSettings } from "./components/ModelSettings";
 import { Timeline } from "./components/Timeline";
 import { WorkspacePanels } from "./components/WorkspacePanels";
@@ -83,6 +84,10 @@ export function App() {
   const [isCreatingStory, setCreatingStory] = useState(false);
   const [isNavigationOpen, setNavigationOpen] = useState(false);
   const [isInspectorOpen, setInspectorOpen] = useState(false);
+  const [reader, setReader] = useState<{
+    projectId: string;
+    runId?: string;
+  } | null>(null);
   const [isSettingsOpen, setSettingsOpen] = useState(false);
   const intakeRequestId = useRef<string | null>(null);
 
@@ -135,7 +140,11 @@ export function App() {
       if (readOnlyWorkspace || !latestRun) {
         return false;
       }
-      if (latestRun.status === "pending" || latestRun.status === "running") {
+      if (
+        query.state.data?.workflow_runs.some(
+          (run) => run.status === "pending" || run.status === "running",
+        )
+      ) {
         return 1_000;
       }
       return latestRun.workflow_name === "story_blueprint" &&
@@ -186,9 +195,19 @@ export function App() {
     workspace?.workflow_runs.find((run) => run.id === requestedRunId) ??
     workspace?.workflow_runs[0];
   const activeRunId = activeRun?.id ?? null;
-  const exportRunId = activeRun?.accepted_scene_version_ids?.length
-    ? activeRun.id
-    : undefined;
+  const hasReadableDraft = workspace?.workflow_runs.some(
+    (run) =>
+      run.workflow_name === "scene_production" &&
+      run.status === "succeeded" &&
+      run.approved_blueprint_version_id &&
+      run.accepted_scene_version_ids?.length,
+  );
+  const exportRunId =
+    !requestedRunId && workspace?.current_draft_run_id
+      ? workspace.current_draft_run_id
+      : activeRun?.accepted_scene_version_ids?.length
+        ? activeRun.id
+        : undefined;
   const exportsQuery = useQuery({
     enabled:
       !readOnlyWorkspace &&
@@ -659,6 +678,7 @@ export function App() {
       : "connected";
 
   function openArtifact(id: string) {
+    setReader(null);
     setRequestedArtifactId(id);
     setRequestedVersionId(null);
     setInspectorOpen(true);
@@ -753,6 +773,7 @@ export function App() {
                       type="button"
                       onClick={() => {
                         setCreatingStory(false);
+                        setReader(null);
                         setRequestedProjectId(project.id);
                         setRequestedRunId(null);
                         setRequestedArtifactId(null);
@@ -934,23 +955,41 @@ export function App() {
                 </div>
                 <div className="story-actions">
                   {!readOnlyWorkspace && (
-                    <ExportControls
-                      workflowRunId={exportRunId}
-                      availableFormats={
-                        exportsQuery.data?.available_formats ?? []
-                      }
-                      isLoading={exportsQuery.isPending}
-                      projectId={workspace.project.id}
-                      unavailableReason={
-                        exportsQuery.data?.unavailable_reason ?? null
-                      }
-                    />
+                    <div className="manuscript-actions">
+                      <button
+                        type="button"
+                        className="secondary-action read-draft-button"
+                        disabled={!hasReadableDraft}
+                        onClick={() => {
+                          setReader({
+                            projectId: workspace.project.id,
+                            runId: exportRunId,
+                          });
+                          setInspectorOpen(true);
+                          setNavigationOpen(false);
+                        }}
+                      >
+                        Read full draft
+                      </button>
+                      <ExportControls
+                        workflowRunId={exportRunId}
+                        availableFormats={
+                          exportsQuery.data?.available_formats ?? []
+                        }
+                        isLoading={exportsQuery.isPending}
+                        projectId={workspace.project.id}
+                        unavailableReason={
+                          exportsQuery.data?.unavailable_reason ?? null
+                        }
+                      />
+                    </div>
                   )}
                   <div className="run-summary">
                     {workspace.workflow_runs.length > 1 && activeRun && (
                       <RunAttemptSelector
                         activeRunId={activeRun.id}
                         onChange={(runId) => {
+                          setReader(null);
                           setRequestedVersionId(null);
                           setRequestedRunId(runId);
                         }}
@@ -1115,81 +1154,101 @@ export function App() {
           )}
         </main>
 
-        <ArtifactInspector
-          reviewedVersionId={
-            openReview
-              ? selectedArtifactId === reviewArtifact?.id
-                ? reviewVersionId
-                : sourceVersionId
-              : null
-          }
-          onContinue={
-            !readOnlyWorkspace &&
-            !(openReview && selectedVersionId === reviewVersionId)
-              ? (runId) => {
-                  setRequestedRunId(runId);
-                  setRequestedVersionId(selectedVersionId);
-                  decisionMutation.reset();
-                }
-              : undefined
-          }
-          embeddedItem={embeddedItem}
-          planningEditor={planningEditor}
-          loglineEditor={
-            canEditLogline &&
-            reviewToken &&
-            selectedVersionId &&
-            selectedProjectId
-              ? {
-                  value: editingLogline ? loglineDraft.text : null,
-                  busy:
-                    loglineMutation.isPending ||
-                    decisionMutation.isPending ||
-                    !!currentDraft ||
-                    planningMutation.isPending,
-                  error:
-                    loglineMutation.variables?.interruptId ===
-                      activeRun.active_interrupt_id &&
-                    loglineMutation.error instanceof Error
-                      ? loglineMutation.error.message
-                      : null,
-                  onChange: (value) => {
-                    loglineMutation.reset();
-                    setLoglineDraft(
-                      value === null
-                        ? null
-                        : {
-                            versionId: selectedVersionId,
-                            interruptId: reviewToken,
-                            text: value,
-                          },
-                    );
-                  },
-                  onSave: () => {
-                    if (editingLogline)
-                      loglineMutation.mutate({
-                        projectId: selectedProjectId,
-                        workflowRunId: activeRun.id,
-                        interruptId: loglineDraft.interruptId,
-                        parentVersionId: loglineDraft.versionId,
-                        logline: loglineDraft.text,
-                      });
-                  },
-                }
-              : undefined
-          }
-          assessmentView={workspace?.saved_assessment_view}
-          projectId={selectedProjectId}
-          artifact={selectedArtifact}
-          detail={artifactDetailQuery.data}
-          isLoading={artifactDetailQuery.isPending}
-          isOpen={isInspectorOpen}
-          onClose={() => {
-            setInspectorOpen(false);
-          }}
-          onSelectVersion={setRequestedVersionId}
-          selectedVersionId={selectedVersionId}
-        />
+        {reader?.projectId === selectedProjectId && workspace ? (
+          <DraftReader
+            key={reader.projectId}
+            projectId={reader.projectId}
+            title={workspace.project.name}
+            runId={reader.runId}
+            isOpen={isInspectorOpen}
+            runs={workspace.workflow_runs}
+            onClose={() => {
+              setReader(null);
+              setInspectorOpen(false);
+            }}
+            onSelect={(runId) => {
+              setRequestedRunId(runId);
+              setRequestedVersionId(null);
+              setReader({ projectId: reader.projectId, runId });
+            }}
+          />
+        ) : (
+          <ArtifactInspector
+            reviewedVersionId={
+              openReview
+                ? selectedArtifactId === reviewArtifact?.id
+                  ? reviewVersionId
+                  : sourceVersionId
+                : null
+            }
+            onContinue={
+              !readOnlyWorkspace &&
+              !(openReview && selectedVersionId === reviewVersionId)
+                ? (runId) => {
+                    setRequestedRunId(runId);
+                    setRequestedVersionId(selectedVersionId);
+                    decisionMutation.reset();
+                  }
+                : undefined
+            }
+            embeddedItem={embeddedItem}
+            planningEditor={planningEditor}
+            loglineEditor={
+              canEditLogline &&
+              reviewToken &&
+              selectedVersionId &&
+              selectedProjectId
+                ? {
+                    value: editingLogline ? loglineDraft.text : null,
+                    busy:
+                      loglineMutation.isPending ||
+                      decisionMutation.isPending ||
+                      !!currentDraft ||
+                      planningMutation.isPending,
+                    error:
+                      loglineMutation.variables?.interruptId ===
+                        activeRun.active_interrupt_id &&
+                      loglineMutation.error instanceof Error
+                        ? loglineMutation.error.message
+                        : null,
+                    onChange: (value) => {
+                      loglineMutation.reset();
+                      setLoglineDraft(
+                        value === null
+                          ? null
+                          : {
+                              versionId: selectedVersionId,
+                              interruptId: reviewToken,
+                              text: value,
+                            },
+                      );
+                    },
+                    onSave: () => {
+                      if (editingLogline)
+                        loglineMutation.mutate({
+                          projectId: selectedProjectId,
+                          workflowRunId: activeRun.id,
+                          interruptId: loglineDraft.interruptId,
+                          parentVersionId: loglineDraft.versionId,
+                          logline: loglineDraft.text,
+                        });
+                    },
+                  }
+                : undefined
+            }
+            assessmentView={workspace?.saved_assessment_view}
+            projectId={selectedProjectId}
+            artifact={selectedArtifact}
+            detail={artifactDetailQuery.data}
+            isLoading={artifactDetailQuery.isPending}
+            isOpen={isInspectorOpen}
+            onClose={() => {
+              setInspectorOpen(false);
+            }}
+            onSelectVersion={setRequestedVersionId}
+            selectedVersionId={selectedVersionId}
+          />
+        )}
       </WorkspacePanels>
 
       {(isNavigationOpen || isInspectorOpen) && (

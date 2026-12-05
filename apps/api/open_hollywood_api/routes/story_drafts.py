@@ -1,0 +1,66 @@
+"""Manuscript reading, comparison, selection and bounded rewrite requests."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from typing import Annotated
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
+from open_hollywood_engine.secrets import SecretLeakError
+
+from open_hollywood_api.dependencies import get_workspace_store
+from open_hollywood_api.services.story_drafts import (
+    DraftError,
+    DraftLibrary,
+    RewriteRequest,
+    SceneComparison,
+    StoryDraft,
+)
+from open_hollywood_api.services.workspace import WorkspaceStore
+
+router = APIRouter(prefix="/projects/{project_id}/drafts", tags=["story-drafts"])
+Store = Annotated[WorkspaceStore, Depends(get_workspace_store)]
+
+
+@contextmanager
+def draft_errors() -> Iterator[None]:
+    try:
+        yield
+    except SecretLeakError as exc:
+        raise HTTPException(422, "The rewrite notes contain credential material.") from exc
+    except DraftError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+@router.get("", operation_id="listStoryDrafts")
+def list_drafts(project_id: UUID, store: Store) -> DraftLibrary:
+    with draft_errors():
+        return store.drafts.library(project_id)
+
+
+@router.get("/{run_id}", operation_id="readStoryDraft")
+def read_draft(project_id: UUID, run_id: UUID, store: Store) -> StoryDraft:
+    with draft_errors():
+        return store.drafts.read(project_id, run_id)
+
+
+@router.get("/{run_id}/comparison/{earlier_id}", operation_id="compareStoryDrafts")
+def compare_drafts(
+    project_id: UUID, run_id: UUID, earlier_id: UUID, store: Store
+) -> list[SceneComparison]:
+    with draft_errors():
+        return store.drafts.compare(project_id, earlier_id, run_id)
+
+
+@router.put("/{run_id}/selection", operation_id="selectStoryDraft")
+def keep_draft(project_id: UUID, run_id: UUID, store: Store) -> UUID:
+    with draft_errors():
+        return store.drafts.select(project_id, run_id)
+
+
+@router.put("/{run_id}/rewrites/{request_id}", operation_id="commissionStoryRewrite")
+def commission_rewrite(
+    project_id: UUID, run_id: UUID, request_id: UUID, request: RewriteRequest, store: Store
+) -> UUID:
+    with draft_errors():
+        return store.drafts.commission(project_id, run_id, request_id, request)

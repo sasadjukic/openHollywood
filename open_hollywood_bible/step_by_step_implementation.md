@@ -30,7 +30,12 @@ The producer confirmed fast startup and working dividers, then reported a clippe
 - [x] **Producer trial · cast addition.** On *Super Picnic*, the producer confirmed that Gary appeared in the blueprint’s character list and had his own character artifact.
 - [ ] **Producer trial · cast removal.** Remove a character, review the affected planning items, and check the revised scenes before approving. [Trial instructions](producer_revision_plan.md#2-edit-the-planning-artifacts-you-actually-review)
 
-Steps 3–7 remain planned.
+- [x] **Step 3 implementation · 2026-12-05.** Read the full manuscript in the inspector, give up to three whole-story or scene-specific notes and an optional preservation instruction, and commission a separate rewrite under the selected draft’s approved blueprint. Compare the candidate with its source or the first draft, choose the current draft, and export either version. The worker regression exercises duplicate submissions, interruption and recovery, scene scope, comparison, and preservation of the first draft’s export. [Rewrite decision](../docs/adr/0070-producer-directed-story-rewrites.md)
+  Chrome covered reading, retaining notes while referring back to the manuscript, candidate delivery, comparison, selection after reload, and export of Draft 1. A worker trial branched a third draft from the second and stopped a separate rewrite. On an in-memory copy, the saved *Innocence* and *Super Picnic* productions supplied their original blueprints, prose and story bibles for all four and six scenes respectively. These checks made zero live model calls. [Browser regression](../apps/web/e2e/story-rewrite.mjs) · [Worker regression](../tests/worker/test_runtime.py)
+  All 3,138 Python tests and 56 web tests passed. Ruff, strict mypy, Prettier, ESLint, TypeScript, the production build and both Chrome reader and panel checks passed.
+- [x] **Producer trial · completed-story rewrite.** On *Innocence*, the producer confirmed the rewrite changed the opening and later references to Mason’s scars, beard, and hair while preserving the rest of the story. They liked switching between drafts and story artifacts in the right panel. Their visibility feedback led to blue text on **Read full draft** when a manuscript is available and a disabled grey button before the first draft is ready. [Trial instructions](producer_revision_plan.md#3-commission-draft-2-and-compare-it-with-draft-1)
+
+Steps 4–7 remain planned.
 
 ## Status legend
 

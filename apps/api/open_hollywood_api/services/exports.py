@@ -73,6 +73,21 @@ class ExportNotReadyError(RuntimeError):
     """Raised when approved scene artifacts cannot form a complete manuscript."""
 
 
+def accepted_scene_ids(completion: dict[str, Any] | None) -> tuple[UUID, ...]:
+    """Read the ordered scene version IDs captured when production finished."""
+    values = completion.get("accepted_scene_version_ids") if completion else None
+    message = "This attempt has no complete record of its accepted scenes."
+    if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
+        raise ExportNotReadyError(message)
+    try:
+        ids = tuple(UUID(value) for value in values)
+    except ValueError as error:
+        raise ExportNotReadyError(message) from error
+    if len(set(ids)) != len(ids):
+        raise ExportNotReadyError(message)
+    return ids
+
+
 class ProjectExportStore:
     """Read immutable scene versions and render local project downloads."""
 
@@ -145,21 +160,17 @@ class ProjectExportStore:
             .order_by(WorkflowEvent.id.desc())
             .limit(1)
         )
-        if run_id:
-            query = query.where(WorkflowRun.id == run_id)
         with self._session_factory() as session:
+            if run_id is None:
+                project = session.get(Project, project_id)
+                if project and project.settings.get("current_draft_run_id"):
+                    run_id = UUID(project.settings["current_draft_run_id"])
+            if run_id:
+                query = query.where(WorkflowRun.id == run_id)
             payload = session.scalar(query)
         if payload is None and run_id is None:
             return None  # Older projects can have approved scenes without a completion record.
-        ids = payload.get("accepted_scene_version_ids") if payload else None
-        if (
-            not isinstance(ids, list)
-            or not ids
-            or not all(isinstance(v, str) for v in ids)
-            or len(set(ids)) != len(ids)
-        ):
-            raise ExportNotReadyError("This attempt has no complete record of its accepted scenes.")
-        return frozenset(ids)
+        return frozenset(str(version_id) for version_id in accepted_scene_ids(payload))
 
     def _load_project(self, project_id: UUID) -> Project:
         with self._session_factory() as session:

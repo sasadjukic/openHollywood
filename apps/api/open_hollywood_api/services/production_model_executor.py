@@ -153,6 +153,7 @@ from open_hollywood_api.services.production_revision_acceptance import (
     critic_repair_tests,
     repair_checks_schema,
 )
+from open_hollywood_api.services.story_drafts import rewrite_context
 from open_hollywood_api.services.structured_output import normalize_json_document
 from open_hollywood_api.services.workflow_cancellation import finish_cleanup, tracked_invocation
 
@@ -1177,6 +1178,20 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 )
                 inputs = _load_inputs(session, resolved_input_references)
             run_seed = _integer_input(run.input_state, "run_seed")
+            input_ids = tuple(ref.version_id for ref in resolved_input_references)
+            direction = None
+            if "producer_rewrite" in run.input_state and operation in {
+                _Operation.WRITE,
+                _Operation.CRITIQUE,
+            }:
+                direction, source_ids = rewrite_context(
+                    session,
+                    run,
+                    _unit_id(task),
+                    _unit_number(task),
+                    include_source=operation is _Operation.WRITE and _revision_number(task) == 0,
+                )
+                input_ids = tuple(dict.fromkeys((*input_ids, *source_ids)))
             fingerprint = canonical_sha256(
                 {
                     "workflow_run_id": str(run.id),
@@ -1184,9 +1199,8 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                     "specialist_role": specialist_role,
                     "unit_id": _unit_id(task),
                     "revision_number": _revision_number(task),
-                    "input_artifact_version_ids": [
-                        str(reference.version_id) for reference in resolved_input_references
-                    ],
+                    "input_artifact_version_ids": [str(version_id) for version_id in input_ids],
+                    **({"producer_rewrite": canonical_sha256(direction)} if direction else {}),
                     "prompt_template_version": prompt_version,
                     "model_profile_configuration": configuration.to_data(),
                     "run_seed": run_seed,
@@ -1199,9 +1213,8 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 configuration_sha256=configuration_sha256,
                 selection=configuration.selection_for(specialist_role),
                 specialist_role=specialist_role,
-                input_version_ids=tuple(
-                    reference.version_id for reference in resolved_input_references
-                ),
+                input_version_ids=input_ids,
+                producer_rewrite=direction,
                 inputs=inputs,
                 constraints=dict(_mapping_input(run.input_state, "benchmark_constraints")),
                 call_budget=call_budget,
@@ -1424,6 +1437,13 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                     operation,
                     execution.unit_id,
                     output,
+                    parent_id=(
+                        task.previous_draft.version_id
+                        if task.previous_draft
+                        else UUID(execution.producer_rewrite["source_scene"]["version_id"])
+                    )
+                    if isinstance(task, SceneWritingTask) and execution.producer_rewrite
+                    else None,
                 )
             ]
             if operation is _Operation.STORY_BIBLE_UPDATE:
@@ -1443,6 +1463,7 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                         operation,
                         execution.unit_id,
                         successor,
+                        parent_id=source_reference.version_id,
                     )
                 )
             invocation.status = InvocationStatus.SUCCEEDED
@@ -1821,6 +1842,7 @@ class _Execution:
     fallback_history: tuple[dict[str, object], ...]
     prompt_template_version: str = SCENE_PRODUCTION_PROMPT_TEMPLATE_VERSION
     writer_fulfillment_handoff: dict[str, Any] | None = None
+    producer_rewrite: dict[str, Any] | None = None
 
 
 def _project_writer_fulfillment(
@@ -3013,6 +3035,21 @@ def _messages(
                     revision=execution.revision_number,
                     critic=False,
                 )
+    if execution.producer_rewrite is not None:
+        payload["producer_rewrite"] = execution.producer_rewrite
+        if operation is _Operation.WRITE:
+            system += (
+                " This is a producer-commissioned rewrite under the approved blueprint. "
+                "Revise the supplied source scene to carry out the applicable notes and preserve "
+                "what the producer wants to keep. Retain existing wording where it works. "
+                "When there is no applicable note, keep the scene as written except for necessary "
+                "continuity with the new draft. Source scene events describe the earlier draft. "
+                "Use the current draft's bible for continuity. Repair the latest candidate."
+            )
+        else:
+            system += (
+                " Review the candidate against the applicable producer notes and keep request."
+            )
     if execution.previous_failure is not None:
         # Reviewer transport/format diagnostics are not manuscript evidence. Do not
         # replay their prose (or rejected values) into the critic's semantic assessment.
@@ -8127,6 +8164,8 @@ def _persist_output(
     operation: _Operation,
     unit_id: str,
     output: BaseModel,
+    *,
+    parent_id: UUID | None = None,
 ) -> ArtifactReference:
     kind = _kind_for_output(output)
     artifact_key = _artifact_key(kind, unit_id)
@@ -8150,7 +8189,7 @@ def _persist_output(
         parent_version_id = None
     else:
         version_number = len(artifact.versions) + 1
-        parent_version_id = artifact.versions[-1].id
+        parent_version_id = parent_id or artifact.versions[-1].id
     content = output.model_dump(mode="json")
     version = ArtifactVersion(
         artifact=artifact,

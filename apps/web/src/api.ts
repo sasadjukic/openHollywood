@@ -1,4 +1,10 @@
 import {
+  commissionStoryRewrite,
+  compareStoryDrafts,
+  listStoryDrafts,
+  readStoryDraft,
+  selectStoryDraft,
+  type RewriteRequest,
   activateModelProfile,
   configureModelProfile,
   controlWorkflowRun,
@@ -309,6 +315,51 @@ export async function controlRun(
     path: { workflow_run_id: input.workflowRunId },
   });
   return requireData(result, "The workflow did not accept this run command.");
+}
+
+export async function fetchDraftLibrary(projectId: string) {
+  return requireData(
+    await listStoryDrafts({ path: { project_id: projectId } }),
+    "The drafts could not be loaded.",
+  );
+}
+export async function fetchStoryDraft(projectId: string, runId: string) {
+  return requireData(
+    await readStoryDraft({ path: { project_id: projectId, run_id: runId } }),
+    "The manuscript could not be opened.",
+  );
+}
+export async function fetchDraftComparison(
+  projectId: string,
+  earlierId: string,
+  runId: string,
+) {
+  return requireData(
+    await compareStoryDrafts({
+      path: { project_id: projectId, run_id: runId, earlier_id: earlierId },
+    }),
+    "The comparison could not be loaded.",
+  );
+}
+export async function keepStoryDraft(projectId: string, runId: string) {
+  return requireData(
+    await selectStoryDraft({ path: { project_id: projectId, run_id: runId } }),
+    "The draft selection could not be saved.",
+  );
+}
+export async function requestStoryRewrite(
+  projectId: string,
+  source: string,
+  id: string,
+  direction: RewriteRequest,
+) {
+  return requireData(
+    await commissionStoryRewrite({
+      path: { project_id: projectId, run_id: source, request_id: id },
+      body: direction,
+    }),
+    "The rewrite could not be requested.",
+  );
 }
 
 function requireData<T>(

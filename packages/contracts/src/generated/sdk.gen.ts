@@ -13,6 +13,12 @@ import type {
   ActivateModelProfileData,
   ActivateModelProfileErrors,
   ActivateModelProfileResponses,
+  CommissionStoryRewriteData,
+  CommissionStoryRewriteErrors,
+  CommissionStoryRewriteResponses,
+  CompareStoryDraftsData,
+  CompareStoryDraftsErrors,
+  CompareStoryDraftsResponses,
   ConfigureModelProfileData,
   ConfigureModelProfileErrors,
   ConfigureModelProfileResponses,
@@ -57,15 +63,24 @@ import type {
   ListProjectExportsResponses,
   ListProjectsData,
   ListProjectsResponses,
+  ListStoryDraftsData,
+  ListStoryDraftsErrors,
+  ListStoryDraftsResponses,
   ListWorkflowRunEventsData,
   ListWorkflowRunEventsErrors,
   ListWorkflowRunEventsResponses,
+  ReadStoryDraftData,
+  ReadStoryDraftErrors,
+  ReadStoryDraftResponses,
   SaveBlueprintLoglineData,
   SaveBlueprintLoglineErrors,
   SaveBlueprintLoglineResponses,
   SaveBlueprintPlanningFieldData,
   SaveBlueprintPlanningFieldErrors,
   SaveBlueprintPlanningFieldResponses,
+  SelectStoryDraftData,
+  SelectStoryDraftErrors,
+  SelectStoryDraftResponses,
   StreamWorkflowRunEventsData,
   StreamWorkflowRunEventsErrors,
   StreamWorkflowRunEventsResponse,
@@ -325,6 +340,95 @@ export const continueBlueprintVersion = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/v1/projects/{project_id}/blueprint-versions/{version_id}/continuations/{request_id}",
+    ...options,
+  });
+
+/**
+ * List Drafts
+ */
+export const listStoryDrafts = <ThrowOnError extends boolean = false>(
+  options: Options<ListStoryDraftsData, ThrowOnError>,
+): RequestResult<
+  ListStoryDraftsResponses,
+  ListStoryDraftsErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ListStoryDraftsResponses,
+    ListStoryDraftsErrors,
+    ThrowOnError
+  >({ url: "/api/v1/projects/{project_id}/drafts", ...options });
+
+/**
+ * Read Draft
+ */
+export const readStoryDraft = <ThrowOnError extends boolean = false>(
+  options: Options<ReadStoryDraftData, ThrowOnError>,
+): RequestResult<ReadStoryDraftResponses, ReadStoryDraftErrors, ThrowOnError> =>
+  (options.client ?? client).get<
+    ReadStoryDraftResponses,
+    ReadStoryDraftErrors,
+    ThrowOnError
+  >({ url: "/api/v1/projects/{project_id}/drafts/{run_id}", ...options });
+
+/**
+ * Compare Drafts
+ */
+export const compareStoryDrafts = <ThrowOnError extends boolean = false>(
+  options: Options<CompareStoryDraftsData, ThrowOnError>,
+): RequestResult<
+  CompareStoryDraftsResponses,
+  CompareStoryDraftsErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    CompareStoryDraftsResponses,
+    CompareStoryDraftsErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/comparison/{earlier_id}",
+    ...options,
+  });
+
+/**
+ * Commission Rewrite
+ */
+export const commissionStoryRewrite = <ThrowOnError extends boolean = false>(
+  options: Options<CommissionStoryRewriteData, ThrowOnError>,
+): RequestResult<
+  CommissionStoryRewriteResponses,
+  CommissionStoryRewriteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    CommissionStoryRewriteResponses,
+    CommissionStoryRewriteErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/rewrites/{request_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Keep Draft
+ */
+export const selectStoryDraft = <ThrowOnError extends boolean = false>(
+  options: Options<SelectStoryDraftData, ThrowOnError>,
+): RequestResult<
+  SelectStoryDraftResponses,
+  SelectStoryDraftErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SelectStoryDraftResponses,
+    SelectStoryDraftErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/selection",
     ...options,
   });
 

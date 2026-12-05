@@ -444,6 +444,69 @@ export type CreateStoryProjectResponse = {
 };
 
 /**
+ * DraftLibrary
+ */
+export type DraftLibrary = {
+  /**
+   * Current Run Id
+   */
+  current_run_id: string | null;
+  /**
+   * Drafts
+   */
+  drafts: Array<DraftSummary>;
+};
+
+/**
+ * DraftScene
+ */
+export type DraftScene = {
+  /**
+   * Prose
+   */
+  prose: string;
+  /**
+   * Scene Id
+   */
+  scene_id: string;
+  /**
+   * Scene Number
+   */
+  scene_number: number;
+  /**
+   * Title
+   */
+  title: string;
+  /**
+   * Version Id
+   */
+  version_id: string;
+};
+
+/**
+ * DraftSummary
+ */
+export type DraftSummary = {
+  /**
+   * Blueprint Version Id
+   */
+  blueprint_version_id: string;
+  /**
+   * Can Rewrite
+   */
+  can_rewrite: boolean;
+  direction: RewriteRequest | null;
+  /**
+   * Run Id
+   */
+  run_id: string;
+  /**
+   * Source Run Id
+   */
+  source_run_id: string | null;
+};
+
+/**
  * ExportSourceVersion
  *
  * One immutable scene version included in an export.
@@ -651,6 +714,22 @@ export type ModelSelectionInput = {
   provider: string;
 };
 
+export type NoteText = string;
+
+/**
+ * ParagraphChange
+ */
+export type ParagraphChange = {
+  /**
+   * Kind
+   */
+  kind: "kept" | "removed" | "added";
+  /**
+   * Paragraphs
+   */
+  paragraphs: Array<string>;
+};
+
 /**
  * PlanningField
  *
@@ -682,6 +761,17 @@ export type PlanningText = string;
 
 export type PlanningValue =
   PlanningText | Array<PlanningText> | number | boolean | null;
+
+/**
+ * ProducerNote
+ */
+export type ProducerNote = {
+  /**
+   * Scene Number
+   */
+  scene_number?: number | null;
+  text: NoteText;
+};
 
 /**
  * ProjectExportFormat
@@ -796,6 +886,10 @@ export type ProjectWorkspace = {
    * Conversations
    */
   conversations: Array<WorkspaceConversation>;
+  /**
+   * Current Draft Run Id
+   */
+  current_draft_run_id?: string | null;
   project: ProjectSummary;
   /**
    * Request Summary
@@ -1134,6 +1228,17 @@ export type Q013OperatorScore = {
 };
 
 /**
+ * RewriteRequest
+ */
+export type RewriteRequest = {
+  /**
+   * Notes
+   */
+  notes: Array<ProducerNote>;
+  preserve?: NoteText | null;
+};
+
+/**
  * RunBudgetPatch
  *
  * Strict partial update for aggregate run ceilings and call reservations.
@@ -1340,6 +1445,32 @@ export type RunUsageView = {
 };
 
 /**
+ * SceneComparison
+ */
+export type SceneComparison = {
+  /**
+   * After Title
+   */
+  after_title: string | null;
+  /**
+   * Before Title
+   */
+  before_title: string | null;
+  /**
+   * Blocks
+   */
+  blocks: Array<ParagraphChange>;
+  /**
+   * Changed
+   */
+  changed: boolean;
+  /**
+   * Scene Id
+   */
+  scene_id: string;
+};
+
+/**
  * ServiceState
  *
  * Availability state exposed by the API boundary.
@@ -1377,6 +1508,24 @@ export type StoryAttachment = {
    * Filename
    */
   filename: string;
+};
+
+/**
+ * StoryDraft
+ */
+export type StoryDraft = {
+  /**
+   * Blueprint Version Id
+   */
+  blueprint_version_id: string;
+  /**
+   * Run Id
+   */
+  run_id: string;
+  /**
+   * Scenes
+   */
+  scenes: Array<DraftScene>;
 };
 
 /**
@@ -2155,6 +2304,196 @@ export type ContinueBlueprintVersionResponses = {
 
 export type ContinueBlueprintVersionResponse =
   ContinueBlueprintVersionResponses[keyof ContinueBlueprintVersionResponses];
+
+export type ListStoryDraftsData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts";
+};
+
+export type ListStoryDraftsErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ListStoryDraftsError =
+  ListStoryDraftsErrors[keyof ListStoryDraftsErrors];
+
+export type ListStoryDraftsResponses = {
+  /**
+   * Successful Response
+   */
+  200: DraftLibrary;
+};
+
+export type ListStoryDraftsResponse =
+  ListStoryDraftsResponses[keyof ListStoryDraftsResponses];
+
+export type ReadStoryDraftData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}";
+};
+
+export type ReadStoryDraftErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ReadStoryDraftError =
+  ReadStoryDraftErrors[keyof ReadStoryDraftErrors];
+
+export type ReadStoryDraftResponses = {
+  /**
+   * Successful Response
+   */
+  200: StoryDraft;
+};
+
+export type ReadStoryDraftResponse =
+  ReadStoryDraftResponses[keyof ReadStoryDraftResponses];
+
+export type CompareStoryDraftsData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Earlier Id
+     */
+    earlier_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/comparison/{earlier_id}";
+};
+
+export type CompareStoryDraftsErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type CompareStoryDraftsError =
+  CompareStoryDraftsErrors[keyof CompareStoryDraftsErrors];
+
+export type CompareStoryDraftsResponses = {
+  /**
+   * Response Comparestorydrafts
+   *
+   * Successful Response
+   */
+  200: Array<SceneComparison>;
+};
+
+export type CompareStoryDraftsResponse =
+  CompareStoryDraftsResponses[keyof CompareStoryDraftsResponses];
+
+export type CommissionStoryRewriteData = {
+  body: RewriteRequest;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Request Id
+     */
+    request_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/rewrites/{request_id}";
+};
+
+export type CommissionStoryRewriteErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type CommissionStoryRewriteError =
+  CommissionStoryRewriteErrors[keyof CommissionStoryRewriteErrors];
+
+export type CommissionStoryRewriteResponses = {
+  /**
+   * Response Commissionstoryrewrite
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type CommissionStoryRewriteResponse =
+  CommissionStoryRewriteResponses[keyof CommissionStoryRewriteResponses];
+
+export type SelectStoryDraftData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/selection";
+};
+
+export type SelectStoryDraftErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SelectStoryDraftError =
+  SelectStoryDraftErrors[keyof SelectStoryDraftErrors];
+
+export type SelectStoryDraftResponses = {
+  /**
+   * Response Selectstorydraft
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type SelectStoryDraftResponse =
+  SelectStoryDraftResponses[keyof SelectStoryDraftResponses];
 
 export type ListProjectExportsData = {
   body?: never;

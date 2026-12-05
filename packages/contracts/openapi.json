@@ -724,6 +724,115 @@
         "title": "CreateStoryProjectResponse",
         "type": "object"
       },
+      "DraftLibrary": {
+        "properties": {
+          "current_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Run Id"
+          },
+          "drafts": {
+            "items": {
+              "$ref": "#/components/schemas/DraftSummary"
+            },
+            "title": "Drafts",
+            "type": "array"
+          }
+        },
+        "required": ["drafts", "current_run_id"],
+        "title": "DraftLibrary",
+        "type": "object"
+      },
+      "DraftScene": {
+        "properties": {
+          "prose": {
+            "title": "Prose",
+            "type": "string"
+          },
+          "scene_id": {
+            "title": "Scene Id",
+            "type": "string"
+          },
+          "scene_number": {
+            "title": "Scene Number",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "version_id": {
+            "format": "uuid",
+            "title": "Version Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version_id",
+          "scene_id",
+          "scene_number",
+          "title",
+          "prose"
+        ],
+        "title": "DraftScene",
+        "type": "object"
+      },
+      "DraftSummary": {
+        "properties": {
+          "blueprint_version_id": {
+            "format": "uuid",
+            "title": "Blueprint Version Id",
+            "type": "string"
+          },
+          "can_rewrite": {
+            "title": "Can Rewrite",
+            "type": "boolean"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RewriteRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "source_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Run Id"
+          }
+        },
+        "required": [
+          "run_id",
+          "blueprint_version_id",
+          "source_run_id",
+          "direction",
+          "can_rewrite"
+        ],
+        "title": "DraftSummary",
+        "type": "object"
+      },
       "ExportSourceVersion": {
         "description": "One immutable scene version included in an export.",
         "properties": {
@@ -1023,6 +1132,30 @@
         "title": "ModelSelectionInput",
         "type": "object"
       },
+      "NoteText": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "ParagraphChange": {
+        "properties": {
+          "kind": {
+            "enum": ["kept", "removed", "added"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "paragraphs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Paragraphs",
+            "type": "array"
+          }
+        },
+        "required": ["kind", "paragraphs"],
+        "title": "ParagraphChange",
+        "type": "object"
+      },
       "PlanningField": {
         "additionalProperties": false,
         "description": "Address a planning field by its stable story ID.",
@@ -1090,6 +1223,30 @@
             "type": "null"
           }
         ]
+      },
+      "ProducerNote": {
+        "additionalProperties": false,
+        "properties": {
+          "scene_number": {
+            "anyOf": [
+              {
+                "maximum": 8.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scene Number"
+          },
+          "text": {
+            "$ref": "#/components/schemas/NoteText"
+          }
+        },
+        "required": ["text"],
+        "title": "ProducerNote",
+        "type": "object"
       },
       "ProjectExportFormat": {
         "description": "Download formats supported for v0.1 short prose.",
@@ -1278,6 +1435,18 @@
             },
             "title": "Conversations",
             "type": "array"
+          },
+          "current_draft_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Draft Run Id"
           },
           "project": {
             "$ref": "#/components/schemas/ProjectSummary"
@@ -1862,6 +2031,33 @@
         "title": "Q013OperatorScore",
         "type": "object"
       },
+      "RewriteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/ProducerNote"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Notes",
+            "type": "array"
+          },
+          "preserve": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NoteText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["notes"],
+        "title": "RewriteRequest",
+        "type": "object"
+      },
       "RunBudgetPatch": {
         "additionalProperties": false,
         "description": "Strict partial update for aggregate run ceilings and call reservations.",
@@ -2255,6 +2451,56 @@
         "title": "RunUsageView",
         "type": "object"
       },
+      "SceneComparison": {
+        "properties": {
+          "after_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Title"
+          },
+          "before_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before Title"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/ParagraphChange"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "changed": {
+            "title": "Changed",
+            "type": "boolean"
+          },
+          "scene_id": {
+            "title": "Scene Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene_id",
+          "before_title",
+          "after_title",
+          "changed",
+          "blocks"
+        ],
+        "title": "SceneComparison",
+        "type": "object"
+      },
       "ServiceState": {
         "description": "Availability state exposed by the API boundary.",
         "enum": ["ok"],
@@ -2299,6 +2545,30 @@
         },
         "required": ["filename", "content"],
         "title": "StoryAttachment",
+        "type": "object"
+      },
+      "StoryDraft": {
+        "properties": {
+          "blueprint_version_id": {
+            "format": "uuid",
+            "title": "Blueprint Version Id",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "scenes": {
+            "items": {
+              "$ref": "#/components/schemas/DraftScene"
+            },
+            "title": "Scenes",
+            "type": "array"
+          }
+        },
+        "required": ["run_id", "blueprint_version_id", "scenes"],
+        "title": "StoryDraft",
         "type": "object"
       },
       "Usage": {
@@ -3495,6 +3765,289 @@
         },
         "summary": "Continue Blueprint Version",
         "tags": ["workspace"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts": {
+      "get": {
+        "operationId": "listStoryDrafts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftLibrary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Drafts",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}": {
+      "get": {
+        "operationId": "readStoryDraft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryDraft"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Draft",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/comparison/{earlier_id}": {
+      "get": {
+        "operationId": "compareStoryDrafts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "earlier_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Earlier Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SceneComparison"
+                  },
+                  "title": "Response Comparestorydrafts",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Drafts",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/rewrites/{request_id}": {
+      "put": {
+        "operationId": "commissionStoryRewrite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RewriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Commissionstoryrewrite",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commission Rewrite",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/selection": {
+      "put": {
+        "operationId": "selectStoryDraft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Selectstorydraft",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Keep Draft",
+        "tags": ["story-drafts"]
       }
     },
     "/api/v1/projects/{project_id}/exports": {
