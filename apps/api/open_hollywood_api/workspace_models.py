@@ -140,6 +140,8 @@ class WorkspaceRun(WorkspaceModel):
     current_node: str | None
     active_interrupt_id: str | None
     review_blueprint_version_id: UUID | None = None
+    approved_blueprint_version_id: str | None = None
+    accepted_scene_version_ids: list[str] = Field(default_factory=list)
     started_at: datetime | None
     completed_at: datetime | None
     updated_at: datetime
@@ -256,6 +258,9 @@ class ArtifactVersionDetail(WorkspaceModel):
     content: dict[str, Any]
     content_sha256: str
     previous_logline: str | None = None
+    planning_sources: dict[str, UUID] | None = None
+    producer_field: str | None = None
+    can_continue_blueprint: bool = False
     evaluations: list[WorkspaceEvaluation]
 
     @classmethod
@@ -269,6 +274,9 @@ class ArtifactVersionDetail(WorkspaceModel):
             content=record.content,
             content_sha256=record.content_sha256,
             previous_logline=record.previous_logline,
+            planning_sources=record.planning_sources,
+            producer_field=record.producer_field,
+            can_continue_blueprint=record.can_continue_blueprint,
             evaluations=[
                 WorkspaceEvaluation.from_record(evaluation) for evaluation in record.evaluations
             ],

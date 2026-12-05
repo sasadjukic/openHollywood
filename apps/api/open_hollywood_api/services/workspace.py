@@ -42,7 +42,13 @@ from open_hollywood_api.persistence.models import (
     langgraph_writes,
     project_deletion_requests,
 )
-from open_hollywood_api.services.blueprint_review import current_review, edit_event
+from open_hollywood_api.services.blueprint_continuation import saved_blueprint_review
+from open_hollywood_api.services.blueprint_review import (
+    LOGLINE_EDIT,
+    current_review,
+    edit_event,
+    planning_sources,
+)
 from open_hollywood_api.services.run_controls import run_usage
 from open_hollywood_api.story_intake import STORY_REFERENCE, StoryAttachment
 
@@ -101,6 +107,8 @@ class WorkflowRunRecord:
     current_node: str | None
     active_interrupt_id: str | None
     review_blueprint_version_id: UUID | None
+    approved_blueprint_version_id: str | None
+    accepted_scene_version_ids: tuple[str, ...]
     started_at: datetime | None
     completed_at: datetime | None
     updated_at: datetime
@@ -174,6 +182,9 @@ class ArtifactVersionDetailRecord:
     content_sha256: str
     evaluations: tuple[EvaluationRecord, ...]
     previous_logline: str | None = None
+    planning_sources: dict[str, UUID] | None = None
+    producer_field: str | None = None
+    can_continue_blueprint: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -478,13 +489,12 @@ class WorkspaceStore:
             if version is None:
                 raise WorkspaceArtifactVersionNotFoundError(str(artifact_version_id))
             previous_logline = None
-            if (
-                version.artifact.artifact_type == "story_blueprint"
-                and version.parent_version_id
-                and version.created_by_invocation_id is None
-                and edit_event(session, version.id)
-                and version.parent_version is not None
-            ):
+            event = (
+                edit_event(session, version.id)
+                if version.parent_version_id and not version.created_by_invocation_id
+                else None
+            )
+            if event and event.event_type == LOGLINE_EDIT and version.parent_version is not None:
                 previous_logline = version.parent_version.content.get("logline")
             return ArtifactVersionDetailRecord(
                 artifact=_artifact_record(version.artifact),
@@ -492,6 +502,13 @@ class WorkspaceStore:
                 content=dict(version.content),
                 content_sha256=version.content_sha256,
                 previous_logline=previous_logline,
+                can_continue_blueprint=saved_blueprint_review(session, version) is not None,
+                planning_sources={
+                    key: src.id for key, src in planning_sources(session, version).items()
+                }
+                if version.artifact.artifact_type == "story_blueprint"
+                else None,
+                producer_field=event.payload.get("target", {}).get("field") if event else None,
                 evaluations=tuple(
                     _evaluation_record(evaluation)
                     for evaluation in sorted(
@@ -584,6 +601,17 @@ def _workflow_run_record(workflow_run: WorkflowRun) -> WorkflowRunRecord:
         current_node=workflow_run.current_node,
         active_interrupt_id=review.interrupt_id if review else None,
         review_blueprint_version_id=review.version_id if review else None,
+        approved_blueprint_version_id=workflow_run.input_state.get("approved_blueprint_version_id")
+        if workflow_run.workflow_name == SCENE_PRODUCTION_WORKFLOW_NAME
+        else None,
+        accepted_scene_version_ids=next(
+            (
+                tuple(event.payload.get("accepted_scene_version_ids", ()))
+                for event in reversed(workflow_run.events)
+                if event.event_type == "workflow.production.completed"
+            ),
+            (),
+        ),
         started_at=_as_utc(workflow_run.started_at),
         completed_at=_as_utc(workflow_run.completed_at),
         updated_at=_as_utc(workflow_run.updated_at),

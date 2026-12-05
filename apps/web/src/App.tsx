@@ -28,6 +28,7 @@ import {
   projectExportUrl,
   removeStoryProject,
   saveLogline,
+  savePlanningField,
   saveModelProfile,
   selectModelProfile,
   startStoryProject,
@@ -38,6 +39,11 @@ import { ModelSettings } from "./components/ModelSettings";
 import { Timeline } from "./components/Timeline";
 import { WorkspacePanels } from "./components/WorkspacePanels";
 import { readOnlyWorkspace } from "./workspaceMode";
+import {
+  planningItems,
+  type PlanningDraft,
+  type PlanningEditor,
+} from "./planning";
 
 const serviceQueryKey = ["service-status"] as const;
 const projectsQueryKey = ["projects"] as const;
@@ -54,7 +60,16 @@ export function App() {
   const [requestedVersionId, setRequestedVersionId] = useState<string | null>(
     null,
   );
-  const [instruction, setInstruction] = useState("");
+  const [note, setNote] = useState({
+    interruptId: "",
+    text: "",
+    key: "",
+    field: "",
+  });
+  const noteInput = useRef<HTMLTextAreaElement>(null);
+  const [planningDraft, setPlanningDraft] = useState<PlanningDraft | null>(
+    null,
+  );
   const [loglineDraft, setLoglineDraft] = useState<{
     versionId: string;
     interruptId: string;
@@ -170,6 +185,9 @@ export function App() {
     workspace?.workflow_runs.find((run) => run.id === requestedRunId) ??
     workspace?.workflow_runs[0];
   const activeRunId = activeRun?.id ?? null;
+  const exportRunId = activeRun?.accepted_scene_version_ids?.length
+    ? activeRun.id
+    : undefined;
   const exportsQuery = useQuery({
     enabled:
       !readOnlyWorkspace &&
@@ -179,11 +197,12 @@ export function App() {
       if (!selectedProjectId) {
         throw new Error("Select a project before loading its exports.");
       }
-      return fetchProjectExports(selectedProjectId);
+      return fetchProjectExports(selectedProjectId, exportRunId);
     },
     queryKey: [
       "project-exports",
       selectedProjectId,
+      exportRunId,
       workspaceLatestRun?.workflow_name === "scene_production" &&
       workspaceLatestRun.status === "succeeded"
         ? workspaceLatestRun.id
@@ -225,22 +244,9 @@ export function App() {
     activeRun?.workflow_name === "story_blueprint" && eventsQuery.data
       ? artifactVersionIdsFromEvents(eventsQuery.data.events)
       : new Set<string>();
-  const artifacts =
-    workspace && activeArtifactVersionIds.size > 0
-      ? workspace.artifacts.filter((artifact) =>
-          artifact.versions.some((version) =>
-            activeArtifactVersionIds.has(version.id),
-          ),
-        )
-      : (workspace?.artifacts ?? []);
-
-  const selectedArtifact =
-    artifacts.find((artifact) => artifact.id === requestedArtifactId) ??
-    artifacts[0] ??
-    null;
-  const selectedArtifactId = selectedArtifact?.id ?? null;
   const reviewVersionId = activeRun?.review_blueprint_version_id;
   const reviewToken = activeRun?.active_interrupt_id;
+  const instruction = note.interruptId === reviewToken ? note.text : "";
   const reviewArtifact = workspace?.artifacts.find(
     (artifact) =>
       artifact.artifact_type === "story_blueprint" &&
@@ -249,11 +255,77 @@ export function App() {
   const reviewVersion = reviewArtifact?.versions.find(
     (v) => v.id === reviewVersionId,
   );
+  const openReview =
+    !readOnlyWorkspace &&
+    activeRun?.status === "paused" &&
+    !!reviewToken &&
+    !!reviewVersionId;
+  const reviewDetailQuery = useQuery({
+    queryKey: ["artifact-version", reviewVersionId],
+    enabled: openReview,
+    queryFn: () => {
+      if (!reviewVersionId) throw new Error("Select a blueprint review.");
+      return fetchArtifactVersion(reviewVersionId);
+    },
+  });
+  const reviewDetail = openReview ? reviewDetailQuery.data : undefined;
+  const acceptedSceneIds = new Set(activeRun?.accepted_scene_version_ids);
+  const artifacts = (workspace?.artifacts ?? []).filter((artifact) => {
+    if (artifact.artifact_type === "scene_draft" && acceptedSceneIds.size) {
+      return artifact.versions.some((version) =>
+        acceptedSceneIds.has(version.id),
+      );
+    }
+    return (
+      activeArtifactVersionIds.size === 0 ||
+      artifact.id === reviewArtifact?.id ||
+      !!reviewDetail?.planning_sources?.[artifact.artifact_key] ||
+      artifact.versions.some((version) =>
+        activeArtifactVersionIds.has(version.id),
+      )
+    );
+  });
+  const items = planningItems(reviewDetail?.content);
+  const noteItem =
+    note.interruptId === reviewToken
+      ? items.find((item) => item.key === note.key)
+      : undefined;
+  const embeddedItems = items.filter(
+    (item) =>
+      item.section === "scene_plans" ||
+      item.section === "beats" ||
+      item.section === "world_summary",
+  );
+  const embeddedItem = embeddedItems.find(
+    (item) => requestedArtifactId === `blueprint/${item.key}`,
+  );
+  const selectedArtifact =
+    (embeddedItem
+      ? reviewArtifact
+      : artifacts.find((artifact) => artifact.id === requestedArtifactId)) ??
+    artifacts[0] ??
+    null;
+  const selectedArtifactId = selectedArtifact?.id ?? null;
+  const sourceVersionId =
+    selectedArtifact &&
+    reviewDetail?.planning_sources?.[selectedArtifact.artifact_key];
   const selectedVersion =
     selectedArtifact?.versions.find(
       (version) => version.id === requestedVersionId,
     ) ??
     (selectedArtifactId === reviewArtifact?.id ? reviewVersion : undefined) ??
+    selectedArtifact?.versions.find(
+      (version) => version.id === activeRun?.approved_blueprint_version_id,
+    ) ??
+    selectedArtifact?.versions.find((version) =>
+      acceptedSceneIds.has(version.id),
+    ) ??
+    selectedArtifact?.versions.find(
+      (version) => version.id === sourceVersionId,
+    ) ??
+    selectedArtifact?.versions.find((version) =>
+      activeArtifactVersionIds.has(version.id),
+    ) ??
     selectedArtifact?.versions.find(
       (version) => version.id === selectedArtifact.active_version_id,
     ) ??
@@ -275,7 +347,14 @@ export function App() {
     mutationFn: (
       input: Parameters<typeof saveLogline>[0] & { projectId: string },
     ) => saveLogline(input),
-    onSuccess: async (_id, input) => {
+    onSuccess: async (versionId, input) => {
+      if (versionId !== input.parentVersionId) {
+        setNote((previous) =>
+          previous.interruptId === input.interruptId
+            ? { ...previous, interruptId: versionId }
+            : previous,
+        );
+      }
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ["workspace", input.projectId],
@@ -291,6 +370,41 @@ export function App() {
     },
   });
 
+  const planningMutation = useMutation({
+    mutationFn: (
+      input: Parameters<typeof savePlanningField>[0] & {
+        projectId: string;
+        selectedVersionId: string;
+      },
+    ) => savePlanningField(input),
+    onSuccess: async (versionId, input) => {
+      if (versionId !== input.body.parent_version_id) {
+        setNote((previous) =>
+          previous.interruptId === input.body.interrupt_id
+            ? { ...previous, interruptId: versionId }
+            : previous,
+        );
+      }
+      await queryClient.fetchQuery({
+        queryKey: ["artifact-version", versionId],
+        queryFn: () => fetchArtifactVersion(versionId),
+      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["workspace", input.projectId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["workflow-events", input.workflowRunId],
+        }),
+      ]);
+      setRequestedVersionId((id) =>
+        id === input.selectedVersionId ? null : id,
+      );
+      setPlanningDraft((draft) =>
+        draft?.interruptId === input.body.interrupt_id ? null : draft,
+      );
+    },
+  });
   const artifactDetailQuery = useQuery({
     enabled: selectedVersionId !== null,
     queryFn: () => {
@@ -312,6 +426,10 @@ export function App() {
         action,
         decisionId: crypto.randomUUID(),
         instruction: action === "approve" ? undefined : trimmedInstruction,
+        target:
+          action === "revise" && noteItem
+            ? { artifact_key: noteItem.key, field: note.field }
+            : undefined,
         interruptId: activeRun.active_interrupt_id,
         workflowRunId: activeRun.id,
       });
@@ -321,8 +439,14 @@ export function App() {
         setRequestedRunId(null);
         setRequestedArtifactId(null);
         setRequestedVersionId(null);
+      } else if (action === "revise") {
+        setRequestedVersionId((id) => (id === selectedVersionId ? null : id));
       }
-      setInstruction("");
+      setNote((previous) =>
+        previous.interruptId === reviewToken
+          ? { interruptId: "", text: "", key: "", field: "" }
+          : previous,
+      );
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: projectsQueryKey }),
         queryClient.invalidateQueries({
@@ -333,7 +457,77 @@ export function App() {
         }),
       ]);
     },
+    onError: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["workspace", selectedProjectId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["workflow-events", activeRunId],
+        }),
+      ]);
+    },
   });
+  const currentDraft =
+    planningDraft?.interruptId === reviewToken ? planningDraft : null;
+  const planningEditor: PlanningEditor | undefined =
+    openReview &&
+    selectedProjectId &&
+    reviewVersionId &&
+    reviewToken &&
+    selectedVersionId &&
+    (canEditLogline || selectedVersionId === sourceVersionId)
+      ? {
+          items,
+          draft: currentDraft,
+          busy:
+            decisionMutation.isPending ||
+            planningMutation.isPending ||
+            loglineMutation.isPending ||
+            loglineDraft?.interruptId === reviewToken,
+          error:
+            planningMutation.error instanceof Error
+              ? planningMutation.error.message
+              : null,
+          change: (target, text) => {
+            planningMutation.reset();
+            setPlanningDraft(
+              text === null ? null : { target, text, interruptId: reviewToken },
+            );
+          },
+          save: (target, value) => {
+            planningMutation.mutate({
+              projectId: selectedProjectId,
+              workflowRunId: activeRun.id,
+              selectedVersionId,
+              body: {
+                interrupt_id: reviewToken,
+                parent_version_id: reviewVersionId,
+                target,
+                value,
+              },
+            });
+          },
+          note: (item) => {
+            const sourced = !!reviewDetail?.planning_sources?.[item.key];
+            setNote({
+              interruptId: reviewToken,
+              text: sourced
+                ? instruction
+                : `${instruction.trimEnd()}${instruction.trim() ? "\n\n" : ""}For ${item.title}, `,
+              key: sourced ? item.key : "",
+              field: "",
+            });
+            setInspectorOpen(false);
+            requestAnimationFrame(() => {
+              const input = noteInput.current;
+              input?.focus();
+              if (input)
+                input.setSelectionRange(input.value.length, input.value.length);
+            });
+          },
+        }
+      : undefined;
   const runControlMutation = useMutation({
     mutationFn: ({
       action,
@@ -446,6 +640,13 @@ export function App() {
     : serviceStatus.isError
       ? "unavailable"
       : "connected";
+
+  function openArtifact(id: string) {
+    setRequestedArtifactId(id);
+    setRequestedVersionId(null);
+    setInspectorOpen(true);
+    setNavigationOpen(false);
+  }
 
   if (projectsQuery.isPending) {
     return <WorkspaceLoading connectionState={connectionState} />;
@@ -605,21 +806,38 @@ export function App() {
                   ? "Artifacts in attempt"
                   : "Artifacts across attempts"}
               </span>
-              <span>{artifacts.length}</span>
+              <span>{artifacts.length + embeddedItems.length}</span>
             </div>
             <div className="artifact-list">
               {artifacts.map((artifact) => (
                 <ArtifactButton
                   artifact={artifact}
-                  isActive={artifact.id === selectedArtifactId}
+                  title={
+                    items.find((item) => item.key === artifact.artifact_key)
+                      ?.title ?? artifact.title
+                  }
+                  isActive={!embeddedItem && artifact.id === selectedArtifactId}
                   key={artifact.id}
                   onClick={() => {
-                    setRequestedArtifactId(artifact.id);
-                    setRequestedVersionId(null);
-                    setInspectorOpen(true);
-                    setNavigationOpen(false);
+                    openArtifact(artifact.id);
                   }}
                 />
+              ))}
+              {embeddedItems.map((item) => (
+                <button
+                  type="button"
+                  key={item.key}
+                  className={`artifact-button ${item.key === embeddedItem?.key ? "artifact-button--active" : ""}`}
+                  onClick={() => {
+                    openArtifact(`blueprint/${item.key}`);
+                  }}
+                >
+                  <span aria-hidden="true">{artifactGlyph(item.kind)}</span>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>{humanize(item.kind)} · In blueprint</small>
+                  </span>
+                </button>
               ))}
               {!workspace && (
                 <p className="nav-empty">
@@ -700,6 +918,7 @@ export function App() {
                 <div className="story-actions">
                   {!readOnlyWorkspace && (
                     <ExportControls
+                      workflowRunId={exportRunId}
                       availableFormats={
                         exportsQuery.data?.available_formats ?? []
                       }
@@ -714,7 +933,10 @@ export function App() {
                     {workspace.workflow_runs.length > 1 && activeRun && (
                       <RunAttemptSelector
                         activeRunId={activeRun.id}
-                        onChange={setRequestedRunId}
+                        onChange={(runId) => {
+                          setRequestedVersionId(null);
+                          setRequestedRunId(runId);
+                        }}
                         runs={workspace.workflow_runs}
                       />
                     )}
@@ -781,6 +1003,25 @@ export function App() {
                 activeRun?.status === "paused" &&
                 activeRun.active_interrupt_id && (
                   <DecisionComposer
+                    fieldTarget={
+                      noteItem
+                        ? {
+                            item: noteItem,
+                            field: note.field,
+                            choose: (field) => {
+                              setNote((previous) => ({ ...previous, field }));
+                            },
+                            clear: () => {
+                              setNote((previous) => ({
+                                ...previous,
+                                field: "",
+                                key: "",
+                              }));
+                            },
+                          }
+                        : undefined
+                    }
+                    noteInput={noteInput}
                     error={
                       decisionMutation.error instanceof Error
                         ? decisionMutation.error.message
@@ -788,23 +1029,64 @@ export function App() {
                     }
                     instruction={instruction}
                     isPending={decisionMutation.isPending}
+                    reviewLabel={
+                      currentDraft
+                        ? `Continue editing ${currentDraft.target.field.replaceAll("_", " ")}`
+                        : "Review artifact"
+                    }
                     blocked={
+                      (note.interruptId === reviewToken &&
+                        !!note.key &&
+                        !noteItem) ||
                       (!!loglineDraft &&
                         loglineDraft.interruptId === reviewToken) ||
                       loglineMutation.isPending ||
+                      !!currentDraft ||
+                      planningMutation.isPending ||
+                      (!!sourceVersionId &&
+                        selectedVersionId !== sourceVersionId) ||
                       (!!reviewVersion &&
                         selectedArtifactId === reviewArtifact?.id &&
                         selectedVersionId !== reviewVersion.id)
                     }
                     versionNumber={reviewVersion?.version_number}
-                    onChange={setInstruction}
+                    onChange={(text) => {
+                      setNote((previous) =>
+                        previous.interruptId === reviewToken
+                          ? { ...previous, text }
+                          : {
+                              interruptId: reviewToken ?? "",
+                              text,
+                              key: "",
+                              field: "",
+                            },
+                      );
+                    }}
                     onDecision={(action) => {
                       decisionMutation.mutate(action);
                     }}
                     onReview={() => {
                       if (reviewArtifact && reviewVersion) {
-                        setRequestedArtifactId(reviewArtifact.id);
-                        setRequestedVersionId(reviewVersion.id);
+                        const target = currentDraft?.target;
+                        const item = items.find(
+                          (row) =>
+                            row.section === target?.section &&
+                            (row.section === "world_summary" ||
+                              row.id === target.item_id),
+                        );
+                        const source =
+                          item &&
+                          artifacts.find(
+                            (artifact) =>
+                              artifact.artifact_key === item.key &&
+                              !!reviewDetail?.planning_sources?.[item.key],
+                          );
+                        openArtifact(
+                          source?.id ??
+                            (item
+                              ? `blueprint/${item.key}`
+                              : reviewArtifact.id),
+                        );
                       }
                       setInspectorOpen(true);
                     }}
@@ -815,6 +1097,25 @@ export function App() {
         </main>
 
         <ArtifactInspector
+          reviewedVersionId={
+            openReview
+              ? selectedArtifactId === reviewArtifact?.id
+                ? reviewVersionId
+                : sourceVersionId
+              : null
+          }
+          onContinue={
+            !readOnlyWorkspace &&
+            !(openReview && selectedVersionId === reviewVersionId)
+              ? (runId) => {
+                  setRequestedRunId(runId);
+                  setRequestedVersionId(selectedVersionId);
+                  decisionMutation.reset();
+                }
+              : undefined
+          }
+          embeddedItem={embeddedItem}
+          planningEditor={planningEditor}
           loglineEditor={
             canEditLogline &&
             reviewToken &&
@@ -822,7 +1123,11 @@ export function App() {
             selectedProjectId
               ? {
                   value: editingLogline ? loglineDraft.text : null,
-                  busy: loglineMutation.isPending || decisionMutation.isPending,
+                  busy:
+                    loglineMutation.isPending ||
+                    decisionMutation.isPending ||
+                    !!currentDraft ||
+                    planningMutation.isPending,
                   error:
                     loglineMutation.variables?.interruptId ===
                       activeRun.active_interrupt_id &&
@@ -907,11 +1212,13 @@ export function App() {
 }
 
 function ExportControls({
+  workflowRunId,
   availableFormats,
   isLoading,
   projectId,
   unavailableReason,
 }: {
+  workflowRunId?: string;
   availableFormats: ProjectExportFormat[];
   isLoading: boolean;
   projectId: string;
@@ -931,7 +1238,7 @@ function ExportControls({
             <a
               className="export-link"
               download
-              href={projectExportUrl(projectId, format)}
+              href={projectExportUrl(projectId, format, workflowRunId)}
               key={format}
             >
               {labels[format]}
@@ -1010,10 +1317,12 @@ function Topbar({
 
 function ArtifactButton({
   artifact,
+  title,
   isActive,
   onClick,
 }: {
   artifact: WorkspaceArtifact;
+  title: string;
   isActive: boolean;
   onClick: () => void;
 }) {
@@ -1025,7 +1334,7 @@ function ArtifactButton({
     >
       <span aria-hidden="true">{artifactGlyph(artifact.artifact_type)}</span>
       <span>
-        <strong>{artifact.title}</strong>
+        <strong>{title}</strong>
         <small>
           {humanize(artifact.artifact_type)} · {artifact.versions.length}{" "}
           {artifact.versions.length === 1 ? "version" : "versions"} ·{" "}
@@ -1287,6 +1596,9 @@ function numericValue(
 }
 
 function DecisionComposer({
+  fieldTarget,
+  noteInput,
+  reviewLabel,
   blocked,
   versionNumber,
   error,
@@ -1296,6 +1608,14 @@ function DecisionComposer({
   onDecision,
   onReview,
 }: {
+  fieldTarget?: {
+    item: ReturnType<typeof planningItems>[number];
+    field: string;
+    choose: (field: string) => void;
+    clear: () => void;
+  };
+  noteInput: React.RefObject<HTMLTextAreaElement | null>;
+  reviewLabel: string;
   blocked: boolean;
   versionNumber?: number;
   error: string | null;
@@ -1321,17 +1641,60 @@ function DecisionComposer({
           </h2>
         </div>
         <button className="text-button" type="button" onClick={onReview}>
-          Review artifact
+          {reviewLabel}
         </button>
       </div>
+      {fieldTarget ? (
+        <div className="field-note-target">
+          <label>
+            Revise {fieldTarget.item.title}
+            <select
+              aria-label="Field to revise"
+              value={fieldTarget.field}
+              disabled={isPending}
+              onChange={(event) => {
+                fieldTarget.choose(event.target.value);
+              }}
+            >
+              <option value="">Choose a field</option>
+              {Object.keys(fieldTarget.item.content)
+                .filter((field) => field !== "id")
+                .map((field) => (
+                  <option key={field} value={field}>
+                    {humanize(field)}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <button
+            className="text-button"
+            type="button"
+            disabled={isPending}
+            onClick={fieldTarget.clear}
+          >
+            Use as blueprint note
+          </button>
+        </div>
+      ) : null}
+      <p className="revision-scope" id="revision-scope">
+        {fieldTarget
+          ? "To reveal this detail in the story, say when or how the reader should discover it."
+          : "To change a dossier field, open the artifact and choose Add a revision note."}
+      </p>
       <label>
         <span className="sr-only">Revision instruction</span>
         <textarea
+          ref={noteInput}
+          aria-describedby="revision-scope"
           value={instruction}
           onChange={(event) => {
             onChange(event.target.value);
           }}
-          placeholder="Describe a change, a new direction, or why this blueprint should be regenerated…"
+          placeholder={
+            fieldTarget
+              ? "Describe the change to this field…"
+              : "Describe a change to the beats, scene plans or world summary…"
+          }
           rows={3}
         />
       </label>
@@ -1339,17 +1702,22 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending || blocked}
+          disabled={
+            !hasInstruction ||
+            isPending ||
+            blocked ||
+            (!!fieldTarget && !fieldTarget.field)
+          }
           onClick={() => {
             onDecision("revise");
           }}
         >
-          Revise
+          {fieldTarget ? "Revise field and blueprint" : "Revise"}
         </button>
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending || blocked}
+          disabled={!hasInstruction || isPending || blocked || !!fieldTarget}
           onClick={() => {
             onDecision("reject");
           }}
@@ -1359,7 +1727,7 @@ function DecisionComposer({
         <button
           className="secondary-action"
           type="button"
-          disabled={!hasInstruction || isPending || blocked}
+          disabled={!hasInstruction || isPending || blocked || !!fieldTarget}
           onClick={() => {
             onDecision("fork");
           }}
@@ -1369,7 +1737,7 @@ function DecisionComposer({
         <button
           className="primary-action"
           type="button"
-          disabled={isPending || blocked}
+          disabled={isPending || blocked || !!fieldTarget}
           onClick={() => {
             onDecision("approve");
           }}

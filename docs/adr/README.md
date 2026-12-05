@@ -59,3 +59,4 @@ tradeoffs. Status values are `Proposed`, `Accepted`, `Superseded`, or `Rejected`
 | [0066](0066-saved-review-openai-fixture-journal.md) | OpenAI request and fixture journal for a saved review | Accepted for registered local fixtures |
 | [0067](0067-observed-saved-review-publication.md) | One observed saved-review delivery across exact artifact selections | Accepted for the local Q008 publisher |
 | [0068](0068-producer-logline-edits.md) | Producer logline edits at blueprint review | Accepted |
+| [0069](0069-producer-planning-edits.md) | Direct edits to planning artifacts at blueprint review | Accepted |

@@ -8,10 +8,11 @@ import json
 from collections.abc import Mapping
 from copy import deepcopy
 from datetime import UTC, datetime
-from typing import Any, Self, cast
+from typing import Any, Literal, Self, cast
 from uuid import UUID, uuid4
 
 from open_hollywood_engine.artifacts import (
+    ARTIFACT_SCHEMAS,
     ArtifactKind,
     Beat,
     Character,
@@ -70,11 +71,16 @@ from open_hollywood_api.persistence.models import (
     agent_invocation_inputs,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.planning_edits import (
+    PlanningField,
+    PlanningValue,
+    checked_source_field,
+)
 from open_hollywood_api.services.structured_output import normalize_json_document
 from open_hollywood_api.services.workflow_cancellation import finish_cleanup, tracked_invocation
 from open_hollywood_api.story_intake import STORY_REFERENCE, message_premise
 
-BLUEPRINT_MODEL_PROMPT_VERSION = "11"
+BLUEPRINT_MODEL_PROMPT_VERSION = "12"
 
 
 class _SpecialistContractError(ValueError):
@@ -133,6 +139,46 @@ class _IntegrationOutput(_StructuredOutput):
         if len(self.world_summary.split()) > 250:
             raise ValueError("integration world summary cannot exceed 250 words")
         return self
+
+
+class _FieldAnswer(_StructuredOutput):
+    value: PlanningValue
+
+
+class _PlanChange(PlanningField):
+    section: Literal["beats", "scene_plans", "world_summary"]
+    value: PlanningValue
+    remove_entries: tuple[str, ...] = Field(default=(), max_length=200)
+
+    def apply(self, plan: dict[str, Any]) -> dict[str, Any]:
+        previous = self.item(plan).get(self.field)
+        if not isinstance(previous, list):
+            if self.remove_entries:
+                raise ValueError("Only list fields accept remove_entries.")
+            return self.replace(plan, self.value)
+        if not isinstance(self.value, list) or not set(self.remove_entries).issubset(previous):
+            raise ValueError("Supply list additions and exact existing entries to remove.")
+        retained = [entry for entry in previous if entry not in self.remove_entries]
+        return self.replace(plan, list(dict.fromkeys([*retained, *self.value])))
+
+
+class _PlanRevision(_StructuredOutput):
+    edits: tuple[_PlanChange, ...] = Field(max_length=256)
+    replacement_beats: tuple[Beat, ...] | None = Field(
+        default=None,
+        max_length=16,
+        description="Supply only when beats must be added, removed or reordered.",
+    )
+
+    def apply(self, baseline: dict[str, Any]) -> _IntegrationOutput:
+        plan = dict(baseline)
+        if self.replacement_beats is not None:
+            plan["beats"] = [beat.model_dump(mode="json") for beat in self.replacement_beats]
+        for edit in self.edits:
+            plan = edit.apply(plan)
+        return _IntegrationOutput.model_validate(
+            {key: plan[key] for key in _IntegrationOutput.model_fields}
+        )
 
 
 type _BlueprintOutput = (
@@ -209,6 +255,23 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             ) from error
 
         execution = await asyncio.to_thread(self._load_execution, task)
+        instruction = _NODE_INSTRUCTIONS[task.node]
+        if execution.source_field is not None:
+            output_model = _FieldAnswer
+            instruction = (
+                "Revise only the selected artifact field using the producer's note. Return its "
+                "complete new value, preserving entries the note does not change."
+            )
+        elif execution.revising_plan:
+            output_model = _PlanRevision
+            instruction = (
+                "Amend the supplied reviewed plan. Return only field changes required by this "
+                "note. Existing fields carry forward automatically. For list fields, value "
+                "contains additions. Use remove_entries only when the producer requests a "
+                "removal or replacement. If a payoff or reveal is requested, put it "
+                "in the relevant scene's required_elements. A character secret can remain "
+                "private unless the producer wants it on the page."
+            )
         existing = await asyncio.to_thread(
             self._replay,
             execution.task_fingerprint,
@@ -222,12 +285,14 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
         )
         messages = _messages(
             task=task,
-            instruction=_NODE_INSTRUCTIONS[task.node],
+            instruction=instruction,
             premise=execution.premise,
             inputs=execution.inputs,
             revision_instruction=execution.revision_instruction,
             constraints=execution.constraints,
             schema=response_schema,
+            source_field=execution.source_field,
+            revising_plan=execution.revising_plan,
             retry_context=(
                 {
                     "attempt_number": execution.attempt_number,
@@ -278,15 +343,43 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             parsed_output = output_model.model_validate_json(
                 normalize_json_document(response.content)
             )
-            output = _materialize_output(task.node, parsed_output, execution)
-            _validate_output(task, output, execution)
+            if isinstance(parsed_output, _FieldAnswer):
+                assert execution.source_field is not None
+                source = next(
+                    item
+                    for item in execution.inputs
+                    if item["artifact_key"] == execution.source_field["artifact_key"]
+                )
+                field = checked_source_field(
+                    source["artifact_kind"], source["content"], execution.source_field["field"]
+                )
+                baseline = _single_input(execution.inputs, ArtifactKind.STORY_BLUEPRINT)
+                if field.item(baseline) != source["content"] or parsed_output.value == source[
+                    "content"
+                ].get(field.field):
+                    raise _SpecialistContractError(
+                        "The selected field must change in the reviewed dossier."
+                    )
+                edited = field.validate_edit(baseline, parsed_output.value)
+                kind = ArtifactKind(source["artifact_kind"])
+                outputs: tuple[tuple[ArtifactKind, BaseModel], ...] = (
+                    (kind, ARTIFACT_SCHEMAS[kind].model_validate(field.item(edited))),
+                )
+            else:
+                if isinstance(parsed_output, _PlanRevision):
+                    parsed_output = parsed_output.apply(
+                        _single_input(execution.inputs, ArtifactKind.STORY_BLUEPRINT)
+                    )
+                output = _materialize_output(task.node, parsed_output, execution)
+                _validate_output(task, output, execution)
+                outputs = _artifact_outputs(task.node, output)
             references = await asyncio.to_thread(
                 self._complete_invocation,
                 invocation_id=invocation_id,
                 task=task,
                 execution=execution,
                 response=response,
-                outputs=_artifact_outputs(task.node, output),
+                outputs=outputs,
             )
         except asyncio.CancelledError:
             await finish_cleanup(
@@ -420,22 +513,41 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             if constraints.get("category") == "interactive":
                 del constraints["category"]
             revision_instruction = None
+            source_field = None
+            revising_plan = False
             if task.human_decision_id is not None:
                 decision = session.get(HumanDecision, task.human_decision_id)
                 if decision is None:
                     raise BlueprintWorkflowError("Blueprint human decision does not exist")
                 revision_instruction = decision.instruction
-                if decision.action == "revise" and task.node is BlueprintNode.INTEGRATION:
+                if decision.action == "revise":
+                    revising_plan = task.node is BlueprintNode.INTEGRATION
+                    if task.node in {
+                        BlueprintNode.CHARACTER_SPECIALIST,
+                        BlueprintNode.WORLD_SPECIALIST,
+                    }:
+                        source_field = decision.revision_target
+                if revising_plan or source_field:
                     reviewed = tuple(
                         ref
                         for ref in task.reviewed_artifacts
                         if ref.kind is ArtifactKind.STORY_BLUEPRINT
                     )
                     for artifact in _load_artifact_inputs(session, reviewed):
-                        logline = artifact["content"]["logline"]
-                        if logline != _single_input(inputs, ArtifactKind.PREMISE)["logline"]:
-                            inputs += ({**artifact, "content": {"logline": logline}},)
-                            invocation_input_ids += (UUID(artifact["artifact_version_id"]),)
+                        if revising_plan:
+                            artifact = {
+                                **artifact,
+                                "content": {
+                                    key: artifact["content"][key]
+                                    for key in ("logline", "world_summary", "beats", "scene_plans")
+                                },
+                            }
+                            if decision.revision_target:
+                                artifact["content"]["revised_source_field"] = (
+                                    decision.revision_target
+                                )
+                        inputs += (artifact,)
+                        invocation_input_ids += (UUID(artifact["artifact_version_id"]),)
             fingerprint = canonical_sha256(
                 {
                     "workflow_run_id": str(task.workflow_run_id),
@@ -472,6 +584,8 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 premise=premise,
                 inputs=inputs,
                 revision_instruction=revision_instruction,
+                source_field=source_field,
+                revising_plan=revising_plan,
                 constraints=constraints,
                 input_version_ids=invocation_input_ids,
                 call_budget=ModelCallBudget(
@@ -589,6 +703,14 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
             invocation = session.get(AgentInvocation, invocation_id)
             if invocation is None:
                 raise BlueprintWorkflowError("specialist invocation disappeared")
+            parents = (
+                {
+                    ref.artifact_key: ref.version_id
+                    for ref in (*task.input_artifacts, *task.reviewed_artifacts)
+                }
+                if execution.source_field or execution.revising_plan
+                else {}
+            )
             references = tuple(
                 _persist_output(
                     session=session,
@@ -597,6 +719,13 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     task=task,
                     kind=kind,
                     output=output,
+                    parent_version_id=parents.get(_artifact_key(task.node, kind, output)),
+                    change_summary=(
+                        f"Revised {execution.source_field['field'].replace('_', ' ')} "
+                        "at the producer's request."
+                        if execution.source_field
+                        else None
+                    ),
                 )
                 for kind, output in outputs
             )
@@ -735,6 +864,8 @@ class _Execution:
         premise: str,
         inputs: tuple[dict[str, Any], ...],
         revision_instruction: str | None,
+        source_field: dict[str, str] | None,
+        revising_plan: bool,
         constraints: dict[str, object],
         input_version_ids: tuple[UUID, ...],
         call_budget: ModelCallBudget,
@@ -752,6 +883,8 @@ class _Execution:
         self.premise = premise
         self.inputs = inputs
         self.revision_instruction = revision_instruction
+        self.source_field = source_field
+        self.revising_plan = revising_plan
         self.constraints = constraints
         self.input_version_ids = input_version_ids
         self.call_budget = call_budget
@@ -768,6 +901,17 @@ def _response_schema(
     execution: _Execution,
 ) -> dict[str, Any]:
     schema = deepcopy(output_model.model_json_schema())
+    if execution.source_field is not None:
+        source = next(
+            item
+            for item in execution.inputs
+            if item["artifact_key"] == execution.source_field["artifact_key"]
+        )
+        field_schema = ARTIFACT_SCHEMAS[ArtifactKind(source["artifact_kind"])].model_json_schema()
+        schema["properties"]["value"] = field_schema["properties"][execution.source_field["field"]]
+        return schema
+    if execution.revising_plan:
+        return schema
     if node is not BlueprintNode.INTEGRATION:
         return schema
     brief = CreativeBrief.model_validate(
@@ -796,7 +940,29 @@ def _messages(
     constraints: dict[str, object],
     schema: dict[str, Any],
     retry_context: dict[str, object] | None,
+    source_field: dict[str, str] | None = None,
+    revising_plan: bool = False,
 ) -> tuple[ModelMessage, ...]:
+    if source_field is not None:
+        # The specialist already receives the source, premise and brief. The full reviewed
+        # blueprint stays available for validating the field and its references.
+        inputs = tuple(
+            {
+                **item,
+                "content": {
+                    "world_summary": item["content"]["world_summary"],
+                    "scenes": [
+                        {key: scene[key] for key in ("scene_number", "title", "summary")}
+                        for scene in item["content"]["scene_plans"]
+                    ],
+                    "character_ids": [row["id"] for row in item["content"]["characters"]],
+                    "location_ids": [row["id"] for row in item["content"]["locations"]],
+                },
+            }
+            if item["artifact_kind"] == ArtifactKind.STORY_BLUEPRINT.value
+            else item
+            for item in inputs
+        )
     system = (
         "You are a registered Open Hollywood Story Blueprint specialist. "
         "Plan a linear short story. The characters make the decisions, and the reader "
@@ -831,6 +997,11 @@ def _messages(
     }
     if retry_context is not None:
         payload["retry_context"] = retry_context
+    if source_field is not None:
+        payload["output_invariants"] = {"revise_field": source_field}
+    elif revising_plan:
+        invariants = cast(dict[str, object], payload["output_invariants"])
+        invariants["generate_only"] = ["edits", "replacement_beats"]
     user = json.dumps(
         payload,
         ensure_ascii=False,
@@ -1218,6 +1389,8 @@ def _persist_output(
     task: BlueprintNodeTask,
     kind: ArtifactKind,
     output: BaseModel,
+    parent_version_id: UUID | None = None,
+    change_summary: str | None = None,
 ) -> ArtifactReference:
     artifact_key = _artifact_key(task.node, kind, output)
     artifact = session.scalar(
@@ -1240,7 +1413,7 @@ def _persist_output(
         parent_version_id = None
     else:
         version_number = len(artifact.versions) + 1
-        parent_version_id = artifact.versions[-1].id
+        parent_version_id = parent_version_id or artifact.versions[-1].id
     content = output.model_dump(mode="json")
     version = ArtifactVersion(
         artifact=artifact,
@@ -1250,7 +1423,7 @@ def _persist_output(
         schema_version="1",
         content=content,
         content_sha256=canonical_sha256(content),
-        change_summary=f"Created by {task.specialist_role}.",
+        change_summary=change_summary or f"Created by {task.specialist_role}.",
     )
     session.add_all((artifact, version))
     session.flush()

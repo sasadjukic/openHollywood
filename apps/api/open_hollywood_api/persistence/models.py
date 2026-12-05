@@ -436,6 +436,7 @@ class HumanDecision(TimestampedRecord, Base):
     checkpoint_id: Mapped[str] = mapped_column(String(200), nullable=False)
     action: Mapped[str] = mapped_column(String(20), nullable=False)
     instruction: Mapped[str | None] = mapped_column(Text)
+    revision_target: Mapped[dict[str, str] | None] = mapped_column(JSON(none_as_null=True))
     status: Mapped[HumanDecisionStatus] = mapped_column(
         Enum(
             HumanDecisionStatus,

@@ -16,6 +16,7 @@ from open_hollywood_api.services.blueprint_workflow import (
     BlueprintWorkflowRunError,
     BlueprintWorkflowService,
 )
+from open_hollywood_api.services.planning_edits import BlueprintPlanningEdit
 
 router = APIRouter(
     prefix="/workflow-runs/{workflow_run_id}",
@@ -73,3 +74,17 @@ def save_blueprint_logline(
         raise HTTPException(code, detail=str(error)) from error
     except SecretLeakError as error:
         raise HTTPException(422, detail="The logline contains credential material.") from error
+
+
+@router.put("/blueprint/planning", operation_id="saveBlueprintPlanningField", response_model=UUID)
+def save_blueprint_planning_field(
+    workflow_run_id: UUID, request: BlueprintPlanningEdit, service: BlueprintServiceDependency
+) -> UUID:
+    """Commit a producer's field edit and return the assembled blueprint version."""
+    try:
+        return service.edit_planning_field(workflow_run_id, request)
+    except BlueprintWorkflowRunError as error:
+        code = 404 if str(error).startswith("unknown workflow run") else 409
+        raise HTTPException(code, detail=str(error)) from error
+    except SecretLeakError as error:
+        raise HTTPException(422, detail="The edit contains credential material.") from error

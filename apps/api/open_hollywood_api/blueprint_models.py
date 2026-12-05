@@ -9,6 +9,7 @@ from open_hollywood_engine.artifacts import ArtifactKind
 from open_hollywood_engine.workflows import (
     ArtifactReference,
     BlueprintDecisionAction,
+    BlueprintFieldTarget,
     BlueprintHumanDecision,
 )
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -34,6 +35,7 @@ class BlueprintDecisionRequest(BaseModel):
     interrupt_id: str = Field(min_length=1, max_length=200)
     action: BlueprintDecisionAction
     instruction: str | None = Field(default=None, max_length=10_000)
+    target: BlueprintFieldTarget | None = None
 
     @model_validator(mode="after")
     def validate_domain_contract(self) -> Self:
@@ -48,6 +50,7 @@ class BlueprintDecisionRequest(BaseModel):
             interrupt_id=self.interrupt_id,
             action=self.action,
             instruction=self.instruction,
+            target=self.target,
         )
 
 

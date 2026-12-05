@@ -17,6 +17,7 @@ from open_hollywood_engine.rendering import (
     export_pdf,
     render_markdown,
 )
+from open_hollywood_engine.workflows import SCENE_PRODUCTION_WORKFLOW_NAME
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload, sessionmaker
@@ -26,6 +27,9 @@ from open_hollywood_api.persistence.models import (
     ArtifactStatus,
     ArtifactVersion,
     Project,
+    RunStatus,
+    WorkflowEvent,
+    WorkflowRun,
 )
 
 EXPORT_FORMATS = ("markdown", "pdf", "docx")
@@ -75,11 +79,15 @@ class ProjectExportStore:
     def __init__(self, session_factory: sessionmaker[Session]) -> None:
         self._session_factory = session_factory
 
-    def get_manifest(self, project_id: UUID) -> ExportManifestRecord:
+    def get_manifest(
+        self, project_id: UUID, workflow_run_id: UUID | None = None
+    ) -> ExportManifestRecord:
         """Describe current export readiness without rendering binary output."""
         project = self._load_project(project_id)
         try:
-            _, sources = _assemble_manuscript(project)
+            _, sources = _assemble_manuscript(
+                project, self._accepted_versions(project_id, workflow_run_id)
+            )
         except ExportNotReadyError as error:
             return ExportManifestRecord(
                 project_id=project.id,
@@ -94,12 +102,16 @@ class ProjectExportStore:
             unavailable_reason=None,
         )
 
-    def render(self, project_id: UUID, export_format: str) -> ProjectExportRecord:
-        """Render one format from the exact latest approved scene versions."""
+    def render(
+        self, project_id: UUID, export_format: str, workflow_run_id: UUID | None = None
+    ) -> ProjectExportRecord:
+        """Render the selected completed attempt or the current manuscript."""
         if export_format not in EXPORT_FORMATS:
             raise ValueError(f"unsupported export format: {export_format}")
         project = self._load_project(project_id)
-        manuscript, sources = _assemble_manuscript(project)
+        manuscript, sources = _assemble_manuscript(
+            project, self._accepted_versions(project_id, workflow_run_id)
+        )
         renderers = {
             "markdown": lambda: render_markdown(manuscript).encode("utf-8"),
             "pdf": lambda: export_pdf(manuscript),
@@ -120,6 +132,35 @@ class ProjectExportStore:
             source_versions=sources,
         )
 
+    def _accepted_versions(self, project_id: UUID, run_id: UUID | None) -> frozenset[str] | None:
+        query = (
+            select(WorkflowEvent.payload)
+            .join(WorkflowRun)
+            .where(
+                WorkflowRun.project_id == project_id,
+                WorkflowRun.workflow_name == SCENE_PRODUCTION_WORKFLOW_NAME,
+                WorkflowRun.status == RunStatus.SUCCEEDED,
+                WorkflowEvent.event_type == "workflow.production.completed",
+            )
+            .order_by(WorkflowEvent.id.desc())
+            .limit(1)
+        )
+        if run_id:
+            query = query.where(WorkflowRun.id == run_id)
+        with self._session_factory() as session:
+            payload = session.scalar(query)
+        if payload is None and run_id is None:
+            return None  # Older projects can have approved scenes without a completion record.
+        ids = payload.get("accepted_scene_version_ids") if payload else None
+        if (
+            not isinstance(ids, list)
+            or not ids
+            or not all(isinstance(v, str) for v in ids)
+            or len(set(ids)) != len(ids)
+        ):
+            raise ExportNotReadyError("This attempt has no complete record of its accepted scenes.")
+        return frozenset(ids)
+
     def _load_project(self, project_id: UUID) -> Project:
         with self._session_factory() as session:
             project = session.scalar(
@@ -135,16 +176,21 @@ class ProjectExportStore:
 
 def _assemble_manuscript(
     project: Project,
+    accepted: frozenset[str] | None = None,
 ) -> tuple[ProseManuscript, tuple[ExportSourceVersionRecord, ...]]:
     candidates: list[tuple[Artifact, ArtifactVersion, SceneDraft]] = []
     for artifact in project.artifacts:
-        if (
-            artifact.artifact_type != ArtifactKind.SCENE_DRAFT.value
-            or artifact.status is not ArtifactStatus.APPROVED
-            or not artifact.versions
-        ):
+        if artifact.artifact_type != ArtifactKind.SCENE_DRAFT.value or not artifact.versions:
             continue
-        version = max(artifact.versions, key=lambda item: item.version_number)
+        if accepted is None:
+            if artifact.status is not ArtifactStatus.APPROVED:
+                continue
+            version = max(artifact.versions, key=lambda item: item.version_number)
+        else:
+            matched = next((v for v in artifact.versions if str(v.id) in accepted), None)
+            if matched is None:
+                continue
+            version = matched
         try:
             draft = SceneDraft.model_validate(version.content)
         except ValidationError as error:
@@ -153,6 +199,8 @@ def _assemble_manuscript(
             ) from error
         candidates.append((artifact, version, draft))
 
+    if accepted is not None and len(candidates) != len(accepted):
+        raise ExportNotReadyError("An accepted scene version for this attempt is unavailable.")
     candidates.sort(key=lambda item: (item[2].scene_number, item[0].artifact_key))
     author = _optional_author(project.settings)
     try:

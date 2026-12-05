@@ -2,6 +2,7 @@ import {
   activateModelProfile,
   configureModelProfile,
   controlWorkflowRun,
+  continueBlueprintVersion,
   createStoryProject,
   deleteStoryProject,
   getArtifactVersion,
@@ -16,6 +17,8 @@ import {
   listProjects,
   listWorkflowRunEvents,
   saveBlueprintLogline,
+  saveBlueprintPlanningField,
+  type BlueprintPlanningEdit,
   submitBlueprintDecision,
   type ArtifactVersionDetail,
   type ArtifactProvenance,
@@ -23,6 +26,7 @@ import {
   type Q013InspectorView,
   type ArtifactSelection,
   type BlueprintDecisionAction,
+  type BlueprintFieldTarget,
   type BlueprintDecisionResponse,
   type ConfigureModelProfileRequest,
   type CreateStoryProjectResponse,
@@ -101,9 +105,11 @@ export async function fetchProjectWorkspace(
 
 export async function fetchProjectExports(
   projectId: string,
+  workflowRunId?: string,
 ): Promise<ProjectExportManifest> {
   const result = await listProjectExports({
     path: { project_id: projectId },
+    query: { workflow_run_id: workflowRunId },
   });
   return requireData(result, "Export availability could not be loaded.");
 }
@@ -111,9 +117,13 @@ export async function fetchProjectExports(
 export function projectExportUrl(
   projectId: string,
   format: ProjectExportFormat,
+  workflowRunId?: string,
 ): string {
   const base = client.getConfig().baseUrl?.replace(/\/$/, "") ?? apiBaseUrl;
-  return `${base}/api/v1/projects/${encodeURIComponent(projectId)}/exports/${format}`;
+  const path = `${base}/api/v1/projects/${encodeURIComponent(projectId)}/exports/${format}`;
+  return workflowRunId
+    ? `${path}?workflow_run_id=${encodeURIComponent(workflowRunId)}`
+    : path;
 }
 
 export async function fetchArtifactVersion(
@@ -123,6 +133,21 @@ export async function fetchArtifactVersion(
     path: { artifact_version_id: versionId },
   });
   return requireData(result, "This artifact version could not be loaded.");
+}
+
+export async function continueFromBlueprint(
+  projectId: string,
+  versionId: string,
+  requestId: string,
+): Promise<string> {
+  const result = await continueBlueprintVersion({
+    path: {
+      project_id: projectId,
+      version_id: versionId,
+      request_id: requestId,
+    },
+  });
+  return requireData(result, "The blueprint review could not be opened.");
 }
 
 export async function fetchArtifactProvenance(
@@ -214,6 +239,7 @@ export interface SubmitDecisionInput {
   action: BlueprintDecisionAction;
   decisionId: string;
   instruction?: string;
+  target?: BlueprintFieldTarget;
   interruptId: string;
   workflowRunId: string;
 }
@@ -235,6 +261,17 @@ export async function saveLogline(input: {
   return requireData(result, "The logline could not be saved.");
 }
 
+export async function savePlanningField(input: {
+  workflowRunId: string;
+  body: BlueprintPlanningEdit;
+}) {
+  const result = await saveBlueprintPlanningField({
+    path: { workflow_run_id: input.workflowRunId },
+    body: input.body,
+  });
+  return requireData(result, "The planning edit could not be saved.");
+}
+
 export async function submitDecision(
   input: SubmitDecisionInput,
 ): Promise<BlueprintDecisionResponse> {
@@ -243,6 +280,7 @@ export async function submitDecision(
       action: input.action,
       decision_id: input.decisionId,
       instruction: input.instruction,
+      target: input.target,
       interrupt_id: input.interruptId,
     },
     path: { workflow_run_id: input.workflowRunId },

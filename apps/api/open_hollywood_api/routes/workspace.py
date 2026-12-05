@@ -6,8 +6,12 @@ from uuid import UUID
 import anyio
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
-from open_hollywood_api.dependencies import get_workspace_store
+from open_hollywood_api.dependencies import get_blueprint_workflow_service, get_workspace_store
 from open_hollywood_api.services import q013_inspector
+from open_hollywood_api.services.blueprint_workflow import (
+    BlueprintWorkflowRunError,
+    BlueprintWorkflowService,
+)
 from open_hollywood_api.services.workspace import (
     WorkspaceArtifactVersionNotFoundError,
     WorkspaceProjectActiveError,
@@ -27,6 +31,25 @@ from open_hollywood_api.workspace_models import (
 
 router = APIRouter(tags=["workspace"])
 WorkspaceStoreDependency = Annotated[WorkspaceStore, Depends(get_workspace_store)]
+
+
+@router.put(
+    "/projects/{project_id}/blueprint-versions/{version_id}/continuations/{request_id}",
+    operation_id="continueBlueprintVersion",
+    response_model=UUID,
+    responses={409: {"description": "The saved review is unavailable or the request conflicts"}},
+)
+def continue_blueprint_version(
+    project_id: UUID,
+    version_id: UUID,
+    request_id: UUID,
+    service: Annotated[BlueprintWorkflowService, Depends(get_blueprint_workflow_service)],
+) -> UUID:
+    """Open the exact blueprint and planning versions in a linked review attempt."""
+    try:
+        return service.queue_blueprint_continuation(project_id, version_id, request_id)
+    except BlueprintWorkflowRunError as error:
+        raise HTTPException(409, detail=str(error)) from error
 
 
 @router.post(

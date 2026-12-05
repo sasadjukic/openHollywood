@@ -95,8 +95,11 @@ class BlueprintFixtureGateway:
     async def generate(self, request: ModelRequest) -> ModelResponse:
         self.requests.append(request)
         role = request.invocation.specialist_role
+        payload = json.loads(request.messages[-1].content)
         value: Any
-        if role == "brief_architect":
+        if payload["output_schema"].get("title") == "_PlanRevision":
+            value = {"edits": []}
+        elif role == "brief_architect":
             value = self.brief.model_dump(
                 mode="json",
                 exclude={
@@ -244,7 +247,7 @@ async def test_agentic_case_runs_real_blueprint_graph_to_durable_approval(
     assert prepared.interrupt_id is not None
     assert len(gateway.requests) == 6
     assert all(request.response_schema is not None for request in gateway.requests)
-    assert all(request.invocation.prompt_template_version == "11" for request in gateway.requests)
+    assert all(request.invocation.prompt_template_version == "12" for request in gateway.requests)
     for request in gateway.requests:
         assert "Plan a linear short story." in request.messages[0].content
         assert "one sequence of events to one ending" in request.messages[0].content

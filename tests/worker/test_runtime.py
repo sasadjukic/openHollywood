@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from threading import Event
 from typing import Any
@@ -26,6 +27,7 @@ from open_hollywood_api.services.blueprint_model_executor import (
     ProfileRoutedBlueprintNodeExecutor,
 )
 from open_hollywood_api.services.blueprint_workflow import BlueprintWorkflowService
+from open_hollywood_api.services.exports import ProjectExportStore
 from open_hollywood_api.services.model_profiles import (
     BUILTIN_PROFILE_IDS,
     ModelProfileStore,
@@ -52,6 +54,7 @@ from open_hollywood_engine.models import (
 from open_hollywood_engine.workflows import (
     SCENE_PRODUCTION_WORKFLOW_NAME,
     BlueprintDecisionAction,
+    BlueprintFieldTarget,
     BlueprintHumanDecision,
     RunBudget,
     RunControlAction,
@@ -70,6 +73,46 @@ from tests.evaluations.test_agentic_blueprint import CORPUS_PATH
 from tests.evaluations.test_agentic_production import ProductionFixtureGateway
 
 pytestmark = pytest.mark.anyio
+
+
+class ProducerNotesGateway(ProductionFixtureGateway):
+    """Script two independent notes on the same scene, as in the Super Picnic trial."""
+
+    async def generate(self, request: ModelRequest) -> ModelResponse:
+        response = await super().generate(request)
+        role = request.invocation.specialist_role
+        if role not in {"character_architect", "blueprint_integrator"}:
+            return response
+        payload = json.loads(request.messages[-1].content)
+        if "revise_field" in payload["output_invariants"]:
+            return replace(
+                response,
+                content=json.dumps(
+                    {"value": ["She missed the Sprite Olympics because her socks did not match."]}
+                ),
+            )
+        if payload["output_schema"]["title"] != "_PlanRevision":
+            return response
+        baseline = next(
+            item["content"]
+            for item in payload["input_artifacts"]
+            if item["artifact_kind"] == "story_blueprint"
+        )
+        scene = {"section": "scene_plans", "item_id": baseline["scene_plans"][0]["id"]}
+        if "Olympics" in payload["assignment"]["human_revision_instruction"]:
+            edits = [
+                {
+                    **scene,
+                    "field": "required_elements",
+                    "value": ["Reveal the mismatched socks at the Sprite Olympics."],
+                }
+            ]
+        else:
+            edits = [
+                {**scene, "field": "conflict", "value": "Gary the rat races for the strawberry."},
+                {**scene, "field": "required_elements", "value": ["Gary reaches the river."]},
+            ]
+        return replace(response, content=json.dumps({"edits": edits}))
 
 
 @pytest.fixture
@@ -95,7 +138,11 @@ async def test_worker_claims_browser_story_and_completes_production(
         attachment = StoryAttachment(filename="Pigeon Express.md", content=(premise + "\n") * 180)
         premise = "Develop a short story from the attached story reference."
     prompt = load_benchmark_corpus(CORPUS_PATH).prompts[0]
-    gateway = ProductionFixtureGateway(premise, prompt)
+    gateway = (
+        ProducerNotesGateway(premise, prompt)
+        if scenario == "composer_after_edit"
+        else ProductionFixtureGateway(premise, prompt)
+    )
     profile_store = ModelProfileStore(session_factory)
     profile_store.list_profiles()
     local_profile_id = BUILTIN_PROFILE_IDS[ModelProfileMode.LOCAL]
@@ -217,7 +264,7 @@ async def test_worker_claims_browser_story_and_completes_production(
                     ref for ref in blueprint.artifacts if ref.kind is ArtifactKind.STORY_BLUEPRINT
                 )
                 request_count = len(gateway.requests)
-                edited_id = await _edit_review_logline(
+                edited_id = await _edit_review(
                     blueprint_service,
                     session_factory,
                     created.project_id,
@@ -229,16 +276,61 @@ async def test_worker_claims_browser_story_and_completes_production(
                 assert blueprint.interrupt_id == str(edited_id)
                 assert len(gateway.requests) == request_count
                 if scenario == "composer_after_edit":
+                    saved_review = blueprint
+                    saved_version_id = edited_id
+                    reviewed = WorkspaceStore(session_factory).get_artifact_version(edited_id)
+                    character = reviewed.content["characters"][0]
+                    target = BlueprintFieldTarget(
+                        artifact_key=f"character_{character['id']}", field="secrets"
+                    )
+                    note = BlueprintHumanDecision(
+                        id=uuid4(),
+                        interrupt_id=str(edited_id),
+                        action=BlueprintDecisionAction.REVISE,
+                        target=target,
+                        instruction="Give her a Sprite Olympics secret. Reveal it in scene one.",
+                    )
+                    blueprint = await blueprint_service.resume(active_blueprint_run_id, note)
+                    assert (
+                        await blueprint_service.resume(active_blueprint_run_id, note)
+                    ) == blueprint
+                    assert [r.invocation.specialist_role for r in gateway.requests[-3:]] == [
+                        "character_architect",
+                        "blueprint_integrator",
+                        "blueprint_critic",
+                    ]
+                    assert blueprint.interrupt_id is not None
+                    edited_id = next(
+                        ref.version_id
+                        for ref in blueprint.artifacts
+                        if ref.kind is ArtifactKind.STORY_BLUEPRINT
+                    )
+                    interim = WorkspaceStore(session_factory).get_artifact_version(edited_id)
+                    pinned = (interim.planning_sources or {})[target.artifact_key]
+                    dossier = WorkspaceStore(session_factory).get_artifact_version(pinned)
+                    assert dossier.content == {
+                        **character,
+                        "secrets": [
+                            "She missed the Sprite Olympics because her socks did not match."
+                        ],
+                    }
+                    assert pinned in gateway.requests[-2].invocation.input_artifact_version_ids
+                    assert "Sprite Olympics" in str(
+                        interim.content["scene_plans"][0]["required_elements"]
+                    )
                     blueprint = await blueprint_service.resume(
                         active_blueprint_run_id,
                         BlueprintHumanDecision(
                             id=uuid4(),
-                            interrupt_id=str(edited_id),
+                            interrupt_id=blueprint.interrupt_id,
                             action=BlueprintDecisionAction.REVISE,
-                            instruction="Clarify the setting while keeping the logline.",
+                            instruction="Make Gary the rat an obstacle at the river.",
                         ),
                     )
                     assert edited_id in gateway.requests[-2].invocation.input_artifact_version_ids
+                    assert (
+                        "The chipped brass fare token" in gateway.requests[-2].messages[-1].content
+                    )
                     edited_id = next(
                         ref.version_id
                         for ref in blueprint.artifacts
@@ -262,6 +354,92 @@ async def test_worker_claims_browser_story_and_completes_production(
             if edit_logline:
                 with pytest.raises(SceneProductionWorkflowRunError, match="lineage"):
                     await production_service.prepare(active_blueprint_run_id, original)
+            if scenario == "composer_after_edit":
+                # Return to an earlier producer edit after both revision and production.
+                calls = len(gateway.requests)
+                workspace = WorkspaceStore(session_factory)
+                app = create_app(
+                    blueprint_workflow_service=blueprint_service, workspace_store=workspace
+                )
+                async with AsyncClient(
+                    transport=ASGITransport(app=app), base_url="http://test"
+                ) as client:
+                    detail = await client.get(f"/api/v1/artifact-versions/{saved_version_id}")
+                    assert detail.json()["can_continue_blueprint"]
+                    path = (
+                        f"/api/v1/projects/{created.project_id}/blueprint-versions/"
+                        f"{saved_version_id}/continuations/{uuid4()}"
+                    )
+                    assert (
+                        await client.put(path.replace(str(created.project_id), str(uuid4())))
+                    ).status_code == 409
+                    first, duplicate = await asyncio.gather(client.put(path), client.put(path))
+                    assert first.status_code == duplicate.status_code == 200
+                    assert first.json() == duplicate.json()
+                    child = UUID(first.json())
+                    reused = await client.put(path.replace(str(saved_version_id), str(edited_id)))
+                    assert reused.status_code == 409
+                await _wait_for(lambda: _run_status(session_factory, child) is RunStatus.PAUSED)
+                reopened = await blueprint_service.inspect(child)
+                assert reopened.interrupt_id and reopened.interrupt_id != saved_review.interrupt_id
+                assert set(reopened.artifacts) == set(saved_review.artifacts)
+                assert len(gateway.requests) == calls
+                assert (
+                    _production_status(session_factory, active_blueprint_run_id)
+                    is RunStatus.SUCCEEDED
+                )
+                updated = await blueprint_service.resume(
+                    child,
+                    BlueprintHumanDecision(
+                        id=uuid4(),
+                        interrupt_id=reopened.interrupt_id,
+                        action=BlueprintDecisionAction.REVISE,
+                        instruction="Make Gary the rat an obstacle at the river.",
+                    ),
+                )
+                assert updated.awaiting_approval and updated.interrupt_id
+                assert updated.interrupt_id != reopened.interrupt_id
+                assert (
+                    saved_version_id
+                    in gateway.requests[calls].invocation.input_artifact_version_ids
+                )
+                await blueprint_service.resume(
+                    child,
+                    BlueprintHumanDecision(
+                        id=uuid4(),
+                        interrupt_id=updated.interrupt_id,
+                        action=BlueprintDecisionAction.APPROVE,
+                    ),
+                )
+                await _wait_for(
+                    lambda: _production_status(session_factory, child) is RunStatus.SUCCEEDED
+                )
+                history = workspace.get_project_workspace(created.project_id)
+                drafts = [
+                    r
+                    for r in history.workflow_runs
+                    if r.workflow_name == SCENE_PRODUCTION_WORKFLOW_NAME
+                ]
+                assert len(drafts) == 2
+                assert all(r.accepted_scene_version_ids for r in drafts)
+                assert set(drafts[0].accepted_scene_version_ids).isdisjoint(
+                    drafts[1].accepted_scene_version_ids
+                )
+                earlier = next(
+                    r for r in drafts if r.parent_workflow_run_id == active_blueprint_run_id
+                )
+                assert earlier.approved_blueprint_version_id == str(edited_id)
+                exports = ProjectExportStore(session_factory)
+                for draft in drafts:
+                    download = exports.render(created.project_id, "markdown", draft.id)
+                    assert (
+                        tuple(str(ref.artifact_version_id) for ref in download.source_versions)
+                        == draft.accepted_scene_version_ids
+                    )
+                assert (
+                    exports.get_manifest(created.project_id).source_versions
+                    == exports.get_manifest(created.project_id, drafts[0].id).source_versions
+                )
         finally:
             await worker.stop()
 
@@ -288,6 +466,36 @@ async def test_worker_claims_browser_story_and_completes_production(
         assert production_run.status is RunStatus.SUCCEEDED
         if edit_logline:
             assert production_run.input_state["approved_blueprint_version_id"] == str(edited_id)
+            approved = session.get(ArtifactVersion, edited_id)
+            assert approved is not None
+            assert approved.content["characters"][0]["motivation"] == "To repay the old ferryman."
+            if scenario != "composer_after_edit":
+                assert approved.content["scene_plans"][0]["required_elements"] == [
+                    "The chipped brass fare token"
+                ]
+                assert any(
+                    request.invocation.specialist_role == "scene_writer"
+                    and edited_id in request.invocation.input_artifact_version_ids
+                    and "The chipped brass fare token" in request.messages[-1].content
+                    and "To repay the old ferryman." in request.messages[-1].content
+                    for request in gateway.requests[request_count:]
+                )
+            else:
+                assert approved.content["characters"][0] == dossier.content
+                scene = approved.content["scene_plans"][0]
+                assert "Gary" in scene["conflict"]
+                assert scene["required_elements"] == [
+                    *interim.content["scene_plans"][0]["required_elements"],
+                    "Gary reaches the river.",
+                ]
+                assert any(
+                    req.invocation.specialist_role == "scene_writer"
+                    and edited_id in req.invocation.input_artifact_version_ids
+                    and "Reveal the mismatched socks at the Sprite Olympics."
+                    in req.messages[-1].content
+                    and "Gary the rat" in req.messages[-1].content
+                    for req in gateway.requests[request_count:]
+                )
             assert any(
                 request.invocation.specialist_role == "scene_writer"
                 and edited_id in request.invocation.input_artifact_version_ids
@@ -305,7 +513,7 @@ async def test_worker_claims_browser_story_and_completes_production(
         assert scene_count is not None and scene_count >= 3
 
 
-async def _edit_review_logline(
+async def _edit_review(
     service: BlueprintWorkflowService,
     sessions: sessionmaker[Session],
     project_id: UUID,
@@ -363,7 +571,61 @@ async def _edit_review_logline(
         assert (
             workspace.get_artifact_version(UUID(second.json())).previous_logline == body["logline"]
         )
-        return UUID(second.json())
+        current = second.json()
+        for section, field, value in (
+            ("characters", "motivation", "To repay the old ferryman."),
+            ("relationships", "tension", "Neither can afford the fare."),
+            ("locations", "atmosphere", "A salt wind rattles the landing."),
+            ("world_rules", "rationale", "Only the ferryman remembers the price."),
+            ("world_summary", "world_summary", "The crossing is paid in memories."),
+            ("beats", "purpose", "Make the price of passage clear."),
+            ("scene_plans", "required_elements", ["The chipped brass fare token"]),
+        ):
+            before = workspace.get_artifact_version(UUID(current))
+            item = before.content if section == "world_summary" else before.content[section][0]
+            patch = {
+                "interrupt_id": current,
+                "parent_version_id": current,
+                "target": {"section": section, "item_id": item.get("id"), "field": field},
+                "value": value,
+            }
+            saved = await client.put(f"{path}/blueprint/planning", json=patch)
+            assert saved.status_code == 200, saved.text
+            current = saved.json()
+            again = await client.put(f"{path}/blueprint/planning", json=patch)
+            assert again.json() == current
+            after = workspace.get_artifact_version(UUID(current))
+            assert after.producer_field == field
+            assert after.previous_logline is None
+            assert (
+                workspace.get_artifact_version(before.selected_version.id).content == before.content
+            )
+            if section != "world_summary":
+                assert after.content[section][0][field] == value
+            for key, version in (after.planning_sources or {}).items():
+                old_version = (before.planning_sources or {})[key]
+                if old_version != version:
+                    source = workspace.get_artifact_version(version)
+                    assert source.selected_version.parent_version_id == old_version
+                    assert source.producer_field == field
+                    assert source.content == after.content[section][0]
+        bad_ref = {
+            **patch,
+            "interrupt_id": current,
+            "parent_version_id": current,
+            "target": {**patch["target"], "field": "location_id"},
+            "value": "unknown_place",
+        }
+        rejected = await client.put(f"{path}/blueprint/planning", json=bad_ref)
+        assert rejected.status_code == 409
+        assert (
+            "location" in rejected.json()["detail"] and "unknown_place" in rejected.json()["detail"]
+        )
+        assert (
+            await client.put(f"{path}/blueprint/planning", json={**patch, "value": ["stale"]})
+        ).status_code == 409
+        assert (await service.inspect(run_id)).interrupt_id == current
+        return UUID(current)
 
 
 @pytest.mark.parametrize("operator_stop", [False, True])

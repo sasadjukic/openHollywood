@@ -98,3 +98,18 @@ async def test_revision_endpoint_requires_an_instruction(
     )
 
     assert response.status_code == 422
+
+    body = {
+        "action": "revise",
+        "decision_id": str(uuid4()),
+        "interrupt_id": interrupt_id,
+        "instruction": "Change the secret.",
+        "target": {"artifact_key": "character_gary", "field": "secrets"},
+    }
+    invalid = await client.post(f"/api/v1/workflow-runs/{workflow_run_id}/decisions", json=body)
+    assert invalid.status_code == 409
+    assert "current review" in invalid.json()["detail"]
+    unscoped = await client.post(
+        f"/api/v1/workflow-runs/{workflow_run_id}/decisions", json={**body, "action": "reject"}
+    )
+    assert unscoped.status_code == 422

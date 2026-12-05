@@ -12,11 +12,25 @@ import {
 } from "react";
 
 import { ArtifactProvenance } from "./ArtifactProvenance";
+import {
+  planningItems,
+  planningKinds,
+  type Collection,
+  type PlanningEditor,
+  type PlanningItem,
+} from "../planning";
+import { PlanningFields, PlanningFieldRow } from "./PlanningFields";
 import { Q008Assessment } from "./Q008Assessment";
 import { Q013Assessment } from "./SavedAssessment";
 import type { ReviewPanelProps } from "./artifactSelection";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { continueFromBlueprint } from "../api";
 
 interface ArtifactInspectorProps {
+  reviewedVersionId?: string | null;
+  onContinue?: (runId: string) => void;
+  planningEditor?: PlanningEditor;
+  embeddedItem?: PlanningItem;
   loglineEditor?: LoglineEditor;
   artifact: WorkspaceArtifact | null;
   detail: ArtifactVersionDetail | undefined;
@@ -48,6 +62,10 @@ export function ArtifactInspector(props: ArtifactInspectorProps) {
 }
 
 function SelectedArtifactInspector({
+  reviewedVersionId,
+  onContinue,
+  planningEditor,
+  embeddedItem,
   loglineEditor,
   artifact,
   detail,
@@ -82,6 +100,16 @@ function SelectedArtifactInspector({
   const isReviewable =
     artifact?.artifact_type === "critique" ||
     artifact?.artifact_type === "scene_draft";
+  const collection = (Object.keys(planningKinds) as Collection[]).find(
+    (section) => planningKinds[section] === artifact?.artifact_type,
+  );
+  const planningItem = embeddedItem
+    ? planningItems(boundDetail?.content).find(
+        (item) => item.key === embeddedItem.key,
+      )
+    : collection && boundDetail
+      ? planningItems({ [collection]: [boundDetail.content] })[0]
+      : undefined;
   return (
     <aside
       id="artifact-inspector"
@@ -91,7 +119,12 @@ function SelectedArtifactInspector({
       <header className="inspector-header">
         <div>
           <p className="panel-label">Artifact inspector</p>
-          <h2>{artifact?.title ?? "Select an artifact"}</h2>
+          <h2>
+            {planningItem?.title ??
+              embeddedItem?.title ??
+              artifact?.title ??
+              "Select an artifact"}
+          </h2>
         </div>
         <button
           className="icon-button inspector-close"
@@ -135,7 +168,7 @@ function SelectedArtifactInspector({
               </button>
             )}
             <label>
-              <span>Version</span>
+              <span>{embeddedItem ? "Blueprint version" : "Version"}</span>
               <select
                 aria-label="Artifact version"
                 value={selectedVersionId ?? ""}
@@ -146,15 +179,31 @@ function SelectedArtifactInspector({
                 {artifact.versions.map((version) => (
                   <option key={version.id} value={version.id}>
                     v{version.version_number}
-                    {version.id === artifact.active_version_id
-                      ? " · active"
-                      : ""}
+                    {version.id === reviewedVersionId
+                      ? " · in review"
+                      : version.id === artifact.active_version_id
+                        ? reviewedVersionId
+                          ? " · latest"
+                          : " · active"
+                        : ""}
                   </option>
                 ))}
               </select>
             </label>
           </div>
 
+          {projectId &&
+            onContinue &&
+            !embeddedItem &&
+            boundDetail?.can_continue_blueprint &&
+            artifact.artifact_type === "story_blueprint" && (
+              <ContinueBlueprint
+                key={boundDetail.selected_version.id}
+                projectId={projectId}
+                versionId={boundDetail.selected_version.id}
+                onContinue={onContinue}
+              />
+            )}
           <div className="inspector-scroll">
             {isLoading && <ArtifactSkeleton />}
             {!isLoading && detail && !boundDetail && (
@@ -166,6 +215,9 @@ function SelectedArtifactInspector({
               <>
                 {!showAssessment && (
                   <ArtifactContent
+                    planningEditor={planningEditor}
+                    planningItem={planningItem}
+                    embedded={!!embeddedItem}
                     loglineEditor={loglineEditor}
                     previousLogline={boundDetail.previous_logline}
                     artifactType={artifact.artifact_type}
@@ -181,13 +233,56 @@ function SelectedArtifactInspector({
                     />
                   </div>
                 )}
-                <VersionContext detail={boundDetail} />
+                <VersionContext
+                  detail={boundDetail}
+                  embedded={!!embeddedItem}
+                />
               </>
             )}
           </div>
         </>
       )}
     </aside>
+  );
+}
+
+function ContinueBlueprint({
+  projectId,
+  versionId,
+  onContinue,
+}: {
+  projectId: string;
+  versionId: string;
+  onContinue: (runId: string) => void;
+}) {
+  const [requestId] = useState(() => crypto.randomUUID());
+  const cache = useQueryClient();
+  const open = useMutation({
+    mutationFn: () => continueFromBlueprint(projectId, versionId, requestId),
+    onSuccess: async () => {
+      await Promise.all([
+        cache.invalidateQueries({ queryKey: ["projects"] }),
+        cache.invalidateQueries({ queryKey: ["workspace", projectId] }),
+      ]);
+    },
+  });
+  return (
+    <div className="continue-blueprint">
+      <button
+        type="button"
+        className="provenance-recheck"
+        disabled={open.isPending || open.isSuccess}
+        title="Open a new review attempt with this blueprint and its saved planning artifacts."
+        onClick={() => {
+          open.mutate(undefined, { onSuccess: onContinue });
+        }}
+      >
+        {open.isPending || open.isSuccess
+          ? "Opening review…"
+          : "Continue from this version"}
+      </button>
+      {open.error && <p role="alert">{open.error.message}</p>}
+    </div>
   );
 }
 
@@ -203,19 +298,37 @@ function ArtifactSkeleton() {
 }
 
 function ArtifactContent({
+  planningEditor,
+  planningItem,
+  embedded,
   loglineEditor,
   previousLogline,
   artifactType,
   content,
 }: {
+  planningEditor?: PlanningEditor;
+  planningItem?: PlanningItem;
+  embedded: boolean;
   loglineEditor?: LoglineEditor;
   previousLogline?: string | null;
   artifactType: string;
   content: Record<string, unknown>;
 }) {
+  if (planningItem || embedded) {
+    return (
+      <article className="structured-artifact">
+        {planningItem ? (
+          <PlanningFields item={planningItem} editor={planningEditor} />
+        ) : (
+          <p>This item did not appear in this blueprint version.</p>
+        )}
+      </article>
+    );
+  }
   if (artifactType === "story_blueprint") {
     return (
       <BlueprintContent
+        planningEditor={planningEditor}
         content={content}
         editor={loglineEditor}
         previousLogline={previousLogline}
@@ -233,18 +346,19 @@ function ArtifactContent({
 }
 
 function BlueprintContent({
+  planningEditor,
   content,
   editor,
   previousLogline,
 }: {
+  planningEditor?: PlanningEditor;
   content: Record<string, unknown>;
   editor?: LoglineEditor;
   previousLogline?: string | null;
 }) {
   const logline = readString(content.logline, "Untitled story direction");
   const brief = asRecord(content.creative_brief);
-  const characters = asRecordArray(content.characters);
-  const scenes = asRecordArray(content.scene_plans);
+  const items = planningItems(content);
   const risks = asStringArray(content.potential_risks);
   const unresolved = asStringArray(content.unresolved_decisions);
   const maturity = readString(brief.maturity);
@@ -342,10 +456,15 @@ function BlueprintContent({
         label="Thematic thesis"
         value={readString(content.thematic_thesis)}
       />
-      <BlueprintSection
-        label="World"
-        value={readString(content.world_summary)}
-      />
+      {content.world_summary != null && (
+        <div className="blueprint-section">
+          <PlanningFieldRow
+            target={{ section: "world_summary", field: "world_summary" }}
+            value={content.world_summary}
+            editor={planningEditor}
+          />
+        </div>
+      )}
       <BlueprintSection
         label="Central conflict"
         value={readString(content.central_conflict)}
@@ -355,61 +474,36 @@ function BlueprintContent({
         value={readString(content.story_arc)}
       />
 
-      {characters.length > 0 && (
-        <section className="blueprint-section">
-          <div className="section-heading">
-            <p className="eyebrow">Characters</p>
-            <span>{characters.length}</span>
-          </div>
-          <div className="character-list">
-            {characters.map((character, index) => {
-              const arc = readString(character.arc);
-              return (
-                <article key={readString(character.id, String(index))}>
-                  <h4>{readString(character.name, "Unnamed character")}</h4>
-                  <p className="character-role">
-                    {readString(character.story_role)}
-                  </p>
-                  <p>{readString(character.description)}</p>
-                  {arc && (
-                    <dl>
-                      <dt>Arc</dt>
-                      <dd>{arc}</dd>
-                    </dl>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {scenes.length > 0 && (
-        <section className="blueprint-section">
-          <div className="section-heading">
-            <p className="eyebrow">Scene plan</p>
-            <span>{scenes.length} scenes</span>
-          </div>
-          <ol className="scene-list">
-            {scenes.map((scene, index) => (
-              <li key={readString(scene.id, String(index))}>
-                <span>{readNumber(scene.scene_number, index + 1)}</span>
-                <div>
-                  <h4>
-                    {readString(scene.title, `Scene ${String(index + 1)}`)}
-                  </h4>
-                  <p>
+      {(Object.keys(planningKinds) as Collection[]).map((collection) => {
+        const rows = items.filter((item) => item.section === collection);
+        if (!rows.length) return null;
+        return (
+          <section className="blueprint-section" key={collection}>
+            <div className="section-heading">
+              <p className="eyebrow">{humanize(collection)}</p>
+              <span>{rows.length}</span>
+            </div>
+            {rows.map((item) => (
+              <details className="planning-item" key={item.key}>
+                <summary>
+                  {item.section === "scene_plans" &&
+                    `${String(item.content.scene_number)}. `}
+                  {item.title}
+                  <span>
                     {readString(
-                      scene.summary ?? scene.scene_goal,
-                      "Scene details are being integrated.",
+                      item.content.description ??
+                        item.content.summary ??
+                        item.content.dynamic ??
+                        item.content.story_consequence,
                     )}
-                  </p>
-                </div>
-              </li>
+                  </span>
+                </summary>
+                <PlanningFields item={item} editor={planningEditor} />
+              </details>
             ))}
-          </ol>
-        </section>
-      )}
+          </section>
+        );
+      })}
 
       <BlueprintSection
         label="Proposed ending"
@@ -496,13 +590,21 @@ function StructuredSection({
   );
 }
 
-function VersionContext({ detail }: { detail: ArtifactVersionDetail }) {
+function VersionContext({
+  detail,
+  embedded,
+}: {
+  detail: ArtifactVersionDetail;
+  embedded: boolean;
+}) {
   const version = detail.selected_version;
   const evaluation = detail.evaluations[0];
   return (
     <section className="version-context">
       <div className="section-heading">
-        <p className="eyebrow">Version history</p>
+        <p className="eyebrow">
+          {embedded ? "Blueprint version history" : "Version history"}
+        </p>
         <span>v{String(version.version_number)}</span>
       </div>
       <p className="change-summary">
@@ -512,7 +614,7 @@ function VersionContext({ detail }: { detail: ArtifactVersionDetail }) {
         <div>
           <dt>Created by</dt>
           <dd>
-            {detail.previous_logline
+            {detail.previous_logline || detail.producer_field
               ? "You"
               : humanize(version.specialist_role ?? "workflow")}
           </dd>
@@ -520,7 +622,7 @@ function VersionContext({ detail }: { detail: ArtifactVersionDetail }) {
         <div>
           <dt>Model</dt>
           <dd>
-            {detail.previous_logline
+            {detail.previous_logline || detail.producer_field
               ? "No model call"
               : (version.model_identifier ?? "Deterministic step")}
           </dd>
@@ -558,10 +660,6 @@ function asRecord(value: unknown): Record<string, unknown> {
     : {};
 }
 
-function asRecordArray(value: unknown): Record<string, unknown>[] {
-  return Array.isArray(value) ? value.map(asRecord) : [];
-}
-
 function asStringArray(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === "string")
@@ -570,10 +668,6 @@ function asStringArray(value: unknown): string[] {
 
 function readString(value: unknown, fallback = "") {
   return typeof value === "string" ? value : fallback;
-}
-
-function readNumber(value: unknown, fallback: number) {
-  return typeof value === "number" ? value : fallback;
 }
 
 function displayValue(value: unknown, pretty = false): string {

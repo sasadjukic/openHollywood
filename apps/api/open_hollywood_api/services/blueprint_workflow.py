@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
-from uuid import UUID
+from uuid import UUID, uuid5
 
 import aiosqlite
 from langchain_core.runnables import RunnableConfig
@@ -56,10 +56,19 @@ from open_hollywood_api.persistence.models import (
     WorkflowRunControl,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.blueprint_continuation import (
+    CONTINUATION_EVENT,
+    saved_blueprint_review,
+)
 from open_hollywood_api.services.blueprint_review import (
     BlueprintWorkflowRunError as BlueprintWorkflowRunError,
 )
-from open_hollywood_api.services.blueprint_review import current_review, save_logline
+from open_hollywood_api.services.blueprint_review import (
+    current_review,
+    planning_sources,
+    save_review_edit,
+)
+from open_hollywood_api.services.planning_edits import BlueprintPlanningEdit, checked_source_field
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -207,6 +216,7 @@ class SqlAlchemyBlueprintWorkflowObserver(BlueprintWorkflowObserver):
                     "allowed_actions": [action.value for action in BlueprintDecisionAction],
                     "artifacts": [_artifact_payload(artifact) for artifact in artifacts],
                     "checkpoint": "story_blueprint",
+                    "checkpoint_id": workflow_run.checkpoint_id,
                     "interrupt_id": interrupt_id,
                 },
                 source=BlueprintNode.APPROVAL.value,
@@ -338,6 +348,16 @@ class BlueprintWorkflowService:
             )
         else:
             graph_input = initial_blueprint_state(workflow_run_id)
+            with self._session_factory() as session:
+                continuation = session.scalar(
+                    select(WorkflowEvent).where(
+                        WorkflowEvent.workflow_run_id == workflow_run_id,
+                        WorkflowEvent.event_type == CONTINUATION_EVENT,
+                    )
+                )
+                if continuation is not None:
+                    graph_input["entry_mode"] = "continue_review"
+                    graph_input["artifacts"] = continuation.payload["seed_artifacts"]
         try:
             execution = await self._invoke(workflow_run_id, graph_input, config=config)
         except Exception as error:
@@ -368,6 +388,74 @@ class BlueprintWorkflowService:
                     },
                     source="workflow",
                 )
+
+    def queue_blueprint_continuation(
+        self, project_id: UUID, version_id: UUID, request_id: UUID
+    ) -> UUID:
+        """Atomically queue one child at the selected review, preserving all prior attempts."""
+        child_id = uuid5(project_id, f"blueprint-continuation:{request_id}")
+        with self._session_factory.begin() as session:
+            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            existing = session.get(WorkflowRun, child_id)
+            if existing is not None:
+                if any(
+                    e.event_type == CONTINUATION_EVENT
+                    and e.payload["blueprint_version_id"] == str(version_id)
+                    for e in existing.events
+                ):
+                    return child_id
+                raise BlueprintWorkflowRunError(
+                    "This request was used for another blueprint version."
+                )
+            version = session.get(ArtifactVersion, version_id)
+            review = (
+                saved_blueprint_review(session, version)
+                if version and version.artifact.project_id == project_id
+                else None
+            )
+            if review is None or version is None:
+                raise BlueprintWorkflowRunError(
+                    "The exact inputs for this blueprint review are unavailable."
+                )
+            parent = review.run
+            session.add(
+                WorkflowRun(
+                    id=child_id,
+                    project_id=project_id,
+                    conversation_id=parent.conversation_id,
+                    parent_workflow_run_id=parent.id,
+                    forked_from_checkpoint_id=review.checkpoint_id,
+                    workflow_name=parent.workflow_name,
+                    graph_version=parent.graph_version,
+                    status=RunStatus.PENDING,
+                    budget=dict(parent.budget),
+                    input_state={
+                        k: v
+                        for k, v in parent.input_state.items()
+                        if k
+                        not in (
+                            _QUEUED_RETRY_COMMAND_ID,
+                            _QUEUED_RETRY_TARGET_NODE,
+                            _QUEUED_RETRY_SEED_ARTIFACTS,
+                        )
+                    },
+                )
+            )
+            session.flush()
+            _add_event(
+                session,
+                child_id,
+                CONTINUATION_EVENT,
+                {
+                    "source_workflow_run_id": str(parent.id),
+                    "source_checkpoint_id": review.checkpoint_id,
+                    "blueprint_version_id": str(version_id),
+                    "version_number": version.version_number,
+                    "seed_artifacts": review.artifacts,
+                },
+                source="human",
+            )
+        return child_id
 
     async def queue_retry_from_node(
         self,
@@ -470,7 +558,13 @@ class BlueprintWorkflowService:
         self, workflow_run_id: UUID, interrupt_id: str, parent_id: UUID, logline: str
     ) -> UUID:
         with self._session_factory.begin() as session:
-            return save_logline(session, workflow_run_id, interrupt_id, parent_id, logline)
+            return save_review_edit(session, workflow_run_id, interrupt_id, parent_id, logline)
+
+    def edit_planning_field(self, workflow_run_id: UUID, edit: BlueprintPlanningEdit) -> UUID:
+        with self._session_factory.begin() as session:
+            return save_review_edit(
+                session, workflow_run_id, edit.interrupt_id, edit.parent_version_id, edit
+            )
 
     async def resume(
         self,
@@ -510,11 +604,21 @@ class BlueprintWorkflowService:
         if decision.action is BlueprintDecisionAction.FORK:
             return await self._fork(workflow_run_id, decision, snapshot, review.artifacts)
 
-        payload = decision.resume_payload()
+        payload: dict[str, Any] = dict(decision.resume_payload())
         if decision.interrupt_id != _single_interrupt(snapshot).id:
             payload["reviewed_blueprint_version_id"] = str(
                 _single_blueprint(review.artifacts).version_id
             )
+            originals = {
+                ref.artifact_key: ref.version_id
+                for ref in artifact_references_from_state(_snapshot_state(snapshot))
+            }
+            payload["planning_versions"] = {
+                ref.artifact_key: str(ref.version_id)
+                for ref in review.artifacts
+                if ref.kind is not ArtifactKind.STORY_BLUEPRINT
+                and originals.get(ref.artifact_key) != ref.version_id
+            }
         try:
             result = await self._invoke(
                 workflow_run_id,
@@ -834,6 +938,25 @@ class BlueprintWorkflowService:
                     raise BlueprintWorkflowRunError(
                         "the active interrupt already has a different decision"
                     )
+                if decision.target is not None:
+                    blueprint = session.get(ArtifactVersion, review.version_id)
+                    if blueprint is None:
+                        raise BlueprintWorkflowRunError("The reviewed blueprint is unavailable.")
+                    source = planning_sources(session, blueprint).get(decision.target.artifact_key)
+                    if source is None:
+                        raise BlueprintWorkflowRunError(
+                            "Select a planning artifact in the current review."
+                        )
+                    try:
+                        field = checked_source_field(
+                            source.artifact.artifact_type, source.content, decision.target.field
+                        )
+                        if field.item(blueprint.content) != source.content:
+                            raise ValueError(
+                                "The source version does not match the reviewed blueprint."
+                            )
+                    except ValueError as error:
+                        raise BlueprintWorkflowRunError(str(error)) from error
                 record = HumanDecision(
                     id=decision.id,
                     workflow_run_id=workflow_run_id,
@@ -841,6 +964,7 @@ class BlueprintWorkflowService:
                     checkpoint_id=checkpoint_id,
                     action=decision.action.value,
                     instruction=decision.instruction,
+                    revision_target=decision.target.model_dump() if decision.target else None,
                     status=HumanDecisionStatus.PENDING,
                 )
                 session.add(record)
@@ -966,16 +1090,25 @@ class BlueprintWorkflowService:
         if interrupt_id is not None:
             with self._session_factory() as session:
                 review = current_review(_require_run(session, workflow_run_id).events)
+                version = (
+                    session.get(ArtifactVersion, review.version_id)
+                    if review and review.version_id
+                    else None
+                )
+                sources = (
+                    {key: src.id for key, src in planning_sources(session, version).items()}
+                    if version and version.created_by_invocation_id is None
+                    else {}
+                )
             if (
                 review
                 and review.graph_interrupt_id == interrupt_id
                 and review.version_id is not None
             ):
                 interrupt_id = review.interrupt_id
+                sources[_single_blueprint(artifacts).artifact_key] = review.version_id
                 artifacts = tuple(
-                    replace(ref, version_id=review.version_id)
-                    if ref.kind is ArtifactKind.STORY_BLUEPRINT
-                    else ref
+                    replace(ref, version_id=sources.get(ref.artifact_key, ref.version_id))
                     for ref in artifacts
                 )
         return BlueprintWorkflowExecution(
@@ -1146,6 +1279,7 @@ def _require_same_decision(
         or record.interrupt_id != decision.interrupt_id
         or record.action != decision.action.value
         or record.instruction != decision.instruction
+        or record.revision_target != (decision.target.model_dump() if decision.target else None)
     ):
         raise BlueprintWorkflowRunError("decision ID was already used with different command data")
 

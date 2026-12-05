@@ -168,11 +168,23 @@ function eventPresentation(event: WorkflowEventEnvelope) {
         title: "Story Blueprint approved",
         tone: "approved",
       };
+    case "workflow.blueprint.planning_edited":
     case "workflow.blueprint.logline_edited":
       return {
         detail: `Story Blueprint v${String(event.payload.version_number)} is ready for your review.`,
         mark: "◇",
-        title: "You edited the logline",
+        title:
+          event.event_type === "workflow.blueprint.logline_edited"
+            ? "You edited the logline"
+            : "You edited the story plan",
+        tone: "human",
+      };
+    case "workflow.blueprint.continued":
+      return {
+        detail:
+          "Opened a new review with the planning artifacts saved with this version.",
+        mark: "◇",
+        title: `Continued from Story Blueprint v${String(event.payload.version_number)}`,
         tone: "human",
       };
     case "workflow.forked":

@@ -172,6 +172,11 @@
           "artifact": {
             "$ref": "#/components/schemas/WorkspaceArtifact"
           },
+          "can_continue_blueprint": {
+            "default": false,
+            "title": "Can Continue Blueprint",
+            "type": "boolean"
+          },
           "content": {
             "additionalProperties": true,
             "title": "Content",
@@ -188,6 +193,21 @@
             "title": "Evaluations",
             "type": "array"
           },
+          "planning_sources": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planning Sources"
+          },
           "previous_logline": {
             "anyOf": [
               {
@@ -198,6 +218,17 @@
               }
             ],
             "title": "Previous Logline"
+          },
+          "producer_field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Producer Field"
           },
           "selected_version": {
             "$ref": "#/components/schemas/ArtifactVersionSummary"
@@ -340,6 +371,16 @@
             "minLength": 1,
             "title": "Interrupt Id",
             "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlueprintFieldTarget"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": ["decision_id", "interrupt_id", "action"],
@@ -391,6 +432,27 @@
         "title": "BlueprintDecisionResponse",
         "type": "object"
       },
+      "BlueprintFieldTarget": {
+        "additionalProperties": false,
+        "description": "One field of a specialist artifact in the exact blueprint under review.",
+        "properties": {
+          "artifact_key": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Artifact Key",
+            "type": "string"
+          },
+          "field": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          }
+        },
+        "required": ["artifact_key", "field"],
+        "title": "BlueprintFieldTarget",
+        "type": "object"
+      },
       "BlueprintLoglineEdit": {
         "additionalProperties": false,
         "description": "Replace the logline of the exact blueprint open for human review.",
@@ -415,6 +477,31 @@
         },
         "required": ["interrupt_id", "parent_version_id", "logline"],
         "title": "BlueprintLoglineEdit",
+        "type": "object"
+      },
+      "BlueprintPlanningEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "interrupt_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Interrupt Id",
+            "type": "string"
+          },
+          "parent_version_id": {
+            "format": "uuid",
+            "title": "Parent Version Id",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/components/schemas/PlanningField"
+          },
+          "value": {
+            "$ref": "#/components/schemas/PlanningValue"
+          }
+        },
+        "required": ["interrupt_id", "parent_version_id", "target", "value"],
+        "title": "BlueprintPlanningEdit",
         "type": "object"
       },
       "CatalogModel": {
@@ -911,6 +998,74 @@
         "required": ["provider", "model_identifier", "deployment"],
         "title": "ModelSelectionInput",
         "type": "object"
+      },
+      "PlanningField": {
+        "additionalProperties": false,
+        "description": "Address a planning field by its stable story ID.",
+        "properties": {
+          "field": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          },
+          "item_id": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Id"
+          },
+          "section": {
+            "enum": [
+              "characters",
+              "relationships",
+              "locations",
+              "world_rules",
+              "beats",
+              "scene_plans",
+              "world_summary"
+            ],
+            "title": "Section",
+            "type": "string"
+          }
+        },
+        "required": ["section", "field"],
+        "title": "PlanningField",
+        "type": "object"
+      },
+      "PlanningText": {
+        "maxLength": 10000,
+        "type": "string"
+      },
+      "PlanningValue": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PlanningText"
+          },
+          {
+            "items": {
+              "$ref": "#/components/schemas/PlanningText"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "ProjectExportFormat": {
         "description": "Download formats supported for v0.1 short prose.",
@@ -2477,6 +2632,13 @@
       "WorkspaceRun": {
         "description": "Workflow status and active human checkpoint.",
         "properties": {
+          "accepted_scene_version_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Accepted Scene Version Ids",
+            "type": "array"
+          },
           "active_interrupt_id": {
             "anyOf": [
               {
@@ -2487,6 +2649,17 @@
               }
             ],
             "title": "Active Interrupt Id"
+          },
+          "approved_blueprint_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Blueprint Version Id"
           },
           "budget": {
             "additionalProperties": {
@@ -3233,6 +3406,73 @@
         "tags": ["workspace"]
       }
     },
+    "/api/v1/projects/{project_id}/blueprint-versions/{version_id}/continuations/{request_id}": {
+      "put": {
+        "description": "Open the exact blueprint and planning versions in a linked review attempt.",
+        "operationId": "continueBlueprintVersion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Continueblueprintversion",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "The saved review is unavailable or the request conflicts"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Continue Blueprint Version",
+        "tags": ["workspace"]
+      }
+    },
     "/api/v1/projects/{project_id}/exports": {
       "get": {
         "description": "Return export readiness and the exact source artifact versions.",
@@ -3246,6 +3486,23 @@
               "format": "uuid",
               "title": "Project Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workflow_run_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Workflow Run Id"
             }
           }
         ],
@@ -3299,6 +3556,23 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/ProjectExportFormat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workflow_run_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Workflow Run Id"
             }
           }
         ],
@@ -3426,6 +3700,60 @@
           }
         },
         "summary": "Save Blueprint Logline",
+        "tags": ["blueprint-decisions"]
+      }
+    },
+    "/api/v1/workflow-runs/{workflow_run_id}/blueprint/planning": {
+      "put": {
+        "description": "Commit a producer's field edit and return the assembled blueprint version.",
+        "operationId": "saveBlueprintPlanningField",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workflow Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlueprintPlanningEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Saveblueprintplanningfield",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Blueprint Planning Field",
         "tags": ["blueprint-decisions"]
       }
     },

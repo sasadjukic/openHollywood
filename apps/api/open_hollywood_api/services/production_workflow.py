@@ -71,7 +71,7 @@ from open_hollywood_api.persistence.models import (
     WorkflowRun,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
-from open_hollywood_api.services.blueprint_review import matches_approved_lineage
+from open_hollywood_api.services.blueprint_review import matches_approved_lineage, planning_sources
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -447,11 +447,13 @@ class SceneProductionService:
                 )
                 for plan in blueprint.scene_plans
             )
+            sources = planning_sources(session, blueprint_version)
             character_references = {
                 character.id: _matching_character_reference(
                     session,
                     blueprint_run.project_id,
                     character,
+                    sources.get(f"character_{character.id}"),
                 )
                 for character in blueprint.characters
             }
@@ -920,7 +922,14 @@ def _matching_character_reference(
     session: Session,
     project_id: UUID,
     character: Character,
+    pinned: ArtifactVersion | None = None,
 ) -> ArtifactReference:
+    if pinned is not None:
+        if pinned.artifact.project_id != project_id or pinned.content != character.model_dump(
+            mode="json"
+        ):
+            raise SceneProductionWorkflowRunError("approved Blueprint changed its pinned character")
+        return _reference(pinned)
     artifact = session.scalar(
         select(Artifact)
         .where(

@@ -54,6 +54,7 @@ class BlueprintGraphState(TypedDict, total=False):
     entry_mode: str
     human_decision_id: str
     human_action: str
+    revision_source_key: str | None
     retry_node: str
     run_control_id: str
 
@@ -216,6 +217,7 @@ def build_blueprint_graph(
         {
             "new": BlueprintNode.INTAKE.value,
             "fork": BlueprintNode.PREMISE.value,
+            "continue_review": BlueprintNode.APPROVAL.value,
             **{f"retry:{node.value}": node.value for node in BLUEPRINT_RETRYABLE_NODES},
         },
     )
@@ -233,6 +235,8 @@ def build_blueprint_graph(
         {
             BlueprintDecisionAction.APPROVE.value: END,
             BlueprintDecisionAction.REVISE.value: BlueprintNode.INTEGRATION.value,
+            BlueprintNode.CHARACTER_SPECIALIST.value: BlueprintNode.CHARACTER_SPECIALIST.value,
+            BlueprintNode.WORLD_SPECIALIST.value: BlueprintNode.WORLD_SPECIALIST.value,
             BlueprintDecisionAction.REJECT.value: BlueprintNode.PREMISE.value,
             BlueprintDecisionAction.FORK.value: END,
         },
@@ -261,6 +265,17 @@ def _specialist_node(
         workflow_run_id = _workflow_run_id(state)
         await observer.node_started(workflow_run_id, definition.node)
         inputs = _select_inputs(state, definition)
+        source = None
+        if state.get("revision_source_key") and definition.node in {
+            BlueprintNode.CHARACTER_SPECIALIST,
+            BlueprintNode.WORLD_SPECIALIST,
+        }:
+            source = next(
+                ref
+                for ref in artifact_references_from_state(state)
+                if ref.artifact_key == state["revision_source_key"]
+            )
+            inputs += (source,)
         role = definition.specialist_role
         if role is None:
             raise BlueprintStateError(f"node {definition.node.value} has no specialist role")
@@ -275,7 +290,13 @@ def _specialist_node(
                 reviewed_artifacts=_reviewed_artifacts(state),
             )
         )
-        _validate_outputs(definition, result)
+        if source is None:
+            _validate_outputs(definition, result)
+        elif len(result.artifacts) != 1 or (
+            result.artifacts[0].kind,
+            result.artifacts[0].artifact_key,
+        ) != (source.kind, source.artifact_key):
+            raise BlueprintStateError("field revision must return its selected artifact")
         await observer.node_completed(
             workflow_run_id,
             definition.node,
@@ -312,13 +333,28 @@ def _approval_node(
                 else ref
                 for ref in artifacts
             )
+        planning = tuple(
+            replace(ref, version_id=resumed.planning_versions[ref.artifact_key])
+            for ref in artifact_references_from_state(state)
+            if ref.artifact_key in resumed.planning_versions
+            and ref.kind
+            in {
+                ArtifactKind.CHARACTER,
+                ArtifactKind.RELATIONSHIP,
+                ArtifactKind.LOCATION,
+                ArtifactKind.WORLD_RULE,
+            }
+        )
+        if len(planning) != len(resumed.planning_versions):
+            raise BlueprintStateError("reviewed planning versions do not match the checkpoint")
         await observer.node_completed(workflow_run_id, BlueprintNode.APPROVAL, artifacts)
         return {
-            "artifacts": [_artifact_to_state(ref) for ref in artifacts],
+            "artifacts": [_artifact_to_state(ref) for ref in (*artifacts, *planning)],
             "awaiting_approval": False,
             "completed_nodes": [BlueprintNode.APPROVAL.value],
             "human_decision_id": str(resumed.decision_id),
             "human_action": resumed.action.value,
+            "revision_source_key": resumed.revision_source_key,
         }
 
     return approval
@@ -436,7 +472,7 @@ def _route_entry(state: BlueprintGraphState) -> str:
         if node not in BLUEPRINT_RETRYABLE_NODES:
             raise BlueprintStateError("checkpoint retry_node is not retryable")
         return f"retry:{node.value}"
-    if mode not in {"new", "fork"}:
+    if mode not in {"new", "fork", "continue_review"}:
         raise BlueprintStateError("checkpoint contains an invalid entry_mode")
     return mode
 
@@ -446,6 +482,15 @@ def _route_after_approval(state: BlueprintGraphState) -> str:
     if raw_action is None:
         raise BlueprintStateError("approval completed without a human action")
     try:
+        if raw_action == BlueprintDecisionAction.REVISE and state.get("revision_source_key"):
+            for ref in artifact_references_from_state(state):
+                if ref.artifact_key != state["revision_source_key"]:
+                    continue
+                if ref.kind in {ArtifactKind.CHARACTER, ArtifactKind.RELATIONSHIP}:
+                    return BlueprintNode.CHARACTER_SPECIALIST.value
+                if ref.kind in {ArtifactKind.LOCATION, ArtifactKind.WORLD_RULE}:
+                    return BlueprintNode.WORLD_SPECIALIST.value
+            raise BlueprintStateError("the selected artifact is missing from this review")
         return BlueprintDecisionAction(raw_action).value
     except ValueError as exc:
         raise BlueprintStateError("approval completed without a valid human action") from exc

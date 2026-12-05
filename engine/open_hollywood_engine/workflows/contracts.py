@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from types import MappingProxyType
 from typing import Any, Protocol
 from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from open_hollywood_engine.artifacts import ArtifactKind
 
@@ -213,6 +215,14 @@ class BlueprintNodeResult:
     artifacts: tuple[ArtifactReference, ...]
 
 
+class BlueprintFieldTarget(BaseModel):
+    """One field of a specialist artifact in the exact blueprint under review."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    artifact_key: str = Field(min_length=1, max_length=300)
+    field: str = Field(min_length=1, max_length=100)
+
+
 @dataclass(frozen=True, slots=True)
 class BlueprintHumanDecision:
     """Validated, idempotent command used to resume one graph interrupt."""
@@ -221,8 +231,11 @@ class BlueprintHumanDecision:
     interrupt_id: str
     action: BlueprintDecisionAction
     instruction: str | None = None
+    target: BlueprintFieldTarget | None = None
 
     def __post_init__(self) -> None:
+        if self.target is not None and self.action is not BlueprintDecisionAction.REVISE:
+            raise ValueError("Only Revise accepts a field target.")
         if not self.interrupt_id or not self.interrupt_id.strip():
             raise ValueError("interrupt_id must not be empty")
         normalized = self.instruction.strip() if self.instruction is not None else None
@@ -247,6 +260,7 @@ class BlueprintHumanDecision:
         return {
             "decision_id": str(self.id),
             "action": self.action.value,
+            **({"revision_source_key": self.target.artifact_key} if self.target else {}),
         }
 
 
@@ -257,25 +271,56 @@ class BlueprintDecisionResume:
     decision_id: UUID
     action: BlueprintDecisionAction
     reviewed_blueprint_version_id: UUID | None = None
+    planning_versions: Mapping[str, UUID] = field(default_factory=dict)
+    revision_source_key: str | None = None
 
     @classmethod
     def from_payload(cls, payload: Any) -> BlueprintDecisionResume:
         """Validate the coordination-only value returned by an interrupt."""
         if not isinstance(payload, dict):
             raise BlueprintStateError("human decision payload must be an object")
-        if set(payload) - {"reviewed_blueprint_version_id"} != {"decision_id", "action"}:
+        if set(payload) - {
+            "reviewed_blueprint_version_id",
+            "planning_versions",
+            "revision_source_key",
+        } != {
+            "decision_id",
+            "action",
+        }:
             raise BlueprintStateError("human decision payload contains invalid coordination fields")
         try:
             decision_id = UUID(payload["decision_id"])
             action = BlueprintDecisionAction(payload["action"])
+            source_key = payload.get("revision_source_key")
+            if source_key is not None and (
+                not isinstance(source_key, str)
+                or not source_key
+                or action is not BlueprintDecisionAction.REVISE
+            ):
+                raise ValueError("invalid field revision")
+            versions = payload.get("planning_versions", {})
+            if not isinstance(versions, dict) or any(
+                not isinstance(key, str) or not isinstance(value, str)
+                for key, value in versions.items()
+            ):
+                raise ValueError("invalid planning versions")
+            planning_versions = {key: UUID(value) for key, value in versions.items()}
             edited_id = (
                 UUID(payload["reviewed_blueprint_version_id"])
                 if "reviewed_blueprint_version_id" in payload
                 else None
             )
+            if planning_versions and edited_id is None:
+                raise ValueError("planning changes require their reviewed blueprint")
         except (KeyError, TypeError, ValueError) as exc:
             raise BlueprintStateError("human decision payload is invalid") from exc
-        return cls(decision_id=decision_id, action=action, reviewed_blueprint_version_id=edited_id)
+        return cls(
+            decision_id=decision_id,
+            action=action,
+            reviewed_blueprint_version_id=edited_id,
+            planning_versions=planning_versions,
+            revision_source_key=source_key,
+        )
 
 
 class BlueprintNodeExecutor(Protocol):

@@ -31,10 +31,11 @@ ProjectExportStoreDependency = Annotated[
 async def list_project_exports(
     project_id: UUID,
     store: ProjectExportStoreDependency,
+    workflow_run_id: UUID | None = None,
 ) -> ProjectExportManifest:
     """Return export readiness and the exact source artifact versions."""
     try:
-        record = await anyio.to_thread.run_sync(store.get_manifest, project_id)
+        record = await anyio.to_thread.run_sync(store.get_manifest, project_id, workflow_run_id)
     except ExportProjectNotFoundError as error:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -61,6 +62,7 @@ async def download_project_export(
     project_id: UUID,
     export_format: ProjectExportFormat,
     store: ProjectExportStoreDependency,
+    workflow_run_id: UUID | None = None,
 ) -> Response:
     """Render the current approved scene versions into the requested format."""
     try:
@@ -68,6 +70,7 @@ async def download_project_export(
             store.render,
             project_id,
             export_format.value,
+            workflow_run_id,
         )
     except ExportProjectNotFoundError as error:
         raise HTTPException(

@@ -1138,6 +1138,29 @@ textarea:focus-visible {
   margin: 0 auto;
 }
 
+.field-note-target {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: min(800px, 100%);
+  margin: 0 auto 10px;
+}
+
+.field-note-target select {
+  margin-inline-start: 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--panel-deep);
+}
+
+.revision-scope {
+  width: min(800px, 100%);
+  margin: 0 auto 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .decision-composer textarea,
 .logline-form textarea {
   width: 100%;
@@ -1273,6 +1296,11 @@ textarea:focus-visible {
   font-size: 0.67rem;
 }
 
+.continue-blueprint {
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
 .artifact-toolbar select {
   min-width: 92px;
   padding: 6px 28px 6px 9px;
@@ -1362,6 +1390,84 @@ textarea:focus-visible {
 .logline-history {
   margin-top: 12px;
   color: var(--silver);
+}
+
+.planning-fields {
+  display: grid;
+  gap: 18px;
+}
+.planning-note {
+  justify-self: start;
+}
+.planning-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.planning-item summary {
+  cursor: pointer;
+  font-family: var(--serif);
+}
+.planning-item summary span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.planning-item[open] summary {
+  margin-bottom: 16px;
+}
+.planning-item[open] summary span {
+  display: none;
+}
+.planning-field {
+  min-width: 0;
+}
+.planning-field .eyebrow {
+  margin: 0 0 5px;
+  color: var(--blue);
+}
+.planning-value {
+  display: block;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  background: transparent;
+  color: var(--text);
+  font: 0.92rem/1.55 var(--serif);
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+button.planning-value {
+  cursor: pointer;
+}
+.planning-value span {
+  color: var(--blue);
+  margin-left: 0.4rem;
+  font:
+    0.74rem system-ui,
+    sans-serif;
+  text-decoration: underline;
+}
+.planning-options {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  border: 1px solid var(--border);
+}
+.planning-options label {
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+.planning-options small {
+  color: var(--muted);
+}
+.planning-field select,
+.planning-field input[type="number"] {
+  max-width: 100%;
+  padding: 6px;
+  background: var(--panel-deep);
 }
 
 .chip-row {

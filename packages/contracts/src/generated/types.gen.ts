@@ -125,6 +125,10 @@ export type ArtifactSelection = {
 export type ArtifactVersionDetail = {
   artifact: WorkspaceArtifact;
   /**
+   * Can Continue Blueprint
+   */
+  can_continue_blueprint?: boolean;
+  /**
    * Content
    */
   content: {
@@ -139,9 +143,19 @@ export type ArtifactVersionDetail = {
    */
   evaluations: Array<WorkspaceEvaluation>;
   /**
+   * Planning Sources
+   */
+  planning_sources?: {
+    [key: string]: string;
+  } | null;
+  /**
    * Previous Logline
    */
   previous_logline?: string | null;
+  /**
+   * Producer Field
+   */
+  producer_field?: string | null;
   selected_version: ArtifactVersionSummary;
 };
 
@@ -215,6 +229,7 @@ export type BlueprintDecisionRequest = {
    * Interrupt Id
    */
   interrupt_id: string;
+  target?: BlueprintFieldTarget | null;
 };
 
 /**
@@ -246,6 +261,22 @@ export type BlueprintDecisionResponse = {
 };
 
 /**
+ * BlueprintFieldTarget
+ *
+ * One field of a specialist artifact in the exact blueprint under review.
+ */
+export type BlueprintFieldTarget = {
+  /**
+   * Artifact Key
+   */
+  artifact_key: string;
+  /**
+   * Field
+   */
+  field: string;
+};
+
+/**
  * BlueprintLoglineEdit
  *
  * Replace the logline of the exact blueprint open for human review.
@@ -263,6 +294,22 @@ export type BlueprintLoglineEdit = {
    * Parent Version Id
    */
   parent_version_id: string;
+};
+
+/**
+ * BlueprintPlanningEdit
+ */
+export type BlueprintPlanningEdit = {
+  /**
+   * Interrupt Id
+   */
+  interrupt_id: string;
+  /**
+   * Parent Version Id
+   */
+  parent_version_id: string;
+  target: PlanningField;
+  value: PlanningValue;
 };
 
 /**
@@ -584,6 +631,38 @@ export type ModelSelectionInput = {
    */
   provider: string;
 };
+
+/**
+ * PlanningField
+ *
+ * Address a planning field by its stable story ID.
+ */
+export type PlanningField = {
+  /**
+   * Field
+   */
+  field: string;
+  /**
+   * Item Id
+   */
+  item_id?: string | null;
+  /**
+   * Section
+   */
+  section:
+    | "characters"
+    | "relationships"
+    | "locations"
+    | "world_rules"
+    | "beats"
+    | "scene_plans"
+    | "world_summary";
+};
+
+export type PlanningText = string;
+
+export type PlanningValue =
+  PlanningText | Array<PlanningText> | number | boolean | null;
 
 /**
  * ProjectExportFormat
@@ -1530,9 +1609,17 @@ export type WorkspaceMessage = {
  */
 export type WorkspaceRun = {
   /**
+   * Accepted Scene Version Ids
+   */
+  accepted_scene_version_ids?: Array<string>;
+  /**
    * Active Interrupt Id
    */
   active_interrupt_id: string | null;
+  /**
+   * Approved Blueprint Version Id
+   */
+  approved_blueprint_version_id?: string | null;
   /**
    * Budget
    */
@@ -2004,6 +2091,52 @@ export type DeleteStoryProjectResponses = {
 export type DeleteStoryProjectResponse =
   DeleteStoryProjectResponses[keyof DeleteStoryProjectResponses];
 
+export type ContinueBlueprintVersionData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Version Id
+     */
+    version_id: string;
+    /**
+     * Request Id
+     */
+    request_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/blueprint-versions/{version_id}/continuations/{request_id}";
+};
+
+export type ContinueBlueprintVersionErrors = {
+  /**
+   * The saved review is unavailable or the request conflicts
+   */
+  409: unknown;
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ContinueBlueprintVersionError =
+  ContinueBlueprintVersionErrors[keyof ContinueBlueprintVersionErrors];
+
+export type ContinueBlueprintVersionResponses = {
+  /**
+   * Response Continueblueprintversion
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type ContinueBlueprintVersionResponse =
+  ContinueBlueprintVersionResponses[keyof ContinueBlueprintVersionResponses];
+
 export type ListProjectExportsData = {
   body?: never;
   path: {
@@ -2012,7 +2145,12 @@ export type ListProjectExportsData = {
      */
     project_id: string;
   };
-  query?: never;
+  query?: {
+    /**
+     * Workflow Run Id
+     */
+    workflow_run_id?: string | null;
+  };
   url: "/api/v1/projects/{project_id}/exports";
 };
 
@@ -2049,7 +2187,12 @@ export type DownloadProjectExportData = {
     project_id: string;
     export_format: ProjectExportFormat;
   };
-  query?: never;
+  query?: {
+    /**
+     * Workflow Run Id
+     */
+    workflow_run_id?: string | null;
+  };
   url: "/api/v1/projects/{project_id}/exports/{export_format}";
 };
 
@@ -2150,6 +2293,40 @@ export type SaveBlueprintLoglineResponses = {
 
 export type SaveBlueprintLoglineResponse =
   SaveBlueprintLoglineResponses[keyof SaveBlueprintLoglineResponses];
+
+export type SaveBlueprintPlanningFieldData = {
+  body: BlueprintPlanningEdit;
+  path: {
+    /**
+     * Workflow Run Id
+     */
+    workflow_run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/workflow-runs/{workflow_run_id}/blueprint/planning";
+};
+
+export type SaveBlueprintPlanningFieldErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SaveBlueprintPlanningFieldError =
+  SaveBlueprintPlanningFieldErrors[keyof SaveBlueprintPlanningFieldErrors];
+
+export type SaveBlueprintPlanningFieldResponses = {
+  /**
+   * Response Saveblueprintplanningfield
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type SaveBlueprintPlanningFieldResponse =
+  SaveBlueprintPlanningFieldResponses[keyof SaveBlueprintPlanningFieldResponses];
 
 export type ControlWorkflowRunData = {
   body: RunControlRequest;

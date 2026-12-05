@@ -16,6 +16,9 @@ import type {
   ConfigureModelProfileData,
   ConfigureModelProfileErrors,
   ConfigureModelProfileResponses,
+  ContinueBlueprintVersionData,
+  ContinueBlueprintVersionErrors,
+  ContinueBlueprintVersionResponses,
   ControlWorkflowRunData,
   ControlWorkflowRunErrors,
   ControlWorkflowRunResponses,
@@ -60,6 +63,9 @@ import type {
   SaveBlueprintLoglineData,
   SaveBlueprintLoglineErrors,
   SaveBlueprintLoglineResponses,
+  SaveBlueprintPlanningFieldData,
+  SaveBlueprintPlanningFieldErrors,
+  SaveBlueprintPlanningFieldResponses,
   StreamWorkflowRunEventsData,
   StreamWorkflowRunEventsErrors,
   StreamWorkflowRunEventsResponse,
@@ -302,6 +308,27 @@ export const deleteStoryProject = <ThrowOnError extends boolean = false>(
   >({ url: "/api/v1/projects/{project_id}", ...options });
 
 /**
+ * Continue Blueprint Version
+ *
+ * Open the exact blueprint and planning versions in a linked review attempt.
+ */
+export const continueBlueprintVersion = <ThrowOnError extends boolean = false>(
+  options: Options<ContinueBlueprintVersionData, ThrowOnError>,
+): RequestResult<
+  ContinueBlueprintVersionResponses,
+  ContinueBlueprintVersionErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    ContinueBlueprintVersionResponses,
+    ContinueBlueprintVersionErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/blueprint-versions/{version_id}/continuations/{request_id}",
+    ...options,
+  });
+
+/**
  * List deterministic exports available for one project
  *
  * Return export readiness and the exact source artifact versions.
@@ -376,6 +403,33 @@ export const saveBlueprintLogline = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/v1/workflow-runs/{workflow_run_id}/blueprint/logline",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Save Blueprint Planning Field
+ *
+ * Commit a producer's field edit and return the assembled blueprint version.
+ */
+export const saveBlueprintPlanningField = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<SaveBlueprintPlanningFieldData, ThrowOnError>,
+): RequestResult<
+  SaveBlueprintPlanningFieldResponses,
+  SaveBlueprintPlanningFieldErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SaveBlueprintPlanningFieldResponses,
+    SaveBlueprintPlanningFieldErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/workflow-runs/{workflow_run_id}/blueprint/planning",
     ...options,
     headers: {
       "Content-Type": "application/json",
