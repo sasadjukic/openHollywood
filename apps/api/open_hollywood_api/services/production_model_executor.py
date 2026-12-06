@@ -84,6 +84,11 @@ from open_hollywood_api.persistence.models import (
     agent_invocation_inputs,
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
+from open_hollywood_api.services.draft_passages import (
+    ProtectedWording,
+    WriterPassage,
+    restore_wording,
+)
 from open_hollywood_api.services.production_adjudication import (
     ADJUDICATION_INSTRUCTIONS,
     adjudication_schema,
@@ -1028,6 +1033,16 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
             output = output_model.model_validate(materialized)
             failure_layer = "assignment_validation"
             _validate_output(operation, task, output)
+            locations: list[ProtectedWording] = []
+            if (
+                isinstance(output, SceneDraft)
+                and execution.producer_rewrite
+                and (locks := execution.producer_rewrite.get("protected_wording"))
+            ):
+                prose, locations = restore_wording(
+                    output.prose, [WriterPassage.model_validate(p) for p in locks]
+                )
+                output = output.model_copy(update={"prose": prose})
             failure_layer = "canonical_transition"
             references = await asyncio.to_thread(
                 self._complete_invocation,
@@ -1037,6 +1052,7 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 execution,
                 output,
                 response,
+                locations,
             )
         except asyncio.CancelledError:
             await finish_cleanup(
@@ -1190,8 +1206,18 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                     _unit_id(task),
                     _unit_number(task),
                     include_source=operation is _Operation.WRITE and _revision_number(task) == 0,
+                    previous_version_id=task.previous_draft.version_id
+                    if isinstance(task, SceneWritingTask) and task.previous_draft
+                    else None,
                 )
                 input_ids = tuple(dict.fromkeys((*input_ids, *source_ids)))
+            elif operation is _Operation.CONTINUITY and (
+                facts := run.input_state.get("producer_rewrite", {}).get("continuity_changes")
+            ):
+                direction = {"continuity_changes": facts}
+                input_ids = tuple(
+                    dict.fromkeys((*input_ids, *(UUID(f["scene_version_id"]) for f in facts)))
+                )
             fingerprint = canonical_sha256(
                 {
                     "workflow_run_id": str(run.id),
@@ -1424,6 +1450,7 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
         execution: _Execution,
         output: BaseModel,
         response: ModelResponse,
+        locations: list[ProtectedWording] | None = None,
     ) -> tuple[ArtifactReference, ...]:
         with self._session_factory.begin() as session:
             invocation = session.get(AgentInvocation, invocation_id)
@@ -1473,6 +1500,11 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
             invocation.cost_basis = response.cost_basis
             invocation.latency_ms = response.timing.total_ms
             _apply_response_metadata(invocation, response)
+            if locations:
+                invocation.request_settings = {
+                    **invocation.request_settings,
+                    "protected_output_passages": [p.model_dump() for p in locations],
+                }
             if operation is _Operation.CRITIC_ADJUDICATION:
                 adjudicated_source = _critic_adjudication_source(execution)
                 raw = json.loads(normalize_json_document(response.content))
@@ -3046,10 +3078,24 @@ def _messages(
                 "continuity with the new draft. Source scene events describe the earlier draft. "
                 "Use the current draft's bible for continuity. Repair the latest candidate."
             )
-        else:
+        elif operation is _Operation.CRITIQUE:
             system += (
                 " Review the candidate against the applicable producer notes and keep request."
             )
+        if execution.producer_rewrite.get("passage_notes"):
+            system += (
+                " Use the offsets and adjacent words to locate the selected source passage. "
+                "Apply the note there. For an example, use the sample to guide voice or effect. "
+                "Write suitable prose in context and preserve surrounding prose where possible."
+            )
+        if execution.producer_rewrite.get("protected_wording") and operation is _Operation.WRITE:
+            system += (
+                " For each protected_wording entry put its exact marker in the prose in place of "
+                "the indicated occurrence of its text. Include each marker once, in source order. "
+                "The application inserts the producer's literal words before reviewing the scene."
+            )
+        if execution.producer_rewrite.get("continuity_changes"):
+            system += " Check the consequences of the producer’s changed story facts in this scene."
     if execution.previous_failure is not None:
         # Reviewer transport/format diagnostics are not manuscript evidence. Do not
         # replay their prose (or rejected values) into the critic's semantic assessment.

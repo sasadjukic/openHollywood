@@ -795,10 +795,27 @@
             "title": "Can Rewrite",
             "type": "boolean"
           },
+          "continuity_scenes": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Continuity Scenes",
+            "type": "array"
+          },
           "direction": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/RewriteRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PassageEdit"
               },
               {
                 "type": "null"
@@ -1150,10 +1167,75 @@
             },
             "title": "Paragraphs",
             "type": "array"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Scope"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": ["kind", "paragraphs"],
         "title": "ParagraphChange",
+        "type": "object"
+      },
+      "PassageAnchor": {
+        "additionalProperties": false,
+        "description": "Offsets are Unicode code points in the saved scene, with an exclusive end.",
+        "properties": {
+          "draft_id": {
+            "format": "uuid",
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "end": {
+            "exclusiveMinimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "scene_version_id": {
+            "format": "uuid",
+            "title": "Scene Version Id",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": ["draft_id", "scene_version_id", "start", "end", "quote"],
+        "title": "PassageAnchor",
+        "type": "object"
+      },
+      "PassageEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "changes_fact": {
+            "default": false,
+            "title": "Changes Fact",
+            "type": "boolean"
+          },
+          "passage": {
+            "$ref": "#/components/schemas/PassageAnchor"
+          },
+          "replacement": {
+            "minLength": 1,
+            "title": "Replacement",
+            "type": "string"
+          }
+        },
+        "required": ["passage", "replacement"],
+        "title": "PassageEdit",
         "type": "object"
       },
       "PlanningField": {
@@ -1227,6 +1309,22 @@
       "ProducerNote": {
         "additionalProperties": false,
         "properties": {
+          "intent": {
+            "default": "note",
+            "enum": ["note", "example"],
+            "title": "Intent",
+            "type": "string"
+          },
+          "passage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PassageAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "scene_number": {
             "anyOf": [
               {
@@ -2451,6 +2549,21 @@
         "title": "RunUsageView",
         "type": "object"
       },
+      "SavedPassageNote": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "$ref": "#/components/schemas/ProducerNote"
+          }
+        },
+        "required": ["id", "note"],
+        "title": "SavedPassageNote",
+        "type": "object"
+      },
       "SceneComparison": {
         "properties": {
           "after_title": {
@@ -2500,6 +2613,10 @@
         ],
         "title": "SceneComparison",
         "type": "object"
+      },
+      "Scope": {
+        "enum": ["selected", "outside", "boundary"],
+        "type": "string"
       },
       "ServiceState": {
         "description": "Availability state exposed by the API boundary.",
@@ -2558,6 +2675,13 @@
             "format": "uuid",
             "title": "Run Id",
             "type": "string"
+          },
+          "saved_notes": {
+            "items": {
+              "$ref": "#/components/schemas/SavedPassageNote"
+            },
+            "title": "Saved Notes",
+            "type": "array"
           },
           "scenes": {
             "items": {
@@ -3921,6 +4045,150 @@
           }
         },
         "summary": "Compare Drafts",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/passage-edits/{request_id}": {
+      "put": {
+        "operationId": "editDraftPassage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PassageEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Editdraftpassage",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit Draft Passage",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/passage-notes/{note_id}": {
+      "put": {
+        "operationId": "savePassageNote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Note Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProducerNote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPassageNote"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Passage Note",
         "tags": ["story-drafts"]
       }
     },

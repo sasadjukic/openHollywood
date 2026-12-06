@@ -1640,6 +1640,7 @@ function RunControls({
 }
 
 function workflowPhase(run: WorkspaceRun): string {
+  if (run.current_node === "passage_edit") return "Producer edit";
   return run.workflow_name === "scene_production"
     ? "Production"
     : run.workflow_name === "story_blueprint"

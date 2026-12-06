@@ -1206,6 +1206,12 @@ and an optional detail to preserve. Read the resulting draft or use **Compare
 drafts** to review the changes. **Keep as current draft** sets the default for
 reading and export. Earlier drafts remain in the manuscript selector.
 
+Highlight a passage within one scene to **Add a revision note**, **Keep my
+wording**, or **Use this as an example**. Saving your wording creates a separate
+draft immediately. Notes and examples stay with the selected draft and can be
+chosen under **Request a rewrite**. Mark a direct edit that changes a story fact
+to have its consequences checked in the next rewrite.
+
 When a FastAPI route or response model changes, regenerate the shared SDK:
 
 ```powershell

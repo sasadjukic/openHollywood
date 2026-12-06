@@ -1314,6 +1314,78 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
   font: 1.04rem/1.75 var(--serif);
 }
+
+.passage-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 0;
+  margin-bottom: 12px;
+  background: var(--panel-deep);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.passage-tools p,
+.passage-dialog p {
+  margin: 0;
+}
+.passage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.passage-dialog {
+  width: min(30rem, 92vw);
+  max-height: 85dvh;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--panel-deep);
+  color: var(--text);
+}
+.passage-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.passage-dialog form,
+.passage-dialog label {
+  display: grid;
+  gap: 8px;
+}
+.passage-dialog h3 {
+  margin: 0;
+  font-family: var(--serif);
+}
+.passage-dialog blockquote,
+.saved-passage-notes q,
+.draft-direction blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 9rem;
+  overflow: auto;
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--blue);
+}
+.passage-dialog textarea,
+.passage-dialog button {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  padding: 8px;
+  border-radius: 8px;
+}
+.passage-dialog button:not(:disabled) {
+  cursor: pointer;
+}
+.passage-dialog button:disabled {
+  color: var(--muted-dim);
+}
+.passage-dialog label.passage-fact {
+  display: flex;
+  align-items: center;
+}
+.saved-passage-notes label {
+  padding-block: 6px;
+}
 .draft-direction,
 .draft-change summary {
   margin-bottom: 14px;
@@ -1326,6 +1398,11 @@ textarea:focus-visible {
   margin-block: 10px;
   border-inline-start: 3px solid var(--blue);
 }
+.draft-change-scope {
+  margin-inline-start: 0.6em;
+  color: var(--muted);
+}
+
 .draft-diff--removed {
   border-color: var(--pink);
 }

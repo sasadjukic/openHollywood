@@ -43,15 +43,23 @@ try {
           ? candidate
             ? "Mara slid the letter into the river."
             : "Mara pocketed the letter."
-          : `The ferry bell rang ${i + 1} times.`,
+          : i === 0
+            ? "🌒 Wait. Wait. The ferry bell rang."
+            : `The ferry bell rang ${i + 1} times.`,
     }));
   }
   let firstDraftReady = false,
     current = "first",
     direction,
     finished = false;
+  const savedNotes = [];
+  let edit;
   const runs = () =>
-    [...(direction ? ["second"] : []), "first"].map((id) => ({
+    [
+      ...(edit ? ["edited"] : []),
+      ...(direction ? ["second"] : []),
+      "first",
+    ].map((id) => ({
       id,
       workflow_name: "scene_production",
       current_node: "accept",
@@ -72,11 +80,29 @@ try {
     const url = new URL(route.request().url()).pathname;
     const last = url.split("/").at(-1);
     let json;
-    if (url.includes("/rewrites/")) {
+    if (url.includes("/passage-notes/")) {
+      const note = route.request().postDataJSON();
+      assert.equal(note.passage.draft_id, "first");
+      assert.equal(note.passage.scene_version_id, "old-0");
+      assert.equal(note.passage.quote, "Wait.");
+      assert.equal(note.passage.start, note.intent === "example" ? 2 : 8);
+      assert.equal(note.passage.end, note.passage.start + 5);
+      json = { id: last, note };
+      savedNotes.push(json);
+    } else if (url.includes("/passage-edits/")) {
+      edit = route.request().postDataJSON();
+      assert.equal(edit.passage.start, 8);
+      assert.equal(edit.passage.draft_id, "second");
+      assert.equal(edit.replacement, "Come back.");
+      json = "edited";
+    } else if (url.includes("/rewrites/")) {
       assert.equal(route.request().method(), "PUT");
       direction = route.request().postDataJSON();
       assert.deepEqual(direction, {
-        notes: [{ scene_number: 2, text: "Let Mara give up the letter." }],
+        notes: [
+          ...savedNotes.map((s) => s.note),
+          { scene_number: 2, text: "Let Mara give up the letter." },
+        ],
         preserve: "Keep the ferry bell.",
       });
       json = "second";
@@ -86,10 +112,17 @@ try {
     } else if (last === "drafts") {
       json = {
         current_run_id: current,
-        drafts: ["first", ...(finished ? ["second"] : [])].map((id) => ({
+        drafts: [
+          "first",
+          ...(finished ? ["second"] : []),
+          ...(edit ? ["edited"] : []),
+        ].map((id) => ({
           run_id: id,
           blueprint_version_id: version.id,
-          source_run_id: id === "second" ? "first" : null,
+          source_run_id:
+            id === "edited" ? "second" : id === "second" ? "first" : null,
+          edit: id === "edited" ? edit : null,
+          continuity_scenes: id === "edited" && edit.changes_fact ? [1] : [],
           can_rewrite: true,
           direction: id === "second" ? direction : null,
         })),
@@ -103,8 +136,12 @@ try {
         blocks:
           i === 1
             ? [
-                { kind: "removed", paragraphs: [scenes(false)[i].prose] },
-                { kind: "added", paragraphs: [s.prose] },
+                {
+                  kind: "removed",
+                  paragraphs: [scenes(false)[i].prose],
+                  scope: "outside",
+                },
+                { kind: "added", paragraphs: [s.prose], scope: "outside" },
               ]
             : [{ kind: "kept", paragraphs: [s.prose] }],
       }));
@@ -112,7 +149,16 @@ try {
       json = {
         run_id: last,
         blueprint_version_id: version.id,
-        scenes: scenes(last === "second"),
+        scenes: scenes(last !== "first").map((s, i) =>
+          last === "edited" && i === 0
+            ? {
+                ...s,
+                version_id: "human-0",
+                prose: "🌒 Wait. Come back. The ferry bell rang.",
+              }
+            : s,
+        ),
+        saved_notes: last === "first" ? savedNotes : [],
       };
     } else {
       const reads = {
@@ -175,10 +221,78 @@ try {
   );
   assert.notEqual(readyColor, disabledColor);
   const reader = page.getByRole("complementary", { name: "Full story draft" });
+  async function highlightWait(index) {
+    await reader
+      .locator("[data-scene-version]")
+      .first()
+      .evaluate((prose, occurrence) => {
+        const start =
+          occurrence === 1
+            ? prose.textContent.indexOf("Wait.")
+            : prose.textContent.lastIndexOf("Wait.");
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.setStart(prose.firstChild, start);
+        range.setEnd(prose.firstChild, start + 5);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }, index);
+  }
   await reader
     .getByText("Mara pocketed the letter.", { exact: true })
     .waitFor();
+  const firstScene = reader.locator("[data-scene-version]").first();
+  await firstScene.scrollIntoViewIfNeeded();
+  const box = await firstScene.evaluate((prose) => {
+    const start = prose.textContent.lastIndexOf("Wait.");
+    const range = document.createRange();
+    range.setStart(prose.firstChild, start);
+    range.setEnd(prose.firstChild, start + 5);
+    const rect = range.getBoundingClientRect();
+    return {
+      left: rect.left,
+      right: rect.right,
+      y: rect.top + rect.height / 2,
+    };
+  });
+  await page.mouse.move(box.left + 0.5, box.y);
+  await page.mouse.down();
+  await page.mouse.move(box.right - 0.5, box.y, { steps: 8 });
+  await page.mouse.up();
+  await reader.getByRole("button", { name: "Keep my wording" }).click();
+  const dialog = page.getByRole("dialog");
+  assert.equal(
+    await dialog.getByLabel("Your exact wording").inputValue(),
+    "Wait.",
+  );
+  await dialog.getByLabel("Your exact wording").fill("Discard this.");
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  assert.equal(edit, undefined);
+  await highlightWait(2);
+  await reader.getByRole("button", { name: "Add a revision note" }).click();
+  await dialog
+    .getByLabel("Revision note", { exact: true })
+    .fill("Make the second reply quieter.");
+  await dialog.getByRole("button", { name: "Save note" }).click();
+  await dialog.waitFor({ state: "hidden" });
+  await highlightWait(1);
+  await reader.getByRole("button", { name: "Use this as an example" }).click();
+  await dialog
+    .getByLabel("Example wording for the writer")
+    .fill("Only the bell answered.");
+  await dialog.getByRole("button", { name: "Save example" }).click();
+  await dialog.waitFor({ state: "hidden" });
+  await page.reload();
+  await readButton.click();
   await reader.getByRole("button", { name: "Request a rewrite" }).click();
+  await reader
+    .getByRole("group", { name: "Saved passage notes and examples" })
+    .waitFor();
+  assert.equal(
+    await reader.getByRole("checkbox", { checked: true }).count(),
+    2,
+  );
+  await reader.getByRole("button", { name: "Add another note" }).click();
   await reader.getByLabel("Scope for note 1").selectOption("2");
   await reader
     .getByLabel("Producer note 1")
@@ -206,6 +320,12 @@ try {
   await reader.getByText("1 of 3 scenes changed.").waitFor();
   await reader.getByText("Removed", { exact: true }).waitFor();
   await reader.getByText("Added", { exact: true }).waitFor();
+  assert.equal(
+    await reader
+      .getByText("Outside selected passages", { exact: true })
+      .count(),
+    2,
+  );
   await reader.getByRole("button", { name: "Keep as current draft" }).click();
   await reader
     .getByRole("option", { name: "Draft 2 · Current" })
@@ -228,9 +348,22 @@ try {
   assert.ok(
     await reader.getByRole("button", { name: "Request a rewrite" }).isVisible(),
   );
+  await highlightWait(2);
+  await reader.getByRole("button", { name: "Keep my wording" }).click();
+  await dialog.getByLabel("Your exact wording").fill("Come back.");
+  await dialog.getByLabel("Changes a story fact").check();
+  await dialog.getByRole("button", { name: "Save edited draft" }).click();
+  await reader
+    .getByText("🌒 Wait. Come back. The ferry bell rang.", { exact: true })
+    .waitFor();
+  assert.equal(
+    await reader.getByRole("button", { name: "Keep as current draft" }).count(),
+    0,
+  );
+  await reader.getByText(/Request a rewrite to check continuity/).waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    "Full-story reading, notes, candidate delivery, comparison, selection and original draft export passed.",
+    "Draft reading, passage selection, cancellation, saved notes and examples, exact edits, rewrite delivery, comparison and export passed.",
   );
 } finally {
   await browser.close();

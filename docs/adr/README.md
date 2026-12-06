@@ -61,3 +61,4 @@ tradeoffs. Status values are `Proposed`, `Accepted`, `Superseded`, or `Rejected`
 | [0068](0068-producer-logline-edits.md) | Producer logline edits at blueprint review | Accepted |
 | [0069](0069-producer-planning-edits.md) | Direct edits to planning artifacts at blueprint review | Accepted |
 | [0070](0070-producer-directed-story-rewrites.md) | Commission and compare rewrites of a completed short story | Accepted |
+| [0071](0071-producer-passage-direction.md) | Exact passage edits, revision notes and example wording | Accepted |

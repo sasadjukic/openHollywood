@@ -37,6 +37,9 @@ import type {
   DownloadProjectExportData,
   DownloadProjectExportErrors,
   DownloadProjectExportResponses,
+  EditDraftPassageData,
+  EditDraftPassageErrors,
+  EditDraftPassageResponses,
   GetArtifactProvenanceData,
   GetArtifactProvenanceErrors,
   GetArtifactProvenanceResponses,
@@ -78,6 +81,9 @@ import type {
   SaveBlueprintPlanningFieldData,
   SaveBlueprintPlanningFieldErrors,
   SaveBlueprintPlanningFieldResponses,
+  SavePassageNoteData,
+  SavePassageNoteErrors,
+  SavePassageNoteResponses,
   SelectStoryDraftData,
   SelectStoryDraftErrors,
   SelectStoryDraftResponses,
@@ -388,6 +394,52 @@ export const compareStoryDrafts = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/v1/projects/{project_id}/drafts/{run_id}/comparison/{earlier_id}",
     ...options,
+  });
+
+/**
+ * Edit Draft Passage
+ */
+export const editDraftPassage = <ThrowOnError extends boolean = false>(
+  options: Options<EditDraftPassageData, ThrowOnError>,
+): RequestResult<
+  EditDraftPassageResponses,
+  EditDraftPassageErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    EditDraftPassageResponses,
+    EditDraftPassageErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/passage-edits/{request_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Save Passage Note
+ */
+export const savePassageNote = <ThrowOnError extends boolean = false>(
+  options: Options<SavePassageNoteData, ThrowOnError>,
+): RequestResult<
+  SavePassageNoteResponses,
+  SavePassageNoteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SavePassageNoteResponses,
+    SavePassageNoteErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/passage-notes/{note_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 
 /**

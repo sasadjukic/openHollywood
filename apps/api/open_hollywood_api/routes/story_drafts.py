@@ -9,10 +9,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from open_hollywood_engine.secrets import SecretLeakError
 
 from open_hollywood_api.dependencies import get_workspace_store
+from open_hollywood_api.services.draft_passages import DraftError, PassageEdit
 from open_hollywood_api.services.story_drafts import (
-    DraftError,
     DraftLibrary,
+    ProducerNote,
     RewriteRequest,
+    SavedPassageNote,
     SceneComparison,
     StoryDraft,
 )
@@ -27,7 +29,7 @@ def draft_errors() -> Iterator[None]:
     try:
         yield
     except SecretLeakError as exc:
-        raise HTTPException(422, "The rewrite notes contain credential material.") from exc
+        raise HTTPException(422, "The submitted text contains credential material.") from exc
     except DraftError as exc:
         raise HTTPException(409, str(exc)) from exc
 
@@ -56,6 +58,22 @@ def compare_drafts(
 def keep_draft(project_id: UUID, run_id: UUID, store: Store) -> UUID:
     with draft_errors():
         return store.drafts.select(project_id, run_id)
+
+
+@router.put("/{run_id}/passage-notes/{note_id}", operation_id="savePassageNote")
+def save_passage_note(
+    project_id: UUID, run_id: UUID, note_id: UUID, note: ProducerNote, store: Store
+) -> SavedPassageNote:
+    with draft_errors():
+        return store.drafts.note(project_id, run_id, note_id, note)
+
+
+@router.put("/{run_id}/passage-edits/{request_id}", operation_id="editDraftPassage")
+def edit_draft_passage(
+    project_id: UUID, run_id: UUID, request_id: UUID, edit: PassageEdit, store: Store
+) -> UUID:
+    with draft_errors():
+        return store.drafts.edit(project_id, run_id, request_id, edit)
 
 
 @router.put("/{run_id}/rewrites/{request_id}", operation_id="commissionStoryRewrite")

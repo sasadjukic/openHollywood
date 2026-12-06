@@ -2,10 +2,12 @@ import type {
   DraftSummary,
   ProducerNote,
   RewriteRequest,
+  SavedPassageNote,
   WorkspaceRun,
 } from "@open-hollywood/contracts";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import { PassageReader } from "./PassageReader";
 import {
   fetchDraftComparison,
   fetchDraftLibrary,
@@ -165,19 +167,27 @@ export function DraftReader({
                 ))}
               </select>
             </label>
-            {shelf.data.current_run_id !== id && (
-              <button
-                className="text-button"
-                disabled={keep.isPending}
-                onClick={() => {
-                  keep.mutate(draft.run_id);
-                }}
-              >
-                Keep as current draft
-              </button>
-            )}
+            {shelf.data.current_run_id !== id &&
+              !draft.continuity_scenes?.length && (
+                <button
+                  className="text-button"
+                  disabled={keep.isPending}
+                  onClick={() => {
+                    keep.mutate(draft.run_id);
+                  }}
+                >
+                  Keep as current draft
+                </button>
+              )}
           </div>
           {keep.error && <p role="alert">{keep.error.message}</p>}
+          {!!draft.continuity_scenes?.length && (
+            <p className="draft-message" role="status">
+              Story facts changed in scene {draft.continuity_scenes.join(", ")}.
+              Request a rewrite to check continuity before keeping the result as
+              current.
+            </p>
+          )}
           <div className="draft-actions" aria-label="Manuscript views">
             <button
               aria-pressed={view === "read"}
@@ -213,6 +223,18 @@ export function DraftReader({
             className="inspector-scroll draft-body"
             key={`${draft.run_id}/${view}`}
           >
+            {draft.edit && draft.source_run_id && (
+              <details className="draft-direction">
+                <summary>
+                  Your passage edit from{" "}
+                  {draftLabel(drafts, draft.source_run_id)}
+                </summary>
+                <p>Original passage</p>
+                <blockquote>{draft.edit.passage.quote}</blockquote>
+                <p>Protected wording</p>
+                <blockquote>{draft.edit.replacement}</blockquote>
+              </details>
+            )}
             {draft.source_run_id && draft.direction && (
               <details className="draft-direction">
                 <summary>
@@ -226,7 +248,14 @@ export function DraftReader({
                           ? `Scene ${String(n.scene_number)}`
                           : "Whole story"}
                       </strong>{" "}
-                      · {n.text}
+                      ·{" "}
+                      {n.passage
+                        ? n.intent === "example"
+                          ? "Example wording"
+                          : "Passage note"
+                        : ""}{" "}
+                      {n.text}
+                      {n.passage && <blockquote>{n.passage.quote}</blockquote>}
                     </li>
                   ))}
                 </ul>
@@ -296,6 +325,15 @@ export function DraftReader({
                               <strong>
                                 {b.kind === "added" ? "Added" : "Removed"}
                               </strong>
+                              {b.scope && (
+                                <small className="draft-change-scope">
+                                  {b.scope === "selected"
+                                    ? "Selected passage"
+                                    : b.scope === "outside"
+                                      ? "Outside selected passages"
+                                      : "At passage boundary"}
+                                </small>
+                              )}
                               <p className="draft-prose">
                                 {b.paragraphs.join("\n")}
                               </p>
@@ -312,14 +350,12 @@ export function DraftReader({
             ) : manuscript.error ? (
               <p role="alert">{manuscript.error.message}</p>
             ) : view === "read" ? (
-              manuscript.data.scenes.map((s) => (
-                <section key={s.version_id} className="draft-scene">
-                  <h3>
-                    {s.scene_number}. {s.title}
-                  </h3>
-                  <div className="draft-prose">{s.prose}</div>
-                </section>
-              ))
+              <PassageReader
+                projectId={projectId}
+                manuscript={manuscript.data}
+                editable={draft.can_rewrite}
+                onEdited={select}
+              />
             ) : null}
           </div>
           {draft.can_rewrite && manuscript.data && (
@@ -333,6 +369,7 @@ export function DraftReader({
                 draftId={draft.run_id}
                 label={draftLabel(drafts, draft.run_id)}
                 scenes={manuscript.data.scenes}
+                savedNotes={manuscript.data.saved_notes ?? []}
                 onQueued={async (newId) => {
                   await queryClient.invalidateQueries({
                     queryKey: ["workspace", projectId],
@@ -353,15 +390,25 @@ function RewriteForm({
   draftId,
   label,
   scenes,
+  savedNotes,
   onQueued,
 }: {
   projectId: string;
   draftId: string;
   label: string;
   scenes: { scene_number: number; title: string }[];
+  savedNotes: SavedPassageNote[];
   onQueued: (id: string) => Promise<void>;
 }) {
-  const [notes, setNotes] = useState<ProducerNote[]>([{ text: "" }]);
+  const [typedNotes, setNotes] = useState<ProducerNote[]>([]);
+  const [chosenIds, setChosenIds] = useState<string[]>();
+  const choices =
+    chosenIds ??
+    savedNotes.slice(0, 3 - typedNotes.length).map((item) => item.id);
+  const chosen = savedNotes.filter((item) => choices.includes(item.id));
+  const notes =
+    typedNotes.length || chosen.length ? typedNotes : [{ text: "" }];
+  const allNotes = [...chosen.map((item) => item.note), ...notes];
   const [preserve, setPreserve] = useState("");
   const lastRequest = useRef<{ body: string; id: string } | null>(null);
   const submit = useMutation({
@@ -386,9 +433,9 @@ function RewriteForm({
       className="rewrite-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (notes.every((n) => n.text.trim()) && !submit.isPending)
+        if (allNotes.every((n) => n.text.trim()) && !submit.isPending)
           submit.mutate({
-            notes: notes.map((n) => ({ ...n, text: n.text.trim() })),
+            notes: allNotes.map((n) => ({ ...n, text: n.text.trim() })),
             preserve: preserve.trim() || null,
           });
       }}
@@ -399,6 +446,36 @@ function RewriteForm({
         approved blueprint and checks continuity through the ending.
       </p>
       <fieldset disabled={submit.isPending}>
+        {!!savedNotes.length && (
+          <fieldset className="saved-passage-notes">
+            <legend>Saved passage notes and examples</legend>
+            {savedNotes.map(({ id, note }) => (
+              <label key={id}>
+                <span>
+                  <input
+                    type="checkbox"
+                    checked={choices.includes(id)}
+                    disabled={
+                      !choices.includes(id) &&
+                      typedNotes.length + chosen.length >= 3
+                    }
+                    onChange={(e) => {
+                      setChosenIds(
+                        e.target.checked
+                          ? [...choices, id]
+                          : choices.filter((choice) => choice !== id),
+                      );
+                    }}
+                  />
+                  {note.intent === "example" ? "Example" : "Revision note"} ·
+                  Scene {note.scene_number}
+                </span>
+                <q>{note.passage?.quote}</q>
+                <span>{note.text}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
         {notes.map((n, i) => (
           <div key={i} className="rewrite-note">
             <label>
@@ -433,7 +510,7 @@ function RewriteForm({
                 update(i, { ...n, text: e.target.value });
               }}
             />
-            {notes.length > 1 && (
+            {(notes.length > 1 || chosen.length > 0) && (
               <button
                 type="button"
                 className="text-button"
@@ -446,7 +523,7 @@ function RewriteForm({
             )}
           </div>
         ))}
-        {notes.length < 3 && (
+        {allNotes.length < 3 && (
           <button
             type="button"
             className="text-button"
@@ -471,7 +548,7 @@ function RewriteForm({
         <button
           className="primary-action"
           type="submit"
-          disabled={notes.some((n) => !n.text.trim()) || submit.isPending}
+          disabled={allNotes.some((n) => !n.text.trim()) || submit.isPending}
         >
           {submit.isPending ? "Requesting…" : "Start rewrite"}
         </button>

@@ -35,7 +35,12 @@ The producer confirmed fast startup and working dividers, then reported a clippe
   All 3,138 Python tests and 56 web tests passed. Ruff, strict mypy, Prettier, ESLint, TypeScript, the production build and both Chrome reader and panel checks passed.
 - [x] **Producer trial · completed-story rewrite.** On *Innocence*, the producer confirmed the rewrite changed the opening and later references to Mason’s scars, beard, and hair while preserving the rest of the story. They liked switching between drafts and story artifacts in the right panel. Their visibility feedback led to blue text on **Read full draft** when a manuscript is available and a disabled grey button before the first draft is ready. [Trial instructions](producer_revision_plan.md#3-commission-draft-2-and-compare-it-with-draft-1)
 
-Steps 4–7 remain planned.
+- [x] **Step 4 implementation · 2026-12-06.** In the full-draft reader, a producer can select exact prose to save a revision note, supply example wording, or make a local, human-authored correction. Notes reopen on their source draft. A direct edit produces a separate draft and protects the producer’s words across later writing passes. Marking a story fact identifies the scenes that need continuity work before choosing the resulting rewrite as current. [Passage decision](../docs/adr/0071-producer-passage-direction.md)
+  Chrome covered selecting the second occurrence of repeated dialogue, cancellation, saving both kinds of direction, reloading and comparing outside changes. The worker regression carried an exact human line through two rewrites with a fixture model. An in-memory copy of the four-scene *Innocence* manuscript preserved the original export, reused three scene versions, and supplied the edited version and scoped notes for a rewrite. No live story changed and no live model calls were made.
+  All 3,141 Python tests and 56 web tests passed. The reader and panel browser tests, lint, type checks, formatting and production build also passed.
+- [ ] **Producer trial · selected passages.** Replace a line of dialogue, give a second line as a voice example, and save a note on a third passage. Compare the rewrite with the edited source and check both the protected words and the surrounding scene. [Manual guide](producer_revision_plan.md#4-give-a-passage-note-or-supply-the-words-yourself)
+
+Steps 5–7 remain planned.
 
 ## Status legend
 

@@ -172,6 +172,15 @@ class RewriteGateway(ProductionFixtureGateway):
             response = await super().generate(request)
             content = json.loads(response.content)
             content["prose"] = packet["source_scene"]["prose"]
+            if packet.get("protected_wording"):
+                for passage in reversed(packet["protected_wording"]):
+                    start = passage["start"]
+                    prose = content["prose"]
+                    assert prose.startswith(passage["text"], start)
+                    content["prose"] = (
+                        prose[:start] + passage["marker"] + prose[start + len(passage["text"]) :]
+                    )
+                content["prose"] = "At first light, " + content["prose"]
             if packet["notes"]:
                 content["prose"] += "\n\nThe pigeon folded the letter into a little boat."
             return replace(response, content=json.dumps(content))
@@ -784,6 +793,120 @@ async def _exercise_manuscript_rewrites(
         )
         assert _run_status(session_factory, cancelled_id) is RunStatus.CANCELLED
         assert (await client.get(path)).json() == rounds
+        await _exercise_passages(session_factory, project_id, client, gateway, worker)
+
+
+async def _exercise_passages(
+    sessions: sessionmaker[Session],
+    project_id: UUID,
+    client: AsyncClient,
+    gateway: RewriteGateway,
+    worker: WorkflowWorker,
+) -> None:
+    path = f"/api/v1/projects/{project_id}/drafts"
+    original_id = (await client.get(path)).json()["current_run_id"]
+    original = (await client.get(f"{path}/{original_id}")).json()
+    scene = original["scenes"][0]
+    old = scene["prose"].split()[0]
+    anchor = {
+        "draft_id": original_id,
+        "scene_version_id": scene["version_id"],
+        "start": 0,
+        "end": len(old),
+        "quote": old,
+    }
+    wording = "“Still here,” she said."
+    edit = {"passage": anchor, "replacement": wording, "changes_fact": True}
+    edit_url = f"{path}/{original_id}/passage-edits/{uuid4()}"
+    calls = len(gateway.requests)
+    assert (
+        await client.put(edit_url, json={**edit, "passage": {**anchor, "quote": "x" * len(old)}})
+    ).status_code == 409
+    a, b = await asyncio.gather(client.put(edit_url, json=edit), client.put(edit_url, json=edit))
+    assert a.status_code == b.status_code == 200 and a.json() == b.json()
+    edited_id = a.json()
+    assert (await client.put(edit_url, json={**edit, "replacement": "other"})).status_code == 409
+    edited = (await client.get(f"{path}/{edited_id}")).json()
+    assert edited["scenes"][0]["prose"] == wording + scene["prose"][len(old) :]
+    assert edited["scenes"][1:] == original["scenes"][1:]
+    changes = (await client.get(f"{path}/{edited_id}/comparison/{original_id}")).json()
+    assert [
+        (b["kind"], b["paragraphs"], b["scope"])
+        for b in changes[0]["blocks"]
+        if b["kind"] != "kept"
+    ] == [("removed", [old], "selected"), ("added", [wording], "selected")]
+    with sessions() as s:
+        version = s.get_one(ArtifactVersion, UUID(edited["scenes"][0]["version_id"]))
+        assert version.parent_version_id == UUID(scene["version_id"])
+        assert version.created_by_invocation_id is None
+    assert (await client.get(f"{path}/{original_id}")).json() == original
+    assert (await client.put(f"{path}/{edited_id}/selection")).status_code == 409
+    assert (await client.get(path)).json()["current_run_id"] == original_id
+    second = edited["scenes"][1]
+    quote = second["prose"][:12]
+    note = {
+        "scene_number": 2,
+        "passage": {
+            "draft_id": edited_id,
+            "scene_version_id": second["version_id"],
+            "start": 0,
+            "end": len(quote),
+            "quote": quote,
+        },
+        "intent": "example",
+        "text": "Only the bell answered.",
+    }
+    note_path = f"{path}/{edited_id}/passage-notes/{uuid4()}"
+    saved = await client.put(note_path, json=note)
+    assert saved.status_code == 200
+    assert (await client.put(note_path, json=note)).json() == saved.json()
+    assert (await client.get(f"{path}/{edited_id}")).json()["saved_notes"] == [saved.json()]
+    assert (await client.put(note_path, json={**note, "scene_number": 1})).status_code == 409
+    rewrite_url = f"{path}/{edited_id}/rewrites/{uuid4()}"
+    assert (
+        await client.put(rewrite_url, json={"notes": [{**note, "passage": anchor}]})
+    ).status_code == 409
+    direction = {**note, "intent": "note", "text": "Slow down this moment."}
+    response = await client.put(rewrite_url, json={"notes": [note, direction]})
+    assert response.status_code == 200
+    assert len(gateway.requests) == calls
+    await worker.start()
+    candidate_id = UUID(response.json())
+    await _wait_for(
+        lambda: _run_status(sessions, candidate_id) is RunStatus.SUCCEEDED, timeout_seconds=40
+    )
+    candidate = (await client.get(f"{path}/{candidate_id}")).json()
+    assert candidate["scenes"][0]["prose"] == "At first light, " + edited["scenes"][0]["prose"]
+    changes = (await client.get(f"{path}/{candidate_id}/comparison/{edited_id}")).json()
+    assert any(b["scope"] == "boundary" and b["kind"] == "added" for b in changes[0]["blocks"])
+    assert (await client.put(f"{path}/{candidate_id}/selection")).status_code == 200
+    lookup = ProjectExportStore(sessions)
+    assert wording.encode() in lookup.render(project_id, "markdown").content
+    assert wording.encode() not in lookup.render(project_id, "markdown", UUID(original_id)).content
+    delivered = set()
+    for req in gateway.requests[calls:]:
+        payload = json.loads(req.messages[-1].content)
+        packet = payload.get("producer_rewrite", {})
+        if req.invocation.specialist_role == "scene_writer":
+            assert packet["continuity_changes"][0]["after"] == wording
+            if payload["assignment"]["unit_number"] == 2:
+                assert [p["intent"] for p in packet["passage_notes"]] == ["example", "note"]
+                assert all(p["passage"]["quote"] == quote for p in packet["passage_notes"])
+                assert UUID(second["version_id"]) in req.invocation.input_artifact_version_ids
+                delivered.add("passage")
+            else:
+                assert "passage_notes" not in packet
+        if "continuity_changes" in packet:
+            delivered.add(req.invocation.specialist_role)
+    assert {"passage", "scene_writer", "scene_critic", "continuity_supervisor"} <= delivered
+    # A later pass starts from the new position of the protected quotation.
+    more = await client.put(
+        f"{path}/{candidate_id}/rewrites/{uuid4()}", json={"notes": [{"text": "Keep the tone."}]}
+    )
+    assert more.status_code == 200
+    await _wait_for(
+        lambda: _run_status(sessions, UUID(more.json())) is RunStatus.SUCCEEDED, timeout_seconds=40
+    )
 
 
 async def _edit_review(

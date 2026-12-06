@@ -495,7 +495,12 @@ export type DraftSummary = {
    * Can Rewrite
    */
   can_rewrite: boolean;
+  /**
+   * Continuity Scenes
+   */
+  continuity_scenes?: Array<number>;
   direction: RewriteRequest | null;
+  edit?: PassageEdit | null;
   /**
    * Run Id
    */
@@ -728,6 +733,50 @@ export type ParagraphChange = {
    * Paragraphs
    */
   paragraphs: Array<string>;
+  scope?: Scope | null;
+};
+
+/**
+ * PassageAnchor
+ *
+ * Offsets are Unicode code points in the saved scene, with an exclusive end.
+ */
+export type PassageAnchor = {
+  /**
+   * Draft Id
+   */
+  draft_id: string;
+  /**
+   * End
+   */
+  end: number;
+  /**
+   * Quote
+   */
+  quote: string;
+  /**
+   * Scene Version Id
+   */
+  scene_version_id: string;
+  /**
+   * Start
+   */
+  start: number;
+};
+
+/**
+ * PassageEdit
+ */
+export type PassageEdit = {
+  /**
+   * Changes Fact
+   */
+  changes_fact?: boolean;
+  passage: PassageAnchor;
+  /**
+   * Replacement
+   */
+  replacement: string;
 };
 
 /**
@@ -766,6 +815,11 @@ export type PlanningValue =
  * ProducerNote
  */
 export type ProducerNote = {
+  /**
+   * Intent
+   */
+  intent?: "note" | "example";
+  passage?: PassageAnchor | null;
   /**
    * Scene Number
    */
@@ -1445,6 +1499,17 @@ export type RunUsageView = {
 };
 
 /**
+ * SavedPassageNote
+ */
+export type SavedPassageNote = {
+  /**
+   * Id
+   */
+  id: string;
+  note: ProducerNote;
+};
+
+/**
  * SceneComparison
  */
 export type SceneComparison = {
@@ -1469,6 +1534,8 @@ export type SceneComparison = {
    */
   scene_id: string;
 };
+
+export type Scope = "selected" | "outside" | "boundary";
 
 /**
  * ServiceState
@@ -1522,6 +1589,10 @@ export type StoryDraft = {
    * Run Id
    */
   run_id: string;
+  /**
+   * Saved Notes
+   */
+  saved_notes?: Array<SavedPassageNote>;
   /**
    * Scenes
    */
@@ -2414,6 +2485,88 @@ export type CompareStoryDraftsResponses = {
 
 export type CompareStoryDraftsResponse =
   CompareStoryDraftsResponses[keyof CompareStoryDraftsResponses];
+
+export type EditDraftPassageData = {
+  body: PassageEdit;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Request Id
+     */
+    request_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/passage-edits/{request_id}";
+};
+
+export type EditDraftPassageErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type EditDraftPassageError =
+  EditDraftPassageErrors[keyof EditDraftPassageErrors];
+
+export type EditDraftPassageResponses = {
+  /**
+   * Response Editdraftpassage
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type EditDraftPassageResponse =
+  EditDraftPassageResponses[keyof EditDraftPassageResponses];
+
+export type SavePassageNoteData = {
+  body: ProducerNote;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Note Id
+     */
+    note_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/passage-notes/{note_id}";
+};
+
+export type SavePassageNoteErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SavePassageNoteError =
+  SavePassageNoteErrors[keyof SavePassageNoteErrors];
+
+export type SavePassageNoteResponses = {
+  /**
+   * Successful Response
+   */
+  200: SavedPassageNote;
+};
+
+export type SavePassageNoteResponse =
+  SavePassageNoteResponses[keyof SavePassageNoteResponses];
 
 export type CommissionStoryRewriteData = {
   body: RewriteRequest;

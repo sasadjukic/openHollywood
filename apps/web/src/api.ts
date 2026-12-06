@@ -1,5 +1,9 @@
 import {
   commissionStoryRewrite,
+  editDraftPassage,
+  savePassageNote,
+  type PassageEdit,
+  type ProducerNote,
   compareStoryDrafts,
   listStoryDrafts,
   readStoryDraft,
@@ -359,6 +363,36 @@ export async function requestStoryRewrite(
       body: direction,
     }),
     "The rewrite could not be requested.",
+  );
+}
+
+export async function saveDraftPassageEdit(
+  projectId: string,
+  runId: string,
+  requestId: string,
+  edit: PassageEdit,
+) {
+  return requireData(
+    await editDraftPassage({
+      path: { project_id: projectId, run_id: runId, request_id: requestId },
+      body: edit,
+    }),
+    "The passage edit could not be saved.",
+  );
+}
+
+export async function saveDraftPassageNote(
+  projectId: string,
+  runId: string,
+  noteId: string,
+  note: ProducerNote,
+) {
+  return requireData(
+    await savePassageNote({
+      path: { project_id: projectId, run_id: runId, note_id: noteId },
+      body: note,
+    }),
+    "The passage note could not be saved.",
   );
 }
 

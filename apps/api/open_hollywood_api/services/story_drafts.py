@@ -1,16 +1,17 @@
 """Read completed manuscripts and commission an independent production from one of them."""
 
-from difflib import SequenceMatcher
-from typing import Annotated, Any, Literal
+from datetime import UTC, datetime
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID, uuid5
 
 from open_hollywood_engine.artifacts import ArtifactKind, SceneDraft, StoryBible, StoryBlueprint
+from open_hollywood_engine.evaluations import canonical_sha256
 from open_hollywood_engine.workflows import (
     SCENE_PRODUCTION_GRAPH_VERSION,
     SCENE_PRODUCTION_WORKFLOW_NAME,
 )
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
-from sqlalchemy import select
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
 from open_hollywood_api.persistence.models import (
@@ -21,12 +22,16 @@ from open_hollywood_api.persistence.models import (
     WorkflowEvent,
     WorkflowRun,
 )
+from open_hollywood_api.services.draft_comparison import ParagraphChange, Span, compare_prose
+from open_hollywood_api.services.draft_passages import (
+    DraftError,
+    PassageAnchor,
+    PassageEdit,
+    ProtectedWording,
+    WriterPassage,
+    replace_passage,
+)
 from open_hollywood_api.services.exports import ExportNotReadyError, accepted_scene_ids
-
-
-class DraftError(ValueError):
-    """The specified completed draft or request cannot be used."""
-
 
 type NoteText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
@@ -37,6 +42,21 @@ class ProducerNote(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     text: NoteText
     scene_number: int | None = Field(default=None, ge=1, le=8)
+    passage: PassageAnchor | None = None
+    intent: Literal["note", "example"] = "note"
+
+    @model_validator(mode="after")
+    def check_scope(self) -> Self:
+        if self.intent == "example" and self.passage is None:
+            raise ValueError("Select a passage for the example wording.")
+        if self.passage and self.scene_number is None:
+            raise ValueError("A passage note requires its source scene.")
+        return self
+
+
+class SavedPassageNote(BaseModel):
+    id: UUID
+    note: ProducerNote
 
 
 class RewriteRequest(BaseModel):
@@ -51,6 +71,8 @@ class DraftSummary(BaseModel):
     source_run_id: UUID | None
     direction: RewriteRequest | None
     can_rewrite: bool
+    edit: PassageEdit | None = None
+    continuity_scenes: list[int] = Field(default_factory=list)
 
 
 class DraftLibrary(BaseModel):
@@ -70,11 +92,7 @@ class StoryDraft(BaseModel):
     run_id: UUID
     blueprint_version_id: UUID
     scenes: list[DraftScene]
-
-
-class ParagraphChange(BaseModel):
-    kind: Literal["kept", "removed", "added"]
-    paragraphs: list[str]
+    saved_notes: list[SavedPassageNote] = Field(default_factory=list)
 
 
 class SceneComparison(BaseModel):
@@ -86,16 +104,67 @@ class SceneComparison(BaseModel):
 
 
 def rewrite_context(
-    session: Session, run: WorkflowRun, scene_id: str, number: int, *, include_source: bool
+    session: Session,
+    run: WorkflowRun,
+    scene_id: str,
+    number: int,
+    *,
+    include_source: bool,
+    previous_version_id: UUID | None = None,
 ) -> tuple[dict[str, Any], tuple[UUID, ...]]:
     frozen = run.input_state["producer_rewrite"]
     request = RewriteRequest.model_validate(frozen["direction"])
     packet: dict[str, Any] = {
         "source_run_id": str(run.parent_workflow_run_id),
-        "notes": [note.text for note in request.notes if note.scene_number in (None, number)],
+        "notes": [
+            note.text
+            for note in request.notes
+            if note.scene_number in (None, number) and note.passage is None
+        ],
         "preserve": request.preserve,
     }
     versions: list[UUID] = []
+    passage_notes = [
+        n.model_dump(mode="json") for n in request.notes if n.passage and n.scene_number == number
+    ]
+    if passage_notes:
+        source = session.get_one(ArtifactVersion, UUID(frozen["source_scenes"][scene_id]))
+        for item in passage_notes:
+            anchor = item["passage"]
+            prose = source.content["prose"]
+            item["preceding_text"] = prose[max(0, anchor["start"] - 100) : anchor["start"]]
+            item["following_text"] = prose[anchor["end"] : anchor["end"] + 100]
+        packet["passage_notes"] = passage_notes
+        versions.append(source.id)
+    if protected := frozen.get("protected", {}).get(scene_id):
+        reference = session.get_one(
+            ArtifactVersion, previous_version_id or UUID(frozen["source_scenes"][scene_id])
+        )
+        if previous_version_id:
+            protected = _writer_locations(reference)
+        prose = reference.content["prose"]
+        entries = []
+        for i, entry in enumerate(protected):
+            lock = ProtectedWording.model_validate(entry)
+            lock.check(prose)
+            end = lock.start + len(lock.text)
+            marker = f"[[KEEP_{reference.id.hex[:12]}_{i + 1}]]"
+            while marker in prose:
+                marker += "_"
+            entries.append(
+                WriterPassage(
+                    **lock.model_dump(),
+                    marker=marker,
+                    unique_in_source=prose.find(lock.text) == prose.rfind(lock.text),
+                    preceding_text=prose[max(0, lock.start - 100) : lock.start],
+                    following_text=prose[end : end + 100],
+                ).model_dump()
+            )
+        packet["protected_wording"] = entries
+        versions.append(reference.id)
+    if facts := frozen.get("continuity_changes"):
+        packet["continuity_changes"] = facts
+        versions.extend(UUID(f["scene_version_id"]) for f in facts)
     if include_source:
         scene = session.get(ArtifactVersion, UUID(frozen["source_scenes"][scene_id]))
         if (
@@ -112,8 +181,13 @@ def rewrite_context(
             "title": scene.content["title"],
             "prose": scene.content["prose"],
         }
-        if frozen.get("source_bible_version_id"):
-            bible = session.get(ArtifactVersion, UUID(frozen["source_bible_version_id"]))
+        bible_id = frozen.get("source_bible_version_id")
+        if not bible_id and not any(
+            f["scene_number"] <= number for f in frozen.get("continuity_changes", [])
+        ):
+            bible_id = frozen.get("ancestor_bible_version_id")
+        if bible_id:
+            bible = session.get(ArtifactVersion, UUID(bible_id))
             if (
                 bible is None
                 or bible.artifact.project_id != run.project_id
@@ -121,17 +195,22 @@ def rewrite_context(
             ):
                 raise DraftError("The source story bible is unavailable.")
             canon = StoryBible.model_validate(bible.content)
-            if str(canon.source_blueprint_version_id) != run.input_state[
-                "approved_blueprint_version_id"
-            ] or not any(
+            if (
+                str(canon.source_blueprint_version_id)
+                != run.input_state["approved_blueprint_version_id"]
+            ):
+                raise DraftError("The source bible does not match the approved blueprint.")
+            scene_matches = any(
                 item.scene_id == scene_id and item.artifact_version_id == scene.id
                 for item in canon.accepted_scenes
-            ):
+            )
+            if scene_matches:
+                versions.append(bible.id)
+                packet["source_scene_events"] = [
+                    e.summary for e in canon.timeline if e.scene_id == scene_id
+                ]
+            elif frozen.get("source_bible_version_id"):
                 raise DraftError("The source bible does not match the selected draft.")
-            versions.append(bible.id)
-            packet["source_scene_events"] = [
-                e.summary for e in canon.timeline if e.scene_id == scene_id
-            ]
     return packet, tuple(versions)
 
 
@@ -166,13 +245,18 @@ def _library(session: Session, project: Project) -> DraftLibrary:
         if not state.get("approved_blueprint_version_id"):
             continue
         rewrite = state.get("producer_rewrite")
+        edited = state.get("producer_edit", {})
         drafts.append(
             DraftSummary(
                 run_id=run.id,
                 blueprint_version_id=state["approved_blueprint_version_id"],
-                source_run_id=run.parent_workflow_run_id if rewrite else None,
+                source_run_id=run.parent_workflow_run_id if rewrite or edited else None,
                 direction=RewriteRequest.model_validate(rewrite["direction"]) if rewrite else None,
                 can_rewrite=_can_rewrite(run),
+                edit=edited.get("edit"),
+                continuity_scenes=sorted(
+                    {c["scene_number"] for c in edited.get("continuity_changes", [])}
+                ),
             )
         )
     current = next(
@@ -244,9 +328,68 @@ def _read(
             run_id=run.id,
             blueprint_version_id=run.input_state["approved_blueprint_version_id"],
             scenes=scenes,
+            saved_notes=[
+                SavedPassageNote.model_validate(payload)
+                for payload in session.scalars(
+                    select(WorkflowEvent.payload)
+                    .where(
+                        WorkflowEvent.workflow_run_id == run.id,
+                        WorkflowEvent.event_type == "draft.passage.noted",
+                    )
+                    .order_by(WorkflowEvent.id)
+                )
+            ],
         ),
         completion.get("final_story_bible_version_id"),
     )
+
+
+def _selected_scene(draft: StoryDraft, anchor: PassageAnchor) -> DraftScene:
+    scene = next((s for s in draft.scenes if s.version_id == anchor.scene_version_id), None)
+    if (
+        draft.run_id != anchor.draft_id
+        or scene is None
+        or anchor.end > len(scene.prose)
+        or scene.prose[anchor.start : anchor.end] != anchor.quote
+    ):
+        raise DraftError("This passage does not match the selected draft. Select the words again.")
+    return scene
+
+
+def _pin_current(session: Session, project: Project) -> None:
+    if not project.settings.get("current_draft_run_id"):
+        project.settings = {
+            **project.settings,
+            "current_draft_run_id": str(_library(session, project).current_run_id),
+        }
+
+
+def _production_inputs(source: WorkflowRun) -> dict[str, Any]:
+    return {
+        k: v
+        for k, v in source.input_state.items()
+        if k not in {"producer_edit", "producer_rewrite"}
+    }
+
+
+def _writer_locations(version: ArtifactVersion) -> list[dict[str, Any]]:
+    invocation = version.created_by_invocation
+    locations = invocation.request_settings.get("protected_output_passages") if invocation else None
+    if not isinstance(locations, list) or not locations:
+        raise DraftError("The accepted scene is missing its protected passage locations.")
+    return locations
+
+
+def _protections(session: Session, source: WorkflowRun, draft: StoryDraft) -> dict[str, Any]:
+    state = source.input_state
+    if edit := state.get("producer_edit"):
+        return dict(edit["protected"])
+    protected = state.get("producer_rewrite", {}).get("protected", {})
+    return {
+        s.scene_id: _writer_locations(session.get_one(ArtifactVersion, s.version_id))
+        for s in draft.scenes
+        if s.scene_id in protected
+    }
 
 
 class StoryDraftStore:
@@ -264,22 +407,37 @@ class StoryDraftStore:
     def compare(self, project_id: UUID, earlier: UUID, later: UUID) -> list[SceneComparison]:
         with self._sessions() as session:
             before = {s.scene_id: s for s in _read(session, project_id, earlier)[1].scenes}
-            after = {s.scene_id: s for s in _read(session, project_id, later)[1].scenes}
+            run, manuscript, _ = _read(session, project_id, later)
+            after = {s.scene_id: s for s in manuscript.scenes}
+            state = run.input_state if run.parent_workflow_run_id == earlier else {}
+        edit = (
+            PassageEdit.model_validate(state["producer_edit"]["edit"])
+            if "producer_edit" in state
+            else None
+        )
+        spans: dict[UUID, list[Span]] = {}
+        if rewrite := state.get("producer_rewrite"):
+            for note in RewriteRequest.model_validate(rewrite["direction"]).notes:
+                if p := note.passage:
+                    spans.setdefault(p.scene_version_id, []).append((p.start, p.end))
+            for scene_id, locks in rewrite.get("protected", {}).items():
+                for lock in locks:
+                    spans.setdefault(before[scene_id].version_id, []).append(
+                        (lock["start"], lock["start"] + len(lock["text"]))
+                    )
         result = []
         for key in dict.fromkeys((*after, *before)):
             old, new = before.get(key), after.get(key)
-            old_text = old.prose.splitlines() if old else []
-            new_text = new.prose.splitlines() if new else []
-            blocks = []
-            for op, i, j, k, end in SequenceMatcher(
-                None, old_text, new_text, autojunk=False
-            ).get_opcodes():
-                if op == "equal":
-                    blocks.append(ParagraphChange(kind="kept", paragraphs=old_text[i:j]))
-                if op in ("delete", "replace"):
-                    blocks.append(ParagraphChange(kind="removed", paragraphs=old_text[i:j]))
-                if op in ("insert", "replace"):
-                    blocks.append(ParagraphChange(kind="added", paragraphs=new_text[k:end]))
+            old_text, new_text = old.prose if old else "", new.prose if new else ""
+            blocks = compare_prose(
+                old_text,
+                new_text,
+                spans=spans.get(old.version_id, []) if old else [],
+                scoped=bool(spans) or edit is not None,
+                edit=edit
+                if edit and old and edit.passage.scene_version_id == old.version_id
+                else None,
+            )
             old_title, new_title = old.title if old else None, new.title if new else None
             result.append(
                 SceneComparison(
@@ -296,8 +454,140 @@ class StoryDraftStore:
         with self._sessions.begin() as session:
             session.connection().exec_driver_sql("BEGIN IMMEDIATE")
             project = _project(session, project_id)
-            _read(session, project_id, run_id)
+            run, _, _ = _read(session, project_id, run_id)
+            if run.input_state.get("producer_edit", {}).get("continuity_changes"):
+                raise DraftError(
+                    "A story fact changed. Complete a continuity rewrite before keeping this draft."
+                )
             project.settings = {**project.settings, "current_draft_run_id": str(run_id)}
+            return run_id
+
+    def note(
+        self, project_id: UUID, source_id: UUID, note_id: UUID, note: ProducerNote
+    ) -> SavedPassageNote:
+        with self._sessions.begin() as session:
+            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            run, draft, _ = _read(session, project_id, source_id)
+            if not _can_rewrite(run) or note.passage is None:
+                raise DraftError("Select a passage in a completed workspace draft.")
+            if _selected_scene(draft, note.passage).scene_number != note.scene_number:
+                raise DraftError("The passage belongs to a different scene.")
+            saved = SavedPassageNote(id=note_id, note=note)
+            for existing in draft.saved_notes:
+                if existing.id == note_id:
+                    if existing != saved:
+                        raise DraftError(
+                            "This request already belongs to a different passage note."
+                        )
+                    return existing
+            session.add(
+                WorkflowEvent(
+                    workflow_run_id=run.id,
+                    event_type="draft.passage.noted",
+                    source="producer",
+                    payload=saved.model_dump(mode="json"),
+                )
+            )
+            return saved
+
+    def edit(self, project_id: UUID, source_id: UUID, request_id: UUID, edit: PassageEdit) -> UUID:
+        run_id = uuid5(project_id, f"producer-passage-edit:{request_id}")
+        body = edit.model_dump(mode="json")
+        with self._sessions.begin() as session:
+            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            project = _project(session, project_id)
+            existing = session.get(WorkflowRun, run_id)
+            if existing:
+                if (
+                    existing.parent_workflow_run_id != source_id
+                    or existing.input_state.get("producer_edit", {}).get("edit") != body
+                ):
+                    raise DraftError("This request already belongs to another edit.")
+                return run_id
+            source, draft, bible_id = _read(session, project_id, source_id)
+            if not _can_rewrite(source):
+                raise DraftError("Choose a completed workspace story to edit.")
+            scene = _selected_scene(draft, edit.passage)
+            protected = _protections(session, source, draft)
+            prose, locks = replace_passage(
+                scene.prose,
+                edit,
+                [ProtectedWording.model_validate(p) for p in protected.get(scene.scene_id, [])],
+            )
+            protected[scene.scene_id] = [p.model_dump() for p in locks]
+            parent = session.get_one(ArtifactVersion, scene.version_id)
+            content = SceneDraft.model_validate({**parent.content, "prose": prose}).model_dump(
+                mode="json"
+            )
+            latest = session.scalar(
+                select(func.max(ArtifactVersion.version_number)).where(
+                    ArtifactVersion.artifact_id == parent.artifact_id
+                )
+            )
+            successor = ArtifactVersion(
+                id=uuid5(run_id, "edited-scene"),
+                artifact_id=parent.artifact_id,
+                parent_version_id=parent.id,
+                version_number=(latest or 0) + 1,
+                schema_version=parent.schema_version,
+                content=content,
+                content_sha256=canonical_sha256(content),
+                change_summary="Passage wording supplied by the producer.",
+            )
+            changes = list(
+                source.input_state.get("producer_edit", {}).get("continuity_changes", [])
+            )
+            if edit.changes_fact:
+                changes.append(
+                    {
+                        "scene_number": scene.scene_number,
+                        "scene_version_id": str(successor.id),
+                        "before": edit.passage.quote,
+                        "after": edit.replacement,
+                    }
+                )
+            _pin_current(session, project)
+            now = datetime.now(UTC)
+            edited = WorkflowRun(
+                id=run_id,
+                project_id=project_id,
+                conversation_id=source.conversation_id,
+                workflow_name=source.workflow_name,
+                graph_version=source.graph_version,
+                parent_workflow_run_id=source.id,
+                status=RunStatus.SUCCEEDED,
+                current_node="passage_edit",
+                started_at=now,
+                completed_at=now,
+                budget=dict(source.budget),
+                input_state={
+                    **_production_inputs(source),
+                    "producer_edit": {
+                        "edit": body,
+                        "ancestor_bible_version_id": bible_id
+                        or source.input_state.get("producer_edit", {}).get(
+                            "ancestor_bible_version_id"
+                        ),
+                        "protected": protected,
+                        "continuity_changes": changes,
+                    },
+                },
+            )
+            session.add_all([successor, edited])
+            session.flush()
+            session.add(
+                WorkflowEvent(
+                    workflow_run_id=run_id,
+                    event_type="workflow.production.completed",
+                    source="producer",
+                    payload={
+                        "accepted_scene_version_ids": [
+                            str(successor.id if s.version_id == parent.id else s.version_id)
+                            for s in draft.scenes
+                        ]
+                    },
+                )
+            )
             return run_id
 
     def commission(
@@ -312,8 +602,10 @@ class StoryDraftStore:
             if existing:
                 if (
                     existing.parent_workflow_run_id != source_id
-                    or existing.input_state.get("producer_rewrite", {}).get("direction")
-                    != direction
+                    or RewriteRequest.model_validate(
+                        existing.input_state["producer_rewrite"]["direction"]
+                    )
+                    != request
                 ):
                     raise DraftError("This request already belongs to another rewrite.")
                 return run_id
@@ -331,16 +623,25 @@ class StoryDraftStore:
                 for note in request.notes
             ):
                 raise DraftError("Choose a scene from this draft for each scene note.")
+            for note in request.notes:
+                if (
+                    note.passage
+                    and _selected_scene(draft, note.passage).scene_number != note.scene_number
+                ):
+                    raise DraftError("The passage belongs to a different scene.")
             rewrite = {
                 "direction": direction,
                 "source_scenes": {s.scene_id: str(s.version_id) for s in draft.scenes},
                 "source_bible_version_id": bible_id,
+                "ancestor_bible_version_id": source.input_state.get("producer_edit", {}).get(
+                    "ancestor_bible_version_id"
+                ),
+                "protected": _protections(session, source, draft),
+                "continuity_changes": source.input_state.get("producer_edit", {}).get(
+                    "continuity_changes", []
+                ),
             }
-            if not project.settings.get("current_draft_run_id"):
-                project.settings = {
-                    **project.settings,
-                    "current_draft_run_id": str(_library(session, project).current_run_id),
-                }
+            _pin_current(session, project)
             session.add(
                 WorkflowRun(
                     id=run_id,
@@ -350,7 +651,7 @@ class StoryDraftStore:
                     workflow_name=SCENE_PRODUCTION_WORKFLOW_NAME,
                     graph_version=SCENE_PRODUCTION_GRAPH_VERSION,
                     status=RunStatus.PENDING,
-                    input_state={**source.input_state, "producer_rewrite": rewrite},
+                    input_state={**_production_inputs(source), "producer_rewrite": rewrite},
                     budget=dict(source.budget),
                 )
             )

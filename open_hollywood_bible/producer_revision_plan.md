@@ -40,7 +40,15 @@ Let the producer select text in the right panel and attach a note, make an exact
 
 Save a direct correction locally with human authorship and no model call. Make it readable in its own draft version. If the producer commissions a rewrite, carry protected wording forward and show changes outside the selected passage in the comparison. A change to a story fact must identify the continuity work it needs before the revised draft becomes current. The existing correction proposal and writer experiments provide cases where a small request changed a neighboring passage. [Precise human corrections, step 11](../docs/story_quality/story-quality-implementation-guide-2026-10-05.md#step-11-support-precise-human-corrections) · [Writer edit scope](../issues/006-writer-edit-scope.md)
 
-**Manual trial.** Replace one line of dialogue exactly and give a second line as a voice example. Read both in the next rewrite. Check whether the first survived verbatim, the second helped the writer find the voice, and the surrounding scene still reads well.
+**Manual trial**
+
+1. Open a completed story and choose **Read full draft**. Highlight one line of dialogue within a scene, choose **Keep my wording**, enter the replacement and choose **Save edited draft**. Use **Compare drafts** to check that only those words changed.
+2. Choose **Read** on the edited draft. Highlight a second passage, choose **Add a revision note**, describe the effect you want and choose **Save note**.
+3. Highlight a third passage, choose **Use this as an example**, enter a sample of the voice you want and choose **Save example**.
+4. Open **Request a rewrite**, check the saved directions you want to send and choose **Start rewrite**. The first three steps use no model calls.
+5. Read the new draft, then choose **Compare drafts** against the edited source. Check your first line verbatim. Look at the other two passages and at changes labeled **Outside selected passages**. Choose **Keep as current draft** if you prefer the rewrite.
+
+To try a factual correction, tick **Changes a story fact** when saving the direct edit. The reader holds that draft for a continuity check. Request a rewrite and check the later consequences before choosing the result as current. [Passage decision](../docs/adr/0071-producer-passage-direction.md)
 
 ## 5. Return to pre-production from a finished draft
 
