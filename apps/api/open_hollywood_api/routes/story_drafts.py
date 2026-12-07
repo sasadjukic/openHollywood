@@ -8,9 +8,14 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from open_hollywood_engine.secrets import SecretLeakError
 
-from open_hollywood_api.dependencies import get_workspace_store
+from open_hollywood_api.dependencies import get_blueprint_workflow_service, get_workspace_store
+from open_hollywood_api.services.blueprint_workflow import (
+    BlueprintWorkflowRunError,
+    BlueprintWorkflowService,
+)
 from open_hollywood_api.services.draft_passages import DraftError, PassageEdit
 from open_hollywood_api.services.story_drafts import (
+    BranchRequest,
     DraftLibrary,
     ProducerNote,
     RewriteRequest,
@@ -30,7 +35,7 @@ def draft_errors() -> Iterator[None]:
         yield
     except SecretLeakError as exc:
         raise HTTPException(422, "The submitted text contains credential material.") from exc
-    except DraftError as exc:
+    except (DraftError, BlueprintWorkflowRunError) as exc:
         raise HTTPException(409, str(exc)) from exc
 
 
@@ -82,3 +87,15 @@ def commission_rewrite(
 ) -> UUID:
     with draft_errors():
         return store.drafts.commission(project_id, run_id, request_id, request)
+
+
+@router.put("/{run_id}/blueprint-branches/{request_id}", operation_id="revisitDraftBlueprint")
+def revisit_draft_blueprint(
+    project_id: UUID,
+    run_id: UUID,
+    request_id: UUID,
+    request: BranchRequest,
+    service: Annotated[BlueprintWorkflowService, Depends(get_blueprint_workflow_service)],
+) -> UUID:
+    with draft_errors():
+        return service.revisit_draft(project_id, run_id, request_id, request)

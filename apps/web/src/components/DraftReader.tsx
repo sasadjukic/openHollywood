@@ -13,6 +13,7 @@ import {
   fetchDraftLibrary,
   fetchStoryDraft,
   keepStoryDraft,
+  openBlueprintBranch,
   requestStoryRewrite,
 } from "../api";
 
@@ -24,6 +25,7 @@ interface ReaderProps {
   isOpen: boolean;
   onClose: () => void;
   onSelect: (id: string) => void;
+  onReview: (id: string, blueprintId: string) => void;
 }
 
 function draftLabel(drafts: DraftSummary[], id: string) {
@@ -38,9 +40,12 @@ export function DraftReader({
   isOpen,
   onClose,
   onSelect,
+  onReview,
 }: ReaderProps) {
   const queryClient = useQueryClient();
-  const [view, setView] = useState<"read" | "rewrite" | "compare">("read");
+  const [view, setView] = useState<"read" | "rewrite" | "compare" | "branch">(
+    "read",
+  );
   const [comparisonId, setComparisonId] = useState<string>();
   const completed = runs.filter(
     (r) => r.workflow_name === "scene_production" && r.status === "succeeded",
@@ -162,6 +167,7 @@ export function DraftReader({
                 {drafts.map((d) => (
                   <option key={d.run_id} value={d.run_id}>
                     {draftLabel(drafts, d.run_id)}
+                    {d.from_revisited_blueprint ? " · Revisited blueprint" : ""}
                     {shelf.data.current_run_id === d.run_id ? " · Current" : ""}
                   </option>
                 ))}
@@ -217,9 +223,28 @@ export function DraftReader({
                 Request a rewrite
               </button>
             )}
+            {manuscript.data?.can_revisit_blueprint && (
+              <button
+                aria-pressed={view === "branch"}
+                onClick={() => {
+                  setView("branch");
+                }}
+              >
+                Revisit blueprint
+              </button>
+            )}
           </div>
+          {draft.can_rewrite &&
+            manuscript.data?.can_revisit_blueprint === false && (
+              <small className="draft-message">
+                The saved planning checkpoint is unavailable for this draft. You
+                can still read it or request a manuscript rewrite.
+              </small>
+            )}
           <div
-            hidden={view === "rewrite" && !!manuscript.data}
+            hidden={
+              (view === "rewrite" || view === "branch") && !!manuscript.data
+            }
             className="inspector-scroll draft-body"
             key={`${draft.run_id}/${view}`}
           >
@@ -234,6 +259,13 @@ export function DraftReader({
                 <p>Protected wording</p>
                 <blockquote>{draft.edit.replacement}</blockquote>
               </details>
+            )}
+            {draft.from_revisited_blueprint && draft.source_run_id && (
+              <p className="draft-direction">
+                This direction began with{" "}
+                {draftLabel(drafts, draft.source_run_id)}. Its production used
+                the blueprint you approved on that branch.
+              </p>
             )}
             {draft.source_run_id && draft.direction && (
               <details className="draft-direction">
@@ -291,18 +323,27 @@ export function DraftReader({
                 ) : (
                   <>
                     <p>
-                      {diff.data.filter((s) => s.changed).length} of{" "}
-                      {diff.data.length} scenes changed.
+                      {
+                        diff.data.filter((s) => s.changed && !s.typography_only)
+                          .length
+                      }{" "}
+                      of {diff.data.length} scenes changed.
+                      {diff.data.some((s) => s.typography_only) &&
+                        ` Typography only in ${String(diff.data.filter((s) => s.typography_only).length)}.`}
                     </p>
                     {diff.data.map((s, i) => (
                       <details
                         className="draft-change"
                         key={s.scene_id}
-                        open={s.changed}
+                        open={s.changed && !s.typography_only}
                       >
                         <summary>
                           {i + 1}. {s.after_title ?? s.before_title}
-                          {s.changed ? "" : " · Unchanged"}
+                          {s.typography_only
+                            ? " · Typography only"
+                            : s.changed
+                              ? ""
+                              : " · Unchanged"}
                         </summary>
                         {s.before_title &&
                           s.after_title &&
@@ -317,7 +358,7 @@ export function DraftReader({
                                 {b.paragraphs.join("\n")}
                               </p>
                             </details>
-                          ) : (
+                          ) : b.kind === "typography" ? null : (
                             <div
                               className={`draft-diff draft-diff--${b.kind}`}
                               key={j}
@@ -340,6 +381,28 @@ export function DraftReader({
                             </div>
                           ),
                         )}
+                        {s.blocks.some((b) => b.kind === "typography") && (
+                          <details>
+                            <summary>Typography only</summary>
+                            {s.blocks
+                              .filter((b) => b.kind === "typography")
+                              .map((b, j) => (
+                                <div key={j}>
+                                  {b.scope === "selected" && (
+                                    <small>Selected passage</small>
+                                  )}
+                                  <strong>Earlier wording</strong>
+                                  <p className="draft-prose">
+                                    {b.previous_paragraphs?.join("\n")}
+                                  </p>
+                                  <strong>Later wording</strong>
+                                  <p className="draft-prose">
+                                    {b.paragraphs.join("\n")}
+                                  </p>
+                                </div>
+                              ))}
+                          </details>
+                        )}
                       </details>
                     ))}
                   </>
@@ -358,6 +421,29 @@ export function DraftReader({
               />
             ) : null}
           </div>
+          {view === "branch" && manuscript.data?.can_revisit_blueprint && (
+            <div className="inspector-scroll draft-body">
+              <BranchForm
+                key={draft.run_id}
+                projectId={projectId}
+                draftId={draft.run_id}
+                label={draftLabel(drafts, draft.run_id)}
+                keep={manuscript.data.suggested_keep ?? ""}
+                openReviews={runs.filter(
+                  (r) =>
+                    r.workflow_name === "story_blueprint" &&
+                    r.branch_source_draft_id === draft.run_id &&
+                    ["pending", "running", "paused"].includes(r.status),
+                )}
+                onReview={async (id) => {
+                  await queryClient.invalidateQueries({
+                    queryKey: ["workspace", projectId],
+                  });
+                  onReview(id, draft.blueprint_version_id);
+                }}
+              />
+            </div>
+          )}
           {draft.can_rewrite && manuscript.data && (
             <div
               key={draft.run_id}
@@ -382,6 +468,89 @@ export function DraftReader({
         </>
       )}
     </aside>
+  );
+}
+
+function BranchForm({
+  projectId,
+  draftId,
+  label,
+  keep,
+  openReviews,
+  onReview,
+}: {
+  projectId: string;
+  draftId: string;
+  label: string;
+  keep: string;
+  openReviews: WorkspaceRun[];
+  onReview: (id: string) => Promise<void>;
+}) {
+  const [preserve, setPreserve] = useState(keep);
+  const last = useRef<{ id: string; keep: string } | null>(null);
+  const open = useMutation({
+    mutationFn: () => {
+      if (last.current?.keep !== preserve)
+        last.current = { id: crypto.randomUUID(), keep: preserve };
+      return openBlueprintBranch(projectId, draftId, last.current.id, preserve);
+    },
+    onSuccess: onReview,
+  });
+  return (
+    <form
+      className="rewrite-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!open.isPending) open.mutate();
+      }}
+    >
+      <h3>Revisit the blueprint from {label}</h3>
+      <p>
+        Open a separate working blueprint to edit or revise. Opening it uses no
+        model calls. Your current manuscript and exports stay as they are.
+      </p>
+      {openReviews.map((r, i) => (
+        <button
+          type="button"
+          className="secondary-action"
+          key={r.id}
+          onClick={() => void onReview(r.id)}
+        >
+          Resume working blueprint
+          {openReviews.length > 1 ? ` ${String(openReviews.length - i)}` : ""}
+        </button>
+      ))}
+      <p>
+        After approval, production redrafts every scene and builds a new story
+        bible. A different ending can change what earlier scenes need to
+        establish. Protected wording carries over in scenes that remain in the
+        plan.
+      </p>
+      <label>
+        What should this direction keep? (optional)
+        <textarea
+          maxLength={1000}
+          rows={2}
+          value={preserve}
+          disabled={open.isPending}
+          onChange={(e) => {
+            setPreserve(e.target.value);
+          }}
+        />
+      </label>
+      <button
+        className="primary-action"
+        disabled={open.isPending}
+        type="submit"
+      >
+        {open.isPending
+          ? "Opening…"
+          : openReviews.length
+            ? "Open another working blueprint"
+            : "Open working blueprint"}
+      </button>
+      {open.error && <p role="alert">{open.error.message}</p>}
+    </form>
   );
 }
 

@@ -117,9 +117,8 @@ def save_review_edit(
         else:
             target = edit.target
             content = target.validate_edit(parent.content, edit.value)
-            summary = (
-                f"Producer edited {target.item_id or 'world'} · {target.field.replace('_', ' ')}."
-            )
+            label = target.field.replace("_", " ")
+            summary = f"Producer edited {target.item_id or 'blueprint'} · {label}."
             payload["target"] = target.model_dump()
     except ValueError as error:
         raise BlueprintWorkflowRunError(str(error)) from error

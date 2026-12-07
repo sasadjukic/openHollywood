@@ -50,14 +50,15 @@ class PlanningField(BaseModel):
         "beats",
         "scene_plans",
         "world_summary",
+        "proposed_ending",
     ]
     item_id: str | None = Field(default=None, min_length=1, max_length=200)
     field: str = Field(min_length=1, max_length=100)
 
     @model_validator(mode="after")
     def editable_field(self) -> Self:
-        if self.section == "world_summary":
-            if self.item_id is None and self.field == "world_summary":
+        if self.section in {"world_summary", "proposed_ending"}:
+            if self.item_id is None and self.field == self.section:
                 return self
         elif (
             self.item_id
@@ -68,7 +69,7 @@ class PlanningField(BaseModel):
         raise ValueError("Choose an editable planning field.")
 
     def item(self, content: dict[str, Any]) -> dict[str, Any]:
-        if self.section == "world_summary":
+        if self.section in {"world_summary", "proposed_ending"}:
             return content
         for item in content[self.section]:
             if item["id"] == self.item_id:
@@ -76,7 +77,7 @@ class PlanningField(BaseModel):
         raise ValueError(f"{self.section}: the reviewed item {self.item_id!r} is missing.")
 
     def replace(self, content: dict[str, Any], value: Any) -> dict[str, Any]:
-        if self.section == "world_summary":
+        if self.section in {"world_summary", "proposed_ending"}:
             return {**content, self.field: value}
         changed = {**self.item(content), self.field: value}
         return {

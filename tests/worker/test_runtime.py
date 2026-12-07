@@ -43,6 +43,7 @@ from open_hollywood_api.services.production_workflow import (
     SceneProductionWorkflowRunError,
 )
 from open_hollywood_api.services.run_controls import RunControlStore
+from open_hollywood_api.services.story_drafts import rewrite_context
 from open_hollywood_api.services.workflow_commands import QueuedWorkflowCommandService
 from open_hollywood_api.services.workspace import WorkspaceStore
 from open_hollywood_api.story_intake import StoryAttachment
@@ -183,6 +184,32 @@ class RewriteGateway(ProductionFixtureGateway):
                 content["prose"] = "At first light, " + content["prose"]
             if packet["notes"]:
                 content["prose"] += "\n\nThe pigeon folded the letter into a little boat."
+            if (
+                packet.get("revisited_blueprint")
+                and payload["assignment"]["unit_number"] == 3
+                and payload["assignment"]["revision_number"] > 0
+            ):
+                content["prose"] += "\n\nThe unopened letter went back across the river."
+            return replace(response, content=json.dumps(content))
+        if (
+            packet
+            and packet.get("revisited_blueprint")
+            and request.invocation.specialist_role == "continuity_supervisor"
+            and payload["assignment"]["unit_number"] == 3
+        ):
+            response = await super().generate(request)
+            content = json.loads(response.content)
+            target = next(
+                e for e in payload["requirement_coverage_catalog"] if "unopened letter" in e["text"]
+            )
+            assert target["enforcement"] == "producer"
+            assert payload["assignment"]["unit_id"] and packet["source_scene"]["version_id"]
+            if payload["assignment"]["revision_number"] == 0:
+                content["requirement_coverage"][target["id"]].update(
+                    status="partial",
+                    coverage_assessment="The letter appears but is not returned.",
+                    recommended_resolution="Return the unopened letter in this scene.",
+                )
             return replace(response, content=json.dumps(content))
         return await super().generate(request)
 
@@ -384,6 +411,7 @@ async def test_worker_claims_browser_story_and_completes_production(
                         if ref.kind is ArtifactKind.STORY_BLUEPRINT
                     )
                     interim = WorkspaceStore(session_factory).get_artifact_version(edited_id)
+                    assert interim.content["proposed_ending"] == reviewed.content["proposed_ending"]
                     pinned = (interim.planning_sources or {})[target.artifact_key]
                     dossier = WorkspaceStore(session_factory).get_artifact_version(pinned)
                     assert dossier.content == {
@@ -512,6 +540,9 @@ async def test_worker_claims_browser_story_and_completes_production(
             if isinstance(gateway, RewriteGateway):
                 await _exercise_manuscript_rewrites(
                     session_factory, created.project_id, gateway, worker
+                )
+                await _exercise_blueprint_branch(
+                    session_factory, created.project_id, gateway, blueprint_service
                 )
             if scenario == "cast_remove":
                 calls = len(gateway.requests)
@@ -796,6 +827,166 @@ async def _exercise_manuscript_rewrites(
         await _exercise_passages(session_factory, project_id, client, gateway, worker)
 
 
+async def _exercise_blueprint_branch(
+    sessions: sessionmaker[Session],
+    project_id: UUID,
+    gateway: RewriteGateway,
+    blueprint: BlueprintWorkflowService,
+) -> None:
+    store = WorkspaceStore(sessions)
+    exports = ProjectExportStore(sessions)
+    library = store.drafts.library(project_id)
+    source_id = library.drafts[-1].run_id
+    assert source_id != library.current_run_id
+    source = store.drafts.read(project_id, source_id)
+    assert source.can_revisit_blueprint
+    old_export = exports.render(project_id, "markdown", source_id).content
+    default_export = exports.render(project_id, "markdown").content
+    path = f"/api/v1/projects/{project_id}/drafts/{source_id}/blueprint-branches/{uuid4()}"
+    app = create_app(workspace_store=store, blueprint_workflow_service=blueprint)
+    keep = "Keep the sound of the ferry bell."
+    calls = len(gateway.requests)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        assert (
+            await client.put(path.replace(str(project_id), str(uuid4())), json={})
+        ).status_code == 409
+        first, again = await asyncio.gather(
+            *(client.put(path, json={"preserve": keep}) for _ in range(2))
+        )
+        assert first.status_code == again.status_code == 200 and first.json() == again.json()
+        assert (await client.put(path, json={})).status_code == 409
+        child = UUID(first.json())
+        await _wait_for(lambda: _run_status(sessions, child) is RunStatus.PAUSED)
+        review = await blueprint.inspect(child)
+        assert review.interrupt_id and source.blueprint_version_id in {
+            a.version_id for a in review.artifacts
+        }
+        assert len(gateway.requests) == calls
+        plan = store.get_artifact_version(source.blueprint_version_id).content
+        ending = plan["scene_plans"][-1]
+        edit = await client.put(
+            f"/api/v1/workflow-runs/{child}/blueprint/planning",
+            json={
+                "interrupt_id": review.interrupt_id,
+                "parent_version_id": str(source.blueprint_version_id),
+                "target": {
+                    "section": "scene_plans",
+                    "item_id": ending["id"],
+                    "field": "required_elements",
+                },
+                "value": ["The unopened letter goes back across the river."],
+            },
+        )
+        assert edit.status_code == 200, edit.text
+        new_version = UUID(edit.json())
+        assert store.get_artifact_version(source.blueprint_version_id).content == plan
+        assert (
+            source_id
+            == next(
+                r for r in store.get_project_workspace(project_id).workflow_runs if r.id == child
+            ).branch_source_draft_id
+        )
+        assert len(gateway.requests) == calls
+        # A separate working blueprint from the same manuscript still sees the published ending.
+        sibling = await client.put(path.rsplit("/", 1)[0] + f"/{uuid4()}", json={})
+        assert sibling.status_code == 200
+        sibling_id = UUID(sibling.json())
+        await _wait_for(lambda: _run_status(sessions, sibling_id) is RunStatus.PAUSED)
+        sibling_review = await blueprint.inspect(sibling_id)
+        assert source.blueprint_version_id in {a.version_id for a in sibling_review.artifacts}
+        assert new_version not in {a.version_id for a in sibling_review.artifacts}
+        rejected = await client.put(
+            f"/api/v1/workflow-runs/{sibling_id}/blueprint/logline",
+            json={
+                "interrupt_id": str(new_version),
+                "parent_version_id": str(new_version),
+                "logline": "This approval belongs to another branch.",
+            },
+        )
+        assert rejected.status_code == 409
+        assert len(gateway.requests) == calls
+        await blueprint.resume(
+            child,
+            BlueprintHumanDecision(
+                id=uuid4(),
+                interrupt_id=str(new_version),
+                action=BlueprintDecisionAction.APPROVE,
+            ),
+        )
+    await _wait_for(
+        lambda: _production_status(sessions, child) in {RunStatus.SUCCEEDED, RunStatus.FAILED},
+        timeout_seconds=45,
+    )
+    branch_run = next(
+        r
+        for r in store.get_project_workspace(project_id).workflow_runs
+        if r.parent_workflow_run_id == child and r.workflow_name == "scene_production"
+    )
+    assert branch_run.status == "succeeded", (branch_run.failure_detail, branch_run.error_message)
+    finished = store.drafts.library(project_id)
+    candidate = finished.drafts[-1]
+    assert candidate.from_revisited_blueprint and candidate.source_run_id == source_id
+    assert candidate.blueprint_version_id == new_version
+    assert finished.current_run_id == library.current_run_id
+    draft = store.drafts.read(project_id, candidate.run_id)
+    assert draft.suggested_keep == keep and draft.can_revisit_blueprint
+    assert draft.scenes[-1].prose.endswith("back across the river.")
+    assert "“Still here,” she said." in draft.scenes[0].prose
+    assert {s.version_id for s in draft.scenes}.isdisjoint(s.version_id for s in source.scenes)
+    for req in gateway.requests[calls:]:
+        if req.invocation.specialist_role == "scene_writer":
+            payload = json.loads(req.messages[-1].content)
+            packet = payload["producer_rewrite"]
+            n = payload["assignment"]["unit_number"]
+            assert packet["revisited_blueprint"] and packet["preserve"] == keep
+            assert packet["source_scene"]["prose"] == source.scenes[n - 1].prose
+            assert {new_version, source.scenes[n - 1].version_id} <= set(
+                req.invocation.input_artifact_version_ids
+            )
+            assert "source_scene_events" not in packet
+    with sessions() as session:
+        run = session.get_one(WorkflowRun, candidate.run_id)
+        fresh, _ = rewrite_context(session, run, "new-scene", 1, include_source=True)
+        assert "source_scene" not in fresh and "protected_wording" not in fresh
+        assert fresh["preserve"] == keep
+        reordered, _ = rewrite_context(
+            session, run, source.scenes[0].scene_id, 2, include_source=True
+        )
+        assert reordered["source_scene"]["version_id"] == str(source.scenes[0].version_id)
+        completion = next(e for e in run.events if e.event_type == "workflow.production.completed")
+        bible = session.get_one(
+            ArtifactVersion, UUID(completion.payload["final_story_bible_version_id"])
+        )
+        assert bible.content["source_blueprint_version_id"] == str(new_version)
+        assert [s["artifact_version_id"] for s in bible.content["accepted_scenes"]] == [
+            str(s.version_id) for s in draft.scenes
+        ]
+    assert any(s.changed for s in store.drafts.compare(project_id, source_id, candidate.run_id))
+    assert exports.render(project_id, "markdown").content == default_export
+    store.drafts.select(project_id, candidate.run_id)
+    assert exports.render(project_id, "markdown").content != old_export
+    assert exports.render(project_id, "markdown", source_id).content == old_export
+    assert store.drafts.read(project_id, source_id) == source
+    # A subsequent ordinary rewrite uses the new blueprint and candidate's prose.
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.put(
+            f"/api/v1/projects/{project_id}/drafts/{candidate.run_id}/rewrites/{uuid4()}",
+            json={"notes": [{"scene_number": 3, "text": "Clarify the new ending."}]},
+        )
+    assert response.status_code == 200
+    later_id = UUID(response.json())
+    await _wait_for(
+        lambda: _run_status(sessions, later_id) is RunStatus.SUCCEEDED, timeout_seconds=45
+    )
+    later = store.drafts.read(project_id, later_id)
+    assert (
+        later.blueprint_version_id == new_version
+        and "back across the river." in later.scenes[-1].prose
+    )
+    assert "“Still here,” she said." in later.scenes[0].prose
+    assert store.drafts.library(project_id).current_run_id == candidate.run_id
+
+
 async def _exercise_passages(
     sessions: sessionmaker[Session],
     project_id: UUID,
@@ -974,11 +1165,13 @@ async def _edit_review(
             ("locations", "atmosphere", "A salt wind rattles the landing."),
             ("world_rules", "rationale", "Only the ferryman remembers the price."),
             ("world_summary", "world_summary", "The crossing is paid in memories."),
+            ("proposed_ending", "proposed_ending", "The courier leaves the letter at the pier."),
             ("beats", "purpose", "Make the price of passage clear."),
             ("scene_plans", "required_elements", ["The chipped brass fare token"]),
         ):
             before = workspace.get_artifact_version(UUID(current))
-            item = before.content if section == "world_summary" else before.content[section][0]
+            root = section in {"world_summary", "proposed_ending"}
+            item = before.content if root else before.content[section][0]
             patch = {
                 "interrupt_id": current,
                 "parent_version_id": current,
@@ -996,7 +1189,9 @@ async def _edit_review(
             assert (
                 workspace.get_artifact_version(before.selected_version.id).content == before.content
             )
-            if section != "world_summary":
+            if root:
+                assert after.content[field] == value
+            else:
                 assert after.content[section][0][field] == value
             for key, version in (after.planning_sources or {}).items():
                 old_version = (before.planning_sources or {})[key]

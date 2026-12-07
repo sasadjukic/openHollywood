@@ -89,6 +89,7 @@ from open_hollywood_api.services.draft_passages import (
     WriterPassage,
     restore_wording,
 )
+from open_hollywood_api.services.producer_direction import scene_checks
 from open_hollywood_api.services.production_adjudication import (
     ADJUDICATION_INSTRUCTIONS,
     adjudication_schema,
@@ -325,22 +326,28 @@ _CONTINUITY_FINDING_BASIS_REQUIREMENT = (
     "due-now forbidden requirement_id and exact violating evidence. Report no shortcut "
     "violation when absent. The application owns category, lineage and resolved excerpts."
 )
+_DEFAULT_COVERAGE_GATE = (
+    "Partial coverage is advisory craft feedback; only complete absence of an "
+    "application-designated hard requirement can block."
+)
+_DEFAULT_FIELD_GATE = (
+    "Entry-state, time-context, purpose, goal, conflict, and exit-state coverage is advisory; "
+    "qualitative adequacy belongs to the critic."
+)
 _CONTINUITY_REQUIREMENT_AUDIT_REQUIREMENT = (
     "Audit every entry in requirement_coverage_catalog exactly once by completing the "
     "schema-required property with that exact ID under requirement_coverage. Use 'met' when "
     "exact evidence performs the obligation, 'partial' when exact closest evidence performs "
     "part of it, and 'absent' only after checking the whole candidate draft. Met and partial "
     "results cite exact candidate-draft evidence references. An absent result either cites the "
-    "closest relevant passages or supplies evidence_refs=[] when none exists. Partial "
-    "coverage is advisory craft feedback; only complete absence of an application-designated "
-    "hard requirement can block. Partial and absent results "
+    "closest relevant passages or supplies evidence_refs=[] when none exists. "
+    f"{_DEFAULT_COVERAGE_GATE} Partial and absent results "
     "supply coverage_assessment and recommended_resolution; the assessment becomes the summary. "
     "Evaluate companion_requirement_ids together before deciding. A Scene Plan goal with "
     "satisfaction_mode='pursue' is positive when the character meaningfully pursues or attempts "
     "it; achievement is required only by an outcome, turning point, exit state, or other entry "
     "whose own satisfaction_mode requires that result. "
-    "Entry-state, time-context, purpose, goal, conflict, and exit-state coverage is advisory; "
-    "qualitative adequacy belongs to the critic. "
+    f"{_DEFAULT_FIELD_GATE} "
     "The application derives each finding ID, category, lineage, and blocking state."
 )
 _CONTINUITY_WORLD_RULE_REQUIREMENT = (
@@ -1195,29 +1202,62 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 inputs = _load_inputs(session, resolved_input_references)
             run_seed = _integer_input(run.input_state, "run_seed")
             input_ids = tuple(ref.version_id for ref in resolved_input_references)
+            authority_ids = frozenset(input_ids)
             direction = None
-            if "producer_rewrite" in run.input_state and operation in {
-                _Operation.WRITE,
-                _Operation.CRITIQUE,
-            }:
+            direction_source = run.input_state.get("producer_rewrite") or run.input_state.get(
+                "draft_branch"
+            )
+            audit = bool(run.input_state.get("producer_review_version"))
+            review_operations = {_Operation.WRITE, _Operation.CRITIQUE, _Operation.CONTINUITY}
+            if direction_source and (
+                operation in {_Operation.WRITE, _Operation.CRITIQUE}
+                or (audit and operation is _Operation.CONTINUITY)
+            ):
                 direction, source_ids = rewrite_context(
                     session,
                     run,
                     _unit_id(task),
                     _unit_number(task),
-                    include_source=operation is _Operation.WRITE and _revision_number(task) == 0,
+                    include_source=(
+                        operation is _Operation.WRITE and (_revision_number(task) == 0 or audit)
+                    )
+                    or (
+                        audit
+                        and operation is _Operation.CONTINUITY
+                        and (
+                            bool(direction_source.get("preserve"))
+                            or "direction" in direction_source
+                        )
+                    ),
                     previous_version_id=task.previous_draft.version_id
                     if isinstance(task, SceneWritingTask) and task.previous_draft
                     else None,
                 )
                 input_ids = tuple(dict.fromkeys((*input_ids, *source_ids)))
-            elif operation is _Operation.CONTINUITY and (
-                facts := run.input_state.get("producer_rewrite", {}).get("continuity_changes")
+            elif (
+                operation is _Operation.CONTINUITY
+                and direction_source
+                and (facts := direction_source.get("continuity_changes"))
             ):
                 direction = {"continuity_changes": facts}
                 input_ids = tuple(
                     dict.fromkeys((*input_ids, *(UUID(f["scene_version_id"]) for f in facts)))
                 )
+            checks = {}
+            if audit and operation in review_operations:
+                frozen = run.input_state.get("producer_plan_directions", {})
+                fields = frozen.get("by_scene", {}).get(_unit_id(task), {})
+                checks = scene_checks(fields, direction or {})
+                if fields:
+                    input_ids = tuple(
+                        dict.fromkeys(
+                            (
+                                *input_ids,
+                                UUID(frozen["basis_version_id"]),
+                                UUID(frozen["approved_version_id"]),
+                            )
+                        )
+                    )
             fingerprint = canonical_sha256(
                 {
                     "workflow_run_id": str(run.id),
@@ -1227,6 +1267,7 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                     "revision_number": _revision_number(task),
                     "input_artifact_version_ids": [str(version_id) for version_id in input_ids],
                     **({"producer_rewrite": canonical_sha256(direction)} if direction else {}),
+                    **({"producer_checks_v1": canonical_sha256(checks)} if checks else {}),
                     "prompt_template_version": prompt_version,
                     "model_profile_configuration": configuration.to_data(),
                     "run_seed": run_seed,
@@ -1240,7 +1281,9 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                 selection=configuration.selection_for(specialist_role),
                 specialist_role=specialist_role,
                 input_version_ids=input_ids,
+                producer_reference_ids=tuple(i for i in input_ids if i not in authority_ids),
                 producer_rewrite=direction,
+                producer_checks=checks,
                 inputs=inputs,
                 constraints=dict(_mapping_input(run.input_state, "benchmark_constraints")),
                 call_budget=call_budget,
@@ -1272,6 +1315,7 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                     task=task,
                     project_id=run.project_id,
                     version_ids=execution.input_version_ids,
+                    reference_ids=frozenset(execution.producer_reference_ids),
                     base_fingerprint=fingerprint,
                     project=lambda source: _project_writer_fulfillment(execution, task, source),
                 )
@@ -1384,6 +1428,15 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                         if continuity_schema_variant is not None
                         else "canonical"
                     ),
+                    **(
+                        {
+                            "producer_reference_ids": [
+                                str(i) for i in execution.producer_reference_ids
+                            ]
+                        }
+                        if execution.producer_reference_ids
+                        else {}
+                    ),
                     "prompt_template_version": execution.prompt_template_version,
                     "run_seed": execution.seed,
                     "schema_enforced": (
@@ -1468,9 +1521,16 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                         task.previous_draft.version_id
                         if task.previous_draft
                         else UUID(execution.producer_rewrite["source_scene"]["version_id"])
+                        if "source_scene" in execution.producer_rewrite
+                        else None
                     )
                     if isinstance(task, SceneWritingTask) and execution.producer_rewrite
                     else None,
+                    use_latest_parent=not (
+                        isinstance(task, SceneWritingTask)
+                        and execution.producer_rewrite
+                        and execution.producer_rewrite.get("revisited_blueprint")
+                    ),
                 )
             ]
             if operation is _Operation.STORY_BIBLE_UPDATE:
@@ -1875,6 +1935,8 @@ class _Execution:
     prompt_template_version: str = SCENE_PRODUCTION_PROMPT_TEMPLATE_VERSION
     writer_fulfillment_handoff: dict[str, Any] | None = None
     producer_rewrite: dict[str, Any] | None = None
+    producer_checks: dict[str, str] | None = None
+    producer_reference_ids: tuple[UUID, ...] = ()
 
 
 def _project_writer_fulfillment(
@@ -3067,9 +3129,39 @@ def _messages(
                     revision=execution.revision_number,
                     critic=False,
                 )
+    if execution.producer_checks:
+        if operation is not _Operation.CONTINUITY:
+            payload["producer_checks"] = execution.producer_checks
+        system += (
+            " Explicit producer direction takes priority over inherited planning language. "
+            "Check the event itself, its complete set of participants, their individual roles, "
+            "and any requested placement. Achieving the outcome alone does not fulfill the event. "
+            "For whole-story and keep instructions compare the source scene and its role in the "
+            "story. Do not repeat events from other scenes. Explain scope in the assessment. "
+            "A keep request preserves the event's original placement unless the producer moved it."
+        )
+        if operation is _Operation.CONTINUITY:
+            system = system.replace(
+                _DEFAULT_COVERAGE_GATE,
+                "Partial or absent coverage blocks when enforcement is producer. For other "
+                "entries only complete absence of a hard requirement can block.",
+            ).replace(_DEFAULT_FIELD_GATE, "Use each entry's enforcement for field coverage.")
+            system += (
+                " Entries with enforcement='producer' override the general field defaults. Mark "
+                "met only with exact candidate evidence for all requested parts. A scene-scoped "
+                "request cannot be dismissed as inapplicable. Only for whole_story or source_keep "
+                "outside this scene, cite evidence of the scene's scope and explain why."
+            )
     if execution.producer_rewrite is not None:
         payload["producer_rewrite"] = execution.producer_rewrite
-        if operation is _Operation.WRITE:
+        if operation is _Operation.WRITE and execution.producer_rewrite.get("revisited_blueprint"):
+            system += (
+                " This is a full redraft under a revisited blueprint. Follow the newly approved "
+                "blueprint, current scene plan and this production's story bible. The source prose "
+                "is a reading reference. Change prior events as needed for the new direction. "
+                "Write fresh prose for new scenes. Honor the producer's keep instruction."
+            )
+        elif operation is _Operation.WRITE:
             system += (
                 " This is a producer-commissioned rewrite under the approved blueprint. "
                 "Revise the supplied source scene to carry out the applicable notes and preserve "
@@ -5034,6 +5126,37 @@ def _continuity_requirement_catalogs(
         required.append(entry)
         if isinstance(text, str):
             required_by_text[text.strip()] = entry
+    for field, text in (execution.producer_checks or {}).items():
+        producer_entry = required_by_text.get(text.strip())
+        if producer_entry is None:
+            producer_entry = {
+                "id": f"producer_{field}",
+                "kind": "scene_plan_requirement",
+                "category": "fact",
+                "satisfaction_mode": "satisfy",
+                "text": text,
+                "source": "producer",
+                "source_fields": [],
+                "companion_requirement_ids": [],
+            }
+            required_by_text[text.strip()] = producer_entry
+            required.append(producer_entry)
+        producer_entry["enforcement"] = "producer"
+        producer_entry["producer_scope"] = (
+            "source_keep"
+            if field == "keep"
+            else "whole_story"
+            if field.startswith("story_note_")
+            else "scene"
+        )
+        producer_entry["source_fields"].append(f"producer.{field}")
+    checks = execution.producer_checks or {}
+    if event := checks.get("conflict") or checks.get("summary"):
+        for field, role in checks.items():
+            if field.startswith("event_role_"):
+                required_by_text[role.strip()]["companion_requirement_ids"] = [
+                    required_by_text[event.strip()]["id"]
+                ]
     return tuple(required), tuple(forbidden)
 
 
@@ -6435,7 +6558,9 @@ def _materialize_requirement_coverage(
             for key, value in raw.items()
             if key not in {"status", "evidence_refs", "evidence_search_result"}
         }
-        is_advisory = status == "partial" or enforcement == "advisory"
+        is_advisory = enforcement == "advisory" or (
+            status == "partial" and enforcement != "producer"
+        )
         finding_id = (
             f"advisory_{status}_{requirement_id}" if is_advisory else f"missing_{requirement_id}"
         )
@@ -8212,6 +8337,7 @@ def _persist_output(
     output: BaseModel,
     *,
     parent_id: UUID | None = None,
+    use_latest_parent: bool = True,
 ) -> ArtifactReference:
     kind = _kind_for_output(output)
     artifact_key = _artifact_key(kind, unit_id)
@@ -8235,7 +8361,7 @@ def _persist_output(
         parent_version_id = None
     else:
         version_number = len(artifact.versions) + 1
-        parent_version_id = parent_id or artifact.versions[-1].id
+        parent_version_id = parent_id or (artifact.versions[-1].id if use_latest_parent else None)
     content = output.model_dump(mode="json")
     version = ArtifactVersion(
         artifact=artifact,

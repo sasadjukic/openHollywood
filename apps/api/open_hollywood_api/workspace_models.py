@@ -10,6 +10,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from open_hollywood_api.services.producer_direction import BlueprintWarning
 from open_hollywood_api.services.workspace import (
     ArtifactRecord,
     ArtifactVersionDetailRecord,
@@ -140,6 +141,9 @@ class WorkspaceRun(WorkspaceModel):
     current_node: str | None
     active_interrupt_id: str | None
     review_blueprint_version_id: UUID | None = None
+    review_warnings: list[BlueprintWarning] = Field(default_factory=list)
+    branch_source_draft_id: UUID | None = None
+    final_story_bible_version_id: UUID | None = None
     approved_blueprint_version_id: str | None = None
     accepted_scene_version_ids: list[str] = Field(default_factory=list)
     started_at: datetime | None

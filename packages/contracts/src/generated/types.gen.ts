@@ -332,6 +332,36 @@ export type BlueprintPlanningEdit = {
 };
 
 /**
+ * BlueprintWarning
+ */
+export type BlueprintWarning = {
+  direction: LinkedDetail;
+  /**
+   * Kind
+   */
+  kind: "opening_check" | "linked_check" | "possible_conflict";
+  /**
+   * Reason
+   */
+  reason: string;
+  /**
+   * Related
+   */
+  related: Array<LinkedDetail>;
+  /**
+   * Scene
+   */
+  scene: string;
+};
+
+/**
+ * BranchRequest
+ */
+export type BranchRequest = {
+  preserve?: NoteText | null;
+};
+
+/**
  * CatalogModel
  *
  * One dynamically discovered provider model.
@@ -502,6 +532,10 @@ export type DraftSummary = {
   direction: RewriteRequest | null;
   edit?: PassageEdit | null;
   /**
+   * From Revisited Blueprint
+   */
+  from_revisited_blueprint?: boolean;
+  /**
    * Run Id
    */
   run_id: string;
@@ -589,6 +623,26 @@ export type InspectorStatus = {
    * Writer Dispatch Authorized
    */
   writer_dispatch_authorized: false;
+};
+
+/**
+ * LinkedDetail
+ */
+export type LinkedDetail = {
+  /**
+   * Highlights
+   *
+   * Non-overlapping half-open Unicode code point ranges in the original text.
+   */
+  highlights?: Array<[number, number]>;
+  /**
+   * Label
+   */
+  label: string;
+  /**
+   * Text
+   */
+  text: string;
 };
 
 /**
@@ -728,11 +782,15 @@ export type ParagraphChange = {
   /**
    * Kind
    */
-  kind: "kept" | "removed" | "added";
+  kind: "kept" | "removed" | "added" | "typography";
   /**
    * Paragraphs
    */
   paragraphs: Array<string>;
+  /**
+   * Previous Paragraphs
+   */
+  previous_paragraphs?: Array<string> | null;
   scope?: Scope | null;
 };
 
@@ -803,7 +861,8 @@ export type PlanningField = {
     | "world_rules"
     | "beats"
     | "scene_plans"
-    | "world_summary";
+    | "world_summary"
+    | "proposed_ending";
 };
 
 export type PlanningText = string;
@@ -1533,6 +1592,10 @@ export type SceneComparison = {
    * Scene Id
    */
   scene_id: string;
+  /**
+   * Typography Only
+   */
+  typography_only?: boolean;
 };
 
 export type Scope = "selected" | "outside" | "boundary";
@@ -1586,6 +1649,10 @@ export type StoryDraft = {
    */
   blueprint_version_id: string;
   /**
+   * Can Revisit Blueprint
+   */
+  can_revisit_blueprint?: boolean;
+  /**
    * Run Id
    */
   run_id: string;
@@ -1597,6 +1664,10 @@ export type StoryDraft = {
    * Scenes
    */
   scenes: Array<DraftScene>;
+  /**
+   * Suggested Keep
+   */
+  suggested_keep?: string | null;
 };
 
 /**
@@ -1860,6 +1931,10 @@ export type WorkspaceRun = {
    */
   approved_blueprint_version_id?: string | null;
   /**
+   * Branch Source Draft Id
+   */
+  branch_source_draft_id?: string | null;
+  /**
    * Budget
    */
   budget: {
@@ -1886,6 +1961,10 @@ export type WorkspaceRun = {
    */
   failure_detail: string | null;
   /**
+   * Final Story Bible Version Id
+   */
+  final_story_bible_version_id?: string | null;
+  /**
    * Graph Version
    */
   graph_version: string;
@@ -1909,6 +1988,10 @@ export type WorkspaceRun = {
    * Review Blueprint Version Id
    */
   review_blueprint_version_id?: string | null;
+  /**
+   * Review Warnings
+   */
+  review_warnings?: Array<BlueprintWarning>;
   /**
    * Started At
    */
@@ -2443,6 +2526,48 @@ export type ReadStoryDraftResponses = {
 
 export type ReadStoryDraftResponse =
   ReadStoryDraftResponses[keyof ReadStoryDraftResponses];
+
+export type RevisitDraftBlueprintData = {
+  body: BranchRequest;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Request Id
+     */
+    request_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/blueprint-branches/{request_id}";
+};
+
+export type RevisitDraftBlueprintErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type RevisitDraftBlueprintError =
+  RevisitDraftBlueprintErrors[keyof RevisitDraftBlueprintErrors];
+
+export type RevisitDraftBlueprintResponses = {
+  /**
+   * Response Revisitdraftblueprint
+   *
+   * Successful Response
+   */
+  200: string;
+};
+
+export type RevisitDraftBlueprintResponse =
+  RevisitDraftBlueprintResponses[keyof RevisitDraftBlueprintResponses];
 
 export type CompareStoryDraftsData = {
   body?: never;

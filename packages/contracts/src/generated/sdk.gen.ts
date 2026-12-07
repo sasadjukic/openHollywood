@@ -75,6 +75,9 @@ import type {
   ReadStoryDraftData,
   ReadStoryDraftErrors,
   ReadStoryDraftResponses,
+  RevisitDraftBlueprintData,
+  RevisitDraftBlueprintErrors,
+  RevisitDraftBlueprintResponses,
   SaveBlueprintLoglineData,
   SaveBlueprintLoglineErrors,
   SaveBlueprintLoglineResponses,
@@ -376,6 +379,29 @@ export const readStoryDraft = <ThrowOnError extends boolean = false>(
     ReadStoryDraftErrors,
     ThrowOnError
   >({ url: "/api/v1/projects/{project_id}/drafts/{run_id}", ...options });
+
+/**
+ * Revisit Draft Blueprint
+ */
+export const revisitDraftBlueprint = <ThrowOnError extends boolean = false>(
+  options: Options<RevisitDraftBlueprintData, ThrowOnError>,
+): RequestResult<
+  RevisitDraftBlueprintResponses,
+  RevisitDraftBlueprintErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    RevisitDraftBlueprintResponses,
+    RevisitDraftBlueprintErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/blueprint-branches/{request_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
 
 /**
  * Compare Drafts

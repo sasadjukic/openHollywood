@@ -49,6 +49,12 @@ from open_hollywood_api.services.blueprint_review import (
     edit_event,
     planning_sources,
 )
+from open_hollywood_api.services.producer_direction import (
+    BlueprintWarning,
+    opening_warning,
+    planning_basis,
+    review_warnings,
+)
 from open_hollywood_api.services.run_controls import run_usage
 from open_hollywood_api.services.story_drafts import StoryDraftStore
 from open_hollywood_api.story_intake import STORY_REFERENCE, StoryAttachment
@@ -108,6 +114,9 @@ class WorkflowRunRecord:
     current_node: str | None
     active_interrupt_id: str | None
     review_blueprint_version_id: UUID | None
+    review_warnings: list[BlueprintWarning]
+    branch_source_draft_id: UUID | None
+    final_story_bible_version_id: UUID | None
     approved_blueprint_version_id: str | None
     accepted_scene_version_ids: tuple[str, ...]
     started_at: datetime | None
@@ -441,6 +450,7 @@ class WorkspaceStore:
             )
             if project is None:
                 raise WorkspaceProjectNotFoundError(str(project_id))
+            bases: dict[UUID, ArtifactVersion] = {}
             return ProjectWorkspaceRecord(
                 project=_project_summary(project),
                 current_draft_run_id=UUID(project.settings["current_draft_run_id"])
@@ -455,7 +465,7 @@ class WorkspaceStore:
                     )
                 ),
                 workflow_runs=tuple(
-                    _workflow_run_record(workflow_run)
+                    _workflow_run_record(session, workflow_run, bases)
                     for workflow_run in sorted(
                         project.workflow_runs,
                         key=lambda item: (item.updated_at, str(item.id)),
@@ -589,11 +599,46 @@ def _conversation_record(conversation: Conversation) -> ConversationRecord:
     )
 
 
-def _workflow_run_record(workflow_run: WorkflowRun) -> WorkflowRunRecord:
+def _workflow_run_record(
+    session: Session, workflow_run: WorkflowRun, bases: dict[UUID, ArtifactVersion]
+) -> WorkflowRunRecord:
     review = (
         current_review(workflow_run.events)
         if workflow_run.pause_reason is RunPauseReason.HUMAN_APPROVAL
         else None
+    )
+    warnings = []
+    if (
+        review
+        and review.version_id
+        and (version := session.get(ArtifactVersion, review.version_id))
+    ):
+        branch = workflow_run.input_state.get("draft_branch", {})
+        source_key = UUID(branch["source_blueprint_version_id"]) if branch else version.id
+        if source_key not in bases:
+            bases[source_key] = planning_basis(session, version, branch)
+        base = bases[source_key]
+        warnings = review_warnings(base.content, version.content)
+        if (keep := branch.get("preserve")) and (scenes := version.content.get("scene_plans")):
+            source_id = branch.get("source_scenes", {}).get(scenes[0]["id"])
+            if (
+                source_id
+                and (source := session.get(ArtifactVersion, UUID(source_id)))
+                and source.artifact.project_id == workflow_run.project_id
+                and (
+                    warning := opening_warning(
+                        version.content, keep, source.content.get("prose", "")
+                    )
+                )
+            ):
+                warnings.insert(0, warning)
+    manifest = next(
+        (
+            e.payload
+            for e in reversed(workflow_run.events)
+            if e.event_type == "workflow.production.completed"
+        ),
+        {},
     )
     return WorkflowRunRecord(
         id=workflow_run.id,
@@ -607,17 +652,17 @@ def _workflow_run_record(workflow_run: WorkflowRun) -> WorkflowRunRecord:
         current_node=workflow_run.current_node,
         active_interrupt_id=review.interrupt_id if review else None,
         review_blueprint_version_id=review.version_id if review else None,
+        review_warnings=warnings,
+        branch_source_draft_id=UUID(branch["source_run_id"])
+        if (branch := workflow_run.input_state.get("draft_branch"))
+        else None,
         approved_blueprint_version_id=workflow_run.input_state.get("approved_blueprint_version_id")
         if workflow_run.workflow_name == SCENE_PRODUCTION_WORKFLOW_NAME
         else None,
-        accepted_scene_version_ids=next(
-            (
-                tuple(event.payload.get("accepted_scene_version_ids", ()))
-                for event in reversed(workflow_run.events)
-                if event.event_type == "workflow.production.completed"
-            ),
-            (),
-        ),
+        accepted_scene_version_ids=tuple(manifest.get("accepted_scene_version_ids", ())),
+        final_story_bible_version_id=UUID(bible)
+        if (bible := manifest.get("final_story_bible_version_id"))
+        else None,
         started_at=_as_utc(workflow_run.started_at),
         completed_at=_as_utc(workflow_run.completed_at),
         updated_at=_as_utc(workflow_run.updated_at),

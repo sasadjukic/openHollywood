@@ -160,7 +160,13 @@ def _coverage(*, status: str = "absent", refs: object = ()) -> dict[str, Any]:
 @pytest.mark.parametrize("recheck", [False, True])
 @pytest.mark.parametrize(
     "status,enforcement,blocking",
-    [("absent", "advisory", False), ("absent", "blocking", True), ("partial", "blocking", False)],
+    [
+        ("absent", "advisory", False),
+        ("absent", "blocking", True),
+        ("partial", "blocking", False),
+        ("absent", "producer", True),
+        ("partial", "producer", True),
+    ],
 )
 def test_gap_summary_comes_from_assessment_without_changing_gate(
     recheck: bool, status: str, enforcement: str, blocking: bool

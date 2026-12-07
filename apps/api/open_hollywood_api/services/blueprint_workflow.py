@@ -81,6 +81,7 @@ from open_hollywood_api.services.run_controls import (
     finish_active_interval,
     start_active_interval,
 )
+from open_hollywood_api.services.story_drafts import BranchRequest, freeze_branch_source
 from open_hollywood_api.services.workflow_cancellation import run_with_invocation_cleanup
 from open_hollywood_api.services.workflow_recovery import reconcile_interrupted_invocations
 
@@ -394,12 +395,38 @@ class BlueprintWorkflowService:
     def queue_blueprint_continuation(
         self, project_id: UUID, version_id: UUID, request_id: UUID
     ) -> UUID:
-        """Atomically queue one child at the selected review, preserving all prior attempts."""
-        child_id = uuid5(project_id, f"blueprint-continuation:{request_id}")
+        return self._queue_saved_review(project_id, request_id, version_id=version_id)
+
+    def revisit_draft(
+        self, project_id: UUID, draft_id: UUID, request_id: UUID, request: BranchRequest
+    ) -> UUID:
+        return self._queue_saved_review(project_id, request_id, draft_id=draft_id, request=request)
+
+    def _queue_saved_review(
+        self,
+        project_id: UUID,
+        request_id: UUID,
+        *,
+        version_id: UUID | None = None,
+        draft_id: UUID | None = None,
+        request: BranchRequest | None = None,
+    ) -> UUID:
+        kind = "draft-blueprint-branch" if draft_id else "blueprint-continuation"
+        child_id = uuid5(project_id, f"{kind}:{request_id}")
         with self._session_factory.begin() as session:
             session.connection().exec_driver_sql("BEGIN IMMEDIATE")
             existing = session.get(WorkflowRun, child_id)
             if existing is not None:
+                if draft_id and request:
+                    frozen = existing.input_state.get("draft_branch", {})
+                    if (
+                        frozen.get("source_run_id") == str(draft_id)
+                        and frozen.get("preserve") == request.preserve
+                    ):
+                        return child_id
+                    raise BlueprintWorkflowRunError(
+                        "This request already opened a different blueprint branch."
+                    )
                 if any(
                     e.event_type == CONTINUATION_EVENT
                     and e.payload["blueprint_version_id"] == str(version_id)
@@ -409,7 +436,11 @@ class BlueprintWorkflowService:
                 raise BlueprintWorkflowRunError(
                     "This request was used for another blueprint version."
                 )
-            version = session.get(ArtifactVersion, version_id)
+            branch = None
+            if draft_id and request:
+                branch = freeze_branch_source(session, project_id, draft_id, request)
+                version_id = UUID(branch["source_blueprint_version_id"])
+            version = session.get(ArtifactVersion, version_id) if version_id else None
             review = (
                 saved_blueprint_review(session, version)
                 if version and version.artifact.project_id == project_id
@@ -420,6 +451,18 @@ class BlueprintWorkflowService:
                     "The exact inputs for this blueprint review are unavailable."
                 )
             parent = review.run
+            inputs = {
+                k: v
+                for k, v in parent.input_state.items()
+                if k
+                not in (
+                    _QUEUED_RETRY_COMMAND_ID,
+                    _QUEUED_RETRY_TARGET_NODE,
+                    _QUEUED_RETRY_SEED_ARTIFACTS,
+                )
+            }
+            if branch:
+                inputs["draft_branch"] = branch
             session.add(
                 WorkflowRun(
                     id=child_id,
@@ -431,16 +474,7 @@ class BlueprintWorkflowService:
                     graph_version=parent.graph_version,
                     status=RunStatus.PENDING,
                     budget=dict(parent.budget),
-                    input_state={
-                        k: v
-                        for k, v in parent.input_state.items()
-                        if k
-                        not in (
-                            _QUEUED_RETRY_COMMAND_ID,
-                            _QUEUED_RETRY_TARGET_NODE,
-                            _QUEUED_RETRY_SEED_ARTIFACTS,
-                        )
-                    },
+                    input_state=inputs,
                 )
             )
             session.flush()

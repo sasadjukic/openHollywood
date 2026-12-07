@@ -36,6 +36,7 @@ import {
   submitDecision,
 } from "./api";
 import { ArtifactInspector } from "./components/ArtifactInspector";
+import { BlueprintWarnings } from "./components/BlueprintWarnings";
 import { DraftReader } from "./components/DraftReader";
 import { ModelSettings } from "./components/ModelSettings";
 import { Timeline } from "./components/Timeline";
@@ -195,6 +196,16 @@ export function App() {
     workspace?.workflow_runs.find((run) => run.id === requestedRunId) ??
     workspace?.workflow_runs[0];
   const activeRunId = activeRun?.id ?? null;
+  const branchSource = activeRun?.branch_source_draft_id;
+  const branchProduction = branchSource
+    ? activeRun.workflow_name === "scene_production"
+      ? activeRun
+      : workspace?.workflow_runs.find(
+          (r) =>
+            r.workflow_name === "scene_production" &&
+            r.parent_workflow_run_id === activeRun.id,
+        )
+    : undefined;
   const hasReadableDraft = workspace?.workflow_runs.some(
     (run) =>
       run.workflow_name === "scene_production" &&
@@ -205,9 +216,13 @@ export function App() {
   const exportRunId =
     !requestedRunId && workspace?.current_draft_run_id
       ? workspace.current_draft_run_id
-      : activeRun?.accepted_scene_version_ids?.length
-        ? activeRun.id
-        : undefined;
+      : branchSource
+        ? branchProduction?.accepted_scene_version_ids?.length
+          ? branchProduction.id
+          : branchSource
+        : activeRun?.accepted_scene_version_ids?.length
+          ? activeRun.id
+          : undefined;
   const exportsQuery = useQuery({
     enabled:
       !readOnlyWorkspace &&
@@ -265,12 +280,18 @@ export function App() {
       ? artifactVersionIdsFromEvents(eventsQuery.data.events)
       : new Set<string>();
   const reviewVersionId = activeRun?.review_blueprint_version_id;
+  const savedPlanId =
+    !readOnlyWorkspace &&
+    workspace?.workflow_runs.some((r) => r.branch_source_draft_id)
+      ? activeRun?.approved_blueprint_version_id
+      : null;
+  const planId = reviewVersionId ?? savedPlanId;
   const reviewToken = activeRun?.active_interrupt_id;
   const instruction = note.interruptId === reviewToken ? note.text : "";
   const reviewArtifact = workspace?.artifacts.find(
     (artifact) =>
       artifact.artifact_type === "story_blueprint" &&
-      artifact.versions.some((v) => v.id === reviewVersionId),
+      artifact.versions.some((v) => v.id === planId),
   );
   const reviewVersion = reviewArtifact?.versions.find(
     (v) => v.id === reviewVersionId,
@@ -281,16 +302,34 @@ export function App() {
     !!reviewToken &&
     !!reviewVersionId;
   const reviewDetailQuery = useQuery({
-    queryKey: ["artifact-version", reviewVersionId],
-    enabled: openReview,
+    queryKey: ["artifact-version", planId],
+    enabled: openReview || !!savedPlanId,
     queryFn: () => {
-      if (!reviewVersionId) throw new Error("Select a blueprint review.");
-      return fetchArtifactVersion(reviewVersionId);
+      if (!planId) throw new Error("Select a blueprint.");
+      return fetchArtifactVersion(planId);
     },
   });
-  const reviewDetail = openReview ? reviewDetailQuery.data : undefined;
+  const reviewDetail =
+    openReview || savedPlanId ? reviewDetailQuery.data : undefined;
   const acceptedSceneIds = new Set(activeRun?.accepted_scene_version_ids);
   const artifacts = (workspace?.artifacts ?? []).filter((artifact) => {
+    if (
+      savedPlanId &&
+      artifact.artifact_type === "story_bible" &&
+      acceptedSceneIds.size
+    )
+      return artifact.versions.some(
+        (v) => v.id === activeRun?.final_story_bible_version_id,
+      );
+    if (
+      savedPlanId &&
+      reviewDetail &&
+      ((artifact.artifact_type === "scene_plan" &&
+        Array.isArray(reviewDetail.content.scene_plans)) ||
+        (artifact.artifact_type === "beat" &&
+          Array.isArray(reviewDetail.content.beats)))
+    )
+      return false;
     if (
       reviewDetail?.planning_sources &&
       Object.keys(reviewDetail.planning_sources).length &&
@@ -345,6 +384,9 @@ export function App() {
     (selectedArtifactId === reviewArtifact?.id ? reviewVersion : undefined) ??
     selectedArtifact?.versions.find(
       (version) => version.id === activeRun?.approved_blueprint_version_id,
+    ) ??
+    selectedArtifact?.versions.find(
+      (version) => version.id === activeRun?.final_story_bible_version_id,
     ) ??
     selectedArtifact?.versions.find((version) =>
       acceptedSceneIds.has(version.id),
@@ -472,7 +514,7 @@ export function App() {
     },
     onSuccess: async (_result, { action }) => {
       if (action === "approve") {
-        setRequestedRunId(null);
+        setRequestedRunId(branchSource ? activeRunId : null);
         setRequestedArtifactId(null);
         setRequestedVersionId(null);
       } else if (action === "revise") {
@@ -681,6 +723,15 @@ export function App() {
     setReader(null);
     setRequestedArtifactId(id);
     setRequestedVersionId(null);
+    setInspectorOpen(true);
+    setNavigationOpen(false);
+  }
+
+  function readBranchDraft(runId: string) {
+    if (!selectedProjectId) return;
+    setRequestedRunId(runId);
+    setRequestedVersionId(null);
+    setReader({ projectId: selectedProjectId, runId });
     setInspectorOpen(true);
     setNavigationOpen(false);
   }
@@ -943,122 +994,174 @@ export function App() {
           )}
           {workspace && (
             <>
-              <header className="story-header">
-                <div>
-                  <p className="story-kicker">
-                    {humanize(workspace.project.story_format)}
-                  </p>
-                  <h1>{workspace.project.name}</h1>
-                  {workspace.request_summary && (
-                    <p>{workspace.request_summary}</p>
-                  )}
-                </div>
-                <div className="story-actions">
-                  {!readOnlyWorkspace && (
-                    <div className="manuscript-actions">
+              <div className="story-context">
+                <header className="story-header">
+                  <div>
+                    <p className="story-kicker">
+                      {humanize(workspace.project.story_format)}
+                    </p>
+                    <h1>{workspace.project.name}</h1>
+                    {workspace.request_summary && (
+                      <p>{workspace.request_summary}</p>
+                    )}
+                  </div>
+                  <div className="story-actions">
+                    {!readOnlyWorkspace && (
+                      <div className="manuscript-actions">
+                        <button
+                          type="button"
+                          className="secondary-action read-draft-button"
+                          disabled={!hasReadableDraft}
+                          onClick={() => {
+                            setReader({
+                              projectId: workspace.project.id,
+                              runId: exportRunId,
+                            });
+                            setInspectorOpen(true);
+                            setNavigationOpen(false);
+                          }}
+                        >
+                          Read full draft
+                        </button>
+                        <ExportControls
+                          workflowRunId={exportRunId}
+                          availableFormats={
+                            exportsQuery.data?.available_formats ?? []
+                          }
+                          isLoading={exportsQuery.isPending}
+                          projectId={workspace.project.id}
+                          unavailableReason={
+                            exportsQuery.data?.unavailable_reason ?? null
+                          }
+                        />
+                      </div>
+                    )}
+                    <div className="run-summary">
+                      {workspace.workflow_runs.length > 1 && activeRun && (
+                        <RunAttemptSelector
+                          activeRunId={activeRun.id}
+                          onChange={(runId) => {
+                            setReader(null);
+                            setRequestedVersionId(null);
+                            setRequestedRunId(runId);
+                          }}
+                          runs={workspace.workflow_runs}
+                        />
+                      )}
+                      <span
+                        className={`run-status run-status--${activeRun?.status ?? "idle"}`}
+                      >
+                        {humanize(activeRun?.status ?? "idle")}
+                      </span>
+                      <small>
+                        {activeRun
+                          ? activeRun.current_node
+                            ? `${workflowPhase(activeRun)} at ${humanize(activeRun.current_node)}`
+                            : workflowPhase(activeRun)
+                          : "Workspace ready"}
+                      </small>
+                    </div>
+                  </div>
+                </header>
+
+                {!readOnlyWorkspace && activeRun && (
+                  <RunControls
+                    error={
+                      runControlMutation.variables?.workflowRunId ===
+                        activeRun.id &&
+                      runControlMutation.error instanceof Error
+                        ? runControlMutation.error.message
+                        : activeRun.status === "failed"
+                          ? (activeRun.failure_detail ??
+                            activeRun.error_message)
+                          : null
+                    }
+                    isPending={
+                      runControlMutation.isPending &&
+                      runControlMutation.variables.workflowRunId ===
+                        activeRun.id
+                    }
+                    onCommand={(action, targetNode, budget) => {
+                      if (!selectedProjectId) {
+                        return;
+                      }
+                      runControlMutation.mutate({
+                        action,
+                        budget,
+                        projectId: selectedProjectId,
+                        targetNode,
+                        workflowRunId: activeRun.id,
+                      });
+                    }}
+                    onRetryNodeChange={setRetryNode}
+                    retryNode={
+                      activeRun.retryable_nodes.includes(retryNode)
+                        ? retryNode
+                        : (activeRun.retryable_nodes[0] ?? "")
+                    }
+                    run={activeRun}
+                  />
+                )}
+
+                {branchSource && !readOnlyWorkspace && (
+                  <section
+                    className="branch-summary"
+                    aria-label="Revisited blueprint"
+                  >
+                    <strong>Revisited blueprint</strong>
+                    <p>
+                      {branchProduction?.status === "succeeded"
+                        ? "The new direction is ready to read and compare with its source."
+                        : activeRun.workflow_name === "story_blueprint" &&
+                            activeRun.status !== "succeeded"
+                          ? `Approval will redraft ${String(items.filter((i) => i.section === "scene_plans").length || "all")} scenes. A change in direction can affect the setup as well as the ending.`
+                          : "The approved blueprint starts a separate full production."}
+                    </p>
+                    <button
+                      className="text-button"
+                      onClick={() => {
+                        readBranchDraft(branchSource);
+                      }}
+                    >
+                      Read source draft
+                    </button>
+                    {branchProduction?.status === "succeeded" ? (
                       <button
-                        type="button"
-                        className="secondary-action read-draft-button"
-                        disabled={!hasReadableDraft}
+                        className="text-button"
                         onClick={() => {
-                          setReader({
-                            projectId: workspace.project.id,
-                            runId: exportRunId,
-                          });
-                          setInspectorOpen(true);
-                          setNavigationOpen(false);
+                          readBranchDraft(branchProduction.id);
                         }}
                       >
-                        Read full draft
+                        Read new direction
                       </button>
-                      <ExportControls
-                        workflowRunId={exportRunId}
-                        availableFormats={
-                          exportsQuery.data?.available_formats ?? []
-                        }
-                        isLoading={exportsQuery.isPending}
-                        projectId={workspace.project.id}
-                        unavailableReason={
-                          exportsQuery.data?.unavailable_reason ?? null
-                        }
-                      />
-                    </div>
-                  )}
-                  <div className="run-summary">
-                    {workspace.workflow_runs.length > 1 && activeRun && (
-                      <RunAttemptSelector
-                        activeRunId={activeRun.id}
-                        onChange={(runId) => {
-                          setReader(null);
-                          setRequestedVersionId(null);
-                          setRequestedRunId(runId);
-                        }}
-                        runs={workspace.workflow_runs}
-                      />
+                    ) : (
+                      branchProduction &&
+                      branchProduction.id !== activeRunId && (
+                        <button
+                          className="text-button"
+                          onClick={() => {
+                            setRequestedRunId(branchProduction.id);
+                          }}
+                        >
+                          View branch production
+                        </button>
+                      )
                     )}
-                    <span
-                      className={`run-status run-status--${activeRun?.status ?? "idle"}`}
-                    >
-                      {humanize(activeRun?.status ?? "idle")}
-                    </span>
-                    <small>
-                      {activeRun
-                        ? activeRun.current_node
-                          ? `${workflowPhase(activeRun)} at ${humanize(activeRun.current_node)}`
-                          : workflowPhase(activeRun)
-                        : "Workspace ready"}
-                    </small>
-                  </div>
-                </div>
-              </header>
-
-              {!readOnlyWorkspace && activeRun && (
-                <RunControls
-                  error={
-                    runControlMutation.variables?.workflowRunId ===
-                      activeRun.id && runControlMutation.error instanceof Error
-                      ? runControlMutation.error.message
-                      : activeRun.status === "failed"
-                        ? (activeRun.failure_detail ?? activeRun.error_message)
-                        : null
-                  }
-                  isPending={
-                    runControlMutation.isPending &&
-                    runControlMutation.variables.workflowRunId === activeRun.id
-                  }
-                  onCommand={(action, targetNode, budget) => {
-                    if (!selectedProjectId) {
-                      return;
-                    }
-                    runControlMutation.mutate({
-                      action,
-                      budget,
-                      projectId: selectedProjectId,
-                      targetNode,
-                      workflowRunId: activeRun.id,
-                    });
-                  }}
-                  onRetryNodeChange={setRetryNode}
-                  retryNode={
-                    activeRun.retryable_nodes.includes(retryNode)
-                      ? retryNode
-                      : (activeRun.retryable_nodes[0] ?? "")
-                  }
-                  run={activeRun}
-                />
-              )}
-
-              <section className="conversation-panel">
-                <Timeline
-                  conversations={workspace.conversations}
-                  events={eventsQuery.data?.events ?? []}
-                />
-              </section>
+                  </section>
+                )}
+                <section className="conversation-panel">
+                  <Timeline
+                    conversations={workspace.conversations}
+                    events={eventsQuery.data?.events ?? []}
+                  />
+                </section>
+              </div>
 
               {!readOnlyWorkspace &&
                 activeRun?.status === "paused" &&
                 activeRun.active_interrupt_id && (
                   <DecisionComposer
+                    warnings={activeRun.review_warnings}
                     key={`${reviewToken ?? ""}/${noteItem?.key ?? ""}`}
                     items={items}
                     fieldTarget={
@@ -1156,12 +1259,26 @@ export function App() {
 
         {reader?.projectId === selectedProjectId && workspace ? (
           <DraftReader
-            key={reader.projectId}
+            key={`${reader.projectId}/${reader.runId ?? "current"}`}
             projectId={reader.projectId}
             title={workspace.project.name}
             runId={reader.runId}
             isOpen={isInspectorOpen}
             runs={workspace.workflow_runs}
+            onReview={(runId, blueprintId) => {
+              setReader(null);
+              setRequestedRunId(runId);
+              setRequestedArtifactId(
+                workspace.artifacts.find(
+                  (a) =>
+                    a.artifact_type === "story_blueprint" &&
+                    a.versions.some((v) => v.id === blueprintId),
+                )?.id ?? null,
+              );
+              setRequestedVersionId(null);
+              setInspectorOpen(true);
+              decisionMutation.reset();
+            }}
             onClose={() => {
               setReader(null);
               setInspectorOpen(false);
@@ -1640,6 +1757,10 @@ function RunControls({
 }
 
 function workflowPhase(run: WorkspaceRun): string {
+  if (run.branch_source_draft_id)
+    return run.workflow_name === "story_blueprint"
+      ? "Revisited blueprint"
+      : "New direction";
   if (run.current_node === "passage_edit") return "Producer edit";
   return run.workflow_name === "scene_production"
     ? "Production"
@@ -1675,6 +1796,7 @@ function numericValue(
 }
 
 function DecisionComposer({
+  warnings,
   items,
   fieldTarget,
   noteInput,
@@ -1688,6 +1810,7 @@ function DecisionComposer({
   onDecision,
   onReview,
 }: {
+  warnings: WorkspaceRun["review_warnings"];
   items: ReturnType<typeof planningItems>;
   fieldTarget?: {
     item: ReturnType<typeof planningItems>[number];
@@ -1710,6 +1833,7 @@ function DecisionComposer({
   onReview: () => void;
 }) {
   const hasInstruction = instruction.trim().length > 0;
+  const [expanded, setExpanded] = useState(false);
   const [scope, setScope] = useState<"" | BlueprintCastChange["operation"]>("");
   const [character, setCharacter] = useState("");
   const cast = items.filter((item) => item.section === "characters");
@@ -1740,7 +1864,10 @@ function DecisionComposer({
       : [];
   const targeted = !!fieldTarget || !!scope;
   return (
-    <section className="decision-composer" aria-labelledby="decision-heading">
+    <section
+      className={`decision-composer${expanded ? " decision-composer--expanded" : ""}`}
+      aria-labelledby="decision-heading"
+    >
       <div className="decision-heading">
         <span className="decision-mark" aria-hidden="true">
           ◇
@@ -1753,145 +1880,167 @@ function DecisionComposer({
               : "The Story Blueprint needs your decision."}
           </h2>
         </div>
-        <button className="text-button" type="button" onClick={onReview}>
-          {reviewLabel}
-        </button>
-      </div>
-      {fieldTarget ? (
-        <div className="field-note-target">
-          <label>
-            Revise {fieldTarget.item.title}
-            <select
-              aria-label="Field to revise"
-              value={fieldTarget.field}
-              disabled={isPending}
-              onChange={(event) => {
-                fieldTarget.choose(event.target.value);
-              }}
-            >
-              <option value="">Choose a field</option>
-              {Object.keys(fieldTarget.item.content)
-                .filter((field) => field !== "id")
-                .map((field) => (
-                  <option key={field} value={field}>
-                    {humanize(field)}
-                  </option>
-                ))}
-            </select>
-          </label>
+        <div className="checkpoint-tools">
+          <button className="text-button" type="button" onClick={onReview}>
+            {reviewLabel}
+          </button>
           <button
-            className="text-button"
+            className="checkpoint-size"
             type="button"
-            disabled={isPending}
-            onClick={fieldTarget.clear}
+            aria-expanded={expanded}
+            aria-controls="checkpoint-details"
+            onClick={() => {
+              setExpanded((current) => !current);
+            }}
           >
-            Use as blueprint note
+            {expanded ? "Restore checkpoint size" : "Expand checkpoint"}
           </button>
         </div>
-      ) : cast.length > 0 ? (
-        <div className="field-note-target">
-          <label>
-            Revision scope
-            <select
-              value={scope}
-              disabled={isPending}
-              onChange={(event) => {
-                const value = event.target.value;
-                setScope(value === "add" || value === "remove" ? value : "");
-                setCharacter("");
-              }}
-            >
-              <option value="">Story plan</option>
-              <option value="add" disabled={cast.length >= 5}>
-                Add a character{cast.length >= 5 ? " (maximum five)" : ""}
-              </option>
-              <option value="remove" disabled={cast.length <= 2}>
-                Remove a character{cast.length <= 2 ? " (minimum two)" : ""}
-              </option>
-            </select>
-          </label>
-          {scope === "add" && (
+      </div>
+      <div
+        className="checkpoint-body"
+        id="checkpoint-details"
+        role="region"
+        aria-label="Checkpoint details"
+        tabIndex={0}
+      >
+        <BlueprintWarnings warnings={warnings ?? []} />
+        {fieldTarget ? (
+          <div className="field-note-target">
             <label>
-              New character’s name
-              <input
-                value={character}
-                maxLength={100}
-                disabled={isPending}
-                onChange={(event) => {
-                  setCharacter(event.target.value);
-                }}
-              />
-            </label>
-          )}
-          {scope === "remove" && (
-            <label>
-              Character to remove
+              Revise {fieldTarget.item.title}
               <select
-                value={character}
+                aria-label="Field to revise"
+                value={fieldTarget.field}
                 disabled={isPending}
                 onChange={(event) => {
-                  setCharacter(event.target.value);
+                  fieldTarget.choose(event.target.value);
                 }}
               >
-                <option value="">Choose a character</option>
-                {cast.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.title}
-                  </option>
-                ))}
+                <option value="">Choose a field</option>
+                {Object.keys(fieldTarget.item.content)
+                  .filter((field) => field !== "id")
+                  .map((field) => (
+                    <option key={field} value={field}>
+                      {humanize(field)}
+                    </option>
+                  ))}
               </select>
             </label>
-          )}
-        </div>
-      ) : null}
-      {nameTaken && (
-        <p className="decision-error">
-          A character with that name is already in the cast.
-        </p>
-      )}
-      {affected.length > 0 && (
-        <details className="revision-scope">
-          <summary>
-            Referenced in {affected.length} planning{" "}
-            {affected.length === 1 ? "item" : "items"}
-          </summary>
-          <ul>
-            {affected.map((item) => (
-              <li key={item.key}>
-                {humanize(item.kind)} · {item.title}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <p className="revision-scope" id="revision-scope">
-        {scope === "add"
-          ? "Describe the character’s role and where they should enter the story."
-          : scope === "remove"
-            ? "Describe which actions to cut or give to another character."
-            : fieldTarget
-              ? "To reveal this detail in the story, say when or how the reader should discover it."
-              : "To change a dossier field, open the artifact and choose Add a revision note."}
-      </p>
-      <label>
-        <span className="sr-only">Revision instruction</span>
-        <textarea
-          ref={noteInput}
-          aria-describedby="revision-scope"
-          value={instruction}
-          onChange={(event) => {
-            onChange(event.target.value);
-          }}
-          placeholder={
-            scope
-              ? "Give the writer your cast revision note…"
+            <button
+              className="text-button"
+              type="button"
+              disabled={isPending}
+              onClick={fieldTarget.clear}
+            >
+              Use as blueprint note
+            </button>
+          </div>
+        ) : cast.length > 0 ? (
+          <div className="field-note-target">
+            <label>
+              Revision scope
+              <select
+                value={scope}
+                disabled={isPending}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setScope(value === "add" || value === "remove" ? value : "");
+                  setCharacter("");
+                }}
+              >
+                <option value="">Story plan</option>
+                <option value="add" disabled={cast.length >= 5}>
+                  Add a character{cast.length >= 5 ? " (maximum five)" : ""}
+                </option>
+                <option value="remove" disabled={cast.length <= 2}>
+                  Remove a character{cast.length <= 2 ? " (minimum two)" : ""}
+                </option>
+              </select>
+            </label>
+            {scope === "add" && (
+              <label>
+                New character’s name
+                <input
+                  value={character}
+                  maxLength={100}
+                  disabled={isPending}
+                  onChange={(event) => {
+                    setCharacter(event.target.value);
+                  }}
+                />
+              </label>
+            )}
+            {scope === "remove" && (
+              <label>
+                Character to remove
+                <select
+                  value={character}
+                  disabled={isPending}
+                  onChange={(event) => {
+                    setCharacter(event.target.value);
+                  }}
+                >
+                  <option value="">Choose a character</option>
+                  {cast.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        ) : null}
+        {nameTaken && (
+          <p className="decision-error">
+            A character with that name is already in the cast.
+          </p>
+        )}
+        {affected.length > 0 && (
+          <details className="revision-scope">
+            <summary>
+              Referenced in {affected.length} planning{" "}
+              {affected.length === 1 ? "item" : "items"}
+            </summary>
+            <ul>
+              {affected.map((item) => (
+                <li key={item.key}>
+                  {humanize(item.kind)} · {item.title}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <p className="revision-scope" id="revision-scope">
+          {scope === "add"
+            ? "Describe the character’s role and where they should enter the story."
+            : scope === "remove"
+              ? "Describe which actions to cut or give to another character."
               : fieldTarget
-                ? "Describe the change to this field…"
-                : "Describe a change to the beats, scene plans or world summary…"
-          }
-          rows={3}
-        />
-      </label>
+                ? "To reveal this detail in the story, say when or how the reader should discover it."
+                : "To change a dossier field, open the artifact and choose Add a revision note."}
+        </p>
+        <label>
+          <span className="sr-only">Revision instruction</span>
+          <textarea
+            ref={noteInput}
+            aria-describedby="revision-scope"
+            value={instruction}
+            onChange={(event) => {
+              onChange(event.target.value);
+            }}
+            placeholder={
+              scope
+                ? "Give the writer your cast revision note…"
+                : fieldTarget
+                  ? "Describe the change to this field…"
+                  : "Describe a change to the beats, scene plans or world summary…"
+            }
+            rows={3}
+          />
+        </label>
+      </div>
       <div className="decision-actions">
         <button
           className="secondary-action"
@@ -1949,7 +2098,11 @@ function DecisionComposer({
           {isPending ? "Applying…" : "Approve blueprint"}
         </button>
       </div>
-      {error && <p className="decision-error">{error}</p>}
+      {error && (
+        <p className="decision-error" role="alert">
+          {error}
+        </p>
+      )}
     </section>
   );
 }

@@ -528,6 +528,53 @@
         "title": "BlueprintPlanningEdit",
         "type": "object"
       },
+      "BlueprintWarning": {
+        "properties": {
+          "direction": {
+            "$ref": "#/components/schemas/LinkedDetail"
+          },
+          "kind": {
+            "enum": ["opening_check", "linked_check", "possible_conflict"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "related": {
+            "items": {
+              "$ref": "#/components/schemas/LinkedDetail"
+            },
+            "title": "Related",
+            "type": "array"
+          },
+          "scene": {
+            "title": "Scene",
+            "type": "string"
+          }
+        },
+        "required": ["kind", "scene", "reason", "direction", "related"],
+        "title": "BlueprintWarning",
+        "type": "object"
+      },
+      "BranchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "preserve": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NoteText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "BranchRequest",
+        "type": "object"
+      },
       "CatalogModel": {
         "description": "One dynamically discovered provider model.",
         "properties": {
@@ -822,6 +869,11 @@
               }
             ]
           },
+          "from_revisited_blueprint": {
+            "default": false,
+            "title": "From Revisited Blueprint",
+            "type": "boolean"
+          },
           "run_id": {
             "format": "uuid",
             "title": "Run Id",
@@ -960,6 +1012,39 @@
           "writer_dispatch_authorized"
         ],
         "title": "InspectorStatus",
+        "type": "object"
+      },
+      "LinkedDetail": {
+        "properties": {
+          "highlights": {
+            "description": "Non-overlapping half-open Unicode code point ranges in the original text.",
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Highlights",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": ["label", "text"],
+        "title": "LinkedDetail",
         "type": "object"
       },
       "ModelAssessment": {
@@ -1157,7 +1242,7 @@
       "ParagraphChange": {
         "properties": {
           "kind": {
-            "enum": ["kept", "removed", "added"],
+            "enum": ["kept", "removed", "added", "typography"],
             "title": "Kind",
             "type": "string"
           },
@@ -1167,6 +1252,20 @@
             },
             "title": "Paragraphs",
             "type": "array"
+          },
+          "previous_paragraphs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Paragraphs"
           },
           "scope": {
             "anyOf": [
@@ -1269,7 +1368,8 @@
               "world_rules",
               "beats",
               "scene_plans",
-              "world_summary"
+              "world_summary",
+              "proposed_ending"
             ],
             "title": "Section",
             "type": "string"
@@ -2602,6 +2702,11 @@
           "scene_id": {
             "title": "Scene Id",
             "type": "string"
+          },
+          "typography_only": {
+            "default": false,
+            "title": "Typography Only",
+            "type": "boolean"
           }
         },
         "required": [
@@ -2671,6 +2776,11 @@
             "title": "Blueprint Version Id",
             "type": "string"
           },
+          "can_revisit_blueprint": {
+            "default": false,
+            "title": "Can Revisit Blueprint",
+            "type": "boolean"
+          },
           "run_id": {
             "format": "uuid",
             "title": "Run Id",
@@ -2689,6 +2799,17 @@
             },
             "title": "Scenes",
             "type": "array"
+          },
+          "suggested_keep": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Keep"
           }
         },
         "required": ["run_id", "blueprint_version_id", "scenes"],
@@ -3079,6 +3200,18 @@
             ],
             "title": "Approved Blueprint Version Id"
           },
+          "branch_source_draft_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch Source Draft Id"
+          },
           "budget": {
             "additionalProperties": {
               "anyOf": [
@@ -3149,6 +3282,18 @@
             ],
             "title": "Failure Detail"
           },
+          "final_story_bible_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Story Bible Version Id"
+          },
           "graph_version": {
             "title": "Graph Version",
             "type": "string"
@@ -3199,6 +3344,13 @@
               }
             ],
             "title": "Review Blueprint Version Id"
+          },
+          "review_warnings": {
+            "items": {
+              "$ref": "#/components/schemas/BlueprintWarning"
+            },
+            "title": "Review Warnings",
+            "type": "array"
           },
           "started_at": {
             "anyOf": [
@@ -3980,6 +4132,79 @@
           }
         },
         "summary": "Read Draft",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/blueprint-branches/{request_id}": {
+      "put": {
+        "operationId": "revisitDraftBlueprint",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "format": "uuid",
+                  "title": "Response Revisitdraftblueprint",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revisit Draft Blueprint",
         "tags": ["story-drafts"]
       }
     },

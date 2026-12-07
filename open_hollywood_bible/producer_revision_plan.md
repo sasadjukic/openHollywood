@@ -56,7 +56,20 @@ Add **Revisit blueprint** beside **Request a rewrite**. Open a working copy of t
 
 Start with a safe option to redraft the full story when the implications are broad. Carry the source draft and the producer's keep notes into the new assignment. Build the branch's story bible against the new blueprint and accepted scenes. Scope draft selection, approvals and exports to the branch so exploring a different ending cannot displace the original.
 
-**Manual trial.** Revisit *Innocence* from the draft that gave you the idea. Make the structural change you wanted, review the proposed scope, and approve it. Compare the two versions at the earliest scene where the new direction should be felt and again at the ending.
+**Manual trial**
+
+1. Open *Innocence*, choose **Read full draft**, and select the manuscript with the revised coin exchange. Choose **Revisit blueprint**. Optionally enter “Keep Mason’s exchange with the man when he flips the coin,” then choose **Open working blueprint**.
+2. At the familiar checkpoint, edit the final scene plan or give a structural note using **Revise**. Read the resulting plan. Only the working blueprint receives the changes.
+3. Before approving, choose **Read source draft** and check the ending you started from. Choose **Revisit blueprint** and **Resume working blueprint** to return to your saved changes.
+4. Confirm the scene count in the scope preview. **Approve blueprint** starts a full production with its own story bible. Choose **Read new direction** when it finishes, then **Compare drafts**. The comparison opens against the manuscript you selected in step 1.
+5. Read the coin exchange and the ending in both drafts. Both can be exported. Choose **Keep as current draft** only if you want to change the project default. [Blueprint branch decision](../docs/adr/0072-revisit-a-finished-drafts-blueprint.md)
+
+**Follow-up trial on Innocence**
+
+1. Choose Draft 4 if you want the exchange in its original position outside the saloon. Revisit its blueprint and enter a keep instruction that includes “before Mason enters the saloon.” A review opened from Draft 5 uses Draft 5’s opening as its source.
+2. In Scene 4, describe the confrontation between Mason, Ruth and Laramy and the outcome you want. Expand **Possible blueprint conflicts** at the checkpoint. Compare the new scene with the quoted beats, continuity requirements and **Proposed ending**. Edit any text you disagree with. For the opening, compare the source passage with Scene 1’s planned entry.
+3. Approve the working version. During production, incomplete coverage of an explicit scene direction sends the scene through the existing repair cycle. A persistent omission can stop the attempt at the revision limit. The previous manuscript remains available.
+4. Open **Read new direction** and **Compare drafts**. Read the opening and all three characters’ roles in the ending. Expand **Typography only** in a scene to see both versions of cosmetic changes. Report whether each role and the exchange’s placement read as you intended.
 
 ## 6. Carry creative direction across later rewrites
 

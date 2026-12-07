@@ -32,6 +32,20 @@ try {
     status: "approved",
     versions: [version],
   };
+  const bibles = ["source-bible", "branch-bible"].map((id, i) => ({
+    ...version,
+    id,
+    version_number: i + 1,
+  }));
+  const bible = {
+    ...artifact,
+    id: "bible",
+    artifact_key: "canonical_story_bible",
+    artifact_type: "story_bible",
+    title: "Canonical Story Bible",
+    active_version_id: "branch-bible",
+    versions: bibles,
+  };
   function scenes(candidate) {
     return ["The Fare", "The Crossing", "The Landing"].map((title, i) => ({
       title,
@@ -54,8 +68,16 @@ try {
     finished = false;
   const savedNotes = [];
   let edit;
+  let branch = false;
+  let branchFinished = false;
+  const revisionText =
+    "Keep the greeting at the landing and revise the final exchange. "
+      .repeat(8)
+      .trim();
+  let submittedRevision = null;
   const runs = () =>
     [
+      ...(branchFinished ? ["alternative"] : []),
       ...(edit ? ["edited"] : []),
       ...(direction ? ["second"] : []),
       "first",
@@ -65,7 +87,19 @@ try {
       current_node: "accept",
       status: id === "second" && !finished ? "running" : "succeeded",
       approved_blueprint_version_id: version.id,
-      parent_workflow_run_id: id === "second" ? "first" : "planning",
+      parent_workflow_run_id:
+        id === "alternative"
+          ? "new-review"
+          : id === "second"
+            ? "first"
+            : "planning",
+      branch_source_draft_id: id === "alternative" ? "edited" : null,
+      final_story_bible_version_id:
+        id === "alternative"
+          ? "branch-bible"
+          : id === "edited"
+            ? null
+            : "source-bible",
       accepted_scene_version_ids:
         id === "second" && !finished
           ? []
@@ -80,7 +114,26 @@ try {
     const url = new URL(route.request().url()).pathname;
     const last = url.split("/").at(-1);
     let json;
-    if (url.includes("/passage-notes/")) {
+    if (url.includes("/blueprint-branches/")) {
+      assert.match(url, /drafts\/edited\/blueprint-branches\//);
+      assert.deepEqual(route.request().postDataJSON(), {
+        preserve: "Keep the ferry bell.",
+      });
+      branch = true;
+      json = "new-review";
+    } else if (last === "decisions") {
+      assert.match(url, /new-review\/decisions$/);
+      const decision = route.request().postDataJSON();
+      assert.equal(decision.interrupt_id, "branch-token");
+      if (decision.action === "revise") {
+        assert.equal(decision.instruction, revisionText);
+        submittedRevision = decision.instruction;
+      } else {
+        assert.equal(decision.action, "approve");
+        branchFinished = true;
+      }
+      json = { status: "queued" };
+    } else if (url.includes("/passage-notes/")) {
       const note = route.request().postDataJSON();
       assert.equal(note.passage.draft_id, "first");
       assert.equal(note.passage.scene_version_id, "old-0");
@@ -116,11 +169,19 @@ try {
           "first",
           ...(finished ? ["second"] : []),
           ...(edit ? ["edited"] : []),
+          ...(branchFinished ? ["alternative"] : []),
         ].map((id) => ({
           run_id: id,
           blueprint_version_id: version.id,
           source_run_id:
-            id === "edited" ? "second" : id === "second" ? "first" : null,
+            id === "alternative"
+              ? "edited"
+              : id === "edited"
+                ? "second"
+                : id === "second"
+                  ? "first"
+                  : null,
+          from_revisited_blueprint: id === "alternative",
           edit: id === "edited" ? edit : null,
           continuity_scenes: id === "edited" && edit.changes_fact ? [1] : [],
           can_rewrite: true,
@@ -132,7 +193,8 @@ try {
         scene_id: s.scene_id,
         after_title: s.title,
         before_title: s.title,
-        changed: i === 1,
+        changed: i !== 0,
+        typography_only: i === 2,
         blocks:
           i === 1
             ? [
@@ -143,12 +205,21 @@ try {
                 },
                 { kind: "added", paragraphs: [s.prose], scope: "outside" },
               ]
-            : [{ kind: "kept", paragraphs: [s.prose] }],
+            : i === 2
+              ? [
+                  {
+                    kind: "typography",
+                    previous_paragraphs: ['"Home," she said.'],
+                    paragraphs: ["“Home,” she said."],
+                  },
+                ]
+              : [{ kind: "kept", paragraphs: [s.prose] }],
       }));
     } else if (url.includes("/drafts/")) {
       json = {
         run_id: last,
         blueprint_version_id: version.id,
+        can_revisit_blueprint: true,
         scenes: scenes(last !== "first").map((s, i) =>
           last === "edited" && i === 0
             ? {
@@ -171,7 +242,52 @@ try {
         workspace: {
           project,
           workflow_runs: firstDraftReady
-            ? runs()
+            ? [
+                ...(branch
+                  ? [
+                      {
+                        id: "new-review",
+                        workflow_name: "story_blueprint",
+                        current_node: "approval",
+                        branch_source_draft_id: "edited",
+                        status: branchFinished ? "succeeded" : "paused",
+                        active_interrupt_id: branchFinished
+                          ? null
+                          : "branch-token",
+                        review_blueprint_version_id: version.id,
+                        review_warnings: [
+                          {
+                            kind: "possible_conflict",
+                            scene: "Scene 3 · Crossing",
+                            reason:
+                              "The new outcome and earlier ending may disagree.",
+                            direction: {
+                              label: "Outcome",
+                              text: "At dawn, Mara departs with the letter.",
+                              highlights: [[9, 21]],
+                            },
+                            related: [
+                              ...Array.from({ length: 8 }, (_, i) => ({
+                                label: `Linked beat ${i + 1}`,
+                                text: "Check how this moment leads into the final crossing and what the courier decides to do with the letter.",
+                              })),
+                              {
+                                label: "Proposed ending",
+                                text: "Mara stays behind with the letter.",
+                                highlights: [[0, 17]],
+                              },
+                            ],
+                          },
+                        ],
+                        parent_workflow_run_id: "planning",
+                        retryable_nodes: [],
+                        usage: {},
+                        budget: {},
+                      },
+                    ]
+                  : []),
+                ...runs(),
+              ]
             : [
                 {
                   ...runs()[0],
@@ -180,7 +296,9 @@ try {
                 },
               ],
           conversations: [],
-          artifacts: [artifact],
+          request_summary:
+            "A courier on the last ferry of the night recognizes the final passenger and must choose whether to return a letter before the boat reaches the opposite shore.",
+          artifacts: branchFinished ? [artifact, bible] : [artifact],
           current_draft_run_id: firstDraftReady ? current : null,
         },
         events: { events: [] },
@@ -195,6 +313,17 @@ try {
           content: { logline: "A letter goes missing on the last crossing." },
           evaluations: [],
         },
+        ...Object.fromEntries(
+          bibles.map((v) => [
+            v.id,
+            {
+              artifact: bible,
+              selected_version: v,
+              content: {},
+              evaluations: [],
+            },
+          ]),
+        ),
         "model-profiles": { profiles: [] },
       };
       assert.ok(Object.hasOwn(reads, last), url);
@@ -317,7 +446,15 @@ try {
     .getByText("Mara slid the letter into the river.", { exact: true })
     .waitFor();
   await reader.getByRole("button", { name: "Compare drafts" }).click();
-  await reader.getByText("1 of 3 scenes changed.").waitFor();
+  await reader
+    .getByText("1 of 3 scenes changed. Typography only in 1.")
+    .waitFor();
+  const cosmetic = reader.locator("details.draft-change").nth(2);
+  assert.equal(await cosmetic.getAttribute("open"), null);
+  await cosmetic.locator(":scope > summary").click();
+  await cosmetic.getByText("Typography only", { exact: true }).click();
+  await cosmetic.getByText('"Home," she said.', { exact: true }).waitFor();
+  await cosmetic.getByText("“Home,” she said.", { exact: true }).waitFor();
   await reader.getByText("Removed", { exact: true }).waitFor();
   await reader.getByText("Added", { exact: true }).waitFor();
   assert.equal(
@@ -361,9 +498,154 @@ try {
     0,
   );
   await reader.getByText(/Request a rewrite to check continuity/).waitFor();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await reader.getByRole("button", { name: "Revisit blueprint" }).click();
+  await reader
+    .getByLabel("What should this direction keep? (optional)")
+    .fill("Keep the ferry bell.");
+  await reader.getByRole("button", { name: "Open working blueprint" }).click();
+  const review = page.getByRole("region", { name: "Revisited blueprint" });
+  await review.getByText(/Approval will redraft/).waitFor();
+  await page
+    .getByRole("complementary", { name: "Artifact inspector" })
+    .getByText("In review", { exact: true })
+    .waitFor();
+  await page.getByRole("button", { name: "Approve blueprint" }).waitFor();
+  const revise = page.getByRole("button", { name: "Revise", exact: true });
+  const approve = page.getByRole("button", { name: "Approve blueprint" });
+  async function inReach(control) {
+    // A drawer can still cover the content while its closing transition finishes.
+    const problem = await control.evaluate(async (el) => {
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition)
+          .map((a) => a.finished.catch(() => {})),
+      );
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(
+        r.x + r.width / 2,
+        r.y + r.height / 2,
+      );
+      return r.top >= 0 && r.bottom <= innerHeight + 1 && el.contains(hit)
+        ? null
+        : {
+            rect: r.toJSON(),
+            hit: hit?.className,
+            viewport: [innerWidth, innerHeight],
+          };
+    });
+    assert.equal(
+      problem,
+      null,
+      `${await control.textContent()} clipped or covered: ${JSON.stringify(problem)}`,
+    );
+  }
+  await page.setViewportSize({ width: 1366, height: 640 });
+  await inReach(revise);
+  await page.getByText(/Possible blueprint conflicts/).click();
+  const marks = page.locator(".blueprint-warnings mark");
+  assert.deepEqual(await marks.allTextContents(), [
+    "Mara departs",
+    "Mara stays behind",
+  ]);
+  assert.equal(
+    await marks.first().evaluate((el) => getComputedStyle(el).color),
+    "rgb(233, 165, 165)",
+  );
+  await inReach(approve);
+  const lastDetail = page.getByText("Mara stays behind with the letter.", {
+    exact: true,
+  });
+  const footerBeforeScroll = await approve.boundingBox();
+  await lastDetail.scrollIntoViewIfNeeded();
+  await inReach(lastDetail);
+  await inReach(revise);
+  assert.equal((await approve.boundingBox()).y, footerBeforeScroll.y);
+  const expand = page.getByRole("button", { name: "Expand checkpoint" });
+  const note = page.getByRole("textbox", { name: "Revision instruction" });
+  await note.fill(revisionText);
+  const checkpoint = page.getByRole("region", {
+    name: /Review Story Blueprint/,
+  });
+  for (const [width, height] of [
+    [1480, 766],
+    [1280, 576],
+    [390, 640],
+    [820, 375],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const closeInspector = page
+      .locator(".artifact-inspector--open")
+      .getByRole("button", { name: "Close artifact inspector" });
+    if (await closeInspector.isVisible()) await closeInspector.click();
+    await inReach(revise);
+    await inReach(approve);
+    const before = await checkpoint.boundingBox();
+    await expand.focus();
+    await expand.press("Enter");
+    assert.ok((await checkpoint.boundingBox()).height > before.height);
+    await lastDetail.scrollIntoViewIfNeeded();
+    await inReach(lastDetail);
+    await inReach(revise);
+    await note.scrollIntoViewIfNeeded();
+    assert.equal(await note.inputValue(), revisionText);
+    await page.getByRole("button", { name: "Restore checkpoint size" }).click();
+    assert.equal(await note.inputValue(), revisionText);
+  }
+  await revise.click();
+  await page.waitForFunction(
+    () => document.querySelector(".decision-composer textarea")?.value === "",
+  );
+  assert.equal(submittedRevision, revisionText);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await lastDetail.waitFor();
+  assert.ok(
+    await page.getByRole("button", { name: "Approve blueprint" }).isEnabled(),
+  );
+  await review.getByRole("button", { name: "Read source draft" }).click();
+  assert.equal(
+    await reader.getByLabel("Manuscript draft").inputValue(),
+    "edited",
+  );
+  await reader.getByRole("button", { name: "Revisit blueprint" }).click();
+  await reader
+    .getByRole("button", { name: "Resume working blueprint" })
+    .click();
+  await review.waitFor();
+  await page.getByRole("button", { name: "Approve blueprint" }).click();
+  await review.getByRole("button", { name: "Read new direction" }).click();
+  assert.equal(
+    await reader.getByLabel("Manuscript draft").inputValue(),
+    "alternative",
+  );
+  await reader.getByRole("button", { name: "Compare drafts" }).click();
+  assert.equal(
+    await reader.getByLabel("Comparison draft").inputValue(),
+    "edited",
+  );
+  assert.match(
+    await page.getByRole("link", { name: "Markdown" }).getAttribute("href"),
+    /workflow_run_id=alternative/,
+  );
+  assert.equal(current, "second");
+  const bibleButton = page.getByRole("button", {
+    name: /Canonical Story Bible/,
+  });
+  await bibleButton.click();
+  assert.equal(
+    await page.getByLabel("Artifact version").inputValue(),
+    "branch-bible",
+  );
+  await page.getByLabel("Workflow attempt").selectOption("first");
+  await bibleButton.click();
+  assert.equal(
+    await page.getByLabel("Artifact version").inputValue(),
+    "source-bible",
+  );
   assert.deepEqual(errors, []);
   console.log(
-    "Draft reading, passage selection, cancellation, saved notes and examples, exact edits, rewrite delivery, comparison and export passed.",
+    "Draft reading, passage edits, rewrite delivery, comparison, export and reopening and resuming a working blueprint passed.",
   );
 } finally {
   await browser.close();

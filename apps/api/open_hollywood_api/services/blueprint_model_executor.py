@@ -592,7 +592,13 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                                 **artifact,
                                 "content": {
                                     key: reviewed_content[key]
-                                    for key in ("logline", "world_summary", "beats", "scene_plans")
+                                    for key in (
+                                        "logline",
+                                        "proposed_ending",
+                                        "world_summary",
+                                        "beats",
+                                        "scene_plans",
+                                    )
                                 },
                             }
                             if cast_change and cast_change.operation == "remove":
@@ -1243,7 +1249,7 @@ def _materialize_output(
             story_arc=premise.story_arc,
             beats=output.beats,
             scene_plans=output.scene_plans,
-            proposed_ending=premise.proposed_ending,
+            proposed_ending=_reviewed_ending(execution.inputs, premise),
             voice_and_style_guide=premise.voice_and_style_guide,
             potential_risks=premise.potential_risks,
             unresolved_decisions=premise.unresolved_decisions,
@@ -1384,7 +1390,7 @@ def _validate_output(
             or output.thematic_thesis != premise.thematic_thesis
             or output.central_conflict != premise.central_conflict
             or output.story_arc != premise.story_arc
-            or output.proposed_ending != premise.proposed_ending
+            or output.proposed_ending != _reviewed_ending(execution.inputs, premise)
             or output.voice_and_style_guide != premise.voice_and_style_guide
         ):
             raise _SpecialistContractError("Story Blueprint changed authoritative premise fields")
@@ -1434,6 +1440,13 @@ def _integration_logline(inputs: tuple[dict[str, Any], ...], premise: Premise) -
         if item["artifact_kind"] == ArtifactKind.STORY_BLUEPRINT.value:
             return str(item["content"]["logline"])
     return premise.logline
+
+
+def _reviewed_ending(inputs: tuple[dict[str, Any], ...], premise: Premise) -> str:
+    for item in inputs:
+        if item["artifact_kind"] == ArtifactKind.STORY_BLUEPRINT.value:
+            return str(item["content"].get("proposed_ending", premise.proposed_ending))
+    return premise.proposed_ending
 
 
 def _single_input(

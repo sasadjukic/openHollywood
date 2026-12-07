@@ -188,10 +188,12 @@ textarea:focus-visible {
 
 .workspace-grid {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns:
     var(--navigation-width) var(--divider-width) minmax(0, 1fr)
     var(--divider-width) var(--inspector-width);
   height: calc(100vh - 68px);
+  height: calc(100dvh - 68px);
   overflow: hidden;
 }
 
@@ -526,6 +528,27 @@ textarea:focus-visible {
   background:
     linear-gradient(rgb(38 38 38 / 95%), rgb(38 38 38 / 95%)),
     radial-gradient(circle at 50% 10%, rgb(101 192 224 / 8%), transparent 26rem);
+}
+
+.story-context {
+  display: contents;
+}
+
+/* At a human checkpoint the story header, branch and timeline share one scroll area. */
+.story-workspace:has(> .decision-composer) > .story-context {
+  display: block;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.story-workspace:has(> .decision-composer) .conversation-panel {
+  overflow: visible;
+}
+
+.story-workspace:has(> .decision-composer--expanded) > .story-context {
+  display: none;
 }
 
 .story-intake {
@@ -1085,12 +1108,67 @@ textarea:focus-visible {
 .decision-composer {
   position: relative;
   z-index: 3;
-  padding: 18px clamp(24px, 4vw, 48px) 20px;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(82%, max(65%, 17rem));
+  overflow: auto;
+  padding: 14px clamp(24px, 4vw, 48px);
   border-top: 1px solid rgb(174 162 219 / 20%);
   background:
     linear-gradient(rgb(39 39 39 / 96%), rgb(39 39 39 / 96%)),
     radial-gradient(circle at 25% 0%, rgb(174 162 219 / 15%), transparent 24rem);
   box-shadow: 0 -18px 42px rgb(0 0 0 / 15%);
+}
+
+.decision-composer--expanded {
+  flex: 1 1 0;
+  max-height: 100%;
+}
+
+.checkpoint-body {
+  width: min(800px, 100%);
+  min-height: 0;
+  flex: 1 1 auto;
+  margin-inline: auto;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+
+.checkpoint-body:focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: -1px;
+}
+
+.checkpoint-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.checkpoint-size {
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--blue);
+  background: var(--panel-deep);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.decision-heading,
+.decision-composer > .decision-actions,
+.decision-composer > .decision-error {
+  flex: none;
+}
+
+.decision-composer > .decision-error {
+  max-height: 4em;
+  overflow: auto;
 }
 
 .decision-heading {
@@ -1132,7 +1210,7 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-.decision-composer > label {
+.checkpoint-body > label {
   display: block;
   width: min(800px, 100%);
   margin: 0 auto;
@@ -1297,6 +1375,54 @@ textarea:focus-visible {
 }
 .draft-message {
   padding: 0 20px;
+}
+.blueprint-warnings {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 8px;
+}
+.blueprint-warnings summary {
+  color: var(--pink);
+  cursor: pointer;
+  font-weight: 700;
+}
+.blueprint-warnings section + section {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+}
+.blueprint-warnings .warning-kind {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.blueprint-warnings mark {
+  color: var(--pink);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.blueprint-warnings dt {
+  font-weight: 700;
+}
+.blueprint-warnings dd {
+  margin: 0 0 0.6rem;
+}
+.branch-summary {
+  margin: 12px clamp(12px, 4%, 40px);
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.branch-summary strong {
+  color: var(--blue);
+}
+.branch-summary p {
+  margin-block: 6px;
+}
+.branch-summary button {
+  margin-inline-end: 12px;
 }
 .draft-body {
   padding: 18px clamp(14px, 4%, 36px);
@@ -2089,6 +2215,19 @@ button.planning-value {
 }
 
 @container story (max-width: 560px) {
+  .decision-heading {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+
+  .checkpoint-tools {
+    grid-column: 1 / -1;
+  }
+
+  .checkpoint-body .field-note-target :is(input, select) {
+    max-width: 100%;
+    margin-inline-start: 0;
+  }
   .story-header {
     gap: 12px;
     padding-inline: 20px;
@@ -2186,6 +2325,7 @@ button.planning-value {
   .workspace-grid {
     grid-template-columns: 1fr;
     height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
   }
 
   .panel-divider--navigation {
@@ -2297,10 +2437,6 @@ button.planning-value {
 
   .decision-heading {
     grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .decision-heading .text-button {
-    display: none;
   }
 
   .decision-heading h2 {

@@ -100,6 +100,10 @@ function SelectedArtifactInspector({
   const isReviewable =
     artifact?.artifact_type === "critique" ||
     artifact?.artifact_type === "scene_draft";
+  const blueprintInReview =
+    artifact?.artifact_type === "story_blueprint" &&
+    !!reviewedVersionId &&
+    reviewedVersionId === selectedVersionId;
   const collection = (Object.keys(planningKinds) as Collection[]).find(
     (section) => planningKinds[section] === artifact?.artifact_type,
   );
@@ -147,9 +151,9 @@ function SelectedArtifactInspector({
         <>
           <div className="artifact-toolbar">
             <span
-              className={`artifact-status artifact-status--${artifact.status}`}
+              className={`artifact-status artifact-status--${blueprintInReview ? "draft" : artifact.status}`}
             >
-              {artifact.status}
+              {blueprintInReview ? "In review" : artifact.status}
             </span>
             {projectId && isReviewable && !ReviewPanel && (
               <button
@@ -505,11 +509,15 @@ function BlueprintContent({
         );
       })}
 
-      <BlueprintSection
-        label="Proposed ending"
-        value={readString(content.proposed_ending)}
-        featured
-      />
+      {content.proposed_ending != null && (
+        <div className="blueprint-section">
+          <PlanningFieldRow
+            target={{ section: "proposed_ending", field: "proposed_ending" }}
+            value={content.proposed_ending}
+            editor={planningEditor}
+          />
+        </div>
+      )}
       <BlueprintSection
         label="Voice & style"
         value={readString(content.voice_and_style_guide)}

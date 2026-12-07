@@ -1,5 +1,6 @@
 import {
   commissionStoryRewrite,
+  revisitDraftBlueprint,
   editDraftPassage,
   savePassageNote,
   type PassageEdit,
@@ -158,6 +159,21 @@ export async function continueFromBlueprint(
     },
   });
   return requireData(result, "The blueprint review could not be opened.");
+}
+
+export async function openBlueprintBranch(
+  projectId: string,
+  draftId: string,
+  requestId: string,
+  preserve: string,
+) {
+  return requireData(
+    await revisitDraftBlueprint({
+      path: { project_id: projectId, run_id: draftId, request_id: requestId },
+      body: { preserve: preserve.trim() || null },
+    }),
+    "This draft's blueprint could not be reopened.",
+  );
 }
 
 export async function fetchArtifactProvenance(

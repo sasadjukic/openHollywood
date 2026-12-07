@@ -1212,6 +1212,29 @@ draft immediately. Notes and examples stay with the selected draft and can be
 chosen under **Request a rewrite**. Mark a direct edit that changes a story fact
 to have its consequences checked in the next rewrite.
 
+Choose **Revisit blueprint** in the full-draft reader to explore a different
+direction from the manuscript on screen. **Open working blueprint** returns to
+the familiar planning checkpoint without calling a model. You can read the
+source and resume the working blueprint before approving. Approval starts a
+full production with a new story bible. **Compare drafts** opens against the
+source manuscript. The project keeps its current draft and default export
+until you explicitly choose another.
+
+At the checkpoint, expand **Possible blueprint conflicts** to compare the
+wording of linked details. Pink underlines identify both sides when the check
+finds opposing actions or different locations. **Opening to compare** highlights
+excerpts from the keep instruction, source and planned entry. **Linked details
+to review** highlights revised wording and leaves inherited details plain for
+context. These checks can remain visible when the wording is intentional.
+On a short screen, scroll through the details while
+the decision buttons stay visible. **Expand checkpoint** uses the full middle
+panel. **Restore checkpoint size** brings the story header and timeline back
+and keeps the note you are writing. You can edit the proposed ending as well as the
+beats and scene plans. In production, a partial or missed producer requirement
+sends the scene back for repair within the existing budget. In **Compare
+drafts**, quotation style and nonbreaking spaces are grouped under
+**Typography only**, where both versions remain available.
+
 When a FastAPI route or response model changes, regenerate the shared SDK:
 
 ```powershell

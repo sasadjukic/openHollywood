@@ -22,7 +22,13 @@ from open_hollywood_api.persistence.models import (
     WorkflowEvent,
     WorkflowRun,
 )
-from open_hollywood_api.services.draft_comparison import ParagraphChange, Span, compare_prose
+from open_hollywood_api.services.blueprint_continuation import saved_blueprint_review
+from open_hollywood_api.services.draft_comparison import (
+    ParagraphChange,
+    Span,
+    compare_prose,
+    typography_key,
+)
 from open_hollywood_api.services.draft_passages import (
     DraftError,
     PassageAnchor,
@@ -32,6 +38,7 @@ from open_hollywood_api.services.draft_passages import (
     replace_passage,
 )
 from open_hollywood_api.services.exports import ExportNotReadyError, accepted_scene_ids
+from open_hollywood_api.services.producer_direction import frozen_plan
 
 type NoteText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
@@ -65,12 +72,18 @@ class RewriteRequest(BaseModel):
     preserve: NoteText | None = None
 
 
+class BranchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    preserve: NoteText | None = None
+
+
 class DraftSummary(BaseModel):
     run_id: UUID
     blueprint_version_id: UUID
     source_run_id: UUID | None
     direction: RewriteRequest | None
     can_rewrite: bool
+    from_revisited_blueprint: bool = False
     edit: PassageEdit | None = None
     continuity_scenes: list[int] = Field(default_factory=list)
 
@@ -93,6 +106,8 @@ class StoryDraft(BaseModel):
     blueprint_version_id: UUID
     scenes: list[DraftScene]
     saved_notes: list[SavedPassageNote] = Field(default_factory=list)
+    can_revisit_blueprint: bool = False
+    suggested_keep: str | None = None
 
 
 class SceneComparison(BaseModel):
@@ -100,6 +115,7 @@ class SceneComparison(BaseModel):
     before_title: str | None
     after_title: str | None
     changed: bool
+    typography_only: bool = False
     blocks: list[ParagraphChange]
 
 
@@ -112,20 +128,33 @@ def rewrite_context(
     include_source: bool,
     previous_version_id: UUID | None = None,
 ) -> tuple[dict[str, Any], tuple[UUID, ...]]:
-    frozen = run.input_state["producer_rewrite"]
-    request = RewriteRequest.model_validate(frozen["direction"])
+    branch = run.input_state.get("draft_branch")
+    frozen = branch or run.input_state["producer_rewrite"]
+    notes = () if branch else RewriteRequest.model_validate(frozen["direction"]).notes
     packet: dict[str, Any] = {
-        "source_run_id": str(run.parent_workflow_run_id),
+        "source_run_id": branch["source_run_id"] if branch else str(run.parent_workflow_run_id),
         "notes": [
             note.text
-            for note in request.notes
+            for note in notes
             if note.scene_number in (None, number) and note.passage is None
         ],
-        "preserve": request.preserve,
+        "preserve": frozen.get("preserve") if branch else frozen["direction"].get("preserve"),
     }
     versions: list[UUID] = []
+    if branch:
+        packet["revisited_blueprint"] = True
+        packet["source_blueprint_version_id"] = branch["source_blueprint_version_id"]
+        versions.append(UUID(branch["source_blueprint_version_id"]))
+        if scene_id not in branch["source_scenes"]:
+            # A new scene gets its own assignment. Never substitute a different scene by number.
+            include_source = False
+    if run.input_state.get("producer_review_version"):
+        packet["scene_notes"] = [
+            note.text for note in notes if note.scene_number == number and note.passage is None
+        ]
+        packet["whole_story_notes"] = [note.text for note in notes if note.scene_number is None]
     passage_notes = [
-        n.model_dump(mode="json") for n in request.notes if n.passage and n.scene_number == number
+        n.model_dump(mode="json") for n in notes if n.passage and n.scene_number == number
     ]
     if passage_notes:
         source = session.get_one(ArtifactVersion, UUID(frozen["source_scenes"][scene_id]))
@@ -172,7 +201,7 @@ def rewrite_context(
             or scene.artifact.project_id != run.project_id
             or scene.artifact.artifact_type != ArtifactKind.SCENE_DRAFT
             or scene.content.get("scene_id") != scene_id
-            or scene.content.get("scene_number") != number
+            or (not branch and scene.content.get("scene_number") != number)
         ):
             raise DraftError("The source scene for this rewrite is unavailable.")
         versions.append(scene.id)
@@ -250,7 +279,14 @@ def _library(session: Session, project: Project) -> DraftLibrary:
             DraftSummary(
                 run_id=run.id,
                 blueprint_version_id=state["approved_blueprint_version_id"],
-                source_run_id=run.parent_workflow_run_id if rewrite or edited else None,
+                source_run_id=(
+                    state["draft_branch"]["source_run_id"]
+                    if state.get("draft_branch")
+                    else run.parent_workflow_run_id
+                    if rewrite or edited
+                    else None
+                ),
+                from_revisited_blueprint=bool(state.get("draft_branch")),
                 direction=RewriteRequest.model_validate(rewrite["direction"]) if rewrite else None,
                 can_rewrite=_can_rewrite(run),
                 edit=edited.get("edit"),
@@ -368,7 +404,7 @@ def _production_inputs(source: WorkflowRun) -> dict[str, Any]:
     return {
         k: v
         for k, v in source.input_state.items()
-        if k not in {"producer_edit", "producer_rewrite"}
+        if k not in {"producer_edit", "producer_rewrite", "draft_branch"}
     }
 
 
@@ -384,11 +420,40 @@ def _protections(session: Session, source: WorkflowRun, draft: StoryDraft) -> di
     state = source.input_state
     if edit := state.get("producer_edit"):
         return dict(edit["protected"])
-    protected = state.get("producer_rewrite", {}).get("protected", {})
+    protected = (state.get("producer_rewrite") or state.get("draft_branch") or {}).get(
+        "protected", {}
+    )
     return {
         s.scene_id: _writer_locations(session.get_one(ArtifactVersion, s.version_id))
         for s in draft.scenes
         if s.scene_id in protected
+    }
+
+
+def freeze_branch_source(
+    session: Session, project_id: UUID, draft_id: UUID, request: BranchRequest
+) -> dict[str, Any]:
+    source, draft, _ = _read(session, project_id, draft_id)
+    if not _can_rewrite(source):
+        raise DraftError("Choose a completed workspace manuscript to revisit its blueprint.")
+    version = session.get(ArtifactVersion, draft.blueprint_version_id)
+    if (
+        not version
+        or version.artifact.project_id != project_id
+        or [s.id for s in StoryBlueprint.model_validate(version.content).scene_plans]
+        != [s.scene_id for s in draft.scenes]
+    ):
+        raise DraftError("The selected draft does not match its saved blueprint.")
+    _pin_current(session, _project(session, project_id))
+    return {
+        "source_run_id": str(draft_id),
+        "source_blueprint_version_id": str(version.id),
+        "source_scenes": {s.scene_id: str(s.version_id) for s in draft.scenes},
+        "protected": _protections(session, source, draft),
+        "continuity_changes": source.input_state.get("producer_edit", {}).get(
+            "continuity_changes", []
+        ),
+        "preserve": request.preserve,
     }
 
 
@@ -402,7 +467,21 @@ class StoryDraftStore:
 
     def read(self, project_id: UUID, run_id: UUID) -> StoryDraft:
         with self._sessions() as session:
-            return _read(session, project_id, run_id)[1]
+            run, draft, _ = _read(session, project_id, run_id)
+            if _can_rewrite(run):
+                version = session.get(ArtifactVersion, draft.blueprint_version_id)
+                draft.can_revisit_blueprint = (
+                    version is not None
+                    and version.artifact.project_id == project_id
+                    and saved_blueprint_review(session, version) is not None
+                )
+                # A direct copyedit inherits its source's most recent keep instruction.
+                while run.input_state.get("producer_edit") and run.parent_workflow_run_id:
+                    run = session.get_one(WorkflowRun, run.parent_workflow_run_id)
+                draft.suggested_keep = run.input_state.get("producer_rewrite", {}).get(
+                    "direction", {}
+                ).get("preserve") or run.input_state.get("draft_branch", {}).get("preserve")
+            return draft
 
     def compare(self, project_id: UUID, earlier: UUID, later: UUID) -> list[SceneComparison]:
         with self._sessions() as session:
@@ -445,6 +524,11 @@ class StoryDraftStore:
                     before_title=old_title,
                     after_title=new_title,
                     changed=old_title != new_title or old_text != new_text,
+                    typography_only=(old_title != new_title or old_text != new_text)
+                    and old is not None
+                    and new is not None
+                    and typography_key(old_title or "") == typography_key(new_title or "")
+                    and typography_key(old_text) == typography_key(new_text),
                     blocks=blocks,
                 )
             )
@@ -629,6 +713,13 @@ class StoryDraftStore:
                     and _selected_scene(draft, note.passage).scene_number != note.scene_number
                 ):
                     raise DraftError("The passage belongs to a different scene.")
+            inputs = _production_inputs(source)
+            if "producer_plan_directions" not in inputs:
+                approval = session.get_one(WorkflowRun, UUID(inputs["blueprint_workflow_run_id"]))
+                if directions := frozen_plan(
+                    session, blueprint, approval.input_state.get("draft_branch", {})
+                ):
+                    inputs["producer_plan_directions"] = directions
             rewrite = {
                 "direction": direction,
                 "source_scenes": {s.scene_id: str(s.version_id) for s in draft.scenes},
@@ -651,7 +742,11 @@ class StoryDraftStore:
                     workflow_name=SCENE_PRODUCTION_WORKFLOW_NAME,
                     graph_version=SCENE_PRODUCTION_GRAPH_VERSION,
                     status=RunStatus.PENDING,
-                    input_state={**_production_inputs(source), "producer_rewrite": rewrite},
+                    input_state={
+                        **inputs,
+                        "producer_rewrite": rewrite,
+                        "producer_review_version": 1,
+                    },
                     budget=dict(source.budget),
                 )
             )

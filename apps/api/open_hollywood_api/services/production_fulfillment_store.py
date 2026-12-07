@@ -80,6 +80,8 @@ def _source_state(
     state: dict[str, Any] = {"source_invocation_id": str(creator.id) if creator else None}
     if creator is not None:
         settings = creator.request_settings
+        if "producer_reference_ids" in settings:
+            state["producer_reference_ids"] = settings["producer_reference_ids"]
         state.update(
             workflow_run_id=str(creator.workflow_run_id),
             project_id=str(creator.workflow_run.project_id),
@@ -146,7 +148,8 @@ def _eligible_source(
     response_hash = settings.get("provider_response_content_sha256")
     if not isinstance(response_hash, str) or not _is_sha256(response_hash):
         return None, "invalid_response_hash"
-    source_versions = creator.input_versions
+    references = settings.get("producer_reference_ids", [])
+    source_versions = [v for v in creator.input_versions if str(v.id) not in references]
     if task.previous_draft is None or task.previous_critique is None:
         raise SceneProductionError("fulfillment revision requires exact previous inputs")
     if task.previous_critique.version_id not in {
@@ -155,7 +158,7 @@ def _eligible_source(
         return None, "source_lineage_mismatch"
     if any(
         v.artifact.project_id != project_id or canonical_sha256(v.content) != v.content_sha256
-        for v in source_versions
+        for v in creator.input_versions
     ):
         return None, "source_lineage_mismatch"
     if _shared(source_versions, task.unit.unit_number) != _shared(versions, task.unit.unit_number):
@@ -179,7 +182,11 @@ def _eligible_source(
 
 
 def _writer_versions(
-    session: Session, task: SceneWritingTask, version_ids: tuple[UUID, ...], project_id: UUID
+    session: Session,
+    task: SceneWritingTask,
+    version_ids: tuple[UUID, ...],
+    project_id: UUID,
+    reference_ids: frozenset[UUID] = frozenset(),
 ) -> list[ArtifactVersion]:
     versions: list[ArtifactVersion] = []
     for version_id in version_ids:
@@ -191,7 +198,10 @@ def _writer_versions(
         ):
             raise SceneProductionError("fulfillment writer input lineage or hash is invalid")
         versions.append(version)
-    by_id = {v.id: v for v in versions}
+    # Source drafts and earlier blueprints remain hashed dependencies. Only the working
+    # production's inputs can establish its candidate, accepted scenes and current canon.
+    authorities = [v for v in versions if v.id not in reference_ids]
+    by_id = {v.id: v for v in authorities}
     previous = task.previous_draft
     review = task.previous_critique
     if (
@@ -202,15 +212,15 @@ def _writer_versions(
     ):
         raise SceneProductionError("fulfillment revision requires exact previous inputs")
     draft, critique = by_id[previous.version_id], by_id[review.version_id]
-    reviews = [v for v in versions if v.artifact.artifact_type == "critique"]
+    reviews = [v for v in authorities if v.artifact.artifact_type == "critique"]
     drafts = [
         v
-        for v in versions
+        for v in authorities
         if v.artifact.artifact_type == "scene_draft"
         and v.content.get("scene_id") == task.unit.unit_id
         and v.content.get("revision_number") == task.revision_number - 1
     ]
-    shared = _shared(versions, task.unit.unit_number)
+    shared = _shared(authorities, task.unit.unit_number)
     if (
         not reviews
         or reviews[-1].id != critique.id
@@ -247,6 +257,7 @@ def select_handoff(
     version_ids: tuple[UUID, ...],
     base_fingerprint: str,
     project: Callable[[FulfillmentSource], Projection],
+    reference_ids: frozenset[UUID] = frozenset(),
 ) -> dict[str, Any]:
     """Find a pinned decision before projecting anything from mutable audit metadata."""
     logical_key = canonical_sha256(
@@ -270,7 +281,7 @@ def select_handoff(
             and settings.get("operation") == "write"
         ):
             candidates.append(invocation)
-    versions = _writer_versions(session, task, version_ids, project_id)
+    versions = _writer_versions(session, task, version_ids, project_id, reference_ids)
     critique = next(
         v for v in versions if task.previous_critique and v.id == task.previous_critique.version_id
     )
@@ -300,7 +311,9 @@ def select_handoff(
             raise FulfillmentIntegrityError("writer fulfillment fingerprint changed")
         active_secret_guard().ensure_safe(first, destination="writer fulfillment replay")
         return first
-    source, reason = _eligible_source(creator, task, versions, project_id)
+    source, reason = _eligible_source(
+        creator, task, [v for v in versions if v.id not in reference_ids], project_id
+    )
     projection = project(source) if source is not None else Projection(None, reason)
     # Credentials are security errors even when the optional packet is too large.
     active_secret_guard().ensure_safe(projection.packet, destination="writer fulfillment packet")

@@ -72,6 +72,7 @@ from open_hollywood_api.persistence.models import (
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
 from open_hollywood_api.services.blueprint_review import matches_approved_lineage, planning_sources
+from open_hollywood_api.services.producer_direction import frozen_plan
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -667,6 +668,24 @@ class SceneProductionService:
                     expected_input[optional_key] = optional_value
             if rewrite_run_id and production_run:
                 expected_input["producer_rewrite"] = production_run.input_state["producer_rewrite"]
+            elif branch := blueprint_run.input_state.get("draft_branch"):
+                expected_input["draft_branch"] = branch
+            if production_run is not None:
+                if "producer_review_version" in production_run.input_state:
+                    expected_input["producer_review_version"] = production_run.input_state[
+                        "producer_review_version"
+                    ]
+                if frozen := production_run.input_state.get("producer_plan_directions"):
+                    expected_input["producer_plan_directions"] = frozen
+            elif expected_input.get("execution_kind") == "interactive":
+                if directions := frozen_plan(
+                    session, blueprint_version, blueprint_run.input_state.get("draft_branch", {})
+                ):
+                    expected_input["producer_plan_directions"] = directions
+                if "producer_plan_directions" in expected_input or expected_input.get(
+                    "draft_branch"
+                ):
+                    expected_input["producer_review_version"] = 1
             if production_run is None:
                 production_run = WorkflowRun(
                     id=production_run_id,
