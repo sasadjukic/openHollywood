@@ -771,6 +771,48 @@
         "title": "CreateStoryProjectResponse",
         "type": "object"
       },
+      "CreativePreference": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "source_draft_id": {
+            "format": "uuid",
+            "title": "Source Draft Id",
+            "type": "string"
+          },
+          "source_note_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Note Id"
+          },
+          "value": {
+            "$ref": "#/components/schemas/PreferenceValue"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": ["id", "version", "source_draft_id", "value"],
+        "title": "CreativePreference",
+        "type": "object"
+      },
+      "DirectionText": {
+        "maxLength": 360,
+        "minLength": 1,
+        "type": "string"
+      },
       "DraftLibrary": {
         "properties": {
           "current_run_id": {
@@ -901,6 +943,11 @@
         ],
         "title": "DraftSummary",
         "type": "object"
+      },
+      "ExampleText": {
+        "maxLength": 240,
+        "minLength": 1,
+        "type": "string"
       },
       "ExportSourceVersion": {
         "description": "One immutable scene version included in an export.",
@@ -1405,6 +1452,105 @@
             "type": "null"
           }
         ]
+      },
+      "PreferenceChange": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "source_note_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Note Id"
+          },
+          "value": {
+            "$ref": "#/components/schemas/PreferenceValue"
+          }
+        },
+        "required": ["expected_version", "value"],
+        "title": "PreferenceChange",
+        "type": "object"
+      },
+      "PreferenceExample": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": ["follow", "avoid"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ExampleText"
+          },
+          "wording": {
+            "$ref": "#/components/schemas/ExampleText"
+          }
+        },
+        "required": ["kind", "wording", "reason"],
+        "title": "PreferenceExample",
+        "type": "object"
+      },
+      "PreferenceValue": {
+        "additionalProperties": false,
+        "properties": {
+          "example": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreferenceExample"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exception": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SceneException"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retired": {
+            "default": false,
+            "title": "Retired",
+            "type": "boolean"
+          },
+          "scene_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SceneId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "default": "story",
+            "enum": ["story", "branch"],
+            "title": "Scope",
+            "type": "string"
+          },
+          "text": {
+            "$ref": "#/components/schemas/DirectionText"
+          }
+        },
+        "required": ["text"],
+        "title": "PreferenceValue",
+        "type": "object"
       },
       "ProducerNote": {
         "additionalProperties": false,
@@ -2237,9 +2383,13 @@
               "$ref": "#/components/schemas/ProducerNote"
             },
             "maxItems": 3,
-            "minItems": 1,
             "title": "Notes",
             "type": "array"
+          },
+          "preferences_only": {
+            "default": false,
+            "title": "Preferences Only",
+            "type": "boolean"
           },
           "preserve": {
             "anyOf": [
@@ -2719,6 +2869,32 @@
         "title": "SceneComparison",
         "type": "object"
       },
+      "SceneException": {
+        "additionalProperties": false,
+        "properties": {
+          "instead": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DirectionText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scene_id": {
+            "$ref": "#/components/schemas/SceneId"
+          }
+        },
+        "required": ["scene_id"],
+        "title": "SceneException",
+        "type": "object"
+      },
+      "SceneId": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
       "Scope": {
         "enum": ["selected", "outside", "boundary"],
         "type": "string"
@@ -2771,6 +2947,13 @@
       },
       "StoryDraft": {
         "properties": {
+          "applied_preferences": {
+            "items": {
+              "$ref": "#/components/schemas/CreativePreference"
+            },
+            "title": "Applied Preferences",
+            "type": "array"
+          },
           "blueprint_version_id": {
             "format": "uuid",
             "title": "Blueprint Version Id",
@@ -4414,6 +4597,132 @@
           }
         },
         "summary": "Save Passage Note",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/preferences": {
+      "get": {
+        "operationId": "listCreativePreferences",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CreativePreference"
+                  },
+                  "title": "Response Listcreativepreferences",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Preferences",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/preferences/{preference_id}": {
+      "put": {
+        "operationId": "saveCreativePreference",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "preference_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Preference Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferenceChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreativePreference"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Preference",
         "tags": ["story-drafts"]
       }
     },

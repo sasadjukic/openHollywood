@@ -1235,6 +1235,15 @@ sends the scene back for repair within the existing budget. In **Compare
 drafts**, quotation style and nonbreaking spaces are grouped under
 **Typography only**, where both versions remain available.
 
+In **Read full draft → Creative preferences**, save a craft note for later drafts
+of this story or for one manuscript branch. Add a scene exception to skip the
+note there or give the writer different guidance. You can also attach an
+example to follow or avoid and say why. **Request a rewrite** shows the current
+preferences. Give fresh notes or choose to use the saved preferences alone.
+The reader shows the exact preference versions used for a finished rewrite.
+**Retire** stops a preference from guiding future drafts and preserves its history.
+See the [producer trial](open_hollywood_bible/producer_revision_plan.md#6-carry-creative-direction-across-later-rewrites).
+
 When a FastAPI route or response model changes, regenerate the shared SDK:
 
 ```powershell

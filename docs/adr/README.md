@@ -63,3 +63,4 @@ tradeoffs. Status values are `Proposed`, `Accepted`, `Superseded`, or `Rejected`
 | [0070](0070-producer-directed-story-rewrites.md) | Commission and compare rewrites of a completed short story | Accepted |
 | [0071](0071-producer-passage-direction.md) | Exact passage edits, revision notes and example wording | Accepted |
 | [0072](0072-revisit-a-finished-drafts-blueprint.md) | Revisit a finished draft’s blueprint and explore a separate direction | Accepted |
+| [0073](0073-remember-producer-preferences.md) | Version creative preferences and resolve them per draft and scene | Accepted |

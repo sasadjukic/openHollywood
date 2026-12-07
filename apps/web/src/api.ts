@@ -1,4 +1,7 @@
 import {
+  listCreativePreferences,
+  saveCreativePreference,
+  type PreferenceChange,
   commissionStoryRewrite,
   revisitDraftBlueprint,
   editDraftPassage,
@@ -347,6 +350,31 @@ export async function fetchStoryDraft(projectId: string, runId: string) {
   return requireData(
     await readStoryDraft({ path: { project_id: projectId, run_id: runId } }),
     "The manuscript could not be opened.",
+  );
+}
+export async function fetchCreativePreferences(
+  projectId: string,
+  runId: string,
+) {
+  return requireData(
+    await listCreativePreferences({
+      path: { project_id: projectId, run_id: runId },
+    }),
+    "The preferences could not be loaded.",
+  );
+}
+export async function changeCreativePreference(
+  projectId: string,
+  runId: string,
+  id: string,
+  change: PreferenceChange,
+) {
+  return requireData(
+    await saveCreativePreference({
+      path: { project_id: projectId, run_id: runId, preference_id: id },
+      body: change,
+    }),
+    "The preference could not be saved.",
   );
 }
 export async function fetchDraftComparison(

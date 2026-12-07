@@ -744,6 +744,36 @@ async def _exercise_manuscript_rewrites(
             "preserve": "Keep the ending.",
         }
         assert (await client.put(request_path, json={"notes": []})).status_code == 422
+        pref_only = {"notes": [], "preferences_only": True}
+        assert (await client.put(request_path, json=pref_only)).status_code == 409
+        key = uuid4()
+        preferences = f"{path}/{source_id}/preferences"
+        pref_url = f"{preferences}/{key}"
+        value: dict[str, Any] = {
+            "text": "Keep the dialogue spare.",
+            "exception": {
+                "scene_id": first["scenes"][1]["scene_id"],
+                "instead": "Let the greeting linger.",
+            },
+            "example": {
+                "kind": "avoid",
+                "wording": "In conclusion, I agree.",
+                "reason": "Sounds like a speech.",
+            },
+        }
+        change = {"expected_version": 0, "value": value}
+        calls_before = len(gateway.requests)
+        saved = await client.put(pref_url, json=change)
+        assert saved.status_code == 200, saved.text
+        assert (await client.put(pref_url, json=change)).json() == saved.json()
+        assert (await client.get(preferences)).json() == [saved.json()]
+        assert (
+            await client.put(pref_url, json={**change, "value": {**value, "text": "Other."}})
+        ).status_code == 409
+        assert (
+            await client.get(preferences.replace(str(project_id), str(uuid4())))
+        ).status_code == 409
+        assert len(gateway.requests) == calls_before
         assert (
             await client.put(
                 request_path, json={"notes": [{"scene_number": 8, "text": "Change it"}]}
@@ -763,6 +793,9 @@ async def _exercise_manuscript_rewrites(
         ).status_code == 409
         await _wait_for(lambda: gateway.interrupted, timeout_seconds=20)
         await worker.stop()
+        revised = {**value, "exception": {"scene_id": first["scenes"][1]["scene_id"]}}
+        amended = await client.put(pref_url, json={"expected_version": 1, "value": revised})
+        assert amended.status_code == 200 and amended.json()["version"] == 2
         assert exports.render(project_id, "markdown").content == first_export.content
         await worker.start()
         await _wait_for(
@@ -783,6 +816,11 @@ async def _exercise_manuscript_rewrites(
             number = payload["assignment"]["unit_number"]
             packet = payload["producer_rewrite"]
             assert packet["preserve"] == rewrite_request["preserve"]
+            (pref,) = packet["creative_preferences"]
+            assert pref["version"] == 1 and pref["id"] == str(key)
+            assert pref["text"] == (value["exception"]["instead"] if number == 2 else value["text"])
+            assert ("example" in pref) == (number != 2)
+            assert "take precedence" in r.messages[0].content
             assert packet["notes"] == (["Let the pigeon fold the letter."] if number == 2 else [])
             assert (
                 UUID(first["scenes"][number - 1]["version_id"])
@@ -795,12 +833,17 @@ async def _exercise_manuscript_rewrites(
         )
         assert (await client.put(f"{path}/{source_id}/selection")).status_code == 200
         assert exports.render(project_id, "markdown").content == first_export.content
+        third_start = len(gateway.requests)
         third = await client.put(
             f"{path}/{candidate_id}/rewrites/{uuid4()}",
-            json={"notes": [{"text": "Bring the letter motif forward."}]},
+            json=pref_only,
         )
         assert third.status_code == 200
         third_id = UUID(third.json())
+        retired = await client.put(
+            pref_url, json={"expected_version": 2, "value": {**revised, "retired": True}}
+        )
+        assert retired.status_code == 200 and retired.json()["version"] == 3
         await _wait_for(
             lambda: _run_status(session_factory, third_id) is RunStatus.SUCCEEDED,
             timeout_seconds=25,
@@ -808,6 +851,21 @@ async def _exercise_manuscript_rewrites(
         rounds = (await client.get(path)).json()
         assert rounds["current_run_id"] == source_id
         assert rounds["drafts"][-1]["source_run_id"] == str(candidate_id)
+        assert candidate["applied_preferences"] == [saved.json()]
+        assert (await client.get(f"{path}/{third_id}")).json()["applied_preferences"] == [
+            amended.json()
+        ]
+        assert (
+            await client.put(f"{path}/{source_id}/rewrites/{uuid4()}", json=pref_only)
+        ).status_code == 409
+        for r in gateway.requests[third_start:]:
+            if r.invocation.specialist_role == "scene_writer":
+                payload = json.loads(r.messages[-1].content)
+                packet = payload["producer_rewrite"]
+                if payload["assignment"]["unit_number"] == 2:
+                    assert "creative_preferences" not in packet
+                else:
+                    assert packet["creative_preferences"][0]["version"] == 2
         with session_factory() as session:
             third_run = session.get(WorkflowRun, third_id)
             assert third_run is not None
@@ -862,6 +920,22 @@ async def _exercise_blueprint_branch(
             a.version_id for a in review.artifacts
         }
         assert len(gateway.requests) == calls
+        branch_pref = await client.put(
+            f"/api/v1/projects/{project_id}/drafts/{source_id}/preferences/{uuid4()}",
+            json={
+                "expected_version": 0,
+                "value": {
+                    "text": "Let objects reveal mood.",
+                    "scope": "branch",
+                    "scene_id": source.scenes[0].scene_id,
+                },
+            },
+        )
+        assert branch_pref.status_code == 200, branch_pref.text
+        assert all(
+            p.id != UUID(branch_pref.json()["id"])
+            for p in store.drafts.preferences(project_id, library.current_run_id or source_id)
+        )
         plan = store.get_artifact_version(source.blueprint_version_id).content
         ending = plan["scene_plans"][-1]
         edit = await client.put(
@@ -930,6 +1004,7 @@ async def _exercise_blueprint_branch(
     assert finished.current_run_id == library.current_run_id
     draft = store.drafts.read(project_id, candidate.run_id)
     assert draft.suggested_keep == keep and draft.can_revisit_blueprint
+    assert [p.model_dump(mode="json") for p in draft.applied_preferences] == [branch_pref.json()]
     assert draft.scenes[-1].prose.endswith("back across the river.")
     assert "“Still here,” she said." in draft.scenes[0].prose
     assert {s.version_id for s in draft.scenes}.isdisjoint(s.version_id for s in source.scenes)
@@ -948,11 +1023,13 @@ async def _exercise_blueprint_branch(
         run = session.get_one(WorkflowRun, candidate.run_id)
         fresh, _ = rewrite_context(session, run, "new-scene", 1, include_source=True)
         assert "source_scene" not in fresh and "protected_wording" not in fresh
+        assert "creative_preferences" not in fresh
         assert fresh["preserve"] == keep
         reordered, _ = rewrite_context(
             session, run, source.scenes[0].scene_id, 2, include_source=True
         )
         assert reordered["source_scene"]["version_id"] == str(source.scenes[0].version_id)
+        assert reordered["creative_preferences"][0]["text"] == "Let objects reveal mood."
         completion = next(e for e in run.events if e.event_type == "workflow.production.completed")
         bible = session.get_one(
             ArtifactVersion, UUID(completion.payload["final_story_bible_version_id"])

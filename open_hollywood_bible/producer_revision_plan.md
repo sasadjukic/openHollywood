@@ -77,6 +77,12 @@ Give each story a short, inspectable record of the producer's direction. Let the
 
 **Manual trial.** On Draft 2, record something you want the writer to keep doing. On a later pass, give an exception for one scene. By Draft 4 or 5, can you recognize the preference in a new passage and the exception where you asked for it? Check a different project for accidental carryover.
 
+1. Open **Read full draft → Creative preferences → Remember a preference**. Try “Keep dialogue brief and leave pauses unexplained.” Leave **Use on** set to all drafts of this story. Optionally start from a saved note or add a short example and the reason to follow or avoid it.
+2. Choose **Exception for one scene** and select the final scene. Under **Use instead**, try “Let one character finish a longer thought without interruption.” Leaving it blank suspends the preference in that scene. Choose **Save preference**.
+3. Choose **Request a rewrite**. Expand **Saved preferences for this rewrite** to check the scope and exception. Give a one-time note or tick **Use saved preferences without adding a rewrite note**, then choose **Start rewrite**.
+4. In the resulting manuscript, expand **Creative preferences used for this draft**. Read the dialogue in two scenes and compare how the exception worked. New explicit notes take precedence if you give a different direction for one pass.
+5. Open **Creative preferences → Retire**. The next rewrite will omit that preference. The previous draft still shows the version it used. **Retired preferences → Restore** makes it available again. Saving, editing and retiring use no model calls. [Preference decision](../docs/adr/0073-remember-producer-preferences.md)
+
 ## 7. Reuse unaffected work and measure the result
 
 Refine the scope preview using feedback from the earlier trials. For each scene, explain whether its existing prose can carry forward, it needs a continuity check, or it needs rewriting. Account for who knows what, motivation, and setup and payoff across scenes. Let the producer widen the assignment. Rebuild or recheck the affected story-bible history before publishing the new draft, and retain a full-redraft option when the consequences are uncertain.

@@ -1,4 +1,6 @@
 import type {
+  CreativePreference,
+  DraftScene,
   DraftSummary,
   ProducerNote,
   RewriteRequest,
@@ -9,9 +11,14 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { PassageReader } from "./PassageReader";
 import {
+  CreativePreferences,
+  PreferenceDescription,
+} from "./CreativePreferences";
+import {
   fetchDraftComparison,
   fetchDraftLibrary,
   fetchStoryDraft,
+  fetchCreativePreferences,
   keepStoryDraft,
   openBlueprintBranch,
   requestStoryRewrite,
@@ -43,9 +50,9 @@ export function DraftReader({
   onReview,
 }: ReaderProps) {
   const queryClient = useQueryClient();
-  const [view, setView] = useState<"read" | "rewrite" | "compare" | "branch">(
-    "read",
-  );
+  const [view, setView] = useState<
+    "read" | "rewrite" | "compare" | "branch" | "preferences"
+  >("read");
   const [comparisonId, setComparisonId] = useState<string>();
   const completed = runs.filter(
     (r) => r.workflow_name === "scene_production" && r.status === "succeeded",
@@ -87,6 +94,26 @@ export function DraftReader({
       return fetchDraftComparison(projectId, baseline, draft.run_id);
     },
   });
+  const preferences = useQuery({
+    queryKey: ["creative-preferences", projectId, id],
+    enabled:
+      !!draft?.can_rewrite && (view === "preferences" || view === "rewrite"),
+    queryFn: () => {
+      if (!draft) throw new Error("Choose a draft.");
+      return fetchCreativePreferences(projectId, draft.run_id);
+    },
+  });
+  const applicable =
+    preferences.data?.filter(
+      (p) =>
+        !p.value.retired &&
+        manuscript.data?.scenes.some(
+          (s) =>
+            (!p.value.scene_id || p.value.scene_id === s.scene_id) &&
+            (p.value.exception?.scene_id !== s.scene_id ||
+              !!p.value.exception.instead),
+        ),
+    ) ?? [];
   const keep = useMutation({
     mutationFn: (target: string) => keepStoryDraft(projectId, target),
     onSuccess: async () => {
@@ -233,6 +260,16 @@ export function DraftReader({
                 Revisit blueprint
               </button>
             )}
+            {draft.can_rewrite && (
+              <button
+                aria-pressed={view === "preferences"}
+                onClick={() => {
+                  setView("preferences");
+                }}
+              >
+                Creative preferences
+              </button>
+            )}
           </div>
           {draft.can_rewrite &&
             manuscript.data?.can_revisit_blueprint === false && (
@@ -243,7 +280,10 @@ export function DraftReader({
             )}
           <div
             hidden={
-              (view === "rewrite" || view === "branch") && !!manuscript.data
+              (view === "rewrite" ||
+                view === "branch" ||
+                view === "preferences") &&
+              !!manuscript.data
             }
             className="inspector-scroll draft-body"
             key={`${draft.run_id}/${view}`}
@@ -258,6 +298,23 @@ export function DraftReader({
                 <blockquote>{draft.edit.passage.quote}</blockquote>
                 <p>Protected wording</p>
                 <blockquote>{draft.edit.replacement}</blockquote>
+              </details>
+            )}
+            {!!manuscript.data?.applied_preferences?.length && (
+              <details className="draft-direction">
+                <summary>
+                  Creative preferences used for this draft ·{" "}
+                  {manuscript.data.applied_preferences.length}
+                </summary>
+                {manuscript.data.applied_preferences.map((p) => (
+                  <div className="preference-item" key={p.id}>
+                    <PreferenceDescription
+                      pref={p}
+                      scenes={manuscript.data.scenes}
+                      drafts={drafts}
+                    />
+                  </div>
+                ))}
               </details>
             )}
             {draft.from_revisited_blueprint && draft.source_run_id && (
@@ -421,6 +478,24 @@ export function DraftReader({
               />
             ) : null}
           </div>
+          {view === "preferences" && manuscript.data && (
+            <div className="inspector-scroll draft-body">
+              {preferences.error ? (
+                <p role="alert">{preferences.error.message}</p>
+              ) : !preferences.data ? (
+                <p>Loading preferences…</p>
+              ) : (
+                <CreativePreferences
+                  key={draft.run_id}
+                  projectId={projectId}
+                  manuscript={manuscript.data}
+                  summary={draft}
+                  drafts={drafts}
+                  entries={preferences.data}
+                />
+              )}
+            </div>
+          )}
           {view === "branch" && manuscript.data?.can_revisit_blueprint && (
             <div className="inspector-scroll draft-body">
               <BranchForm
@@ -456,6 +531,24 @@ export function DraftReader({
                 label={draftLabel(drafts, draft.run_id)}
                 scenes={manuscript.data.scenes}
                 savedNotes={manuscript.data.saved_notes ?? []}
+                preferences={applicable}
+                drafts={drafts}
+                defaultNotes={
+                  preferences.data
+                    ? (manuscript.data.saved_notes ?? []).filter(
+                        (n) =>
+                          !preferences.data.some(
+                            (p) =>
+                              p.source_draft_id === draft.run_id &&
+                              p.source_note_id === n.id,
+                          ),
+                      )
+                    : []
+                }
+                preferenceError={preferences.error?.message}
+                onPreferences={() => {
+                  setView("preferences");
+                }}
                 onQueued={async (newId) => {
                   await queryClient.invalidateQueries({
                     queryKey: ["workspace", projectId],
@@ -524,7 +617,7 @@ function BranchForm({
         After approval, production redrafts every scene and builds a new story
         bible. A different ending can change what earlier scenes need to
         establish. Protected wording carries over in scenes that remain in the
-        plan.
+        plan. Production uses the creative preferences active when it starts.
       </p>
       <label>
         What should this direction keep? (optional)
@@ -560,20 +653,32 @@ function RewriteForm({
   label,
   scenes,
   savedNotes,
+  preferences,
+  drafts,
+  defaultNotes,
+  preferenceError,
+  onPreferences,
   onQueued,
 }: {
   projectId: string;
   draftId: string;
   label: string;
-  scenes: { scene_number: number; title: string }[];
+  scenes: DraftScene[];
   savedNotes: SavedPassageNote[];
+  preferences: CreativePreference[];
+  drafts: DraftSummary[];
+  defaultNotes: SavedPassageNote[];
+  preferenceError?: string;
+  onPreferences: () => void;
   onQueued: (id: string) => Promise<void>;
 }) {
   const [typedNotes, setNotes] = useState<ProducerNote[]>([]);
+  const [onlyPreferences, setOnlyPreferences] = useState(false);
+  const onlySaved = onlyPreferences && preferences.length > 0;
   const [chosenIds, setChosenIds] = useState<string[]>();
   const choices =
     chosenIds ??
-    savedNotes.slice(0, 3 - typedNotes.length).map((item) => item.id);
+    defaultNotes.slice(0, 3 - typedNotes.length).map((item) => item.id);
   const chosen = savedNotes.filter((item) => choices.includes(item.id));
   const notes =
     typedNotes.length || chosen.length ? typedNotes : [{ text: "" }];
@@ -602,9 +707,15 @@ function RewriteForm({
       className="rewrite-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (allNotes.every((n) => n.text.trim()) && !submit.isPending)
+        if (
+          (onlySaved || allNotes.every((n) => n.text.trim())) &&
+          !submit.isPending
+        )
           submit.mutate({
-            notes: allNotes.map((n) => ({ ...n, text: n.text.trim() })),
+            notes: onlySaved
+              ? []
+              : allNotes.map((n) => ({ ...n, text: n.text.trim() })),
+            ...(onlySaved && { preferences_only: true }),
             preserve: preserve.trim() || null,
           });
       }}
@@ -615,93 +726,137 @@ function RewriteForm({
         approved blueprint and checks continuity through the ending.
       </p>
       <fieldset disabled={submit.isPending}>
-        {!!savedNotes.length && (
-          <fieldset className="saved-passage-notes">
-            <legend>Saved passage notes and examples</legend>
-            {savedNotes.map(({ id, note }) => (
-              <label key={id}>
-                <span>
-                  <input
-                    type="checkbox"
-                    checked={choices.includes(id)}
-                    disabled={
-                      !choices.includes(id) &&
-                      typedNotes.length + chosen.length >= 3
-                    }
-                    onChange={(e) => {
-                      setChosenIds(
-                        e.target.checked
-                          ? [...choices, id]
-                          : choices.filter((choice) => choice !== id),
-                      );
-                    }}
+        {preferenceError && <p role="alert">{preferenceError}</p>}
+        {preferences.length > 0 && (
+          <details>
+            <summary>
+              Saved preferences for this rewrite · {preferences.length}
+            </summary>
+            <ul>
+              {preferences.map((p) => (
+                <li key={p.id}>
+                  <PreferenceDescription
+                    pref={p}
+                    scenes={scenes}
+                    drafts={drafts}
                   />
-                  {note.intent === "example" ? "Example" : "Revision note"} ·
-                  Scene {note.scene_number}
-                </span>
-                <q>{note.passage?.quote}</q>
-                <span>{note.text}</span>
-              </label>
-            ))}
-          </fieldset>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              className="text-button"
+              onClick={onPreferences}
+            >
+              Review scopes and exceptions
+            </button>
+          </details>
         )}
-        {notes.map((n, i) => (
-          <div key={i} className="rewrite-note">
-            <label>
-              Note {i + 1}
-              <select
-                aria-label={`Scope for note ${String(i + 1)}`}
-                value={n.scene_number ?? ""}
+        {preferences.length > 0 && (
+          <label>
+            <span>
+              <input
+                type="checkbox"
+                checked={onlySaved}
                 onChange={(e) => {
-                  update(i, {
-                    ...n,
-                    scene_number: e.target.value
-                      ? Number(e.target.value)
-                      : null,
-                  });
+                  setOnlyPreferences(e.target.checked);
                 }}
-              >
-                <option value="">Whole story</option>
-                {scenes.map((s) => (
-                  <option key={s.scene_number} value={s.scene_number}>
-                    {s.scene_number}. {s.title}
-                  </option>
+              />{" "}
+              Use saved preferences without adding a rewrite note
+            </span>
+          </label>
+        )}
+        {!onlySaved && (
+          <>
+            {!!savedNotes.length && (
+              <fieldset className="saved-passage-notes">
+                <legend>Saved passage notes and examples</legend>
+                {savedNotes.map(({ id, note }) => (
+                  <label key={id}>
+                    <span>
+                      <input
+                        type="checkbox"
+                        checked={choices.includes(id)}
+                        disabled={
+                          !choices.includes(id) &&
+                          typedNotes.length + chosen.length >= 3
+                        }
+                        onChange={(e) => {
+                          setChosenIds(
+                            e.target.checked
+                              ? [...choices, id]
+                              : choices.filter((choice) => choice !== id),
+                          );
+                        }}
+                      />
+                      {note.intent === "example" ? "Example" : "Revision note"}{" "}
+                      · Scene {note.scene_number}
+                    </span>
+                    <q>{note.passage?.quote}</q>
+                    <span>{note.text}</span>
+                  </label>
                 ))}
-              </select>
-            </label>
-            <textarea
-              aria-label={`Producer note ${String(i + 1)}`}
-              rows={3}
-              required
-              maxLength={1000}
-              value={n.text}
-              onChange={(e) => {
-                update(i, { ...n, text: e.target.value });
-              }}
-            />
-            {(notes.length > 1 || chosen.length > 0) && (
+              </fieldset>
+            )}
+            {notes.map((n, i) => (
+              <div key={i} className="rewrite-note">
+                <label>
+                  Note {i + 1}
+                  <select
+                    aria-label={`Scope for note ${String(i + 1)}`}
+                    value={n.scene_number ?? ""}
+                    onChange={(e) => {
+                      update(i, {
+                        ...n,
+                        scene_number: e.target.value
+                          ? Number(e.target.value)
+                          : null,
+                      });
+                    }}
+                  >
+                    <option value="">Whole story</option>
+                    {scenes.map((s) => (
+                      <option key={s.scene_number} value={s.scene_number}>
+                        {s.scene_number}. {s.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <textarea
+                  aria-label={`Producer note ${String(i + 1)}`}
+                  rows={3}
+                  required
+                  maxLength={1000}
+                  value={n.text}
+                  onChange={(e) => {
+                    update(i, { ...n, text: e.target.value });
+                  }}
+                />
+                {(notes.length > 1 || chosen.length > 0) && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => {
+                      setNotes(notes.filter((_, index) => index !== i));
+                    }}
+                  >
+                    Remove note {i + 1}
+                  </button>
+                )}
+              </div>
+            ))}
+            {allNotes.length < 3 && (
               <button
                 type="button"
                 className="text-button"
                 onClick={() => {
-                  setNotes(notes.filter((_, index) => index !== i));
+                  setNotes([...notes, { text: "" }]);
                 }}
               >
-                Remove note {i + 1}
+                Add another note
               </button>
             )}
-          </div>
-        ))}
-        {allNotes.length < 3 && (
-          <button
-            type="button"
-            className="text-button"
-            onClick={() => {
-              setNotes([...notes, { text: "" }]);
-            }}
-          >
-            Add another note
-          </button>
+          </>
         )}
         <label>
           What should the writer keep? (optional)
@@ -717,7 +872,10 @@ function RewriteForm({
         <button
           className="primary-action"
           type="submit"
-          disabled={allNotes.some((n) => !n.text.trim()) || submit.isPending}
+          disabled={
+            (!onlySaved && allNotes.some((n) => !n.text.trim())) ||
+            submit.isPending
+          }
         >
           {submit.isPending ? "Requesting…" : "Start rewrite"}
         </button>

@@ -13,6 +13,7 @@ from open_hollywood_api.services.blueprint_workflow import (
     BlueprintWorkflowRunError,
     BlueprintWorkflowService,
 )
+from open_hollywood_api.services.creative_preferences import CreativePreference, PreferenceChange
 from open_hollywood_api.services.draft_passages import DraftError, PassageEdit
 from open_hollywood_api.services.story_drafts import (
     BranchRequest,
@@ -57,6 +58,20 @@ def compare_drafts(
 ) -> list[SceneComparison]:
     with draft_errors():
         return store.drafts.compare(project_id, earlier_id, run_id)
+
+
+@router.get("/{run_id}/preferences", operation_id="listCreativePreferences")
+def list_preferences(project_id: UUID, run_id: UUID, store: Store) -> list[CreativePreference]:
+    with draft_errors():
+        return store.drafts.preferences(project_id, run_id)
+
+
+@router.put("/{run_id}/preferences/{preference_id}", operation_id="saveCreativePreference")
+def update_preference(
+    project_id: UUID, run_id: UUID, preference_id: UUID, change: PreferenceChange, store: Store
+) -> CreativePreference:
+    with draft_errors():
+        return store.drafts.change_preference(project_id, run_id, preference_id, change)
 
 
 @router.put("/{run_id}/selection", operation_id="selectStoryDraft")

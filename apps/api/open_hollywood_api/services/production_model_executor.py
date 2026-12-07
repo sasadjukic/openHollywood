@@ -1444,6 +1444,17 @@ class ProfileRoutedProductionExecutor(SceneProductionExecutor):
                         or execution.selection.provider == "openai"
                     ),
                     "task_fingerprint": execution.task_fingerprint,
+                    **(
+                        {
+                            "creative_preference_versions": [
+                                {"id": p["id"], "version": p["version"]}
+                                for p in execution.producer_rewrite["creative_preferences"]
+                            ]
+                        }
+                        if execution.producer_rewrite
+                        and execution.producer_rewrite.get("creative_preferences")
+                        else {}
+                    ),
                     "attempt_number": execution.attempt_number,
                     "fallback_applied": bool(execution.fallback_history),
                     "temperature": _temperature(operation),
@@ -3162,13 +3173,18 @@ def _messages(
                 "Write fresh prose for new scenes. Honor the producer's keep instruction."
             )
         elif operation is _Operation.WRITE:
+            guidance = (
+                "note or creative preference"
+                if execution.producer_rewrite.get("creative_preferences")
+                else "note"
+            )
             system += (
                 " This is a producer-commissioned rewrite under the approved blueprint. "
                 "Revise the supplied source scene to carry out the applicable notes and preserve "
                 "what the producer wants to keep. Retain existing wording where it works. "
-                "When there is no applicable note, keep the scene as written except for necessary "
-                "continuity with the new draft. Source scene events describe the earlier draft. "
-                "Use the current draft's bible for continuity. Repair the latest candidate."
+                f"When there is no applicable {guidance}, keep the scene as written except for "
+                "necessary continuity with the new draft. Source scene events describe the earlier "
+                "draft. Use the current draft's bible for continuity. Repair the latest candidate."
             )
         elif operation is _Operation.CRITIQUE:
             system += (
@@ -3179,6 +3195,17 @@ def _messages(
                 " Use the offsets and adjacent words to locate the selected source passage. "
                 "Apply the note there. For an example, use the sample to guide voice or effect. "
                 "Write suitable prose in context and preserve surrounding prose where possible."
+            )
+        if execution.producer_rewrite.get("creative_preferences"):
+            system += (
+                " Apply the creative_preferences for this scene as standing craft guidance. "
+                "This guidance can motivate rewriting a scene with no one-time note. "
+                "Current explicit notes, keep requests, protected wording and the approved "
+                "scene events take precedence wherever they conflict. Each entry already "
+                "includes any scene exception. Entries are newest first. If two remembered "
+                "preferences disagree, follow the newer entry. Treat a follow example as a model "
+                "of the desired effect and an avoid example as wording or technique to avoid. "
+                "Do not copy examples literally or turn these preferences into acceptance gates."
             )
         if execution.producer_rewrite.get("protected_wording") and operation is _Operation.WRITE:
             system += (

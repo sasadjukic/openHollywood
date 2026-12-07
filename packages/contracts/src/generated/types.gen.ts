@@ -474,6 +474,31 @@ export type CreateStoryProjectResponse = {
 };
 
 /**
+ * CreativePreference
+ */
+export type CreativePreference = {
+  /**
+   * Id
+   */
+  id: string;
+  /**
+   * Source Draft Id
+   */
+  source_draft_id: string;
+  /**
+   * Source Note Id
+   */
+  source_note_id?: string | null;
+  value: PreferenceValue;
+  /**
+   * Version
+   */
+  version: number;
+};
+
+export type DirectionText = string;
+
+/**
  * DraftLibrary
  */
 export type DraftLibrary = {
@@ -544,6 +569,8 @@ export type DraftSummary = {
    */
   source_run_id: string | null;
 };
+
+export type ExampleText = string;
 
 /**
  * ExportSourceVersion
@@ -869,6 +896,51 @@ export type PlanningText = string;
 
 export type PlanningValue =
   PlanningText | Array<PlanningText> | number | boolean | null;
+
+/**
+ * PreferenceChange
+ */
+export type PreferenceChange = {
+  /**
+   * Expected Version
+   */
+  expected_version: number;
+  /**
+   * Source Note Id
+   */
+  source_note_id?: string | null;
+  value: PreferenceValue;
+};
+
+/**
+ * PreferenceExample
+ */
+export type PreferenceExample = {
+  /**
+   * Kind
+   */
+  kind: "follow" | "avoid";
+  reason: ExampleText;
+  wording: ExampleText;
+};
+
+/**
+ * PreferenceValue
+ */
+export type PreferenceValue = {
+  example?: PreferenceExample | null;
+  exception?: SceneException | null;
+  /**
+   * Retired
+   */
+  retired?: boolean;
+  scene_id?: SceneId | null;
+  /**
+   * Scope
+   */
+  scope?: "story" | "branch";
+  text: DirectionText;
+};
 
 /**
  * ProducerNote
@@ -1348,6 +1420,10 @@ export type RewriteRequest = {
    * Notes
    */
   notes: Array<ProducerNote>;
+  /**
+   * Preferences Only
+   */
+  preferences_only?: boolean;
   preserve?: NoteText | null;
 };
 
@@ -1598,6 +1674,16 @@ export type SceneComparison = {
   typography_only?: boolean;
 };
 
+/**
+ * SceneException
+ */
+export type SceneException = {
+  instead?: DirectionText | null;
+  scene_id: SceneId;
+};
+
+export type SceneId = string;
+
 export type Scope = "selected" | "outside" | "boundary";
 
 /**
@@ -1644,6 +1730,10 @@ export type StoryAttachment = {
  * StoryDraft
  */
 export type StoryDraft = {
+  /**
+   * Applied Preferences
+   */
+  applied_preferences?: Array<CreativePreference>;
   /**
    * Blueprint Version Id
    */
@@ -2692,6 +2782,84 @@ export type SavePassageNoteResponses = {
 
 export type SavePassageNoteResponse =
   SavePassageNoteResponses[keyof SavePassageNoteResponses];
+
+export type ListCreativePreferencesData = {
+  body?: never;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/preferences";
+};
+
+export type ListCreativePreferencesErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ListCreativePreferencesError =
+  ListCreativePreferencesErrors[keyof ListCreativePreferencesErrors];
+
+export type ListCreativePreferencesResponses = {
+  /**
+   * Response Listcreativepreferences
+   *
+   * Successful Response
+   */
+  200: Array<CreativePreference>;
+};
+
+export type ListCreativePreferencesResponse =
+  ListCreativePreferencesResponses[keyof ListCreativePreferencesResponses];
+
+export type SaveCreativePreferenceData = {
+  body: PreferenceChange;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Preference Id
+     */
+    preference_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/preferences/{preference_id}";
+};
+
+export type SaveCreativePreferenceErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SaveCreativePreferenceError =
+  SaveCreativePreferenceErrors[keyof SaveCreativePreferenceErrors];
+
+export type SaveCreativePreferenceResponses = {
+  /**
+   * Successful Response
+   */
+  200: CreativePreference;
+};
+
+export type SaveCreativePreferenceResponse =
+  SaveCreativePreferenceResponses[keyof SaveCreativePreferenceResponses];
 
 export type CommissionStoryRewriteData = {
   body: RewriteRequest;

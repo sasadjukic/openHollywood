@@ -57,6 +57,9 @@ import type {
   GetQ013AssessmentData,
   GetQ013AssessmentErrors,
   GetQ013AssessmentResponses,
+  ListCreativePreferencesData,
+  ListCreativePreferencesErrors,
+  ListCreativePreferencesResponses,
   ListModelCatalogData,
   ListModelCatalogResponses,
   ListModelProfilesData,
@@ -84,6 +87,9 @@ import type {
   SaveBlueprintPlanningFieldData,
   SaveBlueprintPlanningFieldErrors,
   SaveBlueprintPlanningFieldResponses,
+  SaveCreativePreferenceData,
+  SaveCreativePreferenceErrors,
+  SaveCreativePreferenceResponses,
   SavePassageNoteData,
   SavePassageNoteErrors,
   SavePassageNoteResponses,
@@ -461,6 +467,48 @@ export const savePassageNote = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/v1/projects/{project_id}/drafts/{run_id}/passage-notes/{note_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * List Preferences
+ */
+export const listCreativePreferences = <ThrowOnError extends boolean = false>(
+  options: Options<ListCreativePreferencesData, ThrowOnError>,
+): RequestResult<
+  ListCreativePreferencesResponses,
+  ListCreativePreferencesErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ListCreativePreferencesResponses,
+    ListCreativePreferencesErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/preferences",
+    ...options,
+  });
+
+/**
+ * Update Preference
+ */
+export const saveCreativePreference = <ThrowOnError extends boolean = false>(
+  options: Options<SaveCreativePreferenceData, ThrowOnError>,
+): RequestResult<
+  SaveCreativePreferenceResponses,
+  SaveCreativePreferenceErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SaveCreativePreferenceResponses,
+    SaveCreativePreferenceErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/preferences/{preference_id}",
     ...options,
     headers: {
       "Content-Type": "application/json",

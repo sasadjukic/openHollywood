@@ -1369,6 +1369,16 @@ textarea:focus-visible {
 .draft-actions button {
   cursor: pointer;
 }
+.creative-preferences .preference-item,
+.draft-direction .preference-item {
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+.preference-meta {
+  font-size: 0.85em;
+  color: var(--muted);
+}
 .draft-actions button[aria-pressed="true"] {
   border-color: var(--blue);
   color: var(--blue);

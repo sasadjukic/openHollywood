@@ -67,6 +67,8 @@ try {
     direction,
     finished = false;
   const savedNotes = [];
+  let remembered = null;
+  let usedPreferences = [];
   let edit;
   let branch = false;
   let branchFinished = false;
@@ -114,7 +116,20 @@ try {
     const url = new URL(route.request().url()).pathname;
     const last = url.split("/").at(-1);
     let json;
-    if (url.includes("/blueprint-branches/")) {
+    if (last === "preferences") {
+      json = remembered ? [remembered] : [];
+    } else if (url.includes("/preferences/")) {
+      const change = route.request().postDataJSON();
+      assert.equal(change.expected_version, remembered?.version ?? 0);
+      remembered = {
+        id: last,
+        source_draft_id: "first",
+        source_note_id: change.source_note_id,
+        value: change.value,
+        version: change.expected_version + 1,
+      };
+      json = remembered;
+    } else if (url.includes("/blueprint-branches/")) {
       assert.match(url, /drafts\/edited\/blueprint-branches\//);
       assert.deepEqual(route.request().postDataJSON(), {
         preserve: "Keep the ferry bell.",
@@ -151,6 +166,7 @@ try {
     } else if (url.includes("/rewrites/")) {
       assert.equal(route.request().method(), "PUT");
       direction = route.request().postDataJSON();
+      usedPreferences = [structuredClone(remembered)];
       assert.deepEqual(direction, {
         notes: [
           ...savedNotes.map((s) => s.note),
@@ -230,6 +246,7 @@ try {
             : s,
         ),
         saved_notes: last === "first" ? savedNotes : [],
+        applied_preferences: last === "second" ? usedPreferences : [],
       };
     } else {
       const reads = {
@@ -413,14 +430,58 @@ try {
   await dialog.waitFor({ state: "hidden" });
   await page.reload();
   await readButton.click();
+  const preferencesTab = reader.getByRole("button", {
+    name: "Creative preferences",
+    exact: true,
+  });
+  await preferencesTab.click();
+  await reader.getByRole("button", { name: "Remember a preference" }).click();
+  await reader.getByLabel("Start from a note").selectOption("0");
+  await reader
+    .getByLabel("Preference", { exact: true })
+    .fill("Leave room for silence.");
+  await reader.getByLabel("Apply in").selectOption("");
+  await reader.getByLabel("Exception for one scene").selectOption("scene-1");
+  await reader
+    .getByLabel("Use instead in this scene")
+    .fill("Let the courier interrupt.");
+  await reader.getByLabel("Example (optional)").selectOption("avoid");
+  await reader.getByLabel("Example wording").fill("She felt very worried.");
+  await reader
+    .getByLabel("Why this example matters")
+    .fill("The gesture already shows it.");
+  await reader.getByRole("button", { name: "Save preference" }).click();
+  await reader.getByText("Saved for future drafts.").waitFor();
+  await reader.getByText("Original passage and note", { exact: true }).click();
+  await reader
+    .getByText(/Note from scene 1 · Make the second reply quieter/)
+    .waitFor();
   await reader.getByRole("button", { name: "Request a rewrite" }).click();
+  await reader.getByText(/Saved preferences for this rewrite/).click();
+  await reader
+    .getByText("Let the courier interrupt.", { exact: false })
+    .waitFor();
+  const preferencesOnly = reader.getByLabel(
+    "Use saved preferences without adding a rewrite note",
+  );
+  await preferencesOnly.check();
+  assert.ok(
+    await reader.getByRole("button", { name: "Start rewrite" }).isEnabled(),
+  );
+  await preferencesOnly.uncheck();
   await reader
     .getByRole("group", { name: "Saved passage notes and examples" })
     .waitFor();
   assert.equal(
     await reader.getByRole("checkbox", { checked: true }).count(),
-    2,
+    1,
   );
+  // Remembering a passage note doesn't silently resend it as a one-time instruction.
+  await reader
+    .getByRole("group", { name: "Saved passage notes and examples" })
+    .getByRole("checkbox")
+    .first()
+    .check();
   await reader.getByRole("button", { name: "Add another note" }).click();
   await reader.getByLabel("Scope for note 1").selectOption("2");
   await reader
@@ -445,6 +506,14 @@ try {
   await reader
     .getByText("Mara slid the letter into the river.", { exact: true })
     .waitFor();
+  await preferencesTab.click();
+  await reader.getByRole("button", { name: "Retire", exact: true }).click();
+  await reader.getByText("Retired for future drafts.").waitFor();
+  await reader.getByText("Retired preferences", { exact: true }).click();
+  await reader.getByRole("button", { name: "Restore", exact: true }).waitFor();
+  await reader.getByRole("button", { name: "Read", exact: true }).click();
+  await reader.getByText(/Creative preferences used for this draft/).click();
+  await reader.getByText(/v1 · This story/).waitFor();
   await reader.getByRole("button", { name: "Compare drafts" }).click();
   await reader
     .getByText("1 of 3 scenes changed. Typography only in 1.")

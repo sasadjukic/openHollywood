@@ -26,7 +26,7 @@ archive of the original analysis and may contain older or broader wording. When 
 | `guardrails.md` | Run limits, completion controls, and mature fiction | Accepted direction |
 | `formatting_strategy.md` | Canonical formats and deterministic export | Accepted direction |
 | `ui_ux.md` | Workspace interaction and visual direction | Accepted direction |
-| [Producer-directed revisions](producer_revision_plan.md) | Inline artifact edits, rewrite rounds, and returning to pre-production | The producer verified all three passage actions on *Innocence*. A finished draft can now open a working blueprint for a different direction. |
+| [Producer-directed revisions](producer_revision_plan.md) | Inline artifact edits, rewrite rounds, returning to pre-production and creative preferences | The producer confirmed the revised opening and ending of *Innocence*. The next trial follows a saved preference and a scene exception through later drafts. |
 | `what_fully_agentic_should_mean.md` | Product definition of bounded agency | Accepted direction |
 | `step_by_step_implementation.md` | Authoritative implementation progress | Active tracker |
 | `open_hollywood_rewrite_report.md` | Complete initial analysis | Archived reference |

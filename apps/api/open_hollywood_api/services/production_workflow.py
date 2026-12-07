@@ -72,6 +72,7 @@ from open_hollywood_api.persistence.models import (
 )
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
 from open_hollywood_api.services.blueprint_review import matches_approved_lineage, planning_sources
+from open_hollywood_api.services.creative_preferences import freeze_preferences
 from open_hollywood_api.services.producer_direction import frozen_plan
 from open_hollywood_api.services.run_controls import (
     RunControlError,
@@ -669,7 +670,24 @@ class SceneProductionService:
             if rewrite_run_id and production_run:
                 expected_input["producer_rewrite"] = production_run.input_state["producer_rewrite"]
             elif branch := blueprint_run.input_state.get("draft_branch"):
-                expected_input["draft_branch"] = branch
+                # A resumed production retains the snapshot from its first handoff.
+                branch_input = dict(branch)
+                if production_run is None:
+                    source = _require_run(session, UUID(branch["source_run_id"]))
+                    if source.project_id != blueprint_run.project_id:
+                        raise SceneProductionWorkflowRunError(
+                            "The source draft belongs to another project."
+                        )
+                    preferences = freeze_preferences(
+                        session, source, [s.id for s in blueprint.scene_plans]
+                    )
+                else:
+                    preferences = production_run.input_state.get("draft_branch", {}).get(
+                        "preferences", []
+                    )
+                if preferences:
+                    branch_input["preferences"] = preferences
+                expected_input["draft_branch"] = branch_input
             if production_run is not None:
                 if "producer_review_version" in production_run.input_state:
                     expected_input["producer_review_version"] = production_run.input_state[

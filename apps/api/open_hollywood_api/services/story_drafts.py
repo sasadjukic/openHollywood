@@ -23,6 +23,14 @@ from open_hollywood_api.persistence.models import (
     WorkflowRun,
 )
 from open_hollywood_api.services.blueprint_continuation import saved_blueprint_review
+from open_hollywood_api.services.creative_preferences import (
+    CreativePreference,
+    PreferenceChange,
+    freeze_preferences,
+    save_preference,
+    scene_direction,
+    visible_preferences,
+)
 from open_hollywood_api.services.draft_comparison import (
     ParagraphChange,
     Span,
@@ -68,8 +76,17 @@ class SavedPassageNote(BaseModel):
 
 class RewriteRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    notes: tuple[ProducerNote, ...] = Field(min_length=1, max_length=3)
+    notes: tuple[ProducerNote, ...] = Field(max_length=3)
     preserve: NoteText | None = None
+    preferences_only: bool = False
+
+    @model_validator(mode="after")
+    def check_direction(self) -> Self:
+        if self.preferences_only == bool(self.notes):
+            raise ValueError(
+                "Supply one to three notes or explicitly choose saved preferences alone."
+            )
+        return self
 
 
 class BranchRequest(BaseModel):
@@ -108,6 +125,7 @@ class StoryDraft(BaseModel):
     saved_notes: list[SavedPassageNote] = Field(default_factory=list)
     can_revisit_blueprint: bool = False
     suggested_keep: str | None = None
+    applied_preferences: list[CreativePreference] = Field(default_factory=list)
 
 
 class SceneComparison(BaseModel):
@@ -141,6 +159,12 @@ def rewrite_context(
         "preserve": frozen.get("preserve") if branch else frozen["direction"].get("preserve"),
     }
     versions: list[UUID] = []
+    if preferences := [
+        entry
+        for raw in frozen.get("preferences", [])
+        if (entry := scene_direction(CreativePreference.model_validate(raw), scene_id))
+    ]:
+        packet["creative_preferences"] = preferences
     if branch:
         packet["revisited_blueprint"] = True
         packet["source_blueprint_version_id"] = branch["source_blueprint_version_id"]
@@ -364,6 +388,9 @@ def _read(
             run_id=run.id,
             blueprint_version_id=run.input_state["approved_blueprint_version_id"],
             scenes=scenes,
+            applied_preferences=(
+                run.input_state.get("producer_rewrite") or run.input_state.get("draft_branch") or {}
+            ).get("preferences", []),
             saved_notes=[
                 SavedPassageNote.model_validate(payload)
                 for payload in session.scalars(
@@ -464,6 +491,28 @@ class StoryDraftStore:
     def library(self, project_id: UUID) -> DraftLibrary:
         with self._sessions() as session:
             return _library(session, _project(session, project_id))
+
+    def preferences(self, project_id: UUID, run_id: UUID) -> list[CreativePreference]:
+        with self._sessions() as session:
+            run, _, _ = _read(session, project_id, run_id)
+            return visible_preferences(session, run)
+
+    def change_preference(
+        self, project_id: UUID, run_id: UUID, key: UUID, change: PreferenceChange
+    ) -> CreativePreference:
+        with self._sessions.begin() as session:
+            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            run, draft, _ = _read(session, project_id, run_id)
+            if not _can_rewrite(run):
+                raise DraftError("Choose a completed workspace draft to save a preference.")
+            return save_preference(
+                session,
+                run,
+                key,
+                change,
+                {s.scene_id for s in draft.scenes},
+                {n.id for n in draft.saved_notes},
+            )
 
     def read(self, project_id: UUID, run_id: UUID) -> StoryDraft:
         with self._sessions() as session:
@@ -732,6 +781,13 @@ class StoryDraftStore:
                     "continuity_changes", []
                 ),
             }
+            preferences = freeze_preferences(session, source, [s.scene_id for s in draft.scenes])
+            if preferences:
+                rewrite["preferences"] = preferences
+            elif not request.notes:
+                raise DraftError(
+                    "Give a rewrite note or save a preference that applies to this draft."
+                )
             _pin_current(session, project)
             session.add(
                 WorkflowRun(
