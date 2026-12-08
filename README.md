@@ -4,6 +4,9 @@ Open Hollywood is a local-first agentic story studio that turns a user premise
 into an approved story blueprint and then autonomously produces a versioned,
 evaluated, properly formatted work through a durable specialist-agent workflow.
 
+The [producer’s guide to revisions](open_hollywood_bible/producer_revision_guide.md)
+walks through editing a blueprint, directing rewrites and comparing drafts.
+
 ## Project status
 
 **2026-10-16 — Fulfillment handoff implementation:** new production runs use prompt

@@ -26,7 +26,8 @@ archive of the original analysis and may contain older or broader wording. When 
 | `guardrails.md` | Run limits, completion controls, and mature fiction | Accepted direction |
 | `formatting_strategy.md` | Canonical formats and deterministic export | Accepted direction |
 | `ui_ux.md` | Workspace interaction and visual direction | Accepted direction |
-| [Producer-directed revisions](producer_revision_plan.md) | Inline artifact edits, rewrite rounds, returning to pre-production and creative preferences | The producer confirmed the revised opening and ending of *Innocence*. The next trial follows a saved preference and a scene exception through later drafts. |
+| [Producer’s guide to revisions](producer_revision_guide.md) | How to use the seven producer tools and test them on a new story | Pre-alpha user guide |
+| [Producer-directed revision plan](producer_revision_plan.md) | Implementation sequence, design decisions and manual trials | All seven tools are implemented. The producer tested scoped rewrites on *Innocence* from Draft 7. |
 | `what_fully_agentic_should_mean.md` | Product definition of bounded agency | Accepted direction |
 | `step_by_step_implementation.md` | Authoritative implementation progress | Active tracker |
 | `open_hollywood_rewrite_report.md` | Complete initial analysis | Archived reference |
