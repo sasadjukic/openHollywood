@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Awaitable, Callable, Mapping
 from decimal import Decimal
-from typing import Any, TypedDict, cast
+from typing import Any, NotRequired, TypedDict, cast
 from uuid import UUID
 
 from langchain_core.runnables import Runnable, RunnableLambda
@@ -92,6 +92,8 @@ class ProductionUnitState(TypedDict):
     characters: list[ProductionCharacterState]
     context_artifacts: list[DialogueArtifactReferenceState]
     dialogue_pass: DialoguePassConfigurationState | None
+    source_draft: NotRequired[DialogueArtifactReferenceState]
+    accepted_history: NotRequired[list[DialogueArtifactReferenceState]]
 
 
 class AcceptedProductionUnitState(TypedDict):
@@ -281,7 +283,57 @@ def build_scene_production_graph(
         _runnable(_accept_node(lifecycle)),
         **_node_policy(ProductionNode.ACCEPT),
     )
-    builder.add_edge(START, ProductionNode.DRAFT.value)
+
+    async def reuse(state: ProductionGraphState) -> dict[str, Any]:
+        production = _production_from_state(state)
+        unit = _current_unit(state, production)
+        await lifecycle.node_started(production.workflow_run_id, ProductionNode.REUSE)
+        if unit.source_draft is None or state.get("current_revision_number") != 0:
+            raise SceneProductionStateError("No source scene is pinned for this assignment.")
+        draft = _artifact_to_state(unit.source_draft)
+        update: dict[str, Any] = {
+            "current_draft_artifact": draft,
+            "draft_artifacts": [*state.get("draft_artifacts", []), draft],
+        }
+        if unit.accepted_history:
+            before, critique, report, delta, bible = unit.accepted_history
+            if before != _required_current_artifact(state, "current_story_bible_artifact"):
+                raise SceneProductionStateError(
+                    "The accepted scene history diverges from this draft."
+                )
+            update.update(
+                current_critique_artifact=_artifact_to_state(critique),
+                current_continuity_artifact=_artifact_to_state(report),
+                current_story_bible_update_artifact=_artifact_to_state(delta),
+                current_story_bible_artifact=_artifact_to_state(bible),
+                story_bible_artifacts=[
+                    *state.get("story_bible_artifacts", []),
+                    _artifact_to_state(bible),
+                ],
+                current_acceptance_reason=UnitAcceptanceReason.CARRIED_FORWARD.value,
+            )
+        await lifecycle.node_completed(
+            production.workflow_run_id, ProductionNode.REUSE, (unit.source_draft,)
+        )
+        return update
+
+    builder.add_node(
+        ProductionNode.REUSE.value, _runnable(reuse), **_node_policy(ProductionNode.REUSE)
+    )
+    builder.add_conditional_edges(
+        START,
+        _route_after_acceptance,
+        {"next": ProductionNode.DRAFT.value, "reuse": ProductionNode.REUSE.value, "complete": END},
+    )
+    builder.add_conditional_edges(
+        ProductionNode.REUSE.value,
+        lambda state: (
+            "accept"
+            if state.get("current_acceptance_reason") == UnitAcceptanceReason.CARRIED_FORWARD
+            else "check"
+        ),
+        {"accept": ProductionNode.ACCEPT.value, "check": ProductionNode.CRITIQUE.value},
+    )
     builder.add_conditional_edges(
         ProductionNode.DRAFT.value,
         _route_after_draft,
@@ -329,6 +381,7 @@ def build_scene_production_graph(
         _route_after_acceptance,
         {
             "next": ProductionNode.DRAFT.value,
+            "reuse": ProductionNode.REUSE.value,
             "complete": END,
         },
     )
@@ -992,7 +1045,10 @@ def _route_after_continuity(state: ProductionGraphState) -> str:
 
 
 def _route_after_acceptance(state: ProductionGraphState) -> str:
-    return "complete" if state.get("production_complete") is True else "next"
+    if state.get("production_complete") is True:
+        return "complete"
+    unit = state["production_units"][state["current_unit_index"]]
+    return "reuse" if unit.get("source_draft") else "next"
 
 
 def _current_acceptance_reason(
@@ -1260,7 +1316,7 @@ def _all_inputs(task: SceneWritingTask) -> tuple[ArtifactReference, ...]:
 
 def _unit_to_state(unit: ProductionUnitInput) -> ProductionUnitState:
     dialogue = unit.dialogue_pass
-    return {
+    state: ProductionUnitState = {
         "unit_id": unit.unit_id,
         "unit_number": unit.unit_number,
         "plan": _artifact_to_state(unit.plan),
@@ -1285,6 +1341,11 @@ def _unit_to_state(unit: ProductionUnitInput) -> ProductionUnitState:
             }
         ),
     }
+    if unit.source_draft:
+        state["source_draft"] = _artifact_to_state(unit.source_draft)
+    if unit.accepted_history:
+        state["accepted_history"] = [_artifact_to_state(r) for r in unit.accepted_history]
+    return state
 
 
 def _unit_from_state(value: ProductionUnitState) -> ProductionUnitInput:
@@ -1304,6 +1365,10 @@ def _unit_from_state(value: ProductionUnitState) -> ProductionUnitInput:
             )
         )
         return ProductionUnitInput(
+            source_draft=_optional_artifact_from_state(value.get("source_draft")),
+            accepted_history=tuple(
+                _artifact_from_state(r) for r in value.get("accepted_history", [])
+            ),
             unit_id=value["unit_id"],
             unit_number=value["unit_number"],
             plan=_artifact_from_state(value["plan"]),

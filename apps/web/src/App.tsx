@@ -38,6 +38,7 @@ import {
 import { ArtifactInspector } from "./components/ArtifactInspector";
 import { BlueprintWarnings } from "./components/BlueprintWarnings";
 import { DraftReader } from "./components/DraftReader";
+import { BranchScope } from "./components/RewriteScope";
 import { ModelSettings } from "./components/ModelSettings";
 import { Timeline } from "./components/Timeline";
 import { WorkspacePanels } from "./components/WorkspacePanels";
@@ -1114,9 +1115,22 @@ export function App() {
                         ? "The new direction is ready to read and compare with its source."
                         : activeRun.workflow_name === "story_blueprint" &&
                             activeRun.status !== "succeeded"
-                          ? `Approval will redraft ${String(items.filter((i) => i.section === "scene_plans").length || "all")} scenes. A change in direction can affect the setup as well as the ending.`
-                          : "The approved blueprint starts a separate full production."}
+                          ? "Approval starts a separate production. Review the scene scope before approving."
+                          : "The approved blueprint starts a separate production."}
                     </p>
+                    {activeRun.status === "paused" &&
+                      activeRun.workflow_name === "story_blueprint" &&
+                      activeRun.review_blueprint_version_id && (
+                        <BranchScope
+                          key={
+                            activeRun.id + activeRun.review_blueprint_version_id
+                          }
+                          project={workspace.project.id}
+                          source={branchSource}
+                          review={activeRun.id}
+                          version={activeRun.review_blueprint_version_id}
+                        />
+                      )}
                     <button
                       className="text-button"
                       onClick={() => {

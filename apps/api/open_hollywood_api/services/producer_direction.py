@@ -196,6 +196,13 @@ def scene_checks(fields: dict[str, str], packet: dict[str, Any]) -> dict[str, st
         checks[f"story_note_{i}"] = (
             f"Apply the producer's direction {text!r} wherever it affects this scene."
         )
+    for i, text in enumerate(
+        packet.get("related_scene_notes", []), len(packet.get("whole_story_notes", [])) + 1
+    ):
+        checks[f"story_note_{i}"] = (
+            f"Check this scene's setup, knowledge, motivation and payoff for {text!r}. "
+            "Keep the requested event in its assigned scene. Explain if this scene is unaffected."
+        )
     if keep := packet.get("preserve"):
         checks["keep"] = (
             "Preserve the following in this scene wherever it occurs in the source, including "

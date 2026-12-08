@@ -59,6 +59,7 @@ class ProductionNode(StrEnum):
     """Fixed nodes in the scene-by-scene production graph."""
 
     DRAFT = "draft"
+    REUSE = "reuse_source_scene"
     DIALOGUE_PASS = "dialogue_pass"
     DIALOGUE_INTEGRATION = "dialogue_integration"
     CRITIQUE = "critique"
@@ -73,6 +74,7 @@ class UnitAcceptanceReason(StrEnum):
     """Deterministic reason a produced unit became canonical."""
 
     PASSED_RUBRIC = "passed_rubric"
+    CARRIED_FORWARD = "carried_forward"
     REVISION_LIMIT_REACHED = "revision_limit_reached"
 
 
@@ -96,6 +98,9 @@ class ProductionNodeDefinition:
 
 PRODUCTION_NODE_DEFINITIONS: Mapping[ProductionNode, ProductionNodeDefinition] = MappingProxyType(
     {
+        ProductionNode.REUSE: ProductionNodeDefinition(
+            node=ProductionNode.REUSE, specialist_role=None, max_attempts=1
+        ),
         ProductionNode.DRAFT: ProductionNodeDefinition(
             node=ProductionNode.DRAFT,
             specialist_role=SCENE_WRITER_ROLE,
@@ -201,8 +206,25 @@ class ProductionUnitInput:
     characters: tuple[ProductionCharacterReference, ...]
     context_artifacts: tuple[ArtifactReference, ...] = ()
     dialogue_pass: DialoguePassConfiguration | None = None
+    source_draft: ArtifactReference | None = None
+    # Exact accepted transition: incoming bible, critique, report, update, resulting bible.
+    accepted_history: tuple[ArtifactReference, ...] = ()
 
     def __post_init__(self) -> None:
+        if self.source_draft and self.source_draft.kind is not ArtifactKind.SCENE_DRAFT:
+            raise ValueError("Scene reuse requires an exact manuscript scene.")
+        if self.accepted_history and (
+            not self.source_draft
+            or tuple(r.kind for r in self.accepted_history)
+            != (
+                ArtifactKind.STORY_BIBLE,
+                ArtifactKind.CRITIQUE,
+                ArtifactKind.CONTINUITY_REPORT,
+                ArtifactKind.STORY_BIBLE_UPDATE,
+                ArtifactKind.STORY_BIBLE,
+            )
+        ):
+            raise ValueError("Scene reuse requires a complete accepted transition.")
         if not self.unit_id.strip():
             raise ValueError("unit_id must not be empty")
         if not _is_integer(self.unit_number) or self.unit_number < 1:

@@ -1386,6 +1386,35 @@ textarea:focus-visible {
 .draft-message {
   padding: 0 20px;
 }
+.scope-rows {
+  padding-inline-start: 1.4rem;
+}
+.scope-rows li {
+  margin-bottom: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.branch-scope {
+  margin-block: 0.6rem;
+}
+.branch-scope fieldset,
+.scope-fields {
+  min-width: 0;
+  border: 0;
+  padding: 0.4rem 0;
+}
+.scope-fields label {
+  display: block;
+  margin-block: 0.4rem;
+}
+.scope-fields select {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--panel-deep);
+  color: var(--text);
+  padding: 0.4rem;
+}
 .blueprint-warnings {
   border: 1px solid var(--border);
   border-radius: 0.65rem;

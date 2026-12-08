@@ -72,6 +72,25 @@ try {
   let edit;
   let branch = false;
   let branchFinished = false;
+  let previewedScope;
+  let branchOptions = { impact: "full", widen: [] };
+  function scopePlan(options, branchReview = false) {
+    return {
+      options,
+      key: options.impact.padEnd(64, "0"),
+      scenes: scenes(false).map((s, i) => ({
+        ...s,
+        source_version_id: s.version_id,
+        action:
+          branchReview && options.impact !== "full" && i !== 2
+            ? "check"
+            : "rewrite",
+        reason: branchReview
+          ? "Review the changed blueprint."
+          : "An active creative preference applies here.",
+      })),
+    };
+  }
   const revisionText =
     "Keep the greeting at the landing and revise the final exchange. "
       .repeat(8)
@@ -129,6 +148,14 @@ try {
         version: change.expected_version + 1,
       };
       json = remembered;
+    } else if (last === "rewrite-scope") {
+      previewedScope = scopePlan(route.request().postDataJSON().scope);
+      json = previewedScope;
+    } else if (url.includes("/branch-scope/")) {
+      const request = route.request().postDataJSON();
+      assert.equal(request.version_id, version.id);
+      if (request.save) branchOptions = request.options;
+      json = scopePlan(request.options ?? branchOptions, true);
     } else if (url.includes("/blueprint-branches/")) {
       assert.match(url, /drafts\/edited\/blueprint-branches\//);
       assert.deepEqual(route.request().postDataJSON(), {
@@ -173,6 +200,8 @@ try {
           { scene_number: 2, text: "Let Mara give up the letter." },
         ],
         preserve: "Keep the ferry bell.",
+        scope: { impact: "story", widen: ["scene-2"] },
+        preview_key: previewedScope.key,
       });
       json = "second";
     } else if (last === "selection") {
@@ -247,6 +276,20 @@ try {
         ),
         saved_notes: last === "first" ? savedNotes : [],
         applied_preferences: last === "second" ? usedPreferences : [],
+        rewrite_result:
+          last === "second"
+            ? {
+                plan: previewedScope,
+                prose_unchanged: ["scene-0"],
+                writer_scenes: ["scene-0", "scene-1", "scene-2"],
+                model_calls: 12,
+                input_tokens: 850,
+                output_tokens: 750,
+                cost_usd: "0.14",
+                source_model_calls: 15,
+                source_cost_usd: null,
+              }
+            : null,
       };
     } else {
       const reads = {
@@ -466,7 +509,9 @@ try {
   );
   await preferencesOnly.check();
   assert.ok(
-    await reader.getByRole("button", { name: "Start rewrite" }).isEnabled(),
+    await reader
+      .getByRole("button", { name: "Preview rewrite scope" })
+      .isEnabled(),
   );
   await preferencesOnly.uncheck();
   await reader
@@ -499,6 +544,15 @@ try {
     await reader.getByLabel("Producer note 1").inputValue(),
     "Let Mara give up the letter.",
   );
+  const previewButton = reader.getByRole("button", {
+    name: "Preview rewrite scope",
+  });
+  await previewButton.click();
+  await reader.getByText("The Fare · Rewrite").waitFor();
+  assert.equal(direction, undefined);
+  await reader.getByText("Also rewrite specific scenes").click();
+  await reader.getByLabel("3. The Landing").check();
+  await previewButton.click();
   await reader.getByRole("button", { name: "Start rewrite" }).click();
   await reader.getByText("The rewrite is in production.").waitFor();
   assert.ok(await readButton.isEnabled());
@@ -512,6 +566,14 @@ try {
   await reader.getByText("Retired preferences", { exact: true }).click();
   await reader.getByRole("button", { name: "Restore", exact: true }).waitFor();
   await reader.getByRole("button", { name: "Read", exact: true }).click();
+  await reader.getByText("Rewrite scope and actual usage").click();
+  await reader.getByText("12 model calls").waitFor();
+  await reader
+    .getByText(
+      "Source attempt · 15 calls · cost unavailable for one or more calls.",
+    )
+    .waitFor();
+  await reader.getByText(/Prose unchanged · Writer produced a draft/).waitFor();
   await reader.getByText(/Creative preferences used for this draft/).click();
   await reader.getByText(/v1 · This story/).waitFor();
   await reader.getByRole("button", { name: "Compare drafts" }).click();
@@ -574,7 +636,17 @@ try {
     .fill("Keep the ferry bell.");
   await reader.getByRole("button", { name: "Open working blueprint" }).click();
   const review = page.getByRole("region", { name: "Revisited blueprint" });
-  await review.getByText(/Approval will redraft/).waitFor();
+  await review.getByText(/Approval starts a separate production/).waitFor();
+  await review.getByText("Review production scope").click();
+  await review.getByText("The Fare · Rewrite").waitFor();
+  await review.getByLabel("What kind of change is this?").selectOption("story");
+  await review.getByText("The Fare · Check continuity").waitFor();
+  await review.getByRole("button", { name: "Save production scope" }).click();
+  await review
+    .getByRole("button", { name: "Save production scope" })
+    .waitFor({ state: "hidden" });
+  assert.equal(branchOptions.impact, "story");
+  await review.getByText("Review production scope").click();
   await page
     .getByRole("complementary", { name: "Artifact inspector" })
     .getByText("In review", { exact: true })

@@ -15,6 +15,7 @@ from open_hollywood_api.services.blueprint_workflow import (
 )
 from open_hollywood_api.services.creative_preferences import CreativePreference, PreferenceChange
 from open_hollywood_api.services.draft_passages import DraftError, PassageEdit
+from open_hollywood_api.services.rewrite_scope import BranchScopeRequest, ScopePreview
 from open_hollywood_api.services.story_drafts import (
     BranchRequest,
     DraftLibrary,
@@ -102,6 +103,22 @@ def commission_rewrite(
 ) -> UUID:
     with draft_errors():
         return store.drafts.commission(project_id, run_id, request_id, request)
+
+
+@router.post("/{run_id}/rewrite-scope", operation_id="previewRewriteScope")
+def preview_rewrite_scope(
+    project_id: UUID, run_id: UUID, request: RewriteRequest, store: Store
+) -> ScopePreview:
+    with draft_errors():
+        return store.drafts.preview(project_id, run_id, request)
+
+
+@router.post("/{run_id}/branch-scope/{review_id}", operation_id="reviewBranchScope")
+def review_branch_scope(
+    project_id: UUID, run_id: UUID, review_id: UUID, request: BranchScopeRequest, store: Store
+) -> ScopePreview:
+    with draft_errors():
+        return store.drafts.branch_scope(project_id, run_id, review_id, request)
 
 
 @router.put("/{run_id}/blueprint-branches/{request_id}", operation_id="revisitDraftBlueprint")

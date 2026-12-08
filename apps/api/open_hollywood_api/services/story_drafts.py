@@ -9,6 +9,7 @@ from open_hollywood_engine.evaluations import canonical_sha256
 from open_hollywood_engine.workflows import (
     SCENE_PRODUCTION_GRAPH_VERSION,
     SCENE_PRODUCTION_WORKFLOW_NAME,
+    RunPauseReason,
 )
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from sqlalchemy import func, select
@@ -17,12 +18,14 @@ from sqlalchemy.orm import Session, sessionmaker
 from open_hollywood_api.persistence.models import (
     Artifact,
     ArtifactVersion,
+    HumanDecision,
     Project,
     RunStatus,
     WorkflowEvent,
     WorkflowRun,
 )
 from open_hollywood_api.services.blueprint_continuation import saved_blueprint_review
+from open_hollywood_api.services.blueprint_review import current_review
 from open_hollywood_api.services.creative_preferences import (
     CreativePreference,
     PreferenceChange,
@@ -47,6 +50,16 @@ from open_hollywood_api.services.draft_passages import (
 )
 from open_hollywood_api.services.exports import ExportNotReadyError, accepted_scene_ids
 from open_hollywood_api.services.producer_direction import frozen_plan
+from open_hollywood_api.services.rewrite_scope import (
+    BranchScopeRequest,
+    RewriteResult,
+    ScopeOptions,
+    ScopePreview,
+    estimated_production_cost,
+    plan_scope,
+    review_copy_id,
+)
+from open_hollywood_api.services.run_controls import run_usage
 
 type NoteText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
@@ -79,6 +92,8 @@ class RewriteRequest(BaseModel):
     notes: tuple[ProducerNote, ...] = Field(max_length=3)
     preserve: NoteText | None = None
     preferences_only: bool = False
+    scope: ScopeOptions | None = None
+    preview_key: str | None = Field(default=None, min_length=64, max_length=64)
 
     @model_validator(mode="after")
     def check_direction(self) -> Self:
@@ -126,6 +141,7 @@ class StoryDraft(BaseModel):
     can_revisit_blueprint: bool = False
     suggested_keep: str | None = None
     applied_preferences: list[CreativePreference] = Field(default_factory=list)
+    rewrite_result: RewriteResult | None = None
 
 
 class SceneComparison(BaseModel):
@@ -159,6 +175,23 @@ def rewrite_context(
         "preserve": frozen.get("preserve") if branch else frozen["direction"].get("preserve"),
     }
     versions: list[UUID] = []
+    scope = frozen.get("scope_plan", {})
+    if scope.get("options", {}).get("impact") in {"story", "full"}:
+        related = [
+            f"Scene {n.scene_number}: {n.text}"
+            for n in notes
+            if n.scene_number and n.scene_number != number
+        ]
+        if branch:
+            for row in scope["scenes"]:
+                if row["scene_id"] == scene_id:
+                    continue
+                if detail := branch.get("scene_changes", {}).get(row["scene_id"]):
+                    related.append(f"Scene {row['scene_number']} ({row['title']}): {detail}")
+            if related:
+                versions.append(UUID(run.input_state["approved_blueprint_version_id"]))
+        if related:
+            packet["related_scene_notes"] = related
     if preferences := [
         entry
         for raw in frozen.get("preferences", [])
@@ -167,6 +200,8 @@ def rewrite_context(
         packet["creative_preferences"] = preferences
     if branch:
         packet["revisited_blueprint"] = True
+        if scope and scope["options"]["impact"] != "full":
+            packet["scoped_blueprint"] = True
         packet["source_blueprint_version_id"] = branch["source_blueprint_version_id"]
         versions.append(UUID(branch["source_blueprint_version_id"]))
         if scene_id not in branch["source_scenes"]:
@@ -193,7 +228,11 @@ def rewrite_context(
         reference = session.get_one(
             ArtifactVersion, previous_version_id or UUID(frozen["source_scenes"][scene_id])
         )
-        if previous_version_id:
+        src_id = UUID(frozen["source_scenes"][scene_id])
+        if previous_version_id and previous_version_id not in (
+            src_id,
+            review_copy_id(run.id, src_id),
+        ):
             protected = _writer_locations(reference)
         prose = reference.content["prose"]
         entries = []
@@ -447,13 +486,17 @@ def _protections(session: Session, source: WorkflowRun, draft: StoryDraft) -> di
     state = source.input_state
     if edit := state.get("producer_edit"):
         return dict(edit["protected"])
-    protected = (state.get("producer_rewrite") or state.get("draft_branch") or {}).get(
-        "protected", {}
-    )
+    frozen = state.get("producer_rewrite") or state.get("draft_branch") or {}
+    protected = frozen.get("protected", {})
     return {
-        s.scene_id: _writer_locations(session.get_one(ArtifactVersion, s.version_id))
+        s.scene_id: (
+            protected[s.scene_id]
+            if s.version_id in (src_id, review_copy_id(source.id, src_id))
+            else _writer_locations(session.get_one(ArtifactVersion, s.version_id))
+        )
         for s in draft.scenes
         if s.scene_id in protected
+        for src_id in [UUID(frozen["source_scenes"][s.scene_id])]
     }
 
 
@@ -517,6 +560,47 @@ class StoryDraftStore:
     def read(self, project_id: UUID, run_id: UUID) -> StoryDraft:
         with self._sessions() as session:
             run, draft, _ = _read(session, project_id, run_id)
+            frozen = (
+                run.input_state.get("producer_rewrite") or run.input_state.get("draft_branch") or {}
+            )
+            if raw := frozen.get("scope_plan"):
+                preview = ScopePreview.model_validate(raw)
+                old = {
+                    s.scene_id: session.get_one(ArtifactVersion, s.source_version_id).content[
+                        "prose"
+                    ]
+                    for s in preview.scenes
+                    if s.source_version_id
+                }
+                written = {
+                    v.content.get("scene_id")
+                    for inv in run.invocations
+                    if inv.specialist_role == "scene_writer"
+                    for v in inv.output_versions
+                    if v.artifact.artifact_type == "scene_draft"
+                }
+                usage = run_usage(run)
+                source_id = (
+                    UUID(frozen["source_run_id"])
+                    if "source_run_id" in frozen
+                    else run.parent_workflow_run_id
+                )
+                if source_id is None:
+                    raise DraftError("The source manuscript is unavailable.")
+                source = session.get_one(WorkflowRun, source_id)
+                draft.rewrite_result = RewriteResult(
+                    plan=preview,
+                    prose_unchanged=[
+                        s.scene_id for s in draft.scenes if old.get(s.scene_id) == s.prose
+                    ],
+                    writer_scenes=[s.scene_id for s in draft.scenes if s.scene_id in written],
+                    model_calls=usage.model_calls,
+                    input_tokens=usage.input_tokens,
+                    output_tokens=usage.output_tokens,
+                    cost_usd=estimated_production_cost(run.invocations),
+                    source_model_calls=len(source.invocations),
+                    source_cost_usd=estimated_production_cost(source.invocations),
+                )
             if _can_rewrite(run):
                 version = session.get(ArtifactVersion, draft.blueprint_version_id)
                 draft.can_revisit_blueprint = (
@@ -723,6 +807,94 @@ class StoryDraftStore:
             )
             return run_id
 
+    def preview(self, project_id: UUID, source_id: UUID, request: RewriteRequest) -> ScopePreview:
+        with self._sessions() as session:
+            source, draft, _ = _read(session, project_id, source_id)
+            if not _can_rewrite(source):
+                raise DraftError("Choose a completed workspace draft.")
+            for note in request.notes:
+                if note.scene_number and note.scene_number > len(draft.scenes):
+                    raise DraftError("Choose a scene from this draft.")
+                if (
+                    note.passage
+                    and _selected_scene(draft, note.passage).scene_number != note.scene_number
+                ):
+                    raise DraftError("The passage belongs to another scene.")
+            preferences = freeze_preferences(session, source, [s.scene_id for s in draft.scenes])
+            if not request.notes and not preferences:
+                raise DraftError("No active preference applies to this draft.")
+            frozen = {
+                "direction": request.model_dump(mode="json"),
+                "preferences": preferences,
+                "source_scenes": {s.scene_id: str(s.version_id) for s in draft.scenes},
+                "continuity_changes": source.input_state.get("producer_edit", {}).get(
+                    "continuity_changes", []
+                ),
+            }
+            return plan_scope(
+                session,
+                source,
+                session.get_one(ArtifactVersion, draft.blueprint_version_id),
+                frozen,
+                request.scope or ScopeOptions(impact="full"),
+                branch=False,
+            )[0]
+
+    def branch_scope(
+        self, project_id: UUID, source_id: UUID, review_id: UUID, request: BranchScopeRequest
+    ) -> ScopePreview:
+        with self._sessions.begin() as session:
+            if request.save:
+                session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            run = session.get(WorkflowRun, review_id)
+            source = session.get(WorkflowRun, source_id)
+            if (
+                not run
+                or not source
+                or run.project_id != project_id
+                or source.project_id != project_id
+            ):
+                raise DraftError("Choose a review from this story.")
+            branch = run.input_state.get("draft_branch", {})
+            review = current_review(run.events)
+            if (
+                branch.get("source_run_id") != str(source_id)
+                or run.pause_reason != RunPauseReason.HUMAN_APPROVAL
+                or run.status != RunStatus.PAUSED
+                or not review
+                or review.version_id != request.version_id
+                or session.scalar(
+                    select(HumanDecision.id).where(
+                        HumanDecision.workflow_run_id == run.id,
+                        HumanDecision.interrupt_id == review.interrupt_id,
+                    )
+                )
+            ):
+                raise DraftError("The blueprint review changed. Reopen the current version.")
+            bp = session.get_one(ArtifactVersion, request.version_id)
+            choice = branch.get("scope_choice", {})
+            options = request.options or (
+                ScopeOptions.model_validate(choice["options"])
+                if choice.get("version_id") == str(bp.id)
+                else ScopeOptions(impact="full")
+            )
+            pref = freeze_preferences(session, source, [s["id"] for s in bp.content["scene_plans"]])
+            preview, _ = plan_scope(
+                session, source, bp, {**branch, "preferences": pref}, options, branch=True
+            )
+            if request.save:
+                run.input_state = {
+                    **run.input_state,
+                    "draft_branch": {
+                        **branch,
+                        "scope_choice": {
+                            "version_id": str(bp.id),
+                            "options": options.model_dump(mode="json"),
+                        },
+                    },
+                }
+            return preview
+
     def commission(
         self, project_id: UUID, source_id: UUID, request_id: UUID, request: RewriteRequest
     ) -> UUID:
@@ -788,6 +960,14 @@ class StoryDraftStore:
                 raise DraftError(
                     "Give a rewrite note or save a preference that applies to this draft."
                 )
+            if request.scope:
+                preview, history = plan_scope(
+                    session, source, blueprint, rewrite, request.scope, branch=False
+                )
+                if request.preview_key and request.preview_key != preview.key:
+                    raise DraftError("The rewrite scope changed. Preview it again before starting.")
+                rewrite["scope_plan"] = preview.model_dump(mode="json")
+                rewrite["reuse_history"] = history
             _pin_current(session, project)
             session.add(
                 WorkflowRun(

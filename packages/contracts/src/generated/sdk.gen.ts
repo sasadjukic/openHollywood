@@ -75,9 +75,15 @@ import type {
   ListWorkflowRunEventsData,
   ListWorkflowRunEventsErrors,
   ListWorkflowRunEventsResponses,
+  PreviewRewriteScopeData,
+  PreviewRewriteScopeErrors,
+  PreviewRewriteScopeResponses,
   ReadStoryDraftData,
   ReadStoryDraftErrors,
   ReadStoryDraftResponses,
+  ReviewBranchScopeData,
+  ReviewBranchScopeErrors,
+  ReviewBranchScopeResponses,
   RevisitDraftBlueprintData,
   RevisitDraftBlueprintErrors,
   RevisitDraftBlueprintResponses,
@@ -410,6 +416,29 @@ export const revisitDraftBlueprint = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * Review Branch Scope
+ */
+export const reviewBranchScope = <ThrowOnError extends boolean = false>(
+  options: Options<ReviewBranchScopeData, ThrowOnError>,
+): RequestResult<
+  ReviewBranchScopeResponses,
+  ReviewBranchScopeErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ReviewBranchScopeResponses,
+    ReviewBranchScopeErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/branch-scope/{review_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
  * Compare Drafts
  */
 export const compareStoryDrafts = <ThrowOnError extends boolean = false>(
@@ -509,6 +538,29 @@ export const saveCreativePreference = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/v1/projects/{project_id}/drafts/{run_id}/preferences/{preference_id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Preview Rewrite Scope
+ */
+export const previewRewriteScope = <ThrowOnError extends boolean = false>(
+  options: Options<PreviewRewriteScopeData, ThrowOnError>,
+): RequestResult<
+  PreviewRewriteScopeResponses,
+  PreviewRewriteScopeErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    PreviewRewriteScopeResponses,
+    PreviewRewriteScopeErrors,
+    ThrowOnError
+  >({
+    url: "/api/v1/projects/{project_id}/drafts/{run_id}/rewrite-scope",
     ...options,
     headers: {
       "Content-Type": "application/json",

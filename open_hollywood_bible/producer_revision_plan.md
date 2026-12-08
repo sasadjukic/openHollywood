@@ -28,7 +28,7 @@ Extend the same interaction to character, world, and scene-plan content. Make it
 
 ## 3. Commission Draft 2 and compare it with Draft 1
 
-Choose **Read full draft** beside the story exports. The right inspector shows the complete manuscript in scene order. Open **Request a rewrite** on the draft you want to use. Give one to three notes, choose the whole story or a named scene for each, and optionally say what the writer should keep. You can switch to **Read** while composing notes on that draft, then return to the form. Choose **Start rewrite** to send the request.
+Choose **Read full draft** beside the story exports. The right inspector shows the complete manuscript in scene order. Open **Request a rewrite** on the draft you want to use. Give one to three notes, choose the whole story or a named scene for each, and optionally say what the writer should keep. You can switch to **Read** while composing notes on that draft, then return to the form. Choose **Preview rewrite scope**, review the scenes, then choose **Start rewrite**.
 
 The worker takes the selected prose, its approved blueprint and story bible through a new production pass with its own budget and run controls. Read the candidate, then choose **Compare drafts** to see which scenes changed and which paragraphs were added or removed. The comparison opens against its source. You can select Draft 1 for comparison in later rounds. Choose **Keep as current draft** to make the candidate the default. Either draft can be read, exported, or used for another pass. [Rewrite decision](../docs/adr/0070-producer-directed-story-rewrites.md)
 
@@ -45,7 +45,7 @@ Save a direct correction locally with human authorship and no model call. Make i
 1. Open a completed story and choose **Read full draft**. Highlight one line of dialogue within a scene, choose **Keep my wording**, enter the replacement and choose **Save edited draft**. Use **Compare drafts** to check that only those words changed.
 2. Choose **Read** on the edited draft. Highlight a second passage, choose **Add a revision note**, describe the effect you want and choose **Save note**.
 3. Highlight a third passage, choose **Use this as an example**, enter a sample of the voice you want and choose **Save example**.
-4. Open **Request a rewrite**, check the saved directions you want to send and choose **Start rewrite**. The first three steps use no model calls.
+4. Open **Request a rewrite**, check the saved directions you want to send, choose **Preview rewrite scope**, then **Start rewrite**. The first three steps use no model calls.
 5. Read the new draft, then choose **Compare drafts** against the edited source. Check your first line verbatim. Look at the other two passages and at changes labeled **Outside selected passages**. Choose **Keep as current draft** if you prefer the rewrite.
 
 To try a factual correction, tick **Changes a story fact** when saving the direct edit. The reader holds that draft for a continuity check. Request a rewrite and check the later consequences before choosing the result as current. [Passage decision](../docs/adr/0071-producer-passage-direction.md)
@@ -61,7 +61,7 @@ Start with a safe option to redraft the full story when the implications are bro
 1. Open *Innocence*, choose **Read full draft**, and select the manuscript with the revised coin exchange. Choose **Revisit blueprint**. Optionally enter “Keep Mason’s exchange with the man when he flips the coin,” then choose **Open working blueprint**.
 2. At the familiar checkpoint, edit the final scene plan or give a structural note using **Revise**. Read the resulting plan. Only the working blueprint receives the changes.
 3. Before approving, choose **Read source draft** and check the ending you started from. Choose **Revisit blueprint** and **Resume working blueprint** to return to your saved changes.
-4. Confirm the scene count in the scope preview. **Approve blueprint** starts a full production with its own story bible. Choose **Read new direction** when it finishes, then **Compare drafts**. The comparison opens against the manuscript you selected in step 1.
+4. Expand **Review production scope** and confirm how the scenes will be handled. The default is a full redraft. **Approve blueprint** starts a separate production with its own story bible. Choose **Read new direction** when it finishes, then **Compare drafts**. The comparison opens against the manuscript you selected in step 1.
 5. Read the coin exchange and the ending in both drafts. Both can be exported. Choose **Keep as current draft** only if you want to change the project default. [Blueprint branch decision](../docs/adr/0072-revisit-a-finished-drafts-blueprint.md)
 
 **Follow-up trial on Innocence**
@@ -79,7 +79,7 @@ Give each story a short, inspectable record of the producer's direction. Let the
 
 1. Open **Read full draft → Creative preferences → Remember a preference**. Try “Keep dialogue brief and leave pauses unexplained.” Leave **Use on** set to all drafts of this story. Optionally start from a saved note or add a short example and the reason to follow or avoid it.
 2. Choose **Exception for one scene** and select the final scene. Under **Use instead**, try “Let one character finish a longer thought without interruption.” Leaving it blank suspends the preference in that scene. Choose **Save preference**.
-3. Choose **Request a rewrite**. Expand **Saved preferences for this rewrite** to check the scope and exception. Give a one-time note or tick **Use saved preferences without adding a rewrite note**, then choose **Start rewrite**.
+3. Choose **Request a rewrite**. Expand **Saved preferences for this rewrite** to check the scope and exception. Give a one-time note or tick **Use saved preferences without adding a rewrite note**, then choose **Preview rewrite scope** and **Start rewrite**.
 4. In the resulting manuscript, expand **Creative preferences used for this draft**. Read the dialogue in two scenes and compare how the exception worked. New explicit notes take precedence if you give a different direction for one pass.
 5. Open **Creative preferences → Retire**. The next rewrite will omit that preference. The previous draft still shows the version it used. **Retired preferences → Restore** makes it available again. Saving, editing and retiring use no model calls. [Preference decision](../docs/adr/0073-remember-producer-preferences.md)
 
@@ -88,6 +88,14 @@ Give each story a short, inspectable record of the producer's direction. Let the
 Refine the scope preview using feedback from the earlier trials. For each scene, explain whether its existing prose can carry forward, it needs a continuity check, or it needs rewriting. Account for who knows what, motivation, and setup and payoff across scenes. Let the producer widen the assignment. Rebuild or recheck the affected story-bible history before publishing the new draft, and retain a full-redraft option when the consequences are uncertain.
 
 **Manual trial.** Use *Between Floors* for two contrasting requests. Tighten a late exchange, then separately change which passenger first understands the voice. Compare the predicted scope with what actually changed, the calls and cost for each, and whether the consequences read convincingly. Reuse earns its place when it saves work and the resulting story still holds together. [Between Floors reading copy and run record](../docs/benchmark_reports/terra-linear-trio-2026-12-01.md)
+
+1. Open **Read full draft** and pick a source manuscript. Under **Request a rewrite**, target a late scene by name and ask to shorten an exchange without changing what anyone learns. Select **Local wording or dialogue only** and **Preview rewrite scope**. A new or amended story-wide preference may send additional scenes to the writer. Preferences the source already used can stay in place without widening this request.
+2. Read the explanation for each scene. Under **Also rewrite specific scenes**, add an earlier scene and preview again. Try **Full redraft** to see all scenes go to the writer. Return to the wording option and clear the extra scene before starting the trial. Previews spend no model calls.
+3. Choose **Start rewrite**. Read the candidate. Open **Rewrite scope and actual usage** and **Compare drafts**. Check the earlier prose, the targeted exchange, how many calls were used and the estimated cost.
+4. Select the **same source manuscript** in the draft selector. Target the same scene and ask for a change in who first understands the voice. Select **Story facts, knowledge, motivation or setup**. Preview and run it. Read the earlier clues and the later reactions, then compare the results and usage of the two passes. Choosing a current draft is optional. An alternative workspace trial is *Called Off*, using scene 5 for a dialogue edit and then for a change in who first understands the warehouse decision.
+5. To try blueprint scope separately, open **Revisit blueprint**, change one scene plan, and expand **Review production scope** at the checkpoint. Choose a scope, inspect its reasons, and choose **Save production scope** before approving. Revising the blueprint again resets that version's choice to a full redraft. [Scene reuse decision](../docs/adr/0074-scene-scope-for-producer-revisions.md)
+
+**On the producer's saved workspace.** *Innocence*, Draft 7, already used the saved dialogue preference. For scene 3, *The Planted Knife*, the wording preview carried scenes 1–2, sent scene 3 to the writer and checked scene 4. Changing who recognizes Mason's intention first sent scenes 1–2 and 4 through review. Draft 4 was still selected as current and had not used that preference, so both requests there sent all four scenes to the writer. These were read-only previews.
 
 ## How manual feedback changes the plan
 

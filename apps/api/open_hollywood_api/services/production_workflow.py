@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -59,7 +59,7 @@ from open_hollywood_engine.workflows import (
     initial_production_state,
     production_result_from_state,
 )
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload, sessionmaker
 
 from open_hollywood_api.persistence.models import (
@@ -73,7 +73,13 @@ from open_hollywood_api.persistence.models import (
 from open_hollywood_api.persistence.secret_policy import active_secret_guard
 from open_hollywood_api.services.blueprint_review import matches_approved_lineage, planning_sources
 from open_hollywood_api.services.creative_preferences import freeze_preferences
-from open_hollywood_api.services.producer_direction import frozen_plan
+from open_hollywood_api.services.producer_direction import changes, frozen_plan
+from open_hollywood_api.services.rewrite_scope import (
+    ScopeOptions,
+    ScopePreview,
+    plan_scope,
+    review_copy_id,
+)
 from open_hollywood_api.services.run_controls import (
     RunControlError,
     RunControlResult,
@@ -687,6 +693,33 @@ class SceneProductionService:
                     )
                 if preferences:
                     branch_input["preferences"] = preferences
+                if production_run is None:
+                    choice = branch.get("scope_choice", {})
+                    opts = (
+                        ScopeOptions.model_validate(choice["options"])
+                        if choice.get("version_id") == str(blueprint_version.id)
+                        else ScopeOptions(impact="full")
+                    )
+                    preview, history = plan_scope(
+                        session, source, blueprint_version, branch_input, opts, branch=True
+                    )
+                    branch_input.update(
+                        scope_plan=preview.model_dump(mode="json"), reuse_history=history
+                    )
+                    if opts.impact in {"story", "full"}:
+                        base = session.get_one(
+                            ArtifactVersion, UUID(branch["source_blueprint_version_id"])
+                        )
+                        branch_input["scene_changes"] = {
+                            sid: " ".join(dict.fromkeys(fields.values()))[:480]
+                            for sid, fields in changes(
+                                base.content, blueprint_version.content
+                            ).items()
+                        }
+                else:
+                    for key in ("scope_plan", "reuse_history", "scene_changes"):
+                        if key in production_run.input_state["draft_branch"]:
+                            branch_input[key] = production_run.input_state["draft_branch"][key]
                 expected_input["draft_branch"] = branch_input
             if production_run is not None:
                 if "producer_review_version" in production_run.input_state:
@@ -746,6 +779,11 @@ class SceneProductionService:
                     "persisted production lineage conflicts with the approved handoff"
                 )
             session.flush()
+            assignment = (
+                expected_input.get("producer_rewrite") or expected_input.get("draft_branch") or {}
+            )
+            if isinstance(assignment, dict) and assignment.get("scope_plan"):
+                provisional = _scoped_units(session, production_run, provisional, assignment)
             return provisional
 
     def _fail_handoff(
@@ -917,6 +955,81 @@ class SceneProductionService:
         if self._graph is None or self._checkpointer is None:
             raise RuntimeError("SceneProductionService must be used as an async context manager")
         return self._graph, self._checkpointer
+
+
+def _scoped_units(
+    session: Session, run: WorkflowRun, production: SceneProductionInput, frozen: dict[str, Any]
+) -> SceneProductionInput:
+    scope = ScopePreview.model_validate(frozen["scope_plan"])
+    units = []
+    for unit, row in zip(production.units, scope.scenes, strict=True):
+        if unit.unit_id != row.scene_id or unit.unit_number != row.scene_number:
+            raise SceneProductionWorkflowRunError(
+                "The saved scope does not match the production plan."
+            )
+        if row.action == "rewrite":
+            units.append(unit)
+            continue
+        source = (
+            session.get(ArtifactVersion, row.source_version_id) if row.source_version_id else None
+        )
+        if (
+            not source
+            or str(source.id) != frozen["source_scenes"].get(unit.unit_id)
+            or source.artifact.project_id != run.project_id
+            or source.artifact.artifact_type != "scene_draft"
+            or source.content.get("scene_id") != unit.unit_id
+            or source.content.get("scene_number") != unit.unit_number
+        ):
+            raise SceneProductionWorkflowRunError(
+                "The pinned source scene does not match this assignment."
+            )
+        history = []
+        if row.action == "carry":
+            for version_id in frozen["reuse_history"][unit.unit_id]:
+                v = session.get_one(ArtifactVersion, UUID(version_id))
+                if v.artifact.project_id != run.project_id:
+                    raise SceneProductionWorkflowRunError(
+                        "The accepted scene history belongs to another story."
+                    )
+                history.append(_reference(v))
+            if len(history) != 5:
+                raise SceneProductionWorkflowRunError("The scene's accepted history is incomplete.")
+        elif source.content["revision_number"] != 0:
+            # Repair rounds are local to the new production. Preserve the original version
+            # and pin a byte-identical prose copy at round zero for the existing reviewers.
+            copy_id = review_copy_id(run.id, source.id)
+            copy = session.get(ArtifactVersion, copy_id)
+            content = {**source.content, "revision_number": 0}
+            if copy is None:
+                latest = session.scalar(
+                    select(func.max(ArtifactVersion.version_number)).where(
+                        ArtifactVersion.artifact_id == source.artifact_id
+                    )
+                )
+                copy = ArtifactVersion(
+                    id=copy_id,
+                    artifact=source.artifact,
+                    parent_version_id=source.id,
+                    schema_version=source.schema_version,
+                    version_number=(latest or 0) + 1,
+                    content=content,
+                    content_sha256=canonical_sha256(content),
+                    change_summary="Unchanged source prose for continuity review.",
+                )
+                session.add(copy)
+                session.flush()
+            elif (
+                copy.parent_version_id != source.id
+                or copy.content != content
+                or copy.artifact_id != source.artifact_id
+            ):
+                raise SceneProductionWorkflowRunError("The review copy does not match its source.")
+            source = copy
+        units.append(
+            replace(unit, source_draft=_reference(source), accepted_history=tuple(history))
+        )
+    return replace(production, units=tuple(units))
 
 
 def _materialize_schema_artifact(

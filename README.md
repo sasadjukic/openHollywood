@@ -1244,6 +1244,14 @@ The reader shows the exact preference versions used for a finished rewrite.
 **Retire** stops a preference from guiding future drafts and preserves its history.
 See the [producer trial](open_hollywood_bible/producer_revision_plan.md#6-carry-creative-direction-across-later-rewrites).
 
+Before starting a rewrite, choose whether the change affects wording or story
+facts, then choose **Preview rewrite scope**. The preview explains which scenes
+will carry forward, receive continuity checks or go to the writer. You can add
+scenes or choose **Full redraft**. After production, open **Rewrite scope and
+actual usage** in the draft reader to see what changed and what the pass cost.
+A revisited blueprint also offers **Review production scope** before approval.
+See the [two-pass trial](open_hollywood_bible/producer_revision_plan.md#7-reuse-unaffected-work-and-measure-the-result).
+
 When a FastAPI route or response model changes, regenerate the shared SDK:
 
 ```powershell

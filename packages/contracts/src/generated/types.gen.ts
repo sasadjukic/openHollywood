@@ -362,6 +362,21 @@ export type BranchRequest = {
 };
 
 /**
+ * BranchScopeRequest
+ */
+export type BranchScopeRequest = {
+  options?: ScopeOptions | null;
+  /**
+   * Save
+   */
+  save?: boolean;
+  /**
+   * Version Id
+   */
+  version_id: string;
+};
+
+/**
  * CatalogModel
  *
  * One dynamically discovered provider model.
@@ -1425,6 +1440,50 @@ export type RewriteRequest = {
    */
   preferences_only?: boolean;
   preserve?: NoteText | null;
+  /**
+   * Preview Key
+   */
+  preview_key?: string | null;
+  scope?: ScopeOptions | null;
+};
+
+/**
+ * RewriteResult
+ */
+export type RewriteResult = {
+  /**
+   * Cost Usd
+   */
+  cost_usd: string | null;
+  /**
+   * Input Tokens
+   */
+  input_tokens: number;
+  /**
+   * Model Calls
+   */
+  model_calls: number;
+  /**
+   * Output Tokens
+   */
+  output_tokens: number;
+  plan: ScopePreview;
+  /**
+   * Prose Unchanged
+   */
+  prose_unchanged: Array<string>;
+  /**
+   * Source Cost Usd
+   */
+  source_cost_usd: string | null;
+  /**
+   * Source Model Calls
+   */
+  source_model_calls: number;
+  /**
+   * Writer Scenes
+   */
+  writer_scenes: Array<string>;
 };
 
 /**
@@ -1684,7 +1743,66 @@ export type SceneException = {
 
 export type SceneId = string;
 
+/**
+ * SceneScope
+ */
+export type SceneScope = {
+  /**
+   * Action
+   */
+  action: "carry" | "check" | "rewrite";
+  /**
+   * Reason
+   */
+  reason: string;
+  /**
+   * Scene Id
+   */
+  scene_id: string;
+  /**
+   * Scene Number
+   */
+  scene_number: number;
+  /**
+   * Source Version Id
+   */
+  source_version_id: string | null;
+  /**
+   * Title
+   */
+  title: string;
+};
+
 export type Scope = "selected" | "outside" | "boundary";
+
+/**
+ * ScopeOptions
+ */
+export type ScopeOptions = {
+  /**
+   * Impact
+   */
+  impact?: "wording" | "story" | "full";
+  /**
+   * Widen
+   */
+  widen?: Array<string>;
+};
+
+/**
+ * ScopePreview
+ */
+export type ScopePreview = {
+  /**
+   * Key
+   */
+  key: string;
+  options: ScopeOptions;
+  /**
+   * Scenes
+   */
+  scenes: Array<SceneScope>;
+};
 
 /**
  * ServiceState
@@ -1742,6 +1860,7 @@ export type StoryDraft = {
    * Can Revisit Blueprint
    */
   can_revisit_blueprint?: boolean;
+  rewrite_result?: RewriteResult | null;
   /**
    * Run Id
    */
@@ -2659,6 +2778,46 @@ export type RevisitDraftBlueprintResponses = {
 export type RevisitDraftBlueprintResponse =
   RevisitDraftBlueprintResponses[keyof RevisitDraftBlueprintResponses];
 
+export type ReviewBranchScopeData = {
+  body: BranchScopeRequest;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+    /**
+     * Review Id
+     */
+    review_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/branch-scope/{review_id}";
+};
+
+export type ReviewBranchScopeErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ReviewBranchScopeError =
+  ReviewBranchScopeErrors[keyof ReviewBranchScopeErrors];
+
+export type ReviewBranchScopeResponses = {
+  /**
+   * Successful Response
+   */
+  200: ScopePreview;
+};
+
+export type ReviewBranchScopeResponse =
+  ReviewBranchScopeResponses[keyof ReviewBranchScopeResponses];
+
 export type CompareStoryDraftsData = {
   body?: never;
   path: {
@@ -2860,6 +3019,42 @@ export type SaveCreativePreferenceResponses = {
 
 export type SaveCreativePreferenceResponse =
   SaveCreativePreferenceResponses[keyof SaveCreativePreferenceResponses];
+
+export type PreviewRewriteScopeData = {
+  body: RewriteRequest;
+  path: {
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Run Id
+     */
+    run_id: string;
+  };
+  query?: never;
+  url: "/api/v1/projects/{project_id}/drafts/{run_id}/rewrite-scope";
+};
+
+export type PreviewRewriteScopeErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type PreviewRewriteScopeError =
+  PreviewRewriteScopeErrors[keyof PreviewRewriteScopeErrors];
+
+export type PreviewRewriteScopeResponses = {
+  /**
+   * Successful Response
+   */
+  200: ScopePreview;
+};
+
+export type PreviewRewriteScopeResponse =
+  PreviewRewriteScopeResponses[keyof PreviewRewriteScopeResponses];
 
 export type CommissionStoryRewriteData = {
   body: RewriteRequest;

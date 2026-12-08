@@ -3165,9 +3165,20 @@ def _messages(
             )
     if execution.producer_rewrite is not None:
         payload["producer_rewrite"] = execution.producer_rewrite
+        if execution.producer_rewrite.get("related_scene_notes"):
+            system += (
+                " Related scene notes are context for setup, motivation, who knows what and "
+                "later payoffs. Honor their timing. Only adjust this scene if it depends on "
+                "the change. Never move another scene's requested event into this one."
+            )
         if operation is _Operation.WRITE and execution.producer_rewrite.get("revisited_blueprint"):
             system += (
-                " This is a full redraft under a revisited blueprint. Follow the newly approved "
+                " This is a scoped rewrite under a revisited blueprint."
+                if execution.producer_rewrite.get("scoped_blueprint")
+                else " This is a full redraft under a revisited blueprint."
+            )
+            system += (
+                " Follow the newly approved "
                 "blueprint, current scene plan and this production's story bible. The source prose "
                 "is a reading reference. Change prior events as needed for the new direction. "
                 "Write fresh prose for new scenes. Honor the producer's keep instruction."

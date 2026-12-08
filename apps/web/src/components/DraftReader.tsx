@@ -1,4 +1,5 @@
 import type {
+  ScopeOptions,
   CreativePreference,
   DraftScene,
   DraftSummary,
@@ -10,12 +11,14 @@ import type {
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { PassageReader } from "./PassageReader";
+import { ScopeFields, ScopeRows, ScopeResults } from "./RewriteScope";
 import {
   CreativePreferences,
   PreferenceDescription,
 } from "./CreativePreferences";
 import {
   fetchDraftComparison,
+  fetchRewriteScope,
   fetchDraftLibrary,
   fetchStoryDraft,
   fetchCreativePreferences,
@@ -299,6 +302,9 @@ export function DraftReader({
                 <p>Protected wording</p>
                 <blockquote>{draft.edit.replacement}</blockquote>
               </details>
+            )}
+            {manuscript.data?.rewrite_result && (
+              <ScopeResults result={manuscript.data.rewrite_result} />
             )}
             {!!manuscript.data?.applied_preferences?.length && (
               <details className="draft-direction">
@@ -614,10 +620,10 @@ function BranchForm({
         </button>
       ))}
       <p>
-        After approval, production redrafts every scene and builds a new story
-        bible. A different ending can change what earlier scenes need to
-        establish. Protected wording carries over in scenes that remain in the
-        plan. Production uses the creative preferences active when it starts.
+        At approval you can review the production scope, widen it, or keep the
+        full redraft. Production checks the new story bible in scene order.
+        Protected wording carries over in scenes that remain in the plan.
+        Production uses the creative preferences active when it starts.
       </p>
       <label>
         What should this direction keep? (optional)
@@ -684,6 +690,26 @@ function RewriteForm({
     typedNotes.length || chosen.length ? typedNotes : [{ text: "" }];
   const allNotes = [...chosen.map((item) => item.note), ...notes];
   const [preserve, setPreserve] = useState("");
+  const [scope, setScope] = useState<ScopeOptions>({
+    impact: "story",
+    widen: [],
+  });
+  const request: RewriteRequest = {
+    notes: onlySaved
+      ? []
+      : allNotes.map((n) => ({ ...n, text: n.text.trim() })),
+    ...(onlySaved && { preferences_only: true }),
+    preserve: preserve.trim() || null,
+    scope,
+  };
+  const preview = useMutation({
+    mutationFn: (body: RewriteRequest) =>
+      fetchRewriteScope(projectId, draftId, body),
+  });
+  const current =
+    JSON.stringify(preview.variables) === JSON.stringify(request)
+      ? preview.data
+      : undefined;
   const lastRequest = useRef<{ body: string; id: string } | null>(null);
   const submit = useMutation({
     mutationFn: (direction: RewriteRequest) => {
@@ -710,20 +736,16 @@ function RewriteForm({
         if (
           (onlySaved || allNotes.every((n) => n.text.trim())) &&
           !submit.isPending
-        )
-          submit.mutate({
-            notes: onlySaved
-              ? []
-              : allNotes.map((n) => ({ ...n, text: n.text.trim() })),
-            ...(onlySaved && { preferences_only: true }),
-            preserve: preserve.trim() || null,
-          });
+        ) {
+          if (current) submit.mutate({ ...request, preview_key: current.key });
+          else preview.mutate(request);
+        }
       }}
     >
       <h3>Rewrite {label}</h3>
       <p>
-        Give up to three focused notes. The writer revisits each scene under the
-        approved blueprint and checks continuity through the ending.
+        Give up to three focused notes, then preview which scenes need work.
+        Previewing uses no model calls.
       </p>
       <fieldset disabled={submit.isPending}>
         {preferenceError && <p role="alert">{preferenceError}</p>}
@@ -869,15 +891,44 @@ function RewriteForm({
             }}
           />
         </label>
+        <ScopeFields options={scope} onChange={setScope} scenes={scenes} />
+        {current && (
+          <>
+            <h4>Planned scenes</h4>
+            <ScopeRows plan={current} />
+            <p>
+              A continuity check uses the saved prose first. If it needs repair,
+              the writer can revise it.
+            </p>
+          </>
+        )}
+        {preview.error && <p role="alert">{preview.error.message}</p>}
+        {current && submit.error && (
+          <button
+            type="button"
+            onClick={() => {
+              preview.mutate(request);
+            }}
+          >
+            Refresh scope
+          </button>
+        )}
         <button
           className="primary-action"
           type="submit"
           disabled={
             (!onlySaved && allNotes.some((n) => !n.text.trim())) ||
-            submit.isPending
+            submit.isPending ||
+            preview.isPending
           }
         >
-          {submit.isPending ? "Requesting…" : "Start rewrite"}
+          {submit.isPending
+            ? "Requesting…"
+            : preview.isPending
+              ? "Previewing…"
+              : current
+                ? "Start rewrite"
+                : "Preview rewrite scope"}
         </button>
       </fieldset>
       {submit.error && <p role="alert">{submit.error.message}</p>}

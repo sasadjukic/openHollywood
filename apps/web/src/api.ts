@@ -1,4 +1,7 @@
 import {
+  previewRewriteScope,
+  reviewBranchScope,
+  type BranchScopeRequest,
   listCreativePreferences,
   saveCreativePreference,
   type PreferenceChange,
@@ -344,6 +347,33 @@ export async function fetchDraftLibrary(projectId: string) {
   return requireData(
     await listStoryDrafts({ path: { project_id: projectId } }),
     "The drafts could not be loaded.",
+  );
+}
+export async function fetchRewriteScope(
+  projectId: string,
+  runId: string,
+  body: RewriteRequest,
+) {
+  return requireData(
+    await previewRewriteScope({
+      path: { project_id: projectId, run_id: runId },
+      body,
+    }),
+    "Could not preview this rewrite.",
+  );
+}
+export async function fetchBranchScope(
+  projectId: string,
+  runId: string,
+  reviewId: string,
+  body: BranchScopeRequest,
+) {
+  return requireData(
+    await reviewBranchScope({
+      path: { project_id: projectId, run_id: runId, review_id: reviewId },
+      body,
+    }),
+    "Could not review this production scope.",
   );
 }
 export async function fetchStoryDraft(projectId: string, runId: string) {

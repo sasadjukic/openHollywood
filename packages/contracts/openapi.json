@@ -575,6 +575,33 @@
         "title": "BranchRequest",
         "type": "object"
       },
+      "BranchScopeRequest": {
+        "properties": {
+          "options": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "save": {
+            "default": false,
+            "title": "Save",
+            "type": "boolean"
+          },
+          "version_id": {
+            "format": "uuid",
+            "title": "Version Id",
+            "type": "string"
+          }
+        },
+        "required": ["version_id"],
+        "title": "BranchScopeRequest",
+        "type": "object"
+      },
       "CatalogModel": {
         "description": "One dynamically discovered provider model.",
         "properties": {
@@ -2400,10 +2427,105 @@
                 "type": "null"
               }
             ]
+          },
+          "preview_key": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview Key"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": ["notes"],
         "title": "RewriteRequest",
+        "type": "object"
+      },
+      "RewriteResult": {
+        "properties": {
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "model_calls": {
+            "title": "Model Calls",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/ScopePreview"
+          },
+          "prose_unchanged": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Prose Unchanged",
+            "type": "array"
+          },
+          "source_cost_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Cost Usd"
+          },
+          "source_model_calls": {
+            "title": "Source Model Calls",
+            "type": "integer"
+          },
+          "writer_scenes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Writer Scenes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "plan",
+          "prose_unchanged",
+          "writer_scenes",
+          "model_calls",
+          "input_tokens",
+          "output_tokens",
+          "cost_usd",
+          "source_model_calls",
+          "source_cost_usd"
+        ],
+        "title": "RewriteResult",
         "type": "object"
       },
       "RunBudgetPatch": {
@@ -2895,9 +3017,99 @@
         "minLength": 1,
         "type": "string"
       },
+      "SceneScope": {
+        "properties": {
+          "action": {
+            "enum": ["carry", "check", "rewrite"],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "scene_id": {
+            "title": "Scene Id",
+            "type": "string"
+          },
+          "scene_number": {
+            "title": "Scene Number",
+            "type": "integer"
+          },
+          "source_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Version Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene_id",
+          "scene_number",
+          "title",
+          "action",
+          "reason",
+          "source_version_id"
+        ],
+        "title": "SceneScope",
+        "type": "object"
+      },
       "Scope": {
         "enum": ["selected", "outside", "boundary"],
         "type": "string"
+      },
+      "ScopeOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "impact": {
+            "default": "story",
+            "enum": ["wording", "story", "full"],
+            "title": "Impact",
+            "type": "string"
+          },
+          "widen": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Widen",
+            "type": "array"
+          }
+        },
+        "title": "ScopeOptions",
+        "type": "object"
+      },
+      "ScopePreview": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ScopeOptions"
+          },
+          "scenes": {
+            "items": {
+              "$ref": "#/components/schemas/SceneScope"
+            },
+            "title": "Scenes",
+            "type": "array"
+          }
+        },
+        "required": ["scenes", "key", "options"],
+        "title": "ScopePreview",
+        "type": "object"
       },
       "ServiceState": {
         "description": "Availability state exposed by the API boundary.",
@@ -2963,6 +3175,16 @@
             "default": false,
             "title": "Can Revisit Blueprint",
             "type": "boolean"
+          },
+          "rewrite_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RewriteResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "run_id": {
             "format": "uuid",
@@ -4391,6 +4613,77 @@
         "tags": ["story-drafts"]
       }
     },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/branch-scope/{review_id}": {
+      "post": {
+        "operationId": "reviewBranchScope",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "review_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Review Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchScopeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Branch Scope",
+        "tags": ["story-drafts"]
+      }
+    },
     "/api/v1/projects/{project_id}/drafts/{run_id}/comparison/{earlier_id}": {
       "get": {
         "operationId": "compareStoryDrafts",
@@ -4723,6 +5016,67 @@
           }
         },
         "summary": "Update Preference",
+        "tags": ["story-drafts"]
+      }
+    },
+    "/api/v1/projects/{project_id}/drafts/{run_id}/rewrite-scope": {
+      "post": {
+        "operationId": "previewRewriteScope",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RewriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Rewrite Scope",
         "tags": ["story-drafts"]
       }
     },

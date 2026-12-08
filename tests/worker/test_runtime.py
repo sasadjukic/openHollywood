@@ -185,6 +185,11 @@ class RewriteGateway(ProductionFixtureGateway):
             if packet["notes"]:
                 content["prose"] += "\n\nThe pigeon folded the letter into a little boat."
             if (
+                any("learns first" in t for t in packet.get("related_scene_notes", []))
+                and payload["assignment"]["revision_number"] > 0
+            ):
+                content["prose"] += "\n\nOnly now did the porter understand."
+            if (
                 packet.get("revisited_blueprint")
                 and payload["assignment"]["unit_number"] == 3
                 and payload["assignment"]["revision_number"] > 0
@@ -210,6 +215,21 @@ class RewriteGateway(ProductionFixtureGateway):
                     coverage_assessment="The letter appears but is not returned.",
                     recommended_resolution="Return the unopened letter in this scene.",
                 )
+            return replace(response, content=json.dumps(content))
+        if (
+            packet
+            and any("learns first" in t for t in packet.get("related_scene_notes", []))
+            and request.invocation.specialist_role == "continuity_supervisor"
+            and payload["assignment"]["unit_number"] == 3
+            and payload["assignment"]["revision_number"] == 0
+        ):
+            response = await super().generate(request)
+            content = json.loads(response.content)
+            content["requirement_coverage"]["producer_story_note_1"].update(
+                status="partial",
+                coverage_assessment="The porter's reaction still assumes he already knew.",
+                recommended_resolution="Let the porter recognize the truth only now.",
+            )
             return replace(response, content=json.dumps(content))
         return await super().generate(request)
 
@@ -544,6 +564,7 @@ async def test_worker_claims_browser_story_and_completes_production(
                 await _exercise_blueprint_branch(
                     session_factory, created.project_id, gateway, blueprint_service
                 )
+                await _exercise_scoped_rewrites(session_factory, created.project_id, gateway)
             if scenario == "cast_remove":
                 calls = len(gateway.requests)
                 restored_run = blueprint_service.queue_blueprint_continuation(
@@ -763,8 +784,13 @@ async def _exercise_manuscript_rewrites(
         }
         change = {"expected_version": 0, "value": value}
         calls_before = len(gateway.requests)
+        scoped = {**rewrite_request, "scope": {"impact": "wording"}}
+        stale = (await client.post(f"{path}/{source_id}/rewrite-scope", json=scoped)).json()
         saved = await client.put(pref_url, json=change)
         assert saved.status_code == 200, saved.text
+        assert (
+            await client.put(request_path, json={**scoped, "preview_key": stale["key"]})
+        ).status_code == 409
         assert (await client.put(pref_url, json=change)).json() == saved.json()
         assert (await client.get(preferences)).json() == [saved.json()]
         assert (
@@ -953,6 +979,18 @@ async def _exercise_blueprint_branch(
         )
         assert edit.status_code == 200, edit.text
         new_version = UUID(edit.json())
+        scope_path = f"/api/v1/projects/{project_id}/drafts/{source_id}/branch-scope/{child}"
+        assert (
+            await client.post(
+                scope_path, json={"version_id": str(source.blueprint_version_id), "save": True}
+            )
+        ).status_code == 409
+        scoped = await client.post(
+            scope_path,
+            json={"version_id": str(new_version), "options": {"impact": "story"}, "save": True},
+        )
+        assert scoped.status_code == 200, scoped.text
+        assert [s["action"] for s in scoped.json()["scenes"]] == ["rewrite", "check", "rewrite"]
         assert store.get_artifact_version(source.blueprint_version_id).content == plan
         assert (
             source_id
@@ -1007,7 +1045,11 @@ async def _exercise_blueprint_branch(
     assert [p.model_dump(mode="json") for p in draft.applied_preferences] == [branch_pref.json()]
     assert draft.scenes[-1].prose.endswith("back across the river.")
     assert "“Still here,” she said." in draft.scenes[0].prose
-    assert {s.version_id for s in draft.scenes}.isdisjoint(s.version_id for s in source.scenes)
+    assert draft.scenes[0].version_id != source.scenes[0].version_id
+    assert draft.scenes[1].prose == source.scenes[1].prose
+    assert (
+        draft.rewrite_result and draft.scenes[1].scene_id not in draft.rewrite_result.writer_scenes
+    )
     for req in gateway.requests[calls:]:
         if req.invocation.specialist_role == "scene_writer":
             payload = json.loads(req.messages[-1].content)
@@ -1039,6 +1081,21 @@ async def _exercise_blueprint_branch(
             str(s.version_id) for s in draft.scenes
         ]
     assert any(s.changed for s in store.drafts.compare(project_id, source_id, candidate.run_id))
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        preview_url = f"/api/v1/projects/{project_id}/drafts/{candidate.run_id}/rewrite-scope"
+        local = await client.post(
+            preview_url,
+            json={
+                "scope": {"impact": "wording"},
+                "notes": [{"scene_number": 3, "text": "Shorten the last line."}],
+            },
+        )
+        assert [r["action"] for r in local.json()["scenes"]] == ["carry", "carry", "rewrite"]
+        repeated = await client.post(
+            preview_url,
+            json={"scope": {"impact": "wording"}, "preferences_only": True, "notes": []},
+        )
+        assert [r["action"] for r in repeated.json()["scenes"]] == ["rewrite", "check", "check"]
     assert exports.render(project_id, "markdown").content == default_export
     store.drafts.select(project_id, candidate.run_id)
     assert exports.render(project_id, "markdown").content != old_export
@@ -1062,6 +1119,95 @@ async def _exercise_blueprint_branch(
     )
     assert "“Still here,” she said." in later.scenes[0].prose
     assert store.drafts.library(project_id).current_run_id == candidate.run_id
+
+
+async def _exercise_scoped_rewrites(
+    sessions: sessionmaker[Session], project_id: UUID, gateway: RewriteGateway
+) -> None:
+    store = WorkspaceStore(sessions)
+    source_id = store.drafts.library(project_id).drafts[0].run_id
+    source = store.drafts.read(project_id, source_id)
+    api = f"/api/v1/projects/{project_id}/drafts/{source_id}"
+
+    async def wait_for_completion(run_id: UUID) -> None:
+        await _wait_for(
+            lambda: _run_status(sessions, run_id) in {RunStatus.SUCCEEDED, RunStatus.FAILED},
+            timeout_seconds=40,
+        )
+
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(workspace_store=store)), base_url="http://test"
+    ) as client:
+        cost = {}
+        for impact, expect in [
+            ("wording", ["carry", "rewrite", "check"]),
+            ("story", ["check", "rewrite", "check"]),
+            ("full", ["rewrite"] * 3),
+        ]:
+            body = {
+                "scope": {"impact": impact},
+                "notes": [{"text": "Change the middle exchange.", "scene_number": 2}],
+            }
+            start = len(gateway.requests)
+            plan = await client.post(api + "/rewrite-scope", json=body)
+            assert plan.status_code == 200, plan.text
+            assert [s["action"] for s in plan.json()["scenes"]] == expect
+            widened = await client.post(
+                api + "/rewrite-scope",
+                json={**body, "scope": {"impact": impact, "widen": [source.scenes[0].scene_id]}},
+            )
+            assert widened.json()["scenes"][0]["action"] == "rewrite"
+            submit = api + f"/rewrites/{uuid4()}"
+            assert (
+                await client.put(submit, json={**body, "preview_key": "0" * 64})
+            ).status_code == 409
+            assert len(gateway.requests) == start
+            accepted = await client.put(submit, json={**body, "preview_key": plan.json()["key"]})
+            assert accepted.status_code == 200, accepted.text
+            job = UUID(accepted.json())
+            await wait_for_completion(job)
+            with sessions() as session:
+                run = session.get_one(WorkflowRun, job)
+                assert run.status == RunStatus.SUCCEEDED, run.error_message
+                done = next(
+                    e.payload for e in run.events if e.event_type == "workflow.production.completed"
+                )
+                canon = session.get_one(ArtifactVersion, UUID(done["final_story_bible_version_id"]))
+                assert [s["artifact_version_id"] for s in canon.content["accepted_scenes"]] == done[
+                    "accepted_scene_version_ids"
+                ]
+            candidate = store.drafts.read(project_id, job)
+            result = candidate.rewrite_result
+            assert result and result.plan.key == plan.json()["key"]
+            if impact == "wording":
+                assert candidate.scenes[0].version_id == source.scenes[0].version_id
+                assert result.prose_unchanged == [source.scenes[i].scene_id for i in [0, 2]]
+            if impact != "full":
+                assert result.writer_scenes == [source.scenes[1].scene_id]
+            cost[impact] = result.model_calls
+            assert result.model_calls == len(gateway.requests) - start
+        assert cost == {"wording": 7, "story": 10, "full": 12}
+        dependent = {
+            "scope": {"impact": "story"},
+            "notes": [{"text": "The passenger learns first.", "scene_number": 2}],
+        }
+        prediction = (await client.post(api + "/rewrite-scope", json=dependent)).json()
+        assert prediction["scenes"][2]["action"] == "check"
+        accepted = await client.put(
+            api + f"/rewrites/{uuid4()}", json={**dependent, "preview_key": prediction["key"]}
+        )
+        job = UUID(accepted.json())
+        await wait_for_completion(job)
+        with sessions() as session:
+            completed = session.get_one(WorkflowRun, job)
+            assert completed.status == RunStatus.SUCCEEDED, completed.error_message
+        repaired = store.drafts.read(project_id, job)
+        assert (
+            repaired.rewrite_result
+            and repaired.scenes[2].scene_id in repaired.rewrite_result.writer_scenes
+        )
+        assert repaired.scenes[2].prose.endswith("Only now did the porter understand.")
+        assert store.drafts.read(project_id, source_id) == source
 
 
 async def _exercise_passages(
@@ -1125,6 +1271,11 @@ async def _exercise_passages(
         "text": "Only the bell answered.",
     }
     note_path = f"{path}/{edited_id}/passage-notes/{uuid4()}"
+    preview = await client.post(
+        f"{path}/{edited_id}/rewrite-scope", json={"notes": [note], "scope": {"impact": "wording"}}
+    )
+    assert [row["action"] for row in preview.json()["scenes"]] == ["rewrite", "rewrite", "check"]
+    assert "story fact" in preview.json()["scenes"][0]["reason"]
     saved = await client.put(note_path, json=note)
     assert saved.status_code == 200
     assert (await client.put(note_path, json=note)).json() == saved.json()
