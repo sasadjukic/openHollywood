@@ -28,6 +28,7 @@ archive of the original analysis and may contain older or broader wording. When 
 | `ui_ux.md` | Workspace interaction and visual direction | Accepted direction |
 | [Producer’s guide to revisions](producer_revision_guide.md) | How to use the seven producer tools and test them on a new story | Pre-alpha user guide |
 | [Producer-directed revision plan](producer_revision_plan.md) | Implementation sequence, design decisions and manual trials | All seven tools are implemented. The producer tested scoped rewrites on *Innocence* from Draft 7. |
+| [Alternate Story Blueprint plan](alternate_blueprint_plan.md) | Original *Innocence* rehearsal, first-offer comparison and blind manuscript readings | Working experiment plan |
 | `what_fully_agentic_should_mean.md` | Product definition of bounded agency | Accepted direction |
 | `step_by_step_implementation.md` | Authoritative implementation progress | Active tracker |
 | `open_hollywood_rewrite_report.md` | Complete initial analysis | Archived reference |

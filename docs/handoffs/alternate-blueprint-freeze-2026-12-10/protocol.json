@@ -1,0 +1,315 @@
+{
+  "protocol_id": "OH-FC-20261210-v1",
+  "frozen_local_date": "2026-12-10",
+  "phase": "preregistration",
+  "prompts": [
+    {
+      "id": "OH-FC-001",
+      "title": "Slow lane",
+      "register": "quiet romantic comedy",
+      "project_seed": 59199757,
+      "text": "Write a quiet romantic comedy about two middle-aged regulars at a public swimming pool. They have shared the slow lane every Thursday for a year. Today the pool is empty and they can each have a lane to themselves.",
+      "sha256_utf8": "db1213eb6ce01ace71dabcdd2e5e09c41910213f8ef603f57216da120ff85b9c"
+    },
+    {
+      "id": "OH-FC-002",
+      "title": "The bench",
+      "register": "family drama",
+      "project_seed": 555601186,
+      "text": "Write a family drama about two adult cousins choosing the inscription for their grandmother's bench. Most of the story takes place on the afternoon they meet the stonecutter. In the final scene the bench is installed and the space for the inscription is blank.",
+      "sha256_utf8": "d45ea1627d61473f8b264d0c8f00092e65f3d4d6bfc2db4955f1119d14e66c1f"
+    },
+    {
+      "id": "OH-FC-003",
+      "title": "Last train",
+      "register": "uncanny near-future fiction",
+      "project_seed": 1639760045,
+      "text": "Write an uncanny near-future story about a retired weather presenter who catches the last train home and hears her own voice making the announcements. The only other passenger is a child who knows every announcement by heart.",
+      "sha256_utf8": "a97e0b1d216b14a3db71da44fb99ddfc75d58381f738768bceaaedfc7c49d55c"
+    },
+    {
+      "id": "OH-FC-004",
+      "title": "Saturday matinee",
+      "register": "historical backstage comedy",
+      "project_seed": 1953908748,
+      "text": "Write a backstage comedy set in 1912. A traveling marionette company gives its usual Saturday matinee to an audience of one. Tell it from the point of view of the woman in the wings who makes the sound effects.",
+      "sha256_utf8": "f70c95e2c90a7b8ef58ce7d19e02507664b267245930279cf5aeccb027cca97a"
+    },
+    {
+      "id": "OH-FC-005",
+      "title": "Night crossing",
+      "register": "dark coastal suspense",
+      "project_seed": 995602624,
+      "text": "Write a dark suspense story set in a working ferry port. A relief captain arrives for the night crossing and finds the regular captain sitting in the passenger lounge in uniform. Follow this crossing from one shore to the other.",
+      "sha256_utf8": "db5979bae599a710b950dbb9d10dbe8ce4ea2d23ef2f192e489b1b9225656415"
+    },
+    {
+      "id": "OH-FC-006",
+      "title": "On air",
+      "register": "contemporary sports drama",
+      "project_seed": 1540585656,
+      "text": "Write a contemporary sports drama about the two volunteer commentators at a county cricket ground. They have called matches together for twenty summers. For the first time, their commentary is being played over the loudspeakers where the players can hear it.",
+      "sha256_utf8": "412cb2c78312bcf6054e043e5b4d2caec43331af0ac08de686dde78593e94244"
+    }
+  ],
+  "first_read_allocation": {
+    "reader": "producer",
+    "blueprint_ids": [
+      "OH-FC-002",
+      "OH-FC-003",
+      "OH-FC-004",
+      "OH-FC-006"
+    ],
+    "manuscript_ids": [
+      "OH-FC-001",
+      "OH-FC-005"
+    ],
+    "specified_ending_id": "OH-FC-002",
+    "rationale": "The manuscript selections contrast a quiet romance between regulars with a dark suspense story between colleagues. The prescribed ending receives a Blueprint reading so its handling can be inspected directly."
+  },
+  "model_input": {
+    "story_text_field": "text",
+    "paired_constraints": {
+      "genres": [
+        "fiction"
+      ],
+      "intended_maturity": "standard_fiction",
+      "target_word_count": {
+        "minimum": 2500,
+        "maximum": 5000
+      },
+      "required_elements": [],
+      "forbidden_shortcuts": [],
+      "factual_research_allowed": false
+    },
+    "project_title": "Short Story",
+    "attachments": [],
+    "producer_notes": [],
+    "prior_projects": [],
+    "creative_preferences": [],
+    "exclude_from_model_context": [
+      "prompt ID",
+      "curator title and register",
+      "reader allocation and key",
+      "evaluation criteria",
+      "worked examples",
+      "other arm outputs"
+    ]
+  },
+  "planning": {
+    "graph_version": "4",
+    "control_prompt_version": "12",
+    "alternate_prompt_version": "encounter-pilot-v2",
+    "alternate_context": "scripts.alternate_blueprint_pilot.refined_encounter_planner",
+    "role_temperatures": {
+      "brief_architect": 0.3,
+      "premise_architect": 0.8,
+      "world_builder": 0.8,
+      "character_architect": 0.8,
+      "blueprint_integrator": 0.5,
+      "blueprint_critic": 0.2
+    },
+    "limits_per_offer": {
+      "max_graph_steps": 64,
+      "max_model_calls": 8,
+      "max_input_tokens": 100000,
+      "max_output_tokens": 40000,
+      "max_cost_usd": "0.20",
+      "max_wall_clock_seconds": 3600,
+      "per_call_input_tokens": 24000,
+      "per_call_output_tokens": 8000,
+      "per_call_cost_usd": "0.07"
+    },
+    "max_attempts_per_retryable_node": 2,
+    "first_checkpoint_only": true,
+    "advisory_critic": true
+  },
+  "production": {
+    "graph_version": "9",
+    "prompt_version": "61",
+    "approved_version": "exact first offer in the reserved slot",
+    "producer_edits": 0,
+    "role_operations": {
+      "scene_writer": {
+        "write": 0.85
+      },
+      "scene_critic": {
+        "critique": 0.2,
+        "critic_adjudication": 0.1
+      },
+      "continuity_supervisor": {
+        "continuity": 0.1,
+        "continuity_adjudication": 0.1
+      },
+      "story_bible_maintainer": {
+        "story_bible_update": 0.1
+      }
+    },
+    "limits_per_manuscript": {
+      "max_model_calls": 40,
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 60000,
+      "max_cost_usd": "1.50",
+      "max_wall_clock_seconds": 7200,
+      "per_call_input_tokens": 96000,
+      "per_call_output_tokens": 8000,
+      "per_call_cost_usd": "0.16"
+    },
+    "graph_steps": "12 per approved scene (two revision cycles, dialogue pass disabled), 36 to 96 total",
+    "max_attempts_per_retryable_node": 2,
+    "max_revision_cycles_per_scene": 2,
+    "optional_dialogue_pass": false,
+    "acceptance": "ordered accepted scene versions from the approved first offer; first complete export; retain critic and lineage for later audit"
+  },
+  "common_model": {
+    "provider": "openai",
+    "route": "cloud",
+    "model_id": "gpt-6.1-terra",
+    "allowed_returned_model_ids": [
+      "gpt-6.1-terra"
+    ],
+    "transport": "synchronous Responses",
+    "service_tier": "default",
+    "reasoning_effort": "none",
+    "top_p": 0.95,
+    "strict_structured_outputs": true,
+    "fallback": false,
+    "seed": "Same project seed for both arms. Production derives project seed + 100 * unit number + revision number. API omits the seed.",
+    "accounting": "Reserve before dispatch, including concurrent calls. Record receipts and actual tokens. Keep an ambiguous dispatch reserved; reconcile before further spending. No borrowing across runs or stages."
+  },
+  "envelopes": {
+    "blueprints": {
+      "runs": 12,
+      "max_calls": 96,
+      "max_input_tokens": 1200000,
+      "max_output_tokens": 480000,
+      "max_usd": "2.40",
+      "estimate_usd": "0.71"
+    },
+    "manuscripts": {
+      "runs": 4,
+      "max_calls": 160,
+      "max_input_tokens": 4000000,
+      "max_output_tokens": 240000,
+      "max_usd": "6.00",
+      "estimate_usd": "2.52"
+    },
+    "total": {
+      "max_calls": 256,
+      "max_input_tokens": 5200000,
+      "max_output_tokens": 720000,
+      "max_usd": "8.40",
+      "estimate_usd": "3.23"
+    },
+    "cost_basis": {
+      "planning_reference_usd": [
+        "0.05935250",
+        "0.05964875"
+      ],
+      "production_reference_usd": {
+        "between-floors": "0.72042000",
+        "perfect-silence": "0.51782950",
+        "the-piano-buyer": "0.64842625"
+      },
+      "conservative_usd_per_million": {
+        "uncached_input": "1.25",
+        "cached_input": "0.05",
+        "output": "5.00"
+      },
+      "prior_runs_included_in_budget": false
+    }
+  },
+  "reading": {
+    "labels": [
+      "One",
+      "Two"
+    ],
+    "display_order": "Random, balanced within each format; concealed until all six first impressions are saved.",
+    "plan_packet": [
+      "original prompt",
+      "logline",
+      "central conflict",
+      "relationships",
+      "scene plans",
+      "proposed ending"
+    ],
+    "prose_packet": [
+      "original prompt",
+      "complete accepted manuscript"
+    ],
+    "plan_question": "Which story would you rather read, and what moment made the difference?",
+    "prose_question": "Which story would you keep, and what moment stayed with you?",
+    "responses": [
+      "One",
+      "Two",
+      "tie",
+      "could not judge"
+    ],
+    "after_first_impression": "Ask whether the turn felt earned for these people in this place and fit the requested experience. Record the actual reason even if no scene is singled out.",
+    "mask": "Same formatting within each pair. Withhold arm, model, project identifiers, cost, critic reports, study commentary and the two reserved plans through all readings."
+  },
+  "decision": {
+    "objective": "qualify for independent replication",
+    "complete_pairs_required": 6,
+    "minimum_outright_alternate_blueprint_wins": 3,
+    "minimum_outright_alternate_manuscript_wins": 1,
+    "other_manuscript_allowed": [
+      "alternate win",
+      "tie"
+    ],
+    "minimum_distinct_ways_cited_alternate_turns_arise": 2,
+    "distinctness": "Use the reader's cited turns from preferred alternate versions and trace their causes after unmasking.",
+    "hard_gates": "Apply the existing whole-story hard gates to each manuscript. A failing alternate manuscript blocks advancement; a control failure is reported separately and gives no automatic preference point.",
+    "missing": "Keep failed or exhausted slots; no replacement, reroll or partial-pair win. An incomplete pair makes the qualification inconclusive.",
+    "abstention": "Record separately; no win credit. An abstention does not satisfy a required manuscript tie.",
+    "journal": "Save exact version IDs, hashes, input lineage, returned model, retries, usage, elapsed time, completion and cost separately by arm. Log reader choice and cited moment before unmasking. Trace the scene in accepted prose where applicable.",
+    "excluded": [
+      "Innocence",
+      "later producer revisions",
+      "taste-based regeneration"
+    ]
+  },
+  "source_pins": {
+    "git_head": "c10c9f2084393d472aa417b0f4198d2b280bf6a0",
+    "sha256_files": {
+      "scripts/alternate_blueprint_pilot.py": "298ee2742a94f7304062ea08be3575aeeee56fb31e2a470413f442ab1f4bb085",
+      "apps/api/open_hollywood_api/services/blueprint_model_executor.py": "79f62c1c5649237491e927c0e0587956db2b2be8d5bc80fea5fc2d4017202b8a",
+      "apps/api/open_hollywood_api/services/blueprint_workflow.py": "8891d8b7d37c6455d7bba42379e507bbbdcb5f4bd3c45b7cc44e83d0e96a05c7",
+      "engine/open_hollywood_engine/workflows/contracts.py": "7d9e6fc5b7d0531d000fc070a57f7e00d59354a6abebbc9f848a5255aff6ddac",
+      "engine/open_hollywood_engine/workflows/blueprint_graph.py": "2d1e524d1fa3b6f0a43255cc3e6f956ece5e8ece7c253eb9364e438c39f03989",
+      "apps/api/open_hollywood_api/services/production_model_executor.py": "951cc688dfeaea16fdfe268af7240ee7efd70d4710f719f84aa5dc4b44ad6ef2",
+      "apps/api/open_hollywood_api/services/production_workflow.py": "74157d6b7875899e5db1c253bace0102a5a18f39751ded6c3b5dff1af704ac62",
+      "engine/open_hollywood_engine/workflows/production_graph.py": "33c5f47203ca49d7173c961394d4161baaf95969ac2004983b9676cc3f6aa7ce",
+      "engine/open_hollywood_engine/workflows/production_contracts.py": "88ee7b7ebda44665861acdcd4bc83958112753c1b2fd6f1b285709b25a172d55",
+      "engine/open_hollywood_engine/artifacts/schemas.py": "cdd57366f93eda118d24f5b13e3a80272a7ee2f81e34c13d70030ee2b31e1450",
+      "engine/open_hollywood_engine/models/openai.py": "3fc371362753a5cf2f89e14ddb25718ed1fd19f5e96c378d4d587d37c24a5199",
+      "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+      "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092",
+      "engine/open_hollywood_engine/workflows/run_controls.py": "1a968ce207385c0fb240db6c371ca9cab811d5a7c5c57f8b8b8a5fbefdcf2545"
+    }
+  },
+  "freshness_screen": {
+    "counts_by_local_source": {
+      "local_workflow_premises": 28,
+      "local_original_brief_texts": 28,
+      "formal_benchmark_prompts": 12,
+      "terra-linear-trio-2026-12-01": 3,
+      "terra-premise-trio-2026-12-01": 3
+    },
+    "normalized_unique_prior_texts": 42,
+    "exact_text_matches": 0,
+    "distinctive_phrase_matches": 0,
+    "repo_text_scope": [
+      "benchmarks",
+      "docs",
+      "open_hollywood_bible",
+      "tests",
+      "scripts"
+    ],
+    "existing_id_matches": 0
+  },
+  "sealed_key": {
+    "local_file": "data/diagnostics/alternate-blueprint-freeze-2026-12-10/coordinator/order.json",
+    "sha256_bytes": "ed559c9a1cf9ec2d50a3bb30a5932f3a548d6c33a59f234a672b0fa94692942e"
+  }
+}

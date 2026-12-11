@@ -1,0 +1,117 @@
+# Alternate Story Blueprint path and blind comparison
+
+**Working plan · 2026-12-09.** Can the harness discover a surprising choice that makes sense for these characters, in this setting, and changes what happens between them? Test the first Blueprint offered from the producer’s original request. The normal story workflow has one human checkpoint. Literary comparisons happen outside it.
+
+## Progress
+
+| Step | Status | Evidence to record before closing |
+| --- | --- | --- |
+| 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
+| 2. Rehearse the alternate path offline on *Innocence* | COMPLETE · 2026-12-09 | [Side-by-side trace and controlled variations](../docs/handoffs/innocence-alternate-blueprint-rehearsal-2026-12-09.md). Eight focused checks passed, including the prescribed ending and exact-version writer handoff. |
+| 3. Try both paths on *Innocence* | COMPLETE · 2026-12-10 | Producer preferred Two, the alternate v1. The [choice trace and tested refinement](../docs/handoffs/innocence-first-offers-2026-12-09/README.md#character-planner-refinement) led to a frozen v2 that hands open character and relationship choices to integration. |
+| 4. Freeze the fresh comparison | COMPLETE · 2026-12-10 | [Six-premise protocol and freeze receipt](../docs/handoffs/alternate-blueprint-freeze-2026-12-10/README.md). Verified six texts and paired seeds, two reserved prose IDs, balanced blind allocation, versions, settings, ceilings and the replication rule before generation. |
+| 5. Produce twelve Blueprints and read the plan pairs | COMPLETE · 2026-12-10 | Verified all twelve first offers within the $2.40 cap and recorded [four blind readings](#blind-blueprint-readings). Both prose-first pairs and all planner identities remain sealed. |
+| 6. Read the two reserved pairs as stories | COMPLETE · 2026-12-11 | Both first impressions were saved against the issued copies before unmasking. The producer chose Story Two in both readings. The current path wrote the preferred *Slow Lane* plan and the alternate wrote the preferred *Night Crossing* plan. |
+| 7. Decide and test transfer | COMPLETE · 2026-12-11 | The alternate won 3/4 Blueprint pairs and 1/2 manuscript pairs. The other manuscript was a loss. The [frozen decision and evidence](../docs/handoffs/alternate-blueprint-comparison-2026-12-11.md) close this pilot below the threshold for an independent repeat. |
+
+When a step starts, mark it **IN PROGRESS**. On completion, add the date, a link to its evidence and the outcome, including failed tests. Carry the milestone into the [implementation tracker](step_by_step_implementation.md#alternate-story-blueprint-experiment). A completed experiment can have a negative result.
+
+The initial live workload is one *Innocence* pair, six fresh Blueprint pairs and four manuscripts from two of those six pairs. For each pair, keep the premise ID, seed, exact A/B version IDs, technical outcome and cost together. Add the sealed reader choice, the moment they cited and the decision after reading. Keep this keyed ledger with the coordinator.
+
+## 1. Recover the original *Innocence* prompt
+
+The following block reproduces the producer’s original input, including its paragraph breaks. Use only the block as story text in both rehearsal arms.
+
+```text
+I'd like us to create a short story about revenge. This should be edgy thriller set in the mid-west at the end of the gunslinger era in the 19th century. This is how I see bits of the story. Mason Dupree walks into a small town bar, sits at the bartop and orders a drink. He starts a chatter with a patron who was already at the bartop prior to Mason's arrival. We realize the second patron is the town's Sheriff Stuart Laramy. The friendly chatter turns south when we realize Laramy framed Mason for a gross murder of a pregnant woman. We realize Mason planned all this well.
+
+**Few bits and pieces to know:** How Laramy didn't recognize Mason? Let Mason have some scars on his face from torture in prison, long hair and beard. At the time of their meet, let Laramy be a bit buzzed from alcohol.
+
+**Story Arc:** Our story should start slow, turn tense and end with violence. Our dialogue should reflect these changes and should reveal some facts about our characters.
+```
+
+**Verified source.** In the local project database, the user message, run `68cb2567-a1ca-407d-bc4c-6f3ff392ba2b` input and creative brief v1 `original_premise` matched byte for byte. SHA-256 over the UTF-8 text through the final period is `3ddc15878ef54b95a07ec58b83693db321b6b4585628b92fcd42311637e9e499`. The original Terra run used planning prompt v10, graph 4 and seed `1938995755`.
+
+**Historical observation for the coordinator.** The first brief added Mason’s desire for an acknowledgment and a bartender as witness. The premise made the witnessed admission central and sent the evidence to the county attorney. That was already in the first offered Blueprint, version `cc7c983d-0fad-425e-80d9-074d333075f4`. The producer’s first action was **Revise**. Use that version to locate the early creative choices. Later decisions and drafts belong to the producer-directed history. The live comparison will need a fresh run of the current path.
+
+## 2. Rehearse the alternate path offline
+
+Walk the original prompt through the following handoffs on paper, then exercise them with fixture outputs in an isolated, versioned prototype. Retain both the prompt commitments and the first place each invented choice enters the plan. The goal of this rehearsal is to establish that the harness leaves a real decision open until the cast and setting can influence it.
+
+| Existing role | Proposed responsibility | What to inspect on *Innocence* |
+| --- | --- | --- |
+| Brief architect | Capture the producer’s facts, genre, setting and intended effect. Distinguish a specified outcome from creative space the producer left open. | A slow conversation that turns tense and ends in violence is fixed. What Mason wants from Laramy in their final exchange is open. |
+| Premise architect | Develop one possible encounter through action and response. Give each person a reason to act and something at risk. If the reply could come from anyone, try one different reply or relationship within the same budgeted call. Return the encounter and its unresolved choice. | Could the response plausibly come from this sheriff facing this particular man? What can one now do to the other that was impossible at the start of the conversation? |
+| Character and world specialists | From the same brief and encounter, develop motives, relationships and changes in leverage. Establish which features of the place, period or social order make a choice possible or costly. | Do both men retain agency? Does something about this town, bar or office of sheriff affect what either man can get away with? |
+| Blueprint integrator | Read both specialists’ versions, resolve the open choice and author the complete arc, ending, causal beats and scene plans. | Can we point to a contribution from the cast or world that changes the turn? Does the violent ending grow from the exchange while honoring the brief? |
+| Blueprint critic | Apply the current rubric to the finished Blueprint. Send it to the ordinary approval checkpoint with the critique available as advice. | Keep critic recommendations in the coordinator record. The first comparison gives the critic no additional rewrite turn. |
+
+**Implementation boundary.** The current `Premise` requires a complete arc and ending, and integration enforces those fields. Give the alternate path a typed, versioned intermediate for the encounter and unresolved choice. Integration owns the final arc and ending on that path and emits the ordinary complete Story Blueprint. Check the brief’s assumptions and character arcs for an early implied verdict as well. Preserve exact artifact references, budgeted calls, cancellation and restart at the existing checkpoint. [Planning executor](../apps/api/open_hollywood_api/services/blueprint_model_executor.py) · [Artifact schemas](../engine/open_hollywood_engine/artifacts/schemas.py) · [Durable workflow](../docs/adr/0002-explicit-durable-workflow-graph.md)
+
+**Rehearsal checks**
+
+- [x] Render both first requests from the exact original text and matched constraints in fresh projects with empty preference histories. Inspect subsequent inputs for old artifacts, producer notes and examples from this discussion.
+- [x] Trace one invented relationship through a character’s response, a scene decision and its consequence. Change one character or setting fact in a fixture and verify the integrator actually receives the changed version. A fixture pass establishes the handoff. A live reading will judge the invention.
+- [x] Exercise a second fixture in which the producer supplies a precise ending. Confirm that the plan honors it and still allows different ways to reach it. Check the current path and a saved historical Blueprint still load with their original contracts.
+- [x] Verify valid references, retry/resume without duplicate calls, and one exact-version approval handoff to a fixture writer. Use the same advisory critic behavior and comparable planning allowances for both arms.
+
+## 3. Run the familiar rehearsal
+
+Once live execution and a spending cap are agreed, use fresh projects for **A**, the current planner, and **B**, the alternate planner. Freeze the control at the then-current version (v12/graph 4 at plan writing). Use Terra for both if available, the original seed and benchmark constraints, and matched model settings, budgets and retry rules. Stop each run at its first offered Blueprint. Archive the requests, first versions, technical failures, retries, tokens and cost.
+
+Read the original prompt and both resulting encounters. Record the moment each man’s choice changes the other’s options, what it costs, and what the setting contributes. A witnessed confession is eligible if it grows out of the characters. The criminal and deputy ideas suggested during discussion stay outside the requests and scoring criteria. Use this familiar case to debug or refine the path. Record what changed and why, then freeze the candidate before opening the fresh cases. Keep the rehearsal outside the preference totals.
+
+## 4. Freeze six fresh premises and the reading order
+
+The [frozen protocol](../docs/handoffs/alternate-blueprint-freeze-2026-12-10/protocol.json) governs Steps 5–7 for this pilot. The [reading guide and budget](../docs/handoffs/alternate-blueprint-freeze-2026-12-10/README.md) record the reader allocation and decision rule.
+
+Select six previously unused short-fiction prompts. Include a quiet comedy or romance, a darker conflict, and one prompt with a specified ending. Vary how the people know each other and what the setting allows. Give each prompt enough direction to identify the intended experience and enough room for the planner to invent. Keep suggested twists, worked examples and story-specific scoring keys out of model context. Genre guides the experience and leaves room for an unexpected route.
+
+Before generation, record the exact texts and hashes, seed per pair, role models, sampling settings, graph and prompt versions, first-offer policy, retry limits, per-stage and total call/token/cost ceilings. Match both arms within each pair. Hold sampling settings steady so the comparison tests the planning change. Decide spending limits from the rehearsal’s observed usage. Record actual usage and unknown costs explicitly.
+
+**Proposed allocation for one reader.** Designate four pairs for first reading as Blueprints and two contrasting pairs for first reading as finished stories. All six get both Blueprints. Withhold the two reserved plans from that reader through the manuscript reading. Randomize order within pairs and balance which arm appears first within each set. A coordinator keeps the version key separate. Freeze the allocation and the decision rule below before seeing any output.
+
+## 5. Generate the first offers and read the Blueprint pairs
+
+Produce one first offered Blueprint per arm per premise. A normal technical retry counts toward that arm’s budget. Record an exhausted or failed run in its original slot. A disappointing choice is a result and stays in the packet.
+
+For the four plan pairs, show the original prompt followed by the logline, central conflict, relationships, scene plans and ending from each Blueprint. Present those sections verbatim in the same order. Hide model names, workflow labels, critic scores and coordinator comments. Capture the reader’s answer to **“Which story would you rather read, and what moment made the difference?”** Allow either version, a tie, or “couldn’t judge.” Then ask whether the turn felt earned for these people in this place and whether it fit the requested experience. Save the answers before revealing any identities.
+
+### Blind Blueprint readings
+
+| Pair | Reader’s choice | What the reader cited |
+| --- | --- | --- |
+| *Last Train* | Two | A stronger connection between the characters. |
+| *The Bench* | One | Preference recorded without an additional comment. |
+| *On Air* | Two | Both announcers remember Nia’s dropped catch last summer. That shared history ties all three characters together and gives Martin’s comments weight. |
+| *Saturday Matinee* | Two | Both plans could become funny stories. The dog in Two stood out as a “wildcard.” |
+
+The coordinator verified the four impressions against the eight reading copies and kept the key sealed through the two manuscript readings.
+
+## 6. Read the two reserved pairs as finished stories
+
+The first reading is *Slow Lane*. Both copies include the original prompt and the complete accepted manuscript. [Story One](../docs/handoffs/alternate-blueprint-prose-readings-2026-12-10/pair-1/Story-One.md) · [Story Two](../docs/handoffs/alternate-blueprint-prose-readings-2026-12-10/pair-1/Story-Two.md)
+
+**Slow Lane reading · 2026-12-11.** The producer chose Story Two for the opening exchange about the towel and the dog, and for an ending that felt anchored in the day of the swim. Story One’s “Next Thursday” heading gave the impression that a week had passed. On checking the text, the swim continues across that scene break and Colin invites Mara to tea the following Thursday. Story Two ends as Mara and David leave together for coffee. The producer wants to revisit both manuscripts for a separate discussion of the writing after the blind comparison.
+
+**Later prose review · 2026-12-11.** The producer found little romantic or comic buildup in either manuscript. The towel exchange worked because Mara learned something about David. In Story Two’s second scene, repeated questions about whether the other swimmer was all right yielded little new knowledge of either person. The producer wanted their year of Thursdays to matter more to what they knew, assumed and dared to say. This feedback was given after the blind reading.
+
+**Night Crossing reading · 2026-12-11.** The producer chose Story Two. The abduction and possible death of a family member made the stakes more personal and gave the story a higher ceiling. The producer requested that both versions be kept for a later discussion of how the writing handles those stakes. [Story One](../docs/handoffs/alternate-blueprint-prose-readings-2026-12-10/pair-2/Story-One.md) · [Story Two](../docs/handoffs/alternate-blueprint-prose-readings-2026-12-10/pair-2/Story-Two.md)
+
+For each reserved pair, use the ordinary approval action on each exact first offer under the producer’s agreed blind-approval instruction. Apply zero revisions or notes. Use identical production configuration for both arms. Verify that each exported manuscript came from the ordered accepted scenes for its approved Blueprint.
+
+Present the original prompt and two anonymous manuscripts. Ask which the reader would keep and which moment stayed with them. Record ties, uncertainty and story-breaking problems. Use the [existing whole-story rubric and hard gates](product_contract_and_benchmarks.md#5-canonical-evaluation-rubric) for the fuller assessment. After sealing the readings, trace the cited moment from Blueprint to scene assignment to accepted prose. This identifies whether a promising choice reached the reader or disappeared during drafting.
+
+## 7. Decide what the pilot earned
+
+**Follow-up rehearsal · 2026-12-11.** Rehearsed one autonomous reconsideration by hand on the original *Bench* and *Last Train* prompts. The [two worked comparisons](../docs/handoffs/bench-last-train-offline-rehearsal-2026-12-11.md) show the first idea, the question that reopened it, and the version selected for a hypothetical approval checkpoint. This exploratory work is outside the frozen comparison.
+
+**Decision · 2026-12-11.** The alternate met the Blueprint threshold and produced distinct reader-cited turns. The current path’s win on *Slow Lane* rules out advancement under the frozen manuscript criterion. [Full result, scene evidence and production limitations](../docs/handoffs/alternate-blueprint-comparison-2026-12-11.md)
+
+**Producer feedback after the reveal · 2026-12-11.** In *Night Crossing* Two, the producer liked the personal threat and found Rook’s actions and speech too composed for a father whose daughter had been taken. The crossing demand was on the page, but the abductors’ motive, their connection to Rook and the terms on which he expected his daughter back felt underdeveloped. The producer raised Rook’s possible culpability as one direction to explore. Across the pilot, the producer found *The Bench* and *Slow Lane* the weakest pairs and had difficulty distinguishing the paths in either. The current path’s stronger character connection in *Last Train* is a comparison point for further discussion. These observations came after the six blind choices were recorded.
+
+**Proposed pilot decision.** Advance to replication if B wins at least three of the four Blueprint pairs outright and at least one of the two manuscript pairs, with the other manuscript a win or tie. Require complete pairs for that decision, respect the product’s story hard gates, and check that the reader’s cited turns arise in at least two genuinely different ways. Listen for what the person actually remembered. A tally of secrets, betrayals, shocks or violent endings cannot measure boldness.
+
+Report wins, ties, losses, unreadable or missing pairs, prompt violations, completion and cost by arm. If plans improve and prose disappoints, inspect the handoff before tuning planning again. If one device keeps recurring, revisit the encounter instruction and use new holdouts for the next test. A mixed or incomplete pilot can justify a narrower follow-up, with the uncertainty recorded.
+
+Before proposing a default change, repeat on a second model family with unseen premises. Preselect two of those premises to run at two paired seeds each. After the blind readings, compare the turns across seeds. Can the same people and setting yield distinct, convincing choices? Did a change of seed simply swap names or secrets around the same confrontation? Record both draws, including the less successful one. Keep the formal direct-model comparison and its existing acceptance criteria for later product qualification. [Benchmark scope](../benchmarks/README.md) · [Whole-story evidence gap](../issues/014-story-quality-qualification.md)

@@ -1,0 +1,94 @@
+{
+  "brief": {
+    "interpretation": "A scarred former prisoner buys a drink beside the sheriff who framed him and steers their friendly talk toward the murder.",
+    "tone": ["companionable", "edgy", "intimate"],
+    "intended_effect": "Let the reader enjoy the men's company before understanding the price of it.",
+    "target_audience": "Readers of frontier revenge thrillers.",
+    "target_word_count": 3000,
+    "target_scene_count": 3,
+    "target_significant_character_count": 2,
+    "central_dramatic_question": "What does Mason still want from the man he has come to hurt?",
+    "themes": ["revenge", "familiarity"],
+    "style_constraints": ["Open with a drink, tighten the dialogue and end in violence."]
+  },
+  "encounter": {
+    "contract": "encounter-v1",
+    "history": "Years ago Mason and Laramy sang for supper. Ada, the woman later murdered while pregnant, wrote their best tune.",
+    "action": "Over a drink Mason complains that nobody remembers a good tune properly. He gives the stranger the first few notes of Ada's.",
+    "response": "The drinker comes in above him without looking up. He recognizes his old partner by ear a moment before he recognizes the scarred face.",
+    "open_choice": "Will Mason carry Laramy's voice again if it gives him one more chance to hear Ada's own words?"
+  },
+  "cast": {
+    "characters": [
+      {
+        "id": "mason",
+        "name": "Mason Dupree",
+        "story_role": "Returned prisoner",
+        "description": "Prison scars half hidden by a long beard and hair.",
+        "external_goal": "Get Laramy to sing Ada's own words once more.",
+        "internal_need": "Discover what he still wants from his old partner.",
+        "motivation": "Prison left him able to remember Ada's tune but unable to hear her voice.",
+        "stakes": "He may be the one who helps keep the lie about her alive.",
+        "primary_conflict": "The one man who can give him the old song is the man who framed him.",
+        "arc": "Recognition puts a once generous habit under pressure.",
+        "traits": ["patient", "musical"],
+        "contradictions": ["He chose this meeting and still hopes to be surprised."],
+        "voice": "Carries on about ordinary things until a single word catches him.",
+        "initial_knowledge": ["When Laramy's breath fails, Mason habitually gives him the next note."]
+      },
+      {
+        "id": "laramy",
+        "name": "Sheriff Stuart Laramy",
+        "story_role": "Sheriff and former singing partner",
+        "description": "A little drunk and warm to a stranger who can hold a tune.",
+        "external_goal": "Recover the ease of singing with Mason.",
+        "internal_need": "Hear what his old friend hears in the song now.",
+        "motivation": "For the length of a verse he can feel like the man Mason once liked.",
+        "stakes": "Mason can let him stand there alone with the words he set loose.",
+        "primary_conflict": "He wants their harmony back while clinging to his account of Ada's death.",
+        "arc": "The return of a familiar voice makes singing the next line a decision.",
+        "traits": ["sociable", "possessive"],
+        "contradictions": ["He misses a man he knowingly sent to prison."],
+        "voice": "Drawls through a sentence, then lands cleanly on the beat."
+      }
+    ],
+    "relationships": [
+      {
+        "id": "old_duet",
+        "source_character_id": "mason",
+        "target_character_id": "laramy",
+        "label": "Former singing partners",
+        "dynamic": "Each knows where the other draws breath.",
+        "history": "Before Laramy framed Mason, Ada wrote a tune for the two men to sing.",
+        "tension": "Each can still make the other sound like his younger self.",
+        "arc": "Singing together can be either a gift or a demand."
+      }
+    ]
+  },
+  "choice_under_pressure": {
+    "mason": "Mason wants to hear Ada's words again. If he gives Laramy the note, he lends his voice to the man who used her death against him. If he leaves a silence, he may never hear the verse.",
+    "laramy": "Laramy wants his singing partner back. The old words would give Mason something no one else can give him. The new ones would keep Laramy in good standing with the men at the bar.",
+    "old_duet": "A breath used to be all either man had to give the other. Now an answering note could sound like forgiveness, and leaving it unanswered could cost them the one thing they still share."
+  },
+  "world": {
+    "locations": [
+      {
+        "id": "rail_saloon",
+        "name": "The railroad saloon",
+        "description": "A small Midwestern rail-town bar near the end of the gunslinger era.",
+        "atmosphere": "Supper-hour sociability among men waiting for the evening train.",
+        "story_function": "A tune carries the town's account of a murder to the next rail stop.",
+        "sensory_details": ["Glass rims chiming against the bar top"]
+      }
+    ],
+    "world_rules": [
+      {
+        "id": "last_line",
+        "statement": "In this house the whole room takes the last line of a song.",
+        "rationale": "Rail crews have learned Ada's tune with a new verse naming Mason as her killer.",
+        "story_consequence": "Who gets to finish a verse determines which words leave on the train.",
+        "relevant_location_ids": ["rail_saloon"]
+      }
+    ]
+  }
+}
