@@ -130,6 +130,7 @@ async def test_stateless_schema_settings_provenance_and_reasoning_cost(
     assert "required" not in original.response_schema  # No source-schema mutation.
     assert result.usage.output_tokens == 20  # Already includes reasoning; never add twice.
     assert result.usage.reasoning_tokens == 12
+    assert result.metadata["reasoning_tokens_reported"] is True
     assert result.usage.cached_input_tokens == 40
     assert result.estimated_cost_usd == expected_cost
     assert result.cost_basis is ModelCostBasis.UNKNOWN  # Rate estimate is not a bill.
@@ -137,6 +138,20 @@ async def test_stateless_schema_settings_provenance_and_reasoning_cost(
     assert result.metadata["omitted_portable_settings"] == ["seed"]
     assert "do-not-persist" not in repr(result)
     assert SECRET not in repr(result)
+
+
+async def test_missing_reasoning_breakdown_is_distinct_from_reported_zero() -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path.endswith("input_tokens"):
+            return httpx.Response(200, json={"input_tokens": 100})
+        data = payload()
+        del data["usage"]["output_tokens_details"]
+        return httpx.Response(200, json=data)
+
+    async with gateway(handler) as client:
+        result = await client.generate(request())
+    assert result.usage.reasoning_tokens == 0
+    assert result.metadata["reasoning_tokens_reported"] is False
 
 
 async def test_premium_reasoning_model_uses_reviewed_settings() -> None:

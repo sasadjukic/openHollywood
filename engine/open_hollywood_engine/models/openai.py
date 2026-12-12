@@ -275,6 +275,9 @@ class OpenAIGateway:
         metadata.update(
             {
                 "reasoning_tokens": usage.reasoning_tokens,
+                # A missing breakdown has the same portable count as an explicit zero.
+                "reasoning_tokens_reported": "reasoning_tokens"
+                in (raw_usage.get("output_tokens_details") or {}),
                 "cached_input_tokens": usage.cached_input_tokens,
                 "response_status": status,
             }

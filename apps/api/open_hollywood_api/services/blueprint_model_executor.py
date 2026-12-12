@@ -7,6 +7,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 from copy import deepcopy
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from typing import Any, Literal, Self, cast
 from uuid import UUID, uuid4
@@ -252,9 +253,15 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
         *,
         session_factory: sessionmaker[Session],
         gateway: ModelGateway,
+        settings_override: ModelSettings | None = None,
     ) -> None:
+        # A paired experiment may supply uniform controls across all six specialists.
+        # Workflow identity owns the seed, including on recovery.
+        if settings_override and (settings_override.seed is not None or settings_override.stop):
+            raise ValueError("Blueprint settings overrides cannot supply a seed or stop sequences")
         self._session_factory = session_factory
         self._gateway = gateway
+        self._settings_override = settings_override
 
     @tracked_invocation
     async def execute(self, task: BlueprintNodeTask) -> BlueprintNodeResult:
@@ -341,11 +348,22 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 else None
             ),
         )
+        settings = (
+            replace(self._settings_override, seed=execution.run_seed)
+            if self._settings_override is not None
+            else ModelSettings(
+                temperature=_temperature(task.node),
+                top_p=0.95,
+                seed=execution.run_seed,
+                thinking=False,
+            )
+        )
         invocation_id = await asyncio.to_thread(
             self._start_invocation,
             task=task,
             execution=execution,
             messages=messages,
+            settings=settings,
             schema_enforced=(
                 execution.selection.deployment is ModelDeployment.LOCAL
                 or execution.selection.provider == "openai"
@@ -363,12 +381,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                 input_artifact_version_ids=execution.input_version_ids,
                 model_profile_id=execution.profile_id,
             ),
-            settings=ModelSettings(
-                temperature=_temperature(task.node),
-                top_p=0.95,
-                seed=execution.run_seed,
-                thinking=False,
-            ),
+            settings=settings,
             response_schema=(
                 response_schema
                 if execution.selection.deployment is ModelDeployment.LOCAL
@@ -631,6 +644,11 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     "prompt_template_version": BLUEPRINT_MODEL_PROMPT_VERSION,
                     "model_profile_configuration": configuration.to_data(),
                     "run_seed": run_seed,
+                    **(
+                        {"settings_override": asdict(self._settings_override)}
+                        if self._settings_override is not None
+                        else {}
+                    ),
                 }
             )
             attempt_number, previous_failure = _retry_context(
@@ -703,6 +721,7 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
         task: BlueprintNodeTask,
         execution: _Execution,
         messages: tuple[ModelMessage, ...],
+        settings: ModelSettings,
         schema_enforced: bool,
     ) -> UUID:
         invocation_id = uuid4()
@@ -726,9 +745,9 @@ class ProfileRoutedBlueprintNodeExecutor(BlueprintNodeExecutor):
                     "schema_enforced": schema_enforced,
                     "task_fingerprint": execution.task_fingerprint,
                     "attempt_number": execution.attempt_number,
-                    "temperature": _temperature(task.node),
-                    "top_p": 0.95,
-                    "thinking": False,
+                    "temperature": settings.temperature,
+                    "top_p": settings.top_p,
+                    "thinking": settings.thinking,
                     "budget": {
                         "max_input_tokens": execution.call_budget.max_input_tokens,
                         "max_output_tokens": execution.call_budget.max_output_tokens,
