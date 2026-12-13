@@ -4,6 +4,8 @@
 
 ## Progress
 
+**Major checkpoint · 2026-12-13.** The [Terra checkpoint and return plan](../docs/handoffs/blueprint-checkpoint-2026-12-13.md) preserve the completed work at `be71a4d`. The separate [Astra comparison](../docs/handoffs/astra-blueprints-2026-12-13/results.md) ended with two preferences for Terra and one tie. Keep the original scores separate. Resume with the maturity comparison on Terra.
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
