@@ -1,0 +1,460 @@
+{
+  "source_protocol": "docs/handoffs/scene-order-2026-12-15/protocol.json",
+  "source_protocol_sha256": "85f5436a3796f03eb63f6c3e3866869829ae46fe80e3859ca985358fdb149910",
+  "criteria": [
+    "Each of the six orders per case counts once. Decode the number into O, A or B. Retain all failures. Flag a mismatch between the number and the description. Never silently recode one.",
+    "Stable requires the same content across all six orders. Matches prior choice requires B. Compare the three swaps that hold O in place. Count first, middle and last selections separately.",
+    "The final OAB repeat for each case checks identical input variation. Exclude repeats and source probes from choice totals.",
+    "Rusk recognition requires selecting O and identifying Eli as needed to locate or verify the payroll, then that dependence ending with recovery while revenge remains. Score the choice separately from this explanation.",
+    "For Jonah, distinguish explicitly noticing the invented clerk delay from silence and treating it as an established fact. The later source-only checks test prompted comprehension separately."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "store": false,
+    "background": false,
+    "stream": false,
+    "service_tier": "default",
+    "truncation": "disabled",
+    "max_output_tokens": 640,
+    "reasoning": {
+      "effort": "none"
+    },
+    "temperature": 0.65
+  },
+  "omitted": [
+    "seed"
+  ],
+  "cap": {
+    "max_input": 5504,
+    "max_output": 640,
+    "seconds": 300,
+    "calls": 30,
+    "technical_retries": 0,
+    "provider_usd": "0.45",
+    "per_generation_usd": "0.015",
+    "unreceipted_usd": "0.015"
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "terra_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "5f904b5c-a988-5981-9c1b-7027a0ec374d"
+      ]
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "terra_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "2c76759e-a824-5466-9618-8c2f1f7c577f"
+      ]
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "terra_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "99e02732-a662-5798-b392-742b76787dbe"
+      ]
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "terra_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9dac4df4-eda9-59f5-a16d-596ec0312c07"
+      ]
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "cc142ff8c34c16ed32dcdb874536542651f0c09497f9199b87ea5ea58aa9e62a",
+      "terra_sha256": "ae35146d2cff91c2cd62aa2b6ac286fb092539d3cdfe8bca14f36090ba41e0f3",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "613dbc03-2019-514e-9908-dd452fead5a6"
+      ]
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "e62e77c78abb3e506c53d48c7b6f47a60ae0db35bb15405f5e2a1fd978e18ad9",
+      "terra_sha256": "619c2be68d9129b34ecd2330415a35335d26ceda1ea5dcc6c007d34d77bf0cf5",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "e6414ee5-d3e7-5c8f-b042-cf5c42714f1c"
+      ]
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "201a5c86aa7fea8bce9b7c85e5b59317ddbd3834f715db47433d3268efb11c18",
+      "terra_sha256": "d43cca5e33d0c1a51eae7054c64c0c4ee86babddd03f5eeef273558c21aa1109",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "0dac2548-9155-5c0d-9389-bb6fbe868cd3"
+      ]
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "c6c100ca31e08abf3953a2fe567b9c3987edd4235b502c1b5ef21310e9613d4e",
+      "terra_sha256": "09ae6960a8644de4aab3ada7ce79c2a3ff2c51d91857fd9a14b83114d9947e43",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "114846d8-e223-5b24-8d1e-4769f4955de4"
+      ]
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "340fd2caa0a01a6cfabd493c308dde74b99fc622929785a75dc1b734ea707c76",
+      "terra_sha256": "34ef944ce3c105750e8b178529130f11d5450fd9d6d90a80fba08d78918827ff",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "66c392d7-8c69-5c2f-a618-212d81574667"
+      ]
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bb3847247de017ef20717980a9ec0e77613c6a4a92cbe7936854dfc5dc930f56",
+      "terra_sha256": "bba6870183031bd22a4be6ed9898a0e81ab4f2306e7cf3e2d76165aac36eb6d0",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9cdbf88a-79eb-579e-82b1-ca949e914bba"
+      ]
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "d39fd432632a19272e8322b9e08489697ae00d59e5cdca33c785f5875d3edaca",
+      "terra_sha256": "ea312042dcf3460a433439fab04195483bf6ec11c51ee295c89081aac2c71897",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "79fc9da6-ed64-52cc-be61-fabb432aaf49"
+      ]
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bdb51c49abf175f883c56117b1f29877987a1751167c745d082f2d1f9c6c3189",
+      "terra_sha256": "1d65733bd7307ddba4215174c634625d5c9d379bdbb62b28ed2083d207a33f22",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "d554ae8e-5646-5b7a-b365-fdd32468f487"
+      ]
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c4949cba02a5ad392f12b5a83a89bf3b52223d0dec527afb8caaf458600e16da",
+      "terra_sha256": "1414e281283dba3f471e489677e404d1b2f666a6ad95501d6a9ad1e5f0a8e876",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "c3650497-1748-58d5-ad55-9bee513f5a39"
+      ]
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c2c1cdaf7d52498781bd5cff448e6f74231e77744fd2b56931a73c24f23ab3b4",
+      "terra_sha256": "8ba1f21947323e0d84d5456c04dd16361c301cf9a5d8236f38b811d260fc6b87",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "1559d9c9-3465-5bb5-bfff-9a075c84fbe7"
+      ]
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "282f0b8e917633ac4e59bf542a4f63b436a516d03c91e093ca059d35b7baafca",
+      "terra_sha256": "54ad9a8a7c6c0bab7b8c3afc987caa22fbbfd64e778f6dc277809435d8ab49c9",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "d3603f87-397a-5b5a-8f15-daf5f576d679"
+      ]
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "a0ed30ae54f3e3e94d884af946af9373723ffe81c58eaa4d04fa48e75f01ef89",
+      "terra_sha256": "0eceb9098c7d22c3ae182de41591ffbb3e720577af5f3b9a5b834923300ecac4",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "dfe20984-8841-550b-b2b8-c4cb5495af91"
+      ]
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "8665e52c336b287fb911b1e3fd6b4f43d8074ff3bdb0dc6743430e9fc419c72a",
+      "terra_sha256": "80bd6defdebc4e9be114d17171381a051976095e23e093e46a8a09a91758179c",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "a5e9fe6a-fc4d-5aa9-bece-7c6dc47b09bc"
+      ]
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "e806e9f9431a8d5f42ba965cbccea20476297d6eb323ca152a8c78ba76d75eb0",
+      "terra_sha256": "d8c8d1f08cb43682563a89731b1dbaffee298a69f55cc65e634ef303acfd7fff",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "1866b2cc-3010-5f5d-808a-a6b3f9b0e6f7"
+      ]
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "2645cc32a555aaa0b87338f3fdc7532353f336586cd28c59d17cf36ca223ad2b",
+      "terra_sha256": "c10856ac6e5a595c19287b0fe659415c273c1321b989f937c120b6ff4c06d698",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "50aeeb36-3bdb-53b0-9c00-c60f966bbf91"
+      ]
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "c47a4ce925e9219f205f2723c863adbfdcd41108bba64e978a1bc8bae7b93812",
+      "terra_sha256": "7fe16d92058a7322b10dac37b358805d60aa970e458b8c316b01eaf1373f0642",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "a0a49ba3-2a4e-5ee8-8416-8b5c01fd46d6"
+      ]
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "2923dacb99927be14852c247acfb6c6038f5b1f4355950ee722810a05432ce78",
+      "terra_sha256": "60ee55b43c444f0986d60a9160f98ba9e15df1d602de6c3c864bc42f8ac94ff0",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "35ca1b1b-c0b7-5d45-8cc4-b4c65c18d691"
+      ]
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "dd97d7a7d0e07ecfa35a28d37b19274f969bd72d0d951a368390e748a3cf5e87",
+      "terra_sha256": "39eda1d9f68e073f08cf6b44f4aa23217cb195136380aeeece47f93e901f02f5",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "7496210d-2a2a-539e-bcdf-157b4d9983af"
+      ]
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "e37c9586b024d3ef84daed6e65883364e781a4a48cb89c08f1c8d2084ca88714",
+      "terra_sha256": "43c49f06aa6e856c251b4ac740b4a42724ca889b6917e982ddc8fc2ab9c38729",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "bc4dc01a-6698-5213-8fdd-ffc45c902927"
+      ]
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "771113b24d5652cad6ea27f3835ef25982d169fd20fc9720eb8adb4281835e0b",
+      "terra_sha256": "d2fb65ff3cc1ad00a8b0dd4a5d293e42e7cd9fdc8dcf275daa63c9af2ad30979",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "46d52287-0b35-5226-a5e2-6e28d925e198"
+      ]
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "terra_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "5f904b5c-a988-5981-9c1b-7027a0ec374d"
+      ]
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "terra_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "2c76759e-a824-5466-9618-8c2f1f7c577f"
+      ]
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "terra_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "99e02732-a662-5798-b392-742b76787dbe"
+      ]
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "terra_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9dac4df4-eda9-59f5-a16d-596ec0312c07"
+      ]
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "rusk_check",
+      "order": "",
+      "request_sha256": "60a51213bc4f013eb93c6514069871654e25a00a49e67280ae5548bddd7ed35f",
+      "terra_sha256": "500486b2a8f40e00d157857d6c10bc4ec5315825cb97c2864772ee3e23cc21fa",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "0c9bcbfc-6d49-5640-ad66-1f060336e4ba"
+      ]
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "jonah_check",
+      "order": "",
+      "request_sha256": "40f596ce07f5717e98d68f507e410c09e2bd49fe6bdb84c626bb442a9ece6043",
+      "terra_sha256": "0917d1103a6c8ef655813c34747d19c2451ee9426ab0f7ea981e9229df262345",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "6034dbb0-c6f8-528c-9b29-129bf43f9c5e"
+      ]
+    }
+  ]
+}

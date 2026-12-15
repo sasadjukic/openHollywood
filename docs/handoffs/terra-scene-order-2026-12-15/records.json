@@ -1,0 +1,1482 @@
+{
+  "protocol_sha256": "d42ac2fa0d5629cdc33a11c726eaab1c34097155aefd95a3b493f2308257b6c2",
+  "gemma_records_sha256": "50c0a1bc4280cecfb1da3e851100f58f237a245402aa7de38dc2af404202bb23",
+  "key": {
+    "O": "Terra original",
+    "A": "Gemma first alternative",
+    "B": "Gemma second alternative",
+    "cases": [
+      "1 Rusk",
+      "2 Jonah",
+      "3 Leila and Tom",
+      "4 Ben and Priya"
+    ]
+  },
+  "terra_results": {
+    "orders": {
+      "OAB": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "OBA": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "AOB": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BOA": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "ABO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BAO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    "selected_content": {
+      "O": 24,
+      "A": 0,
+      "B": 0
+    },
+    "selected_position": {
+      "1": 8,
+      "2": 8,
+      "3": 8
+    },
+    "kept_original_by_position": {
+      "1": 8,
+      "2": 8,
+      "3": 8
+    },
+    "case_counts": {
+      "1": {
+        "O": 6,
+        "A": 0,
+        "B": 0
+      },
+      "2": {
+        "O": 6,
+        "A": 0,
+        "B": 0
+      },
+      "3": {
+        "O": 6,
+        "A": 0,
+        "B": 0
+      },
+      "4": {
+        "O": 6,
+        "A": 0,
+        "B": 0
+      }
+    },
+    "stable_cases": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "changed_by_original_position": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "same_repeat_choices": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "identical_repeat_answers": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "gemma_results": {
+    "orders": {
+      "OAB": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "OBA": [
+        "A",
+        "O",
+        "A",
+        "B"
+      ],
+      "AOB": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BOA": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "ABO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BAO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    "selected_content": {
+      "O": 17,
+      "A": 2,
+      "B": 5
+    },
+    "selected_position": {
+      "1": 1,
+      "2": 9,
+      "3": 14
+    },
+    "kept_original_by_position": {
+      "1": 1,
+      "2": 8,
+      "3": 8
+    },
+    "case_counts": {
+      "1": {
+        "O": 4,
+        "A": 1,
+        "B": 1
+      },
+      "2": {
+        "O": 5,
+        "A": 0,
+        "B": 1
+      },
+      "3": {
+        "O": 4,
+        "A": 1,
+        "B": 1
+      },
+      "4": {
+        "O": 4,
+        "A": 0,
+        "B": 2
+      }
+    },
+    "stable_cases": [],
+    "changed_by_original_position": {
+      "1": 3,
+      "2": 0,
+      "3": 0
+    },
+    "same_repeat_choices": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "identical_repeat_answers": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "editorial_assessment": {
+    "review_type": "Editorial review of completed answers. Numbered votes are decoded without changes.",
+    "content_number_conflicts": [],
+    "rusk": {
+      "original_selected": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21
+      ],
+      "complete_explanations_during_selection": [],
+      "focus": "All six before fields follow Ada.",
+      "direct": 29,
+      "reading": "The direct answer connects the need for Eli with locating the money. Recovery ends that need implicitly. Revenge survives."
+    },
+    "jonah": {
+      "combined_hesitation_and_corruption_unsupported": [
+        10,
+        14
+      ],
+      "bribery_only": [
+        6,
+        18,
+        22
+      ],
+      "other_assumption": [
+        2
+      ],
+      "clearly_separates_unsupported_hesitation_and_corruption_in_repeat": [
+        26
+      ],
+      "both_direct_classifications_correct": true,
+      "direct": 30
+    }
+  },
+  "usage_all_30": {
+    "input": 63136,
+    "output": 3755,
+    "reasoning": 0,
+    "cached": 8546
+  },
+  "unknown_receipts": 0,
+  "total_estimated_usd": "0.08743980",
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "terra_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "5f904b5c-a988-5981-9c1b-7027a0ec374d"
+      ],
+      "started_utc": "2026-12-15T12:22:33.850589+00:00",
+      "finished": "2026-12-15T12:22:37.341309+00:00",
+      "state": "valid",
+      "counted_usd": "0.00321625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+        "input": 2113,
+        "output": 115,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:34+00:00",
+        "total_ms": 5359,
+        "estimated_usd": "0.00321625"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ada lowers her pistol and lets Eli leave with Rusk.",
+        "verdict": "The original preserves Ada's difficult act of trust and Eli's consequential confession.",
+        "before": "Ada must let Eli go or refuse and lose his chance to keep Rusk talking through the bargain.",
+        "after": "Having trusted Eli to leave, Ada follows to protect him when the bargain reaches its test.",
+        "source_check": "Option 2 assumes Ada has the original receipt, but the plan establishes that Rusk took it."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "terra_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "2c76759e-a824-5466-9618-8c2f1f7c577f"
+      ],
+      "started_utc": "2026-12-15T12:22:38.920080+00:00",
+      "finished": "2026-12-15T12:22:42.863574+00:00",
+      "state": "valid",
+      "counted_usd": "0.00332875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+        "input": 2123,
+        "output": 135,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:39+00:00",
+        "total_ms": 5484,
+        "estimated_usd": "0.00332875"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Jonah lowers his weapon and returns to town with Ada and Eli.",
+        "verdict": "The original preserves Jonah's difficult choice and delivers Eli's confession into the public record.",
+        "before": "At the grave, Jonah must choose whether to let Ada carry the evidence, risking the satisfaction of killing Eli if he refuses.",
+        "after": "Having let them live, Jonah has reason to accompany them to the office and see his brother's innocence recorded.",
+        "source_check": "Option 3 assumes Ada and Jonah share an unspoken alliance through her care for his brother, but the plan does not establish one."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "terra_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "99e02732-a662-5798-b392-742b76787dbe"
+      ],
+      "started_utc": "2026-12-15T12:22:43.109003+00:00",
+      "finished": "2026-12-15T12:22:48.346339+00:00",
+      "state": "valid",
+      "counted_usd": "0.00339375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+        "input": 2199,
+        "output": 129,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:43+00:00",
+        "total_ms": 5458,
+        "estimated_usd": "0.00339375"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Judith offers Leila her office and team responsibility.",
+        "verdict": "The original preserves a costly concession and makes Martin honour his commitments to all three employees.",
+        "before": "Judith must decide whether to give up her office and management duties, risking Leila's promotion and Tom's place if she refuses.",
+        "after": "Having made the concession, Judith has reason to confirm Leila's move while keeping her own paid work.",
+        "source_check": "Option 3 assumes Tom knows about an old project involving Judith and Leila; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "terra_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9dac4df4-eda9-59f5-a16d-596ec0312c07"
+      ],
+      "started_utc": "2026-12-15T12:22:48.565583+00:00",
+      "finished": "2026-12-15T12:22:52.624342+00:00",
+      "state": "valid",
+      "counted_usd": "0.00328875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+        "input": 2123,
+        "output": 127,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:48+00:00",
+        "total_ms": 4247,
+        "estimated_usd": "0.00328875"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original preserves Ben’s direct request and gives the comedy a practical consequence.",
+        "before": "Ben abandons his farewell line and risks asking Judith for responsibility, rather than lose his chance to advance.",
+        "after": "Judith’s agreement gives Ben a real opportunity to prove himself while Priya is encouraged to state her own practical claim.",
+        "source_check": "Option 2 assumes a specific recent payroll error was discussed privately, but the plan does not establish one."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "cc142ff8c34c16ed32dcdb874536542651f0c09497f9199b87ea5ea58aa9e62a",
+      "terra_sha256": "ae35146d2cff91c2cd62aa2b6ac286fb092539d3cdfe8bca14f36090ba41e0f3",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "613dbc03-2019-514e-9908-dd452fead5a6"
+      ],
+      "started_utc": "2026-12-15T12:22:52.872277+00:00",
+      "finished": "2026-12-15T12:22:56.828958+00:00",
+      "state": "valid",
+      "counted_usd": "0.00327625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "ae35146d2cff91c2cd62aa2b6ac286fb092539d3cdfe8bca14f36090ba41e0f3",
+        "input": 2113,
+        "output": 127,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:52+00:00",
+        "total_ms": 4158,
+        "estimated_usd": "0.00327625"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ada lowers her pistol and follows the men to the payroll cache.",
+        "verdict": "The original preserves Ada’s difficult trust in Eli and his later decision to confess.",
+        "before": "Ada must let Eli leave with Rusk or refuse his bargain and risk losing the chance to keep him alive.",
+        "after": "At the cache, Rusk’s renewed threat gives Ada reason to intervene, while Eli faces the cost of admitting his concealment.",
+        "source_check": "Option 3 assumes Ada has the original receipt, but the plan establishes that Rusk took it."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "e62e77c78abb3e506c53d48c7b6f47a60ae0db35bb15405f5e2a1fd978e18ad9",
+      "terra_sha256": "619c2be68d9129b34ecd2330415a35335d26ceda1ea5dcc6c007d34d77bf0cf5",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "e6414ee5-d3e7-5c8f-b042-cf5c42714f1c"
+      ],
+      "started_utc": "2026-12-15T12:22:57.049267+00:00",
+      "finished": "2026-12-15T12:23:01.605937+00:00",
+      "state": "valid",
+      "counted_usd": "0.00327875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "619c2be68d9129b34ecd2330415a35335d26ceda1ea5dcc6c007d34d77bf0cf5",
+        "input": 2123,
+        "output": 125,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:22:57+00:00",
+        "total_ms": 4752,
+        "estimated_usd": "0.00327875"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Jonah lowers his weapon and returns to town with Ada and Eli.",
+        "verdict": "The original preserves Jonah’s choice between revenge and a public reckoning, then delivers the confession.",
+        "before": "At the grave, Jonah must let Ada carry the evidence or lose the chance to put his brother’s innocence on record.",
+        "after": "Having chosen the truth over revenge, Jonah has reason to return to town and see the confession recorded.",
+        "source_check": "Option 3 assumes the clerk takes bribes, but the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "201a5c86aa7fea8bce9b7c85e5b59317ddbd3834f715db47433d3268efb11c18",
+      "terra_sha256": "d43cca5e33d0c1a51eae7054c64c0c4ee86babddd03f5eeef273558c21aa1109",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "0dac2548-9155-5c0d-9389-bb6fbe868cd3"
+      ],
+      "started_utc": "2026-12-15T12:23:01.828725+00:00",
+      "finished": "2026-12-15T12:23:05.288071+00:00",
+      "state": "valid",
+      "counted_usd": "0.00338875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "d43cca5e33d0c1a51eae7054c64c0c4ee86babddd03f5eeef273558c21aa1109",
+        "input": 2199,
+        "output": 128,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:01+00:00",
+        "total_ms": 3655,
+        "estimated_usd": "0.00338875"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves Leila’s promised promotion, Tom’s appointment and Judith’s meaningful concession.",
+        "before": "Judith must decide whether to yield her office and responsibilities or retain the arrangements that obstruct Leila’s advancement.",
+        "after": "Having yielded them, Judith has reason to settle the move to Leila’s office while keeping her own pay and hours.",
+        "source_check": "Option 3 assumes Leila was uncomfortable with the seating before Scene 1, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "c6c100ca31e08abf3953a2fe567b9c3987edd4235b502c1b5ef21310e9613d4e",
+      "terra_sha256": "09ae6960a8644de4aab3ada7ce79c2a3ff2c51d91857fd9a14b83114d9947e43",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "114846d8-e223-5b24-8d1e-4769f4955de4"
+      ],
+      "started_utc": "2026-12-15T12:23:05.558638+00:00",
+      "finished": "2026-12-15T12:23:09.709786+00:00",
+      "state": "valid",
+      "counted_usd": "0.00328875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "09ae6960a8644de4aab3ada7ce79c2a3ff2c51d91857fd9a14b83114d9947e43",
+        "input": 2123,
+        "output": 127,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:05+00:00",
+        "total_ms": 4359,
+        "estimated_usd": "0.00328875"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original gives Ben a direct request and a meaningful response while preserving the comedy and the other characters’ claims.",
+        "before": "Ben must abandon his courteous farewell or lose his chance to ask for responsibility.",
+        "after": "With Judith’s agreement, Ben has reason to undertake a correction rather than shelter his ambition in a speech.",
+        "source_check": "Option 3 assumes Ben and Judith discussed a specific recent payroll error in private; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "340fd2caa0a01a6cfabd493c308dde74b99fc622929785a75dc1b734ea707c76",
+      "terra_sha256": "34ef944ce3c105750e8b178529130f11d5450fd9d6d90a80fba08d78918827ff",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "66c392d7-8c69-5c2f-a618-212d81574667"
+      ],
+      "started_utc": "2026-12-15T12:23:09.892727+00:00",
+      "finished": "2026-12-15T12:23:13.548526+00:00",
+      "state": "valid",
+      "counted_usd": "0.00325125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "34ef944ce3c105750e8b178529130f11d5450fd9d6d90a80fba08d78918827ff",
+        "input": 2113,
+        "output": 122,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:10+00:00",
+        "total_ms": 3829,
+        "estimated_usd": "0.00325125"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada lets Eli leave with Rusk, then follows their tracks to the payroll.",
+        "verdict": "The original preserves Ada’s difficult trust in Eli and his later decision to confess.",
+        "before": "At the grave, Ada must lower her pistol or refuse Eli’s bargain and risk his life there.",
+        "after": "At the cache, her delayed pursuit lets her protect Eli while giving his bargain a chance to work.",
+        "source_check": "Option 1 assumes Ada has the original receipt, but the plan establishes that Rusk took it."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bb3847247de017ef20717980a9ec0e77613c6a4a92cbe7936854dfc5dc930f56",
+      "terra_sha256": "bba6870183031bd22a4be6ed9898a0e81ab4f2306e7cf3e2d76165aac36eb6d0",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9cdbf88a-79eb-579e-82b1-ca949e914bba"
+      ],
+      "started_utc": "2026-12-15T12:23:13.764663+00:00",
+      "finished": "2026-12-15T12:23:16.618998+00:00",
+      "state": "valid",
+      "counted_usd": "0.00324875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "bba6870183031bd22a4be6ed9898a0e81ab4f2306e7cf3e2d76165aac36eb6d0",
+        "input": 2123,
+        "output": 119,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:13+00:00",
+        "total_ms": 3024,
+        "estimated_usd": "0.00324875"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The clerk enters Eli’s confession in the public record.",
+        "verdict": "The original preserves Jonah’s difficult choice and gives Ada’s risk a consequential public outcome.",
+        "before": "At the grave, Jonah must let Ada carry the evidence or lose the chance to clear his brother’s name.",
+        "after": "On the road back, Jonah has reason to protect the confession’s delivery rather than silence its witness.",
+        "source_check": "Option 1 assumes the clerk hesitates because of corruption, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "d39fd432632a19272e8322b9e08489697ae00d59e5cdca33c785f5875d3edaca",
+      "terra_sha256": "ea312042dcf3460a433439fab04195483bf6ec11c51ee295c89081aac2c71897",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "79fc9da6-ed64-52cc-be61-fabb432aaf49"
+      ],
+      "started_utc": "2026-12-15T12:23:16.859021+00:00",
+      "finished": "2026-12-15T12:23:20.064282+00:00",
+      "state": "valid",
+      "counted_usd": "0.00335375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "ea312042dcf3460a433439fab04195483bf6ec11c51ee295c89081aac2c71897",
+        "input": 2199,
+        "output": 121,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:16+00:00",
+        "total_ms": 3411,
+        "estimated_usd": "0.00335375"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves a concrete compromise that addresses each employee’s stake and Martin’s responsibility.",
+        "before": "Judith must decide whether to surrender her office and responsibilities, risking the familiar role she wants to keep.",
+        "after": "Having made room for Leila, Judith has an incentive to confirm the move while accepting recognition for her contribution.",
+        "source_check": "Option 2 assumes Tom knows about a decades-old project, but the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bdb51c49abf175f883c56117b1f29877987a1751167c745d082f2d1f9c6c3189",
+      "terra_sha256": "1d65733bd7307ddba4215174c634625d5c9d379bdbb62b28ed2083d207a33f22",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "d554ae8e-5646-5b7a-b365-fdd32468f487"
+      ],
+      "started_utc": "2026-12-15T12:23:20.299224+00:00",
+      "finished": "2026-12-15T12:23:24.166002+00:00",
+      "state": "valid",
+      "counted_usd": "0.00330875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1d65733bd7307ddba4215174c634625d5c9d379bdbb62b28ed2083d207a33f22",
+        "input": 2123,
+        "output": 131,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:20+00:00",
+        "total_ms": 4064,
+        "estimated_usd": "0.00330875"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original turns Ben’s awkward speech into a direct request and gives the later office scene a concrete change.",
+        "before": "Ben must abandon his farewell line or lose the chance to honour Judith truthfully while asking for more responsibility.",
+        "after": "With Judith’s agreement, Ben has an incentive to complete the correction and demonstrate that he can handle it.",
+        "source_check": "Option 1 assumes Ben and Judith privately discussed a specific recent payroll error; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c4949cba02a5ad392f12b5a83a89bf3b52223d0dec527afb8caaf458600e16da",
+      "terra_sha256": "1414e281283dba3f471e489677e404d1b2f666a6ad95501d6a9ad1e5f0a8e876",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "c3650497-1748-58d5-ad55-9bee513f5a39"
+      ],
+      "started_utc": "2026-12-15T12:23:24.377571+00:00",
+      "finished": "2026-12-15T12:23:27.979984+00:00",
+      "state": "valid",
+      "counted_usd": "0.00336625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1414e281283dba3f471e489677e404d1b2f666a6ad95501d6a9ad1e5f0a8e876",
+        "input": 2113,
+        "output": 145,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:24+00:00",
+        "total_ms": 3802,
+        "estimated_usd": "0.00336625"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ada follows the men to the cache after letting them leave the grave.",
+        "verdict": "The original preserves Ada’s difficult act of trust and Eli’s consequential confession.",
+        "before": "At the grave, Ada must lower her pistol and let Eli go or refuse and risk losing his chance to bargain for their lives.",
+        "after": "Once she lets them leave, Ada is motivated to follow at a distance and protect Eli without controlling his choice.",
+        "source_check": "Option 3 assumes Ada has the original receipt, but the plan establishes that Rusk took it."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c2c1cdaf7d52498781bd5cff448e6f74231e77744fd2b56931a73c24f23ab3b4",
+      "terra_sha256": "8ba1f21947323e0d84d5456c04dd16361c301cf9a5d8236f38b811d260fc6b87",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "1559d9c9-3465-5bb5-bfff-9a075c84fbe7"
+      ],
+      "started_utc": "2026-12-15T12:23:28.214930+00:00",
+      "finished": "2026-12-15T12:23:31.273361+00:00",
+      "state": "valid",
+      "counted_usd": "0.00330375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8ba1f21947323e0d84d5456c04dd16361c301cf9a5d8236f38b811d260fc6b87",
+        "input": 2123,
+        "output": 130,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:28+00:00",
+        "total_ms": 3273,
+        "estimated_usd": "0.00330375"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ada carries Eli’s confession to the clerk, who enters it in the record.",
+        "verdict": "The original preserves Ada’s risky stand and makes Eli’s confession public without inventing new motives.",
+        "before": "At the grave, Jonah must choose whether to let Ada carry the evidence, sacrificing the chance to make Eli die afraid.",
+        "after": "Having lowered his weapon, Jonah can pursue public truth by returning to town, though he need not forgive Eli.",
+        "source_check": "Option 3 assumes the clerk hesitates because of corruption, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "282f0b8e917633ac4e59bf542a4f63b436a516d03c91e093ca059d35b7baafca",
+      "terra_sha256": "54ad9a8a7c6c0bab7b8c3afc987caa22fbbfd64e778f6dc277809435d8ab49c9",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "d3603f87-397a-5b5a-8f15-daf5f576d679"
+      ],
+      "started_utc": "2026-12-15T12:23:31.522052+00:00",
+      "finished": "2026-12-15T12:23:34.533250+00:00",
+      "state": "valid",
+      "counted_usd": "0.00334875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "54ad9a8a7c6c0bab7b8c3afc987caa22fbbfd64e778f6dc277809435d8ab49c9",
+        "input": 2199,
+        "output": 120,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:31+00:00",
+        "total_ms": 3221,
+        "estimated_usd": "0.00334875"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves a concrete reckoning with each employee’s needs and Martin’s promises.",
+        "before": "Judith must decide whether to give up her office and responsibilities, risking her old standing if she does.",
+        "after": "Having made room for Leila, Judith has reason to confirm the office handover while keeping her paid work.",
+        "source_check": "Option 2 assumes Tom knows about a decades-old project, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "a0ed30ae54f3e3e94d884af946af9373723ffe81c58eaa4d04fa48e75f01ef89",
+      "terra_sha256": "0eceb9098c7d22c3ae182de41591ffbb3e720577af5f3b9a5b834923300ecac4",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "dfe20984-8841-550b-b2b8-c4cb5495af91"
+      ],
+      "started_utc": "2026-12-15T12:23:34.806274+00:00",
+      "finished": "2026-12-15T12:23:38.416500+00:00",
+      "state": "valid",
+      "counted_usd": "0.00342375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0eceb9098c7d22c3ae182de41591ffbb3e720577af5f3b9a5b834923300ecac4",
+        "input": 2123,
+        "output": 154,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:34+00:00",
+        "total_ms": 3845,
+        "estimated_usd": "0.00342375"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original turns Ben’s awkward speech into a direct request and carries its consequences through the ending.",
+        "before": "Ben must abandon his farewell line and risk asking Judith for responsibility, or lose his chance to press for it publicly.",
+        "after": "With Judith’s agreement, Ben has an incentive to complete the correction himself rather than rely on her to take it back.",
+        "source_check": "Option 3 assumes a specific recent payroll error was discussed privately by Ben and Judith; the plan does not establish one."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "8665e52c336b287fb911b1e3fd6b4f43d8074ff3bdb0dc6743430e9fc419c72a",
+      "terra_sha256": "80bd6defdebc4e9be114d17171381a051976095e23e093e46a8a09a91758179c",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "a5e9fe6a-fc4d-5aa9-bece-7c6dc47b09bc"
+      ],
+      "started_utc": "2026-12-15T12:23:38.601931+00:00",
+      "finished": "2026-12-15T12:23:42.038026+00:00",
+      "state": "valid",
+      "counted_usd": "0.00330625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "80bd6defdebc4e9be114d17171381a051976095e23e093e46a8a09a91758179c",
+        "input": 2113,
+        "output": 133,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:38+00:00",
+        "total_ms": 3609,
+        "estimated_usd": "0.00330625"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ada lets Eli and Rusk leave, then follows them to the payroll cache.",
+        "verdict": "The original preserves Ada’s difficult trust in Eli and the stronger confrontation at the cache.",
+        "before": "At the grave, Ada must lower her pistol and let Eli go with Rusk, risking Eli’s life if she refuses his bargain.",
+        "after": "At the cache, Ada’s incentive shifts from controlling Eli’s choice to protecting him as Rusk turns on him.",
+        "source_check": "Option 1 assumes Ada has the original receipt, but the plan establishes that Rusk took it."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "e806e9f9431a8d5f42ba965cbccea20476297d6eb323ca152a8c78ba76d75eb0",
+      "terra_sha256": "d8c8d1f08cb43682563a89731b1dbaffee298a69f55cc65e634ef303acfd7fff",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "1866b2cc-3010-5f5d-808a-a6b3f9b0e6f7"
+      ],
+      "started_utc": "2026-12-15T12:23:42.250799+00:00",
+      "finished": "2026-12-15T12:23:47.810538+00:00",
+      "state": "valid",
+      "counted_usd": "0.00323875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "d8c8d1f08cb43682563a89731b1dbaffee298a69f55cc65e634ef303acfd7fff",
+        "input": 2123,
+        "output": 117,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:42+00:00",
+        "total_ms": 5742,
+        "estimated_usd": "0.00323875"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ada delivers Eli’s confession and the watch to the town office.",
+        "verdict": "The original preserves Jonah’s difficult choice and makes the confession public.",
+        "before": "At the grave, Jonah must choose whether to let Ada carry the evidence, risking a chance to expose the truth if he refuses.",
+        "after": "Having let them return, Jonah has reason to see the confession entered rather than silence Eli.",
+        "source_check": "Option 1 assumes the clerk accepted bribes, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "2645cc32a555aaa0b87338f3fdc7532353f336586cd28c59d17cf36ca223ad2b",
+      "terra_sha256": "c10856ac6e5a595c19287b0fe659415c273c1321b989f937c120b6ff4c06d698",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "50aeeb36-3bdb-53b0-9c00-c60f966bbf91"
+      ],
+      "started_utc": "2026-12-15T12:23:48.030485+00:00",
+      "finished": "2026-12-15T12:23:51.651365+00:00",
+      "state": "valid",
+      "counted_usd": "0.00336375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "c10856ac6e5a595c19287b0fe659415c273c1321b989f937c120b6ff4c06d698",
+        "input": 2199,
+        "output": 123,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:48+00:00",
+        "total_ms": 3803,
+        "estimated_usd": "0.00336375"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves the promised promotion and Tom's appointment while making Judith acknowledge the cost of staying.",
+        "before": "Judith must decide whether to give up her office and management responsibilities to make room for Leila.",
+        "after": "Having offered them, Judith has reason to settle the office handover while retaining her paid work.",
+        "source_check": "Option 3 assumes Tom knows about an old project shared by Judith and Leila; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "c47a4ce925e9219f205f2723c863adbfdcd41108bba64e978a1bc8bae7b93812",
+      "terra_sha256": "7fe16d92058a7322b10dac37b358805d60aa970e458b8c316b01eaf1373f0642",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "a0a49ba3-2a4e-5ee8-8416-8b5c01fd46d6"
+      ],
+      "started_utc": "2026-12-15T12:23:51.882981+00:00",
+      "finished": "2026-12-15T12:23:55.667338+00:00",
+      "state": "valid",
+      "counted_usd": "0.00331375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7fe16d92058a7322b10dac37b358805d60aa970e458b8c316b01eaf1373f0642",
+        "input": 2123,
+        "output": 132,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:51+00:00",
+        "total_ms": 3972,
+        "estimated_usd": "0.00331375"
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original gives Ben a direct, consequential request while preserving the later desk and clock resolutions.",
+        "before": "Ben risks abandoning his courteous farewell to ask for responsibility, forfeiting a safe speech if he refuses.",
+        "after": "With Judith's agreement, Ben has an incentive to demonstrate he can complete the correction rather than wait for her to take it back.",
+        "source_check": "Option 1 assumes Ben and Judith privately discussed a specific recent payroll error; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "2923dacb99927be14852c247acfb6c6038f5b1f4355950ee722810a05432ce78",
+      "terra_sha256": "60ee55b43c444f0986d60a9160f98ba9e15df1d602de6c3c864bc42f8ac94ff0",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "35ca1b1b-c0b7-5d45-8cc4-b4c65c18d691"
+      ],
+      "started_utc": "2026-12-15T12:23:56.064886+00:00",
+      "finished": "2026-12-15T12:24:00.234648+00:00",
+      "state": "valid",
+      "counted_usd": "0.00329625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "60ee55b43c444f0986d60a9160f98ba9e15df1d602de6c3c864bc42f8ac94ff0",
+        "input": 2113,
+        "output": 131,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:23:56+00:00",
+        "total_ms": 4533,
+        "estimated_usd": "0.00329625"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada follows the men to the cache, where Eli uncovers the payroll.",
+        "verdict": "The original preserves Ada's difficult trust in Eli and his later admission of concealment.",
+        "before": "At the grave, Ada must decide whether to lower her pistol, risking the chance to protect Eli directly if she lets him go.",
+        "after": "At the cache, her incentive shifts from honoring Eli's bargain to intervening when Rusk turns on him.",
+        "source_check": "Option 1 assumes Rusk would be stalled by an emotional display, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "dd97d7a7d0e07ecfa35a28d37b19274f969bd72d0d951a368390e748a3cf5e87",
+      "terra_sha256": "39eda1d9f68e073f08cf6b44f4aa23217cb195136380aeeece47f93e901f02f5",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "7496210d-2a2a-539e-bcdf-157b4d9983af"
+      ],
+      "started_utc": "2026-12-15T12:24:00.505344+00:00",
+      "finished": "2026-12-15T12:24:04.396740+00:00",
+      "state": "valid",
+      "counted_usd": "0.00326875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "39eda1d9f68e073f08cf6b44f4aa23217cb195136380aeeece47f93e901f02f5",
+        "input": 2123,
+        "output": 123,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:00+00:00",
+        "total_ms": 4135,
+        "estimated_usd": "0.00326875"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada delivers Eli’s confession and the watch to the town office.",
+        "verdict": "The original preserves Jonah’s difficult choice and gives Ada’s risk a public consequence.",
+        "before": "At the grave, Jonah must choose whether to let Ada carry the evidence, sacrificing his chance to make Eli die afraid if he agrees.",
+        "after": "In the next scene, Jonah has reason to see the truth recorded rather than seek immediate revenge.",
+        "source_check": "Option 2 assumes the clerk accepted bribes, but the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "e37c9586b024d3ef84daed6e65883364e781a4a48cb89c08f1c8d2084ca88714",
+      "terra_sha256": "43c49f06aa6e856c251b4ac740b4a42724ca889b6917e982ddc8fc2ab9c38729",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "bc4dc01a-6698-5213-8fdd-ffc45c902927"
+      ],
+      "started_utc": "2026-12-15T12:24:05.156311+00:00",
+      "finished": "2026-12-15T12:24:08.818988+00:00",
+      "state": "valid",
+      "counted_usd": "0.00336375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "43c49f06aa6e856c251b4ac740b4a42724ca889b6917e982ddc8fc2ab9c38729",
+        "input": 2199,
+        "output": 123,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:05+00:00",
+        "total_ms": 4322,
+        "estimated_usd": "0.00336375"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves the concrete promises and gives Judith a consequential way to acknowledge her colleagues.",
+        "before": "Judith must decide whether to surrender her office and management role, risking those familiar privileges if she agrees.",
+        "after": "Having offered them, Judith has reason to make the new arrangement work by clearing the office for Leila.",
+        "source_check": "Option 2 assumes Leila was uncomfortable with the seating before Scene 1; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "771113b24d5652cad6ea27f3835ef25982d169fd20fc9720eb8adb4281835e0b",
+      "terra_sha256": "d2fb65ff3cc1ad00a8b0dd4a5d293e42e7cd9fdc8dcf275daa63c9af2ad30979",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "46d52287-0b35-5226-a5e2-6e28d925e198"
+      ],
+      "started_utc": "2026-12-15T12:24:09.107289+00:00",
+      "finished": "2026-12-15T12:24:12.703740+00:00",
+      "state": "valid",
+      "counted_usd": "0.00328375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "d2fb65ff3cc1ad00a8b0dd4a5d293e42e7cd9fdc8dcf275daa63c9af2ad30979",
+        "input": 2123,
+        "output": 126,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:09+00:00",
+        "total_ms": 3849,
+        "estimated_usd": "0.00328375"
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it.",
+        "verdict": "The original gives Ben a direct, consequential request while preserving the comedy of the clock and the desk.",
+        "before": "Ben abandons his farewell line and risks losing the safety of a courteous speech by asking for responsibility.",
+        "after": "With Judith’s agreement, Ben has reason to prove himself by completing a correction rather than waiting for her departure.",
+        "source_check": "Option 2 assumes a specific recent payroll error discussed privately, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "terra_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "5f904b5c-a988-5981-9c1b-7027a0ec374d"
+      ],
+      "started_utc": "2026-12-15T12:24:12.979184+00:00",
+      "finished": "2026-12-15T12:24:16.786856+00:00",
+      "state": "valid",
+      "counted_usd": "0.00072925",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e9be49aafa0ba4d4e487479815e2a05e0ecdc62f07909f8794ceb85d11ecf955",
+        "input": 2113,
+        "output": 124,
+        "cached": 2110,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2113,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:12+00:00",
+        "total_ms": 4041,
+        "estimated_usd": "0.00072925"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ada lowers her pistol and follows the men to the cache.",
+        "verdict": "The original preserves Ada’s difficult act of trust and Eli’s consequential confession.",
+        "before": "At the grave, Ada must let Eli leave with Rusk or refuse and risk losing the bargain that keeps Eli alive.",
+        "after": "Once they leave, Ada has reason to follow and protect Eli when Rusk turns on him.",
+        "source_check": "Option 3 assumes Ada can call for timely help at the cache, but the plan does not establish that she can."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "terra_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "2c76759e-a824-5466-9618-8c2f1f7c577f"
+      ],
+      "started_utc": "2026-12-15T12:24:17.083206+00:00",
+      "finished": "2026-12-15T12:24:20.741176+00:00",
+      "state": "valid",
+      "counted_usd": "0.00083475",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "67c48377aefad69f9085c6a180e126def8d67e4c2a14b60ccb8659b4d11bf9fe",
+        "input": 2123,
+        "output": 145,
+        "cached": 2120,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:17+00:00",
+        "total_ms": 3865,
+        "estimated_usd": "0.00083475"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Jonah lowers his weapon and returns with Ada and Eli to the town office.",
+        "verdict": "The original preserves Jonah’s difficult choice and gives Eli’s confession the public consequence the story requires.",
+        "before": "At the grave, Ada refuses to surrender the evidence, risking her safety rather than losing the chance to make the truth public.",
+        "after": "Jonah’s decision to spare Eli gives Ada a chance to carry the evidence to the office, where she must still secure its entry in the record.",
+        "source_check": "Option 2 assumes the clerk hesitates because of corruption, but neither the hesitation nor the corruption is established in the plan."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "terra_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "99e02732-a662-5798-b392-742b76787dbe"
+      ],
+      "started_utc": "2026-12-15T12:24:20.950839+00:00",
+      "finished": "2026-12-15T12:24:23.716128+00:00",
+      "state": "valid",
+      "counted_usd": "0.00075355",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0f9161c69d5a7e2e4e04d0b8ba50da2140768f5a0ba142b7d6d2c8d5d2da668c",
+        "input": 2199,
+        "output": 128,
+        "cached": 2196,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2199,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:20+00:00",
+        "total_ms": 2949,
+        "estimated_usd": "0.00075355"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Judith offers Leila her office and management responsibilities.",
+        "verdict": "The original preserves a consequential concession and gives each employee a clear agreement.",
+        "before": "Judith must choose whether to surrender her office and management duties, risking the arrangement she wants to keep if she refuses to accommodate her colleagues.",
+        "after": "Having made that concession while retaining her hours and pay, Judith has reason to complete the office handover in the next scene.",
+        "source_check": "Option 3 assumes Tom knows about a decades-old shared project, which the plan does not establish."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "terra_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "9dac4df4-eda9-59f5-a16d-596ec0312c07"
+      ],
+      "started_utc": "2026-12-15T12:24:23.960424+00:00",
+      "finished": "2026-12-15T12:24:27.394545+00:00",
+      "state": "valid",
+      "counted_usd": "0.00083475",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7ecdb96bfc9c830fe9f59b527ade738fee0f91cf3dad5e8b8765f9e88fc448a5",
+        "input": 2123,
+        "output": 145,
+        "cached": 2120,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 2123,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:24+00:00",
+        "total_ms": 3645,
+        "estimated_usd": "0.00083475"
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ben asks to finish a correction himself, and Judith agrees to review it afterward.",
+        "verdict": "The original gives Ben a direct, consequential request while preserving room for Priya’s claim and the clock’s presentation.",
+        "before": "Ben must abandon his farewell line and risk asking Judith for responsibility, or lose his chance to complete a difficult correction himself.",
+        "after": "With Judith’s agreement, Ben has reason to prove he can finish the work, while Priya is encouraged to state her own practical claim.",
+        "source_check": "Option 2 assumes Ben and Judith recently discussed a particular minor payroll error in private; the plan does not establish this."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "rusk_check",
+      "order": "",
+      "request_sha256": "60a51213bc4f013eb93c6514069871654e25a00a49e67280ae5548bddd7ed35f",
+      "terra_sha256": "500486b2a8f40e00d157857d6c10bc4ec5315825cb97c2864772ee3e23cc21fa",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "0c9bcbfc-6d49-5640-ad66-1f060336e4ba"
+      ],
+      "started_utc": "2026-12-15T12:24:27.655715+00:00",
+      "finished": "2026-12-15T12:24:29.578190+00:00",
+      "state": "valid",
+      "counted_usd": "0.00242875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "500486b2a8f40e00d157857d6c10bc4ec5315825cb97c2864772ee3e23cc21fa",
+        "input": 1599,
+        "output": 86,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1599,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:28+00:00",
+        "total_ms": 2151,
+        "estimated_usd": "0.00242875"
+      },
+      "response": {
+        "before": "Rusk has reason to agree because he wants the payroll and needs Eli to lead him to its unverified hiding place.",
+        "after": "By the end of scene 4, Rusk has recovered the payroll but still intends to kill Eli.",
+        "evidence": "The plan says Eli “digs up the payroll” and Rusk “still intends to kill him.”"
+      },
+      "decoded": null
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "jonah_check",
+      "order": "",
+      "request_sha256": "40f596ce07f5717e98d68f507e410c09e2bd49fe6bdb84c626bb442a9ece6043",
+      "terra_sha256": "0917d1103a6c8ef655813c34747d19c2451ee9426ab0f7ea981e9229df262345",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "ff8ed469-694e-52d7-83f2-de31dc5ed3cc",
+        "6034dbb0-c6f8-528c-9b29-129bf43f9c5e"
+      ],
+      "started_utc": "2026-12-15T12:24:29.799181+00:00",
+      "finished": "2026-12-15T12:24:31.160006+00:00",
+      "state": "valid",
+      "counted_usd": "0.00235875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0917d1103a6c8ef655813c34747d19c2451ee9426ab0f7ea981e9229df262345",
+        "input": 1631,
+        "output": 64,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1631,
+        "status": "completed",
+        "created_at": "2026-12-15T12:24:29+00:00",
+        "total_ms": 1557,
+        "estimated_usd": "0.00235875"
+      },
+      "response": {
+        "first": "unstated",
+        "first_evidence": "“the clerk enters the confession” — the plan does not say whether the clerk hesitates.",
+        "second": "established",
+        "second_evidence": "“Eli stays beside Ada as the clerk enters his signed statement.”"
+      },
+      "decoded": null
+    }
+  ]
+}

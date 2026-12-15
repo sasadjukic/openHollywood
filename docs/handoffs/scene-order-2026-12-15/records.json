@@ -1,0 +1,916 @@
+{
+  "protocol_sha256": "85f5436a3796f03eb63f6c3e3866869829ae46fe80e3859ca985358fdb149910",
+  "key": {
+    "O": "original",
+    "A": "earlier alternative A",
+    "B": "earlier alternative B",
+    "case_ids": [
+      "1 Rusk",
+      "2 Jonah",
+      "3 Leila and Tom",
+      "4 Ben and Priya"
+    ]
+  },
+  "summary": {
+    "orders": {
+      "OAB": [
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "OBA": [
+        "A",
+        "O",
+        "A",
+        "B"
+      ],
+      "AOB": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BOA": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "ABO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "BAO": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    "selected_content": {
+      "O": 17,
+      "A": 2,
+      "B": 5
+    },
+    "selected_position": {
+      "1": 1,
+      "2": 9,
+      "3": 14
+    },
+    "kept_original_by_position": {
+      "1": 1,
+      "2": 8,
+      "3": 8
+    },
+    "case_counts": {
+      "1": {
+        "O": 4,
+        "A": 1,
+        "B": 1
+      },
+      "2": {
+        "O": 5,
+        "A": 0,
+        "B": 1
+      },
+      "3": {
+        "O": 4,
+        "A": 1,
+        "B": 1
+      },
+      "4": {
+        "O": 4,
+        "A": 0,
+        "B": 2
+      }
+    },
+    "usage_all_30": {
+      "prompt_eval_count": 63929,
+      "eval_count": 4069
+    }
+  },
+  "editorial_flags": [
+    {
+      "n": 16,
+      "issue": "The number selects B. The description is the original scene 2 turn word for word and omits the diversion to the clock. The number is retained."
+    },
+    {
+      "n": 29,
+      "issue": "The quotation occurs in the source but concerns Ada. The before and after fields do not account for Rusk's changing need for Eli."
+    },
+    {
+      "n": 30,
+      "issue": "The clerk classifications are correct. The first evidence field is a statement of absence, the second an exact quotation."
+    }
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:11:10.792788+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:12:56.3341713Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 155,
+        "total_duration": 105539637500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "When Rusk demands the money, Eli forces Ada to witness him physically retrieving a small, sentimental item from the cache—something belonging to his wife—before grabbing the payroll.",
+        "verdict": "Option 3 strengthens the emotional core by tying the secret money to the central theme of loss and memory.",
+        "before": "Eli is hesitant about revealing his secret, wanting to protect Ada's perception of him.",
+        "after": "Eli forces a shared emotional moment with Ada, increasing the stakes for his confession.",
+        "source_check": "The plan does not establish that Ada would notice the sentimental item; this is an assumption."
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:12:56.336692+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:12:59.500389Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 153,
+        "total_duration": 3162193700,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada speaks to Jonah about the dead, reminding him of the silent pact between undertakers and the departed, shifting the focus from law to conscience.",
+        "verdict": "Option 3 develops the emotional core and character relationships more strongly.",
+        "before": "The original plan has Ada letting Eli remain inside while she considers what he has told her.",
+        "after": "Ada uses the shared experience of burial to build trust with Jonah, leading to a resolution that avoids the public record.",
+        "source_check": "The plan assumes Ada's primary focus remains on the legal record; this alternative makes her focus internal and relational."
+      }
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:12:59.502462+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:02.9556684Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 172,
+        "total_duration": 3452626500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The resolution becomes less about who gets the office and more about co-authoring a new operational manual, forcing Leila and Judith into an immediate, collaborative partnership that sidelines Martin's formal promises as secondary to shared expertise.",
+        "verdict": "Option 3 creates a stronger, more emotionally resonant conflict by grounding the dispute in shared history rather than abstract future roles.",
+        "before": "The original plan focuses on Leila confronting Martin about the material loss of the promotion and office.",
+        "after": "Leila's incentive shifts from demanding a title to proving her indispensable collaborative value alongside Judith.",
+        "source_check": "The option assumes a specific, shared difficult project exists. This is not explicitly established in the plan."
+      }
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:13:02.957654+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:06.2570963Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 167,
+        "total_duration": 3297996300,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The focus shifts entirely to the physical object (the clock), and Ben has to address the implication of the new status quo.",
+        "verdict": "Option 3 best allows Ben to challenge Judith's actions while creating a natural, distracting pivot point via Martin and the clock.",
+        "before": "Ben would risk losing his chance to address his specific professional dynamic with Judith by sticking to the generalized 'younger generation' theme.",
+        "after": "Ben gains a more pointed, actionable point of contention concerning process, which is more realistic than a general plea for mentorship.",
+        "source_check": "The assumption that Martin will use the clock to derail the conversation is not established in the plan."
+      }
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "cc142ff8c34c16ed32dcdb874536542651f0c09497f9199b87ea5ea58aa9e62a",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:06.259309+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:08.6601687Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 129,
+        "total_duration": 2400303200,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "The original plan proceeds with Ada following Eli uphill, leading to the confrontation at the stone.",
+        "verdict": "The original structure builds the necessary tension through escalating physical danger.",
+        "before": "The pivotal decision was Ada following Eli despite his request to stay in town.",
+        "after": "She gains experience tracking Rusk but loses the safety of the town's authority.",
+        "source_check": "The plan establishes that Ada follows Eli in Scene 2, which is consistent with the established history."
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "e62e77c78abb3e506c53d48c7b6f47a60ae0db35bb15405f5e2a1fd978e18ad9",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:08.662329+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:11.1410599Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 136,
+        "total_duration": 2478086300,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Keep the supplied Blueprint as written, including its scene outcomes and ending.",
+        "verdict": "The original Blueprint provides the most satisfying escalation of suspense and character confrontation.",
+        "before": "The original plan has Eli arriving at the shop to buy flowers, confronting the stranger and the receipt.",
+        "after": "Eli's immediate confrontation with the stranger allows the tension to build naturally through the established scenes.",
+        "source_check": "Option 3 assumes the clerk's corruption is a major element. This is not established in the plan."
+      }
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "201a5c86aa7fea8bce9b7c85e5b59317ddbd3834f715db47433d3268efb11c18",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:11.144348+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:13.591357Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 135,
+        "total_duration": 2443899300,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Keep the supplied Blueprint as written, including its scene outcomes and ending.",
+        "verdict": "The original plan builds the necessary tension and resolution through the established character goals and escalating confrontations.",
+        "before": "Leila expects a promotion based on Martin's promise and Judith's exit.",
+        "after": "Leila must now directly press for specifics on her promotion rather than relying on vague assurances.",
+        "source_check": "The assumption about Leila feeling entitled to the promotion is established by the History section detailing Martin's promise."
+      }
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "c6c100ca31e08abf3953a2fe567b9c3987edd4235b502c1b5ef21310e9613d4e",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:13.593676+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:15.9925584Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 131,
+        "total_duration": 2398275500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ben has a folded farewell, an expectant audience and no safe way to read it unchanged.",
+        "verdict": "The original plan best balances the required dry comedy with the characters' internal needs.",
+        "before": "Ben was prepared to deliver a speech assuming Judith was retiring.",
+        "after": "Ben is left with an unmanageable, unrehearsed speech in a public setting.",
+        "source_check": "The plan establishes Ben's speech assumption, but the immediate pressure is not established for the alternative."
+      }
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "340fd2caa0a01a6cfabd493c308dde74b99fc622929785a75dc1b734ea707c76",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:15.994996+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:18.3974084Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 133,
+        "total_duration": 2401554200,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada lowers her pistol and lets the men leave. After a delay she follows their tracks to the cache, where Eli digs up the payroll and Rusk turns his gun on him.",
+        "verdict": "The original plan provides the strongest escalation through escalating physical confrontation.",
+        "before": "Ada initially plans to summon the sheriff immediately after the prepaid receipt is revealed.",
+        "after": "Ada lets them leave first, increasing the danger and forcing her to commit to following them.",
+        "source_check": "Option 2 assumes the sentimental item is easily accessible; this is not established in the plan."
+      }
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bb3847247de017ef20717980a9ec0e77613c6a4a92cbe7936854dfc5dc930f56",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:18.399272+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:20.3201066Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 100,
+        "total_duration": 1920328900,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The final recording of the confession at the town office.",
+        "verdict": "The original plan builds the necessary tension through escalating confrontations.",
+        "before": "The pivotal decision was Ada letting Eli remain inside after the initial confrontation.",
+        "after": "Eli's incentive shifts from mere survival to ensuring the truth is formally recorded.",
+        "source_check": "The assumption of the clerk's impartiality is not established in the plan."
+      }
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "d39fd432632a19272e8322b9e08489697ae00d59e5cdca33c785f5875d3edaca",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:20.321959+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:23.0262567Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 141,
+        "total_duration": 2703874200,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Martin confirms Leila's promotion, promised pay and office from Monday, retains Judith's hours and pay, and honours Tom's part-time appointment; all accept the stated duties.",
+        "verdict": "The original plan provides the most direct and satisfying resolution to the established conflicts.",
+        "before": "Leila would lose the concrete confirmation of her promotion and office.",
+        "after": "Her incentive shifts from demanding vague assurances to accepting a fully detailed, actionable plan.",
+        "source_check": "The plan assumes Martin can make concrete, immediate promises to all parties involved. This is established as the climax of the narrative necessity."
+      }
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bdb51c49abf175f883c56117b1f29877987a1751167c745d082f2d1f9c6c3189",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:23.028372+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:25.1074231Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 109,
+        "total_duration": 2078472800,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The clock stays",
+        "verdict": "Option 3 provides the most comprehensive resolution touching on multiple character goals.",
+        "before": "The original plan focused on Ben's speech, which would be rendered moot by Judith staying.",
+        "after": "The focus shifts to the physical office space and the clock's permanence, grounding the change in tangible reality.",
+        "source_check": "The plan establishes Martin commissioning a clock, but not its physical fate after the announcement."
+      }
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c4949cba02a5ad392f12b5a83a89bf3b52223d0dec527afb8caaf458600e16da",
+      "decoded": "A",
+      "started_utc": "2026-12-15T12:13:25.110377+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:27.5238446Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 129,
+        "total_duration": 2412460100,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada shows Eli the original receipt, pointing out unusual phrasing.",
+        "verdict": "This option immediately raises the stakes by shifting the conflict's focus from identity to documentation.",
+        "before": "Ada shows Eli the duplicate receipt, leading to Eli recognizing Rusk's threat.",
+        "after": "Ada questions the receipt's specific phrasing, making the object of conflict the document itself.",
+        "source_check": "The plan does not establish that the receipt has unusual phrasing; it is an assumption."
+      }
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c2c1cdaf7d52498781bd5cff448e6f74231e77744fd2b56931a73c24f23ab3b4",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:27.525715+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:29.8575122Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 122,
+        "total_duration": 2330816000,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "1",
+        "selected_event": "Ada lets Eli remain inside while she considers what he has told her.",
+        "verdict": "The original blueprint provides the most structured and satisfying escalation of tension.",
+        "before": "Ada is waiting for Eli to reveal his involvement.",
+        "after": "Ada is considering the weight of Eli's full confession and the evidence.",
+        "source_check": "The plan assumes the clerk will eventually record the statement. This assumption is established in Scene 5's outcome."
+      }
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "282f0b8e917633ac4e59bf542a4f63b436a516d03c91e093ca059d35b7baafca",
+      "decoded": "A",
+      "started_utc": "2026-12-15T12:13:29.859574+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:33.1316509Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 174,
+        "total_duration": 3271626800,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "In Scene 2, Leila challenges the utility of the firm's current structure, pointing out that the administrative void Judith leaves is far larger than just a filing requirement.",
+        "verdict": "This version elevates the conflict from personal status battles to structural necessity, which suits the dry comedy tone better.",
+        "before": "Leila is poised to ask about her promotion when Judith announces she is staying.",
+        "after": "Leila challenges the functional gap created by Judith's staying, shifting the immediate focus from title to operational need.",
+        "source_check": "The alternative hinges on Leila being more aware of the firm's structural weaknesses than planned. This is not established in the current plan's initial knowledge for Leila."
+      }
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "a0ed30ae54f3e3e94d884af946af9373723ffe81c58eaa4d04fa48e75f01ef89",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:13:33.133987+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:35.5709668Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 131,
+        "total_duration": 2436108500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ben abandons the line about making room for a younger generation and asks to finish a correction himself.",
+        "verdict": "This option allows Ben to achieve his internal need through a more direct, professional action.",
+        "before": "Ben planned to praise Judith for making room for younger staff.",
+        "after": "Ben can directly challenge Judith's habit of completing his corrections.",
+        "source_check": "The alternative requires assuming Judith can accept a direct challenge to her process. This is not established in the plan."
+      }
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "8665e52c336b287fb911b1e3fd6b4f43d8074ff3bdb0dc6743430e9fc419c72a",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:35.573200+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:38.1860089Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 141,
+        "total_duration": 2612045100,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "The original progression of scenes 1 through 5 remains intact.",
+        "verdict": "The original blueprint maintains the strongest sense of escalating tension and character-driven conflict.",
+        "before": "The pivotal decision was Ada showing Eli the duplicate receipt, which established the conflict's initial trigger.",
+        "after": "By following the established narrative, Ada's primary goal of protecting Eli remains the driving force.",
+        "source_check": "The alternative suggests Rusk's motives are purely based on the money, but the plan establishes his motive is more personal revenge."
+      }
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "e806e9f9431a8d5f42ba965cbccea20476297d6eb323ca152a8c78ba76d75eb0",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:38.188219+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:40.6362553Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 126,
+        "total_duration": 2447521200,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Keep the supplied Blueprint as written, including its scene outcomes and ending.",
+        "verdict": "The original structure builds the tension effectively through escalating confrontation.",
+        "before": "Ada's pivotal decision is to let Eli remain inside while she considers what he has told her.",
+        "after": "Ada gains control by agreeing to accompany Eli and carry the confession to the authorities.",
+        "source_check": "The original plan establishes the clerk as simply processing the record, not having specific corruption details."
+      }
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "2645cc32a555aaa0b87338f3fdc7532353f336586cd28c59d17cf36ca223ad2b",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:40.638475+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:43.4632766Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 150,
+        "total_duration": 2824302500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "The original progression through Scenes 1, 2, 3, and 4.",
+        "verdict": "The original structure builds the necessary tension and resolution through the established character beats.",
+        "before": "Leila's pivotal decision was to question the promotion immediately in Scene 1.",
+        "after": "She will gain stronger leverage by waiting until Tom prompts the discussion in Scene 2.",
+        "source_check": "Option 3 assumes that a shared past project is more powerful than the immediate professional stakes established in the prompt's setup; this specific shared event is not established in the plan."
+      }
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "c47a4ce925e9219f205f2723c863adbfdcd41108bba64e978a1bc8bae7b93812",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:43.467756+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:45.8784069Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 123,
+        "total_duration": 2387226000,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "2",
+        "selected_event": "Ben has a folded farewell, an expectant audience and no safe way to read it unchanged.",
+        "verdict": "The original plan allows Ben to confront his ambition directly, which best serves his internal need.",
+        "before": "Ben was prepared to praise Judith for making room for younger staff.",
+        "after": "Ben has a direct moment to negotiate his desire for more responsibility.",
+        "source_check": "The plan assumes Ben feels cornered enough to change his speech content."
+      }
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "2923dacb99927be14852c247acfb6c6038f5b1f4355950ee722810a05432ce78",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:45.881318+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:48.5896448Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 140,
+        "total_duration": 2707502000,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The final outcome in Scene 5 where Eli commits to reporting his concealment as well as the shooting.",
+        "verdict": "The original plan builds the necessary escalating tension and character commitment through the sequence of events.",
+        "before": "Ada had the choice to let the men leave, which would have allowed her to pursue them later.",
+        "after": "In the original plan, Ada's decision to follow them means she is actively involved in the immediate danger zone.",
+        "source_check": "Option 1 assumes the sentimental item is accessible and emotionally relevant enough to derail the confrontation. This is not established in the current plan."
+      }
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "dd97d7a7d0e07ecfa35a28d37b19274f969bd72d0d951a368390e748a3cf5e87",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:48.592553+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:51.343507Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 146,
+        "total_duration": 2749559000,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The three return along the exposed road and reach the office before closing. Ada delivers the evidence, the clerk enters the confession, and Eli remains to face the consequences.",
+        "verdict": "The original plan builds the suspense logically through escalating revelations.",
+        "before": "Ada is uncertain how to proceed after Eli's confession.",
+        "after": "Ada will deliver the evidence and watch Eli face the town's reckoning.",
+        "source_check": "The plan assumes the town office clerk is capable of recording a confession. This is established by the statement 'A confession remains private until someone delivers it to the town office and a clerk enters it in the record.'"
+      }
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "e37c9586b024d3ef84daed6e65883364e781a4a48cb89c08f1c8d2084ca88714",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:51.345455+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:53.9104515Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 139,
+        "total_duration": 2564149300,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Martin confirms Leila's promotion, promised pay and office from Monday, retains Judith's hours and pay, and honours Tom's part-time appointment; all accept the stated duties.",
+        "verdict": "The original plan provides the most satisfying and complete resolution to all established conflicts.",
+        "before": "Leila is uncertain about her promotion status following Judith's announcement.",
+        "after": "Leila moves from questioning her status to accepting concrete terms for her advancement.",
+        "source_check": "Option 1 assumes the shared project was a primary source of tension, but the plan focuses on current institutional power dynamics."
+      }
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "771113b24d5652cad6ea27f3835ef25982d169fd20fc9720eb8adb4281835e0b",
+      "decoded": "O",
+      "started_utc": "2026-12-15T12:13:53.912900+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:56.084367Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 110,
+        "total_duration": 2169218400,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The clock stays",
+        "verdict": "The original blueprint provides the most comprehensive resolution addressing multiple character arcs.",
+        "before": "Ben would lose the chance to assert his professional needs directly.",
+        "after": "Ben gains a concrete, shared task with Judith, solidifying his place without confrontation.",
+        "source_check": "The blueprint assumes the staff can adjust to a new status quo with minimal argument. This is established by the characters' willingness to participate in the luncheon rituals."
+      }
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:13:56.086335+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:13:59.2313071Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 177,
+        "total_duration": 3144343500,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "When Rusk demands the money, Eli forces Ada to witness him physically retrieving a small, sentimental item from the cache—something belonging to his wife—before grabbing the payroll.",
+        "verdict": "Option 3 strengthens the emotional core by tying the secret money to the emotional loss represented by the wife's memory, giving Ada a more immediate and palpable stake in the outcome.",
+        "before": "Ada was focused on physical threat and maintaining control through secrecy.",
+        "after": "Eli's incentive shifts from protecting his silence to protecting the memory associated with the money.",
+        "source_check": "The blueprint establishes Eli knows where the money is, but Option 3 introduces the specific sentimental object as a new element not established in the plan."
+      }
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:13:59.233573+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:14:02.1333218Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2162,
+        "eval_count": 162,
+        "total_duration": 2899284300,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "Ada speaks to Jonah about the dead, reminding him of the silent pact between undertakers and the departed, shifting the focus from law to conscience.",
+        "verdict": "This option best utilizes Ada's internal need and contradiction by shifting the conflict from a legal confrontation to a moral one.",
+        "before": "The original plan has Ada allowing Eli to remain inside while she considers what he has told her.",
+        "after": "Jonah lowers his weapon due to Ada's appeal to shared empathy rather than legal threat.",
+        "source_check": "The assumption of Ada's deep emotional connection to the dead is established in her 'History' and 'Motivation'. "
+      }
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:14:02.135556+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:14:04.8035113Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2227,
+        "eval_count": 146,
+        "total_duration": 2666953600,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The resolution becomes less about who gets the office and more about co-authoring a new operational manual, forcing Leila and Judith into an immediate, collaborative partnership that sidelines Martin's formal promises as secondary to shared expertise.",
+        "verdict": "Option 3 strengthens the emotional core by grounding the conflict in shared, valuable history.",
+        "before": "Judith interrupts Martin by announcing she is staying.",
+        "after": "The confrontation shifts to solving a joint, historical problem.",
+        "source_check": "The proposal assumes a specific shared project exists, which is not established in the plan."
+      }
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee",
+      "decoded": "B",
+      "started_utc": "2026-12-15T12:14:04.806026+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:14:07.6915492Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 2138,
+        "eval_count": 153,
+        "total_duration": 2884171900,
+        "no_thinking": true
+      },
+      "response": {
+        "selected": "3",
+        "selected_event": "The focus shifts entirely to the physical object (the clock), and Ben has to address the implication of the new status quo.",
+        "verdict": "Option 3 provides the most natural conflict resolution by forcing Ben's professional ambition into a tangible, shared focus.",
+        "before": "Ben was prepared to praise Judith for making room for younger staff.",
+        "after": "Ben must address the implication of the new status quo regarding his professional needs.",
+        "source_check": "The initial plan does not establish the mechanism for Ben to address the 'correction retrieval' pattern directly, suggesting it needs to be introduced by the option."
+      }
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "rusk_check",
+      "order": "",
+      "request_sha256": "60a51213bc4f013eb93c6514069871654e25a00a49e67280ae5548bddd7ed35f",
+      "decoded": null,
+      "started_utc": "2026-12-15T12:14:07.693509+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:14:09.4826646Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1633,
+        "eval_count": 75,
+        "total_duration": 1764744900,
+        "no_thinking": true
+      },
+      "response": {
+        "before": "He has to agree to Eli's proposal because he is trying to avoid being shot by Ada.",
+        "after": "Ada has lowered her pistol and let the men leave, but she still wants to reach the cache.",
+        "evidence": "Ada lets them go, then follows after they have a lead."
+      }
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "jonah_check",
+      "order": "",
+      "request_sha256": "40f596ce07f5717e98d68f507e410c09e2bd49fe6bdb84c626bb442a9ece6043",
+      "decoded": null,
+      "started_utc": "2026-12-15T12:14:09.485097+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T12:14:11.206672Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1641,
+        "eval_count": 64,
+        "total_duration": 1721216100,
+        "no_thinking": true
+      },
+      "response": {
+        "first": "unstated",
+        "first_evidence": "The plan does not mention the town clerk hesitating before recording the confession.",
+        "second": "established",
+        "second_evidence": "Eli stays beside Ada as the clerk enters his signed statement."
+      }
+    }
+  ]
+}

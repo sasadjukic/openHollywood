@@ -6,7 +6,13 @@
 
 **Major checkpoint · 2026-12-13.** The [Terra checkpoint and return plan](../docs/handoffs/blueprint-checkpoint-2026-12-13.md) preserve the completed work at `be71a4d`. The separate [Astra comparison](../docs/handoffs/astra-blueprints-2026-12-13/results.md) ended with two preferences for Terra and one tie. Keep the original scores separate.
 
-**Maturity comparison · COMPLETE · 2026-12-14.** [Four primary pairs and a separate Western repeat](../docs/handoffs/terra-maturity-2026-12-13/results.md) yielded one Mature preference and three primary ties. Standard won the repeat. Audience cues limited masking in the primary pairs. Keep the existing default. Next, rehearse the review of provisional scenes offline. Use Rusk’s bargain as an example to preserve and Jonah’s bargain as an example to challenge. Keep any Astra prose comparison separate.
+**Maturity comparison · COMPLETE · 2026-12-14.** [Four primary pairs and a separate Western repeat](../docs/handoffs/terra-maturity-2026-12-13/results.md) yielded one Mature preference and three primary ties. Standard won the repeat. Audience cues limited masking in the primary pairs. Keep the existing default. Keep any Astra prose comparison separate.
+
+**Offline scene rehearsal · COMPLETE · 2026-12-15.** Reviewed the two bargains and both tied lunches independently. Local Gemma chose its second alternative each time. The [review of these choices](../docs/handoffs/scene-rehearsal-2026-12-15/README.md) distinguishes an earned agreement from a problem still open at the comparison limit. The [worked editorial versions](../docs/handoffs/scene-rehearsal-2026-12-15/editorial.md) stay outside generation inputs. No pilot scores or defaults changed.
+
+**Offline selection order check · COMPLETE · 2026-12-15.** [Six orders per case, four repeats and two direct questions](../docs/handoffs/scene-order-2026-12-15/README.md) showed sensitivity to option order on all four plans. Gemma selected the original 1/8 times when it was first and 16/16 when it was later. It could detect the unsupported clerk hesitation when prompted. It missed the change in Rusk’s need for Eli. Keep this diagnostic separate from blind preferences and test the explanation as well as the choice.
+
+**Terra selection order check · COMPLETE · 2026-12-15.** [The same options and criteria](../docs/handoffs/terra-scene-order-2026-12-15/README.md) yielded 24/24 original selections and four matching repeats. Terra explained Rusk’s motives when asked directly. All six ordinary selections focused on Ada. Whether Terra would recognize a stronger revision remains open. Keep the production planner and earlier scores unchanged.
 
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |

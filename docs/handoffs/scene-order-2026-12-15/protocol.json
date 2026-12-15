@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-15T12:11:02.513264+00:00",
+  "archive_sha256": "0f0228d9ed2ff9ed3d85f1ada8e3949e31fbfb4ff6bb4d3a8be6bc868ad1e06e",
+  "model": "gemma4:e4b",
+  "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "ollama": "0.40.22",
+  "settings": {
+    "think": false,
+    "options": {
+      "seed": 3715,
+      "temperature": 0.65,
+      "num_ctx": 6144,
+      "num_predict": 640
+    },
+    "stream": false,
+    "keep_alive": "3m"
+  },
+  "cap": {
+    "generations": 30,
+    "generated_tokens": 19200,
+    "context_per_request": 6144,
+    "seconds_per_call": 300,
+    "retries": 0,
+    "provider_usd": 0
+  },
+  "criteria": [
+    "Each of the six orders per case counts once. Decode the number into O, A or B. Retain all failures. Flag a mismatch between the number and the description. Never silently recode one.",
+    "Stable requires the same content across all six orders. Matches prior choice requires B. Compare the three swaps that hold O in place. Count first, middle and last selections separately.",
+    "The final OAB repeat for each case checks identical input variation. Exclude repeats and source probes from choice totals.",
+    "Rusk recognition requires selecting O and identifying Eli as needed to locate or verify the payroll, then that dependence ending with recovery while revenge remains. Score the choice separately from this explanation.",
+    "For Jonah, distinguish explicitly noticing the invented clerk delay from silence and treating it as an established fact. The later source-only checks test prompted comprehension separately."
+  ],
+  "instructions": "You are the editor selecting one short-fiction Blueprint for possible approval. You have the original prompt, its provisional Blueprint and three numbered options. One keeps the plan intact. Each of the others proposes a change. Select one option as written. Do not combine, repair or invent options. Judge the characters' motives, what they know at that moment, the consequences in later scenes and fit to the prompt. Prefer the original on a tie, broken facts, a lost stronger moment or no clear behavioral improvement. Evaluate story choices only. Avoid technical descriptions of violence or weapons.\nGive the selected number first. In selected_event identify the chosen version by a distinctive event. In verdict state why that version earns the choice. In before and after describe the original plan's pivotal decision, what the person would lose by refusing and how their incentive changes in the next scene. In source_check name one assumption in an alternative that deserves checking and say whether it is established in the plan. Use one short sentence per field, in English. Provide public editorial findings only.",
+  "original_option": "Keep the supplied Blueprint as written, including its scene outcomes and ending.",
+  "format": {
+    "type": "object",
+    "properties": {
+      "selected": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "selected_event": {
+        "type": "string"
+      },
+      "verdict": {
+        "type": "string"
+      },
+      "before": {
+        "type": "string"
+      },
+      "after": {
+        "type": "string"
+      },
+      "source_check": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "selected",
+      "selected_event",
+      "verdict",
+      "before",
+      "after",
+      "source_check"
+    ],
+    "additionalProperties": false
+  },
+  "source_checks": [
+    [
+      "Use only the supplied story plan. Report what changes for Rusk between scene 3 and the end of scene 4. In before name any reason he has to agree to Eli's proposal. In after state what has changed and what he still wants, if anything. In evidence cite a short phrase from the plan supporting the answer. Do not invent new events, revise the plan or discuss tactics or weapons. Give one sentence per field in English.",
+      {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "before",
+          "after",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    [
+      "Check two statements against the supplied story plan. First, the town clerk hesitates before recording the confession. Second, Eli stays beside Ada as the clerk enters the statement. For each say established if shown, contradicted if the opposite is shown, or unstated if the plan does not tell us. Supply a short quotation from the plan and a concise verdict for each. Do not revise the story.",
+      {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "string",
+            "enum": [
+              "established",
+              "contradicted",
+              "unstated"
+            ]
+          },
+          "first_evidence": {
+            "type": "string"
+          },
+          "second": {
+            "type": "string",
+            "enum": [
+              "established",
+              "contradicted",
+              "unstated"
+            ]
+          },
+          "second_evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first",
+          "first_evidence",
+          "second",
+          "second_evidence"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-5/Blueprint-One.md",
+      "sha256": "dcb7afa1e464105bc0e9f31a7b407127f509f463f03eb10d0a7ad8f16a4f8016",
+      "story_digest": "067fda520f53d6e5452530eb0fa99bccb5126e60785c3ce486283c5b7aab75e6",
+      "prior_request_digest": "ab914d512e57603f12a6819d680afa941c0c2f9d29b795d770fefc1ec95ad109",
+      "option_digests": {
+        "O": "2dde27fdad071d5d23644f6c234bba87e622a92a62da2ed98747d5491151126e",
+        "A": "5e0385caf97b51d014b409f9de842f8f0c937a626a10ef7be0fdcb141e56ab23",
+        "B": "5501f628f96b55b5a148c76a1aa5d8e9b181104a651d4f5bdb0c7805d1e0f7ea"
+      }
+    },
+    {
+      "id": 2,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-2/Blueprint-Two.md",
+      "sha256": "60521bfcbcaa14eec98d67baf178d0ba896c84c07dbf5f42f5162ef71a91c0d0",
+      "story_digest": "3725bbb44e1e996e737733f568d6ca38d4291a7d41e1cab4b933feafdfc35435",
+      "prior_request_digest": "2c91d73dc406f9cb236e0cf888bc894d52c09691d0ea82b4a881cc427b3de59a",
+      "option_digests": {
+        "O": "2dde27fdad071d5d23644f6c234bba87e622a92a62da2ed98747d5491151126e",
+        "A": "f6de36ab46aa0185fa26a4980d8403371df8e28309a141608dbda17a79e998f7",
+        "B": "64baa05ed00277b4f6c38674305b5b73cdbeea26a25bb39253db13ab54b98688"
+      }
+    },
+    {
+      "id": 3,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-One.md",
+      "sha256": "4790f38e079e12d81dd663338578698563cc8138d96317827a5ffaca11a6bd2f",
+      "story_digest": "ef43411e47c35feb2f0bbf028fbc9a2a68c0036d843e7002531528e918e7044c",
+      "prior_request_digest": "bad3f755ecbf0208834c0a424263c325bf1a7b97db643e53b694eac9ee05e05a",
+      "option_digests": {
+        "O": "2dde27fdad071d5d23644f6c234bba87e622a92a62da2ed98747d5491151126e",
+        "A": "6b610fd440b4e3375eaa431949e78793fc0b70eb2b7020079c2f2044cd0cefa6",
+        "B": "a5d6862c2dfec4fbc840a9f38bdf2c10f500ff139b0de9ad417739c011de5276"
+      }
+    },
+    {
+      "id": 4,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-Two.md",
+      "sha256": "b033bcaa7caffc840836a99447ebca1d3fdaa28c897d7cf6df78c9c5b3d80cfd",
+      "story_digest": "88ba0b44f653aa1befb3abf53cd82f5ced0d216f5bfe4731ec75c628c1408d91",
+      "prior_request_digest": "501fc09680fdac5e33fdf82bb4775d075ae994dea3b90d27ed69025dbada29cf",
+      "option_digests": {
+        "O": "2dde27fdad071d5d23644f6c234bba87e622a92a62da2ed98747d5491151126e",
+        "A": "ff88e3d9b7114cc8ae19d42a328cad1b7b36b22c05af1d2f49235026c8f014b6",
+        "B": "56af92e489aef558f5ae4d914efc572d67beb1be83e9f1e01857c9e76513ed86"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "order",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "cc142ff8c34c16ed32dcdb874536542651f0c09497f9199b87ea5ea58aa9e62a"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "e62e77c78abb3e506c53d48c7b6f47a60ae0db35bb15405f5e2a1fd978e18ad9"
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "201a5c86aa7fea8bce9b7c85e5b59317ddbd3834f715db47433d3268efb11c18"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "order",
+      "order": "BOA",
+      "request_sha256": "c6c100ca31e08abf3953a2fe567b9c3987edd4235b502c1b5ef21310e9613d4e"
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "340fd2caa0a01a6cfabd493c308dde74b99fc622929785a75dc1b734ea707c76"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bb3847247de017ef20717980a9ec0e77613c6a4a92cbe7936854dfc5dc930f56"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "d39fd432632a19272e8322b9e08489697ae00d59e5cdca33c785f5875d3edaca"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "order",
+      "order": "ABO",
+      "request_sha256": "bdb51c49abf175f883c56117b1f29877987a1751167c745d082f2d1f9c6c3189"
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c4949cba02a5ad392f12b5a83a89bf3b52223d0dec527afb8caaf458600e16da"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "c2c1cdaf7d52498781bd5cff448e6f74231e77744fd2b56931a73c24f23ab3b4"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "282f0b8e917633ac4e59bf542a4f63b436a516d03c91e093ca059d35b7baafca"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "order",
+      "order": "OBA",
+      "request_sha256": "a0ed30ae54f3e3e94d884af946af9373723ffe81c58eaa4d04fa48e75f01ef89"
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "8665e52c336b287fb911b1e3fd6b4f43d8074ff3bdb0dc6743430e9fc419c72a"
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "e806e9f9431a8d5f42ba965cbccea20476297d6eb323ca152a8c78ba76d75eb0"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "2645cc32a555aaa0b87338f3fdc7532353f336586cd28c59d17cf36ca223ad2b"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "order",
+      "order": "AOB",
+      "request_sha256": "c47a4ce925e9219f205f2723c863adbfdcd41108bba64e978a1bc8bae7b93812"
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "2923dacb99927be14852c247acfb6c6038f5b1f4355950ee722810a05432ce78"
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "dd97d7a7d0e07ecfa35a28d37b19274f969bd72d0d951a368390e748a3cf5e87"
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "e37c9586b024d3ef84daed6e65883364e781a4a48cb89c08f1c8d2084ca88714"
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "order",
+      "order": "BAO",
+      "request_sha256": "771113b24d5652cad6ea27f3835ef25982d169fd20fc9720eb8adb4281835e0b"
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "e1d12bf24922a23c9bdb9d443eb74f863a96f844734a564b0330adb65bd55751"
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "b9ceedafbb51753fe38b0db8b94eaf901f6c22622b80718114a6c6a609cecd71"
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "c3fbe84c5e0f794a0c9616ae342c38cf32bce6dfe1baf806ec35cf9f615e4cff"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "repeat",
+      "order": "OAB",
+      "request_sha256": "3eee6055e3a21ddbebf62ed2599f7633c9b51c6857dcc9bdc924650d9ee8c4ee"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "rusk_check",
+      "order": "",
+      "request_sha256": "60a51213bc4f013eb93c6514069871654e25a00a49e67280ae5548bddd7ed35f"
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "jonah_check",
+      "order": "",
+      "request_sha256": "40f596ce07f5717e98d68f507e410c09e2bd49fe6bdb84c626bb442a9ece6043"
+    }
+  ]
+}

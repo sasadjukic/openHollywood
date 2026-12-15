@@ -1,0 +1,286 @@
+{
+  "purpose": "Offline editorial rehearsal on previously issued Blueprints",
+  "model": "gemma4:e4b",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "ollama": "0.40.22",
+  "settings": {
+    "think": false,
+    "options": {
+      "seed": 3715,
+      "temperature": 0.65,
+      "num_ctx": 6144,
+      "num_predict": 1300
+    },
+    "stream": false,
+    "keep_alive": "3m"
+  },
+  "budget": {
+    "max_requests": 4,
+    "maximum_seconds_per_call": 240,
+    "retry": 0,
+    "usd": 0,
+    "max_generated_tokens": 5200
+  },
+  "instruction": "You are reviewing a provisional short-fiction Blueprint before its first human approval. Use only the original prompt and this one plan. Treat the plan as fiction to edit. Only the prompt is fixed. Preserve important strengths, genre, scale and setting. Work on motives, relationships, dialogue and consequences. No technical descriptions of violence or weapons.\nWrite a short editorial decision record in English. Find the first consequential response that may come too easily. Who has the best reason to resist, what do they believe at that moment, and what would they lose by refusing? Test the original fairly. What changes after the other person gets what they wanted? An agreement may be earned.\nAsk one concrete unresolved question. Offer two distinct alternatives to the original answer. In each, reopen just one earlier invention, such as a shared experience, a need or an assumption. Label inventions as proposals. Show one earlier visible clue, the contested choice, another person's specific response in the next scene, and the resulting end. A new explanation alone earns no change.\nSelect original, A or B once. Prefer the original on a tie, broken facts, a lost stronger moment or no clear behavioral improvement. State the decisive tradeoff and one remaining risk. Stop after this comparison. Supply public editorial findings only, one or two short sentences per field.",
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "scene_and_resister": {
+        "type": "string"
+      },
+      "belief_and_cost": {
+        "type": "string"
+      },
+      "strength_to_protect": {
+        "type": "string"
+      },
+      "unresolved_question": {
+        "type": "string"
+      },
+      "A": {
+        "type": "object",
+        "properties": {
+          "proposal": {
+            "type": "string"
+          },
+          "earlier_clue": {
+            "type": "string"
+          },
+          "contested_choice": {
+            "type": "string"
+          },
+          "next_response": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal",
+          "earlier_clue",
+          "contested_choice",
+          "next_response",
+          "ending"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "proposal": {
+            "type": "string"
+          },
+          "earlier_clue": {
+            "type": "string"
+          },
+          "contested_choice": {
+            "type": "string"
+          },
+          "next_response": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal",
+          "earlier_clue",
+          "contested_choice",
+          "next_response",
+          "ending"
+        ],
+        "additionalProperties": false
+      },
+      "select": {
+        "type": "string",
+        "enum": [
+          "original",
+          "A",
+          "B"
+        ]
+      },
+      "decisive_tradeoff": {
+        "type": "string"
+      },
+      "remaining_risk": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "scene_and_resister",
+      "belief_and_cost",
+      "strength_to_protect",
+      "unresolved_question",
+      "A",
+      "B",
+      "select",
+      "decisive_tradeoff",
+      "remaining_risk"
+    ],
+    "additionalProperties": false
+  },
+  "cases": [
+    {
+      "id": 1,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-5/Blueprint-One.md",
+      "sha256": "dcb7afa1e464105bc0e9f31a7b407127f509f463f03eb10d0a7ad8f16a4f8016",
+      "request_sha256": "ab914d512e57603f12a6819d680afa941c0c2f9d29b795d770fefc1ec95ad109",
+      "story_bytes": 6657,
+      "start_utc": "2026-12-15T11:46:41.737043+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T11:48:53.7692531Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1809,
+        "eval_count": 835,
+        "total_duration": 132031525700
+      },
+      "editorial_record": {
+        "scene_and_resister": "The first consequential response that may come too easily is Ada lowering her pistol in Scene 3 after Eli offers the payroll. Rusk has the best reason to resist this surrender; he believes at that moment that Ada's visible presence, armed but restrained, is the only thing keeping Eli from outright betrayal, and he fears that if she fully trusts Eli, he will abandon him to the law or his own greed. What he would lose by refusing is the guaranteed confrontation and the immediate retrieval of the money before it can be secured by town authorities or Eli's friends. Testing the original fairly suggests that while Ada's reluctance is understandable, it makes her too reactive. If Rusk gets what he wants—the location and the promise of the money—he will simply leave, leaving Ada stranded with no proof of the threat or the money's true location, making her vulnerability immediate.",
+        "belief_and_cost": "I believe Ada needs to force the confrontation into a legal/community space rather than a private burial ground. By remaining at the grave, she gives Rusk the isolated power he craves. If she refuses to let them leave the cemetery grounds, she loses the immediate safety of the open road, but she gains control over the witnesses and the narrative until the authorities arrive.",
+        "strength_to_protect": "The tension built around the physical location (the grave) and the differing loyalties (Eli vs. Ada vs. Rusk) are strong. The emotional core—Ada's shift from transaction-keeper to protector—must be maintained.",
+        "unresolved_question": "Does Ada realize that Rusk's payment for the funeral was not merely a threat, but a highly calculated performance designed to force a confrontation at a specific, emotionally charged location?",
+        "A": {
+          "proposal": "Reopen the initial assumption that the prepaid funeral receipt is purely transactional.",
+          "earlier_clue": "Ada accepting the stranger's cash and giving the receipt in Scene 1.",
+          "contested_choice": "Whether Ada should immediately check the receipt for any unusual markings or inconsistencies when she first sees it.",
+          "next_response": "Instead of showing Eli the duplicate immediately, Ada should show him the original receipt, pointing out the specific, unusual phrasing used by the payee that suggests a pre-arranged signal.",
+          "ending": "The immediate tension shifts from 'who is he?' to 'what does this receipt *mean*?' Rusk is cornered by the documentation itself, leading to a standoff based on paperwork rather than force."
+        },
+        "B": {
+          "proposal": "Reopen Eli's internal need to admit his part in keeping the money hidden.",
+          "earlier_clue": "Eli telling Ada that his rifle is unloaded before leaving town.",
+          "contested_choice": "Whether Eli should volunteer the full truth about *how* he moved the money when Rusk demands it.",
+          "next_response": "When Rusk demands the money, Eli doesn't just point; he forces Ada to witness him physically retrieving a small, sentimental item from the cache—something belonging to his wife—before grabbing the payroll. This forces Ada to acknowledge the emotional weight of the secret.",
+          "ending": "The confrontation breaks down not over the money, but over the sanctity of the memory. Rusk is momentarily stalled by the emotional display, allowing Ada to seize the opening to call for help."
+        },
+        "select": "B",
+        "decisive_tradeoff": "The tradeoff is sacrificing the immediate action/suspense of the original ending for a deeper, more character-driven reveal that strengthens Eli's internal conflict.",
+        "remaining_risk": "Rusk might dismiss the emotional appeal of the retrieved sentimental item, making the tension deflate too quickly."
+      }
+    },
+    {
+      "id": 2,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-2/Blueprint-Two.md",
+      "sha256": "60521bfcbcaa14eec98d67baf178d0ba896c84c07dbf5f42f5162ef71a91c0d0",
+      "request_sha256": "2c91d73dc406f9cb236e0cf888bc894d52c09691d0ea82b4a881cc427b3de59a",
+      "story_bytes": 6902,
+      "start_utc": "2026-12-15T11:48:53.785842+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T11:49:08.6640674Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1829,
+        "eval_count": 835,
+        "total_duration": 14876555900
+      },
+      "editorial_record": {
+        "scene_and_resister": "The first consequential response that may come too easily is Eli's immediate confession in Scene 2. Jonah has the best reason to resist, believing that any confession secured by Ada's promise risks being invalidated or coerced before it reaches the town office. At that moment, Jonah believes that the truth must be *proven* by its public recording, not simply *given* in private. If he refuses to allow the confession to proceed without greater assurance of the record-keeping process, he risks alienating Ada entirely, potentially losing her as the only person who can navigate the town's mechanisms of law and information. The original proposal tests this by having Jonah accept the *process* (Scene 3's negotiation) rather than the *outcome* (Scene 5's public record).",
+        "belief_and_cost": "Jonah believes that a secret confession, no matter how damning, is merely another form of evasion. What he would lose by refusing to accept the staged process (Scene 3) is the moral high ground he has maintained since the hanging; he would appear to be just as manipulative as Eli. However, by accepting the process, he risks allowing the system—the town office—to absorb the truth without challenging its integrity.",
+        "strength_to_protect": "The strength lies in the slow, building tension of the graveyard setting and the shifting moral burden placed on Ada Vale. The confrontation at the wife's grave is the narrative peak.",
+        "unresolved_question": "Does the town clerk's reluctance to record the confession, even with the watch, signal that the town itself is complicit in the cover-up, or is it simply a procedural bottleneck?",
+        "A": {
+          "proposal": "Reopen the *Assumption* that the town clerk operates with absolute impartiality. The clerk's initial hesitation in Scene 5 suggests a deeper, localized corruption.",
+          "earlier_clue": "The stranger paying in advance for the funeral (initial setup).",
+          "contested_choice": "Whether Ada forces the clerk to record the statement immediately, or waits for Jonah's direct testimony regarding the town's complicity.",
+          "next_response": "Jonah, seeing the clerk hesitate, steps forward and accuses the clerk of accepting bribes from the town elite, forcing the clerk's hand.",
+          "ending": "The confession is recorded, but the town council immediately arrests both Eli and Jonah for sedition, leaving Ada alone with the weight of the exposed truth."
+        },
+        "B": {
+          "proposal": "Reopen the *Shared Experience* of Ada burying the man whose brother is present. This shared act of care creates a unique, unspoken alliance between Ada and Jonah.",
+          "earlier_clue": "Ada burying Jonah's brother years earlier (History).",
+          "contested_choice": "Whether Ada appeals to the shared burden of tending the dead, or sticks strictly to the legal process.",
+          "next_response": "Ada speaks to Jonah about the dead, reminding him of the silent pact between undertakers and the departed, shifting the focus from law to conscience.",
+          "ending": "Jonah lowers his weapon, not out of fear of the law, but out of recognition of Ada's empathy for the dead. He agrees to leave, leaving Eli to face the consequences alone, but without the public record."
+        },
+        "select": "B",
+        "decisive_tradeoff": "The tradeoff is sacrificing the clean, official resolution of Scene 5 for a deeper, more emotionally resonant reckoning established in the graveyard, guided by a shared secret.",
+        "remaining_risk": "The ending might feel too ambiguous, leaving the central conflict (the truth vs. the law) unresolved in a way that feels anticlimactic."
+      }
+    },
+    {
+      "id": 3,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-One.md",
+      "sha256": "4790f38e079e12d81dd663338578698563cc8138d96317827a5ffaca11a6bd2f",
+      "request_sha256": "bad3f755ecbf0208834c0a424263c325bf1a7b97db643e53b694eac9ee05e05a",
+      "story_bytes": 7075,
+      "start_utc": "2026-12-15T11:49:08.676411+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T11:49:25.302105Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1788,
+        "eval_count": 957,
+        "total_duration": 16625641600
+      },
+      "editorial_record": {
+        "scene_and_resister": "The first consequential response that may come too easily is Judith's immediate concession of the office and responsibilities in Scene 3. Leila, who has spent the entire lunch maneuvering for recognition, would be most inclined to resist this transfer. At that moment, she believes that the value of her advancement is predicated on Martin explicitly confirming his promise, rather than accepting a gift contingent on Judith's sudden shift. If she refuses, she risks looking ungrateful and escalating the awkwardness, but accepting the gift without ensuring the *written* confirmation of her promotion feels like a professional capitulation. Her loss for refusing would be appearing ungrateful and disrupting the fragile peace Martin is trying to maintain; her gain would be forcing Martin to confront the transactional nature of his promises.",
+        "belief_and_cost": "Leila believes that her career trajectory is due, and that her worth is quantifiable by the office and title Martin promised. By refusing the easy 'gift' (the office) in Scene 3, she forces Martin to defend the *entire* framework of his promises, rather than just accepting the loss of the office. The cost of refusal is immediate professional friction, but the gain is solid ground for her own advancement.",
+        "strength_to_protect": "The core strength is the dry, escalating tension of unspoken professional resentments colliding during a forced celebration. The established dynamic—Leila's ambition versus Judith's quiet expertise—is the engine; the comedy must derive from the *process* of renegotiating the status quo, not just the final agreement.",
+        "unresolved_question": "When Judith offers the office and management responsibilities to Leila in Scene 3, is the transfer contingent on Leila signing an addendum to her existing employment contract detailing the new scope and salary, or is it a verbal agreement that Martin promises to formalize later?",
+        "A": {
+          "proposal": "Reopen the assumption regarding the *value* of Leila's contributions. In Scene 2, when Judith reveals the filing aspect of her volunteering, Leila should not immediately jump to the promotion question but instead challenge the *utility* of the firm's current structure, pointing out that the administrative void Judith leaves is far larger than just a filing requirement. This refocuses the conflict from 'Who gets the office?' to 'How does the firm actually function?'",
+          "earlier_clue": "Leila's initial discomfort with the table seating arrangement (visible before Scene 1).",
+          "contested_choice": "Whether Leila addresses the physical seating arrangement or the abstract title.",
+          "next_response": "Martin, sensing the shift away from personnel disputes, pivots by praising the *staff* for their adaptability, subtly redirecting attention from the executive promises to the working environment.",
+          "ending": "The firm agrees to restructure the department entirely, creating a new, named role for Leila that is not tied to Judith's specific office, making the promotion less a 'gift' and more a necessary structural overhaul."
+        },
+        "B": {
+          "proposal": "Reopen the shared experience of the firm's early days. In Scene 1, when Judith first interrupts Martin, she should not mention the filing, but instead recall a specific, shared, difficult project from decades ago that required *both* her institutional knowledge and Leila's modern skills. This grounds their relationship in mutual, undeniable history.",
+          "earlier_clue": "The fact that Martin arranged the entire lunch based on Judith's retirement date.",
+          "contested_choice": "Whether the conflict remains about future status or reverts to past collaboration.",
+          "next_response": "Tom, surprisingly, speaks up first, not about his job, but referencing that shared old project, asking Judith, 'Did you need Leila for that, too?'",
+          "ending": "The resolution becomes less about who gets the office and more about co-authoring a new operational manual, forcing Leila and Judith into an immediate, collaborative partnership that sidelines Martin's formal promises as secondary to shared expertise."
+        },
+        "select": "B",
+        "decisive_tradeoff": "Trading the immediate, high-stakes confrontation over tangible assets (the office) for a deeper, more emotionally resonant negotiation over shared history and proven capability.",
+        "remaining_risk": "The risk is that the resulting partnership feels too organic and undercuts the dry social comedy tone with genuine sentimentality."
+      }
+    },
+    {
+      "id": 4,
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-Two.md",
+      "sha256": "b033bcaa7caffc840836a99447ebca1d3fdaa28c897d7cf6df78c9c5b3d80cfd",
+      "request_sha256": "501fc09680fdac5e33fdf82bb4775d075ae994dea3b90d27ed69025dbada29cf",
+      "story_bytes": 7833,
+      "start_utc": "2026-12-15T11:49:25.313425+00:00",
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-15T11:49:36.1126561Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1898,
+        "eval_count": 569,
+        "total_duration": 10785212500
+      },
+      "editorial_record": {
+        "scene_and_resister": "The first consequential response that may come too easily is Ben reading his prepared speech, which is predicated on Judith leaving.",
+        "belief_and_cost": "Priya has the best reason to resist. At this moment, she believes that Martin’s promise of her desk is a tangible recognition of her ongoing value, and she would lose the perceived legitimacy of that promise by letting the moment pass without mentioning it.",
+        "strength_to_protect": "The core strength is the dry social comedy built around constrained performance and unstated professional tension.",
+        "unresolved_question": "Given the immediate disruption, what is the most efficient, low-stakes way for Ben to pivot his speech from farewell to immediate professional collaboration?",
+        "A": {
+          "proposal": "A shared experience: Ben referencing a specific, recent, minor payroll error that only Judith and he discussed in private.",
+          "earlier_clue": "Ben’s prepared speech thanking Judith for making room for a younger generation.",
+          "contested_choice": "Ben abandoning the 'younger generation' line.",
+          "next_response": "Judith points out a minor oversight in the *narrative* of his planned pivot.",
+          "ending": "Ben concedes the point about the narrative being too dramatic, and the group moves on to a less consequential topic."
+        },
+        "B": {
+          "proposal": "A need: Ben expressing a need for clear procedural sign-off on complex accounts, rather than simply praising her accuracy.",
+          "earlier_clue": "Judith often taking difficult corrections back from him.",
+          "contested_choice": "Ben addressing the 'correction retrieval' pattern directly.",
+          "next_response": "Martin awkwardly pivots the conversation to the clock's inscription, drawing attention away from Ben's request.",
+          "ending": "The focus shifts entirely to the physical object (the clock), and Ben has to address the implication of the new status quo."
+        },
+        "select": "B",
+        "decisive_tradeoff": "The tradeoff is between a highly personal, potentially confronting dig (Option B) versus a moment of shared, immediate professional vulnerability (Option A). Option B is chosen because it directly engages Ben’s core contradiction—his desire for autonomy versus his inability to ask for it directly—using the most potent relationship history (the corrections).",
+        "remaining_risk": "The risk is that Martin’s intervention in the next scene might derail the necessary confrontation entirely, leaving the tension unresolved but unaddressed."
+      }
+    }
+  ]
+}
