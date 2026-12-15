@@ -4,7 +4,9 @@
 
 ## Progress
 
-**Major checkpoint · 2026-12-13.** The [Terra checkpoint and return plan](../docs/handoffs/blueprint-checkpoint-2026-12-13.md) preserve the completed work at `be71a4d`. The separate [Astra comparison](../docs/handoffs/astra-blueprints-2026-12-13/results.md) ended with two preferences for Terra and one tie. Keep the original scores separate. Resume with the maturity comparison on Terra.
+**Major checkpoint · 2026-12-13.** The [Terra checkpoint and return plan](../docs/handoffs/blueprint-checkpoint-2026-12-13.md) preserve the completed work at `be71a4d`. The separate [Astra comparison](../docs/handoffs/astra-blueprints-2026-12-13/results.md) ended with two preferences for Terra and one tie. Keep the original scores separate.
+
+**Maturity comparison · COMPLETE · 2026-12-14.** [Four primary pairs and a separate Western repeat](../docs/handoffs/terra-maturity-2026-12-13/results.md) yielded one Mature preference and three primary ties. Standard won the repeat. Audience cues limited masking in the primary pairs. Keep the existing default. Next, rehearse the review of provisional scenes offline. Use Rusk’s bargain as an example to preserve and Jonah’s bargain as an example to challenge. Keep any Astra prose comparison separate.
 
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |

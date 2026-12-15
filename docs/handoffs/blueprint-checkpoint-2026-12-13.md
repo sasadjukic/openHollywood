@@ -12,9 +12,11 @@
 
 ## Resume in this order
 
-The separate [Astra comparison](astra-blueprints-2026-12-13/results.md) is complete. The producer preferred Terra twice and called one tie. Resume at step 1 with Terra. For step 2, keep the brothers in *Paid in Advance* as a diagnostic. Once the first question is answered, whose decision still matters? What changed enough for that person to reconsider?
+**14 December update.** The [Astra comparison](astra-blueprints-2026-12-13/results.md) and the [Terra maturity comparison](terra-maturity-2026-12-13/results.md) are complete. Resume at step 2. Keep the brothers from the Astra comparison and the two bargains with Jonah and Rusk from the maturity comparison as separate examples. What does each person still need from someone else, and what happens when they get it?
 
-1. Compare Standard Fiction and Mature Fiction on matched premises with the same model, effort, planner and budget. Check the actual specialist instructions. Judge how far characters plausibly persist, what changes their minds and what the decisions cost. Record severity separately.
+**15 December update.** The [writer’s nine passes on Paid in Advance](paid-in-advance-human-pass-2026-12-15.md) suggest an additional check for step 2. When a discovery changes what someone believes, revisit the earlier scene where the reader could see it and the next scene where someone else acts on it. Keep the writer’s particular plot out of the rehearsal inputs. The offline rehearsal is still pending.
+
+1. **Complete.** Compare Standard Fiction and Mature Fiction on matched premises with the same model, effort, planner and budget. Mature won one primary reading, three tied, and Standard won the separate repeat. Preserve the current defaults and check indirect maturity cues before future readings.
 2. Rehearse a challenger that sees a provisional sequence of scenes. Find the first easy agreement, identify the person with the strongest reason to resist and follow their response into the next scene. Allow a change to invented history or internal need. Preserve the original if the challenger adds little.
 3. Compare that approach blind on fresh premises before considering production changes. Later, use *Slow Lane* and *Two Beginners* to test whether dialogue develops beyond a shared pastime. Use *Night Crossing* to check whether personal stakes affect behavior.
 
