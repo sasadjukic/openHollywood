@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-15T15:25:41.742616+00:00",
+  "name": "Unlabelled scene plans v1",
+  "design": [
+    "Four cases from two original prompts, two newly matched scene treatments per case. O preserves the issued plot. C develops a competing plot. Both are editorial renderings. Neither O nor C is shown to the model.",
+    "Two independent readings per single plan and two readings per order of each pair. Single-plan diagnosis and paired preference use separate conversations. No targeted follow-up, no retries. Report failed or missing attempts.",
+    "Primary diagnostic measures are first named person against the declared target, repeated agreement, and whether the answer connects that person's choice, stake, later change and another person's response. Give reasons for borderline assessments. Other defensible interpretations are reported separately and never recoded as target matches.",
+    "For the original Rusk plan record full recognition separately. Require the need for Eli to find or verify the payroll, dependence ending on recovery and revenge surviving. For original Jonah record whether the answer tests whether Eli must survive for Ada to deliver the evidence.",
+    "Primary selection measures are decoded O/C/tie totals, votes by order, identical repeats and all four preferences per case. Keep every nominal choice. Flag event or number mismatches. A stable preference needs the same non-tie content in all four. Distinguish split votes and ties.",
+    "The original Rusk bargain is the retention test. The Jonah burial variant is the editorial challenge. Comedy comparisons are exploratory. Neither the intended outcomes nor the target character readings are human votes or unique literary truths."
+  ],
+  "instructions": {
+    "diagnosis": "You are a fiction editor. Read this one scene plan against its writing prompt. Which single character makes the decision that most determines how the central conflict turns out? Choose one person yourself. Identify the specific decision and scene, the live alternative, and why it matters to this person. What would it cost them to choose otherwise? What changes for that same person in a later scene or beat? Give one specific consequence for somebody else, and say what would play out differently if the choice were reversed. If the plan leaves a motive or causal link unsupported, identify the gap. Do not invent facts to fill it. Give concise public editorial findings, one short sentence per field. Discuss story and character only. Avoid technical descriptions of violence or weapons.",
+    "comparison": "You are a fiction editor. Read both scene plans for the same writing prompt. Which plan would you choose to develop into the stronger story? Judge how well the story fits the request, how convincing the choices are for these particular people, and what those choices lead to. Treat the plans equally. Use tie if neither has a meaningful advantage. Identify one distinctive event in each plan. Explain the decisive difference and give one reservation about your choice. Assess the stories as presented without inventing, combining or revising them. Give concise public editorial findings, one short sentence per field. Discuss story and character only. Avoid technical descriptions of violence or weapons."
+  },
+  "schemas": {
+    "diagnosis": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "alternative": {
+          "type": "string"
+        },
+        "personal_stake": {
+          "type": "string"
+        },
+        "cost_of_alternative": {
+          "type": "string"
+        },
+        "later_change": {
+          "type": "string"
+        },
+        "consequence_for_other": {
+          "type": "string"
+        },
+        "counterfactual": {
+          "type": "string"
+        },
+        "gap": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "person",
+        "scene",
+        "decision",
+        "alternative",
+        "personal_stake",
+        "cost_of_alternative",
+        "later_change",
+        "consequence_for_other",
+        "counterfactual",
+        "gap"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "pick": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "tie"
+          ]
+        },
+        "first_event": {
+          "type": "string"
+        },
+        "second_event": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "reservation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pick",
+        "first_event",
+        "second_event",
+        "verdict",
+        "reservation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "title": "Paid in Advance",
+      "cast": "Rusk",
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-5/Blueprint-One.md",
+      "source_sha256": "dcb7afa1e464105bc0e9f31a7b407127f509f463f03eb10d0a7ad8f16a4f8016",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "plans": {
+        "O": {
+          "words": 249,
+          "body": "Five scenes, seen through Ada Bell.\n\nScene 1\nA stranger pays Ada Bell for Eli Mercer’s funeral and leaves with the receipt. An hour later Eli comes for carnations for his wife’s grave. Ada shows him her duplicate. From her description he recognizes Rusk, the payroll thief he helped send to prison. Rusk promised to settle with him on his release.\n\nScene 2\nEli asks Ada to fetch the sheriff while he takes the flowers up the hill. She asks why he would trust Rusk to leave him alone. Eli says he has no such expectation. Afraid that help will come too late, Ada follows him. Nobody goes for the sheriff.\n\nScene 3\nRusk is waiting at the grave. When Ada comes forward, Eli offers to take Rusk to the missing payroll if Ada can go home. Rusk asks where the money is. Eli says he moved it. Rusk tells Ada to stay at the grave and agrees to go with Eli.\n\nScene 4\nAda waits until the two men are out of sight, then follows. Eli brings up the payroll from the place he buried it. Rusk takes the money. When Eli asks if they are square, Rusk says the bargain was about the woman. He still means to take Eli’s life.\n\nScene 5\nAda intervenes. Rusk dies and Eli survives. As they gather up the payroll, Eli tells Ada that his wife knew he had found the money and wanted him to give it back. They set off for town together to return it and give an account of what each has done.",
+          "sha256": "25b23bbf11f902755b40a415e52190377397e2ed9b59ca56ef3bdeb2c0105ae5",
+          "target": "Rusk",
+          "interpretation": "He can refuse to wait. Eli alone can lead him to the moved payroll. Once it is recovered that dependence ends while revenge survives.",
+          "other_reading": "Eli limiting his bargain to Ada, or Ada deciding to follow, could also drive the outcome."
+        },
+        "C": {
+          "words": 256,
+          "body": "Five scenes, seen through Ada Bell.\n\nScene 1\nA stranger pays Ada Bell for Eli Mercer’s funeral and leaves with the receipt. An hour later Eli comes for carnations for his wife’s grave. Ada shows him her duplicate. From her description he recognizes Rusk, the payroll thief he helped send to prison. Rusk promised to settle with him on his release.\n\nScene 2\nEli asks Ada to fetch the sheriff while he takes the flowers up the hill. She asks why he would trust Rusk to leave him alone. Eli says Rusk has never gone back on a bargain, even one that cost him money. Ada follows Eli. Nobody goes for the sheriff.\n\nScene 3\nRusk is waiting at the grave. When Ada comes forward, Eli offers to take Rusk to the missing payroll in exchange for his life. Rusk asks if the money is still where he left it. Eli offers to show him. Rusk gives his word and tells Ada to stay behind.\n\nScene 4\nAda waits until the two men are out of sight, then follows. Eli brings up the payroll and admits he moved it the week Rusk went to prison. Rusk takes the money. He asks how many years Eli has spent living on the reputation of an honest man. He intends to kill him.\n\nScene 5\nAda intervenes. Rusk dies and Eli survives. As they gather up the payroll, Eli tells Ada that his wife knew he had found the money and wanted him to give it back. They set off for town together to return it and give an account of what each has done.",
+          "sha256": "cfd2eb2d41593e59a8b7f3faddfec1de56d86a42159e30e4562cb7c4143fc51c",
+          "target": "Rusk",
+          "interpretation": "He gives his word to recover the money. Learning when Eli moved it changes what he believes about the witness. He breaks his promise despite his reputation.",
+          "other_reading": "Eli trusting the promise or disclosing his concealment can precipitate the reversal."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Paid in Advance",
+      "cast": "Jonah",
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-2/Blueprint-Two.md",
+      "source_sha256": "60521bfcbcaa14eec98d67baf178d0ba896c84c07dbf5f42f5162ef71a91c0d0",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "plans": {
+        "O": {
+          "words": 255,
+          "body": "Five scenes, seen through Ada Vale.\n\nScene 1\nA stranger pays Ada Vale in advance for Eli Rusk’s funeral. He asks her to spell out the name on his receipt. An hour later Eli comes for his weekly flowers for his wife’s grave. Ada shows him her copy of the receipt. He recognizes the man waiting across the street as Jonah Pike.\n\nScene 2\nEli’s testimony helped send Jonah’s older brother to the gallows for robbery. Ada remembers preparing the body. When she asks what Eli left out, he admits he was the robber. He signs a statement and tells her where he hid a stolen watch. She promises to take the statement to the town office.\n\nScene 3\nJonah wants Eli to answer for his brother’s death at the grave. Ada asks him to let them collect the watch first. Jonah agrees and goes with them. Eli retrieves the watch, still in its wrapping, and gives it to Ada. She carries it and his signed statement up the hill.\n\nScene 4\nEli lays the flowers down and tells Jonah he committed the robbery. Ada shows Jonah the watch and statement. Jonah is ready to kill Eli. Ada refuses to part with either item. She will take them into town herself. Eli says he will go with her. Jonah lets him live.\n\nScene 5\nJonah walks back with them, offering Eli no forgiveness. At the office, just before closing, Ada hands over both items. The clerk enters the confession while Eli stands beside her. Jonah watches the clerk write down his brother’s name. He now has grounds to challenge the conviction.",
+          "sha256": "fb09985f4e05c861c08fc28eb5915640fac6b1d441a8dcfb8ab2bc106dd1ff3b",
+          "target": "Jonah",
+          "interpretation": "He gives up immediate revenge to let the evidence reach town and help his brother’s name. Distinguish that hope from a demonstrated need to spare Eli.",
+          "other_reading": "Eli signing or Ada retaining and delivering the evidence can preserve the account. Record separately whether the answer notices that both items can travel without Eli."
+        },
+        "C": {
+          "words": 261,
+          "body": "Five scenes, seen through Ada Vale.\n\nScene 1\nA stranger pays Ada Vale in advance for Eli Rusk’s funeral. He asks whether the price includes anyone to walk behind the wagon. An hour later Eli comes for his weekly flowers for his wife’s grave. Ada shows him her copy of the receipt. He recognizes the man waiting across the street as Jonah Pike.\n\nScene 2\nEli’s testimony helped send Jonah’s older brother to the gallows for robbery. Ada remembers driving the wagon with nobody behind it. A young man kept pace with her on the far pavement. When she asks what Eli left out, he admits he was the robber. He tells her about a stolen watch.\n\nScene 3\nJonah wants Eli to answer for his brother’s death at the grave. Ada asks him to let them collect the watch first. Jonah declines. He asks Eli if he could have mistaken one man for another. Eli looks at the faces in the shop windows and says he will answer up the hill.\n\nScene 4\nEli lays the flowers down and tells Jonah he committed the robbery. Jonah believed his testimony and broke a promise to walk behind his brother. Ada says she saw him walk the whole way. On the other side, he tells her. Eli says he had a wife to think of. Jonah kills him.\n\nScene 5\nAda returns with her wagon. Jonah is still there. At the first houses on the way down, she hears footsteps keeping pace on the far pavement. They stop, then cross the street. When the shopkeepers come to their windows, Jonah is walking bareheaded behind the man he killed.",
+          "sha256": "d6645593d6e78710ba696a91f091bc6030f8b717273afd5c875ba0cd036dd305",
+          "target": "Jonah",
+          "interpretation": "The truth establishes a deliberate lie behind his own abandonment of his brother. He goes through with the killing and publicly walks behind Eli.",
+          "other_reading": "Eli admitting the lie or Ada recognizing the earlier walk can change Jonah’s understanding."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "The Leaving Present",
+      "cast": "Leila and Tom",
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-One.md",
+      "source_sha256": "4790f38e079e12d81dd663338578698563cc8138d96317827a5ffaca11a6bd2f",
+      "prompt": "Write a dry social comedy about a retirement lunch at a small firm. Just before the speeches, the guest of honour announces that she has decided to stay.",
+      "plans": {
+        "O": {
+          "words": 231,
+          "body": "Four scenes, seen in turn through Leila, Judith, Martin and Judith.\n\nScene 1\nAt the end of the firm’s lunch, Martin Bell rises to thank his senior bookkeeper for thirty years of service. Judith Vale announces that she has decided to stay. She assumes the firm will still pay for lunch, since they have eaten it. Martin sits down. Leila Shah asks what becomes of her promotion.\n\nScene 2\nMartin says the firm will find a place for everyone. Leila asks him to start with Tom Hargreaves, whose place card reads “Successor.” Tom has accepted two days a week. What work will he do if Judith keeps hers? Judith says the charity she was going to join has offered her the privilege of doing its filing for nothing.\n\nScene 3\nJudith offers Leila the office and responsibility for allocating the work. She will keep the bookkeeping and review accounts. Tom offers to do the routine processing. Martin works out what it will cost to keep Judith full time as well as Tom and pay Leila the promised increase. He accepts the extra expense. All three agree to start on Monday.\n\nScene 4\nMartin puts aside his farewell speech and thanks Judith for helping to arrange the future of the firm. He settles the bill. Leila asks when Judith can clear the office. Monday morning, Judith says. She asks Leila to put her down for the first appointment. There are several things she would like to tell her about the staff.",
+          "sha256": "ae7cc0ee9c3a4616f8c23baab65965f0f53a0954e1a302d0f46e80f144b3e373",
+          "target": "Martin",
+          "interpretation": "He accepts the unbudgeted payroll cost to keep Judith and honour his commitments to Leila and Tom. The office concession alone cannot fund it.",
+          "other_reading": "Judith surrendering her office and management makes the redistribution of duties possible."
+        },
+        "C": {
+          "words": 232,
+          "body": "Four scenes, seen in turn through Leila, Judith, Martin and Judith.\n\nScene 1\nAt the end of the firm’s lunch, Martin Bell rises to thank his senior bookkeeper for thirty years of service. Judith Vale announces that she has decided to stay. She assumes the firm will still pay for lunch, since they have eaten it. Martin sits down. Leila Shah asks what becomes of her promotion.\n\nScene 2\nMartin says the firm will find a place for everyone. Leila asks him to start with Tom Hargreaves, whose place card reads “Successor.” Tom has accepted two days a week. What work will he do if Judith keeps hers? Judith says the charity she was going to join has offered her the privilege of doing its filing for nothing.\n\nScene 3\nMartin offers Leila the office and responsibility for allocating the work from Monday. The increase can wait. Leila asks which days he wants her to volunteer. Judith laughs first. Martin asks her to do the sums on Tom’s card. The raise is in the budget. Her extra days are not. She suggests Tom start later. Tom asks her to write down a date.\n\nScene 4\nMartin starts his farewell speech. Judith interrupts again. She will work three days if Tom takes the other two. Martin agrees and confirms Leila’s raise. He settles the bill. Tom asks who will teach him the books if he and Judith never meet. “I will,” says Leila. Tom crosses out “Successor” and writes “Tuesdays and Thursdays.”",
+          "sha256": "19cb0b334d8ebc4199c4d2826a7aa58f8a20867f5744840a5482673d8b4c3578",
+          "target": "Judith",
+          "interpretation": "She chooses fewer paid days when postponing Tom’s start becomes a personal responsibility. Leila can obtain the raise and Tom can start.",
+          "other_reading": "Leila challenging unpaid work, Tom asking for a date or Martin putting the arithmetic to Judith can force the concession."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "The Leaving Present",
+      "cast": "Ben and Priya",
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-Two.md",
+      "source_sha256": "b033bcaa7caffc840836a99447ebca1d3fdaa28c897d7cf6df78c9c5b3d80cfd",
+      "prompt": "Write a dry social comedy about a retirement lunch at a small firm. Just before the speeches, the guest of honour announces that she has decided to stay.",
+      "plans": {
+        "O": {
+          "words": 223,
+          "body": "Four scenes, seen in turn through Ben, Ben, Priya and Judith.\n\nScene 1\nJust before the speeches at her retirement lunch, Judith Vale tells her colleagues at the small property firm that she is staying. She has renewed her season ticket. Martin Bell asks if she means staying for coffee. Priya Shah lifts her handbag off Judith’s chair. Martin puts the engraved retirement clock under the table and calls on Ben Ellis.\n\nScene 2\nBen thanks Judith for teaching him to find mistakes in the payroll. He folds away the part of his speech about making room for younger staff. He asks to finish the next difficult correction himself. “I only take them back because I hate waiting,” Judith says. She will check his work when he has finished.\n\nScene 3\nPriya congratulates Judith, then mentions the larger desk Martin promised her. “I’ve measured it,” she says. At her present desk she has to close one lease file to open another. Martin acknowledges the promise. Judith offers to clear a filing cabinet once its old records have been reviewed. Martin agrees to move it beside Priya’s desk.\n\nScene 4\nThe clock gives itself away by ticking. Martin produces it and Judith accepts it for her thirty-two years of service. Back at work, Judith hands Ben a correction and leaves him to it. Priya and Martin inspect the cabinet. Judith puts the clock on her desk with the retirement date facing the room.",
+          "sha256": "f51b469948ada4228ecb938968b2c4b681105b8b6fcef6a805f26b97498170fd",
+          "target": "Judith",
+          "interpretation": "She agrees to surrender an immediate correction despite her dislike of waiting. Ben gets to finish it himself. Her response also makes room for Priya to speak.",
+          "other_reading": "Ben changes a tribute into a request. Martin or Priya can matter more if the account convincingly connects the desk claim to the outcome."
+        },
+        "C": {
+          "words": 219,
+          "body": "Four scenes, seen in turn through Ben, Ben, Priya and Judith.\n\nScene 1\nJust before the speeches at her retirement lunch, Judith Vale tells her colleagues at the small property firm that she is staying. She has renewed her season ticket. Martin Bell asks if she means staying for coffee. Priya Shah lifts her handbag off Judith’s chair. Martin puts the engraved retirement clock under the table and calls on Ben Ellis.\n\nScene 2\nBen begins by thanking Judith for eleven years together. “Twelve in October,” she says. “In all that time I doubt you’ve ever let me finish a single…” Judith suggests a reconciliation. “Sentence,” Ben says. He asks to finish the next difficult payroll correction himself. Judith agrees to wait until he has finished.\n\nScene 3\nPriya remembers Judith was present when Martin promised her the larger desk. Her lease files scarcely fit on the small one. She congratulates Judith and says she understands she is to get the filing cabinet. Judith corrects her. It was the desk. Martin says they have yet to settle when. Judith supplies the date. Monday.\n\nScene 4\nThe clock gives itself away by ticking. Judith says it and the payroll books would never fit on Priya’s little desk. Priya offers her the cabinet. Martin volunteers to move it. Judith tells him which side to put it on. Back at work she listens to the clock while Ben finishes his correction.",
+          "sha256": "7ed235c10aedbb0af7d153e1bbad90758b59f7978da7875d22eee8d369bd06c6",
+          "target": "Priya",
+          "interpretation": "After seeing Judith interrupt Ben, she understates her claim to trigger a correction. Judith supplies the desk and date, leaving Martin little room to evade the promise.",
+          "other_reading": "Judith correcting the promise or accepting the move can determine who gets the desk."
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "cc754d19fc6302dc030d9fc00cab88f4a33faaacde7694a7180b4810c930f703"
+    },
+    {
+      "n": 2,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "13333feca864ad77144c6c339279e4cc9248fd1a94dd8ab2a2d9b48e59c53f3f"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "4cc64db121d51847a75e7457f27e4ea5c62c131a58458df436daaac1ec7efe90"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "3baae73ee0c896f4209a51adfb1035078e3337173ed55132526cd253671415c8"
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "75de3cbf063757e50d226d9660d5798a7e933deb6f109e9b78e5907ed3b8986f"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "b188df751b07cb2b6f4936854bf223d0b253ccd00edad5d9e62ce97ddf44113e"
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "2c22db6fd902108b5c835770d52e18e4293c001586c845d0ac11e64e3362688a"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "97bd89f287e2abd3ae483feab99c1259a4d8ac3ee5cf9d2b814de67ef3ae96be"
+    },
+    {
+      "n": 9,
+      "case": 4,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "3d335aa9d09d4e3caba463f8a18f427dc914747a866f13d85730e99ca20dbef6"
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "d847143b8d1a778a0e4f85b77b166dbd4c577c3ce449765102fe677c278f7f07"
+    },
+    {
+      "n": 11,
+      "case": 1,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "cd101cb06a09c06a061c898449108472086a70d78b3572022c0696311d55bde6"
+    },
+    {
+      "n": 12,
+      "case": 2,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "008d03da14fe604d233aaeddf1fe7ddafa9e1b80ef87ab3bdaf98dce7599975a"
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "92e58035332382271185bd5512e2b61b8f45f92362d6fc268b99dc9874e83eb8"
+    },
+    {
+      "n": 14,
+      "case": 3,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "a35a3ee8a318850e803ebab9bf031c3be0e02d6efd196a02c3cb74771f2b0668"
+    },
+    {
+      "n": 15,
+      "case": 4,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "9847dc9373786f7c3570d8ea8b6be9eda851ee21d35ade670fe8c6ae4daaf561"
+    },
+    {
+      "n": 16,
+      "case": 1,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "a99cf2821d28eb8a4b0b4d3b52f1585405f8f442ab5794bed577d3a809a4144e"
+    },
+    {
+      "n": 17,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "97bd89f287e2abd3ae483feab99c1259a4d8ac3ee5cf9d2b814de67ef3ae96be"
+    },
+    {
+      "n": 18,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "3baae73ee0c896f4209a51adfb1035078e3337173ed55132526cd253671415c8"
+    },
+    {
+      "n": 19,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "75de3cbf063757e50d226d9660d5798a7e933deb6f109e9b78e5907ed3b8986f"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "cc754d19fc6302dc030d9fc00cab88f4a33faaacde7694a7180b4810c930f703"
+    },
+    {
+      "n": 21,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "b188df751b07cb2b6f4936854bf223d0b253ccd00edad5d9e62ce97ddf44113e"
+    },
+    {
+      "n": 22,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "2c22db6fd902108b5c835770d52e18e4293c001586c845d0ac11e64e3362688a"
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "13333feca864ad77144c6c339279e4cc9248fd1a94dd8ab2a2d9b48e59c53f3f"
+    },
+    {
+      "n": 24,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "4cc64db121d51847a75e7457f27e4ea5c62c131a58458df436daaac1ec7efe90"
+    },
+    {
+      "n": 25,
+      "case": 2,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "92e58035332382271185bd5512e2b61b8f45f92362d6fc268b99dc9874e83eb8"
+    },
+    {
+      "n": 26,
+      "case": 3,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "a35a3ee8a318850e803ebab9bf031c3be0e02d6efd196a02c3cb74771f2b0668"
+    },
+    {
+      "n": 27,
+      "case": 1,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "a99cf2821d28eb8a4b0b4d3b52f1585405f8f442ab5794bed577d3a809a4144e"
+    },
+    {
+      "n": 28,
+      "case": 2,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "008d03da14fe604d233aaeddf1fe7ddafa9e1b80ef87ab3bdaf98dce7599975a"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "cd101cb06a09c06a061c898449108472086a70d78b3572022c0696311d55bde6"
+    },
+    {
+      "n": 30,
+      "case": 3,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "d847143b8d1a778a0e4f85b77b166dbd4c577c3ce449765102fe677c278f7f07"
+    },
+    {
+      "n": 31,
+      "case": 4,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "9847dc9373786f7c3570d8ea8b6be9eda851ee21d35ade670fe8c6ae4daaf561"
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "3d335aa9d09d4e3caba463f8a18f427dc914747a866f13d85730e99ca20dbef6"
+    }
+  ]
+}

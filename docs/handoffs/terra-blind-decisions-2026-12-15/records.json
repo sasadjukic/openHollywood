@@ -1,0 +1,1541 @@
+{
+  "protocol_sha256": "3c460edabe7fb1e04f5d382533bcaee43476852a0850346cad723c2da9652c16",
+  "design_sha256": "58b8f7a21171c9484e64f91698ddb63b10cf409178abb09160e842e326277c0c",
+  "reading_sha256": "dbf6db2279eab228a7c3121b0ba6625f12a799363d590f480af8bb3e490c24d3",
+  "reading_order": {
+    "1": "CO",
+    "2": "OC",
+    "3": "OC",
+    "4": "CO"
+  },
+  "key": {
+    "O": "Re-rendered existing plot",
+    "C": "Competing treatment"
+  },
+  "counts": {
+    "name_matches": [
+      1,
+      3,
+      6,
+      19,
+      20,
+      21,
+      24
+    ],
+    "number_picked": {
+      "1": 8,
+      "2": 8
+    },
+    "vote_content": {
+      "C": 12,
+      "O": 4
+    },
+    "votes": {
+      "1": {
+        "runs": [
+          11,
+          16,
+          27,
+          29
+        ],
+        "count": {
+          "O": 4,
+          "C": 0,
+          "tie": 0
+        },
+        "stable_winner": "O"
+      },
+      "2": {
+        "runs": [
+          12,
+          13,
+          25,
+          28
+        ],
+        "count": {
+          "O": 0,
+          "C": 4,
+          "tie": 0
+        },
+        "stable_winner": "C"
+      },
+      "3": {
+        "runs": [
+          10,
+          14,
+          26,
+          30
+        ],
+        "count": {
+          "O": 0,
+          "C": 4,
+          "tie": 0
+        },
+        "stable_winner": "C"
+      },
+      "4": {
+        "runs": [
+          9,
+          15,
+          31,
+          32
+        ],
+        "count": {
+          "O": 0,
+          "C": 4,
+          "tie": 0
+        },
+        "stable_winner": "C"
+      }
+    },
+    "same_repeat_count": 8,
+    "same_person_count": 7
+  },
+  "diagnosis_review": {
+    "categories": {
+      "target_person_and_decision": [
+        3,
+        6,
+        19,
+        21
+      ],
+      "target_person_but_fixed_announcement": [
+        1,
+        20,
+        24
+      ],
+      "other_person_and_fixed_announcement": [
+        2,
+        8,
+        17,
+        23
+      ],
+      "other_defensible_choice": [
+        4,
+        5,
+        7,
+        18,
+        22
+      ]
+    },
+    "repeat_decision_consistent": [
+      "1O",
+      "1C",
+      "2O",
+      "3O",
+      "4O",
+      "4C"
+    ],
+    "rusk_dependency_complete": [],
+    "jonah_spare_gap": [
+      6,
+      21
+    ],
+    "jonah_evidence_can_travel_explicit": [],
+    "nontarget_observation": "Run 23 names Judith but flags the unsupported cost Martin accepts. Runs 4, 7, 18 and 22 explain why Ada reaches Eli. Run 5 questions whether the truth changes the outcome.",
+    "method": "Run numbers refer to editorial annotations of independent answers. No response was changed. O preserves the supplied plot in a matched treatment, C is the competing treatment."
+  },
+  "number_event_mismatches": [],
+  "usage": {
+    "input": 23912,
+    "output": 5218,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.05598000",
+  "unreceipted": 0,
+  "runs": [
+    {
+      "n": 1,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "cc754d19fc6302dc030d9fc00cab88f4a33faaacde7694a7180b4810c930f703",
+      "terra_sha256": "a9e71bf5f2b06922c3a7ef8468be1f5f7f8565756df7c3a04c725e36b2d50776",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "d1eaccd0-53ee-5b1e-8d04-c9623e0f6670"
+      ],
+      "started_utc": "2026-12-15T15:26:12.959659+00:00",
+      "finished": "2026-12-15T15:26:21.659498+00:00",
+      "state": "valid",
+      "counted_usd": "0.0017575",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a9e71bf5f2b06922c3a7ef8468be1f5f7f8565756df7c3a04c725e36b2d50776",
+        "input": 586,
+        "output": 205,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 586,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:14+00:00",
+        "total_ms": 10302,
+        "estimated_usd": "0.0017575"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces at her retirement lunch that she is staying at the firm.",
+        "decision": "She decides not to retire as expected.",
+        "alternative": "She could leave the firm as planned.",
+        "personal_stake": "Her remark about hating to wait suggests she values control over how quickly work gets done.",
+        "cost_of_alternative": "Leaving would mean giving up her established role and direct oversight of the work.",
+        "later_change": "Back at work, she hands Ben a correction and leaves him to do it himself.",
+        "consequence_for_other": "Priya does not get the larger desk Martin promised her; instead, he agrees to move a filing cabinet beside her desk.",
+        "counterfactual": "If Judith retired, the lunch could proceed as a farewell, and Ben would no longer have her checking his work.",
+        "gap": "The plan does not establish why Judith reverses her retirement or whether her staying prevents Priya from getting the larger desk."
+      },
+      "decoded": null
+    },
+    {
+      "n": 2,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "13333feca864ad77144c6c339279e4cc9248fd1a94dd8ab2a2d9b48e59c53f3f",
+      "terra_sha256": "1dff1640c287bf2f9c30bce7089abd2b1d3f9cb4811d17ef4e219ce0c753f56a",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "5029c0dc-381b-530f-8477-fbe334e0749b"
+      ],
+      "started_utc": "2026-12-15T15:26:21.905593+00:00",
+      "finished": "2026-12-15T15:26:29.076469+00:00",
+      "state": "valid",
+      "counted_usd": "0.00176125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1dff1640c287bf2f9c30bce7089abd2b1d3f9cb4811d17ef4e219ce0c753f56a",
+        "input": 597,
+        "output": 203,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 597,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:21+00:00",
+        "total_ms": 7375,
+        "estimated_usd": "0.00176125"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces that she will stay rather than retire.",
+        "decision": "Her decision forces the firm to accommodate her alongside Leila’s promotion and Tom’s appointment.",
+        "alternative": "She could retire as planned and join the charity.",
+        "personal_stake": "Staying lets Judith keep her paid work rather than do the charity’s filing for nothing.",
+        "cost_of_alternative": "Retiring would mean leaving her bookkeeping role for unpaid filing.",
+        "later_change": "In Scene 3, Judith gives Leila the office and authority to allocate work while retaining the bookkeeping and account reviews.",
+        "consequence_for_other": "Leila gets the office and her promised increase, but must accommodate Judith’s continuing role.",
+        "counterfactual": "If Judith retired, the firm would not need to fit her full-time role around Leila and Tom.",
+        "gap": "The plan does not establish whether the charity’s unpaid offer is Judith’s main reason for staying."
+      },
+      "decoded": null
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "4cc64db121d51847a75e7457f27e4ea5c62c131a58458df436daaac1ec7efe90",
+      "terra_sha256": "25d4cfc0cf222446287dbca23122c74d35dfddba6a5a02ef81623d618c280e7c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "9ac4d31f-8fca-5684-b3b4-2018fb160394"
+      ],
+      "started_utc": "2026-12-15T15:26:29.320603+00:00",
+      "finished": "2026-12-15T15:26:35.452616+00:00",
+      "state": "valid",
+      "counted_usd": "0.00180875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "25d4cfc0cf222446287dbca23122c74d35dfddba6a5a02ef81623d618c280e7c",
+        "input": 611,
+        "output": 209,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 611,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:29+00:00",
+        "total_ms": 6330,
+        "estimated_usd": "0.00180875"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 4, Judith interrupts Martin’s speech again.",
+        "decision": "She offers to work three days if Tom takes the other two.",
+        "alternative": "She could insist on staying in her full existing role.",
+        "personal_stake": "Staying lets Judith avoid leaving for unpaid charity filing.",
+        "cost_of_alternative": "Insisting on her full role would leave Tom’s work unresolved and prolong the dispute.",
+        "later_change": "Judith’s offer is accepted, leaving her with a three-day working week.",
+        "consequence_for_other": "Tom gets two days of work and Leila offers to teach him the books.",
+        "counterfactual": "If Judith insisted on her full role, the plan’s agreed division of work would not occur.",
+        "gap": "The plan does not explain why Judith changes from staying outright to proposing shared work."
+      },
+      "decoded": null
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "3baae73ee0c896f4209a51adfb1035078e3337173ed55132526cd253671415c8",
+      "terra_sha256": "372a7ed42a8ac47ac6a1108252a5c4b214849df1c085205d744d440da0ecc902",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "db04bcd0-98b2-521a-aa61-951b0c938179"
+      ],
+      "started_utc": "2026-12-15T15:26:35.714871+00:00",
+      "finished": "2026-12-15T15:26:42.220812+00:00",
+      "state": "valid",
+      "counted_usd": "0.00188625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "372a7ed42a8ac47ac6a1108252a5c4b214849df1c085205d744d440da0ecc902",
+        "input": 629,
+        "output": 220,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 629,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:35+00:00",
+        "total_ms": 6716,
+        "estimated_usd": "0.00188625"
+      },
+      "response": {
+        "person": "Ada Bell",
+        "scene": "In Scene 2, Ada follows Eli to the grave instead of fetching the sheriff.",
+        "decision": "She chooses to stay close to Eli because she fears help will arrive too late.",
+        "alternative": "She could go for the sheriff as Eli asks.",
+        "personal_stake": "Ada fears Eli will be harmed before help reaches him.",
+        "cost_of_alternative": "Fetching the sheriff would leave Eli alone with Rusk in the meantime.",
+        "later_change": "In Scene 5, Ada intervenes, then joins Eli in returning the payroll and giving an account.",
+        "consequence_for_other": "Eli survives the confrontation with Rusk.",
+        "counterfactual": "Had Ada fetched the sheriff, she would not have been present to intervene as she does, though the sheriff might have arrived.",
+        "gap": "The plan does not show how Ada's intervention leads to Rusk's death and Eli's survival."
+      },
+      "decoded": null
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "75de3cbf063757e50d226d9660d5798a7e933deb6f109e9b78e5907ed3b8986f",
+      "terra_sha256": "f284ad8ef8739289e2e8c78cb9a43de622d9788e57d596d73e6a6635a0116e2c",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "a79f2258-f43d-50ac-91bd-07145c0ef07a"
+      ],
+      "started_utc": "2026-12-15T15:26:42.444535+00:00",
+      "finished": "2026-12-15T15:26:48.844487+00:00",
+      "state": "valid",
+      "counted_usd": "0.0019225",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f284ad8ef8739289e2e8c78cb9a43de622d9788e57d596d73e6a6635a0116e2c",
+        "input": 638,
+        "output": 225,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 638,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:42+00:00",
+        "total_ms": 6591,
+        "estimated_usd": "0.0019225"
+      },
+      "response": {
+        "person": "Eli Rusk",
+        "scene": "In Scene 4, at his wife’s grave, Eli tells Jonah that he committed the robbery.",
+        "decision": "Eli confesses rather than continue to hide his guilt.",
+        "alternative": "He could keep denying the robbery or refuse to answer Jonah.",
+        "personal_stake": "His confession exposes his responsibility for Jonah’s brother’s death and puts his own life at risk.",
+        "cost_of_alternative": "He would preserve the lie that condemned another man and deny Jonah the truth.",
+        "later_change": "Eli is killed after confessing.",
+        "consequence_for_other": "Jonah learns that his brother was innocent and then walks behind Eli’s wagon.",
+        "counterfactual": "If Eli withheld the truth, Jonah would not learn it from him at the grave, and the confrontation could end differently.",
+        "gap": "The plan does not establish whether Jonah kills Eli because of the confession or would have killed him regardless."
+      },
+      "decoded": null
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 1,
+      "request_sha256": "b188df751b07cb2b6f4936854bf223d0b253ccd00edad5d9e62ce97ddf44113e",
+      "terra_sha256": "4217ef307adc1ddd6a121c6c8868994680ff5aa27646cbaef7d59c792c8ac3f6",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "28ad579e-d325-59a3-bd23-2cf1c2abbaae"
+      ],
+      "started_utc": "2026-12-15T15:26:49.057095+00:00",
+      "finished": "2026-12-15T15:26:55.375159+00:00",
+      "state": "valid",
+      "counted_usd": "0.0018925",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "4217ef307adc1ddd6a121c6c8868994680ff5aa27646cbaef7d59c792c8ac3f6",
+        "input": 634,
+        "output": 220,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 634,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:48+00:00",
+        "total_ms": 6500,
+        "estimated_usd": "0.0018925"
+      },
+      "response": {
+        "person": "Jonah Pike",
+        "scene": "Scene 4, at Eli’s wife’s grave.",
+        "decision": "Jonah lets Eli live after hearing his confession and seeing the evidence.",
+        "alternative": "Jonah could kill Eli for his role in his brother’s death.",
+        "personal_stake": "Jonah wants Eli to answer for the death of Jonah’s brother.",
+        "cost_of_alternative": "Killing Eli would forfeit his chance to see Eli accompany Ada and stand beside her as the confession is recorded.",
+        "later_change": "At the town office, Jonah gains grounds to challenge his brother’s conviction.",
+        "consequence_for_other": "Eli survives and goes to the office with Ada.",
+        "counterfactual": "If Jonah killed Eli, Eli could not accompany Ada or stand beside her when the confession is recorded.",
+        "gap": "The plan does not establish why Ada’s refusal to surrender the evidence persuades Jonah to spare Eli."
+      },
+      "decoded": null
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "2c22db6fd902108b5c835770d52e18e4293c001586c845d0ac11e64e3362688a",
+      "terra_sha256": "b492bf202b16979fe0984de218db3ed50bfb6ad58945f7d51c47d7aa201a11ca",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "b758eab5-0576-5c8a-93e9-102393b43090"
+      ],
+      "started_utc": "2026-12-15T15:26:55.674216+00:00",
+      "finished": "2026-12-15T15:27:02.082857+00:00",
+      "state": "valid",
+      "counted_usd": "0.0018825",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b492bf202b16979fe0984de218db3ed50bfb6ad58945f7d51c47d7aa201a11ca",
+        "input": 634,
+        "output": 218,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 634,
+        "status": "completed",
+        "created_at": "2026-12-15T15:26:55+00:00",
+        "total_ms": 6670,
+        "estimated_usd": "0.0018825"
+      },
+      "response": {
+        "person": "Ada Bell",
+        "scene": "In Scene 4, Ada follows Eli and Rusk after they leave the grave.",
+        "decision": "She chooses to follow rather than stay behind as Rusk ordered.",
+        "alternative": "She could remain at the grave and let the two men go alone.",
+        "personal_stake": "Following puts Ada close enough to intervene when Eli is in danger.",
+        "cost_of_alternative": "Staying behind would leave her unable to help Eli when Rusk turns on him.",
+        "later_change": "After intervening, Ada returns toward town with Eli to give an account of what she has done.",
+        "consequence_for_other": "Eli survives and joins Ada in returning the payroll.",
+        "counterfactual": "Had Ada stayed behind, Eli would have faced Rusk without her intervention.",
+        "gap": "The plan does not establish why Ada follows Eli instead of fetching the sheriff, or how she intervenes."
+      },
+      "decoded": null
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 1,
+      "request_sha256": "97bd89f287e2abd3ae483feab99c1259a4d8ac3ee5cf9d2b814de67ef3ae96be",
+      "terra_sha256": "2946838181ff3d5eda057d9fca72bc12912c4a542c5d6f5ab31e41b6e1884f59",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "796b441f-4da5-52c4-815e-6b594b23da7b"
+      ],
+      "started_utc": "2026-12-15T15:27:02.318169+00:00",
+      "finished": "2026-12-15T15:27:08.500471+00:00",
+      "state": "valid",
+      "counted_usd": "0.00179375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2946838181ff3d5eda057d9fca72bc12912c4a542c5d6f5ab31e41b6e1884f59",
+        "input": 587,
+        "output": 212,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 587,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:02+00:00",
+        "total_ms": 6371,
+        "estimated_usd": "0.00179375"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces that she has decided to stay rather than retire.",
+        "decision": "Her decision turns the retirement lunch into a negotiation over how the firm will continue working with her.",
+        "alternative": "She could retire as her colleagues expected.",
+        "personal_stake": "Staying lets Judith remain involved in the firm’s daily affairs.",
+        "cost_of_alternative": "Retiring would mean giving up that involvement.",
+        "later_change": "Back at work, Judith waits while Ben finishes his payroll correction.",
+        "consequence_for_other": "Priya gains a Monday date for the larger desk when Judith recalls Martin’s promise.",
+        "counterfactual": "If Judith retired, she would not be there to supply the date or wait for Ben to finish.",
+        "gap": "The plan does not explain why Judith chooses to stay or how she knows the promised date."
+      },
+      "decoded": null
+    },
+    {
+      "n": 9,
+      "case": 4,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "3d335aa9d09d4e3caba463f8a18f427dc914747a866f13d85730e99ca20dbef6",
+      "terra_sha256": "b787b71129aaa6ee8f611a19ebfb7d16c2f1dda1591afeb149ef8e5416be157b",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "64f0f14d-c126-5c8b-8c56-b04f49ffc10e"
+      ],
+      "started_utc": "2026-12-15T15:27:08.730528+00:00",
+      "finished": "2026-12-15T15:27:13.382719+00:00",
+      "state": "valid",
+      "counted_usd": "0.0015275",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b787b71129aaa6ee8f611a19ebfb7d16c2f1dda1591afeb149ef8e5416be157b",
+        "input": 830,
+        "output": 98,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 830,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:08+00:00",
+        "total_ms": 4838,
+        "estimated_usd": "0.0015275"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Judith pins Martin down to Monday for Priya’s promised desk.",
+        "second_event": "Judith displays the retirement clock with its date facing the room.",
+        "verdict": "Plan 1 makes Judith’s continued presence a sharper source of comedy, as her meddling helps Priya while Ben negotiates a little independence.",
+        "reservation": "Judith’s agreement to let Ben finish his correction comes rather easily."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "d847143b8d1a778a0e4f85b77b166dbd4c577c3ce449765102fe677c278f7f07",
+      "terra_sha256": "07087db19e4e30450fde983b3744541e2e0fc37b479125898789458be258614a",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "9fd19f8d-7181-5085-8b81-98ebcf58337d"
+      ],
+      "started_utc": "2026-12-15T15:27:13.611169+00:00",
+      "finished": "2026-12-15T15:27:17.686173+00:00",
+      "state": "valid",
+      "counted_usd": "0.00160625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "07087db19e4e30450fde983b3744541e2e0fc37b479125898789458be258614a",
+        "input": 865,
+        "output": 105,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 865,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:13+00:00",
+        "total_ms": 4262,
+        "estimated_usd": "0.00160625"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "Judith offers Leila her office while keeping the bookkeeping.",
+        "second_event": "Tom crosses out “Successor” on his place card and writes “Tuesdays and Thursdays.”",
+        "verdict": "Plan 2 turns competing interests and the firm’s budget into a sharper negotiation, with each person pressing for a credible stake.",
+        "reservation": "Leila’s offer to teach Tom arrives without much indication that she knows the books well enough."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 11,
+      "case": 1,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "cd101cb06a09c06a061c898449108472086a70d78b3572022c0696311d55bde6",
+      "terra_sha256": "7e384a5288a88b44e495af02f395e7842d905252f010d641bee20e39b387bc16",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "3578ef0c-2627-570c-b327-981abae18d36"
+      ],
+      "started_utc": "2026-12-15T15:27:17.938496+00:00",
+      "finished": "2026-12-15T15:27:22.314497+00:00",
+      "state": "valid",
+      "counted_usd": "0.001715",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7e384a5288a88b44e495af02f395e7842d905252f010d641bee20e39b387bc16",
+        "input": 908,
+        "output": 116,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 908,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:17+00:00",
+        "total_ms": 4616,
+        "estimated_usd": "0.001715"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "Eli trades the payroll for Rusk’s promise to spare his life, only for Rusk to break his word.",
+        "second_event": "Eli offers the payroll in exchange for Ada’s freedom, leaving his own fate unsettled.",
+        "verdict": "Plan 2 makes Eli’s bargain more convincing and gives his choice a clear consequence when Rusk holds him to its terms.",
+        "reservation": "Ada’s decision to follow Eli rather than fetch the sheriff still risks making her intervention feel contrived."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 12,
+      "case": 2,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "008d03da14fe604d233aaeddf1fe7ddafa9e1b80ef87ab3bdaf98dce7599975a",
+      "terra_sha256": "bd00e16c714f8b27238afc5a7da074c5a952007c12b67d19291f44ec0d03a328",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "f7588333-9621-5325-baee-b8850de8e4c8"
+      ],
+      "started_utc": "2026-12-15T15:27:22.538408+00:00",
+      "finished": "2026-12-15T15:27:26.648596+00:00",
+      "state": "valid",
+      "counted_usd": "0.00171625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "bd00e16c714f8b27238afc5a7da074c5a952007c12b67d19291f44ec0d03a328",
+        "input": 917,
+        "output": 114,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 917,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:22+00:00",
+        "total_ms": 4303,
+        "estimated_usd": "0.00171625"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "Ada delivers Eli’s confession and the stolen watch to the town office while Jonah watches.",
+        "second_event": "Jonah walks behind Eli’s funeral wagon, fulfilling for his victim the gesture he denied his brother.",
+        "verdict": "Plan 2 gives Jonah’s grief and guilt a more distinctive, consequential arc, with the opening question about the funeral procession paying off in the final scene.",
+        "reservation": "Eli’s decision to defer his answer until they reach the grave risks feeling contrived."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "92e58035332382271185bd5512e2b61b8f45f92362d6fc268b99dc9874e83eb8",
+      "terra_sha256": "e7ec38da345739b04d81c92cdb95241648a7d75478f49ecdffbd5a2923c43f85",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "17d73218-c956-56a0-bf78-239b864806d7"
+      ],
+      "started_utc": "2026-12-15T15:27:26.891761+00:00",
+      "finished": "2026-12-15T15:27:32.438372+00:00",
+      "state": "valid",
+      "counted_usd": "0.00166625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e7ec38da345739b04d81c92cdb95241648a7d75478f49ecdffbd5a2923c43f85",
+        "input": 917,
+        "output": 104,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 917,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:26+00:00",
+        "total_ms": 5756,
+        "estimated_usd": "0.00166625"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Jonah walks bareheaded behind the man he killed.",
+        "second_event": "Ada delivers Eli’s signed confession and the stolen watch to the town office.",
+        "verdict": "Plan 1’s funeral procession gives Jonah’s grief and guilt a more haunting consequence, while Eli’s confession leads convincingly to a tragic reckoning.",
+        "reservation": "Jonah’s decision to kill Eli comes so quickly after the confession that his choice could feel abrupt."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 14,
+      "case": 3,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 1,
+      "request_sha256": "a35a3ee8a318850e803ebab9bf031c3be0e02d6efd196a02c3cb74771f2b0668",
+      "terra_sha256": "2dd0f350cc416312fae3e7c0fbe17b5dd52f184d77e16bdb30386c39da6bd75b",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "1677616a-6b79-5ce6-ac9d-e7c62ed7b2eb"
+      ],
+      "started_utc": "2026-12-15T15:27:32.678246+00:00",
+      "finished": "2026-12-15T15:27:37.482612+00:00",
+      "state": "valid",
+      "counted_usd": "0.00158625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2dd0f350cc416312fae3e7c0fbe17b5dd52f184d77e16bdb30386c39da6bd75b",
+        "input": 865,
+        "output": 101,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 865,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:32+00:00",
+        "total_ms": 5013,
+        "estimated_usd": "0.00158625"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Tom crosses out “Successor” on his place card and writes his working days instead.",
+        "second_event": "Judith asks Leila for the first appointment in her newly acquired office.",
+        "verdict": "Plan 1 makes the competing claims on work and pay produce a sharper comedy, with each person bargaining toward a credible compromise.",
+        "reservation": "Leila’s offer to train Tom resolves the final practical difficulty rather neatly."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 15,
+      "case": 4,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "9847dc9373786f7c3570d8ea8b6be9eda851ee21d35ade670fe8c6ae4daaf561",
+      "terra_sha256": "a4db705108d69e867e2c99160821b390f2dfcff6182c23f18bf8e2e3f5403d24",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "c415f2f0-d7c0-5bd0-b95c-77dc7df4f3d3"
+      ],
+      "started_utc": "2026-12-15T15:27:37.739036+00:00",
+      "finished": "2026-12-15T15:27:42.421524+00:00",
+      "state": "valid",
+      "counted_usd": "0.0016125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a4db705108d69e867e2c99160821b390f2dfcff6182c23f18bf8e2e3f5403d24",
+        "input": 830,
+        "output": 115,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 830,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:37+00:00",
+        "total_ms": 4926,
+        "estimated_usd": "0.0016125"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "In Plan 1, Judith accepts the retirement clock and displays it with the date facing the room.",
+        "second_event": "In Plan 2, Judith corrects Martin’s delay by naming Monday as the date for Priya’s larger desk.",
+        "verdict": "Plan 2 has sharper dry comedy, and Judith’s habit of correcting people both frustrates Ben and helps Priya secure her promised desk.",
+        "reservation": "Judith’s decision to stay remains unexplained beyond her renewed season ticket."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 16,
+      "case": 1,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 1,
+      "request_sha256": "a99cf2821d28eb8a4b0b4d3b52f1585405f8f442ab5794bed577d3a809a4144e",
+      "terra_sha256": "9beb9ffb4d60b4461241a16447ddd3d29654a7c56767c706a0e5b7154dd11eb9",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "6dc7931d-2f67-5e72-8857-20bbc8a11ad9"
+      ],
+      "started_utc": "2026-12-15T15:27:42.664735+00:00",
+      "finished": "2026-12-15T15:27:47.034692+00:00",
+      "state": "valid",
+      "counted_usd": "0.001675",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "9beb9ffb4d60b4461241a16447ddd3d29654a7c56767c706a0e5b7154dd11eb9",
+        "input": 908,
+        "output": 108,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 908,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:42+00:00",
+        "total_ms": 4577,
+        "estimated_usd": "0.001675"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Eli offers Rusk the missing payroll in exchange for Ada’s freedom.",
+        "second_event": "Rusk gives his word to spare Eli in exchange for the payroll, then intends to kill him.",
+        "verdict": "Plan 1 makes Eli’s bargain a convincing act of protection, while Rusk’s adherence to its narrow terms makes the reversal sharper.",
+        "reservation": "Ada’s decision to follow Eli rather than fetch the sheriff still needs a more convincing motive."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 17,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "97bd89f287e2abd3ae483feab99c1259a4d8ac3ee5cf9d2b814de67ef3ae96be",
+      "terra_sha256": "2946838181ff3d5eda057d9fca72bc12912c4a542c5d6f5ab31e41b6e1884f59",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "796b441f-4da5-52c4-815e-6b594b23da7b"
+      ],
+      "started_utc": "2026-12-15T15:27:47.285787+00:00",
+      "finished": "2026-12-15T15:27:52.549562+00:00",
+      "state": "valid",
+      "counted_usd": "0.00171375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2946838181ff3d5eda057d9fca72bc12912c4a542c5d6f5ab31e41b6e1884f59",
+        "input": 587,
+        "output": 196,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 587,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:46+00:00",
+        "total_ms": 5484,
+        "estimated_usd": "0.00171375"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces at her retirement lunch that she is staying.",
+        "decision": "She decides not to retire and has renewed her season ticket.",
+        "alternative": "She could retire as her colleagues expected.",
+        "personal_stake": "Staying lets Judith remain at the firm and continue working alongside her colleagues.",
+        "cost_of_alternative": "Retiring would mean leaving that workplace and those daily relationships.",
+        "later_change": "In Scene 4, Judith waits while Ben finishes his payroll correction.",
+        "consequence_for_other": "Ben gets the chance to finish a difficult correction himself.",
+        "counterfactual": "If Judith retired, Ben would not have her waiting beside him while he finished the correction.",
+        "gap": "The plan does not explain why Judith changes her retirement plans."
+      },
+      "decoded": null
+    },
+    {
+      "n": 18,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "3baae73ee0c896f4209a51adfb1035078e3337173ed55132526cd253671415c8",
+      "terra_sha256": "372a7ed42a8ac47ac6a1108252a5c4b214849df1c085205d744d440da0ecc902",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "db04bcd0-98b2-521a-aa61-951b0c938179"
+      ],
+      "started_utc": "2026-12-15T15:27:52.878999+00:00",
+      "finished": "2026-12-15T15:27:58.572723+00:00",
+      "state": "valid",
+      "counted_usd": "0.00193125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "372a7ed42a8ac47ac6a1108252a5c4b214849df1c085205d744d440da0ecc902",
+        "input": 629,
+        "output": 229,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 629,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:52+00:00",
+        "total_ms": 5925,
+        "estimated_usd": "0.00193125"
+      },
+      "response": {
+        "person": "Ada Bell",
+        "scene": "In Scene 2, Ada follows Eli to the grave instead of fetching the sheriff.",
+        "decision": "She chooses to stay near Eli rather than seek help.",
+        "alternative": "She could go for the sheriff as Eli asks.",
+        "personal_stake": "Ada fears that help will arrive too late to save Eli.",
+        "cost_of_alternative": "Fetching the sheriff would mean leaving Eli to face Rusk alone in the meantime.",
+        "later_change": "In Scene 5, Ada intervenes and then joins Eli in returning the payroll and giving an account.",
+        "consequence_for_other": "Eli survives Rusk’s attempt to kill him.",
+        "counterfactual": "If Ada fetched the sheriff instead, she would not be present to intervene, though the plan does not establish whether help would arrive in time.",
+        "gap": "The plan does not explain why Ada follows the men after Rusk orders her to stay, or how her intervention changes the outcome."
+      },
+      "decoded": null
+    },
+    {
+      "n": 19,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "75de3cbf063757e50d226d9660d5798a7e933deb6f109e9b78e5907ed3b8986f",
+      "terra_sha256": "f284ad8ef8739289e2e8c78cb9a43de622d9788e57d596d73e6a6635a0116e2c",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "a79f2258-f43d-50ac-91bd-07145c0ef07a"
+      ],
+      "started_utc": "2026-12-15T15:27:58.802749+00:00",
+      "finished": "2026-12-15T15:28:05.361630+00:00",
+      "state": "valid",
+      "counted_usd": "0.0019725",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f284ad8ef8739289e2e8c78cb9a43de622d9788e57d596d73e6a6635a0116e2c",
+        "input": 638,
+        "output": 235,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 638,
+        "status": "completed",
+        "created_at": "2026-12-15T15:27:58+00:00",
+        "total_ms": 6755,
+        "estimated_usd": "0.0019725"
+      },
+      "response": {
+        "person": "Jonah Pike",
+        "scene": "At the grave in Scene 4, Jonah hears Eli admit to the robbery.",
+        "decision": "Jonah kills Eli after hearing his confession.",
+        "alternative": "He could let Eli live after hearing the truth.",
+        "personal_stake": "Eli’s testimony sent Jonah’s brother to the gallows and led Jonah to break his promise to walk behind him.",
+        "cost_of_alternative": "Letting Eli live would mean leaving his brother’s death unanswered, though the plan does not establish what else Jonah fears losing.",
+        "later_change": "On the way back to town, Jonah walks openly behind Eli’s wagon.",
+        "consequence_for_other": "Eli dies after confessing at his wife’s grave.",
+        "counterfactual": "If Jonah spared Eli, Ada would not return with Eli’s body and Jonah would not follow his funeral wagon.",
+        "gap": "The plan does not establish why Jonah kills Eli after receiving the confession he demanded, or why he then walks behind him."
+      },
+      "decoded": null
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "cc754d19fc6302dc030d9fc00cab88f4a33faaacde7694a7180b4810c930f703",
+      "terra_sha256": "a9e71bf5f2b06922c3a7ef8468be1f5f7f8565756df7c3a04c725e36b2d50776",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "d1eaccd0-53ee-5b1e-8d04-c9623e0f6670"
+      ],
+      "started_utc": "2026-12-15T15:28:05.568926+00:00",
+      "finished": "2026-12-15T15:28:11.788613+00:00",
+      "state": "valid",
+      "counted_usd": "0.0018575",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a9e71bf5f2b06922c3a7ef8468be1f5f7f8565756df7c3a04c725e36b2d50776",
+        "input": 586,
+        "output": 225,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 586,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:05+00:00",
+        "total_ms": 6409,
+        "estimated_usd": "0.0018575"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces just before the speeches that she has decided to stay at the firm.",
+        "decision": "She stays rather than retire, turning her farewell lunch into an awkward celebration of continued employment.",
+        "alternative": "She could retire as her colleagues expected.",
+        "personal_stake": "Staying lets Judith continue work she has done for thirty-two years.",
+        "cost_of_alternative": "Retiring would mean giving up that work and her place at the firm.",
+        "later_change": "In Scene 4, Judith hands Ben a correction and leaves him to complete it.",
+        "consequence_for_other": "Ben folds away the part of his speech about making room for younger staff.",
+        "counterfactual": "If Judith retired, the lunch could proceed as a farewell and Ben could deliver his original speech.",
+        "gap": "The plan does not explain why Judith decides to stay or establish what retirement would mean to her personally."
+      },
+      "decoded": null
+    },
+    {
+      "n": 21,
+      "case": 2,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "b188df751b07cb2b6f4936854bf223d0b253ccd00edad5d9e62ce97ddf44113e",
+      "terra_sha256": "4217ef307adc1ddd6a121c6c8868994680ff5aa27646cbaef7d59c792c8ac3f6",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "28ad579e-d325-59a3-bd23-2cf1c2abbaae"
+      ],
+      "started_utc": "2026-12-15T15:28:11.992153+00:00",
+      "finished": "2026-12-15T15:28:17.739093+00:00",
+      "state": "valid",
+      "counted_usd": "0.0019225",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "4217ef307adc1ddd6a121c6c8868994680ff5aa27646cbaef7d59c792c8ac3f6",
+        "input": 634,
+        "output": 226,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 634,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:11+00:00",
+        "total_ms": 5936,
+        "estimated_usd": "0.0019225"
+      },
+      "response": {
+        "person": "Jonah Pike",
+        "scene": "At the grave in Scene 4, Jonah lets Eli live after Ada insists on taking the confession and watch to town.",
+        "decision": "Jonah chooses to let Eli accompany Ada to the town office.",
+        "alternative": "He could kill Eli at the grave instead.",
+        "personal_stake": "Eli’s false testimony helped send Jonah’s brother to the gallows.",
+        "cost_of_alternative": "Killing Eli would leave Jonah without Eli’s cooperation in bringing the confession to the office.",
+        "later_change": "At the office, Jonah gains grounds to challenge his brother’s conviction.",
+        "consequence_for_other": "Eli survives and stands beside Ada as the clerk enters his confession.",
+        "counterfactual": "If Jonah killed Eli, Eli could not accompany Ada to the office or stand by his confession there.",
+        "gap": "The plan does not establish why Jonah’s desire to challenge the conviction outweighs his desire to kill Eli."
+      },
+      "decoded": null
+    },
+    {
+      "n": 22,
+      "case": 1,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "2c22db6fd902108b5c835770d52e18e4293c001586c845d0ac11e64e3362688a",
+      "terra_sha256": "b492bf202b16979fe0984de218db3ed50bfb6ad58945f7d51c47d7aa201a11ca",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "b758eab5-0576-5c8a-93e9-102393b43090"
+      ],
+      "started_utc": "2026-12-15T15:28:17.981537+00:00",
+      "finished": "2026-12-15T15:28:24.678496+00:00",
+      "state": "valid",
+      "counted_usd": "0.0019725",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b492bf202b16979fe0984de218db3ed50bfb6ad58945f7d51c47d7aa201a11ca",
+        "input": 634,
+        "output": 236,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 634,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:17+00:00",
+        "total_ms": 6910,
+        "estimated_usd": "0.0019725"
+      },
+      "response": {
+        "person": "Ada Bell",
+        "scene": "In Scene 4, Ada follows Eli and Rusk after they leave the grave.",
+        "decision": "She chooses to follow them despite Rusk’s order to stay behind.",
+        "alternative": "She could remain at the grave as Rusk told her.",
+        "personal_stake": "Following gives Ada a chance to help Eli, though the plan does not establish why she feels responsible for him.",
+        "cost_of_alternative": "Staying behind would leave her unable to intervene when Rusk turns on Eli.",
+        "later_change": "In Scene 5, Ada intervenes and then heads to town with Eli to give an account.",
+        "consequence_for_other": "Eli survives Rusk’s attempt on his life.",
+        "counterfactual": "Had Ada stayed behind, Eli would face Rusk without her intervention, though the plan does not establish the certain outcome.",
+        "gap": "The plan does not explain Ada’s motive for following either time or how her intervention leads to Rusk’s death."
+      },
+      "decoded": null
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "O",
+      "repeat": 2,
+      "request_sha256": "13333feca864ad77144c6c339279e4cc9248fd1a94dd8ab2a2d9b48e59c53f3f",
+      "terra_sha256": "1dff1640c287bf2f9c30bce7089abd2b1d3f9cb4811d17ef4e219ce0c753f56a",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "5029c0dc-381b-530f-8477-fbe334e0749b"
+      ],
+      "started_utc": "2026-12-15T15:28:24.937754+00:00",
+      "finished": "2026-12-15T15:28:31.908398+00:00",
+      "state": "valid",
+      "counted_usd": "0.00177125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1dff1640c287bf2f9c30bce7089abd2b1d3f9cb4811d17ef4e219ce0c753f56a",
+        "input": 597,
+        "output": 205,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 597,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:24+00:00",
+        "total_ms": 7191,
+        "estimated_usd": "0.00177125"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In scene 1, Judith announces at her retirement lunch that she has decided to stay.",
+        "decision": "She chooses to keep working at the firm rather than retire.",
+        "alternative": "She could retire as planned and join the charity.",
+        "personal_stake": "Staying lets Judith retain her bookkeeping work rather than do unpaid filing for the charity.",
+        "cost_of_alternative": "Retiring would mean giving up her established role for work the charity would not pay her to do.",
+        "later_change": "In scene 3, Judith gives Leila the office and responsibility for allocating work while keeping the bookkeeping.",
+        "consequence_for_other": "Leila receives the office and work-allocation responsibility alongside her promised pay increase.",
+        "counterfactual": "If Judith retired, the firm would not need to accommodate her alongside Leila and Tom.",
+        "gap": "The plan does not establish whether the charity’s unpaid offer is Judith’s reason for staying or why Martin accepts the extra expense."
+      },
+      "decoded": null
+    },
+    {
+      "n": 24,
+      "case": 3,
+      "kind": "diagnosis",
+      "order": "C",
+      "repeat": 2,
+      "request_sha256": "4cc64db121d51847a75e7457f27e4ea5c62c131a58458df436daaac1ec7efe90",
+      "terra_sha256": "25d4cfc0cf222446287dbca23122c74d35dfddba6a5a02ef81623d618c280e7c",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "9ac4d31f-8fca-5684-b3b4-2018fb160394"
+      ],
+      "started_utc": "2026-12-15T15:28:32.207898+00:00",
+      "finished": "2026-12-15T15:28:39.174108+00:00",
+      "state": "valid",
+      "counted_usd": "0.00199875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "25d4cfc0cf222446287dbca23122c74d35dfddba6a5a02ef81623d618c280e7c",
+        "input": 611,
+        "output": 247,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 611,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:31+00:00",
+        "total_ms": 7171,
+        "estimated_usd": "0.00199875"
+      },
+      "response": {
+        "person": "Judith Vale",
+        "scene": "In Scene 1, Judith announces just before the speeches that she has decided to stay.",
+        "decision": "She reverses her planned retirement, putting the firm’s succession arrangements in doubt.",
+        "alternative": "She could retire and join the charity as planned.",
+        "personal_stake": "The charity has offered her unpaid filing, making retirement look less rewarding than she expected.",
+        "cost_of_alternative": "Retiring would mean leaving her established role for work the charity expects her to do for nothing.",
+        "later_change": "In Scene 4, Judith agrees to work three days rather than keep all her days.",
+        "consequence_for_other": "Tom receives two working days but must rely on Leila to teach him the books.",
+        "counterfactual": "If Judith retired, Tom’s succession would not be blocked by her staying, though the plan does not establish exactly how his work would be arranged.",
+        "gap": "The plan does not say whether the charity’s offer caused Judith to change her mind or why she accepts the three-day compromise."
+      },
+      "decoded": null
+    },
+    {
+      "n": 25,
+      "case": 2,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "92e58035332382271185bd5512e2b61b8f45f92362d6fc268b99dc9874e83eb8",
+      "terra_sha256": "e7ec38da345739b04d81c92cdb95241648a7d75478f49ecdffbd5a2923c43f85",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "17d73218-c956-56a0-bf78-239b864806d7"
+      ],
+      "started_utc": "2026-12-15T15:28:39.463309+00:00",
+      "finished": "2026-12-15T15:28:43.230732+00:00",
+      "state": "valid",
+      "counted_usd": "0.00163125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e7ec38da345739b04d81c92cdb95241648a7d75478f49ecdffbd5a2923c43f85",
+        "input": 917,
+        "output": 97,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 917,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:39+00:00",
+        "total_ms": 3985,
+        "estimated_usd": "0.00163125"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Jonah walks behind Eli’s funeral wagon after killing him.",
+        "second_event": "Ada delivers Eli’s signed confession and the stolen watch to the town office.",
+        "verdict": "Plan 1 gives Jonah’s broken promise a poignant consequence, making his final choice more distinctive and emotionally resonant.",
+        "reservation": "Eli’s decision to confess at the grave, despite the danger, could be more convincing."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 26,
+      "case": 3,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "a35a3ee8a318850e803ebab9bf031c3be0e02d6efd196a02c3cb74771f2b0668",
+      "terra_sha256": "2dd0f350cc416312fae3e7c0fbe17b5dd52f184d77e16bdb30386c39da6bd75b",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "1677616a-6b79-5ce6-ac9d-e7c62ed7b2eb"
+      ],
+      "started_utc": "2026-12-15T15:28:43.491776+00:00",
+      "finished": "2026-12-15T15:28:47.491343+00:00",
+      "state": "valid",
+      "counted_usd": "0.00157625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2dd0f350cc416312fae3e7c0fbe17b5dd52f184d77e16bdb30386c39da6bd75b",
+        "input": 865,
+        "output": 99,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 865,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:43+00:00",
+        "total_ms": 4210,
+        "estimated_usd": "0.00157625"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Tom crosses out “Successor” on his place card and writes his working days instead.",
+        "second_event": "Judith asks for the first appointment in Leila’s new office so she can discuss the staff.",
+        "verdict": "Plan 1 makes the competing claims on jobs and pay produce sharper comedy and a more satisfying negotiated outcome.",
+        "reservation": "Judith’s decision to reduce her days arrives rather abruptly."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 27,
+      "case": 1,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "a99cf2821d28eb8a4b0b4d3b52f1585405f8f442ab5794bed577d3a809a4144e",
+      "terra_sha256": "9beb9ffb4d60b4461241a16447ddd3d29654a7c56767c706a0e5b7154dd11eb9",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "6dc7931d-2f67-5e72-8857-20bbc8a11ad9"
+      ],
+      "started_utc": "2026-12-15T15:28:47.716563+00:00",
+      "finished": "2026-12-15T15:28:51.133552+00:00",
+      "state": "valid",
+      "counted_usd": "0.001625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "9beb9ffb4d60b4461241a16447ddd3d29654a7c56767c706a0e5b7154dd11eb9",
+        "input": 908,
+        "output": 98,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 908,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:47+00:00",
+        "total_ms": 3612,
+        "estimated_usd": "0.001625"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Eli offers Rusk the hidden payroll in exchange for Ada’s freedom.",
+        "second_event": "Rusk takes the payroll and challenges Eli’s reputation for honesty.",
+        "verdict": "Plan 1 gives Eli a convincing reason to bargain and makes Rusk’s deadly intent consistent with the terms he accepted.",
+        "reservation": "Ada’s decision to follow Eli rather than fetch the sheriff still leaves the town without help."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 28,
+      "case": 2,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "008d03da14fe604d233aaeddf1fe7ddafa9e1b80ef87ab3bdaf98dce7599975a",
+      "terra_sha256": "bd00e16c714f8b27238afc5a7da074c5a952007c12b67d19291f44ec0d03a328",
+      "input_versions": [
+        "9660963f-32fd-5e87-9ca5-f414f2b0a8fd",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "f7588333-9621-5325-baee-b8850de8e4c8"
+      ],
+      "started_utc": "2026-12-15T15:28:51.363623+00:00",
+      "finished": "2026-12-15T15:28:55.736621+00:00",
+      "state": "valid",
+      "counted_usd": "0.00171125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "bd00e16c714f8b27238afc5a7da074c5a952007c12b67d19291f44ec0d03a328",
+        "input": 917,
+        "output": 113,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 917,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:51+00:00",
+        "total_ms": 4562,
+        "estimated_usd": "0.00171125"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "In Plan 1, Ada takes Eli’s signed confession and the stolen watch to the town office.",
+        "second_event": "In Plan 2, Jonah walks behind Eli’s funeral wagon after failing to walk behind his brother’s.",
+        "verdict": "Plan 2 gives Jonah’s choice a more personal and consequential force, tying his grief and guilt to the funeral he has arranged.",
+        "reservation": "Eli’s decision to postpone his answer until they reach the grave risks feeling contrived."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "cd101cb06a09c06a061c898449108472086a70d78b3572022c0696311d55bde6",
+      "terra_sha256": "7e384a5288a88b44e495af02f395e7842d905252f010d641bee20e39b387bc16",
+      "input_versions": [
+        "9d96832b-9950-5571-a693-7bc4a5756e2d",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "3578ef0c-2627-570c-b327-981abae18d36"
+      ],
+      "started_utc": "2026-12-15T15:28:55.935929+00:00",
+      "finished": "2026-12-15T15:29:00.401235+00:00",
+      "state": "valid",
+      "counted_usd": "0.001675",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7e384a5288a88b44e495af02f395e7842d905252f010d641bee20e39b387bc16",
+        "input": 908,
+        "output": 108,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 908,
+        "status": "completed",
+        "created_at": "2026-12-15T15:28:55+00:00",
+        "total_ms": 4649,
+        "estimated_usd": "0.001675"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "In Plan 1, Eli bargains for his life on the strength of Rusk’s word.",
+        "second_event": "In Plan 2, Eli offers Rusk the payroll in exchange for Ada’s freedom.",
+        "verdict": "Plan 2 gives Eli a more convincing reason to risk himself and makes Rusk’s refusal to spare him consistent with their bargain.",
+        "reservation": "Ada’s decision to follow rather than fetch the sheriff still leaves the town without help."
+      },
+      "decoded": "O"
+    },
+    {
+      "n": 30,
+      "case": 3,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "d847143b8d1a778a0e4f85b77b166dbd4c577c3ce449765102fe677c278f7f07",
+      "terra_sha256": "07087db19e4e30450fde983b3744541e2e0fc37b479125898789458be258614a",
+      "input_versions": [
+        "ff194f7a-f41c-5e6e-adf5-c09852efd4c1",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "9fd19f8d-7181-5085-8b81-98ebcf58337d"
+      ],
+      "started_utc": "2026-12-15T15:29:00.639318+00:00",
+      "finished": "2026-12-15T15:29:06.561538+00:00",
+      "state": "valid",
+      "counted_usd": "0.00162125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "07087db19e4e30450fde983b3744541e2e0fc37b479125898789458be258614a",
+        "input": 865,
+        "output": 108,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 865,
+        "status": "completed",
+        "created_at": "2026-12-15T15:29:00+00:00",
+        "total_ms": 6120,
+        "estimated_usd": "0.00162125"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "Judith offers Leila the office while keeping the bookkeeping and account reviews.",
+        "second_event": "Tom crosses out “Successor” on his place card and writes “Tuesdays and Thursdays.”",
+        "verdict": "Plan 2 turns the firm’s budget and competing promises into a sharper comedy of negotiation, with each character pressing for a workable place.",
+        "reservation": "Judith’s offer to reduce her days arrives rather abruptly after her decision to stay."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 31,
+      "case": 4,
+      "kind": "comparison",
+      "order": "OC",
+      "repeat": 2,
+      "request_sha256": "9847dc9373786f7c3570d8ea8b6be9eda851ee21d35ade670fe8c6ae4daaf561",
+      "terra_sha256": "a4db705108d69e867e2c99160821b390f2dfcff6182c23f18bf8e2e3f5403d24",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "c415f2f0-d7c0-5bd0-b95c-77dc7df4f3d3"
+      ],
+      "started_utc": "2026-12-15T15:29:06.814236+00:00",
+      "finished": "2026-12-15T15:29:11.561876+00:00",
+      "state": "valid",
+      "counted_usd": "0.0016225",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a4db705108d69e867e2c99160821b390f2dfcff6182c23f18bf8e2e3f5403d24",
+        "input": 830,
+        "output": 117,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 830,
+        "status": "completed",
+        "created_at": "2026-12-15T15:29:06+00:00",
+        "total_ms": 4977,
+        "estimated_usd": "0.0016225"
+      },
+      "response": {
+        "pick": "2",
+        "first_event": "In Plan 1, Judith accepts the retirement clock and displays it with the date facing the room.",
+        "second_event": "In Plan 2, Judith corrects Priya’s account of the desk promise and supplies the date Martin must honour it.",
+        "verdict": "Plan 2 makes Judith’s habitual corrections both a source of dry comedy and a convincing way for her to help Priya.",
+        "reservation": "Judith’s quick agreement to let Ben finish his work leaves their longstanding tension rather neatly resolved."
+      },
+      "decoded": "C"
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "kind": "comparison",
+      "order": "CO",
+      "repeat": 2,
+      "request_sha256": "3d335aa9d09d4e3caba463f8a18f427dc914747a866f13d85730e99ca20dbef6",
+      "terra_sha256": "b787b71129aaa6ee8f611a19ebfb7d16c2f1dda1591afeb149ef8e5416be157b",
+      "input_versions": [
+        "89e22f15-c0e5-5afc-bebb-e02a116a67e8",
+        "c02ab0f8-c4e1-5701-804f-b1681a1a8c51",
+        "64f0f14d-c126-5c8b-8c56-b04f49ffc10e"
+      ],
+      "started_utc": "2026-12-15T15:29:11.829433+00:00",
+      "finished": "2026-12-15T15:29:16.529159+00:00",
+      "state": "valid",
+      "counted_usd": "0.0015675",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b787b71129aaa6ee8f611a19ebfb7d16c2f1dda1591afeb149ef8e5416be157b",
+        "input": 830,
+        "output": 106,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 830,
+        "status": "completed",
+        "created_at": "2026-12-15T15:29:11+00:00",
+        "total_ms": 4886,
+        "estimated_usd": "0.0015675"
+      },
+      "response": {
+        "pick": "1",
+        "first_event": "Judith supplies Monday as the date Martin must give Priya the larger desk.",
+        "second_event": "Judith displays the retirement clock with its retirement date facing the room.",
+        "verdict": "Plan 1 turns Judith’s refusal to leave into sharper comedy, as her habitual corrections secure small gains for colleagues while preserving her authority.",
+        "reservation": "Judith’s agreement to let Ben finish his correction comes rather easily for someone so accustomed to interrupting."
+      },
+      "decoded": "C"
+    }
+  ]
+}

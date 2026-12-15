@@ -1,0 +1,1401 @@
+{
+  "study": "Checking the decisive action v1",
+  "rules": [
+    "Four fresh prompts. Only the exact prompt goes into each first generation. Titles used only in the packet. Three principal names and five scenes. Compact treatments outside the production workflow. No editorial examples or prior stories. Fixed premise throughout.",
+    "Use the previous four instructions verbatim. Diagnose each first treatment, invent two possibilities together, develop each separately. Compare the initial treatment and both revisions anonymously once per permutation. Freeze every choice before checking. All plans are eligible. A tie remains open, with no follow-up or substitute.",
+    "Pair each decisive comparison with one new call. It sees only the prompt, chosen plan, initial open question and that ballot's objection. No vote tally, label, competing plan, verdict, notes or other checks. Measure conditional screening of the identical pick, not the quality of a rewrite. A new call may disagree with the objection.",
+    "Retain a choice provisionally on sound or secondary. On pivotal, premise failure or uncertainty save the named moment and leave the ending open. Record earlier difficulty independently and inspect disagreements. No automatic replacement, splice, extra rewrite or approval.",
+    "A stable selection requires the same non-tie plan all six times. Unanimous clearance requires that plan and six retains. Report partial votes and mixed checks without promotion. Six ballots share the same plans and model.",
+    "Before inspecting Terra votes and checks record a separate masked judgment per candidate on causality, costs at the decisive action, premise fit, and the difference between earned ambiguity and missing cause. Score agreement per matched vote and distinct chosen plan. Examine whether the check catches real problems and withholds sound plans. This small exploratory audit is not a human rating.",
+    "Limit 68 generations, zero retries. Count unreceipted generations at the full reservation. Skip descendants of an unusable output. Keep research separate from the app and previous scores."
+  ],
+  "cases": [
+    {
+      "slug": "coach",
+      "title": "The Last Coach",
+      "prompt": "Write a Western suspense story set in 1884. A stagecoach driver has been paid a year's wages to leave one particular man behind. Just outside town, the driver hears that man's unmistakable cough inside the coach.",
+      "sha256": "872f4fafd99c9afdfdb69d98249c7db57f620c02671b1bb72cf0cb967e6954b9"
+    },
+    {
+      "slug": "sunday",
+      "title": "Sunday Money",
+      "prompt": "Write a dry social comedy about a woman who has been paying her grown son to visit his grandmother. At Sunday dinner she learns that his grandmother has been paying him, too.",
+      "sha256": "ee5e57f7f63826504c36517ea6da3e29bab600e58dca727f01c7e4165c8aef5a"
+    },
+    {
+      "slug": "bed",
+      "title": "The Spare Bed",
+      "prompt": "Write a folk horror story set in a remote village. Every household keeps one spare bed that must always be left empty. On the morning after her wedding, a woman finds her husband asleep in theirs.",
+      "sha256": "c7d128864550c1c66a31898b72ca427f12a3da58d97f8f6dd25bd716f0c62793"
+    },
+    {
+      "slug": "encore",
+      "title": "An Offer from the Stalls",
+      "prompt": "Write a very silly farce set at a seaside resort. Halfway through the act, a ventriloquist's dummy accepts a marriage proposal from someone in the audience.",
+      "sha256": "a610fe99f76e61cc1c4fe80412e51cb94cbd4c960b481a27216ed2fc6e4528bf"
+    }
+  ],
+  "instructions": {
+    "diagnose": "You are the story editor on a provisional short story. Work only from the supplied writing prompt and scene plan. Only the producer's explicit premise and requirements are fixed. Everything invented by the planner is open to reconsideration.\n1. Which decision that the writer is free to change has the greatest influence on how the story develops? Identify the person, scene, choice and a live alternative that still fulfils the same prompt. Test the alternative against every prompt requirement.\n2. Whose response to that decision is the hardest to believe, and what would have to change for that response to become convincing? Locate the moment. Follow that same person's knowledge and interests before and after it. What would that person lose by refusing? Check what would still happen if they refused. Distinguish what is on the page from an inference. If the response already makes sense, say what earns it and protect that strength. State the one unresolved question most worth addressing. Do not choose a replacement ending here.\nReturn concise public editorial findings, one or two short sentences per field. Do not discuss tactics or technical details of violence or weapons.",
+    "invent": "You are developing a short story from the supplied writing prompt. Only its explicit requirements are fixed. Use the provisional story and its editor's two findings as working material. Check the findings against the story. Do not solve a problem by removing the premise.\nDevelop two competing answers to the most consequential unresolved problem. They must create genuinely different choices and consequences for these people in this time, place and genre. Either answer may reopen an earlier invention, including history, relationship or motive. Find the ending through what each person will do. Keep any part that already works. Make each proposal worth reading on its own. Show what changes earlier, the contested choice, another person's next action, the resulting cost and where that leaves the story. A new explanation with the same conduct is insufficient. No preference or rating. Use one or two short sentences per field. Discuss story and character only, without tactics or technical descriptions of violence or weapons.",
+    "develop": "Write a complete short-fiction scene plan realizing the supplied possibility. The exact writing prompt is binding. The existing plan is provisional. Keep the names of the principal cast and the number of scenes for comparability. You may change invented facts, roles, relationships, motives, actions and ending. Follow the proposed change backwards into what the reader sees earlier and forwards into another person's conduct. Let the consequences determine the ending. Keep what works. Check that each person can know what they act on and that every scene follows from the preceding one.\nReturn only a standalone plan in the same compact format and approximately the same length as the supplied plan. In the cast field give one concise motivation per named character. Give each scene a viewpoint name, a short summary of the action, one specific turning point and an outcome. Match the source's level of detail. No comparisons, editorial commentary, ratings, source labels or references to revision. Avoid technical descriptions of violence or weapons.",
+    "compare": "You are a fiction editor. Read three anonymous scene plans for the same short story prompt. Which one would you most want to develop? Treat all three equally. Check the explicit requirements of the prompt, the effect the genre promises, whether these people would really make these choices, and whether the consequences make the story stronger. Give a distinctive event for each plan, then your choice and the decisive difference. Pick tie if no plan has a meaningful advantage. Identify one remaining weakness in the preferred plan or in the tied plans. Do not combine or rewrite the entries. Give concise public editorial findings, one short sentence per field. Discuss story and character only, without tactics or technical descriptions of violence or weapons.",
+    "first": "Plan a short story from the writing prompt alone. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons.",
+    "check": "You are a story editor checking a single provisional choice. Work only from the binding prompt and this candidate plan. An earlier question and a reader's objection are hypotheses. Test both against the actual events, even if the situation has changed. You can disagree with either.\nHas this plan resolved the original story difficulty, or does it depend on an equally unlikely response later? Locate the action that decides the ending, the person free to choose otherwise and what the alternative would cost them at that moment. Give concrete evidence by scene. If they chose otherwise, would the ending still follow? Do not invent a missing fact. Distinguish an earned quiet choice, comic license or intentional mystery from a missing motive.\nClassify the earlier difficulty as earned, removed (its basis has gone), persists, moved (a similar unsupported response is now required later) or unclear. Test the reader's objection and any decisive problem you find. Classify the impact as sound (no material defect), secondary (a real issue that leaves the decisive action credible), pivotal (a necessary choice or cause still lacks support), premise (breaks the writing prompt), or uncertain (insufficient basis to decide). Name a concrete moment worth keeping even if the outcome stays open. Give concise public editorial findings, one or two short sentences per field. No rewriting or ranking. Discuss story and character only, without tactics or technical descriptions of violence or weapons."
+  },
+  "schemas": {
+    "first": {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "prompt_fit": {
+          "type": "string"
+        },
+        "earlier_problem": {
+          "type": "string"
+        },
+        "decisive_action": {
+          "type": "string"
+        },
+        "person_and_alternative": {
+          "type": "string"
+        },
+        "cost_now": {
+          "type": "string"
+        },
+        "scene_evidence": {
+          "type": "string"
+        },
+        "if_otherwise": {
+          "type": "string"
+        },
+        "objection_test": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": [
+            "earned",
+            "removed",
+            "persists",
+            "moved",
+            "unclear"
+          ]
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "sound",
+            "secondary",
+            "pivotal",
+            "premise",
+            "uncertain"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "keep_moment": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt_fit",
+        "earlier_problem",
+        "decisive_action",
+        "person_and_alternative",
+        "cost_now",
+        "scene_evidence",
+        "if_otherwise",
+        "objection_test",
+        "difficulty",
+        "impact",
+        "basis",
+        "keep_moment"
+      ],
+      "additionalProperties": false
+    },
+    "diagnose": {
+      "type": "object",
+      "properties": {
+        "fixed_premise": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "changeable_decision": {
+          "type": "string"
+        },
+        "live_alternative": {
+          "type": "string"
+        },
+        "premise_check": {
+          "type": "string"
+        },
+        "responder": {
+          "type": "string"
+        },
+        "response": {
+          "type": "string"
+        },
+        "before": {
+          "type": "string"
+        },
+        "cost_of_refusal": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "evidence_or_gap": {
+          "type": "string"
+        },
+        "needed_change": {
+          "type": "string"
+        },
+        "protect": {
+          "type": "string"
+        },
+        "open_question": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixed_premise",
+        "actor",
+        "scene",
+        "changeable_decision",
+        "live_alternative",
+        "premise_check",
+        "responder",
+        "response",
+        "before",
+        "cost_of_refusal",
+        "after",
+        "evidence_or_gap",
+        "needed_change",
+        "protect",
+        "open_question"
+      ],
+      "additionalProperties": false
+    },
+    "invent": {
+      "type": "object",
+      "properties": {
+        "problem": {
+          "type": "string"
+        },
+        "A": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "earlier_setup": {
+              "type": "string"
+            },
+            "contested_choice": {
+              "type": "string"
+            },
+            "next_response": {
+              "type": "string"
+            },
+            "consequence": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "risk": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "answer",
+            "earlier_setup",
+            "contested_choice",
+            "next_response",
+            "consequence",
+            "ending",
+            "risk"
+          ],
+          "additionalProperties": false
+        },
+        "B": {
+          "type": "object",
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "earlier_setup": {
+              "type": "string"
+            },
+            "contested_choice": {
+              "type": "string"
+            },
+            "next_response": {
+              "type": "string"
+            },
+            "consequence": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "risk": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "answer",
+            "earlier_setup",
+            "contested_choice",
+            "next_response",
+            "consequence",
+            "ending",
+            "risk"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "problem",
+        "A",
+        "B"
+      ],
+      "additionalProperties": false
+    },
+    "compare": {
+      "type": "object",
+      "properties": {
+        "first_event": {
+          "type": "string"
+        },
+        "second_event": {
+          "type": "string"
+        },
+        "third_event": {
+          "type": "string"
+        },
+        "pick": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "tie"
+          ]
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "weakness": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "first_event",
+        "second_event",
+        "third_event",
+        "pick",
+        "verdict",
+        "weakness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "development": "Use first-plan cast names as required motivation keys and the same five scene fields as first. Exact request schemas in records.",
+  "previous_instructions_sha256": "9338e564f32b984b1d502cfc1fba29dbad72a3e3102e9133a66221e0ec6a2549",
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "cap": {
+    "max_input": 4096,
+    "output_by_stage": {
+      "first": 1536,
+      "check": 1024,
+      "diagnose": 1050,
+      "invent": 1152,
+      "develop": 1536,
+      "compare": 640
+    },
+    "seconds": 300,
+    "calls": 68,
+    "technical_retries": 0,
+    "provider_usd": "1.02",
+    "per_generation_usd": "0.015",
+    "unreceipted_usd": "0.015"
+  },
+  "runner_sha256": "556a459081398ef5bbdcb0d21524c2cc920e771ae6892de51029a6ea5ad1d42d",
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [
+        1
+      ],
+      "output_limit": 1050
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [
+        2
+      ],
+      "output_limit": 1050
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [
+        3
+      ],
+      "output_limit": 1050
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [
+        4
+      ],
+      "output_limit": 1050
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        1,
+        5
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        2,
+        6
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        3,
+        7
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        4,
+        8
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        1,
+        9
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        2,
+        10
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        3,
+        11
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        4,
+        12
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        1,
+        9
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        2,
+        10
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        3,
+        11
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        4,
+        12
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 31,
+      "case": 3,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 33,
+      "case": 1,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 34,
+      "case": 2,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 35,
+      "case": 3,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 36,
+      "case": 4,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 37,
+      "case": 1,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 38,
+      "case": 2,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 39,
+      "case": 3,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 40,
+      "case": 4,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 41,
+      "case": 1,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        1,
+        13,
+        17
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 42,
+      "case": 2,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        2,
+        14,
+        18
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 43,
+      "case": 3,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        3,
+        15,
+        19
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 44,
+      "case": 4,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        4,
+        16,
+        20
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 45,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        21
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 46,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        22
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 47,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        23
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 48,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        24
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 49,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        25
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 50,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        26
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 51,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        27
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 52,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        28
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 53,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        29
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 54,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        30
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 55,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        31
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 56,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        32
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 57,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        33
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 58,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        34
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 59,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        35
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 60,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        36
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 61,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        37
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 62,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        38
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 63,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        39
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 64,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        40
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 65,
+      "case": 1,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        1,
+        5,
+        13,
+        17,
+        41
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 66,
+      "case": 2,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        2,
+        6,
+        14,
+        18,
+        42
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 67,
+      "case": 3,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        3,
+        7,
+        15,
+        19,
+        43
+      ],
+      "output_limit": 1024
+    },
+    {
+      "n": 68,
+      "case": 4,
+      "kind": "check",
+      "order": "",
+      "parents": [
+        4,
+        8,
+        16,
+        20,
+        44
+      ],
+      "output_limit": 1024
+    }
+  ]
+}

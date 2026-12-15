@@ -22,7 +22,19 @@
 
 **Second selector checked · 15 December.** [Terra on the same 30 inputs](terra-scene-order-2026-12-15/README.md) kept the original in 24/24 readings and all four repeats. It followed Ada in the six ordinary Rusk selections. Asked directly about Rusk, it connected Eli’s usefulness to the payroll and identified the surviving grievance. In Jonah’s repeat it described a public consequence as required, even though the producer left the ending open. Check which choices the writer may reconsider.
 
-**Still pending under step 3.** A useful next control would pair a strong original with a case where a revision earns its place. Present equally developed versions without identifying the incumbent. Compare the approach blind on fresh premises before considering production changes. Later, use *Slow Lane* and *Two Beginners* to test whether dialogue develops beyond a shared pastime. Use *Night Crossing* to check whether personal stakes affect behavior.
+**Masked alternatives checked · 15 December.** In [four matched pairs](terra-blind-decisions-2026-12-15/reading.md), Terra retained the Rusk bargain and chose the other three competing plots across both orders and repeats. [The independent diagnosis results](terra-blind-decisions-2026-12-15/README.md) show why a stable choice alone is insufficient. Terra identified Jonah’s unearned concession, followed Ada in all four Rusk readings and chose Judith’s mandatory announcement in seven of eight lunch readings.
+
+**Two refined questions rehearsed · 15 December.** Terra kept the premises fixed in all four diagnoses and identified a separate responder in each. It proposed and developed eight alternatives. The [anonymous reading packet](terra-refined-questions-2026-12-15/reading.md) is separate from the [votes and assessment](terra-refined-questions-2026-12-15/README.md). Terra chose a new plan 24 times. Its six Rusk votes all flagged the winner’s final concession as underdeveloped.
+
+**Fresh premises and the additional check · 15 December.** Terra made [four fresh trios](terra-ending-check-2026-12-15/reading.md). Three selections held across six orders. The follow-up retained 17 choices and left seven endings open. [Results](terra-ending-check-2026-12-15/README.md) · [Individual checks](terra-ending-check-2026-12-15/checks.md). None of the five selected plans had been judged open in the independent masked reading, so the test cannot establish whether the check catches a weak winner.
+
+**Repeated decision checks · 15 December.** In [six fixed passages](terra-implied-choices-2026-12-15/reading.md), Terra gave five choices the same label six times. It identified Rusk’s implicit bargain and the weakness of the later concession. Oliver’s tea was taken to support unpaid help six times. Helen’s list split two to four. [Findings](terra-implied-choices-2026-12-15/README.md) · [Judgments](terra-implied-choices-2026-12-15/judgments.md).
+
+**Commitment and closest alternative · 15 December.** On the [same six passages](terra-commitments-2026-12-15/reading.md), Terra separated tea from errands and taking the list from doing the work. It selected a different action at the grave. All six town judgments changed from gap to implied. [Comparison](terra-commitments-2026-12-15/README.md) · [Individual answers](terra-commitments-2026-12-15/judgments.md).
+
+**Marked passages and consequences of refusal · 15 December.** Terra followed the intended choice in [all 36 readings](terra-marked-decisions-2026-12-15/judgments.md). It preserved the distinction between tea and unpaid work, recovered Rusk’s bargain and recognized Ada could report independently. It still endorsed the trip to town six times. [Three-way comparison](terra-marked-decisions-2026-12-15/README.md).
+
+**Still pending under step 3.** Check whether a matched change in the cost of refusing changes Terra's assessment before considering automation. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 

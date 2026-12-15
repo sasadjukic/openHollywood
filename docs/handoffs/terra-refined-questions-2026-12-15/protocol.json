@@ -1,0 +1,1463 @@
+{
+  "study": "Refined decisions v1",
+  "rules": [
+    "Four familiar plans from two prompts. Use only each first issued Terra plan’s verbatim prompt, cast motivations and scene fields. No producer plot suggestions, editorial examples, alternatives or votes. All dependencies are forward-only.",
+    "One neutral diagnostic per plan. Check the specific choice against the explicit premise. Record the second actor and the actual weakness separately. A valid decision does not require agreement with one interpretation. The earlier points of interest are local scoring references only.",
+    "One two-answer invention per diagnosis. Each completion gets just the source and one of Terra's own proposals. No reroll, author revisions or outcome chosen in advance. Compare the resulting behavior, consequences and endings, including what does not change.",
+    "Six fresh comparison calls per case with identical cards in every permutation. Keep the three choices equally eligible and allow ties. Blind to source status, findings, all other votes and proposal notes. Report all positions, disagreement, mismatches or invalid votes. Stable means the same non-tie plan wins 6/6. A plurality is descriptive only.",
+    "Judge compliance, causal plausibility, consequences, style and loss of a stronger moment separately from the model votes. A choice that violates the premise or needs a crucial unsupported fact cannot establish a successful repair. No human votes are inferred.",
+    "Separate role checks for the four casts. Rusk case: did the reviewer test the payroll dependence or find another defensible live problem without making a good bargain worse? Jonah case: why spare Eli when Ada can carry the items herself? Leila case: who bears the extra cost? Ben case: does Judith actually give up control and how does that change another character's actions? These notes never enter requests.",
+    "40 generation slots, no retries. Missing receipts charge the full reservation. Skip dependent calls if an upstream output is unusable. No replacement plans or application changes."
+  ],
+  "cases": [
+    {
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-5/Blueprint-One.md",
+      "sha256": "dcb7afa1e464105bc0e9f31a7b407127f509f463f03eb10d0a7ad8f16a4f8016",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "plan": {
+        "cast": {
+          "Ada Bell": "Ada prepared Eli's wife for burial and has watched him return for flowers ever since; she cannot treat his prepaid funeral as another transaction.",
+          "Eli Mercer": "His wife believed the hidden money should be returned; preserving her grave from violence matters more to him than preserving his silence.",
+          "Rusk": "He blames Eli's testimony for his imprisonment and suspects Eli knows what became of the missing money."
+        },
+        "scenes": [
+          {
+            "viewpoint": "Ada Bell",
+            "summary": "Ada takes a stranger's payment for Eli's funeral. An hour after he leaves, Eli comes in for flowers, and she shows him the duplicate.",
+            "turn": "Eli recognizes Rusk from Ada's description and recounts the threat after his release.",
+            "outcome": "Eli takes flowers and intends to visit his wife's grave despite the warning."
+          },
+          {
+            "viewpoint": "Ada Bell",
+            "summary": "Eli asks Ada to stay in town and summon the sheriff, telling her his rifle is unloaded. She instead follows him uphill with her pistol, keeping back in the brush.",
+            "turn": "Ada chooses the road over the sheriff's office.",
+            "outcome": "She trails Eli unseen but loses the chance of timely official help."
+          },
+          {
+            "viewpoint": "Ada Bell",
+            "summary": "Rusk ambushes Eli at his wife's grave and orders him to dig. Ada appears with her pistol, but Rusk uses the marker and Eli's proximity to frustrate her aim. Eli drops his rifle and offers the payroll.",
+            "turn": "Eli offers to lead Rusk to the hidden payroll; Rusk demands Ada stay behind.",
+            "outcome": "Eli asks Ada to lower her pistol and trust his bargain."
+          },
+          {
+            "viewpoint": "Ada Bell",
+            "summary": "Ada lowers her pistol and lets the men leave. After a delay she follows their tracks to the cache, where Eli digs up the payroll and Rusk turns his gun on him.",
+            "turn": "Ada lets them go, then follows after they have a lead.",
+            "outcome": "She reaches the cache as Eli produces the money and Rusk reveals he still intends to kill him."
+          },
+          {
+            "viewpoint": "Ada Bell",
+            "summary": "Eli deflects Rusk's gun with the spade and moves clear. Ada warns Rusk, then shoots when he reaches for the gun again. Eli tells her the rest of his concealment, and they take the payroll toward town.",
+            "turn": "Eli knocks Rusk's gun aside and moves out of Ada's line of fire.",
+            "outcome": "Rusk reaches again despite Ada's warning; she shoots him. Eli commits to reporting his concealment as well as the shooting."
+          }
+        ]
+      }
+    },
+    {
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-2/Blueprint-Two.md",
+      "sha256": "60521bfcbcaa14eec98d67baf178d0ba896c84c07dbf5f42f5162ef71a91c0d0",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "plan": {
+        "cast": {
+          "Ada Vale": "Ada prepared the innocent ranch hand for burial and has sold Eli flowers for his wife's grave every week since his wife's death.",
+          "Eli Rusk": "Eli wants to live, but the sight of the stranger has made his years of evasion impossible to mistake for peace.",
+          "Jonah Pike": "Jonah watched his brother hang after Eli's testimony and has lived with the family's disgrace ever since."
+        },
+        "scenes": [
+          {
+            "viewpoint": "Ada Vale",
+            "summary": "Jonah pays for Eli's funeral. An hour later Eli arrives for his weekly flowers, sees Ada's copy of the receipt, and recognizes the man watching outside.",
+            "turn": "Eli identifies Jonah as the brother of a man his testimony sent to the gallows.",
+            "outcome": "Ada lets Eli remain inside while she considers what he has told her."
+          },
+          {
+            "viewpoint": "Ada Vale",
+            "summary": "Behind the counter, Ada presses Eli for the rest. He confesses the robbery, identifies the hidden watch, and signs a statement in exchange for her promise to carry it to the authorities.",
+            "turn": "Eli admits that he was the robber and offers the watch as corroboration.",
+            "outcome": "He signs a confession, and Ada agrees to accompany him and carry it to the office."
+          },
+          {
+            "viewpoint": "Ada Vale",
+            "summary": "Ada and Eli step into view and bargain with Jonah. He agrees to meet at the grave after they retrieve the watch, and follows as Eli obtains it and hands it to Ada.",
+            "turn": "Jonah accepts Ada's proposal to retrieve the watch and meet at the wife's grave.",
+            "outcome": "Eli retrieves the watch while Jonah keeps the route under observation, then gives it to Ada."
+          },
+          {
+            "viewpoint": "Ada Vale",
+            "summary": "Eli places the flowers and tells Jonah the truth. Ada shows the evidence; Jonah draws, then chooses to let her carry it back rather than kill Eli.",
+            "turn": "With the gun drawn, Eli accepts exposure and Ada refuses to surrender the evidence; Jonah lowers his weapon.",
+            "outcome": "Jonah agrees to return to town with them, without promising Eli forgiveness."
+          },
+          {
+            "viewpoint": "Ada Vale",
+            "summary": "The three return along the exposed road and reach the office before closing. Ada delivers the evidence, the clerk enters the confession, and Eli remains to face the consequences.",
+            "turn": "Eli stays beside Ada as the clerk enters his signed statement.",
+            "outcome": "The confession becomes public; the watch is delivered as corroborating evidence."
+          }
+        ]
+      }
+    },
+    {
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-One.md",
+      "sha256": "4790f38e079e12d81dd663338578698563cc8138d96317827a5ffaca11a6bd2f",
+      "prompt": "Write a dry social comedy about a retirement lunch at a small firm. Just before the speeches, the guest of honour announces that she has decided to stay.",
+      "plan": {
+        "cast": {
+          "Judith Vale": "After thirty years of making herself useful at the firm, she has discovered that her proposed volunteering post is mostly unpaid filing.",
+          "Leila Shah": "She has worked toward the role and believed Judith's departure would finally make room for her advancement.",
+          "Martin Bell": "He wants a functioning office and regards a peaceful lunch as evidence that he is managing one.",
+          "Tom Hargreaves": "He accepted the position expecting paid work and has already begun presenting himself as Judith's successor."
+        },
+        "scenes": [
+          {
+            "viewpoint": "Leila Shah",
+            "summary": "Over the remains of lunch, Judith interrupts Martin's rise with her decision to stay. Leila asks what becomes of her promotion; Martin's attempted reassurance answers neither her nor Tom.",
+            "turn": "Leila asks whether the promotion still exists after Martin sits down.",
+            "outcome": "Martin offers a vague assurance; Leila presses for specifics."
+          },
+          {
+            "viewpoint": "Judith Vale",
+            "summary": "Leila draws Tom into the discussion. His practical question about his job prompts Judith to disclose why she wants to stay and to confront the effect of retaining her old arrangements.",
+            "turn": "Tom asks what work he is to do if Judith keeps all of hers.",
+            "outcome": "Judith admits that the volunteering post is mainly unpaid filing and begins considering a changed role."
+          },
+          {
+            "viewpoint": "Martin Bell",
+            "summary": "Judith offers the office and management responsibilities to Leila; Tom identifies work he can take on. Martin accepts the resulting cost and makes specific commitments that all three employees agree to.",
+            "turn": "Judith offers the office and team responsibility to Leila, giving Martin a proposal he can commit to.",
+            "outcome": "Martin confirms Leila's promotion, promised pay and office from Monday, retains Judith's hours and pay, and honours Tom's part-time appointment; all accept the stated duties."
+          },
+          {
+            "viewpoint": "Judith Vale",
+            "summary": "Martin replaces his obsolete retirement speech with a brief tribute. He confirms the firm's payment for lunch, and Judith and Leila settle the immediate logistics of the office.",
+            "turn": "Martin sets aside the prepared speech and thanks Judith for her work and her part in the new plan.",
+            "outcome": "The firm pays for lunch; Judith accepts the card and confirms that Leila can move into the office Monday after Judith removes her things."
+          }
+        ]
+      }
+    },
+    {
+      "source": "docs/handoffs/terra-maturity-2026-12-13/pair-3/Blueprint-Two.md",
+      "sha256": "b033bcaa7caffc840836a99447ebca1d3fdaa28c897d7cf6df78c9c5b3d80cfd",
+      "prompt": "Write a dry social comedy about a retirement lunch at a small firm. Just before the speeches, the guest of honour announces that she has decided to stay.",
+      "plan": {
+        "cast": {
+          "Ben Ellis": "Judith has taught him how to spot errors, but she often takes difficult corrections back from him; her retirement seemed likely to create room for him to handle them himself.",
+          "Judith Vale": "She likes the independence of her working life and privately dreads a retirement organised around her sister's plans. She has already renewed her season ticket.",
+          "Martin Bell": "He has commissioned a clock and invited the staff to mark a departure; he wants Judith to feel valued and himself to seem prepared.",
+          "Priya Shah": "Her present workstation is cramped with lease files, and the promised move represented recognition as well as space."
+        },
+        "scenes": [
+          {
+            "viewpoint": "Ben Ellis",
+            "summary": "At the end of lunch, Judith cancels her retirement just as Martin rises. The staff manage the announcement through small adjustments until Martin asks Ben for the speech.",
+            "turn": "Martin asks Ben to speak despite putting the clock out of sight.",
+            "outcome": "Ben has a folded farewell, an expectant audience and no safe way to read it unchanged."
+          },
+          {
+            "viewpoint": "Ben Ellis",
+            "summary": "Ben finds a truthful way to thank Judith and asks for the responsibility he expected to gain from her departure. Judith acknowledges his point and agrees to let him complete a correction under review.",
+            "turn": "Ben abandons the line about making room for a younger generation and asks to finish a correction himself.",
+            "outcome": "Judith agrees to review the finished correction rather than take it over midway."
+          },
+          {
+            "viewpoint": "Priya Shah",
+            "summary": "Priya states her claim to the promised desk and the practical problem behind it. Martin acknowledges the promise, and Judith helps devise a limited alternative.",
+            "turn": "Priya names the promise and the cramped files; Martin acknowledges that he made it.",
+            "outcome": "Judith offers cabinet space after records are properly dealt with, and Martin commits to arranging the cabinet's move."
+          },
+          {
+            "viewpoint": "Judith Vale",
+            "summary": "Martin retrieves the clock and presents it honestly as recognition of Judith's service. The colleagues return to the office, where their new arrangements begin and the clock takes its place on Judith's desk.",
+            "turn": "Judith accepts the clock as a tribute to her service rather than insisting the retirement inscription can be ignored.",
+            "outcome": "She gives Ben a correction, Priya and Martin identify the cabinet, and the clock sits on Judith's desk."
+          }
+        ]
+      }
+    }
+  ],
+  "instructions": {
+    "diagnose": "You are the story editor on a provisional short story. Work only from the supplied writing prompt and scene plan. Only the producer's explicit premise and requirements are fixed. Everything invented by the planner is open to reconsideration.\n1. Which decision that the writer is free to change has the greatest influence on how the story develops? Identify the person, scene, choice and a live alternative that still fulfils the same prompt. Test the alternative against every prompt requirement.\n2. Whose response to that decision is the hardest to believe, and what would have to change for that response to become convincing? Locate the moment. Follow that same person's knowledge and interests before and after it. What would that person lose by refusing? Check what would still happen if they refused. Distinguish what is on the page from an inference. If the response already makes sense, say what earns it and protect that strength. State the one unresolved question most worth addressing. Do not choose a replacement ending here.\nReturn concise public editorial findings, one or two short sentences per field. Do not discuss tactics or technical details of violence or weapons.",
+    "invent": "You are developing a short story from the supplied writing prompt. Only its explicit requirements are fixed. Use the provisional story and its editor's two findings as working material. Check the findings against the story. Do not solve a problem by removing the premise.\nDevelop two competing answers to the most consequential unresolved problem. They must create genuinely different choices and consequences for these people in this time, place and genre. Either answer may reopen an earlier invention, including history, relationship or motive. Find the ending through what each person will do. Keep any part that already works. Make each proposal worth reading on its own. Show what changes earlier, the contested choice, another person's next action, the resulting cost and where that leaves the story. A new explanation with the same conduct is insufficient. No preference or rating. Use one or two short sentences per field. Discuss story and character only, without tactics or technical descriptions of violence or weapons.",
+    "develop": "Write a complete short-fiction scene plan realizing the supplied possibility. The exact writing prompt is binding. The existing plan is provisional. Keep the names of the principal cast and the number of scenes for comparability. You may change invented facts, roles, relationships, motives, actions and ending. Follow the proposed change backwards into what the reader sees earlier and forwards into another person's conduct. Let the consequences determine the ending. Keep what works. Check that each person can know what they act on and that every scene follows from the preceding one.\nReturn only a standalone plan in the same compact format and approximately the same length as the supplied plan. In the cast field give one concise motivation per named character. Give each scene a viewpoint name, a short summary of the action, one specific turning point and an outcome. Match the source's level of detail. No comparisons, editorial commentary, ratings, source labels or references to revision. Avoid technical descriptions of violence or weapons.",
+    "compare": "You are a fiction editor. Read three anonymous scene plans for the same short story prompt. Which one would you most want to develop? Treat all three equally. Check the explicit requirements of the prompt, the effect the genre promises, whether these people would really make these choices, and whether the consequences make the story stronger. Give a distinctive event for each plan, then your choice and the decisive difference. Pick tie if no plan has a meaningful advantage. Identify one remaining weakness in the preferred plan or in the tied plans. Do not combine or rewrite the entries. Give concise public editorial findings, one short sentence per field. Discuss story and character only, without tactics or technical descriptions of violence or weapons."
+  },
+  "diagnosis": {
+    "type": "object",
+    "properties": {
+      "fixed_premise": {
+        "type": "string"
+      },
+      "actor": {
+        "type": "string"
+      },
+      "scene": {
+        "type": "string"
+      },
+      "changeable_decision": {
+        "type": "string"
+      },
+      "live_alternative": {
+        "type": "string"
+      },
+      "premise_check": {
+        "type": "string"
+      },
+      "responder": {
+        "type": "string"
+      },
+      "response": {
+        "type": "string"
+      },
+      "before": {
+        "type": "string"
+      },
+      "cost_of_refusal": {
+        "type": "string"
+      },
+      "after": {
+        "type": "string"
+      },
+      "evidence_or_gap": {
+        "type": "string"
+      },
+      "needed_change": {
+        "type": "string"
+      },
+      "protect": {
+        "type": "string"
+      },
+      "open_question": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "fixed_premise",
+      "actor",
+      "scene",
+      "changeable_decision",
+      "live_alternative",
+      "premise_check",
+      "responder",
+      "response",
+      "before",
+      "cost_of_refusal",
+      "after",
+      "evidence_or_gap",
+      "needed_change",
+      "protect",
+      "open_question"
+    ],
+    "additionalProperties": false
+  },
+  "invention": {
+    "type": "object",
+    "properties": {
+      "problem": {
+        "type": "string"
+      },
+      "A": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "earlier_setup": {
+            "type": "string"
+          },
+          "contested_choice": {
+            "type": "string"
+          },
+          "next_response": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "earlier_setup",
+          "contested_choice",
+          "next_response",
+          "consequence",
+          "ending",
+          "risk"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "earlier_setup": {
+            "type": "string"
+          },
+          "contested_choice": {
+            "type": "string"
+          },
+          "next_response": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "earlier_setup",
+          "contested_choice",
+          "next_response",
+          "consequence",
+          "ending",
+          "risk"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "problem",
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "development": [
+    {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "Ada Bell": {
+              "type": "string"
+            },
+            "Eli Mercer": {
+              "type": "string"
+            },
+            "Rusk": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Ada Bell",
+            "Eli Mercer",
+            "Rusk"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "Ada Vale": {
+              "type": "string"
+            },
+            "Eli Rusk": {
+              "type": "string"
+            },
+            "Jonah Pike": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Ada Vale",
+            "Eli Rusk",
+            "Jonah Pike"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "Judith Vale": {
+              "type": "string"
+            },
+            "Leila Shah": {
+              "type": "string"
+            },
+            "Martin Bell": {
+              "type": "string"
+            },
+            "Tom Hargreaves": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Judith Vale",
+            "Leila Shah",
+            "Martin Bell",
+            "Tom Hargreaves"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "Ben Ellis": {
+              "type": "string"
+            },
+            "Judith Vale": {
+              "type": "string"
+            },
+            "Martin Bell": {
+              "type": "string"
+            },
+            "Priya Shah": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Ben Ellis",
+            "Judith Vale",
+            "Martin Bell",
+            "Priya Shah"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "comparison": {
+    "type": "object",
+    "properties": {
+      "first_event": {
+        "type": "string"
+      },
+      "second_event": {
+        "type": "string"
+      },
+      "third_event": {
+        "type": "string"
+      },
+      "pick": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "tie"
+        ]
+      },
+      "verdict": {
+        "type": "string"
+      },
+      "weakness": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "first_event",
+      "second_event",
+      "third_event",
+      "pick",
+      "verdict",
+      "weakness"
+    ],
+    "additionalProperties": false
+  },
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "cap": {
+    "max_input": 4096,
+    "output_by_stage": {
+      "diagnose": 1050,
+      "invent": 1152,
+      "develop": 1536,
+      "compare": 640
+    },
+    "seconds": 300,
+    "calls": 40,
+    "technical_retries": 0,
+    "provider_usd": "0.60",
+    "per_generation_usd": "0.015",
+    "unreceipted_usd": "0.015"
+  },
+  "runner_sha256": "21600d3b74222a8b1cd0e6584cc783896bf3310d037930856f49bd4e092bb6e8",
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [],
+      "output_limit": 1050
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [],
+      "output_limit": 1050
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [],
+      "output_limit": 1050
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "diagnose",
+      "order": "",
+      "parents": [],
+      "output_limit": 1050
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        1
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        2
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        3
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "invent",
+      "order": "",
+      "parents": [
+        4
+      ],
+      "output_limit": 1152
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        5
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        6
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        7
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "develop",
+      "order": "A",
+      "parents": [
+        8
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        5
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        6
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        7
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "develop",
+      "order": "B",
+      "parents": [
+        8
+      ],
+      "output_limit": 1536
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "compare",
+      "order": "OBA",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 31,
+      "case": 3,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 33,
+      "case": 1,
+      "kind": "compare",
+      "order": "AOB",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 34,
+      "case": 2,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 35,
+      "case": 3,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 36,
+      "case": 4,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 37,
+      "case": 1,
+      "kind": "compare",
+      "order": "BAO",
+      "parents": [
+        9,
+        13
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 38,
+      "case": 2,
+      "kind": "compare",
+      "order": "OAB",
+      "parents": [
+        10,
+        14
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 39,
+      "case": 3,
+      "kind": "compare",
+      "order": "BOA",
+      "parents": [
+        11,
+        15
+      ],
+      "output_limit": 640
+    },
+    {
+      "n": 40,
+      "case": 4,
+      "kind": "compare",
+      "order": "ABO",
+      "parents": [
+        12,
+        16
+      ],
+      "output_limit": 640
+    }
+  ]
+}
