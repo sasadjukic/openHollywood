@@ -1,0 +1,402 @@
+{
+  "study": "Terra plan development v1",
+  "references": {
+    "docs/handoffs/terra-fresh-motives-2026-12-16/protocol.json": "7f902b0e6691036467eeb4ba3d92dde7911d3f7af28e5b611025d468667d6bfe",
+    "docs/handoffs/terra-fresh-motives-2026-12-16/records.json": "9cc9f4c49494271dea5199159bb70750dd2465b31c1a51cff9813c24a39d1c48",
+    "docs/handoffs/terra-development-choice-2026-12-16/protocol.json": "8755604bd59ca976946e653089c47b1ade5c96ec977398649752f0b12444c22a",
+    "docs/handoffs/terra-development-choice-2026-12-16/records.json": "61dc31d6d232b1ede60a47224a3887da7f49f88a30ea696c3c3bad3a34939738"
+  },
+  "rules": [
+    "One development per previously selected plan, without examples, producer feedback, comparison alternatives, votes or prior conversation. Only the exact writing prompt, displayed winning plan and selected loss and repair text from each of its six Terra readings are supplied.",
+    "The model independently identifies the creative idea to preserve. No sentence, turn, motive, character, viewpoint or ending locked. The three-character, five-scene format is common to both copies. No rewriting or editorial selection after the call.",
+    "Blind reader assignments are balanced and frozen before generation. Keep version identity, responses and calls out of blind copies. Preserve the prior copies in full. Producer preferences on human feel and potential remain separate from approval.",
+    "No retries or rerolls. Count an unreceipted generation at the full per-call reservation. Record interrupted starts before continuing. No automatic approval or drafting."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "5f988a90c5867d2c04217c082cafe611b9792514a1c80610c55c2a37a2ec0858",
+  "reader_key_sha256": "2c2745643e270d532430184dfd7f06432354d312c2f118cdb0086c1f3161179e",
+  "cap": {
+    "max_input": 3584,
+    "seconds": 300,
+    "calls": 4,
+    "technical_retries": 0,
+    "provider_usd": "0.06",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot cost"
+  },
+  "instruction": "Develop this short-story plan into the version you would offer a producer. The original writing prompt is binding. The six sets of editorial findings are from independent readings of this plan. Use your judgment about them.\n1. What must be preserved? Which creative decision makes this version worth developing?\n2. What must change as a consequence? Which subsequent character decisions, scene turns and outcomes need reconsideration because of that creative decision?\n3. What would make this character yield? What do they still have to protect, how far are they willing to go, and what would have to happen for them to abandon their objective?\nConsider the third question for anyone under pressure. A character may hold their ground. Preserve the premise and the central creative idea you identify. Everything else is open to development, including the motives, wording, actions, viewpoints, scene turns and ending. Let the story determine what needs to change and what still works. Resolve any inconsistencies introduced or left behind.\nReturn only the complete standalone plan in the same format and at roughly the same length and level of detail. Give three principal characters with distinct names and concise motivations, and five scenes in reading order including the ending. Each scene needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Use plain story text without editorial explanations, comparisons or revision labels. Avoid technical descriptions of violence or weapons.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "cast": {
+        "type": "object",
+        "properties": {
+          "person_1": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          },
+          "person_2": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          },
+          "person_3": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "person_1",
+          "person_2",
+          "person_3"
+        ],
+        "additionalProperties": false
+      },
+      "scenes": {
+        "type": "object",
+        "properties": {
+          "scene_1": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_2": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_3": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_4": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_5": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scene_1",
+          "scene_2",
+          "scene_3",
+          "scene_4",
+          "scene_5"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "cast",
+      "scenes"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "plan_development",
+      "output_limit": 2048,
+      "parents": [],
+      "source_call_ids": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21
+      ],
+      "source_text_sha256": "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020",
+      "plan_sha256": "b73829409e6cf1a652a5a1125da0283e93f0de515e2609672e9602c54e695266",
+      "finding_sha256": [
+        "dcc1ca259ece933e07307488478383bb0273d8c5eec727f63d6d51fedd446065",
+        "50e25275e94e434222de382279a51fa6c2a1f95bfd175d917727d59faa51ea7b",
+        "bffbcc2bc3e388670bdb8a17f8dd9ff070d2326ab525abae5ce3cf0c6bac291a",
+        "9b011e7823842d533b10bce7e6860e583f45af63f8c40e88eb8b492411c22429",
+        "c020df33910e0eee296997bd119badda8cbcbb2f30878b4262893f4a493873aa",
+        "751ebf9a8ec46d3f4bfc65ad229e19663421c6f03e00df9af8f6db40e059c8f8"
+      ],
+      "source_answer_sha256": [
+        "2d08307e00596aa0c20dd64e3aef6c3b81482f9d3d1dd64af19798de0c19f315",
+        "26fa096d57249414194d65955848552be4a0c55f5e3273f84e06752c60cf7a87",
+        "6b580228a9740eba64014d2c82bffeafffdf3dcfd2bf096d9435b0bcf011e3d7",
+        "dcd0083c59b336c17185c25e4f2ce9d89a2f0a9271e48cfdfd3ed1c60121c7ec",
+        "fc0bbebb079997879be692f28327bf0241d8ca017ffce33296f24a3dfc9b6b82",
+        "a310269f3a7e8a2c958a99877f7d803b065c659cbcf19634f7cf5d00e17fff72"
+      ]
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "plan_development",
+      "output_limit": 2048,
+      "parents": [],
+      "source_call_ids": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22
+      ],
+      "source_text_sha256": "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5",
+      "plan_sha256": "7b28358a7b6ee29ee740943123441067a853137ca28722016041ee4bf65dcd30",
+      "finding_sha256": [
+        "e583be72cd0b07ae0c1a49ebe659fab65f241da725b78f1fe99d7d152086b3d5",
+        "d26b4b8d322c8be5a48120b30df44dcf87756288c07c60d467af6baa82fad967",
+        "937bbc2f4501240bf0a279ebed4dfdbc89616c8e80c851099269bf0ee9be9c67",
+        "e6a6bd6924004db288d1ebf531062d576d5d60d54218d63ceff6a1af85c81069",
+        "652a83efb570f2961f571d99095b82a6aa00a5409243ef71fb3e5a741f85e1f0",
+        "e95ac0b240956fbe3617a3e3157f986500bbb0f507eb470f7bbc65af63a3047b"
+      ],
+      "source_answer_sha256": [
+        "71200bec11b2bc1042f01d75f6d5b2e8311626d7517aa8d9d04a0b677b106af5",
+        "d4cb0929243a6e978866c4c3f0bf024fe3905f91c38e520d3a90bc7b83312471",
+        "04cf86d0865aeb4187cf6fe818c76a6499f08cf33bc059f566e352e9f4f8e8d8",
+        "8a9e3fbf674838a9eca069a1e257505d0363c7403e0f087671516896ffb4300d",
+        "0fc75ba437a27258ee0a5eff152e0c6671a46ae50dc180d91cf15bef7ea38c63",
+        "60cb78192edc8e9709c1c3b6ff50fce1798060fdf9d30f12e24263fc9c10a438"
+      ]
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "plan_development",
+      "output_limit": 2048,
+      "parents": [],
+      "source_call_ids": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23
+      ],
+      "source_text_sha256": "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162",
+      "plan_sha256": "38f26f5608d56ad52c5f6ae896825e867a7fc2310bb37e2a48cd7122eb131437",
+      "finding_sha256": [
+        "fc273629888556c1ecf69bb858f6b83c1e63738fb56af2a3a105f3778d881f29",
+        "c81b274c58a2cc45f22656db0b9008d2bc486ae56f281167b52c6660f84d5ecd",
+        "bae7ffe090daf07700cc19fed7f89e17a7fa52deedde3ba81ba77792055c832e",
+        "105c4c8731c05a0295cd441d6190e007150a0352f50cdc4292093942907c3692",
+        "e343fd4f98bc05cc8f95ffd9b95a329e39898273f10f4c992a281557020c4266",
+        "e34891ac672acd2555b2eae46fa2b4ac7eb4349a9ce7d8036d54d3455a9d3d3e"
+      ],
+      "source_answer_sha256": [
+        "175e0484cb936b8f23814cca3d245413ca2dd197c83b9b7a85b576af626ac123",
+        "2315da1c366884b7a9773264efc91f8b2ef9ff50e8ce4e65b19354d339f4a352",
+        "f79d6ef4adb53521a5e5862b4ac3002f886302e62181cae86c368817499229d2",
+        "d3cdd48ee7affe27c634e9cac7e842c07ed21b5291c1aa48942fcf06d6411850",
+        "f17d37504d1f98a8e8592d2e09e79f315a48e051e946f7724fda63a9028a5d4e",
+        "4f860490ba93ac7e872c4d28f94400bd6efb08c24c37e696b5630a4159922b36"
+      ]
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "plan_development",
+      "output_limit": 2048,
+      "parents": [],
+      "source_call_ids": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "source_text_sha256": "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4",
+      "plan_sha256": "5bcb83e31170148fd713cab2c8e11477be6b6f6b8c87c230fa703bd7b53b5b91",
+      "finding_sha256": [
+        "f26d52976efa57d68de0fa80165811169502411f1a1dbc7d604558b0e690b8b0",
+        "dc853c001508e3a2e018c202127a4bdf19d989ce2efb0cdac2358b3edf0c594c",
+        "e6182505475310d22883710d3238f1230202e25f243ac3290667aabc2e244940",
+        "f3963aa47fd3f44b9dee0cfc5e19c9d119e41599fe97f266fae033a7c06c7a35",
+        "fff16860b7b3d5704dc42d1ed438afb6daaf043d7aebaf427bc66f2798199564",
+        "41692bfc6ffd786f89699f2ad6c065a055fa5e9bcfc9708b90bbe4fe4b91175b"
+      ],
+      "source_answer_sha256": [
+        "d82ad7d4fca32612d1893a861f780b9cfbd1d8b9a4c9aec21b98d5e8195e73d7",
+        "f2dd929dd21511da154b95df093f34ee14ed8d29a11bf37f1fdaec179cd27140",
+        "65595e600a59a2d1d8bfaafeb4e311ea24c516de8174fc7eb00c051de755cb33",
+        "4a60d5feb66e8274c97b759200b407e45f39b4146f2b7102d815eb990183ead9",
+        "2d4feb8f4d86cd97326711b1a38653ee18933a10d728c4ada73d07ca7f53d9d2",
+        "284b7c2d359d8550777d07bf6e2729aa3885c0274f61ec7c8dd055cbccaeb0e6"
+      ]
+    }
+  ]
+}

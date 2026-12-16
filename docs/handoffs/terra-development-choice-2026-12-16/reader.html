@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Four stories · Terra’s choices</title>
+<style>
+:root{color-scheme:light;--ink:#202720;--accent:#8f4026;--moss:#285040;--muted:#536257;--rule:#dcd9cc;--paper:#fbfaf5;--gutter:clamp(1.5rem,3.7vw,3.85rem)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:1.11rem/1.61 Georgia,"Times New Roman",serif}
+main{max-width:1280px;padding:0 clamp(1rem,4vw,4.5rem) 4rem;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:1.6rem 0 1.2rem}
+header strong,small,h2,h3,.mode,nav,footer,.heads{font-family:system-ui,sans-serif}
+header strong,small,h2,h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;line-height:1.5}
+header strong{color:var(--moss)}
+.mode{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.92rem;cursor:pointer}
+input{width:1.12rem;height:1.12rem;accent-color:var(--moss);cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border-bottom:1px solid var(--rule)}
+a, a:visited{color:var(--moss);text-decoration:none}
+nav a{padding:1rem .35rem .86rem;text-align:center;border-bottom:3px solid transparent;font-size:.94rem;font-weight:600}
+nav a span{color:var(--accent);font-weight:400;font-variant-numeric:tabular-nums;margin-right:.35rem}
+a:hover{background:#eeeede}a:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
+body:not(:has(article:target)) a[href="#pair1"],body:has(#pair1:target) a[href="#pair1"],body:has(#pair2:target) a[href="#pair2"],body:has(#pair3:target) a[href="#pair3"],body:has(#pair4:target) a[href="#pair4"]{border-color:var(--moss)}
+article{display:none;scroll-margin-top:13rem}
+article:target,body:not(:has(article:target)) article:first-of-type{display:block}
+.intro{text-align:center;max-width:47rem;margin:2.65rem auto 2rem}
+small,h3{color:var(--accent);font-weight:700}
+h1{font-size:clamp(2.45rem,5vw,4.45rem);letter-spacing:-.045em;font-weight:400;line-height:1.12;margin:.5rem 0 .8rem}
+.intro p{margin:.6rem 0;font-size:1.13em;line-height:1.5}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.heads{position:sticky;top:0;z-index:1;color:#fff;background:var(--moss);font-size:.92rem;font-weight:600;letter-spacing:.045em;padding:.72rem 0}
+.heads div{padding-left:1rem}
+h2{padding:.87rem 1rem;background:#e9ede4;margin:0;color:#2c493b;letter-spacing:.085em}
+h3{display:none}
+.copy{padding:1.05rem 1rem 1.25rem;overflow-wrap:anywhere}
+.twins{position:relative}
+.twins:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--rule)}
+.copy p{margin:0 0 .72em}.copy p:last-child{margin:0}
+b{font-weight:bold;color:var(--moss);margin-right:.15rem}b:after{content:" ·"}
+mark{background:none;color:inherit}body:has(input:checked) mark{background:#f7e0a8;color:#38271d;box-shadow:0 0 0 .1rem #f7e0a8}
+footer{text-align:center;color:var(--muted);font-size:.94rem;border-block:1px solid var(--rule);padding:1.5rem .25rem;margin:1rem 0 1.4rem}
+.bottom{display:block;text-align:center;text-decoration:underline;text-underline-offset:.28rem}
+@media(max-width:840px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{text-align:left;font-size:.9rem;padding:.8rem .14rem}.twins{gap:1rem}.copy{padding-inline:.45rem}body{font-size:1.02rem}.intro{margin:1.8rem auto}}
+@media(max-width:670px){.heads,.twins:after{display:none}.twins{display:block}.copy+.copy{border-top:1px dashed #c0c5b7}h3{display:block;margin:0 0 .5rem}.mode{font-size:.85rem}.intro p{font-size:1.08em}header{padding-top:1rem;gap:.6rem}nav a span{display:none}article{scroll-margin-top:16rem}}
+@supports not selector(:has(*)){article{display:block}}
+@media print{body{font-size:10pt;color:#000;background:#fff}main{max-width:none;padding:0}header,nav,.bottom,footer{display:none}article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:1rem auto}h1{font-size:25pt}.heads{display:grid;position:static;color:var(--moss);border-block:1pt solid var(--moss);background:transparent}.twins{display:grid;gap:1rem}h3{display:none}.copy{padding:.4rem 1rem}.copy+.copy{border:none}section{break-inside:avoid}h2{padding:.5rem 0}.copy p{margin-bottom:.4em}}
+.verdict{margin:0 auto 2rem;max-width:66rem;border-block:1px solid #b8c3b3;padding:1rem 0 1.15rem}
+.verdict .strip,.verdict .score,.judges .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.verdict .score{background:#e9ede4;padding:1rem 1.4rem;gap:1.6rem}
+.verdict h2,.judges h2{padding:0;margin:0;background:none}
+.verdict .total{display:block;font-size:1.42rem;line-height:1.3;margin:.25rem 0 .15rem;color:var(--moss)}
+.verdict .votes,.judges .tag,.judges summary,.verdict summary,.take{font:500 .9rem/1.55 system-ui,sans-serif}
+.verdict .votes,.judges .tag{color:var(--muted)}
+.verdict>p{max-width:47rem;text-align:center;margin:.95rem auto .8rem}
+.verdict .explain{color:#3d493e}
+.verdict summary{padding:.62rem 1rem;text-align:center;color:var(--moss);cursor:pointer;font-weight:650}
+.verdict summary:hover{background:#eeeee4}
+.verdict summary:focus-visible{outline:2px solid var(--accent)}
+.verdict .note{font:400 .85rem/1.6 system-ui,sans-serif;color:var(--muted);margin:0 auto .75rem;text-align:center;max-width:44rem}
+.judges details{border-top:1px solid var(--rule);margin:0}
+.judges summary{color:var(--moss);text-align:left;cursor:pointer;font-weight:600;padding:.8rem .5rem}
+.judges .sides{padding:.4rem .5rem 0;gap:2rem}
+.judges .tag{margin:0 0 .5rem;font-weight:650;color:var(--accent)}
+.judges p{margin:.22rem 0 .8rem;font-size:.98em}
+.judges .take{color:var(--moss);font-weight:700}
+.judges .review{background:#f1efe6;padding:1rem;margin:.15rem 0 1.15rem}
+.judges .review p:last-child{margin-bottom:0}
+@media(max-width:670px){
+.verdict .score{grid-template-columns:1fr;padding:1rem;gap:1rem}
+.verdict .total{font-size:1.21rem}.verdict .votes,.judges summary{font-size:.82rem}
+.verdict .score>div+div{border-top:1px solid #c5cfc3;padding-top:.9rem}
+.judges .sides{grid-template-columns:1fr;gap:0}.judges .review{padding:.7rem}
+}
+@media print{.verdict{break-inside:avoid;margin-bottom:.8rem}.verdict>details{display:none}.verdict .score{padding:.35rem;grid-template-columns:1fr 1fr}.verdict .total{font-size:12pt}.verdict .score>div+div{border:none;padding-top:0}}
+</style>
+</head>
+<body><main id="top">
+<header><strong>Open Hollywood &nbsp; / &nbsp; Terra’s choices</strong><label class="mode"><input type="checkbox"> Highlight the original decision</label></header>
+<nav aria-label="Select story"><a href="#pair1"><span>01</span> At the Gate</a><a href="#pair2"><span>02</span> The Vanishing Mayor</a><a href="#pair3"><span>03</span> Unclaimed</a><a href="#pair4"><span>04</span> Before Dusk</a></nav>
+<article id="pair1" aria-labelledby="title1">
+<div class="intro"><small>Story 01 &nbsp; / &nbsp; Western suspense</small><h1 id="title1">At the Gate</h1><p>Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.</p></div>
+<div class="verdict">
+<div class="score">
+<div><h2>Creative potential</h2><span class="total">Plan Two · 6/6</span><div class="votes">Plan One 0 &nbsp; / &nbsp; Plan Two 6 &nbsp; / &nbsp; Tie 0</div></div>
+<div><h2>Terra would develop</h2><span class="total">Plan Two · 6/6</span><div class="votes">Plan One 0 &nbsp; / &nbsp; Plan Two 6 &nbsp; / &nbsp; Tie 0</div></div>
+</div>
+<p class="explain">Terra saw two women whose futures depend on land. The foreman makes Ruth’s loss personal, but all six readings wanted his presence to change what she does during the pursuit or afterward.</p>
+<details class="expand"><summary>Read all six assessments</summary>
+<p class="note">Votes and headings use the plan numbers below. Inside Terra’s answers, “one” means the plan it saw first in that reading. The order is listed for each call. A clear choice needs five votes, including at least two in each order.</p>
+<div class="judges">
+<details class="ballot"><summary>Call 01 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Mara’s recognition of the track across her own land, the escape would lose a moment in which her knowledge of her inheritance helps secure her freedom.</p>
+<h2>Work needed · Continuity</h2><p>Clarify who must sign the bank draft: Mara initially says the banker must sign it, but at the bank she signs it herself. The payment should resolve Ruth’s uncertainty coherently.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth recognizing the foreman who took her family’s farm, her arrival at the ranch would lose a personal source of danger and a connection between the women’s struggles over land.</p>
+<h2>Work needed · Later consequences</h2><p>Carry Ruth’s history with the foreman through the crossing and ending: his threat and ownership of the farm should affect her choices and the prospect of buying it back. The draft’s signing also needs clarification.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman gives Ruth a personal stake in the encounter and creates opportunities for conflict beyond her need for the reward. His presence at the blocked crossing could make the escape more emotionally charged.</p>
+<div class="take">Develop · Plan Two</div><p>With the foreman’s history given meaningful consequences, Ruth’s pursuit of her farm could deepen both her bond with Mara and the suspense of their escape.</p>
+</div></details>
+<details class="ballot"><summary>Call 05 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the more focused encounter between Ruth and Mara, the barn scene would lose its emphasis on a stranger choosing whether to trust a woman she has just returned.</p>
+<h2>Work needed · Missing action</h2><p>Give Ruth a clearer reason to risk the certain reward and help Mara, so her choice in Elias’s house carries the emotional weight the story needs.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth’s history with the foreman, her hesitation at the ranch would lose a personal danger that links her family’s loss to Mara’s confinement.</p>
+<h2>Work needed · Later consequences</h2><p>Develop the foreman’s threat through Ruth’s later choices, particularly at the crossing and in town, so it matters beyond explaining her initial caution.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman gives Ruth a personal stake beyond the reward and makes his appearance at the river crossing more charged.</p>
+<div class="take">Develop · Plan Two</div><p>The shared escape already offers a strong Western suspense frame; Ruth’s connection to the foreman adds conflict that can deepen both the pursuit and her bond with Mara.</p>
+</div></details>
+<details class="ballot"><summary>Call 09 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Ruth leaving the reward on the table, her choice to trust Mara would lose its clearest cost and moral force.</p>
+<h2>Work needed · Continuity</h2><p>Clarify who must sign the draft and how Mara has her deed at the bank; both details matter to the promised payment and her claim to the land.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth recognizing the foreman at the ranch, her return to danger would lose its personal connection to the farm she hopes to recover.</p>
+<h2>Work needed · Later consequences</h2><p>Carry Ruth’s fear of the foreman through the pursuit and ending, while also clarifying the draft and deed, so his connection to her farm has consequences beyond recognition.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman gives Ruth a personal stake in the pursuit and an opportunity to confront the loss driving her, adding tension to her alliance with Mara.</p>
+<div class="take">Develop · Plan Two</div><p>With the foreman’s role developed, Ruth’s personal history could deepen both the suspense and her decision to help Mara.</p>
+</div></details>
+<details class="ballot"><summary>Call 13 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the more impersonal encounter, Ruth’s decision to leave Elias’s reward would lose some of its clarity as a choice between a certain payment and helping Mara.</p>
+<h2>Work needed · Missing action</h2><p>Make Ruth’s decision to reject the certain reward more active and specific, so her trust in Mara feels earned despite the doubtful draft.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth’s history with the foreman, her stop at the barn loses a personal risk, and the foreman’s appearance at the crossing loses its sting.</p>
+<h2>Work needed · Later consequences</h2><p>Give Ruth’s encounter with the foreman a meaningful consequence after the crossing; otherwise, the threat of arrest and their shared history fade without affecting her departure.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman gives Ruth a personal stake in the ranch’s threat, adding tension to both her first encounter with Mara and their escape.</p>
+<div class="take">Develop · Plan Two</div><p>The foreman’s connection to Ruth offers more scope for suspense and character development, and its loose end can be addressed without rebuilding the story.</p>
+</div></details>
+<details class="ballot"><summary>Call 17 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Ruth leaving Elias’s reward on the table, her decision to trust Mara would lose its clearest cost and moral force.</p>
+<h2>Work needed · Continuity</h2><p>Clarify who must sign the bank draft and how Mara obtains her deed; both matter to the credibility of the bank and train scenes.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth recognizing the foreman, her return to the ranch would lose its personal danger and connection to the farm she hopes to recover.</p>
+<h2>Work needed · Later consequences</h2><p>Give Ruth’s history with the foreman a meaningful consequence during or after the pursuit; also clarify the draft’s signature and Mara’s possession of the deed.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman gives Ruth a personal stake in the pursuit and creates opportunities for conflict beyond her uncertainty about Mara’s offer.</p>
+<div class="take">Develop · Plan Two</div><p>With the foreman’s role carried through, Ruth’s effort to help Mara could also deepen her confrontation with the loss of her family’s farm.</p>
+</div></details>
+<details class="ballot"><summary>Call 21 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the cleaner focus on Mara and Ruth’s bargain, the barn scene could lose some of its direct tension over whether Ruth believes Mara and will risk the reward.</p>
+<h2>Work needed · Later consequences</h2><p>Give the blocked road and Elias’s arrival at the bank more lasting consequences so the escape and public confrontation feel fully earned.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Ruth’s history with the foreman, her arrival at the ranch would lose a personal danger that complicates her pursuit of the reward.</p>
+<h2>Work needed · Later consequences</h2><p>Develop the foreman’s recognition of Ruth and its consequences, especially when he joins Elias at the crossing; otherwise the threat of arrest has little payoff.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The foreman connects Ruth’s lost farm to the danger at the ranch, giving her choice to help Mara an additional personal cost.</p>
+<div class="take">Develop · Plan Two</div><p>The foreman gives Ruth a more personal stake in the suspense, and developing his role could strengthen both her arc and the escape.</p>
+</div></details>
+</div></details></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section>
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Mara Voss</b> Escape the ranch and reclaim the inheritance her husband controls.</p>
+<p><b>Elias Voss</b> Keep Mara at the ranch until he can sell her inherited land.</p>
+<p><b>Ruth Calder</b> Earn enough money to buy back her family&#x27;s small farm.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Mara Voss</b> Escape the ranch and reclaim the inheritance her husband controls.</p>
+<p><b>Elias Voss</b> Keep Mara at the ranch until he can sell her inherited land.</p>
+<p><b>Ruth Calder</b> Earn enough money to buy back her family&#x27;s small farm.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 1 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>In the autumn of 1882, Ruth finds Mara walking alone beside a dry creek, miles from the Voss ranch. A reward notice in town promises five hundred dollars for the rancher&#x27;s missing wife. Mara gives her name but says little on the ride home.</p>
+<p><b>Turn</b> At the sight of the ranch house, Mara asks Ruth not to announce their arrival until she has spoken to her privately.</p>
+<p><b>Outcome</b> <mark>Curious but unwilling to forfeit the reward, Ruth agrees to stop at the barn.</mark></p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>In the autumn of 1882, Ruth finds Mara walking alone beside a dry creek, miles from the Voss ranch. A reward notice in town promises five hundred dollars for the rancher&#x27;s missing wife. Mara gives her name but says little on the ride home. Near the ranch, Ruth recognizes the foreman as the man who took her family&#x27;s farm for a gambling debt; he has threatened to have her arrested if she comes near him again.</p>
+<p><b>Turn</b> At the sight of the ranch house, Mara asks Ruth not to announce their arrival until she has spoken to her privately.</p>
+<p><b>Outcome</b> <mark>Curious but unwilling to forfeit the reward, Ruth agrees to stop at the barn.</mark></p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 2 · Mara Voss</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Inside the barn, Mara offers Ruth a thousand dollars to take her away again. She explains that Elias intercepted her letters and kept her from leaving after she refused to sell land inherited from her mother.</p>
+<p><b>Turn</b> Mara produces a bank draft hidden in her boot, but it must be signed by the banker in town before Ruth can collect.</p>
+<p><b>Outcome</b> Ruth doubts the promise, yet hides Mara when Elias comes looking.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Inside the barn, Mara offers Ruth a thousand dollars to take her away again. Mara explains that Elias intercepted her letters and kept her from leaving after she refused to sell land inherited from her mother. Ruth admits she stopped at the barn partly to avoid the foreman, and Mara promises not to call him over.</p>
+<p><b>Turn</b> Mara produces a bank draft hidden in her boot, but it must be signed by the banker in town before Ruth can collect.</p>
+<p><b>Outcome</b> Ruth doubts the promise, yet hides Mara when Elias comes looking.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 3 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Elias welcomes Ruth into the house and counts out the reward. He says Mara has been confused since a fever and begs Ruth to tell him where she is.</p>
+<p><b>Turn</b> He mentions the bank draft before Ruth has said anything about it, then admits he searched Mara&#x27;s room after she disappeared.</p>
+<p><b>Outcome</b> Ruth leaves the money on the table and claims she saw Mara heading toward town.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Elias welcomes Ruth into the house and counts out the reward. He says Mara has been confused since a fever and begs Ruth to tell him where she is.</p>
+<p><b>Turn</b> He mentions the bank draft before Ruth has said anything about it, then admits he searched Mara&#x27;s room after she disappeared.</p>
+<p><b>Outcome</b> Ruth leaves the money on the table and claims she saw Mara heading toward town.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 4 · Mara Voss</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Mara and Ruth slip away in a supply wagon while Elias saddles a horse. At the river crossing, they see him returning with two ranch hands; the road to town is blocked.</p>
+<p><b>Turn</b> Mara recognizes a narrow track across her own land, passable by wagon if they leave their supplies behind.</p>
+<p><b>Outcome</b> They take the track and reach town ahead of Elias, though he has seen where they went.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mara and Ruth slip away in a supply wagon while Elias saddles a horse. At the river crossing, they see him returning with two ranch hands, the foreman among them; the road to town is blocked.</p>
+<p><b>Turn</b> Mara recognizes a narrow track across her own land, passable by wagon if they leave their supplies behind.</p>
+<p><b>Outcome</b> They take the track and reach town ahead of Elias, though he has seen where they went.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 5 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>At the bank, Mara signs the draft and asks the banker to witness a letter forbidding the sale of her land. Elias arrives as Ruth receives her money.</p>
+<p><b>Turn</b> Mara tells him, in front of the banker and several customers, that she left of her own accord and will seek a lawyer.</p>
+<p><b>Outcome</b> Elias departs without her. Ruth buys a ticket toward her family farm; Mara boards the same train, carrying her deed and choosing her own destination.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>At the bank, Mara signs the draft and asks the banker to witness a letter forbidding the sale of her land. Elias arrives as Ruth receives her money.</p>
+<p><b>Turn</b> Mara tells him, in front of the banker and several customers, that she left of her own accord and will seek a lawyer.</p>
+<p><b>Outcome</b> Elias departs without her. Ruth buys a ticket toward her family farm; Mara boards the same train, carrying her deed and choosing her own destination.</p>
+</div>
+</div>
+</section>
+<footer>16 December 2026 &nbsp; / &nbsp; Terra &nbsp; / &nbsp; Six readings per story</footer>
+</article>
+<article id="pair2" aria-labelledby="title2">
+<div class="intro"><small>Story 02 &nbsp; / &nbsp; Farce</small><h1 id="title2">The Vanishing Mayor</h1><p>Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<div class="verdict">
+<div class="score">
+<div><h2>Creative potential</h2><span class="total">Plan One · 6/6</span><div class="votes">Plan One 6 &nbsp; / &nbsp; Plan Two 0 &nbsp; / &nbsp; Tie 0</div></div>
+<div><h2>Terra would develop</h2><span class="total">Plan One · 6/6</span><div class="votes">Plan One 6 &nbsp; / &nbsp; Plan Two 0 &nbsp; / &nbsp; Tie 0</div></div>
+</div>
+<p class="explain">The goose gives Prudence a comic predicament of her own. Every reading wanted to see her take the Golden Rabbit before it turns up in the biscuit tin.</p>
+<details class="expand"><summary>Read all six assessments</summary>
+<p class="note">Votes and headings use the plan numbers below. Inside Terra’s answers, “one” means the plan it saw first in that reading. The order is listed for each call. A clear choice needs five votes, including at least two in each order.</p>
+<div class="judges">
+<details class="ballot"><summary>Call 02 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose and biscuit-tin hiding place, Prudence’s final production of the Golden Rabbit would lose a playful payoff to her own secret mission.</p>
+<h2>Work needed · Continuity</h2><p>Show how Prudence takes the trophy before hiding it in the tea room; otherwise her goose-foiling mission skips an essential step.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s wish for a peaceful evening, her guilty return with biscuits would lose its modest emotional turn and the contrast between her quiet tea and the backstage panic.</p>
+<h2>Work needed · Later consequences</h2><p>Give Prudence’s desire to avoid judging more consequence when she returns and awards the prize; her guilt is a promising turn, but her original reluctance is quickly set aside.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose gives Prudence an independent comic predicament and makes the trophy’s appearance a surprise that feeds the rivals’ final argument.</p>
+<div class="take">Develop · Plan One</div><p>With the trophy’s journey clarified, the goose subplot gives the mayor more to do and brings an extra strand of silliness into the shared-award ending.</p>
+</div></details>
+<details class="ballot"><summary>Call 06 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose, Prudence’s biscuit-tin reveal would lose a comic motive and an extra connection to the magicians’ final argument over the trophy.</p>
+<h2>Work needed · Missing action</h2><p>Show Prudence taking the trophy before she hides it, and connect that choice to her tea-room retreat; otherwise her stated goal and her departure pull apart.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s escape from judging, her tea-room return would lose its gentle payoff: the rivals’ panic has interrupted the peaceful evening she wanted.</p>
+<h2>Work needed · Missing action</h2><p>Give Mel and Dot a clearer reason to abandon their competing searches and begin a joint apology; that shift would make their shared award feel earned.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose gives the trophy a comic life beyond the competition and makes its reappearance a more satisfying final flourish.</p>
+<div class="take">Develop · Plan One</div><p>With Prudence’s protective action established, the goose and biscuit tin offer a richer payoff while preserving the silly rivalry and mistaken disappearance.</p>
+</div></details>
+<details class="ballot"><summary>Call 10 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose, Prudence’s biscuit-tin reveal would lose its playful payoff, and her own quiet adventure would be less entangled with the contest.</p>
+<h2>Work needed · Continuity</h2><p>Clarify when Prudence takes the trophy: she spots the approaching goose, but the plan never shows her acquiring the Golden Rabbit before hiding it in the tea room.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s wish for a peaceful evening, her guilty return with the biscuits would lose its relatable emotional turn amid the magicians’ chaos.</p>
+<h2>Work needed · Later consequences</h2><p>Give Prudence’s desire to avoid judging a clearer payoff when she returns and awards the trophy; her guilt explains her return but not quite her renewed willingness to judge.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose adds a second comic pursuit and gives the trophy’s final appearance a satisfying connection to Prudence’s story.</p>
+<div class="take">Develop · Plan One</div><p>With the trophy’s movement clarified, the goose plot offers a stronger comic payoff while preserving the rival magicians’ farcical double act.</p>
+</div></details>
+<details class="ballot"><summary>Call 14 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose, Prudence’s reveal of the Golden Rabbit in the biscuit tin would lose its extra comic surprise and her own reason to outwit a rival.</p>
+<h2>Work needed · Continuity</h2><p>Show Prudence taking the trophy before she hides it, and connect that choice to her departure for tea; otherwise her stated goal and the trophy’s sudden appearance in the tin are hard to follow.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s escape for tea, her return with biscuits would lose its payoff: the supposed grand disappearance is simply a mayor seeking peace.</p>
+<h2>Work needed · Missing action</h2><p>Give Dot a meaningful use of distraction during the search or apology; otherwise her stated reluctance to admit relying on it has little effect on the rivalry.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose gives Prudence an active comic contest of her own and makes the final trophy appearance a more satisfying echo of the magicians’ claims.</p>
+<div class="take">Develop · Plan One</div><p>With Prudence’s trophy rescue made clear, the goose can enrich the farce without displacing the rival magicians’ central predicament.</p>
+</div></details>
+<details class="ballot"><summary>Call 18 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose, Prudence’s biscuit-tin reveal would lose its comic payoff and her disappearance a competing purpose beyond escaping the show.</p>
+<h2>Work needed · Missing action</h2><p>Show Prudence taking the trophy before she hides it in the tea room; otherwise her protective scheme and the final reveal lack a connecting action.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s desire for a peaceful evening, her guilty return with biscuits would lose its small emotional turn and the farce a sympathetic counterpoint to the rivalry.</p>
+<h2>Work needed · Later consequences</h2><p>Give Prudence’s guilt and the magicians’ apology enough weight to make her decision to reward them feel earned, despite their competing false claims.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose gives the mayor an independent comic predicament and turns the trophy’s appearance into a payoff for both her plot and the magicians’ final argument.</p>
+<div class="take">Develop · Plan One</div><p>With the trophy’s journey clarified, the goose plot offers an extra strand of farce that pays off in the shared-award finale.</p>
+</div></details>
+<details class="ballot"><summary>Call 22 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the trophy-stealing goose, Prudence’s biscuit-tin reveal would lose its comic disguise and the trophy would be merely a prize rather than something she has protected.</p>
+<h2>Work needed · Missing action</h2><p>Show Prudence taking the trophy before she reaches the tea room, and make that choice sit clearly alongside her departure for tea. Her protective goal otherwise lacks its crucial action.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Prudence’s escape for tea, her return with biscuits would lose its payoff: the supposed disappearance is simply her bid for a peaceful evening.</p>
+<h2>Work needed · Missing action</h2><p>Give Dot’s reliance on distractions a consequential moment in the search or apology; otherwise her stated reluctance to admit it has little bearing on the rivalry.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The goose adds a second comic pursuit and gives the trophy reveal an opportunity to surprise, while preserving the rivals’ accidental double act.</p>
+<div class="take">Develop · Plan One</div><p>With Prudence’s retrieval established, the goose gives her a more active comic role and makes the final appearance of the shared trophy more satisfying.</p>
+</div></details>
+</div></details></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section>
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Magnifico Mel</b> To win the town’s Golden Rabbit trophy and prove his magic is grander than his rival’s.</p>
+<p><b>Dazzling Dot</b> To win the trophy without admitting that her best tricks rely on elaborate distractions.</p>
+<p><b>Mayor Prudence Pickle</b> To keep the Golden Rabbit trophy safe from the town’s notorious trophy-stealing goose.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Magnifico Mel</b> To win the town’s Golden Rabbit trophy and prove his magic is grander than his rival’s.</p>
+<p><b>Dazzling Dot</b> To win the trophy without admitting that her best tricks rely on elaborate distractions.</p>
+<p><b>Mayor Prudence Pickle</b> To enjoy one peaceful evening without being asked to judge another local competition.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 1 · Mayor Prudence Pickle</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>At the small-town magic show, Prudence discovers that judging the Golden Rabbit contest requires her to sit onstage wearing a sequined carrot crown. She also spots the town’s notorious trophy-stealing goose waddling toward the Golden Rabbit. <mark>While Mel and Dot argue over whose introduction she should read first, she slips behind a curtain in search of a quiet cup of tea.</mark></p>
+<p><b>Turn</b> A stagehand, seeing the empty chair, announces that the mayor has vanished.</p>
+<p><b>Outcome</b> The audience applauds wildly, and both magicians bow.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>At the small-town magic show, Prudence discovers that judging the Golden Rabbit contest requires her to sit onstage wearing a sequined carrot crown. <mark>While Mel and Dot argue over whose introduction she should read first, she slips behind a curtain in search of a quiet cup of tea.</mark></p>
+<p><b>Turn</b> A stagehand, seeing the empty chair, announces that the mayor has vanished.</p>
+<p><b>Outcome</b> The audience applauds wildly, and both magicians bow.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 2 · Magnifico Mel</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Mel claims the disappearance as the triumph of his patented Municipal Mistification. Dot insists it was her own Civic Evaporation. Neither has the faintest idea where Prudence went, but the crowd demands that the winner bring her back.</p>
+<p><b>Turn</b> Mel promises to restore the mayor before the interval bell.</p>
+<p><b>Outcome</b> Dot makes the same promise, and they rush backstage in opposite directions.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mel claims the disappearance as the triumph of his patented Municipal Mistification. Dot insists it was her own Civic Evaporation. Neither has the faintest idea where Prudence went, but the crowd demands that the winner bring her back.</p>
+<p><b>Turn</b> Mel promises to restore the mayor before the interval bell.</p>
+<p><b>Outcome</b> Dot makes the same promise, and they rush backstage in opposite directions.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 3 · Dazzling Dot</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Dot searches prop trunks, dressing rooms and a suspiciously large hat. Mel keeps appearing with increasingly unconvincing substitutes, including a mop in a sash. Dot offers the mop a biscuit to prove it is not the mayor.</p>
+<p><b>Turn</b> A muffled voice calls, “I’d love one!” from inside the scenery cupboard.</p>
+<p><b>Outcome</b> They open it to find the town’s retired ventriloquist and his peckish puppet.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Dot searches prop trunks, dressing rooms and a suspiciously large hat. Mel keeps appearing with increasingly unconvincing substitutes, including a mop in a sash. Dot offers the mop a biscuit to prove it is not the mayor.</p>
+<p><b>Turn</b> A muffled voice calls, “I’d love one!” from inside the scenery cupboard.</p>
+<p><b>Outcome</b> They open it to find the town’s retired ventriloquist and his peckish puppet.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 4 · Mayor Prudence Pickle</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Prudence has found the tea room, where she hides the Golden Rabbit in a biscuit tin and enjoys a peaceful pot of tea. Through the door she hears Mel and Dot frantically blaming each other for her disappearance, followed by a disappointed honk.</p>
+<p><b>Turn</b> The interval bell rings, followed by the audience chanting her name.</p>
+<p><b>Outcome</b> Hearing the goose waddle away, she takes the biscuit tin and returns to the stage.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Prudence has found the tea room, where she enjoys a peaceful pot and a plate of biscuits. Through the door she hears Mel and Dot frantically blaming each other for her disappearance.</p>
+<p><b>Turn</b> The interval bell rings, followed by the audience chanting her name.</p>
+<p><b>Outcome</b> Feeling slightly guilty, she takes the remaining biscuits and returns to the stage.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 5 · Magnifico Mel</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back; she explains about the goose and offers them a biscuit.</p>
+<p><b>Turn</b> The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.</p>
+<p><b>Outcome</b> She produces the Golden Rabbit from the biscuit tin and awards it to them to share. They immediately begin arguing over who made the trophy appear.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back; she explains that she went for tea and offers them a biscuit.</p>
+<p><b>Turn</b> The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.</p>
+<p><b>Outcome</b> She awards them the Golden Rabbit to share. They immediately begin arguing over who made the trophy appear.</p>
+</div>
+</div>
+</section>
+<footer>16 December 2026 &nbsp; / &nbsp; Terra &nbsp; / &nbsp; Six readings per story</footer>
+</article>
+<article id="pair3" aria-labelledby="title3">
+<div class="intro"><small>Story 03 &nbsp; / &nbsp; Romantic comedy</small><h1 id="title3">Unclaimed</h1><p>Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.</p></div>
+<div class="verdict">
+<div class="score">
+<div><h2>Creative potential</h2><span class="total">Plan One · 6/6</span><div class="votes">Plan One 6 &nbsp; / &nbsp; Plan Two 0 &nbsp; / &nbsp; Tie 0</div></div>
+<div><h2>Terra would develop</h2><span class="total">Plan One · 6/6</span><div class="votes">Plan One 6 &nbsp; / &nbsp; Plan Two 0 &nbsp; / &nbsp; Tie 0</div></div>
+</div>
+<p class="explain">All six readings spotted the stray recipe and chose the letter. Three also asked what Mara would do differently with Elliot once she understood her mother’s reply.</p>
+<details class="expand"><summary>Read all six assessments</summary>
+<p class="note">Votes and headings use the plan numbers below. Inside Terra’s answers, “one” means the plan it saw first in that reading. The order is listed for each call. A clear choice needs five votes, including at least two in each order.</p>
+<div class="judges">
+<details class="ballot"><summary>Call 03 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the letter reaching Mara’s mother, Nina’s revelation that her mother wrote back would lose its chance to complicate Mara’s grief and reshape what she thought their estrangement meant.</p>
+<h2>Work needed · Later consequences</h2><p>Replace the stray recipe reference with the letter, then give Mara’s discovery a clearer effect on her choices and connection with Elliot. The wedding delivery and coffee invitation currently follow much as they do without the revelation.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the mistaken recipe hunt, Mara’s discovery that her mother’s note referred to a photographed cake would lose its comic reversal and its connection to the wedding.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Nina can keep the suitcase as collateral for its return when she has borrowed it from Mara; the closing joke otherwise confuses their arrangement.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter gives Mara a more emotionally consequential surprise, while her wish to keep it private creates tension with Elliot’s curiosity and Nina’s disclosure.</p>
+<div class="take">Develop · Plan One</div><p>With the revelation carried through to the ending, the letter offers richer emotional development without sacrificing the auction’s dry comedy.</p>
+</div></details>
+<details class="ballot"><summary>Call 07 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Nina’s revelation that she delivered the unsent letter, Mara’s realization that her mother answered it would lose its emotional force and surprise.</p>
+<h2>Work needed · Continuity</h2><p>Replace the stray reference to a recipe in Scene 1 with the letter; otherwise Mara’s reason for bidding briefly becomes unclear.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the mistaken recipe clue, Nina’s recognition of the photographed cake and Mara’s delivery of a cake made from the recipe would lose their comic payoff.</p>
+<h2>Work needed · Missing action</h2><p>Give Mara a meaningful response to learning the recipe came from Nina’s bakery, so her mother’s apparent clue and the recovered recipe have emotional consequences beyond the wedding cake.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter turns the empty suitcase into a discovery about Mara’s relationship with her mother, giving the romantic comedy a stronger emotional counterpoint.</p>
+<div class="take">Develop · Plan One</div><p>The letter’s unexpected journey offers richer emotional development while preserving the dry auction and wedding comedy, and its most conspicuous inconsistency is easily corrected.</p>
+</div></details>
+<details class="ballot"><summary>Call 11 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Nina revealing that she delivered the letter, Mara’s admission that her mother wrote back would lose its chance to recast their estrangement in a quietly surprising way.</p>
+<h2>Work needed · Later consequences</h2><p>Correct the stray reference to a recipe, then develop what Mara’s mother’s reply meant and how Nina’s disclosure affects Mara’s choices. The wedding and coffee currently proceed almost unchanged after a major emotional revelation.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Nina recognizing the cake in the photograph, Mara would lose the comic deflation of her mistaken quest and the unexpected recovery of a connection to her mother.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Nina recognizes the cake and shop display from the photograph, and why her old tag remains on the case at the auction. Those links carry the recipe reveal.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter gives Mara a more conflicted emotional stake and makes Nina’s intervention consequential, while leaving room for the same dry romantic comedy.</p>
+<div class="take">Develop · Plan One</div><p>With the consequences developed, the letter offers a richer emotional turn beneath the understated romance without sacrificing the auction’s comic premise.</p>
+</div></details>
+<details class="ballot"><summary>Call 15 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Nina’s revelation that she delivered the angry letter, Mara’s realization that her mother answered it would lose its emotional force and reframe their estrangement less poignantly.</p>
+<h2>Work needed · Continuity</h2><p>Replace the stray reference to a recipe in Scene 1 with the letter; otherwise Mara’s reason for bidding contradicts her setup.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the cake-photo misunderstanding, Mara’s search would lose its comic reversal and the wedding cake’s connection to her mother.</p>
+<h2>Work needed · Later consequences</h2><p>Clarify how Nina can send the recipe and how Mara has time to make the cake before the wedding, so the final gesture follows convincingly from the discovery.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter gives Mara a more charged reason to bid and makes the mistaken suitcase lead to an unexpected emotional discovery, while preserving the dry romantic comedy.</p>
+<div class="take">Develop · Plan One</div><p>Its letter revelation gives the romance a richer emotional backdrop, and its most conspicuous inconsistency is easily corrected.</p>
+</div></details>
+<details class="ballot"><summary>Call 19 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the letter revelation, Mara would lose the unsettling realization that her mother read words she never meant to send, and that their later correspondence may have been a response.</p>
+<h2>Work needed · Later consequences</h2><p>Replace the stray recipe reference with the letter, then give Mara’s discovery room to affect her dealings with Nina and Elliot; the wedding currently proceeds as though the revelation made little difference.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the mistaken recipe hunt, Mara would lose the comic deflation of discovering that her mother’s cryptic note referred to a photographed cake, not a family secret.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Nina recognizes the cake in the photograph and why the suitcase is collateral for its own return; both details currently distract from the resolution.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter gives Mara’s grief an unresolved conflict and makes Nina’s helpfulness unexpectedly intrusive, offering richer emotional and comic possibilities than the recipe misunderstanding.</p>
+<div class="take">Develop · Plan One</div><p>With its emotional consequences developed, the letter plot offers a more surprising foundation for Mara and Elliot’s connection while retaining the dry auction and wedding comedy.</p>
+</div></details>
+<details class="ballot"><summary>Call 23 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan One</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Nina’s revelation that she delivered the unsent letter, Mara’s mother’s reply loses its surprising new meaning, and Mara loses a chance to reconsider their estrangement.</p>
+<h2>Work needed · Continuity</h2><p>Replace the stray reference to a recipe in Scene 1 with the letter; otherwise Mara’s reason for bidding is confused.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the mistaken cake clue and recovered recipe, Mara’s wedding cake loses its comic payoff and its connection to her mother.</p>
+<h2>Work needed · Missing action</h2><p>Give Mara an opportunity to respond to learning the recipe’s ordinary origin, so her decision to bake the cake feels emotionally motivated rather than merely convenient.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan One</div><p>The letter gives the mistaken suitcase a more emotionally consequential surprise while leaving room for the same dry courtship.</p>
+<div class="take">Develop · Plan One</div><p>Its letter revelation offers richer emotional development alongside the romantic comedy, and the most conspicuous continuity error is readily corrected.</p>
+</div></details>
+</div></details></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section>
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Mara Bell</b> Buy back a green suitcase she believes contains a letter she wrote to her estranged mother and never meant her to read.</p>
+<p><b>Elliot Shaw</b> Buy the suitcase as a prop for his sister’s wedding, proving he can complete one simple errand.</p>
+<p><b>Nina Shaw</b> Keep her wedding inexpensive and her brother from turning it into a referendum on his competence.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Mara Bell</b> Recover a handwritten recipe she believes was hidden in the suitcase before her late mother could share it.</p>
+<p><b>Elliot Shaw</b> Buy the suitcase as a prop for his sister’s wedding, proving he can complete one simple errand.</p>
+<p><b>Nina Shaw</b> Keep her wedding inexpensive and her brother from turning it into a referendum on his competence.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 1 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>At an auction of unclaimed luggage, Mara spots a green suitcase like the one in a photograph her late mother left behind. Years ago, Mara slipped an angry, unsent letter to her mother into the lining of a green suitcase at a charity shop. She would rather a stranger did not find it.</p>
+<p><b>Turn</b> The auctioneer opens the case and announces that it is empty.</p>
+<p><b>Outcome</b> <mark>Mara decides the recipe must be concealed in the lining and registers to bid.</mark></p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>At an auction of unclaimed luggage, Mara spots the distinctive green suitcase in a photograph her mother left behind. A note on the back says, “The cake is in the green one.” Mara assumes this refers to her mother’s elusive wedding-cake recipe, not an actual cake.</p>
+<p><b>Turn</b> The auctioneer opens the case and announces that it is empty.</p>
+<p><b>Outcome</b> <mark>Mara decides the recipe must be concealed in the lining and registers to bid.</mark></p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 2 · Elliot Shaw</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Elliot has been sent to find a vintage suitcase for guests to deposit cards at Nina’s wedding. The green one matches her instructions exactly. He bids against Mara, who regards each raised paddle as a personal failing.</p>
+<p><b>Turn</b> Mara mutters that she needs the case because of her mother; Elliot, picturing a bereavement more recent than it is, pauses.</p>
+<p><b>Outcome</b> The auctioneer mistakes his sympathetic nod for a bid, and the price climbs past Elliot’s budget.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Elliot has been sent to find a vintage suitcase for guests to deposit cards at Nina’s wedding. The green one matches her instructions exactly. He bids against Mara, who regards each raised paddle as a personal failing.</p>
+<p><b>Turn</b> Mara mutters that she needs the case for her mother; Elliot, picturing a bereavement more recent than it is, pauses.</p>
+<p><b>Outcome</b> The auctioneer mistakes his sympathetic nod for a bid, and the price climbs past Elliot’s budget.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 3 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Mara wins the suitcase and immediately examines its lining. Elliot offers to help, partly from curiosity and partly because Nina will expect an explanation for the missing prop. They find a luggage tag bearing Nina’s name.</p>
+<p><b>Turn</b> Elliot recognizes the tag: Nina had attached it to a display case at a charity shop, then left without buying it.</p>
+<p><b>Outcome</b> Mara realizes this may not be the suitcase in her mother’s photograph, or the one with her letter.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mara wins the suitcase and immediately examines its lining. Elliot offers to help, partly from curiosity and partly because Nina will expect an explanation for the missing prop. They find a luggage tag bearing Nina’s name.</p>
+<p><b>Turn</b> Elliot recognizes the tag: Nina had attached it to a display case at a charity shop, then left without buying it.</p>
+<p><b>Outcome</b> Mara realizes the suitcase in her mother’s photograph may not be this suitcase at all.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 4 · Nina Shaw</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Summoned to the auction house, Nina studies the photograph and recognizes the shop’s old display. She remembers the green display case had been damaged and replaced. Mara describes the letter she hid in its lining. Nina recalls finding it when the old case was taken apart and recognizing the addressee as a bakery customer.</p>
+<p><b>Turn</b> Nina admits she gave the letter to Mara’s mother, who thanked her and said she would write back.</p>
+<p><b>Outcome</b> Mara is quiet for a moment, then says her mother did write back. Nina asks whether she can borrow the suitcase for the wedding.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Summoned to the auction house, Nina studies the photograph and recognizes the shop’s old display. She also recognizes the cake: her bakery made it for Mara’s mother’s retirement party. The note was a reminder of where the cake had been placed for the photograph.</p>
+<p><b>Turn</b> Nina remembers that Mara’s mother had asked for the recipe afterward and left an email address.</p>
+<p><b>Outcome</b> Nina offers to send Mara the recipe and asks whether she can borrow the suitcase for the wedding.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 5 · Elliot Shaw</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>At the wedding, Mara delivers the suitcase and a cake from Nina’s bakery, whose driver has gone to the wrong venue. Elliot thanks her for rescuing his errand; she points out that he did manage to spend her money on it.</p>
+<p><b>Turn</b> When he asks her to dance, she proposes coffee instead, where neither will be required to perform in public.</p>
+<p><b>Outcome</b> They leave together after the cake is served, while Nina keeps the suitcase as collateral for its return.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>At the wedding, Mara delivers the suitcase and a cake made from the recovered recipe. Elliot thanks her for rescuing his errand; she points out that he did manage to spend her money on it.</p>
+<p><b>Turn</b> When he asks her to dance, she proposes coffee instead, where neither will be required to perform in public.</p>
+<p><b>Outcome</b> They leave together after the cake is served, while Nina keeps the suitcase as collateral for its return.</p>
+</div>
+</div>
+</section>
+<footer>16 December 2026 &nbsp; / &nbsp; Terra &nbsp; / &nbsp; Six readings per story</footer>
+</article>
+<article id="pair4" aria-labelledby="title4">
+<div class="intro"><small>Story 04 &nbsp; / &nbsp; Gothic horror</small><h1 id="title4">Before Dusk</h1><p>Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<div class="verdict">
+<div class="score">
+<div><h2>Creative potential</h2><span class="total">Plan Two · 6/6</span><div class="votes">Plan One 0 &nbsp; / &nbsp; Plan Two 6 &nbsp; / &nbsp; Tie 0</div></div>
+<div><h2>Terra would develop</h2><span class="total">Plan Two · 6/6</span><div class="votes">Plan One 0 &nbsp; / &nbsp; Plan Two 6 &nbsp; / &nbsp; Tie 0</div></div>
+</div>
+<p class="explain">Elias has seen what keeping a picture can cost. Mara wants to keep one anyway. Five readings asked how that danger carries through the blackout and the relighting of the beacon.</p>
+<details class="expand"><summary>Read all six assessments</summary>
+<p class="note">Votes and headings use the plan numbers below. Inside Terra’s answers, “one” means the plan it saw first in that reading. The order is listed for each call. A clear choice needs five votes, including at least two in each order.</p>
+<div class="judges">
+<details class="ballot"><summary>Call 04 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without Mara’s early recognition of her sister’s drawing style, her arrival would lose an immediate personal connection to the haunting and a reason to press Elias for answers.</p>
+<h2>Work needed · Continuity</h2><p>Mara recognizes the drawing after Elias has burned it; give her a chance to see it first. Her recognition can then meaningfully shape her pursuit of the truth.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the earlier warning that keeping a picture endangers the lamp, Mara’s decision to keep the supper picture would lose its immediate conflict with Elias and the approaching vessel.</p>
+<h2>Work needed · Later consequences</h2><p>Clarify why the lamp goes dark after the hand withdraws and how relighting it resolves the danger despite Mara keeping the picture. The ending should make the haunting’s response to their actions feel earned.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The established cost of keeping a picture makes the confession scene a sharper conflict between protecting the living and acknowledging the dead.</p>
+<div class="take">Develop · Plan Two</div><p>Its stronger conflict around the picture gives the characters more to risk and confront, while the consequences of their choice can be clarified in development.</p>
+</div></details>
+<details class="ballot"><summary>Call 08 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the sister’s recognizable drawing style, Mara’s arrival would lose its immediate connection between her search and the mysterious pictures.</p>
+<h2>Work needed · Continuity</h2><p>Mara recognizes the artist’s style just after Elias burns the picture; clarify how she sees enough of it to make that recognition.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the earlier flooding when Elias kept a picture, Mara’s decision to preserve the new one would lose its apparent danger and conflict with Elias.</p>
+<h2>Work needed · Later consequences</h2><p>Clarify what happens to the picture Mara keeps and why the beacon can be relit despite it. That would make the apparent danger of preserving it matter through the ending.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>Mara’s need for evidence collides with Elias’s fear for the lighthouse, giving the supernatural warning a sharper role in their confrontation.</p>
+<div class="take">Develop · Plan Two</div><p>Its added conflict gives Mara a more consequential choice and makes Elias’s plea more urgent. Clarifying the picture’s later effect would let that tension carry through the resolution.</p>
+</div></details>
+<details class="ballot"><summary>Call 12 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the sister’s recognizable drawing style, the final picture and ring would lose a personal connection between Mara and the presence seeking acknowledgment.</p>
+<h2>Work needed · Continuity</h2><p>Mara cannot recognize the drawing style in Scene 1 after Elias has burned the picture; give her a chance to see it or place the recognition later.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the earlier warning that keeping a picture endangers the lamp, Mara’s decision to keep the supper drawing would lose its immediate cost and conflict with Elias.</p>
+<h2>Work needed · Later consequences</h2><p>Clarify why the lamp still goes dark after Elias promises to confess, and how relighting it resolves the danger while the picture remains.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The established danger makes the premature picture a sharper gothic dilemma: preserving evidence for Mara may put another vessel at risk.</p>
+<div class="take">Develop · Plan Two</div><p>Its supernatural warning gives the supper scene stronger character conflict, and the consequences can be clarified without rebuilding the story.</p>
+</div></details>
+<details class="ballot"><summary>Call 16 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the early recognition of her sister’s drawing style, Mara would lose an immediate, personal reason to connect the pictures to the wreck.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Mara recognizes the artist’s way of drawing hands in a picture described only as fish and potatoes; her early recognition helps motivate the search.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the earlier flooding and Mara’s refusal to burn the new picture, the supper scene would lose a conflict between preserving evidence and Elias’s fear for the lighthouse.</p>
+<h2>Work needed · Later consequences</h2><p>Clarify what happens to the retained picture and why the beacon can stay lit despite Elias’s earlier experience. That would make the resolution feel consistent without removing the mystery.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The picture becomes something the characters actively disagree over, giving Mara’s search and Elias’s fear a sharper collision at the table.</p>
+<div class="take">Develop · Plan Two</div><p>Its stronger conflict over the picture gives the shared confession and haunting more dramatic pressure, and the supernatural consequences can be clarified without rebuilding the story.</p>
+</div></details>
+<details class="ballot"><summary>Call 20 &nbsp;·&nbsp; Plan Two then Plan One &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the early recognition of her sister’s hand in the drawings, Mara’s search would lose a potentially intimate connection to the haunting from the moment she arrives.</p>
+<h2>Work needed · Continuity</h2><p>Mara recognizes the drawing after Elias has burned it and before he has mentioned the pictures. Give her a plausible opportunity to see one, and clarify Elias’s recognition of the ring.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without the earlier warning that keeping a picture threatens the lamp, Mara’s decision to keep the supper drawing would lose its immediate danger and its conflict with Elias’s fear.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Elias recognizes the sister’s ring despite not knowing passengers were aboard; his recognition otherwise raises an unexplained question about the wreck.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>The retained picture makes the demand to acknowledge the dead compete directly with the duty to protect the living, giving the supper scene sharper gothic tension.</p>
+<div class="take">Develop · Plan Two</div><p>Its supernatural warning makes the climactic choice more consequential, while the needed clarification does not require reshaping the story.</p>
+</div></details>
+<details class="ballot"><summary>Call 24 &nbsp;·&nbsp; Plan One then Plan Two &nbsp;·&nbsp; Develop &nbsp; Plan Two</summary>
+<div class="sides">
+<div><div class="tag">Plan One</div>
+<h2>What would be lost?</h2><p>Without the early recognition of her sister’s drawing style, Mara’s arrival would lose its immediate, uncanny connection to the pictures.</p>
+<h2>Work needed · Continuity</h2><p>Clarify how Mara recognizes the drawing style in Scene 1 when Elias has already burned the picture; the recognition currently depends on evidence she cannot see.</p></div>
+<div><div class="tag">Plan Two</div>
+<h2>What would be lost?</h2><p>Without Elias’s experience of the lamp dimming when he kept a picture, Mara’s decision to preserve the new one would lose much of its danger and conflict.</p>
+<h2>Work needed · Later consequences</h2><p>Develop the consequences of Mara keeping the picture: the lamp fails, but the plan does not clearly address whether preserving it caused that failure or what changes when the beacon is relit.</p></div>
+</div>
+<div class="review">
+<div class="take">Potential · Plan Two</div><p>Mara’s choice pits evidence of her sister against Elias’s fear for the lighthouse, giving the supernatural threat a sharper role in their conflict.</p>
+<div class="take">Develop · Plan Two</div><p>Its stronger conflict over the picture gives Mara a consequential choice, and clarifying the supernatural consequences would make the ending more satisfying.</p>
+</div></details>
+</div></details></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section>
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Elias Vane</b> Keep the lighthouse burning and conceal his part in an old shipwreck.</p>
+<p><b>Mara Bell</b> Learn what happened to her sister, who vanished in the wreck.</p>
+<p><b>Agnes Rook</b> Make the living acknowledge the dead before the sea claims another life.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Elias Vane</b> Keep the lighthouse burning and conceal his part in an old shipwreck.</p>
+<p><b>Mara Bell</b> Learn what happened to her sister, who vanished in the wreck.</p>
+<p><b>Agnes Rook</b> Make the living acknowledge the dead before the sea claims another life.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 1 · Elias Vane</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>On a bleak island in 1906, Elias wakes to find another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month the pictures have appeared each morning, though no footprints cross the wet ground. <mark>He burns this one, as he has burned the rest.</mark></p>
+<p><b>Turn</b> At noon, Mara arrives from the mainland carrying a photograph of her missing sister. She recognizes the artist’s distinctive way of drawing hands.</p>
+<p><b>Outcome</b> Elias lets her stay until the next boat, but hides the photograph when she is not looking.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>On a bleak island in 1906, Elias wakes to find another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month the pictures have appeared each morning, though no footprints cross the wet ground. Once Elias kept one until evening; the lamp dimmed and seawater rose through the floor until he fed the picture to the grate. <mark>He burns this one, as he has burned the rest.</mark></p>
+<p><b>Turn</b> At noon, Mara arrives from the mainland carrying a photograph of her missing sister. Elias tells her about the pictures, but Mara is angry that he has left her none to examine.</p>
+<p><b>Outcome</b> Elias lets her stay until the next boat, but hides the photograph when she is not looking.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 2 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>While Elias tends the lamp, Mara searches the keeper’s rooms. She finds ash in the grate and a locked drawer containing the lighthouse log from the night of the wreck. Agnes Rook, the island’s elderly housekeeper, catches her trying to open it.</p>
+<p><b>Turn</b> Rather than stop her, Agnes produces the key and says she has been waiting for someone to ask about that night.</p>
+<p><b>Outcome</b> The log records a clear sky, although the official account blamed fog. Elias returns before Mara can read further.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>While Elias tends the lamp, Mara searches the keeper’s rooms. She finds ash in the grate and a locked drawer containing the lighthouse log from the night of the wreck. Agnes Rook, the island’s elderly housekeeper, catches her trying to open it.</p>
+<p><b>Turn</b> Rather than stop her, Agnes produces the key and says she has been waiting for someone to ask about that night.</p>
+<p><b>Outcome</b> The log records a clear sky, although the official account blamed fog. Elias returns before Mara can read further.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 3 · Agnes Rook</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Agnes prepares a rabbit stew as rain darkens the windows. She remembers the wreck and the cries that carried across the water. Elias has never admitted why the light went out, and she has never forgiven her own silence.</p>
+<p><b>Turn</b> Before dusk, a fresh picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s sister’s photograph.</p>
+<p><b>Outcome</b> Agnes retrieves the photograph from Elias’s room and sets it at the table. Elias begs her to put it away.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Agnes prepares a rabbit stew as rain darkens the windows. She remembers the wreck and the cries that carried across the water. Elias has never admitted why the light went out, and she has never forgiven her own silence.</p>
+<p><b>Turn</b> Before dusk, a fresh picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s sister’s photograph.</p>
+<p><b>Outcome</b> Mara recognizes her sister’s distinctive way of drawing hands in the picture. Agnes retrieves the photograph from Elias’s room and sets it at the table. Elias begs Agnes to put the photograph away and burn the picture before the lamp fails.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 4 · Elias Vane</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>The three sit down as the lamp begins to flicker. Elias confesses that he extinguished it to lure a cargo ship onto the rocks for its valuables. He had not known passengers were aboard. Agnes heard his plan but stayed silent, afraid of losing her home.</p>
+<p><b>Turn</b> Water seeps across the floor toward the empty chair, and a pale hand appears beside the photograph. Elias recognizes the ring Mara’s sister wore.</p>
+<p><b>Outcome</b> He promises to tell the authorities everything. The hand withdraws, but the lamp goes dark.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mara keeps the picture beside her as the three sit down and the lamp begins to flicker. Elias confesses that he extinguished it to lure a cargo ship onto the rocks for its valuables. He had not known passengers were aboard. Agnes heard his plan but stayed silent, afraid of losing her home.</p>
+<p><b>Turn</b> Water seeps across the floor toward the empty chair, and a pale hand appears beside the photograph. Elias recognizes the ring Mara’s sister wore.</p>
+<p><b>Outcome</b> He promises to tell the authorities everything. The hand withdraws, but the lamp goes dark.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Scene 5 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p>Mara climbs the tower with Elias and Agnes, carrying a lantern through the salt-cold dark. Together they relight the beacon before a vessel reaches the island’s treacherous shore. At dawn, Elias signals the vessel and gives its captain his confession; Agnes adds her own account.</p>
+<p><b>Turn</b> Back downstairs, Mara finds one last picture beneath the door: four empty bowls, with her sister’s ring resting beside the fourth.</p>
+<p><b>Outcome</b> The ring lies there too, wet on the table. Mara takes it home, and no more pictures come.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p>Mara climbs the tower with Elias and Agnes, carrying a lantern through the salt-cold dark. Together they relight the beacon before a vessel reaches the island’s treacherous shore. At dawn, Elias signals the vessel and gives its captain his confession; Agnes adds her own account.</p>
+<p><b>Turn</b> Back downstairs, Mara finds one last picture beneath the door: four empty bowls, with her sister’s ring resting beside the fourth.</p>
+<p><b>Outcome</b> The ring lies there too, wet on the table. Mara takes it home, and no more pictures come.</p>
+</div>
+</div>
+</section>
+<footer>16 December 2026 &nbsp; / &nbsp; Terra &nbsp; / &nbsp; Six readings per story</footer>
+</article>
+<a href="#top" class="bottom">Back to the story list</a>
+</main></body></html>

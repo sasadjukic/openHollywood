@@ -1,0 +1,524 @@
+{
+  "study": "Terra development choices v1",
+  "references": {
+    "docs/handoffs/terra-fresh-motives-2026-12-16/protocol.json": "7f902b0e6691036467eeb4ba3d92dde7911d3f7af28e5b611025d468667d6bfe",
+    "docs/handoffs/terra-fresh-motives-2026-12-16/records.json": "9cc9f4c49494271dea5199159bb70750dd2465b31c1a51cff9813c24a39d1c48"
+  },
+  "rules": [
+    "Only the unmarked, full story inputs from the recorded comparison calls 37 through 44 are sent, byte for byte in the user message, including original imperfections. No prior ratings, diagnoses, author feedback, generation details, focus, titles, key or examples. Only the editorial questions and response format change.",
+    "Six independent readings per pair, balanced three each way. One request per reading. Judge both potential and choice for development given a chance to address the weaknesses, with ties available. Note the principal repair for each. Repeated readings assess consistency, not six different stories.",
+    "For each question a clear preference requires at least five votes out of six for that plan and at least two votes in each order. Report all splits, ties and invalid or missing readings without replacement. Incomplete pairs cannot earn a clear decision. Compare votes to saved producer and earlier model judgments only after the run. No production approval.",
+    "The answer schema records one principal repair category per plan. Retain the text even if its explanation also mentions other problems. Do not infer creative potential from the size of the repair. No reranking after looking at the results.",
+    "At most 24 generations. Sequential reservations of $0.01, no retries. Count any generation with no receipt at its full reservation. Stop and account for any interrupted request before proceeding to another."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "b56e861c2917e7ea877a9acd1a7d33247f7818c54c0274956e89843495cb9e1d",
+  "cap": {
+    "max_input": 3072,
+    "seconds": 300,
+    "calls": 24,
+    "technical_retries": 0,
+    "provider_usd": "0.24",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot cost"
+  },
+  "instruction": "Read two anonymous complete plans for the same short story. Evaluate both on their own terms and consider the exact writing prompt.\n1. Creative potential. What would this story lose if we removed the new idea? Which version offers greater opportunities for character conflict, emotional development, surprise or fulfillment of the genre?\nTreat each version's distinctive material as the idea to test. Identify a specific moment and what would be lost without it in each. You do not know the writing order.\n2. Development requirements. What would need to change for each version to realize its potential? Does it require a small continuity correction, a missing character action, a reconsideration of later consequences or a fundamental reconstruction of the story?\nIdentify the most important needed work in each and why, allowing that none may be needed. Use the closest repair category for each. Consider the consequences across the plan.\nAssuming you could address the weaknesses you identified, which plan would you choose to develop and why? Give a separate choice for creative potential and for development. Tie is available for either if there is no meaningful advantage. Treat the positions equally. Refer only to the supplied material. Give concise public editorial findings grounded in specific scenes, one or two short sentences per text field. Do not rewrite the plans. Discuss character and story only, without technical or tactical descriptions of violence or weapons.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "one_loss": {
+        "type": "string"
+      },
+      "two_loss": {
+        "type": "string"
+      },
+      "potential": {
+        "type": "string",
+        "enum": [
+          "one",
+          "two",
+          "tie"
+        ]
+      },
+      "potential_reason": {
+        "type": "string"
+      },
+      "one_work": {
+        "type": "string",
+        "enum": [
+          "none",
+          "continuity",
+          "missing_action",
+          "later_consequences",
+          "reconstruction",
+          "other"
+        ]
+      },
+      "one_repair": {
+        "type": "string"
+      },
+      "two_work": {
+        "type": "string",
+        "enum": [
+          "none",
+          "continuity",
+          "missing_action",
+          "later_consequences",
+          "reconstruction",
+          "other"
+        ]
+      },
+      "two_repair": {
+        "type": "string"
+      },
+      "pick": {
+        "type": "string",
+        "enum": [
+          "one",
+          "two",
+          "tie"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "one_loss",
+      "two_loss",
+      "potential",
+      "potential_reason",
+      "one_work",
+      "one_repair",
+      "two_work",
+      "two_repair",
+      "pick",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 1,
+      "output_limit": 1050,
+      "source_call": 37,
+      "prior_request_sha256": "db20a959f6effb3fc12c64fc9bb0e209f225ece75cfdad48b3b7a0e571835cdf",
+      "body_sha256": "d332627b61adb05eafadbaf88c96506a964f4539f4f8e4392c62d32d1022345f",
+      "plan_sha256": [
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b",
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020"
+      ]
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 1,
+      "output_limit": 1050,
+      "source_call": 38,
+      "prior_request_sha256": "f32c82637ee67f00f1b04ec849deaa741cfb8a4fc67a3a1386a20fd36bd1d919",
+      "body_sha256": "b0901c2982c38cebe3819a90d251e70dfb5389d77a54edffba7adb4fccd51825",
+      "plan_sha256": [
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5",
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554"
+      ]
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 1,
+      "output_limit": 1050,
+      "source_call": 39,
+      "prior_request_sha256": "b5554f300fcfa63c98b5f4816e793f8b2a22c5f033ee0d6aa26d700485258129",
+      "body_sha256": "be302d8c52511007133d258feb35df9af4e6feaf623ba3838ce085fc4391f891",
+      "plan_sha256": [
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151",
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162"
+      ]
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 1,
+      "output_limit": 1050,
+      "source_call": 40,
+      "prior_request_sha256": "2cda60e6feb93b3490cdcf8c77337222a47cc23e03a14a8fadfa0865b98b1228",
+      "body_sha256": "fa28d560b6a111f6e0ee362a8c1138e4e86a61fd1614e13ce4258941b7dff5b4",
+      "plan_sha256": [
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4",
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52"
+      ]
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 2,
+      "output_limit": 1050,
+      "source_call": 41,
+      "prior_request_sha256": "796146a709444440a6f6c6858151f48952fbfb277a6fc96cdfec9347c72515d0",
+      "body_sha256": "ef42bf9f6db1a4cb7c9c6b47157c23914ca5f638ec12e0b51fc6fd3c742fa7b2",
+      "plan_sha256": [
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020",
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b"
+      ]
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 2,
+      "output_limit": 1050,
+      "source_call": 42,
+      "prior_request_sha256": "7008934c196816ba0bc912e3ff0712a487b8618b3fd11570f425fd584aee60f7",
+      "body_sha256": "485953cd7670923267c35fb607d31a3f2a51a616a34bb13baef8b42a09edab0e",
+      "plan_sha256": [
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554",
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5"
+      ]
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 2,
+      "output_limit": 1050,
+      "source_call": 43,
+      "prior_request_sha256": "1cfc48fce6ed2e75a73d7b0bcf04896cdddeedd9c356739f32a904bf2cbdfbfb",
+      "body_sha256": "b16d96a11371ab25477eff67b41df918e5391176fafa2419aa93fe43be88164e",
+      "plan_sha256": [
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162",
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151"
+      ]
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 2,
+      "output_limit": 1050,
+      "source_call": 44,
+      "prior_request_sha256": "ca9bbb13e4773aefd87c691273d7e970a86347d2677343c93336c0795f079c12",
+      "body_sha256": "4f41150befbadb71c052550a00f8f7a11cfb149a6d197425b221ee3b898fb2fb",
+      "plan_sha256": [
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52",
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4"
+      ]
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 3,
+      "output_limit": 1050,
+      "source_call": 37,
+      "prior_request_sha256": "db20a959f6effb3fc12c64fc9bb0e209f225ece75cfdad48b3b7a0e571835cdf",
+      "body_sha256": "d332627b61adb05eafadbaf88c96506a964f4539f4f8e4392c62d32d1022345f",
+      "plan_sha256": [
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b",
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020"
+      ]
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 3,
+      "output_limit": 1050,
+      "source_call": 38,
+      "prior_request_sha256": "f32c82637ee67f00f1b04ec849deaa741cfb8a4fc67a3a1386a20fd36bd1d919",
+      "body_sha256": "b0901c2982c38cebe3819a90d251e70dfb5389d77a54edffba7adb4fccd51825",
+      "plan_sha256": [
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5",
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554"
+      ]
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 3,
+      "output_limit": 1050,
+      "source_call": 39,
+      "prior_request_sha256": "b5554f300fcfa63c98b5f4816e793f8b2a22c5f033ee0d6aa26d700485258129",
+      "body_sha256": "be302d8c52511007133d258feb35df9af4e6feaf623ba3838ce085fc4391f891",
+      "plan_sha256": [
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151",
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162"
+      ]
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 3,
+      "output_limit": 1050,
+      "source_call": 40,
+      "prior_request_sha256": "2cda60e6feb93b3490cdcf8c77337222a47cc23e03a14a8fadfa0865b98b1228",
+      "body_sha256": "fa28d560b6a111f6e0ee362a8c1138e4e86a61fd1614e13ce4258941b7dff5b4",
+      "plan_sha256": [
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4",
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52"
+      ]
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 4,
+      "output_limit": 1050,
+      "source_call": 41,
+      "prior_request_sha256": "796146a709444440a6f6c6858151f48952fbfb277a6fc96cdfec9347c72515d0",
+      "body_sha256": "ef42bf9f6db1a4cb7c9c6b47157c23914ca5f638ec12e0b51fc6fd3c742fa7b2",
+      "plan_sha256": [
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020",
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b"
+      ]
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 4,
+      "output_limit": 1050,
+      "source_call": 42,
+      "prior_request_sha256": "7008934c196816ba0bc912e3ff0712a487b8618b3fd11570f425fd584aee60f7",
+      "body_sha256": "485953cd7670923267c35fb607d31a3f2a51a616a34bb13baef8b42a09edab0e",
+      "plan_sha256": [
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554",
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5"
+      ]
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 4,
+      "output_limit": 1050,
+      "source_call": 43,
+      "prior_request_sha256": "1cfc48fce6ed2e75a73d7b0bcf04896cdddeedd9c356739f32a904bf2cbdfbfb",
+      "body_sha256": "b16d96a11371ab25477eff67b41df918e5391176fafa2419aa93fe43be88164e",
+      "plan_sha256": [
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162",
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151"
+      ]
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 4,
+      "output_limit": 1050,
+      "source_call": 44,
+      "prior_request_sha256": "ca9bbb13e4773aefd87c691273d7e970a86347d2677343c93336c0795f079c12",
+      "body_sha256": "4f41150befbadb71c052550a00f8f7a11cfb149a6d197425b221ee3b898fb2fb",
+      "plan_sha256": [
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52",
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4"
+      ]
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 5,
+      "output_limit": 1050,
+      "source_call": 37,
+      "prior_request_sha256": "db20a959f6effb3fc12c64fc9bb0e209f225ece75cfdad48b3b7a0e571835cdf",
+      "body_sha256": "d332627b61adb05eafadbaf88c96506a964f4539f4f8e4392c62d32d1022345f",
+      "plan_sha256": [
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b",
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020"
+      ]
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 5,
+      "output_limit": 1050,
+      "source_call": 38,
+      "prior_request_sha256": "f32c82637ee67f00f1b04ec849deaa741cfb8a4fc67a3a1386a20fd36bd1d919",
+      "body_sha256": "b0901c2982c38cebe3819a90d251e70dfb5389d77a54edffba7adb4fccd51825",
+      "plan_sha256": [
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5",
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554"
+      ]
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 5,
+      "output_limit": 1050,
+      "source_call": 39,
+      "prior_request_sha256": "b5554f300fcfa63c98b5f4816e793f8b2a22c5f033ee0d6aa26d700485258129",
+      "body_sha256": "be302d8c52511007133d258feb35df9af4e6feaf623ba3838ce085fc4391f891",
+      "plan_sha256": [
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151",
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162"
+      ]
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 5,
+      "output_limit": 1050,
+      "source_call": 40,
+      "prior_request_sha256": "2cda60e6feb93b3490cdcf8c77337222a47cc23e03a14a8fadfa0865b98b1228",
+      "body_sha256": "fa28d560b6a111f6e0ee362a8c1138e4e86a61fd1614e13ce4258941b7dff5b4",
+      "plan_sha256": [
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4",
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52"
+      ]
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 6,
+      "output_limit": 1050,
+      "source_call": 41,
+      "prior_request_sha256": "796146a709444440a6f6c6858151f48952fbfb277a6fc96cdfec9347c72515d0",
+      "body_sha256": "ef42bf9f6db1a4cb7c9c6b47157c23914ca5f638ec12e0b51fc6fd3c742fa7b2",
+      "plan_sha256": [
+        "e0ae5e1fe054d7a0f8abef058e2d046bf966645515ca1d3748d8d3bf3c421020",
+        "4d9e71eb72e85095b31cbaba98ae34c73b3fbc486d3e817ddf4722a381bddb7b"
+      ]
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 6,
+      "output_limit": 1050,
+      "source_call": 42,
+      "prior_request_sha256": "7008934c196816ba0bc912e3ff0712a487b8618b3fd11570f425fd584aee60f7",
+      "body_sha256": "485953cd7670923267c35fb607d31a3f2a51a616a34bb13baef8b42a09edab0e",
+      "plan_sha256": [
+        "413e8322c45b1624d80f3ff7a773527fe6862cb8b83c9a1b25009121a7ee1554",
+        "e11228eaf2839f0f14fbeca2ce8a49df475d176223ca5e9ebbb5303538c226d5"
+      ]
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "order": "AO",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 6,
+      "output_limit": 1050,
+      "source_call": 43,
+      "prior_request_sha256": "1cfc48fce6ed2e75a73d7b0bcf04896cdddeedd9c356739f32a904bf2cbdfbfb",
+      "body_sha256": "b16d96a11371ab25477eff67b41df918e5391176fafa2419aa93fe43be88164e",
+      "plan_sha256": [
+        "9ee47aade778611cbf39431e29a98c9dde46f38c799732f66b4661f1eca27162",
+        "f8afa6cd926a502a90e8f1d59f4d3454930e2ce71e191391d93c8a586433a151"
+      ]
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "order": "OA",
+      "kind": "development_choice",
+      "parents": [],
+      "wave": 6,
+      "output_limit": 1050,
+      "source_call": 44,
+      "prior_request_sha256": "ca9bbb13e4773aefd87c691273d7e970a86347d2677343c93336c0795f079c12",
+      "body_sha256": "4f41150befbadb71c052550a00f8f7a11cfb149a6d197425b221ee3b898fb2fb",
+      "plan_sha256": [
+        "146741ac3fe56d9d5694719eb0a2255c99904c9e0db3c810e90cabe47c4a1c52",
+        "94dc1603595d22b32cb98d22b1715a4fd2fe6bc73922b63cb0d1e92e132df2f4"
+      ]
+    }
+  ]
+}

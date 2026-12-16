@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "d521a6d832926168570c7eb5990ffc928bcaceb6d886345a215e0eae4bcafd5b",
+  "records_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reading.md": "b55949870e3ee6132cd40effc36c40b24dee4c9f4cde338a1b133da847a1d529",
+    "reader.html": "b7265596befd4302ba44051cfc33a5cd01035dd32f5c74fd6deaf0b7e9be8a72",
+    "gate.md": "6391f68d2524cda3606e01c59a36c3c4f4a024c524090960e67e7085501e5ffb",
+    "mayor.md": "d8c5382dea33a76b43ee79a5892fbcfbb410cd747ef8b2495a4821ac75716282",
+    "luggage.md": "14124476bec9e44b7dc00bad669731bf9bd0f7774e4cb7c3832b35a65bf7e317",
+    "portrait.md": "1363ef332abdffecb283a90e96718c33a30dc3ed1638e5a36cf1260c3aac6e13"
+  },
+  "calls": 4,
+  "receipts": 4,
+  "valid": 4,
+  "retries": 0,
+  "estimated_usd": "0.02543375",
+  "cap_usd": "0.06",
+  "usage": {
+    "input": 6795,
+    "cached": 0,
+    "output": 3388,
+    "reasoning": 0
+  }
+}

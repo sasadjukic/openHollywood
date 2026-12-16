@@ -1,0 +1,220 @@
+{
+  "study": "Four developed plans · offline ending rehearsal",
+  "source": "docs/handoffs/terra-plan-development-2026-12-16",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "legend": {
+    "O": "unchanged developed ending",
+    "X": "first offline alternative",
+    "Y": "second offline alternative"
+  },
+  "mask": {
+    "assignments": [
+      "XYO",
+      "OXY",
+      "YOX",
+      "YXO"
+    ],
+    "salt": "c25e29abba067e23a3dec63fba61de6131204b2d8b3a8137"
+  },
+  "model_calls": 0,
+  "stories": [
+    {
+      "slug": "gate",
+      "prompt": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.",
+      "source_plan_sha256": "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b",
+      "word_counts": {
+        "O": 129,
+        "X": 126,
+        "Y": 126
+      },
+      "pivot": "scene_5.summary",
+      "shared": {
+        "scene_1.summary": "In autumn 1882, Ruth finds Mara walking beside a dry creek, miles from the Voss ranch. A notice in town offers five hundred dollars for the rancher's missing wife. Ruth takes Mara home, but near the house recognizes the foreman who acquired her family's farm over a gambling debt. He has threatened to accuse Ruth of stealing his horse if she comes near him again.",
+        "scene_1.turn": "At the sight of the house, Mara begs Ruth to stop at the barn so they can speak privately.",
+        "scene_1.outcome": "Wary of the foreman but unwilling to surrender the reward, Ruth agrees.",
+        "scene_2.summary": "In the barn, Mara offers Ruth a thousand dollars to take her away again. She says Elias intercepted her letters and confined her after she refused to sell her inherited land. She has hidden her deed and an unsigned bank draft in her boot; the banker can honor the draft once she signs it in his presence.",
+        "scene_2.turn": "The foreman spots Ruth through the barn door and calls for Elias.",
+        "scene_2.outcome": "Ruth nearly leaves, but Mara promises to tell the sheriff where Ruth has been all day if the foreman makes his accusation. Ruth hides Mara among the supplies.",
+        "scene_3.summary": "Elias brings Ruth into the house and counts out five hundred dollars. He says Mara has been confused since a fever and asks where she is. The foreman waits outside, ready to ride for the sheriff.",
+        "scene_3.turn": "Elias mentions the bank draft before Ruth has spoken of it, then admits he searched Mara's room after she disappeared. He offers Ruth the reward and his protection if she tells him where Mara is.",
+        "scene_3.outcome": "Ruth takes the money to allay his suspicion, claims Mara headed toward town, and returns to the barn.",
+        "scene_4.summary": "Mara and Ruth escape in a supply wagon. At the river crossing, Elias and two ranch hands block the road to town. The foreman calls Ruth a horse thief and promises to have her jailed.",
+        "scene_4.turn": "Mara sees a narrow track across her own land. Ruth fears the foreman will reach the sheriff first, but Mara offers to ride straight to the sheriff with her rather than go to the bank alone.",
+        "scene_4.outcome": "They abandon the supplies and take the track. The foreman recognizes their route and follows Elias toward town."
+      },
+      "copies": {
+        "O": {
+          "scene_5.summary": "At the sheriff's office, Mara states that she left willingly and that Ruth was with her when the foreman's horse supposedly went missing. Elias and the foreman arrive, but the foreman cannot say when the theft occurred. The sheriff refuses to arrest Ruth without more to support the charge.",
+          "scene_5.turn": "Elias offers to drop the matter if Mara comes home. She refuses, produces her deed, and asks the sheriff to accompany them to the bank while she arranges for a lawyer.",
+          "scene_5.outcome": "At the bank, Mara signs the draft and Ruth returns Elias's five hundred dollars. The foreman refuses to sell the farm back, so Ruth keeps her thousand dollars and leaves town to find her family. Mara stays to defend her land, with her deed and lawyer's appointment in hand."
+        },
+        "X": {
+          "scene_5.summary": "At the last gate before town a wheel comes off the wagon. The foreman reaches them ahead of Elias, ties his horse to the gate and sends a boy for the sheriff. While he helps Mara down, Ruth sees Elias coming along the track.",
+          "scene_5.turn": "Ruth gets into the foreman's saddle. Mara protests that she has promised to swear Ruth never stole his horse. Ruth tells her to look the other way for a moment and holds out her hand.",
+          "scene_5.outcome": "Mara climbs up behind her. At the first relay station Ruth spends Elias's five hundred dollars on two fresh horses and leaves the foreman's to be collected. The draft is still unsigned in Mara's boot. By morning the women are wanted for the theft of one horse."
+        },
+        "Y": {
+          "scene_5.summary": "Mara goes into the sheriff's office to give Ruth her alibi. Outside, the foreman offers Ruth her farm back for the five hundred dollars in her pocket. Elias will make up the difference. All she has to do is be on the noon stage when Mara comes out.",
+          "scene_5.turn": "Through the open window Ruth hears Elias describe his wife's fever. The sheriff asks if anyone will vouch for Mara's account of the day as she has just vouched for Ruth's. Mara tells him to look outside.",
+          "scene_5.outcome": "Ruth boards the stage. She has been back on the farm three weeks when a letter arrives from Elias. It contains another notice offering five hundred dollars for the return of his wife. He wants to know if Ruth is free."
+        }
+      },
+      "findings": {
+        "What happens if nobody yields?": "Ruth needs her farm and Mara needs her freedom. Elias can still exploit the difference between the women’s interests. The foreman can still make good on his threat.",
+        "What remains unresolved if everybody already knows the truth?": "Even if everyone accepts that Mara left willingly, the foreman controls the farm and can name his price. Mara’s alibi concerns what Ruth has already done. It cannot protect every choice she might make now.",
+        "Who must make the final consequential decision?": "X makes Ruth risk becoming what the foreman calls her and leaves Mara free to refuse the ride. Y makes Ruth choose between the chance to recover her home and returning the favor Mara has just done her.",
+        "What other ending could emerge from these same characters?": "In O, official protection defeats the accusation. In X, the women abandon the route that could have cleared Ruth. In Y, Elias purchases her absence at the very moment Mara needs her. The unsigned draft and the repeated reward offer carry different costs."
+      }
+    },
+    {
+      "slug": "mayor",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "source_plan_sha256": "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585",
+      "word_counts": {
+        "O": 88,
+        "X": 82,
+        "Y": 95
+      },
+      "pivot": "scene_4.outcome",
+      "shared": {
+        "scene_1.summary": "At the small-town magic show, Prudence sits onstage in a sequined carrot crown while Mel and Dot quarrel over their introductions. She spots the notorious goose approaching the Golden Rabbit.",
+        "scene_1.turn": "Prudence snatches the trophy and slips behind a curtain, intending to hide it somewhere safe and have a cup of tea.",
+        "scene_1.outcome": "A stagehand announces that the mayor has vanished. The audience applauds, and both magicians bow.",
+        "scene_2.summary": "Mel claims the disappearance as his Municipal Mystification; Dot insists it was her Civic Evaporation. Neither knows where Prudence has gone.",
+        "scene_2.turn": "The crowd demands that the winner bring her back, and Mel promises to do it before the interval bell.",
+        "scene_2.outcome": "Dot makes the same promise, and they rush backstage in opposite directions.",
+        "scene_3.summary": "Dot searches trunks, dressing rooms and an enormous hat. Mel presents increasingly unconvincing substitutes, including a mop in a sash.",
+        "scene_3.turn": "Dot offers the mop a biscuit, and a muffled voice calls, “I’d love one!” from the scenery cupboard.",
+        "scene_3.outcome": "They open it to find the retired ventriloquist and his peckish puppet. With the bell approaching, Dot admits she has been using distractions and asks Mel to help her search properly.",
+        "scene_4.summary": "In the tea room, Prudence hides the Golden Rabbit in a biscuit tin and settles down with a pot of tea. Through the door she hears the magicians searching, followed by a disappointed honk.",
+        "scene_4.turn": "The interval bell rings, and the audience begins chanting her name. Prudence realizes her quiet escape has caused a commotion."
+      },
+      "copies": {
+        "O": {
+          "scene_4.outcome": "Once the goose waddles away, she takes the biscuit tin and returns to the stage.",
+          "scene_5.summary": "Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back, but she explains about the goose and offers them a biscuit.",
+          "scene_5.turn": "The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.",
+          "scene_5.outcome": "She produces the Golden Rabbit from the biscuit tin and awards it to them to share. They immediately argue over who made the trophy appear."
+        },
+        "X": {
+          "scene_4.outcome": "Prudence tosses her carrot crown down the corridor to draw the goose away from the tin.",
+          "scene_5.summary": "The goose waddles onstage wearing the crown. Dot accuses Mel of bringing Prudence back in the wrong shape. The retired ventriloquist makes the goose call the meeting to order.",
+          "scene_5.turn": "Prudence rushes on to object. Mel asks the audience to decide which of them is the mayor.",
+          "scene_5.outcome": "Prudence loses by eleven votes. She goes back to finish her tea. The goose takes possession of the Golden Rabbit."
+        },
+        "Y": {
+          "scene_4.outcome": "Prudence slips a note under the door asking Mel and Dot to make the goose disappear.",
+          "scene_5.summary": "Dot offers to teach the audience how a distraction works. Mel is to run up the aisle scattering biscuit crumbs. Everyone must follow him very closely, particularly the goose.",
+          "scene_5.turn": "Mel returns by the stage door. Prudence is back in her chair, the goose at her feet. Every seat in the hall is empty.",
+          "scene_5.outcome": "Prudence awards Dot the Golden Rabbit for making the audience disappear. Asked if he can bring them back, Mel goes outside and starts charging for readmission."
+        }
+      },
+      "findings": {
+        "What happens if nobody yields?": "The deadline has passed. Neither magician can deliver on the promise in time, and Prudence still has a goose, a prize and a cup of tea to protect.",
+        "What remains unresolved if everybody already knows the truth?": "Even after the mayor explains where she has been, the town wants a performance and the rivals both want the prize. Their promises and the bird can still cause trouble.",
+        "Who must make the final consequential decision?": "In X, Dot blames Mel for the shape of the returning mayor. Mel invites the audience to settle a question that Prudence never agreed to put to a vote. In Y, Dot reveals her method and gives Mel the job of leading the distraction.",
+        "What other ending could emerge from these same characters?": "O rewards their accidental partnership. X lets the audience carry the joke so far that it unseats the mayor. Y makes the audience the object of the trick, leaving the rivals with different benefits. Both alternatives start before Prudence decides how to leave the tea room."
+      }
+    },
+    {
+      "slug": "luggage",
+      "prompt": "Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.",
+      "source_plan_sha256": "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c",
+      "word_counts": {
+        "O": 84,
+        "X": 83,
+        "Y": 84
+      },
+      "pivot": "scene_5.summary",
+      "shared": {
+        "scene_1.summary": "At an auction of unclaimed luggage, Mara spots a green suitcase like one in a photograph among her late mother’s things. Years ago, she hid an angry, unsent letter to her mother in the lining of a similar case at a charity shop.",
+        "scene_1.turn": "The auctioneer opens the case and announces that it is empty.",
+        "scene_1.outcome": "Mara decides the letter could still be in the lining and registers to bid.",
+        "scene_2.summary": "Nina has asked Elliot to find a vintage suitcase for wedding cards. The green one is just right, but Mara bids against him with a determination he finds disproportionate for an empty box.",
+        "scene_2.turn": "Mara says she needs it because of her mother. Elliot hesitates, and the auctioneer takes his sympathetic nod as a bid.",
+        "scene_2.outcome": "The price passes Nina’s budget. Elliot stops bidding, and Mara wins the case.",
+        "scene_3.summary": "Mara searches the lining while Elliot waits to ask whether he can borrow the case. They find no letter, but a luggage tag bears Nina’s name.",
+        "scene_3.turn": "Elliot calls Nina, who remembers attaching the tag to a charity-shop display case she considered buying. The shop later sold its display stock to a luggage dealer.",
+        "scene_3.outcome": "Mara shows Elliot her mother’s photograph. Nina agrees to come and look at it, and Elliot stays to make his case for the suitcase.",
+        "scene_4.summary": "Nina recognizes the shop in the photograph. She remembers that its green display case was replaced after it was damaged, and that she found a letter when the old one was taken apart.",
+        "scene_4.turn": "Nina admits she gave the letter to its addressee, a bakery customer. Mara realizes that a warm note her mother sent soon afterward, which she had treated as an attempt to change the subject, was an answer.",
+        "scene_4.outcome": "Mara is upset that Nina delivered it, but admits she never answered her mother’s note. When Nina asks to borrow the case, Mara says she needs a little time to think."
+      },
+      "copies": {
+        "O": {
+          "scene_5.summary": "On the wedding day, Mara brings the suitcase to the venue. She tells Nina she is still angry about the letter, but would rather the case held cards than sat in her hall as evidence.",
+          "scene_5.turn": "Elliot thanks her without claiming he completed the errand. Mara tells him about the note she never answered and asks him to have coffee with her after the reception.",
+          "scene_5.outcome": "They leave together once the cake is served. Nina keeps the suitcase until Mara decides whether she wants it back."
+        },
+        "X": {
+          "scene_5.summary": "Mara telephones Nina to say she has decided to keep the suitcase. Elliot calls round for the luggage tag. He has found a perfectly adequate box for the cards, which rather exhausts his reasons for calling round.",
+          "scene_5.turn": "On the doorstep he asks Mara to dinner. She nods. He remains on the step until she asks whether he saw her nod.",
+          "scene_5.outcome": "He did, but after what happened at the auction he would prefer something in writing. Mara turns the tag over and writes yes."
+        },
+        "Y": {
+          "scene_5.summary": "Mara brings the suitcase to the wedding and asks Nina to deliver a sealed envelope to Elliot. Nina says she has given up handling Mara’s correspondence. Mara has to find him herself.",
+          "scene_5.turn": "Mara delivers the invitation to dinner herself. Elliot studies the seating plan. He points out that they are already dining together, with only the bride between them.",
+          "scene_5.outcome": "They spend the meal exchanging increasingly personal notes. Each one goes the long way round a table of twelve because Nina refuses to pass it."
+        }
+      },
+      "findings": {
+        "What happens if nobody yields?": "Mara can decline the loan. Elliot genuinely needs to complete an errand. Nina has learned that delivering a private letter can have consequences she cannot undo.",
+        "What remains unresolved if everybody already knows the truth?": "Everyone knows how the letter reached Mara’s mother. Mara still has to decide whether to answer an overture now. Elliot needs a reason to approach her that does not depend on the case.",
+        "Who must make the final consequential decision?": "In X, Elliot comes back despite the refusal and risks a direct invitation. In Y, Nina declines to carry another message, so Mara must approach Elliot herself.",
+        "What other ending could emerge from these same characters?": "O makes lending the case and a conversation possible. X takes the case out of the courtship and pays off the auctioneer’s misreading of a nod. Y uses Nina’s new boundary to make two people’s private correspondence a public spectacle."
+      }
+    },
+    {
+      "slug": "portrait",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "source_plan_sha256": "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6",
+      "word_counts": {
+        "O": 202,
+        "X": 198,
+        "Y": 207
+      },
+      "pivot": "scene_4.turn",
+      "shared": {
+        "scene_1.summary": "On a bleak island in 1906, Elias wakes to another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month, one has appeared every morning without footprints outside. Once he kept a picture until evening; the lamp dimmed and seawater rose through the floor until he burned it. He burns this one too.",
+        "scene_1.turn": "At noon, Mara arrives from the mainland with a photograph of her sister, who vanished in a shipwreck. Elias tells her about the pictures, but she is furious that he has destroyed them.",
+        "scene_1.outcome": "Elias lets her stay until the next boat, then hides the photograph, fearing what she might uncover.",
+        "scene_2.summary": "While Elias tends the lamp, Mara searches his rooms and finds a locked drawer. Agnes, the elderly housekeeper, catches her trying to open it.",
+        "scene_2.turn": "Agnes produces the key and admits she has waited years for someone to ask about the wreck.",
+        "scene_2.outcome": "Inside, the lighthouse log records a clear sky, though the official account blamed fog. Elias returns before Mara can read further.",
+        "scene_3.summary": "Agnes prepares rabbit stew as rain darkens the windows. She remembers hearing the cries from the wreck and has never forgiven herself for keeping Elias’s secret.",
+        "scene_3.turn": "Before dusk, a picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s missing photograph. Mara recognizes her sister’s distinctive way of drawing hands.",
+        "scene_3.outcome": "Agnes retrieves the photograph from Elias’s room and sets it at the table. Mara refuses to burn the picture, though Elias warns that keeping it will endanger the lamp.",
+        "scene_4.summary": "Mara keeps the picture beside her as the three sit down. The lamp flickers and seawater seeps toward the empty chair. Elias begs her to burn it, but she will not destroy the only message her sister has left."
+      },
+      "copies": {
+        "O": {
+          "scene_4.turn": "A pale hand appears beside the photograph, wearing the ring Mara knows as her sister’s. Elias admits he extinguished the light to lure a cargo ship onto the rocks, not knowing passengers were aboard. Agnes confesses that she knew his plan and stayed silent to protect her home.",
+          "scene_4.outcome": "Elias promises to tell the authorities, but reaches for the picture to burn it. The hand withdraws and the lamp goes dark. Through the window, Agnes sees a vessel approaching the rocks.",
+          "scene_5.summary": "Elias demands the picture, but Mara offers him the log instead: he must signal the vessel and give its captain the truth. Faced with another wreck, Elias agrees. Agnes takes the log and picture up the tower with them.",
+          "scene_5.turn": "Elias signals the vessel with a lantern and calls out a warning. As it turns away from the rocks, the seawater recedes; the three relight the beacon, though Agnes still holds the picture.",
+          "scene_5.outcome": "At dawn, Elias gives the captain his written confession and Agnes adds her account. Mara takes the supper picture home. Beneath the door she finds one last drawing: four empty bowls and her sister’s ring beside the fourth. The ring lies wet on the table, and no more pictures come."
+        },
+        "X": {
+          "scene_4.turn": "A pale hand appears beside the photograph, wearing the ring Mara knows as her sister’s. Elias tries to rub the fourth place out of the drawing. Where his wet thumb takes off a corner of the pictured photograph, the same corner of the photograph on the table goes white.",
+          "scene_4.outcome": "Mara pulls the drawing away. The lamp goes out. Agnes brings a lantern and finds Elias on his knees beside the empty chair, trying to prise the fingers from his wrist.",
+          "scene_5.summary": "Elias begs Mara to finish what he started. The water has reached the table. In the lantern light Mara can make out the three bowls on the paper and the three pairs of hands resting beside them. One wrist bears the marks of her sister’s fingers.",
+          "scene_5.turn": "Mara dips her thumb in the water. She wipes away the keeper’s hands, then his bowl, then every trace of his place. The sea drains through the floorboards. Agnes gets the lamp burning again.",
+          "scene_5.outcome": "At dawn a fresh picture slides under the door. It shows Elias sitting alone at supper, working on a little charcoal sketch of two women. As Mara watches, the fingers of her left hand begin to go white."
+        },
+        "Y": {
+          "scene_4.turn": "A pale hand appears beside the photograph, wearing the ring Mara knows as her sister’s. It reaches past Elias and draws back the bolt on the door. Agnes hears the very words she heard through the door the night of the wreck, down to a boy asking if he might come in with his dog.",
+          "scene_4.outcome": "Elias puts his shoulder to the door. Agnes steps over the rising water and opens it against him. On the other side, level with the sill, is the deck of the sinking ship.",
+          "scene_5.summary": "Mara catches her sister by the hand. Her sister passes her the boy instead. Agnes takes him and the dog, and Mara reaches out again. Each time her sister puts another passenger into her arms. The deck is slipping below the sill.",
+          "scene_5.turn": "There is one little girl left. Mara has hold of her sister at last. To take the child she has to let go.",
+          "scene_5.outcome": "At dawn the island is still there beyond the open door. The girl is asleep in Mara’s arms. A drawing lies across the sill. On one side her sister sits alone at supper in a flooded cabin. On the other she has drawn tonight’s supper. The boy is there, his dog under his chair."
+        }
+      },
+      "findings": {
+        "What happens if nobody yields?": "Mara will not surrender the picture. Elias wants it destroyed. Agnes has lived with the cost of keeping her home safe. The hand arrives before any admission.",
+        "What remains unresolved if everybody already knows the truth?": "Knowing who caused the wreck cannot bring back the dead. The picture puts something within reach this evening, before it is too late to make a choice.",
+        "Who must make the final consequential decision?": "In X, Mara decides whose place to erase. In Y, Agnes opens the door against Elias and Mara has to decide whom her arms can hold. The hand and the rising water are shared. Their consequences are open.",
+        "What other ending could emerge from these same characters?": "O ties intervention at sea to formal disclosure. X lets the keeper turn the power of the drawing back on its user. Y gives the living a chance to answer the cries Agnes remembers and leaves the timing of the next supper as a threat."
+      }
+    }
+  ]
+}

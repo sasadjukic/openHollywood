@@ -1,0 +1,18 @@
+{
+  "study": "Four developed plans · offline ending rehearsal",
+  "model_calls": 0,
+  "provider_cost_usd": 0,
+  "stories": 4,
+  "unchanged_endings": 4,
+  "new_endings": 8,
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "sealed_record_sha256": "ced78a9e703e47c941292e023feb0b6aedec4f7e30aad7709cd4a72216cb786e",
+  "reading_sha256": {
+    "reader.html": "a644ee0acff6a3519557adc35c46aed8a9e05cc200396316cff13b1fd75e5902",
+    "reading.md": "82c13c863a73f541b444f5f26e7cb1f3407fffad5badad1da9eadf9a691f2921",
+    "gate.md": "1d11e39a3365cffcf44b8baffc1f398b3f7023b800072c0d349219c75c16934d",
+    "mayor.md": "763e7652d2d1a644c729608f87f32908b490e37f64521d23af146cd201d3fe72",
+    "luggage.md": "9f27ba0a592aba1f9746f4d4e79fa96ae91793f3bac111c21e751c690a8e9a79",
+    "portrait.md": "d0038b6e23684a75a7e583ec0dd18e4e68a6cf83f0895a742137403ef7d25769"
+  }
+}

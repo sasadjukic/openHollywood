@@ -40,7 +40,17 @@
 
 **Producer reading complete · 16 December 2026.** The [blind judgments and comparison](terra-fresh-motives-2026-12-16/producer-review.md) favored the competing motivation for potential in all four stories. For human feel the alternatives earned two clear preferences, one lean and one tie. The frozen rule advanced only *Before Dusk*. The exact sentence lock preserved a stale reason in *Unclaimed* and constrained the farce. Use the [side-by-side reader](terra-fresh-motives-2026-12-16/reader.html) as the default for future comparison handoffs.
 
-**Next proposed check under step 3.** On the saved pairs, distinguish what would be lost without the new idea from the repair needed to make it work. For later generation tests, consider fixing the action while allowing its stated reason to change. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Development choice · 16 December 2026.** In [six readings per pair](terra-development-choice-2026-12-16/reader.html), Terra favored Two, One, One and Two for both creative potential and development. All four choices matched the producer’s potential judgments. The earlier whole-plan split on *At the Gate* disappeared, and the preference for *The Vanishing Mayor* reversed. The letter won in both orders despite the recipe error. [Detailed findings](terra-development-choice-2026-12-16/README.md).
+
+**Terra plan development · 16 December 2026.** The four selected plans each received a single pass using the original premise, Terra’s own findings and the three development questions. [Side-by-side reader](terra-plan-development-2026-12-16/reader.html) · [Method](terra-plan-development-2026-12-16/README.md).
+
+**Development reading complete · 16 December 2026.** The [producer review](terra-plan-development-2026-12-16/producer-review.md) gives the development pass one preference on human feel and two on potential. The rest tied. The Western carries the foreman through the middle. The Gothic plan still ends with a confession. All four stories preserve recognizable parts of their earliest endings. The [retrospective check](terra-plan-development-2026-12-16/endings.md) treats each premise as one story.
+
+**Offline ending rehearsal · 16 December 2026.** The [three-way reader](offline-endings-2026-12-16/reader.html) pairs each unchanged developed ending with two offline alternatives. All four stories and 12 endings were verified. [Method and verification](offline-endings-2026-12-16/README.md).
+
+**Ending preferences recorded · 16 December 2026.** The [reveal](offline-endings-2026-12-16/producer-review.md) distinguishes the original Terra endings from the offline editorial alternatives. The producer preferred One for *At the Gate*, Two for *The Vanishing Mayor* and Two for *Before Dusk*. *Unclaimed* remains open between One and Three. No numerical or separate category ratings were supplied.
+
+**Next proposed check under step 3.** Can Terra generate distinct endings from the same shared material and the four questions? Withhold existing endings, offline alternatives, editorial findings and producer reactions from the writing calls. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 

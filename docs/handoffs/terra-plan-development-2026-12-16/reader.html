@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Four stories · Blind development reading</title>
+<style>
+:root{color-scheme:light;--ink:#202720;--accent:#8f4026;--moss:#285040;--muted:#536257;--rule:#dcd9cc;--paper:#fbfaf5;--gutter:clamp(1.5rem,3.7vw,3.85rem)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:1.11rem/1.61 Georgia,"Times New Roman",serif}
+main{max-width:1280px;padding:0 clamp(1rem,4vw,4.5rem) 4rem;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:1.6rem 0 1.2rem}
+header strong,small,h2,h3,.mode,nav,footer,.heads{font-family:system-ui,sans-serif}
+header strong,small,h2,h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;line-height:1.5}
+header strong{color:var(--moss)}
+.mode{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.92rem;cursor:pointer}
+input{width:1.12rem;height:1.12rem;accent-color:var(--moss);cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border-bottom:1px solid var(--rule)}
+a, a:visited{color:var(--moss);text-decoration:none}
+nav a{padding:1rem .35rem .86rem;text-align:center;border-bottom:3px solid transparent;font-size:.94rem;font-weight:600}
+nav a span{color:var(--accent);font-weight:400;font-variant-numeric:tabular-nums;margin-right:.35rem}
+a:hover{background:#eeeede}a:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
+body:not(:has(article:target)) a[href="#pair1"],body:has(#pair1:target) a[href="#pair1"],body:has(#pair2:target) a[href="#pair2"],body:has(#pair3:target) a[href="#pair3"],body:has(#pair4:target) a[href="#pair4"]{border-color:var(--moss)}
+article{display:none;scroll-margin-top:13rem}
+article:target,body:not(:has(article:target)) article:first-of-type{display:block}
+.intro{text-align:center;max-width:47rem;margin:2.65rem auto 2rem}
+small,h3{color:var(--accent);font-weight:700}
+h1{font-size:clamp(2.45rem,5vw,4.45rem);letter-spacing:-.045em;font-weight:400;line-height:1.12;margin:.5rem 0 .8rem}
+.intro p{margin:.6rem 0;font-size:1.13em;line-height:1.5}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.heads{position:sticky;top:0;z-index:1;color:#fff;background:var(--moss);font-size:.92rem;font-weight:600;letter-spacing:.045em;padding:.72rem 0}
+.heads div{padding-left:1rem}
+h2{padding:.87rem 1rem;background:#e9ede4;margin:0;color:#2c493b;letter-spacing:.085em}
+h3{display:none}
+.copy{padding:1.05rem 1rem 1.25rem;overflow-wrap:anywhere}
+.twins{position:relative}
+.twins:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--rule)}
+.copy p{margin:0 0 .72em}.copy p:last-child{margin:0}
+b{font-weight:bold;color:var(--moss);margin-right:.15rem}b:after{content:" ·"}
+.options{color:var(--moss);font-weight:600;margin-top:.45rem}
+.view{font:600 .86rem/1.5 system-ui,sans-serif;color:var(--moss)}
+@media screen{body:has(input:checked) section.cast,body:has(input:checked) .summary{display:none}body:has(input:checked) .scene .copy{padding-block:.8rem}}
+@media(min-width:671px){.scene .twins:has(.view){align-items:start}}
+footer{text-align:center;color:var(--muted);font-size:.94rem;border-block:1px solid var(--rule);padding:1.5rem .25rem;margin:1rem 0 1.4rem}
+.bottom{display:block;text-align:center;text-decoration:underline;text-underline-offset:.28rem}
+@media(max-width:840px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{text-align:left;font-size:.9rem;padding:.8rem .14rem}.twins{gap:1rem}.copy{padding-inline:.45rem}body{font-size:1.02rem}.intro{margin:1.8rem auto}}
+@media(max-width:670px){.heads,.twins:after{display:none}.twins{display:block}.copy+.copy{border-top:1px dashed #c0c5b7}h3{display:block;margin:0 0 .5rem}.mode{font-size:.85rem}.intro p{font-size:1.08em}header{padding-top:1rem;gap:.6rem}nav a span{display:none}article{scroll-margin-top:16rem}}
+@supports not selector(:has(*)){article{display:block}}
+@media print{body{font-size:10pt;color:#000;background:#fff}main{max-width:none;padding:0}header,nav,.bottom,footer{display:none}article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:1rem auto}h1{font-size:25pt}.heads{display:grid;position:static;color:var(--moss);border-block:1pt solid var(--moss);background:transparent}.twins{display:grid;gap:1rem}h3{display:none}.copy{padding:.4rem 1rem}.copy+.copy{border:none}section{break-inside:avoid}h2{padding:.5rem 0}.copy p{margin-bottom:.4em}}
+</style>
+</head>
+<body><main id="top">
+<header><strong>Open Hollywood &nbsp; / &nbsp; Blind reading</strong><label class="mode"><input type="checkbox" aria-label="Turns and outcomes only"> Turns and outcomes only</label></header>
+<nav aria-label="Select story"><a href="#pair1"><span>01</span> At the Gate</a><a href="#pair2"><span>02</span> The Vanishing Mayor</a><a href="#pair3"><span>03</span> Unclaimed</a><a href="#pair4"><span>04</span> Before Dusk</a></nav>
+<article id="pair1" aria-labelledby="title1">
+<div class="intro"><small>Story 01 &nbsp; / &nbsp; Western suspense</small><h1 id="title1">At the Gate</h1><p>Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.</p></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section class="cast">
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Mara Voss</b> Escape Elias and protect the land she inherited from her mother.</p>
+<p><b>Elias Voss</b> Keep control of Mara and sell her land before his debts ruin the ranch.</p>
+<p><b>Ruth Calder</b> Earn enough to recover her family&#x27;s farm without falling into the foreman&#x27;s hands.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Mara Voss</b> Escape the ranch and reclaim the inheritance her husband controls.</p>
+<p><b>Elias Voss</b> Keep Mara at the ranch until he can sell her inherited land.</p>
+<p><b>Ruth Calder</b> Earn enough money to buy back her family&#x27;s small farm.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 1 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">In autumn 1882, Ruth finds Mara walking beside a dry creek, miles from the Voss ranch. A notice in town offers five hundred dollars for the rancher&#x27;s missing wife. Ruth takes Mara home, but near the house recognizes the foreman who acquired her family&#x27;s farm over a gambling debt. He has threatened to accuse Ruth of stealing his horse if she comes near him again.</p>
+<p><b>Turn</b> At the sight of the house, Mara begs Ruth to stop at the barn so they can speak privately.</p>
+<p><b>Outcome</b> Wary of the foreman but unwilling to surrender the reward, Ruth agrees.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">In the autumn of 1882, Ruth finds Mara walking alone beside a dry creek, miles from the Voss ranch. A reward notice in town promises five hundred dollars for the rancher&#x27;s missing wife. Mara gives her name but says little on the ride home. Near the ranch, Ruth recognizes the foreman as the man who took her family&#x27;s farm for a gambling debt; he has threatened to have her arrested if she comes near him again.</p>
+<p><b>Turn</b> At the sight of the ranch house, Mara asks Ruth not to announce their arrival until she has spoken to her privately.</p>
+<p><b>Outcome</b> Curious but unwilling to forfeit the reward, Ruth agrees to stop at the barn.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 2 · Mara Voss</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">In the barn, Mara offers Ruth a thousand dollars to take her away again. She says Elias intercepted her letters and confined her after she refused to sell her inherited land. She has hidden her deed and an unsigned bank draft in her boot; the banker can honor the draft once she signs it in his presence.</p>
+<p><b>Turn</b> The foreman spots Ruth through the barn door and calls for Elias.</p>
+<p><b>Outcome</b> Ruth nearly leaves, but Mara promises to tell the sheriff where Ruth has been all day if the foreman makes his accusation. Ruth hides Mara among the supplies.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Inside the barn, Mara offers Ruth a thousand dollars to take her away again. Mara explains that Elias intercepted her letters and kept her from leaving after she refused to sell land inherited from her mother. Ruth admits she stopped at the barn partly to avoid the foreman, and Mara promises not to call him over.</p>
+<p><b>Turn</b> Mara produces a bank draft hidden in her boot, but it must be signed by the banker in town before Ruth can collect.</p>
+<p><b>Outcome</b> Ruth doubts the promise, yet hides Mara when Elias comes looking.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 3 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Elias brings Ruth into the house and counts out five hundred dollars. He says Mara has been confused since a fever and asks where she is. The foreman waits outside, ready to ride for the sheriff.</p>
+<p><b>Turn</b> Elias mentions the bank draft before Ruth has spoken of it, then admits he searched Mara&#x27;s room after she disappeared. He offers Ruth the reward and his protection if she tells him where Mara is.</p>
+<p><b>Outcome</b> Ruth takes the money to allay his suspicion, claims Mara headed toward town, and returns to the barn.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Elias welcomes Ruth into the house and counts out the reward. He says Mara has been confused since a fever and begs Ruth to tell him where she is.</p>
+<p><b>Turn</b> He mentions the bank draft before Ruth has said anything about it, then admits he searched Mara&#x27;s room after she disappeared.</p>
+<p><b>Outcome</b> Ruth leaves the money on the table and claims she saw Mara heading toward town.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 4 · Mara Voss</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mara and Ruth escape in a supply wagon. At the river crossing, Elias and two ranch hands block the road to town. The foreman calls Ruth a horse thief and promises to have her jailed.</p>
+<p><b>Turn</b> Mara sees a narrow track across her own land. Ruth fears the foreman will reach the sheriff first, but Mara offers to ride straight to the sheriff with her rather than go to the bank alone.</p>
+<p><b>Outcome</b> They abandon the supplies and take the track. The foreman recognizes their route and follows Elias toward town.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Mara and Ruth slip away in a supply wagon while Elias saddles a horse. At the river crossing, they see him returning with two ranch hands, the foreman among them; the road to town is blocked.</p>
+<p><b>Turn</b> Mara recognizes a narrow track across her own land, passable by wagon if they leave their supplies behind.</p>
+<p><b>Outcome</b> They take the track and reach town ahead of Elias, though he has seen where they went.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 5 · Ruth Calder</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">At the sheriff&#x27;s office, Mara states that she left willingly and that Ruth was with her when the foreman&#x27;s horse supposedly went missing. Elias and the foreman arrive, but the foreman cannot say when the theft occurred. The sheriff refuses to arrest Ruth without more to support the charge.</p>
+<p><b>Turn</b> Elias offers to drop the matter if Mara comes home. She refuses, produces her deed, and asks the sheriff to accompany them to the bank while she arranges for a lawyer.</p>
+<p><b>Outcome</b> At the bank, Mara signs the draft and Ruth returns Elias&#x27;s five hundred dollars. The foreman refuses to sell the farm back, so Ruth keeps her thousand dollars and leaves town to find her family. Mara stays to defend her land, with her deed and lawyer&#x27;s appointment in hand.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">At the bank, Mara signs the draft and asks the banker to witness a letter forbidding the sale of her land. Elias arrives as Ruth receives her money.</p>
+<p><b>Turn</b> Mara tells him, in front of the banker and several customers, that she left of her own accord and will seek a lawyer.</p>
+<p><b>Outcome</b> Elias departs without her. Ruth buys a ticket toward her family farm; Mara boards the same train, carrying her deed and choosing her own destination.</p>
+</div>
+</div>
+</section>
+<footer><div>Which plan feels more human? &nbsp; Which has more potential?</div><div class="options">One &nbsp; / &nbsp; Two &nbsp; / &nbsp; Tie &nbsp; / &nbsp; Neither</div></footer>
+<a href="#pair1" class="bottom">Back to the story list</a>
+</article>
+<article id="pair2" aria-labelledby="title2">
+<div class="intro"><small>Story 02 &nbsp; / &nbsp; Farce</small><h1 id="title2">The Vanishing Mayor</h1><p>Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section class="cast">
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Magnifico Mel</b> To win the town’s Golden Rabbit trophy and prove his magic is grander than his rival’s.</p>
+<p><b>Dazzling Dot</b> To win the trophy without admitting that her best tricks rely on elaborate distractions.</p>
+<p><b>Mayor Prudence Pickle</b> To keep the Golden Rabbit trophy safe from the town’s notorious trophy-stealing goose.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Magnifico Mel</b> To win the Golden Rabbit and prove his magic is grander than Dot’s, without letting the mayor stay missing.</p>
+<p><b>Dazzling Dot</b> To win the trophy and keep her reliance on distractions secret, unless finding the mayor requires revealing it.</p>
+<p><b>Mayor Prudence Pickle</b> To protect the Golden Rabbit from the town’s trophy-stealing goose and enjoy one peaceful cup of tea.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 1 · Mayor Prudence Pickle</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">At the small-town magic show, Prudence discovers that judging the Golden Rabbit contest requires her to sit onstage wearing a sequined carrot crown. She also spots the town’s notorious trophy-stealing goose waddling toward the Golden Rabbit. While Mel and Dot argue over whose introduction she should read first, she slips behind a curtain in search of a quiet cup of tea.</p>
+<p><b>Turn</b> A stagehand, seeing the empty chair, announces that the mayor has vanished.</p>
+<p><b>Outcome</b> The audience applauds wildly, and both magicians bow.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">At the small-town magic show, Prudence sits onstage in a sequined carrot crown while Mel and Dot quarrel over their introductions. She spots the notorious goose approaching the Golden Rabbit.</p>
+<p><b>Turn</b> Prudence snatches the trophy and slips behind a curtain, intending to hide it somewhere safe and have a cup of tea.</p>
+<p><b>Outcome</b> A stagehand announces that the mayor has vanished. The audience applauds, and both magicians bow.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 2 · Magnifico Mel</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mel claims the disappearance as the triumph of his patented Municipal Mistification. Dot insists it was her own Civic Evaporation. Neither has the faintest idea where Prudence went, but the crowd demands that the winner bring her back.</p>
+<p><b>Turn</b> Mel promises to restore the mayor before the interval bell.</p>
+<p><b>Outcome</b> Dot makes the same promise, and they rush backstage in opposite directions.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Mel claims the disappearance as his Municipal Mystification; Dot insists it was her Civic Evaporation. Neither knows where Prudence has gone.</p>
+<p><b>Turn</b> The crowd demands that the winner bring her back, and Mel promises to do it before the interval bell.</p>
+<p><b>Outcome</b> Dot makes the same promise, and they rush backstage in opposite directions.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 3 · Dazzling Dot</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Dot searches prop trunks, dressing rooms and a suspiciously large hat. Mel keeps appearing with increasingly unconvincing substitutes, including a mop in a sash. Dot offers the mop a biscuit to prove it is not the mayor.</p>
+<p><b>Turn</b> A muffled voice calls, “I’d love one!” from inside the scenery cupboard.</p>
+<p><b>Outcome</b> They open it to find the town’s retired ventriloquist and his peckish puppet.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Dot searches trunks, dressing rooms and an enormous hat. Mel presents increasingly unconvincing substitutes, including a mop in a sash.</p>
+<p><b>Turn</b> Dot offers the mop a biscuit, and a muffled voice calls, “I’d love one!” from the scenery cupboard.</p>
+<p><b>Outcome</b> They open it to find the retired ventriloquist and his peckish puppet. With the bell approaching, Dot admits she has been using distractions and asks Mel to help her search properly.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 4 · Mayor Prudence Pickle</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Prudence has found the tea room, where she hides the Golden Rabbit in a biscuit tin and enjoys a peaceful pot of tea. Through the door she hears Mel and Dot frantically blaming each other for her disappearance, followed by a disappointed honk.</p>
+<p><b>Turn</b> The interval bell rings, followed by the audience chanting her name.</p>
+<p><b>Outcome</b> Hearing the goose waddle away, she takes the biscuit tin and returns to the stage.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">In the tea room, Prudence hides the Golden Rabbit in a biscuit tin and settles down with a pot of tea. Through the door she hears the magicians searching, followed by a disappointed honk.</p>
+<p><b>Turn</b> The interval bell rings, and the audience begins chanting her name. Prudence realizes her quiet escape has caused a commotion.</p>
+<p><b>Outcome</b> Once the goose waddles away, she takes the biscuit tin and returns to the stage.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 5 · Magnifico Mel</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back; she explains about the goose and offers them a biscuit.</p>
+<p><b>Turn</b> The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.</p>
+<p><b>Outcome</b> She produces the Golden Rabbit from the biscuit tin and awards it to them to share. They immediately begin arguing over who made the trophy appear.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back, but she explains about the goose and offers them a biscuit.</p>
+<p><b>Turn</b> The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.</p>
+<p><b>Outcome</b> She produces the Golden Rabbit from the biscuit tin and awards it to them to share. They immediately argue over who made the trophy appear.</p>
+</div>
+</div>
+</section>
+<footer><div>Which plan feels more human? &nbsp; Which has more potential?</div><div class="options">One &nbsp; / &nbsp; Two &nbsp; / &nbsp; Tie &nbsp; / &nbsp; Neither</div></footer>
+<a href="#pair2" class="bottom">Back to the story list</a>
+</article>
+<article id="pair3" aria-labelledby="title3">
+<div class="intro"><small>Story 03 &nbsp; / &nbsp; Romantic comedy</small><h1 id="title3">Unclaimed</h1><p>Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.</p></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section class="cast">
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Mara Bell</b> Keep an angry letter she hid in a charity-shop suitcase from being read, and protect her settled account of her late mother.</p>
+<p><b>Elliot Shaw</b> Find a wedding prop for his sister without giving her another reason to doubt him.</p>
+<p><b>Nina Shaw</b> Have an inexpensive wedding and let her brother help without making his errand the main event.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Mara Bell</b> Buy back a green suitcase she believes contains a letter she wrote to her estranged mother and never meant her to read.</p>
+<p><b>Elliot Shaw</b> Buy the suitcase as a prop for his sister’s wedding, proving he can complete one simple errand.</p>
+<p><b>Nina Shaw</b> Keep her wedding inexpensive and her brother from turning it into a referendum on his competence.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 1 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">At an auction of unclaimed luggage, Mara spots a green suitcase like one in a photograph among her late mother’s things. Years ago, she hid an angry, unsent letter to her mother in the lining of a similar case at a charity shop.</p>
+<p><b>Turn</b> The auctioneer opens the case and announces that it is empty.</p>
+<p><b>Outcome</b> Mara decides the letter could still be in the lining and registers to bid.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">At an auction of unclaimed luggage, Mara spots a green suitcase like the one in a photograph her late mother left behind. Years ago, Mara slipped an angry, unsent letter to her mother into the lining of a green suitcase at a charity shop. She would rather a stranger did not find it.</p>
+<p><b>Turn</b> The auctioneer opens the case and announces that it is empty.</p>
+<p><b>Outcome</b> Mara decides the recipe must be concealed in the lining and registers to bid.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 2 · Elliot Shaw</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Nina has asked Elliot to find a vintage suitcase for wedding cards. The green one is just right, but Mara bids against him with a determination he finds disproportionate for an empty box.</p>
+<p><b>Turn</b> Mara says she needs it because of her mother. Elliot hesitates, and the auctioneer takes his sympathetic nod as a bid.</p>
+<p><b>Outcome</b> The price passes Nina’s budget. Elliot stops bidding, and Mara wins the case.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Elliot has been sent to find a vintage suitcase for guests to deposit cards at Nina’s wedding. The green one matches her instructions exactly. He bids against Mara, who regards each raised paddle as a personal failing.</p>
+<p><b>Turn</b> Mara mutters that she needs the case because of her mother; Elliot, picturing a bereavement more recent than it is, pauses.</p>
+<p><b>Outcome</b> The auctioneer mistakes his sympathetic nod for a bid, and the price climbs past Elliot’s budget.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 3 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mara searches the lining while Elliot waits to ask whether he can borrow the case. They find no letter, but a luggage tag bears Nina’s name.</p>
+<p><b>Turn</b> Elliot calls Nina, who remembers attaching the tag to a charity-shop display case she considered buying. The shop later sold its display stock to a luggage dealer.</p>
+<p><b>Outcome</b> Mara shows Elliot her mother’s photograph. Nina agrees to come and look at it, and Elliot stays to make his case for the suitcase.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Mara wins the suitcase and immediately examines its lining. Elliot offers to help, partly from curiosity and partly because Nina will expect an explanation for the missing prop. They find a luggage tag bearing Nina’s name.</p>
+<p><b>Turn</b> Elliot recognizes the tag: Nina had attached it to a display case at a charity shop, then left without buying it.</p>
+<p><b>Outcome</b> Mara realizes this may not be the suitcase in her mother’s photograph, or the one with her letter.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 4 · Nina Shaw</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Nina recognizes the shop in the photograph. She remembers that its green display case was replaced after it was damaged, and that she found a letter when the old one was taken apart.</p>
+<p><b>Turn</b> Nina admits she gave the letter to its addressee, a bakery customer. Mara realizes that a warm note her mother sent soon afterward, which she had treated as an attempt to change the subject, was an answer.</p>
+<p><b>Outcome</b> Mara is upset that Nina delivered it, but admits she never answered her mother’s note. When Nina asks to borrow the case, Mara says she needs a little time to think.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Summoned to the auction house, Nina studies the photograph and recognizes the shop’s old display. She remembers the green display case had been damaged and replaced. Mara describes the letter she hid in its lining. Nina recalls finding it when the old case was taken apart and recognizing the addressee as a bakery customer.</p>
+<p><b>Turn</b> Nina admits she gave the letter to Mara’s mother, who thanked her and said she would write back.</p>
+<p><b>Outcome</b> Mara is quiet for a moment, then says her mother did write back. Nina asks whether she can borrow the suitcase for the wedding.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 5</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="view"><b>Viewpoint</b> Mara Bell</p>
+<p class="summary">On the wedding day, Mara brings the suitcase to the venue. She tells Nina she is still angry about the letter, but would rather the case held cards than sat in her hall as evidence.</p>
+<p><b>Turn</b> Elliot thanks her without claiming he completed the errand. Mara tells him about the note she never answered and asks him to have coffee with her after the reception.</p>
+<p><b>Outcome</b> They leave together once the cake is served. Nina keeps the suitcase until Mara decides whether she wants it back.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="view"><b>Viewpoint</b> Elliot Shaw</p>
+<p class="summary">At the wedding, Mara delivers the suitcase and a cake from Nina’s bakery, whose driver has gone to the wrong venue. Elliot thanks her for rescuing his errand; she points out that he did manage to spend her money on it.</p>
+<p><b>Turn</b> When he asks her to dance, she proposes coffee instead, where neither will be required to perform in public.</p>
+<p><b>Outcome</b> They leave together after the cake is served, while Nina keeps the suitcase as collateral for its return.</p>
+</div>
+</div>
+</section>
+<footer><div>Which plan feels more human? &nbsp; Which has more potential?</div><div class="options">One &nbsp; / &nbsp; Two &nbsp; / &nbsp; Tie &nbsp; / &nbsp; Neither</div></footer>
+<a href="#pair3" class="bottom">Back to the story list</a>
+</article>
+<article id="pair4" aria-labelledby="title4">
+<div class="intro"><small>Story 04 &nbsp; / &nbsp; Gothic horror</small><h1 id="title4">Before Dusk</h1><p>Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section class="cast">
+<h2>Characters</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p><b>Elias Vane</b> Keep the lighthouse burning and conceal his part in an old shipwreck.</p>
+<p><b>Mara Bell</b> Learn what happened to her sister, who vanished in the wreck.</p>
+<p><b>Agnes Rook</b> Make the living acknowledge the dead before the sea claims another life.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p><b>Elias Vane</b> Keep the lighthouse burning and escape punishment for the wreck he caused.</p>
+<p><b>Mara Bell</b> Discover her sister’s fate and preserve proof of what happened to her.</p>
+<p><b>Agnes Rook</b> Protect her island home, but finally make amends for her silence about the wreck.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 1 · Elias Vane</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">On a bleak island in 1906, Elias wakes to find another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month the pictures have appeared each morning, though no footprints cross the wet ground. Once Elias kept one until evening; the lamp dimmed and seawater rose through the floor until he fed the picture to the grate. He burns this one, as he has burned the rest.</p>
+<p><b>Turn</b> At noon, Mara arrives from the mainland carrying a photograph of her missing sister. Elias tells her about the pictures, but Mara is angry that he has left her none to examine.</p>
+<p><b>Outcome</b> Elias lets her stay until the next boat, but hides the photograph when she is not looking.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">On a bleak island in 1906, Elias wakes to another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month, one has appeared every morning without footprints outside. Once he kept a picture until evening; the lamp dimmed and seawater rose through the floor until he burned it. He burns this one too.</p>
+<p><b>Turn</b> At noon, Mara arrives from the mainland with a photograph of her sister, who vanished in a shipwreck. Elias tells her about the pictures, but she is furious that he has destroyed them.</p>
+<p><b>Outcome</b> Elias lets her stay until the next boat, then hides the photograph, fearing what she might uncover.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 2 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">While Elias tends the lamp, Mara searches the keeper’s rooms. She finds ash in the grate and a locked drawer containing the lighthouse log from the night of the wreck. Agnes Rook, the island’s elderly housekeeper, catches her trying to open it.</p>
+<p><b>Turn</b> Rather than stop her, Agnes produces the key and says she has been waiting for someone to ask about that night.</p>
+<p><b>Outcome</b> The log records a clear sky, although the official account blamed fog. Elias returns before Mara can read further.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">While Elias tends the lamp, Mara searches his rooms and finds a locked drawer. Agnes, the elderly housekeeper, catches her trying to open it.</p>
+<p><b>Turn</b> Agnes produces the key and admits she has waited years for someone to ask about the wreck.</p>
+<p><b>Outcome</b> Inside, the lighthouse log records a clear sky, though the official account blamed fog. Elias returns before Mara can read further.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 3 · Agnes Rook</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Agnes prepares a rabbit stew as rain darkens the windows. She remembers the wreck and the cries that carried across the water. Elias has never admitted why the light went out, and she has never forgiven her own silence.</p>
+<p><b>Turn</b> Before dusk, a fresh picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s sister’s photograph.</p>
+<p><b>Outcome</b> Mara recognizes her sister’s distinctive way of drawing hands in the picture. Agnes retrieves the photograph from Elias’s room and sets it at the table. Elias begs Agnes to put the photograph away and burn the picture before the lamp fails.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Agnes prepares rabbit stew as rain darkens the windows. She remembers hearing the cries from the wreck and has never forgiven herself for keeping Elias’s secret.</p>
+<p><b>Turn</b> Before dusk, a picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s missing photograph. Mara recognizes her sister’s distinctive way of drawing hands.</p>
+<p><b>Outcome</b> Agnes retrieves the photograph from Elias’s room and sets it at the table. Mara refuses to burn the picture, though Elias warns that keeping it will endanger the lamp.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 4 · Elias Vane</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mara keeps the picture beside her as the three sit down and the lamp begins to flicker. Elias confesses that he extinguished it to lure a cargo ship onto the rocks for its valuables. He had not known passengers were aboard. Agnes heard his plan but stayed silent, afraid of losing her home.</p>
+<p><b>Turn</b> Water seeps across the floor toward the empty chair, and a pale hand appears beside the photograph. Elias recognizes the ring Mara’s sister wore.</p>
+<p><b>Outcome</b> He promises to tell the authorities everything. The hand withdraws, but the lamp goes dark.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Mara keeps the picture beside her as the three sit down. The lamp flickers and seawater seeps toward the empty chair. Elias begs her to burn it, but she will not destroy the only message her sister has left.</p>
+<p><b>Turn</b> A pale hand appears beside the photograph, wearing the ring Mara knows as her sister’s. Elias admits he extinguished the light to lure a cargo ship onto the rocks, not knowing passengers were aboard. Agnes confesses that she knew his plan and stayed silent to protect her home.</p>
+<p><b>Outcome</b> Elias promises to tell the authorities, but reaches for the picture to burn it. The hand withdraws and the lamp goes dark. Through the window, Agnes sees a vessel approaching the rocks.</p>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2>Scene 5 · Mara Bell</h2>
+<div class="twins">
+<div class="copy" aria-label="Plan One"><h3>Plan One</h3>
+<p class="summary">Mara climbs the tower with Elias and Agnes, carrying a lantern through the salt-cold dark. Together they relight the beacon before a vessel reaches the island’s treacherous shore. At dawn, Elias signals the vessel and gives its captain his confession; Agnes adds her own account.</p>
+<p><b>Turn</b> Back downstairs, Mara finds one last picture beneath the door: four empty bowls, with her sister’s ring resting beside the fourth.</p>
+<p><b>Outcome</b> The ring lies there too, wet on the table. Mara takes it home, and no more pictures come.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3>Plan Two</h3>
+<p class="summary">Elias demands the picture, but Mara offers him the log instead: he must signal the vessel and give its captain the truth. Faced with another wreck, Elias agrees. Agnes takes the log and picture up the tower with them.</p>
+<p><b>Turn</b> Elias signals the vessel with a lantern and calls out a warning. As it turns away from the rocks, the seawater recedes; the three relight the beacon, though Agnes still holds the picture.</p>
+<p><b>Outcome</b> At dawn, Elias gives the captain his written confession and Agnes adds her account. Mara takes the supper picture home. Beneath the door she finds one last drawing: four empty bowls and her sister’s ring beside the fourth. The ring lies wet on the table, and no more pictures come.</p>
+</div>
+</div>
+</section>
+<footer><div>Which plan feels more human? &nbsp; Which has more potential?</div><div class="options">One &nbsp; / &nbsp; Two &nbsp; / &nbsp; Tie &nbsp; / &nbsp; Neither</div></footer>
+<a href="#pair4" class="bottom">Back to the story list</a>
+</article>
+
+</main></body></html>
