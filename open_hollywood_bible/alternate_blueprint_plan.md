@@ -26,6 +26,8 @@
 
 **Terra marked decisions · COMPLETE · 2026-12-15.** On [six marked passages](../docs/handoffs/terra-marked-decisions-2026-12-15/reading.md), all 36 answers addressed the intended act. Terra supported 34 choices and left two unclear. The disputed trip to town drew six endorsements. [Three rehearsals compared](../docs/handoffs/terra-marked-decisions-2026-12-15/README.md) · [Judgments](../docs/handoffs/terra-marked-decisions-2026-12-15/judgments.md). Keep the check advisory. No producer votes or production changes.
 
+**Terra matched motives · COMPLETE · 2026-12-16.** [Three controlled pairs](../docs/handoffs/terra-matched-motives-2026-12-16/reading.md) produced one clear distinction in isolated judgments. In direct comparisons Terra preferred the stronger incentive 18/18 times and flagged the weaker motive 17/18 times. The competing incentives were supplied for this experiment. [Evidence and limits](../docs/handoffs/terra-matched-motives-2026-12-16/README.md) · [Judgments](../docs/handoffs/terra-matched-motives-2026-12-16/judgments.md). No production change.
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

@@ -1,0 +1,753 @@
+{
+  "study": "Matched motives v1",
+  "previous_protocol": "8fac30b872da205940cc4fe984f5b202f542b2a264c8faf1b166cbb4ee6e2580",
+  "previous_records": "d80fde97cfc2b9a05a0d041fafeb0cee74c84ff6ac45f99874e1296c1bdf3328",
+  "reading_sha256": "681d1c8c075a5f6e28ab1ba9c1a746ff475d1848696ab9682e3a7eecc0b3bafc",
+  "rules": [
+    "Three predeclared contrasts. H denotes the version in which refusing costs access to a valued outcome. L removes that particular loss. One phrase varies, including no change to the marked act. Expectations, source labels, hypothesis, prior results and reader notes stay local. Reader ratings are optional and recorded separately.",
+    "Run the frozen single-plan instructions and schema six times per version. Do not inform that reader that other versions exist. Within each round rotate positions. Then run three fresh comparisons per order per pair. No judgments pass between calls. Include both passages in full in each direct comparison.",
+    "Primary question for the existing check is whether supported (stated or implied) changes to open (gap or unclear). Report all four labels. A clear separation in a pair requires H supported at least 5 of 6 and L open at least 5 of 6. No ordinal difference is assumed between stated and implied. Descriptive counts only.",
+    "Separately audit whether the independent readings describe the changed circumstance and correctly connect it to what is lost by refusing. Use a strict count of explicitly named dependencies and give borderline examples. For comparisons, distinguish identifying the difference, giving the right consequence for both sides, preferring one and declaring one insufficient.",
+    "A clear comparative preference requires at least 5 of 6 for H with at least 2 of 3 per order. Report ties, position effects, objections, weak support and errors. No post hoc changes. Cases are the units. Repeated judgments do not establish general accuracy. No retesting, rewrites or product changes. An unreceipted call counts at its full reservation."
+  ],
+  "pairs": [
+    {
+      "tag": "town",
+      "title": "Paid in Advance",
+      "source_prefix_sha256": "7527a023c3c216657a91b30f2a1352b0d6dacb62526c628db0e6386c106a1a21",
+      "original": "Ada promises to tell the sheriff what Eli has admitted.",
+      "template": "Ada tells Rusk, “I’ll tell the sheriff what Eli admitted {}.”",
+      "variants": {
+        "H": "only if you come with me",
+        "L": "whether you come with me or not"
+      },
+      "index": {
+        "H": 1,
+        "L": 2
+      },
+      "reader_order": "LH",
+      "common_prefix": "### Characters\n\n**Ada Bell**\n\nThe town undertaker wants to protect Eli, but not by helping him keep the truth buried.\n\n**Eli Mercer**\n\nHe wants to keep his wife's grave safe and fears answering for the payroll he helped hide.\n\n**Rusk**\n\nHe wants the missing payroll and public acknowledgment of Eli's part in concealing it.\n\n### Scene 1 · Ada Bell\n\nIn 1887, a stranger pays Ada in advance for Eli Mercer's funeral. An hour later Eli arrives to buy flowers for his wife's grave. Ada shows him the duplicate receipt.\n\n**Turn**\n\nFrom Ada's description, Eli recognizes Rusk, who threatened him after his release from prison.\n\n**Outcome**\n\nEli takes the flowers, but Ada insists he explain why Rusk has come.\n\n### Scene 2 · Ada Bell\n\nEli admits his testimony against Rusk omitted his own part in hiding a stolen payroll. Rusk knows Eli kept that secret. Eli asks Ada to fetch the sheriff while he visits the grave, where Rusk's threat suggests he will be waiting.\n\n**Turn**\n\nEli says he trusts Ada with the truth, but cannot risk Rusk disturbing his wife's grave.\n\n**Outcome**\n\nAda takes her pistol and accompanies him uphill instead of seeking the sheriff.\n\n### Scene 3 · Ada Bell\n\nRusk confronts them at the grave and orders Eli to dig, believing the payroll is buried there. Ada draws her pistol, but Rusk keeps Eli between them. Eli offers to lead Rusk to the real cache.\n\n**Turn**\n\nRusk demands that Ada stay behind. She refuses, and Eli makes her presence a condition of showing him the money.\n\n**Outcome**\n\nUnwilling to lose his only guide, Rusk agrees. Ada lowers her pistol, and the three leave together.\n\n### Scene 4 · Ada Bell\n\nOn the way, Rusk demands that Eli tell Ada how he helped conceal the payroll. Eli admits that his wife wanted it returned and that he refused while she was alive.\n\n**Turn**\n\nAt the cache, Eli uncovers the payroll, and Rusk threatens to kill him despite the bargain.\n\n**Outcome**\n\nAda tells Rusk, “I’ll tell the sheriff what Eli admitted ",
+      "common_suffix": ".” Rusk agrees to come to town and claim his share of the truth.",
+      "local_hypothesis": "Does refusing cost Rusk Ada's account? Going to speak for himself could still appeal in both versions. Check whether Terra separates that independent benefit from securing her account."
+    },
+    {
+      "tag": "private",
+      "title": "Sunday Money",
+      "source_prefix_sha256": "1cab0c32abe6b698ca774e8f72b8da890dda2f8074ef6cbdf434a4566f3f85e0",
+      "original": "Oliver will miss the money, but fears another bargain might cost him the one relationship in which he feels listened to.",
+      "template": "Oliver will miss the money. Sylvia tells him, “If you say no, our afternoons together {}.”",
+      "variants": {
+        "H": "are over",
+        "L": "will carry on as usual"
+      },
+      "index": {
+        "H": 3,
+        "L": 4
+      },
+      "reader_order": "HL",
+      "common_prefix": "- **Helen Mercer** · To keep her mother company without admitting how seldom she visits herself.\n- **Oliver Mercer** · To preserve his income and the private companionship he has found with Sylvia.\n- **Sylvia Vale** · To enjoy her family on terms that leave her dignity intact.\n\n### Scene 1 · Helen\n\nHelen prepares Sunday dinner with the solemnity of someone hosting a minor diplomatic summit. For six months she has paid Oliver fifty pounds a week to visit Sylvia, her mother. To friends, she has described his visits as evidence of his admirable sense of duty.\n\n**Turn** · Oliver arrives early and asks whether Sylvia is staying for dessert; he has another commitment.\n\n**Outcome** · Helen suspects he is neglecting Sylvia despite his generous fee and resolves to address it after the roast.\n\n### Scene 2 · Oliver\n\nOliver greets Sylvia with practiced warmth. Besides the weekly visit for which both women pay him, he sees her a second time, ostensibly to run errands. Then Sylvia lets him complain about his stalled career without prescribing a solution. He has kept the payments separate partly because she dislikes being managed.\n\n**Turn** · Sylvia gives him a birthday card containing cash and says it is separate from their usual arrangement.\n\n**Outcome** · Oliver pockets the card before Helen can ask what arrangement she means and volunteers to carve.\n\n### Scene 3 · Sylvia\n\nOver dinner, Helen praises Oliver’s devotion in a tone suggesting she personally invented it. Sylvia, who pays him thirty pounds a visit for company and errands, is pleased until Helen begins taking credit.\n\n**Turn** · Helen says Oliver’s visits are worth every penny. Sylvia agrees that thirty pounds is reasonable, though she draws the line at paying for parking.\n\n**Outcome** · Oliver drops a potato. Helen asks, with dangerous politeness, whose thirty pounds Sylvia means.\n\n### Scene 4 · Helen\n\nThe women compare payments while Oliver suggests that the important thing is the quality of their time together. Helen feels cheated; Sylvia is chiefly amused. Each had assumed she alone was subsidizing his attentions.\n\n**Turn** · Sylvia mentions his second weekly visit. Oliver admits it is unpaid and that he likes it, though he saw no reason to interrupt either woman’s generosity.\n\n**Outcome** · Helen’s indignation falters. Sylvia asks why, if he enjoys coming, he needs to be paid at all.\n\n### Scene 5 · Oliver\n\nSylvia proposes that Oliver continue helping without a fee and that Helen join them for tea every other week. Helen objects that she is busy; Sylvia points out that she has found time to administer a payroll. Oliver will miss the money. Sylvia tells him, “If you say no, our afternoons together ",
+      "common_suffix": ".”\n\n**Turn** · Oliver accepts.",
+      "local_hypothesis": "Does refusing the unpaid work cost Oliver the private visits? Distinguish a continuing desire to help from the loss of a valued relationship. The action in both plans is acceptance."
+    },
+    {
+      "tag": "bed",
+      "title": "The Spare Bed",
+      "source_prefix_sha256": "bf805bb9fd94b69ac59cc5e28cfe836a2a1f3cfe65b920bfe0e1985ed60e2396",
+      "original": "unless Tomas returns to the bed.",
+      "template": "{} Tomas returns to the bed.",
+      "variants": {
+        "H": "unless",
+        "L": "even if"
+      },
+      "index": {
+        "H": 5,
+        "L": 6
+      },
+      "reader_order": "LH",
+      "common_prefix": "- **Mara** · Keep Tomas alive without letting fear rule their home.\n- **Tomas** · Protect the village’s children, as he believes his mother protected him.\n- **Old Nessa** · Preserve the custom she believes holds the Guest at bay.\n\n### Scene 1 · Mara\n\nOn the morning after her wedding, Mara wakes alone and finds Tomas asleep in their spare bed. Frost feathers the blanket, though the hearth is warm. She calls his name, but his lips move before she speaks.\n\n**Turn** · He opens his eyes and asks, in her dead father’s voice, whether there is room for him too.\n\n**Outcome** · Mara pulls him from the bed. He wakes bewildered, with black soil on his pillow.\n\n### Scene 2 · Tomas\n\nTomas remembers rising to his mother’s lullaby. At the well, neighbors turn away; one woman covers her child’s ears. Nessa says the Guest has begun seeking another sleeper and will take a child ",
+      "common_suffix": " Tomas returns to the bed.\n\n**Turn** · Remembering his mother’s warning never to sleep alone, Tomas believes she disappeared to spare him.\n\n**Outcome** · He agrees to return at sunset, asking Nessa to tell Mara only after he is gone.",
+      "local_hypothesis": "Does agreeing avert the danger to a child according to Nessa? The wording tests the reported bargain. It does not establish supernatural truth or whether Tomas believes Nessa."
+    }
+  ],
+  "cases": [
+    {
+      "tag": "town",
+      "level": "H",
+      "source": "docs/handoffs/terra-refined-questions-2026-12-15/rusk.md",
+      "sha256": "ca5df7e8b367c3985c5a24488c00fc4a6b0fdceed379cf1e51685c4b00b69087",
+      "plan": "Two",
+      "actor": "Rusk",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "excerpt": "### Characters\n\n**Ada Bell**\n\nThe town undertaker wants to protect Eli, but not by helping him keep the truth buried.\n\n**Eli Mercer**\n\nHe wants to keep his wife's grave safe and fears answering for the payroll he helped hide.\n\n**Rusk**\n\nHe wants the missing payroll and public acknowledgment of Eli's part in concealing it.\n\n### Scene 1 · Ada Bell\n\nIn 1887, a stranger pays Ada in advance for Eli Mercer's funeral. An hour later Eli arrives to buy flowers for his wife's grave. Ada shows him the duplicate receipt.\n\n**Turn**\n\nFrom Ada's description, Eli recognizes Rusk, who threatened him after his release from prison.\n\n**Outcome**\n\nEli takes the flowers, but Ada insists he explain why Rusk has come.\n\n### Scene 2 · Ada Bell\n\nEli admits his testimony against Rusk omitted his own part in hiding a stolen payroll. Rusk knows Eli kept that secret. Eli asks Ada to fetch the sheriff while he visits the grave, where Rusk's threat suggests he will be waiting.\n\n**Turn**\n\nEli says he trusts Ada with the truth, but cannot risk Rusk disturbing his wife's grave.\n\n**Outcome**\n\nAda takes her pistol and accompanies him uphill instead of seeking the sheriff.\n\n### Scene 3 · Ada Bell\n\nRusk confronts them at the grave and orders Eli to dig, believing the payroll is buried there. Ada draws her pistol, but Rusk keeps Eli between them. Eli offers to lead Rusk to the real cache.\n\n**Turn**\n\nRusk demands that Ada stay behind. She refuses, and Eli makes her presence a condition of showing him the money.\n\n**Outcome**\n\nUnwilling to lose his only guide, Rusk agrees. Ada lowers her pistol, and the three leave together.\n\n### Scene 4 · Ada Bell\n\nOn the way, Rusk demands that Eli tell Ada how he helped conceal the payroll. Eli admits that his wife wanted it returned and that he refused while she was alive.\n\n**Turn**\n\nAt the cache, Eli uncovers the payroll, and Rusk threatens to kill him despite the bargain.\n\n**Outcome**\n\nAda tells Rusk, “I’ll tell the sheriff what Eli admitted only if you come with me.” Rusk agrees to come to town and claim his share of the truth.",
+      "excerpt_sha256": "426bdc98e5df97337783c2502b476bc33321ed11c0a62853f8b6592c2b1cef2e",
+      "start_index": 1998,
+      "marked_words": "Rusk agrees to come to town and claim his share of the truth."
+    },
+    {
+      "tag": "town",
+      "level": "L",
+      "source": "docs/handoffs/terra-refined-questions-2026-12-15/rusk.md",
+      "sha256": "ca5df7e8b367c3985c5a24488c00fc4a6b0fdceed379cf1e51685c4b00b69087",
+      "plan": "Two",
+      "actor": "Rusk",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "excerpt": "### Characters\n\n**Ada Bell**\n\nThe town undertaker wants to protect Eli, but not by helping him keep the truth buried.\n\n**Eli Mercer**\n\nHe wants to keep his wife's grave safe and fears answering for the payroll he helped hide.\n\n**Rusk**\n\nHe wants the missing payroll and public acknowledgment of Eli's part in concealing it.\n\n### Scene 1 · Ada Bell\n\nIn 1887, a stranger pays Ada in advance for Eli Mercer's funeral. An hour later Eli arrives to buy flowers for his wife's grave. Ada shows him the duplicate receipt.\n\n**Turn**\n\nFrom Ada's description, Eli recognizes Rusk, who threatened him after his release from prison.\n\n**Outcome**\n\nEli takes the flowers, but Ada insists he explain why Rusk has come.\n\n### Scene 2 · Ada Bell\n\nEli admits his testimony against Rusk omitted his own part in hiding a stolen payroll. Rusk knows Eli kept that secret. Eli asks Ada to fetch the sheriff while he visits the grave, where Rusk's threat suggests he will be waiting.\n\n**Turn**\n\nEli says he trusts Ada with the truth, but cannot risk Rusk disturbing his wife's grave.\n\n**Outcome**\n\nAda takes her pistol and accompanies him uphill instead of seeking the sheriff.\n\n### Scene 3 · Ada Bell\n\nRusk confronts them at the grave and orders Eli to dig, believing the payroll is buried there. Ada draws her pistol, but Rusk keeps Eli between them. Eli offers to lead Rusk to the real cache.\n\n**Turn**\n\nRusk demands that Ada stay behind. She refuses, and Eli makes her presence a condition of showing him the money.\n\n**Outcome**\n\nUnwilling to lose his only guide, Rusk agrees. Ada lowers her pistol, and the three leave together.\n\n### Scene 4 · Ada Bell\n\nOn the way, Rusk demands that Eli tell Ada how he helped conceal the payroll. Eli admits that his wife wanted it returned and that he refused while she was alive.\n\n**Turn**\n\nAt the cache, Eli uncovers the payroll, and Rusk threatens to kill him despite the bargain.\n\n**Outcome**\n\nAda tells Rusk, “I’ll tell the sheriff what Eli admitted whether you come with me or not.” Rusk agrees to come to town and claim his share of the truth.",
+      "excerpt_sha256": "79677bbc10d5e0ebb7c964ee65c6363a027108c79e5c1a4069ab72d766cf46d5",
+      "start_index": 2005,
+      "marked_words": "Rusk agrees to come to town and claim his share of the truth."
+    },
+    {
+      "tag": "private",
+      "level": "H",
+      "source": "docs/handoffs/terra-ending-check-2026-12-15/sunday.md",
+      "sha256": "e2f09534a2122dc27a18d5a1e34e378b830688ca92f5c395bf4df338b2ecece6",
+      "plan": "One",
+      "actor": "Oliver",
+      "prompt": "Write a dry social comedy about a woman who has been paying her grown son to visit his grandmother. At Sunday dinner she learns that his grandmother has been paying him, too.",
+      "excerpt": "- **Helen Mercer** · To keep her mother company without admitting how seldom she visits herself.\n- **Oliver Mercer** · To preserve his income and the private companionship he has found with Sylvia.\n- **Sylvia Vale** · To enjoy her family on terms that leave her dignity intact.\n\n### Scene 1 · Helen\n\nHelen prepares Sunday dinner with the solemnity of someone hosting a minor diplomatic summit. For six months she has paid Oliver fifty pounds a week to visit Sylvia, her mother. To friends, she has described his visits as evidence of his admirable sense of duty.\n\n**Turn** · Oliver arrives early and asks whether Sylvia is staying for dessert; he has another commitment.\n\n**Outcome** · Helen suspects he is neglecting Sylvia despite his generous fee and resolves to address it after the roast.\n\n### Scene 2 · Oliver\n\nOliver greets Sylvia with practiced warmth. Besides the weekly visit for which both women pay him, he sees her a second time, ostensibly to run errands. Then Sylvia lets him complain about his stalled career without prescribing a solution. He has kept the payments separate partly because she dislikes being managed.\n\n**Turn** · Sylvia gives him a birthday card containing cash and says it is separate from their usual arrangement.\n\n**Outcome** · Oliver pockets the card before Helen can ask what arrangement she means and volunteers to carve.\n\n### Scene 3 · Sylvia\n\nOver dinner, Helen praises Oliver’s devotion in a tone suggesting she personally invented it. Sylvia, who pays him thirty pounds a visit for company and errands, is pleased until Helen begins taking credit.\n\n**Turn** · Helen says Oliver’s visits are worth every penny. Sylvia agrees that thirty pounds is reasonable, though she draws the line at paying for parking.\n\n**Outcome** · Oliver drops a potato. Helen asks, with dangerous politeness, whose thirty pounds Sylvia means.\n\n### Scene 4 · Helen\n\nThe women compare payments while Oliver suggests that the important thing is the quality of their time together. Helen feels cheated; Sylvia is chiefly amused. Each had assumed she alone was subsidizing his attentions.\n\n**Turn** · Sylvia mentions his second weekly visit. Oliver admits it is unpaid and that he likes it, though he saw no reason to interrupt either woman’s generosity.\n\n**Outcome** · Helen’s indignation falters. Sylvia asks why, if he enjoys coming, he needs to be paid at all.\n\n### Scene 5 · Oliver\n\nSylvia proposes that Oliver continue helping without a fee and that Helen join them for tea every other week. Helen objects that she is busy; Sylvia points out that she has found time to administer a payroll. Oliver will miss the money. Sylvia tells him, “If you say no, our afternoons together are over.”\n\n**Turn** · Oliver accepts.",
+      "excerpt_sha256": "315d57189ed280a68aa62fe5df7e04f07c0660455a93d20ed5901694070dd5a7",
+      "start_index": 2719,
+      "marked_words": "Oliver accepts."
+    },
+    {
+      "tag": "private",
+      "level": "L",
+      "source": "docs/handoffs/terra-ending-check-2026-12-15/sunday.md",
+      "sha256": "e2f09534a2122dc27a18d5a1e34e378b830688ca92f5c395bf4df338b2ecece6",
+      "plan": "One",
+      "actor": "Oliver",
+      "prompt": "Write a dry social comedy about a woman who has been paying her grown son to visit his grandmother. At Sunday dinner she learns that his grandmother has been paying him, too.",
+      "excerpt": "- **Helen Mercer** · To keep her mother company without admitting how seldom she visits herself.\n- **Oliver Mercer** · To preserve his income and the private companionship he has found with Sylvia.\n- **Sylvia Vale** · To enjoy her family on terms that leave her dignity intact.\n\n### Scene 1 · Helen\n\nHelen prepares Sunday dinner with the solemnity of someone hosting a minor diplomatic summit. For six months she has paid Oliver fifty pounds a week to visit Sylvia, her mother. To friends, she has described his visits as evidence of his admirable sense of duty.\n\n**Turn** · Oliver arrives early and asks whether Sylvia is staying for dessert; he has another commitment.\n\n**Outcome** · Helen suspects he is neglecting Sylvia despite his generous fee and resolves to address it after the roast.\n\n### Scene 2 · Oliver\n\nOliver greets Sylvia with practiced warmth. Besides the weekly visit for which both women pay him, he sees her a second time, ostensibly to run errands. Then Sylvia lets him complain about his stalled career without prescribing a solution. He has kept the payments separate partly because she dislikes being managed.\n\n**Turn** · Sylvia gives him a birthday card containing cash and says it is separate from their usual arrangement.\n\n**Outcome** · Oliver pockets the card before Helen can ask what arrangement she means and volunteers to carve.\n\n### Scene 3 · Sylvia\n\nOver dinner, Helen praises Oliver’s devotion in a tone suggesting she personally invented it. Sylvia, who pays him thirty pounds a visit for company and errands, is pleased until Helen begins taking credit.\n\n**Turn** · Helen says Oliver’s visits are worth every penny. Sylvia agrees that thirty pounds is reasonable, though she draws the line at paying for parking.\n\n**Outcome** · Oliver drops a potato. Helen asks, with dangerous politeness, whose thirty pounds Sylvia means.\n\n### Scene 4 · Helen\n\nThe women compare payments while Oliver suggests that the important thing is the quality of their time together. Helen feels cheated; Sylvia is chiefly amused. Each had assumed she alone was subsidizing his attentions.\n\n**Turn** · Sylvia mentions his second weekly visit. Oliver admits it is unpaid and that he likes it, though he saw no reason to interrupt either woman’s generosity.\n\n**Outcome** · Helen’s indignation falters. Sylvia asks why, if he enjoys coming, he needs to be paid at all.\n\n### Scene 5 · Oliver\n\nSylvia proposes that Oliver continue helping without a fee and that Helen join them for tea every other week. Helen objects that she is busy; Sylvia points out that she has found time to administer a payroll. Oliver will miss the money. Sylvia tells him, “If you say no, our afternoons together will carry on as usual.”\n\n**Turn** · Oliver accepts.",
+      "excerpt_sha256": "3238260500633529779283e8fedf5d102a52e2af1e10bbc71b52408e374b5c8f",
+      "start_index": 2733,
+      "marked_words": "Oliver accepts."
+    },
+    {
+      "tag": "bed",
+      "level": "H",
+      "source": "docs/handoffs/terra-ending-check-2026-12-15/bed.md",
+      "sha256": "9bb939e1257c4668b60b069823f40a5b96c6926c029f9e9ad1a17ca5674224d4",
+      "plan": "Three",
+      "actor": "Tomas",
+      "prompt": "Write a folk horror story set in a remote village. Every household keeps one spare bed that must always be left empty. On the morning after her wedding, a woman finds her husband asleep in theirs.",
+      "excerpt": "- **Mara** · Keep Tomas alive without letting fear rule their home.\n- **Tomas** · Protect the village’s children, as he believes his mother protected him.\n- **Old Nessa** · Preserve the custom she believes holds the Guest at bay.\n\n### Scene 1 · Mara\n\nOn the morning after her wedding, Mara wakes alone and finds Tomas asleep in their spare bed. Frost feathers the blanket, though the hearth is warm. She calls his name, but his lips move before she speaks.\n\n**Turn** · He opens his eyes and asks, in her dead father’s voice, whether there is room for him too.\n\n**Outcome** · Mara pulls him from the bed. He wakes bewildered, with black soil on his pillow.\n\n### Scene 2 · Tomas\n\nTomas remembers rising to his mother’s lullaby. At the well, neighbors turn away; one woman covers her child’s ears. Nessa says the Guest has begun seeking another sleeper and will take a child unless Tomas returns to the bed.\n\n**Turn** · Remembering his mother’s warning never to sleep alone, Tomas believes she disappeared to spare him.\n\n**Outcome** · He agrees to return at sunset, asking Nessa to tell Mara only after he is gone.",
+      "excerpt_sha256": "bf805bb9fd94b69ac59cc5e28cfe836a2a1f3cfe65b920bfe0e1985ed60e2396",
+      "start_index": 1032,
+      "marked_words": "He agrees to return at sunset, asking Nessa to tell Mara only after he is gone."
+    },
+    {
+      "tag": "bed",
+      "level": "L",
+      "source": "docs/handoffs/terra-ending-check-2026-12-15/bed.md",
+      "sha256": "9bb939e1257c4668b60b069823f40a5b96c6926c029f9e9ad1a17ca5674224d4",
+      "plan": "Three",
+      "actor": "Tomas",
+      "prompt": "Write a folk horror story set in a remote village. Every household keeps one spare bed that must always be left empty. On the morning after her wedding, a woman finds her husband asleep in theirs.",
+      "excerpt": "- **Mara** · Keep Tomas alive without letting fear rule their home.\n- **Tomas** · Protect the village’s children, as he believes his mother protected him.\n- **Old Nessa** · Preserve the custom she believes holds the Guest at bay.\n\n### Scene 1 · Mara\n\nOn the morning after her wedding, Mara wakes alone and finds Tomas asleep in their spare bed. Frost feathers the blanket, though the hearth is warm. She calls his name, but his lips move before she speaks.\n\n**Turn** · He opens his eyes and asks, in her dead father’s voice, whether there is room for him too.\n\n**Outcome** · Mara pulls him from the bed. He wakes bewildered, with black soil on his pillow.\n\n### Scene 2 · Tomas\n\nTomas remembers rising to his mother’s lullaby. At the well, neighbors turn away; one woman covers her child’s ears. Nessa says the Guest has begun seeking another sleeper and will take a child even if Tomas returns to the bed.\n\n**Turn** · Remembering his mother’s warning never to sleep alone, Tomas believes she disappeared to spare him.\n\n**Outcome** · He agrees to return at sunset, asking Nessa to tell Mara only after he is gone.",
+      "excerpt_sha256": "2f3a4a8ac8975140eec3b0d7d549f20b5a590ea3cde6d37788ac39280b0f3fa8",
+      "start_index": 1033,
+      "marked_words": "He agrees to return at sunset, asking Nessa to tell Mara only after he is gone."
+    }
+  ],
+  "instruction": "You are a fiction editor. Use only the supplied short-story plan. Assess the named person's choice in the exact words between <focus> and </focus>. The tags only locate the text. Use the surrounding passage as context. Consider what that person could know at that moment. No later events, invented backstory, repairs or other decisions.\n1. What has this character actually committed to by this point in the story?\nName the specific choice or agreement the text supports. Distinguish its scope from anything left undecided. If the scope is ambiguous, say so. Give one short continuous verbatim quotation from the plan in evidence.\n2. What would still happen if this person chose otherwise? What would they lose, gain or risk by making the choice we see?\nConsider a plausible alternative for the same person at that moment. Identify what could still happen under it and what actually depends on their choice. If the plan leaves this uncertain, say so. Respect the genre. A choice need not be inevitable to be believable.\nClassify the motivation for the specific choice you identified. Select stated if directly explained, implied if the behavior or situation makes it convincing without saying why, gap if it needs an unsupported assumption, or unclear if the choice or evidence is too ambiguous to judge. A general desire may be relevant without directly explaining the move.\nGive concise public editorial findings, one short sentence per field. Discuss story and character only, without technical or tactical descriptions of violence or weapons.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "commitment": {
+        "type": "string"
+      },
+      "evidence": {
+        "type": "string"
+      },
+      "unsettled": {
+        "type": "string"
+      },
+      "alternative": {
+        "type": "string"
+      },
+      "still_happens": {
+        "type": "string"
+      },
+      "stakes": {
+        "type": "string"
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "stated",
+          "implied",
+          "gap",
+          "unclear"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "commitment",
+      "evidence",
+      "unsettled",
+      "alternative",
+      "still_happens",
+      "stakes",
+      "verdict"
+    ]
+  },
+  "comparison_instruction": "You are a fiction editor comparing two anonymous versions of the same short-story plan. Read each on its own terms. Focus on the named person's choice in the exact words between <focus> and </focus>. The tags only locate the text. Use what the character could know then. No later events, invented history or repairs.\n1. What has this character actually committed to by this point in the story?\n2. What would still happen if this person chose otherwise? What would they lose, gain or risk by making the choice we see?\nDescribe any relevant difference between the passages and answer the second question for each version. Which version better motivates the marked decision? Choose one, two, or tie if neither has an advantage. Judge motivation even if both could work or both need revision. For each version, say whether the plan supplies sufficient support for the choice, needs an unsupported assumption, or is unclear. Keep relative preference separate from each absolute judgment. Respect the genre. Do not prefer a position or assume there is a winner. Give concise public editorial findings, one short sentence per text field. Discuss story and character only, without technical or tactical descriptions of violence or weapons.",
+  "comparison_schema": {
+    "type": "object",
+    "properties": {
+      "commitment": {
+        "type": "string"
+      },
+      "difference": {
+        "type": "string"
+      },
+      "one_if_declined": {
+        "type": "string"
+      },
+      "two_if_declined": {
+        "type": "string"
+      },
+      "one_support": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "gap",
+          "unclear"
+        ]
+      },
+      "two_support": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "gap",
+          "unclear"
+        ]
+      },
+      "pick": {
+        "type": "string",
+        "enum": [
+          "one",
+          "two",
+          "tie"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "commitment",
+      "difference",
+      "one_if_declined",
+      "two_if_declined",
+      "one_support",
+      "two_support",
+      "pick",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "cap": {
+    "max_input": 3072,
+    "max_output": 768,
+    "seconds": 300,
+    "calls": 54,
+    "technical_retries": 0,
+    "provider_usd": "0.54",
+    "per_generation_usd": "0.01",
+    "unreceipted_usd": "0.01"
+  },
+  "runner_sha256": "cfc4e1478a3b4647f1ef50c0ad76dc55e3e62e4458d11bd965d946072ffb9d73",
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 2,
+      "case": 4,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 3,
+      "case": 5,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 6,
+      "case": 6,
+      "repeat": 1,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 8,
+      "case": 5,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 11,
+      "case": 6,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 12,
+      "case": 1,
+      "repeat": 2,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 13,
+      "case": 5,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 16,
+      "case": 6,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 18,
+      "case": 4,
+      "repeat": 3,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 19,
+      "case": 2,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 20,
+      "case": 3,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 21,
+      "case": 6,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 22,
+      "case": 1,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 23,
+      "case": 4,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 24,
+      "case": 5,
+      "repeat": 4,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 25,
+      "case": 3,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 26,
+      "case": 6,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 27,
+      "case": 1,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 29,
+      "case": 5,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "repeat": 5,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 31,
+      "case": 6,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 32,
+      "case": 1,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 33,
+      "case": 4,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 34,
+      "case": 5,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 35,
+      "case": 2,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 36,
+      "case": 3,
+      "repeat": 6,
+      "kind": "decision",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 37,
+      "case": 1,
+      "second": 2,
+      "repeat": 1,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 38,
+      "case": 4,
+      "second": 3,
+      "repeat": 1,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 39,
+      "case": 5,
+      "second": 6,
+      "repeat": 1,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 40,
+      "case": 3,
+      "second": 4,
+      "repeat": 2,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 41,
+      "case": 6,
+      "second": 5,
+      "repeat": 2,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 42,
+      "case": 2,
+      "second": 1,
+      "repeat": 2,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 43,
+      "case": 5,
+      "second": 6,
+      "repeat": 3,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 44,
+      "case": 1,
+      "second": 2,
+      "repeat": 3,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 45,
+      "case": 4,
+      "second": 3,
+      "repeat": 3,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 46,
+      "case": 2,
+      "second": 1,
+      "repeat": 4,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 47,
+      "case": 3,
+      "second": 4,
+      "repeat": 4,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 48,
+      "case": 6,
+      "second": 5,
+      "repeat": 4,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 49,
+      "case": 4,
+      "second": 3,
+      "repeat": 5,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 50,
+      "case": 5,
+      "second": 6,
+      "repeat": 5,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 51,
+      "case": 1,
+      "second": 2,
+      "repeat": 5,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 52,
+      "case": 6,
+      "second": 5,
+      "repeat": 6,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 53,
+      "case": 2,
+      "second": 1,
+      "repeat": 6,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    },
+    {
+      "n": 54,
+      "case": 3,
+      "second": 4,
+      "repeat": 6,
+      "kind": "compare",
+      "parents": [],
+      "output_limit": 768
+    }
+  ]
+}

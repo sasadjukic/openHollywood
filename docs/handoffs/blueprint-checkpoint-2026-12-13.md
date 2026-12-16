@@ -34,7 +34,9 @@
 
 **Marked passages and consequences of refusal · 15 December.** Terra followed the intended choice in [all 36 readings](terra-marked-decisions-2026-12-15/judgments.md). It preserved the distinction between tea and unpaid work, recovered Rusk’s bargain and recognized Ada could report independently. It still endorsed the trip to town six times. [Three-way comparison](terra-marked-decisions-2026-12-15/README.md).
 
-**Still pending under step 3.** Check whether a matched change in the cost of refusing changes Terra's assessment before considering automation. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Matched motives · 16 December.** In [three anonymous pairs](terra-matched-motives-2026-12-16/reading.md), changing one consequence of refusing produced a clear distinction in one of three individual tests. Direct comparison favored the predicted variant in all 18 readings, three per order per story. Terra questioned the less motivated action 8/18 times alone and 17/18 times in pairs. [Results](terra-matched-motives-2026-12-16/README.md) · [Individual responses](terra-matched-motives-2026-12-16/judgments.md).
+
+**Still pending under step 3.** Test whether Terra can generate the competing motivation itself on fresh premises and whether blind readers favor it in the whole story. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 
