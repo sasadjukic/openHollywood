@@ -2,6 +2,10 @@
 
 **Working plan · 2026-12-09.** Can the harness discover a surprising choice that makes sense for these characters, in this setting, and changes what happens between them? Test the first Blueprint offered from the producer’s original request. The normal story workflow has one human checkpoint. Literary comparisons happen outside it.
 
+## Comparison reader
+
+For future comparisons, default to the [side-by-side reader](../docs/handoffs/terra-fresh-motives-2026-12-16/reader.html) the producer preferred. Present the prompt once, align corresponding sections, keep the same plan numbers in the individual copies and leave any shared-decision highlight off initially. Keep the key and votes separate until the producer has read the pairs. Record human feel and potential separately when offered, including leans and ties. Neither preference constitutes production approval.
+
 ## Progress
 
 **Major checkpoint · 2026-12-13.** The [Terra checkpoint and return plan](../docs/handoffs/blueprint-checkpoint-2026-12-13.md) preserve the completed work at `be71a4d`. The separate [Astra comparison](../docs/handoffs/astra-blueprints-2026-12-13/results.md) ended with two preferences for Terra and one tie. Keep the original scores separate.
@@ -27,6 +31,8 @@
 **Terra marked decisions · COMPLETE · 2026-12-15.** On [six marked passages](../docs/handoffs/terra-marked-decisions-2026-12-15/reading.md), all 36 answers addressed the intended act. Terra supported 34 choices and left two unclear. The disputed trip to town drew six endorsements. [Three rehearsals compared](../docs/handoffs/terra-marked-decisions-2026-12-15/README.md) · [Judgments](../docs/handoffs/terra-marked-decisions-2026-12-15/judgments.md). Keep the check advisory. No producer votes or production changes.
 
 **Terra matched motives · COMPLETE · 2026-12-16.** [Three controlled pairs](../docs/handoffs/terra-matched-motives-2026-12-16/reading.md) produced one clear distinction in isolated judgments. In direct comparisons Terra preferred the stronger incentive 18/18 times and flagged the weaker motive 17/18 times. The competing incentives were supplied for this experiment. [Evidence and limits](../docs/handoffs/terra-matched-motives-2026-12-16/README.md) · [Judgments](../docs/handoffs/terra-matched-motives-2026-12-16/judgments.md). No production change.
+
+**Terra fresh motives · COMPLETE · 2026-12-16.** Terra selected one consequential action per plan, devised a competing motivation and assessed [each pair](../docs/handoffs/terra-fresh-motives-2026-12-16/reading.md) six times through the decision and twice as a complete plan. The [producer’s review](../docs/handoffs/terra-fresh-motives-2026-12-16/producer-review.md) favored all four alternatives on potential. For human feel there were two clear preferences for the alternative, one lean toward it and one tie. Only *Before Dusk* met the frozen rule. [Findings and key](../docs/handoffs/terra-fresh-motives-2026-12-16/README.md) · [Individual readings](../docs/handoffs/terra-fresh-motives-2026-12-16/judgments.md). No production change.
 
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |

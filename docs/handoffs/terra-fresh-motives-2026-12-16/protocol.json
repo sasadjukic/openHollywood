@@ -1,0 +1,948 @@
+{
+  "study": "Terra fresh motives v1",
+  "reference_protocols": {
+    "docs/handoffs/terra-matched-motives-2026-12-16/protocol.json": "a42d9bcfcb78e6626c5266b703f203df802c0743668ea01573f787ddbeba10cf",
+    "docs/handoffs/terra-ending-check-2026-12-15/protocol.json": "bcb86af507cd544a3c653061bd08dd8d3ca79eb66ee843b053d5cabbbf4bc53d"
+  },
+  "rules": [
+    "Four new premises only, three cast members and five scenes. Titles stay local. No sample solutions, notes, suggestions, case-specific editorial directions, prior results or author choices. Generate one plan, identify its earliest freely invented consequential choice affecting another person's options, and ask for one competing motive for that exact act.",
+    "Keep the first plan. In the second, lock the source sentence, cast names, viewpoints, prompt and scene count. Terra may change motives, prior circumstances and what follows. A literal equals sign retains a text unit. No human edits, rerolls or substitution of a different target. Record invented premise violations, character drift, trivial edits and failures. These are scene plans, not prose.",
+    "The marked comparison receives no diagnosis, votes, variant labels or future scenes. Use the previous paired instruction unchanged, six fresh calls per story with three in either order. Ties allowed. A clear preference requires five of six for a version and at least two of three per order. Identify weaker alternatives and ties honestly.",
+    "Two independent unmarked whole-story readings per case in opposite orders. No motive votes or requested favorite. A revision is a candidate only when it earns the local threshold, wins both whole-plan readings, preserves the premise and decision, changes an actual incentive and avoids a new material contradiction. Otherwise preserve the source provisionally. This is a research rule, never product approval. Keep producer judgments separate.",
+    "Reader copies contain identical fields in a balanced order frozen before the calls. Source key, votes, audits and diagnoses stay separate. Do not disclose results in the reading copies. Do not treat repeat calls as independent story samples.",
+    "At most 44 generations. No retries. Count a missing receipt at the full corresponding reservation. Skip missing dependencies. No story production or application changes."
+  ],
+  "cases": [
+    {
+      "slug": "gate",
+      "title": "At the Gate",
+      "genre": "Western suspense",
+      "prompt": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.",
+      "sha256": "cabb53c99934e54034a7af1ea78c70cbe35d9f9c5861c4068a3b0fe0a8bba264"
+    },
+    {
+      "slug": "mayor",
+      "title": "The Vanishing Mayor",
+      "genre": "Farce",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "sha256": "fb4d7f43841314b3a82aedeb903620db0e5e1140efd5e35e0d1fdf2638c512a6"
+    },
+    {
+      "slug": "luggage",
+      "title": "Unclaimed",
+      "genre": "Romantic comedy",
+      "prompt": "Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.",
+      "sha256": "43e9b39c1e534e95d87408641b5de423eedb1df2767503d47361c3828d6e413d"
+    },
+    {
+      "slug": "portrait",
+      "title": "Before Dusk",
+      "genre": "Gothic horror",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "sha256": "72aea927cc64d844f50fe1cc743d18972bfc56316dc264f217e3dc887a2c58f0"
+    }
+  ],
+  "instructions": {
+    "first": "Plan a short story from the writing prompt alone. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons.",
+    "locate": "Read this provisional five-scene plan as a story editor. Locate the first consequential decision by one of the three principal characters that the prompt leaves open to the writer. Look for the earliest choice that materially changes what another person can do. Select a specific numbered sentence showing the choice, not an intention, a discovery, a result or an event the premise requires. If several qualify, take the earliest. Use the cast ID of the person making it.\n1. What has this character actually committed to by this point in the story?\n2. What would still happen if this person chose otherwise? What would they lose, gain or risk by making the choice we see?\nDistinguish explicit requirements from inventions. Identify the other person and what changes for them. State one strength to protect. Base the findings on the existing plan. No candidate changes, new story facts or ratings. Keep each field to one short public editorial sentence. Discuss character and story only, without technical or tactical descriptions of violence or weapons.",
+    "compete": "Develop one genuinely competing motivation for the selected character's very same decision in this short story. The exact writing prompt is binding. The reader's diagnosis is provisional. Find your own answer to what this person would lose, gain or risk if they chose otherwise, in a way particular to the people, place and genre. Make a single change to the circumstances behind the choice. Let the reader encounter evidence for it by the time of that choice. Aim for a distinct reason that could drive the story. Preserve what works and see how the changed incentive affects another person's response and the later consequences, including the ending if appropriate. Keep later events that still follow.\nReturn a standalone version as replacements of the numbered text units. The selected sentence is locked, including its exact wording and position. Keep the same three principal names, viewpoints, five scenes and one marked decision. Replace the minimum text needed for the changed circumstance and its consequences. You can change cast motivations and earlier setup. Give each changed field its complete replacement text and use exactly = for every field that stays the same. Make at least one substantive change before the marked action, which may include a cast motivation. Keep roughly the original length, style and detail. Make the units read smoothly in sequence. Include no explanations of edits, labels, comparisons, IDs or markup in the story. Avoid technical descriptions of violence or weapons.",
+    "compare": "You are a fiction editor comparing two anonymous versions of the same short-story plan. Read each on its own terms. Focus on the named person's choice in the exact words between <focus> and </focus>. The tags only locate the text. Use what the character could know then. No later events, invented history or repairs.\n1. What has this character actually committed to by this point in the story?\n2. What would still happen if this person chose otherwise? What would they lose, gain or risk by making the choice we see?\nDescribe any relevant difference between the passages and answer the second question for each version. Which version better motivates the marked decision? Choose one, two, or tie if neither has an advantage. Judge motivation even if both could work or both need revision. For each version, say whether the plan supplies sufficient support for the choice, needs an unsupported assumption, or is unclear. Keep relative preference separate from each absolute judgment. Respect the genre. Do not prefer a position or assume there is a winner. Give concise public editorial findings, one short sentence per text field. Discuss story and character only, without technical or tactical descriptions of violence or weapons.",
+    "whole": "Read two anonymous complete scene plans for the same short story. Which version would you most want to develop as fiction? Consider the premise, the effect promised by the genre, whether these people would make their choices, what one person's decision costs or changes for another, and how convincingly the ending follows. Treat the plans equally and read them as independent stories. Identify a concrete distinguishing moment in each. Consider any premise or continuity problem in each. Choose one or two, or tie if no meaningful advantage. Say what determines your preference and name a remaining reservation. Give concise public editorial findings, one short sentence per field. Do not rewrite the plans or assume a winner. Discuss character and story only, without technical or tactical descriptions of violence or weapons."
+  },
+  "first_schema": {
+    "type": "object",
+    "properties": {
+      "cast": {
+        "type": "object",
+        "properties": {
+          "person_1": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          },
+          "person_2": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          },
+          "person_3": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "motivation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "motivation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "person_1",
+          "person_2",
+          "person_3"
+        ],
+        "additionalProperties": false
+      },
+      "scenes": {
+        "type": "object",
+        "properties": {
+          "scene_1": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_2": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_3": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_4": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "scene_5": {
+            "type": "object",
+            "properties": {
+              "viewpoint": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "turn": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "viewpoint",
+              "summary",
+              "turn",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scene_1",
+          "scene_2",
+          "scene_3",
+          "scene_4",
+          "scene_5"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "cast",
+      "scenes"
+    ],
+    "additionalProperties": false
+  },
+  "paired_schema": {
+    "type": "object",
+    "properties": {
+      "commitment": {
+        "type": "string"
+      },
+      "difference": {
+        "type": "string"
+      },
+      "one_if_declined": {
+        "type": "string"
+      },
+      "two_if_declined": {
+        "type": "string"
+      },
+      "one_support": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "gap",
+          "unclear"
+        ]
+      },
+      "two_support": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "gap",
+          "unclear"
+        ]
+      },
+      "pick": {
+        "type": "string",
+        "enum": [
+          "one",
+          "two",
+          "tie"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "commitment",
+      "difference",
+      "one_if_declined",
+      "two_if_declined",
+      "one_support",
+      "two_support",
+      "pick",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "whole_schema": {
+    "type": "object",
+    "properties": {
+      "one_moment": {
+        "type": "string"
+      },
+      "two_moment": {
+        "type": "string"
+      },
+      "one_concern": {
+        "type": "string"
+      },
+      "two_concern": {
+        "type": "string"
+      },
+      "pick": {
+        "type": "string",
+        "enum": [
+          "one",
+          "two",
+          "tie"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      },
+      "reservation": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "one_moment",
+      "two_moment",
+      "one_concern",
+      "two_concern",
+      "pick",
+      "reason",
+      "reservation"
+    ],
+    "additionalProperties": false
+  },
+  "dynamic_schemas": "Decision uses same-plan person and sentence enums. The alternative uses all text unit IDs except the locked sentence. See exact requests in records.",
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "cap": {
+    "max_input": 3072,
+    "seconds": 300,
+    "calls": 44,
+    "technical_retries": 0,
+    "provider_usd": "0.48",
+    "writing_usd": "0.015",
+    "judgment_usd": "0.01",
+    "unreceipted": "full slot cost"
+  },
+  "reader_key_sha256": "7cafbe516e703b91cd4df35d89b4061161705c7f052d65fff16ac2bbea5633e2",
+  "runner_sha256": "f3b39378264331850af0c12f9f9ec82f28b060d197e267466f6b16a167b82992",
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "first",
+      "order": "",
+      "parents": [],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "locate",
+      "order": "",
+      "parents": [
+        1
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "locate",
+      "order": "",
+      "parents": [
+        2
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "locate",
+      "order": "",
+      "parents": [
+        3
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "locate",
+      "order": "",
+      "parents": [
+        4
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "kind": "compete",
+      "order": "",
+      "parents": [
+        1,
+        5
+      ],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "compete",
+      "order": "",
+      "parents": [
+        2,
+        6
+      ],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "compete",
+      "order": "",
+      "parents": [
+        3,
+        7
+      ],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "kind": "compete",
+      "order": "",
+      "parents": [
+        4,
+        8
+      ],
+      "output_limit": 1536,
+      "reservation": "0.015"
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 17,
+      "case": 1,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 18,
+      "case": 2,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 21,
+      "case": 1,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 23,
+      "case": 3,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 30,
+      "case": 2,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 31,
+      "case": 3,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 33,
+      "case": 1,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 34,
+      "case": 2,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 35,
+      "case": 3,
+      "kind": "compare",
+      "order": "OA",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 36,
+      "case": 4,
+      "kind": "compare",
+      "order": "AO",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 37,
+      "case": 1,
+      "kind": "whole",
+      "order": "OA",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 38,
+      "case": 2,
+      "kind": "whole",
+      "order": "AO",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 39,
+      "case": 3,
+      "kind": "whole",
+      "order": "OA",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 40,
+      "case": 4,
+      "kind": "whole",
+      "order": "AO",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 41,
+      "case": 1,
+      "kind": "whole",
+      "order": "AO",
+      "parents": [
+        1,
+        5,
+        9
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 42,
+      "case": 2,
+      "kind": "whole",
+      "order": "OA",
+      "parents": [
+        2,
+        6,
+        10
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 43,
+      "case": 3,
+      "kind": "whole",
+      "order": "AO",
+      "parents": [
+        3,
+        7,
+        11
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    },
+    {
+      "n": 44,
+      "case": 4,
+      "kind": "whole",
+      "order": "OA",
+      "parents": [
+        4,
+        8,
+        12
+      ],
+      "output_limit": 768,
+      "reservation": "0.01"
+    }
+  ]
+}

@@ -36,7 +36,11 @@
 
 **Matched motives · 16 December.** In [three anonymous pairs](terra-matched-motives-2026-12-16/reading.md), changing one consequence of refusing produced a clear distinction in one of three individual tests. Direct comparison favored the predicted variant in all 18 readings, three per order per story. Terra questioned the less motivated action 8/18 times alone and 17/18 times in pairs. [Results](terra-matched-motives-2026-12-16/README.md) · [Individual responses](terra-matched-motives-2026-12-16/judgments.md).
 
-**Still pending under step 3.** Test whether Terra can generate the competing motivation itself on fresh premises and whether blind readers favor it in the whole story. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Terra fresh motives · 16 December 2026.** Terra chose the decision and developed the competing motivation on four fresh premises. The 44 calls and checks are complete. Read the [four blind pairs](terra-fresh-motives-2026-12-16/reading.md) before opening the [findings and key](terra-fresh-motives-2026-12-16/README.md). No production change.
+
+**Producer reading complete · 16 December 2026.** The [blind judgments and comparison](terra-fresh-motives-2026-12-16/producer-review.md) favored the competing motivation for potential in all four stories. For human feel the alternatives earned two clear preferences, one lean and one tie. The frozen rule advanced only *Before Dusk*. The exact sentence lock preserved a stale reason in *Unclaimed* and constrained the farce. Use the [side-by-side reader](terra-fresh-motives-2026-12-16/reader.html) as the default for future comparison handoffs.
+
+**Next proposed check under step 3.** On the saved pairs, distinguish what would be lost without the new idea from the repair needed to make it work. For later generation tests, consider fixing the action while allowing its stated reason to change. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 
