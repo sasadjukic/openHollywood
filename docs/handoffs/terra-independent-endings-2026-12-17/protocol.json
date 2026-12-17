@@ -1,0 +1,475 @@
+{
+  "study": "Experiment A - independent Terra endings v1",
+  "paired_protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+  "references": {
+    "docs/handoffs/terra-plan-development-2026-12-16/protocol.json": "d521a6d832926168570c7eb5990ffc928bcaceb6d886345a215e0eae4bcafd5b",
+    "docs/handoffs/terra-plan-development-2026-12-16/records.json": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c"
+  },
+  "rules": [
+    "Two isolated requests per previously developed story in two rounds of four. Each call uses a new client. Only the prompt, cast and shared fields up to the offline cut are sent with the four common questions, viewpoint, field and length instructions. No title, existing ending, worked alternative, review, earlier editorial findings or fifth question.",
+    "Each response supplies exactly one ending. Within story the provider bodies must match. No prior responses or conversation state are sent. No reroll, content edit or replacement for weak or similar output. Word count is a target, not a reason to change an answer.",
+    "Reinsert each saved ending only in the reading copies. Assign all three positions before generation with randomized balance over four trios. Keep the key, observed differences, lengths and discussion separate from the blind copies.",
+    "No retries. Count unreceipted generations at the full per-call reservation. No automatic approval or drafting."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "a8e9d7799eef810a9c06f7100b0629b85296a5c59f14d6f29744247f0e414719",
+  "reader_key_sha256": "cc8ecd2fca94c4321deaa6b75d93713fd181bccad4e50eba4f154283ea1bb2e4",
+  "cap": {
+    "max_input": 3584,
+    "seconds": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.08",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot cost"
+  },
+  "instruction": "Write one ending to this short story. Use the writing prompt, cast and shared plan provided. Continue from the exact stopping point. Keep the premise, established events and viewpoints intact.\nConsider these four questions for the ending:\n1. What happens if nobody yields?\n2. What remains unresolved if everybody already knows the truth?\n3. Who must make the final consequential decision?\n4. What other ending could emerge from these same characters?\nThe ending should settle the conflict through choices and consequences that suit the characters, setting and genre. It may take any direction the story supports.\nReturn only the remaining scene fields for the ending. It must stand alone as a continuation. Match the plan's concise style and level of detail. Use plain text without headings, labels, analysis, comparisons or commentary. Avoid technical descriptions of violence or weapons.",
+  "schemas": [
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_4_outcome": {
+              "type": "string"
+            },
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_4_outcome",
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_4_turn": {
+              "type": "string"
+            },
+            "scene_4_outcome": {
+              "type": "string"
+            },
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_4_turn",
+            "scene_4_outcome",
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_4_outcome": {
+              "type": "string"
+            },
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_4_outcome",
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ending": {
+          "type": "object",
+          "properties": {
+            "scene_4_turn": {
+              "type": "string"
+            },
+            "scene_4_outcome": {
+              "type": "string"
+            },
+            "scene_5_summary": {
+              "type": "string"
+            },
+            "scene_5_turn": {
+              "type": "string"
+            },
+            "scene_5_outcome": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scene_4_turn",
+            "scene_4_outcome",
+            "scene_5_summary",
+            "scene_5_turn",
+            "scene_5_outcome"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ending"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_5.summary",
+      "target_words": 129,
+      "plan_sha256": "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b",
+      "shared_sha256": "578aede3b4b3a8a41f367d64d320acf5a7a5eed9882870ec6b25b4ef2a6a1edb",
+      "cast_sha256": "88a3517d8f353d33cb8b79979bccd2a735a21232b073fbb24cad3076c3116459",
+      "viewpoints_sha256": "2def436d7dc7d8caa3032943135c5016111d7c3fa27d60b09aec5cae83559893",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_4.outcome",
+      "target_words": 88,
+      "plan_sha256": "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585",
+      "shared_sha256": "a6b7432514ef62cc916c6acc415c7e7be7106f3767828156907fc6c5f28580fb",
+      "cast_sha256": "a8f70ff999cfba0b51e9e31f2dfc76cbb7821e9764c8bafe23b221994fd45b74",
+      "viewpoints_sha256": "ef40d01e956924acebd4cdf8334c877f4249c390354244d27d9fc1706966951d",
+      "fields": [
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_5.summary",
+      "target_words": 84,
+      "plan_sha256": "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c",
+      "shared_sha256": "8811f81dcef297b47f644eac9a2d6f0b21273f98c51b5052e245f8143235c183",
+      "cast_sha256": "7ac30769b00d744e9630546d6e65f814a1398dea26db55029c3d1e07b6dd6dda",
+      "viewpoints_sha256": "92834295458927dcb7328bdd53359c2e30549232e255e417e5c7bd64292a6633",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_4.turn",
+      "target_words": 202,
+      "plan_sha256": "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6",
+      "shared_sha256": "cb90e482140d0c1f2f2292e24737da6e3a3ceb14063abea443f97be592270ace",
+      "cast_sha256": "e4fa825db4f1956c562c69f4459cf4d487124b23b0cfbe67a2c8cb93720999e7",
+      "viewpoints_sha256": "a67f647b8f5a10e559766cf1165d23493e1e854ca05ccf1f88ef088239e963c3",
+      "fields": [
+        "scene_4.turn",
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_5.summary",
+      "target_words": 129,
+      "plan_sha256": "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b",
+      "shared_sha256": "578aede3b4b3a8a41f367d64d320acf5a7a5eed9882870ec6b25b4ef2a6a1edb",
+      "cast_sha256": "88a3517d8f353d33cb8b79979bccd2a735a21232b073fbb24cad3076c3116459",
+      "viewpoints_sha256": "2def436d7dc7d8caa3032943135c5016111d7c3fa27d60b09aec5cae83559893",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_4.outcome",
+      "target_words": 88,
+      "plan_sha256": "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585",
+      "shared_sha256": "a6b7432514ef62cc916c6acc415c7e7be7106f3767828156907fc6c5f28580fb",
+      "cast_sha256": "a8f70ff999cfba0b51e9e31f2dfc76cbb7821e9764c8bafe23b221994fd45b74",
+      "viewpoints_sha256": "ef40d01e956924acebd4cdf8334c877f4249c390354244d27d9fc1706966951d",
+      "fields": [
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_5.summary",
+      "target_words": 84,
+      "plan_sha256": "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c",
+      "shared_sha256": "8811f81dcef297b47f644eac9a2d6f0b21273f98c51b5052e245f8143235c183",
+      "cast_sha256": "7ac30769b00d744e9630546d6e65f814a1398dea26db55029c3d1e07b6dd6dda",
+      "viewpoints_sha256": "92834295458927dcb7328bdd53359c2e30549232e255e417e5c7bd64292a6633",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "independent_ending",
+      "parents": [],
+      "output_limit": 1024,
+      "start": "scene_4.turn",
+      "target_words": 202,
+      "plan_sha256": "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6",
+      "shared_sha256": "cb90e482140d0c1f2f2292e24737da6e3a3ceb14063abea443f97be592270ace",
+      "cast_sha256": "e4fa825db4f1956c562c69f4459cf4d487124b23b0cfbe67a2c8cb93720999e7",
+      "viewpoints_sha256": "a67f647b8f5a10e559766cf1165d23493e1e854ca05ccf1f88ef088239e963c3",
+      "fields": [
+        "scene_4.turn",
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ]
+    }
+  ]
+}

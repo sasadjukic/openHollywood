@@ -50,7 +50,13 @@
 
 **Ending preferences recorded · 16 December 2026.** The [reveal](offline-endings-2026-12-16/producer-review.md) distinguishes the original Terra endings from the offline editorial alternatives. The producer preferred One for *At the Gate*, Two for *The Vanishing Mayor* and Two for *Before Dusk*. *Unclaimed* remains open between One and Three. No numerical or separate category ratings were supplied.
 
-**Next proposed check under step 3.** Can Terra generate distinct endings from the same shared material and the four questions? Withhold existing endings, offline alternatives, editorial findings and producer reactions from the writing calls. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Terra ending trios · 17 December 2026.** The [blind reader](terra-ending-trios-2026-12-17/reader.html) combines four original developed endings with eight new continuations. The four questions and cuts matched the offline rehearsal. All earlier endings, reactions and worked examples stayed out of the writing requests. [Method and verification](terra-ending-trios-2026-12-17/README.md).
+
+**Terra ending trios read · 17 December 2026.** The [producer review and reveal](terra-ending-trios-2026-12-17/producer-review.md) records no preference in *At the Gate* and Ending Three in each of the other stories. All selected endings were new. The producer found less variety than in the offline rehearsal. Both new *Before Dusk* endings shared an invented history missing from the input.
+
+**Experiment A · 17 December 2026 · COMPLETE.** The [producer review and reveal](terra-independent-endings-2026-12-17/producer-review.md) records one preference for *Unclaimed* Three, a new ending that recalled the auction nod. The other three stories drew no preference. Two isolated Terra calls per story did not reliably broaden the choices. [Blind reader](terra-independent-endings-2026-12-17/reader.html) · [Method and checks](terra-independent-endings-2026-12-17/README.md). All eight receipts were verified. Estimated cost was $0.01617 of $0.08.
+
+**Next proposed check under step 3.** Give Astra the same four story inputs and questions in two isolated calls per story. Compare consequential choices and reader preference separately. Reserve the fifth question for a separate test. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 

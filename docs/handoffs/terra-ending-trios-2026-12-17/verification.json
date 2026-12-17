@@ -1,0 +1,24 @@
+{
+  "study": "Terra ending trios v1",
+  "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reader.html": "9daa20f7715025b29e5cae2c5dc1ae773ba01582d180864eb84bf9b85160a7ff",
+    "reading.md": "b552ffe4322416cbe74303e2c0e3486f48d26d03c4f8f9677c9d4fddfd9abec1",
+    "gate.md": "3abb3267a4c873a4ee00dc8451d31ae2c09beabbe0cfa668ab4da33a0067d4e2",
+    "mayor.md": "8579074f086dc28a5010eb03992ddb20dfe3c432a3cec8d2c645d46763f93be2",
+    "luggage.md": "14b6354affea4dcc599d9e199a97b2a64296b2dbf83d5399fcb8170d3952e5d7",
+    "portrait.md": "702ce42009a32d0e1db977c7aae6eb663fa266014043e7a8c79b626bfaada478"
+  },
+  "usage": {
+    "input": 3498,
+    "cached": 0,
+    "output": 1581,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.01227750",
+  "calls": 4,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "sealed_record_sha256": "2a245b3fd119f172115139f9ac90b51c048da37a18ef4a39cbcaa7dccbbd8df1"
+}

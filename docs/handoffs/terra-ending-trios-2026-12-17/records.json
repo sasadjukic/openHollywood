@@ -1,0 +1,780 @@
+{
+  "study": "Terra ending trios v1",
+  "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reader.html": "9daa20f7715025b29e5cae2c5dc1ae773ba01582d180864eb84bf9b85160a7ff",
+    "reading.md": "b552ffe4322416cbe74303e2c0e3486f48d26d03c4f8f9677c9d4fddfd9abec1",
+    "gate.md": "3abb3267a4c873a4ee00dc8451d31ae2c09beabbe0cfa668ab4da33a0067d4e2",
+    "mayor.md": "8579074f086dc28a5010eb03992ddb20dfe3c432a3cec8d2c645d46763f93be2",
+    "luggage.md": "14b6354affea4dcc599d9e199a97b2a64296b2dbf83d5399fcb8170d3952e5d7",
+    "portrait.md": "702ce42009a32d0e1db977c7aae6eb663fa266014043e7a8c79b626bfaada478"
+  },
+  "usage": {
+    "input": 3498,
+    "cached": 0,
+    "output": 1581,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.01227750",
+  "calls": 4,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "legend": {
+    "O": "saved ending from the Terra development pass",
+    "A": "first new Terra ending",
+    "B": "second new Terra ending"
+  },
+  "mask": {
+    "assignments": [
+      "BAO",
+      "AOB",
+      "OBA",
+      "OAB"
+    ],
+    "salt": "d9c1e4a59a61996d55386121fceecda8ec764cb251313ddc"
+  },
+  "stories": [
+    {
+      "slug": "gate",
+      "prompt": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.",
+      "pivot": "scene_5.summary",
+      "word_counts": {
+        "O": 129,
+        "A": 134,
+        "B": 140
+      },
+      "shared": {
+        "scene_1.summary": "In autumn 1882, Ruth finds Mara walking beside a dry creek, miles from the Voss ranch. A notice in town offers five hundred dollars for the rancher's missing wife. Ruth takes Mara home, but near the house recognizes the foreman who acquired her family's farm over a gambling debt. He has threatened to accuse Ruth of stealing his horse if she comes near him again.",
+        "scene_1.turn": "At the sight of the house, Mara begs Ruth to stop at the barn so they can speak privately.",
+        "scene_1.outcome": "Wary of the foreman but unwilling to surrender the reward, Ruth agrees.",
+        "scene_2.summary": "In the barn, Mara offers Ruth a thousand dollars to take her away again. She says Elias intercepted her letters and confined her after she refused to sell her inherited land. She has hidden her deed and an unsigned bank draft in her boot; the banker can honor the draft once she signs it in his presence.",
+        "scene_2.turn": "The foreman spots Ruth through the barn door and calls for Elias.",
+        "scene_2.outcome": "Ruth nearly leaves, but Mara promises to tell the sheriff where Ruth has been all day if the foreman makes his accusation. Ruth hides Mara among the supplies.",
+        "scene_3.summary": "Elias brings Ruth into the house and counts out five hundred dollars. He says Mara has been confused since a fever and asks where she is. The foreman waits outside, ready to ride for the sheriff.",
+        "scene_3.turn": "Elias mentions the bank draft before Ruth has spoken of it, then admits he searched Mara's room after she disappeared. He offers Ruth the reward and his protection if she tells him where Mara is.",
+        "scene_3.outcome": "Ruth takes the money to allay his suspicion, claims Mara headed toward town, and returns to the barn.",
+        "scene_4.summary": "Mara and Ruth escape in a supply wagon. At the river crossing, Elias and two ranch hands block the road to town. The foreman calls Ruth a horse thief and promises to have her jailed.",
+        "scene_4.turn": "Mara sees a narrow track across her own land. Ruth fears the foreman will reach the sheriff first, but Mara offers to ride straight to the sheriff with her rather than go to the bank alone.",
+        "scene_4.outcome": "They abandon the supplies and take the track. The foreman recognizes their route and follows Elias toward town."
+      },
+      "copies": {
+        "O": {
+          "scene_5.summary": "At the sheriff's office, Mara states that she left willingly and that Ruth was with her when the foreman's horse supposedly went missing. Elias and the foreman arrive, but the foreman cannot say when the theft occurred. The sheriff refuses to arrest Ruth without more to support the charge.",
+          "scene_5.turn": "Elias offers to drop the matter if Mara comes home. She refuses, produces her deed, and asks the sheriff to accompany them to the bank while she arranges for a lawyer.",
+          "scene_5.outcome": "At the bank, Mara signs the draft and Ruth returns Elias's five hundred dollars. The foreman refuses to sell the farm back, so Ruth keeps her thousand dollars and leaves town to find her family. Mara stays to defend her land, with her deed and lawyer's appointment in hand."
+        },
+        "A": {
+          "scene_5.summary": "Ruth drives the wagon into town with Elias and the foreman close behind. Mara insists they stop at the sheriff’s office before the bank. The foreman arrives as they climb down and repeats his accusation. Ruth’s hand closes around the five hundred dollars in her pocket.",
+          "scene_5.turn": "Inside, Mara tells the sheriff she was with Ruth all day and left the ranch of her own accord. Elias calls her confused and demands she come home. The sheriff says Mara must decide where she will stay; he cannot settle the horse accusation without hearing more.",
+          "scene_5.outcome": "Mara chooses a room above the bank and asks the sheriff to keep Elias away. Ruth agrees to remain in town while the accusation is investigated. At the bank, Mara signs the draft, and Ruth returns Elias’s reward through the sheriff."
+        },
+        "B": {
+          "scene_5.summary": "Ruth reaches town ahead of Elias, but the foreman catches them outside the sheriff’s office. He accuses Ruth of stealing his horse. Mara says Ruth was with her all day and shows the sheriff her deed when Elias demands she be sent home.",
+          "scene_5.turn": "The sheriff knows the foreman and will not dismiss his accusation on Mara’s word alone. Elias offers to persuade him to drop it if Mara signs a paper giving Elias authority to sell her land. Mara asks Ruth whether she will wait while the sheriff investigates.",
+          "scene_5.outcome": "Ruth sees Elias expects her to beg Mara to sign. Instead, she hands the sheriff the five hundred dollars Elias paid her and asks him to hold it as evidence. Mara refuses Elias and takes a room in town. Ruth stays to face the accusation, with her farm still beyond reach."
+        }
+      },
+      "source_plan_sha256": "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b"
+    },
+    {
+      "slug": "mayor",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "pivot": "scene_4.outcome",
+      "word_counts": {
+        "O": 88,
+        "A": 92,
+        "B": 101
+      },
+      "shared": {
+        "scene_1.summary": "At the small-town magic show, Prudence sits onstage in a sequined carrot crown while Mel and Dot quarrel over their introductions. She spots the notorious goose approaching the Golden Rabbit.",
+        "scene_1.turn": "Prudence snatches the trophy and slips behind a curtain, intending to hide it somewhere safe and have a cup of tea.",
+        "scene_1.outcome": "A stagehand announces that the mayor has vanished. The audience applauds, and both magicians bow.",
+        "scene_2.summary": "Mel claims the disappearance as his Municipal Mystification; Dot insists it was her Civic Evaporation. Neither knows where Prudence has gone.",
+        "scene_2.turn": "The crowd demands that the winner bring her back, and Mel promises to do it before the interval bell.",
+        "scene_2.outcome": "Dot makes the same promise, and they rush backstage in opposite directions.",
+        "scene_3.summary": "Dot searches trunks, dressing rooms and an enormous hat. Mel presents increasingly unconvincing substitutes, including a mop in a sash.",
+        "scene_3.turn": "Dot offers the mop a biscuit, and a muffled voice calls, “I’d love one!” from the scenery cupboard.",
+        "scene_3.outcome": "They open it to find the retired ventriloquist and his peckish puppet. With the bell approaching, Dot admits she has been using distractions and asks Mel to help her search properly.",
+        "scene_4.summary": "In the tea room, Prudence hides the Golden Rabbit in a biscuit tin and settles down with a pot of tea. Through the door she hears the magicians searching, followed by a disappointed honk.",
+        "scene_4.turn": "The interval bell rings, and the audience begins chanting her name. Prudence realizes her quiet escape has caused a commotion."
+      },
+      "copies": {
+        "O": {
+          "scene_4.outcome": "Once the goose waddles away, she takes the biscuit tin and returns to the stage.",
+          "scene_5.summary": "Mel and Dot are halfway through a joint apology when Prudence strolls between them. Each claims to have brought her back, but she explains about the goose and offers them a biscuit.",
+          "scene_5.turn": "The audience laughs so hard that Prudence declares their accidental double act the evening’s best entertainment.",
+          "scene_5.outcome": "She produces the Golden Rabbit from the biscuit tin and awards it to them to share. They immediately argue over who made the trophy appear."
+        },
+        "A": {
+          "scene_4.outcome": "Prudence takes the biscuit tin and her untouched tea back toward the stage, with the goose waddling after her.",
+          "scene_5.summary": "Mel and Dot meet her at the curtain. Each insists on announcing the other's failure, while the goose eyes the tin.",
+          "scene_5.turn": "Prudence declares that neither magician may win unless they cooperate. Mel offers his enormous hat; Dot distracts the goose with a biscuit.",
+          "scene_5.outcome": "They escort Prudence and the hidden trophy onstage. She awards them joint custody of the Golden Rabbit, then finally drinks her tea while they argue over whose turn it is."
+        },
+        "B": {
+          "scene_4.outcome": "Prudence carries the biscuit tin toward the stage, hoping to explain herself before the goose finds it.",
+          "scene_5.summary": "Mel and Dot spot her at the curtain, but each insists on presenting her return as a solo triumph. Their quarrel attracts the goose, which seizes the tin.",
+          "scene_5.turn": "Mel must choose between chasing the trophy and keeping his promise to bring Prudence back. He leads her onstage, leaving Dot to distract the goose.",
+          "scene_5.outcome": "Dot retrieves the tin with a trail of biscuits and openly explains her trick. Prudence awards her the Golden Rabbit for honesty, then sends Mel for a fresh pot of tea."
+        }
+      },
+      "source_plan_sha256": "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585"
+    },
+    {
+      "slug": "luggage",
+      "prompt": "Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.",
+      "pivot": "scene_5.summary",
+      "word_counts": {
+        "O": 84,
+        "A": 86,
+        "B": 90
+      },
+      "shared": {
+        "scene_1.summary": "At an auction of unclaimed luggage, Mara spots a green suitcase like one in a photograph among her late mother’s things. Years ago, she hid an angry, unsent letter to her mother in the lining of a similar case at a charity shop.",
+        "scene_1.turn": "The auctioneer opens the case and announces that it is empty.",
+        "scene_1.outcome": "Mara decides the letter could still be in the lining and registers to bid.",
+        "scene_2.summary": "Nina has asked Elliot to find a vintage suitcase for wedding cards. The green one is just right, but Mara bids against him with a determination he finds disproportionate for an empty box.",
+        "scene_2.turn": "Mara says she needs it because of her mother. Elliot hesitates, and the auctioneer takes his sympathetic nod as a bid.",
+        "scene_2.outcome": "The price passes Nina’s budget. Elliot stops bidding, and Mara wins the case.",
+        "scene_3.summary": "Mara searches the lining while Elliot waits to ask whether he can borrow the case. They find no letter, but a luggage tag bears Nina’s name.",
+        "scene_3.turn": "Elliot calls Nina, who remembers attaching the tag to a charity-shop display case she considered buying. The shop later sold its display stock to a luggage dealer.",
+        "scene_3.outcome": "Mara shows Elliot her mother’s photograph. Nina agrees to come and look at it, and Elliot stays to make his case for the suitcase.",
+        "scene_4.summary": "Nina recognizes the shop in the photograph. She remembers that its green display case was replaced after it was damaged, and that she found a letter when the old one was taken apart.",
+        "scene_4.turn": "Nina admits she gave the letter to its addressee, a bakery customer. Mara realizes that a warm note her mother sent soon afterward, which she had treated as an attempt to change the subject, was an answer.",
+        "scene_4.outcome": "Mara is upset that Nina delivered it, but admits she never answered her mother’s note. When Nina asks to borrow the case, Mara says she needs a little time to think."
+      },
+      "copies": {
+        "O": {
+          "scene_5.summary": "On the wedding day, Mara brings the suitcase to the venue. She tells Nina she is still angry about the letter, but would rather the case held cards than sat in her hall as evidence.",
+          "scene_5.turn": "Elliot thanks her without claiming he completed the errand. Mara tells him about the note she never answered and asks him to have coffee with her after the reception.",
+          "scene_5.outcome": "They leave together once the cake is served. Nina keeps the suitcase until Mara decides whether she wants it back."
+        },
+        "A": {
+          "scene_5.summary": "Mara sits with the suitcase while Nina and Elliot wait. Her mother knew what she had written; that does not make the warm note an apology, or Mara’s silence an answer.",
+          "scene_5.turn": "Nina offers to pay what Mara bid. Mara refuses the money and lends her the case instead, on condition that nobody puts a sentimental sign on it.",
+          "scene_5.outcome": "Elliot promises to enforce the ban and asks Mara to collect the case over coffee after the wedding. She agrees, provided he does not bid for it again."
+        },
+        "B": {
+          "scene_5.summary": "Mara cannot make herself lend Nina the case. Nina accepts this with more grace than Mara feels she deserves and suggests a cardboard box for the wedding cards.",
+          "scene_5.turn": "Elliot offers to find a box, but Nina asks him to bring the one already in her hall. He calls it a demanding commission; she says she trusts him with it.",
+          "scene_5.outcome": "Mara takes the suitcase home and puts her mother’s note inside. Elliot asks if he may see her again without a suitcase between them. She says coffee would be less expensive."
+        }
+      },
+      "source_plan_sha256": "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c"
+    },
+    {
+      "slug": "portrait",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "pivot": "scene_4.turn",
+      "word_counts": {
+        "O": 202,
+        "A": 208,
+        "B": 203
+      },
+      "shared": {
+        "scene_1.summary": "On a bleak island in 1906, Elias wakes to another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month, one has appeared every morning without footprints outside. Once he kept a picture until evening; the lamp dimmed and seawater rose through the floor until he burned it. He burns this one too.",
+        "scene_1.turn": "At noon, Mara arrives from the mainland with a photograph of her sister, who vanished in a shipwreck. Elias tells her about the pictures, but she is furious that he has destroyed them.",
+        "scene_1.outcome": "Elias lets her stay until the next boat, then hides the photograph, fearing what she might uncover.",
+        "scene_2.summary": "While Elias tends the lamp, Mara searches his rooms and finds a locked drawer. Agnes, the elderly housekeeper, catches her trying to open it.",
+        "scene_2.turn": "Agnes produces the key and admits she has waited years for someone to ask about the wreck.",
+        "scene_2.outcome": "Inside, the lighthouse log records a clear sky, though the official account blamed fog. Elias returns before Mara can read further.",
+        "scene_3.summary": "Agnes prepares rabbit stew as rain darkens the windows. She remembers hearing the cries from the wreck and has never forgiven herself for keeping Elias’s secret.",
+        "scene_3.turn": "Before dusk, a picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s missing photograph. Mara recognizes her sister’s distinctive way of drawing hands.",
+        "scene_3.outcome": "Agnes retrieves the photograph from Elias’s room and sets it at the table. Mara refuses to burn the picture, though Elias warns that keeping it will endanger the lamp.",
+        "scene_4.summary": "Mara keeps the picture beside her as the three sit down. The lamp flickers and seawater seeps toward the empty chair. Elias begs her to burn it, but she will not destroy the only message her sister has left."
+      },
+      "copies": {
+        "O": {
+          "scene_4.turn": "A pale hand appears beside the photograph, wearing the ring Mara knows as her sister’s. Elias admits he extinguished the light to lure a cargo ship onto the rocks, not knowing passengers were aboard. Agnes confesses that she knew his plan and stayed silent to protect her home.",
+          "scene_4.outcome": "Elias promises to tell the authorities, but reaches for the picture to burn it. The hand withdraws and the lamp goes dark. Through the window, Agnes sees a vessel approaching the rocks.",
+          "scene_5.summary": "Elias demands the picture, but Mara offers him the log instead: he must signal the vessel and give its captain the truth. Faced with another wreck, Elias agrees. Agnes takes the log and picture up the tower with them.",
+          "scene_5.turn": "Elias signals the vessel with a lantern and calls out a warning. As it turns away from the rocks, the seawater recedes; the three relight the beacon, though Agnes still holds the picture.",
+          "scene_5.outcome": "At dawn, Elias gives the captain his written confession and Agnes adds her account. Mara takes the supper picture home. Beneath the door she finds one last drawing: four empty bowls and her sister’s ring beside the fourth. The ring lies wet on the table, and no more pictures come."
+        },
+        "A": {
+          "scene_4.turn": "Elias reaches for the picture, but Agnes catches his wrist. She says she saw him turn the lamp away on the night of the wreck, after a quarrel with the ship’s captain. The water climbs around their ankles as she tells Mara that her sister reached the island alive.",
+          "scene_4.outcome": "Elias confesses that he locked the injured woman in the cellar, intending to send her away when the boat came. The sea rose in the night, and he was too afraid to open the door. At his words, the lamp steadies, though the water does not recede.",
+          "scene_5.summary": "Mara follows Agnes down to the cellar. Behind the swollen door they find her sister’s bones and a charcoal stub, worn almost to nothing. Mara carries the bones upstairs in a blanket while Elias keeps watch over the lamp.",
+          "scene_5.turn": "At dawn, Elias offers Mara the log if she will leave his name out of her account. She refuses. Agnes brings out paper and writes what she witnessed, signing beneath Elias’s confession after he has signed it himself.",
+          "scene_5.outcome": "Mara takes the picture, the log and both statements to the mainland with her sister’s remains. Elias stays to tend the light until the authorities arrive. The next morning, no picture waits beneath his door."
+        },
+        "B": {
+          "scene_4.turn": "Elias seizes the picture, but the lamp goes black before he can reach the hearth. In its glass he sees the wreck beneath a clear sky and a woman beating against the cellar door. Agnes pulls the picture from his hand and gives it back to Mara.",
+          "scene_4.outcome": "The light returns, faintly. Elias admits he locked Mara’s sister below after she came ashore and left her there when the sea rose. He will not surrender the log: he says the island will lose its keeper, and perhaps its light, if the mainland learns the truth.",
+          "scene_5.summary": "Mara goes to the cellar with Agnes and finds her sister’s remains. They wrap them in a blanket. Upstairs, water gathers beneath the table, and the lamp begins to fail again.",
+          "scene_5.turn": "Agnes tells Mara to take the picture and catch the morning boat. She will stay and tend the light. Elias bars the door, but Agnes gives Mara the drawer key and stands between them while she fetches the log.",
+          "scene_5.outcome": "Mara leaves with the picture, the log and her sister’s remains. Behind her, the lighthouse goes dark. Agnes rings the harbor bell until dawn, warning the fishing boats away; when they come ashore, she tells them what Elias did."
+        }
+      },
+      "source_plan_sha256": "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6"
+    }
+  ],
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "ending_trios",
+      "parents": [],
+      "output_limit": 2048,
+      "start": "scene_5.summary",
+      "target_words": 129,
+      "plan_sha256": "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b",
+      "shared_sha256": "578aede3b4b3a8a41f367d64d320acf5a7a5eed9882870ec6b25b4ef2a6a1edb",
+      "cast_sha256": "88a3517d8f353d33cb8b79979bccd2a735a21232b073fbb24cad3076c3116459",
+      "viewpoints_sha256": "2def436d7dc7d8caa3032943135c5016111d7c3fa27d60b09aec5cae83559893",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ],
+      "source_sha256": "cabb53c99934e54034a7af1ea78c70cbe35d9f9c5861c4068a3b0fe0a8bba264",
+      "parent_sha256": [
+        "4a6a461ff94a6e92b76d7b5bac1681265fcf2b8405eee27c58c23276ad5dca4b",
+        "578aede3b4b3a8a41f367d64d320acf5a7a5eed9882870ec6b25b4ef2a6a1edb",
+        "88a3517d8f353d33cb8b79979bccd2a735a21232b073fbb24cad3076c3116459",
+        "2def436d7dc7d8caa3032943135c5016111d7c3fa27d60b09aec5cae83559893"
+      ],
+      "request_sha256": "33cea21162da3c217fbe2dfe6a3f6e5fde01a5bcf348b515d7faa924d1e68597",
+      "terra_sha256": "df4c1038324a41ee3a3f3f09940d5fe863def3f9d7e4e45925b885eaafa0d4fb",
+      "input_versions": [
+        "c0915ae9-a965-5dcf-affe-1360921b9c45",
+        "9b151fe8-3b94-526f-8149-7187d90b3daa",
+        "32c6b356-cd09-54b5-b53b-9b58f573d6cb",
+        "64192f31-160a-540f-8a3b-94a20be74dbf",
+        "106c1405-38f3-50f7-a261-4618757441f7",
+        "a0469291-b2be-57c0-aeda-1371e9077686",
+        "42ea6b14-3a3f-5163-acbe-710b7582d8d2"
+      ],
+      "time": "2026-12-17T18:42:19.360280+00:00",
+      "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+      "reserved_usd": "0.015",
+      "counted_input": 913,
+      "finished": "2026-12-17T18:42:30.204927+00:00",
+      "state": "valid",
+      "counted_usd": "0.00311125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "df4c1038324a41ee3a3f3f09940d5fe863def3f9d7e4e45925b885eaafa0d4fb",
+        "input": 913,
+        "output": 394,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 913,
+        "status": "completed",
+        "created_at": "2026-12-17T18:42:21+00:00",
+        "total_ms": 12498,
+        "estimated_usd": "0.00311125"
+      },
+      "response": {
+        "route_a": {
+          "scene_5_summary": "Ruth drives the wagon into town with Elias and the foreman close behind. Mara insists they stop at the sheriff’s office before the bank. The foreman arrives as they climb down and repeats his accusation. Ruth’s hand closes around the five hundred dollars in her pocket.",
+          "scene_5_turn": "Inside, Mara tells the sheriff she was with Ruth all day and left the ranch of her own accord. Elias calls her confused and demands she come home. The sheriff says Mara must decide where she will stay; he cannot settle the horse accusation without hearing more.",
+          "scene_5_outcome": "Mara chooses a room above the bank and asks the sheriff to keep Elias away. Ruth agrees to remain in town while the accusation is investigated. At the bank, Mara signs the draft, and Ruth returns Elias’s reward through the sheriff."
+        },
+        "route_b": {
+          "scene_5_summary": "Ruth reaches town ahead of Elias, but the foreman catches them outside the sheriff’s office. He accuses Ruth of stealing his horse. Mara says Ruth was with her all day and shows the sheriff her deed when Elias demands she be sent home.",
+          "scene_5_turn": "The sheriff knows the foreman and will not dismiss his accusation on Mara’s word alone. Elias offers to persuade him to drop it if Mara signs a paper giving Elias authority to sell her land. Mara asks Ruth whether she will wait while the sheriff investigates.",
+          "scene_5_outcome": "Ruth sees Elias expects her to beg Mara to sign. Instead, she hands the sheriff the five hundred dollars Elias paid her and asks him to hold it as evidence. Mara refuses Elias and takes a room in town. Ruth stays to face the accusation, with her farm still beyond reach."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write two genuinely different endings to the same short story. Use the writing prompt, cast and shared plan provided. Continue from the exact stopping point. Keep the premise, established events and viewpoints intact.\nConsider these four questions for the endings:\n1. What happens if nobody yields?\n2. What remains unresolved if everybody already knows the truth?\n3. Who must make the final consequential decision?\n4. What other ending could emerge from these same characters?\nThe two endings should differ in what settles the conflict, with distinct choices and consequences that suit the characters, setting and genre. Either may take any direction the story supports. Give them equal care and comparable length.\nReturn only the remaining scene fields for each ending. Each must stand alone as a continuation. Match the plan's concise style and level of detail. Use plain text without headings, labels, analysis, comparisons or commentary. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.\n\nCast\nMara Voss — Escape Elias and protect the land she inherited from her mother.\nElias Voss — Keep control of Mara and sell her land before his debts ruin the ranch.\nRuth Calder — Earn enough to recover her family's farm without falling into the foreman's hands.\n\nScene 1 · Ruth Calder\nSummary · In autumn 1882, Ruth finds Mara walking beside a dry creek, miles from the Voss ranch. A notice in town offers five hundred dollars for the rancher's missing wife. Ruth takes Mara home, but near the house recognizes the foreman who acquired her family's farm over a gambling debt. He has threatened to accuse Ruth of stealing his horse if she comes near him again.\nTurn · At the sight of the house, Mara begs Ruth to stop at the barn so they can speak privately.\nOutcome · Wary of the foreman but unwilling to surrender the reward, Ruth agrees.\n\nScene 2 · Mara Voss\nSummary · In the barn, Mara offers Ruth a thousand dollars to take her away again. She says Elias intercepted her letters and confined her after she refused to sell her inherited land. She has hidden her deed and an unsigned bank draft in her boot; the banker can honor the draft once she signs it in his presence.\nTurn · The foreman spots Ruth through the barn door and calls for Elias.\nOutcome · Ruth nearly leaves, but Mara promises to tell the sheriff where Ruth has been all day if the foreman makes his accusation. Ruth hides Mara among the supplies.\n\nScene 3 · Ruth Calder\nSummary · Elias brings Ruth into the house and counts out five hundred dollars. He says Mara has been confused since a fever and asks where she is. The foreman waits outside, ready to ride for the sheriff.\nTurn · Elias mentions the bank draft before Ruth has spoken of it, then admits he searched Mara's room after she disappeared. He offers Ruth the reward and his protection if she tells him where Mara is.\nOutcome · Ruth takes the money to allay his suspicion, claims Mara headed toward town, and returns to the barn.\n\nScene 4 · Mara Voss\nSummary · Mara and Ruth escape in a supply wagon. At the river crossing, Elias and two ranch hands block the road to town. The foreman calls Ruth a horse thief and promises to have her jailed.\nTurn · Mara sees a narrow track across her own land. Ruth fears the foreman will reach the sheriff first, but Mara offers to ride straight to the sheriff with her rather than go to the bank alone.\nOutcome · They abandon the supplies and take the track. The foreman recognizes their route and follows Elias toward town.\n\nContinuation to supply\nScene 5 · Ruth Calder · summary, turn, outcome\nAim for 129 words per ending across those fields, within about 15% either way."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "route_a": {
+              "type": "object",
+              "properties": {
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            },
+            "route_b": {
+              "type": "object",
+              "properties": {
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "route_a",
+            "route_b"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "ending_trios",
+      "parents": [],
+      "output_limit": 2048,
+      "start": "scene_4.outcome",
+      "target_words": 88,
+      "plan_sha256": "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585",
+      "shared_sha256": "a6b7432514ef62cc916c6acc415c7e7be7106f3767828156907fc6c5f28580fb",
+      "cast_sha256": "a8f70ff999cfba0b51e9e31f2dfc76cbb7821e9764c8bafe23b221994fd45b74",
+      "viewpoints_sha256": "ef40d01e956924acebd4cdf8334c877f4249c390354244d27d9fc1706966951d",
+      "fields": [
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ],
+      "source_sha256": "fb4d7f43841314b3a82aedeb903620db0e5e1140efd5e35e0d1fdf2638c512a6",
+      "parent_sha256": [
+        "d118e6a7fa997d32c5f0e1d8ce356226a028c7b8990bb12bac82399e9e70f585",
+        "a6b7432514ef62cc916c6acc415c7e7be7106f3767828156907fc6c5f28580fb",
+        "a8f70ff999cfba0b51e9e31f2dfc76cbb7821e9764c8bafe23b221994fd45b74",
+        "ef40d01e956924acebd4cdf8334c877f4249c390354244d27d9fc1706966951d"
+      ],
+      "request_sha256": "94a598cc23a68a1d585d350e19703ee21ed90ccd32b0cbbd1dfe7c9c26e4a099",
+      "terra_sha256": "a316d5af2ab84ae5681d8396f22f5325deab22d3867699d2b78042ab6eb774ca",
+      "input_versions": [
+        "19b98aae-2647-52ac-b13b-e37fb9399c5f",
+        "9b151fe8-3b94-526f-8149-7187d90b3daa",
+        "db22e661-407c-5c66-a3db-dd27cc079eed",
+        "fb29b0c1-0d6d-5690-bcb4-dd0361a22e86",
+        "30d76c15-d320-51fd-83c5-40cdaf5d7614",
+        "39196d01-314f-5477-b637-6e34c0c966dc",
+        "0a7c990e-d393-5611-83a1-12518f525d34"
+      ],
+      "time": "2026-12-17T18:42:30.457815+00:00",
+      "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+      "reserved_usd": "0.015",
+      "counted_input": 842,
+      "finished": "2026-12-17T18:42:37.150621+00:00",
+      "state": "valid",
+      "counted_usd": "0.0026925",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a316d5af2ab84ae5681d8396f22f5325deab22d3867699d2b78042ab6eb774ca",
+        "input": 842,
+        "output": 328,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 842,
+        "status": "completed",
+        "created_at": "2026-12-17T18:42:30+00:00",
+        "total_ms": 6923,
+        "estimated_usd": "0.0026925"
+      },
+      "response": {
+        "route_a": {
+          "scene_4_outcome": "Prudence takes the biscuit tin and her untouched tea back toward the stage, with the goose waddling after her.",
+          "scene_5_summary": "Mel and Dot meet her at the curtain. Each insists on announcing the other's failure, while the goose eyes the tin.",
+          "scene_5_turn": "Prudence declares that neither magician may win unless they cooperate. Mel offers his enormous hat; Dot distracts the goose with a biscuit.",
+          "scene_5_outcome": "They escort Prudence and the hidden trophy onstage. She awards them joint custody of the Golden Rabbit, then finally drinks her tea while they argue over whose turn it is."
+        },
+        "route_b": {
+          "scene_4_outcome": "Prudence carries the biscuit tin toward the stage, hoping to explain herself before the goose finds it.",
+          "scene_5_summary": "Mel and Dot spot her at the curtain, but each insists on presenting her return as a solo triumph. Their quarrel attracts the goose, which seizes the tin.",
+          "scene_5_turn": "Mel must choose between chasing the trophy and keeping his promise to bring Prudence back. He leads her onstage, leaving Dot to distract the goose.",
+          "scene_5_outcome": "Dot retrieves the tin with a trail of biscuits and openly explains her trick. Prudence awards her the Golden Rabbit for honesty, then sends Mel for a fresh pot of tea."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write two genuinely different endings to the same short story. Use the writing prompt, cast and shared plan provided. Continue from the exact stopping point. Keep the premise, established events and viewpoints intact.\nConsider these four questions for the endings:\n1. What happens if nobody yields?\n2. What remains unresolved if everybody already knows the truth?\n3. Who must make the final consequential decision?\n4. What other ending could emerge from these same characters?\nThe two endings should differ in what settles the conflict, with distinct choices and consequences that suit the characters, setting and genre. Either may take any direction the story supports. Give them equal care and comparable length.\nReturn only the remaining scene fields for each ending. Each must stand alone as a continuation. Match the plan's concise style and level of detail. Use plain text without headings, labels, analysis, comparisons or commentary. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nCast\nMagnifico Mel — To win the Golden Rabbit and prove his magic is grander than Dot’s, without letting the mayor stay missing.\nDazzling Dot — To win the trophy and keep her reliance on distractions secret, unless finding the mayor requires revealing it.\nMayor Prudence Pickle — To protect the Golden Rabbit from the town’s trophy-stealing goose and enjoy one peaceful cup of tea.\n\nScene 1 · Mayor Prudence Pickle\nSummary · At the small-town magic show, Prudence sits onstage in a sequined carrot crown while Mel and Dot quarrel over their introductions. She spots the notorious goose approaching the Golden Rabbit.\nTurn · Prudence snatches the trophy and slips behind a curtain, intending to hide it somewhere safe and have a cup of tea.\nOutcome · A stagehand announces that the mayor has vanished. The audience applauds, and both magicians bow.\n\nScene 2 · Magnifico Mel\nSummary · Mel claims the disappearance as his Municipal Mystification; Dot insists it was her Civic Evaporation. Neither knows where Prudence has gone.\nTurn · The crowd demands that the winner bring her back, and Mel promises to do it before the interval bell.\nOutcome · Dot makes the same promise, and they rush backstage in opposite directions.\n\nScene 3 · Dazzling Dot\nSummary · Dot searches trunks, dressing rooms and an enormous hat. Mel presents increasingly unconvincing substitutes, including a mop in a sash.\nTurn · Dot offers the mop a biscuit, and a muffled voice calls, “I’d love one!” from the scenery cupboard.\nOutcome · They open it to find the retired ventriloquist and his peckish puppet. With the bell approaching, Dot admits she has been using distractions and asks Mel to help her search properly.\n\nScene 4 · Mayor Prudence Pickle\nSummary · In the tea room, Prudence hides the Golden Rabbit in a biscuit tin and settles down with a pot of tea. Through the door she hears the magicians searching, followed by a disappointed honk.\nTurn · The interval bell rings, and the audience begins chanting her name. Prudence realizes her quiet escape has caused a commotion.\n\nContinuation to supply\nScene 4 · Mayor Prudence Pickle · outcome\nScene 5 · Magnifico Mel · summary, turn, outcome\nAim for 88 words per ending across those fields, within about 15% either way."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "route_a": {
+              "type": "object",
+              "properties": {
+                "scene_4_outcome": {
+                  "type": "string"
+                },
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_4_outcome",
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            },
+            "route_b": {
+              "type": "object",
+              "properties": {
+                "scene_4_outcome": {
+                  "type": "string"
+                },
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_4_outcome",
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "route_a",
+            "route_b"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "ending_trios",
+      "parents": [],
+      "output_limit": 2048,
+      "start": "scene_5.summary",
+      "target_words": 84,
+      "plan_sha256": "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c",
+      "shared_sha256": "8811f81dcef297b47f644eac9a2d6f0b21273f98c51b5052e245f8143235c183",
+      "cast_sha256": "7ac30769b00d744e9630546d6e65f814a1398dea26db55029c3d1e07b6dd6dda",
+      "viewpoints_sha256": "92834295458927dcb7328bdd53359c2e30549232e255e417e5c7bd64292a6633",
+      "fields": [
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ],
+      "source_sha256": "43e9b39c1e534e95d87408641b5de423eedb1df2767503d47361c3828d6e413d",
+      "parent_sha256": [
+        "7f9790e3cffb95695fd0be8c94f897b422434e5e319855e132f0669049762b9c",
+        "8811f81dcef297b47f644eac9a2d6f0b21273f98c51b5052e245f8143235c183",
+        "7ac30769b00d744e9630546d6e65f814a1398dea26db55029c3d1e07b6dd6dda",
+        "92834295458927dcb7328bdd53359c2e30549232e255e417e5c7bd64292a6633"
+      ],
+      "request_sha256": "c94bbd9b00c272f429b4e87c85318325716ebf31263590e2fc1217761df2f9a4",
+      "terra_sha256": "31ce19ee0632f56d074e619bbf282dedaf60de323c81a6b4a987c17ecfad9b73",
+      "input_versions": [
+        "30a27233-0528-576e-88dc-daada8f99351",
+        "9b151fe8-3b94-526f-8149-7187d90b3daa",
+        "fc3ef009-e72d-55c8-b814-561fb50787b8",
+        "771f29cd-f740-5848-80e7-52214fe89a1d",
+        "7ac2fcb3-f8d6-5ccb-a815-aa355a3a7fd8",
+        "bcc59f42-0621-525f-abba-088a4db62438",
+        "6744510d-3e15-5c63-8416-a6a638dd68a2"
+      ],
+      "time": "2026-12-17T18:42:37.416425+00:00",
+      "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+      "reserved_usd": "0.015",
+      "counted_input": 852,
+      "finished": "2026-12-17T18:42:43.868077+00:00",
+      "state": "valid",
+      "counted_usd": "0.00235",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "31ce19ee0632f56d074e619bbf282dedaf60de323c81a6b4a987c17ecfad9b73",
+        "input": 852,
+        "output": 257,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 852,
+        "status": "completed",
+        "created_at": "2026-12-17T18:42:37+00:00",
+        "total_ms": 6665,
+        "estimated_usd": "0.00235"
+      },
+      "response": {
+        "route_a": {
+          "scene_5_summary": "Mara sits with the suitcase while Nina and Elliot wait. Her mother knew what she had written; that does not make the warm note an apology, or Mara’s silence an answer.",
+          "scene_5_turn": "Nina offers to pay what Mara bid. Mara refuses the money and lends her the case instead, on condition that nobody puts a sentimental sign on it.",
+          "scene_5_outcome": "Elliot promises to enforce the ban and asks Mara to collect the case over coffee after the wedding. She agrees, provided he does not bid for it again."
+        },
+        "route_b": {
+          "scene_5_summary": "Mara cannot make herself lend Nina the case. Nina accepts this with more grace than Mara feels she deserves and suggests a cardboard box for the wedding cards.",
+          "scene_5_turn": "Elliot offers to find a box, but Nina asks him to bring the one already in her hall. He calls it a demanding commission; she says she trusts him with it.",
+          "scene_5_outcome": "Mara takes the suitcase home and puts her mother’s note inside. Elliot asks if he may see her again without a suitcase between them. She says coffee would be less expensive."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write two genuinely different endings to the same short story. Use the writing prompt, cast and shared plan provided. Continue from the exact stopping point. Keep the premise, established events and viewpoints intact.\nConsider these four questions for the endings:\n1. What happens if nobody yields?\n2. What remains unresolved if everybody already knows the truth?\n3. Who must make the final consequential decision?\n4. What other ending could emerge from these same characters?\nThe two endings should differ in what settles the conflict, with distinct choices and consequences that suit the characters, setting and genre. Either may take any direction the story supports. Give them equal care and comparable length.\nReturn only the remaining scene fields for each ending. Each must stand alone as a continuation. Match the plan's concise style and level of detail. Use plain text without headings, labels, analysis, comparisons or commentary. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.\n\nCast\nMara Bell — Keep an angry letter she hid in a charity-shop suitcase from being read, and protect her settled account of her late mother.\nElliot Shaw — Find a wedding prop for his sister without giving her another reason to doubt him.\nNina Shaw — Have an inexpensive wedding and let her brother help without making his errand the main event.\n\nScene 1 · Mara Bell\nSummary · At an auction of unclaimed luggage, Mara spots a green suitcase like one in a photograph among her late mother’s things. Years ago, she hid an angry, unsent letter to her mother in the lining of a similar case at a charity shop.\nTurn · The auctioneer opens the case and announces that it is empty.\nOutcome · Mara decides the letter could still be in the lining and registers to bid.\n\nScene 2 · Elliot Shaw\nSummary · Nina has asked Elliot to find a vintage suitcase for wedding cards. The green one is just right, but Mara bids against him with a determination he finds disproportionate for an empty box.\nTurn · Mara says she needs it because of her mother. Elliot hesitates, and the auctioneer takes his sympathetic nod as a bid.\nOutcome · The price passes Nina’s budget. Elliot stops bidding, and Mara wins the case.\n\nScene 3 · Mara Bell\nSummary · Mara searches the lining while Elliot waits to ask whether he can borrow the case. They find no letter, but a luggage tag bears Nina’s name.\nTurn · Elliot calls Nina, who remembers attaching the tag to a charity-shop display case she considered buying. The shop later sold its display stock to a luggage dealer.\nOutcome · Mara shows Elliot her mother’s photograph. Nina agrees to come and look at it, and Elliot stays to make his case for the suitcase.\n\nScene 4 · Nina Shaw\nSummary · Nina recognizes the shop in the photograph. She remembers that its green display case was replaced after it was damaged, and that she found a letter when the old one was taken apart.\nTurn · Nina admits she gave the letter to its addressee, a bakery customer. Mara realizes that a warm note her mother sent soon afterward, which she had treated as an attempt to change the subject, was an answer.\nOutcome · Mara is upset that Nina delivered it, but admits she never answered her mother’s note. When Nina asks to borrow the case, Mara says she needs a little time to think.\n\nContinuation to supply\nScene 5 · Mara Bell · summary, turn, outcome\nAim for 84 words per ending across those fields, within about 15% either way."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "route_a": {
+              "type": "object",
+              "properties": {
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            },
+            "route_b": {
+              "type": "object",
+              "properties": {
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "route_a",
+            "route_b"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "ending_trios",
+      "parents": [],
+      "output_limit": 2048,
+      "start": "scene_4.turn",
+      "target_words": 202,
+      "plan_sha256": "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6",
+      "shared_sha256": "cb90e482140d0c1f2f2292e24737da6e3a3ceb14063abea443f97be592270ace",
+      "cast_sha256": "e4fa825db4f1956c562c69f4459cf4d487124b23b0cfbe67a2c8cb93720999e7",
+      "viewpoints_sha256": "a67f647b8f5a10e559766cf1165d23493e1e854ca05ccf1f88ef088239e963c3",
+      "fields": [
+        "scene_4.turn",
+        "scene_4.outcome",
+        "scene_5.summary",
+        "scene_5.turn",
+        "scene_5.outcome"
+      ],
+      "source_sha256": "72aea927cc64d844f50fe1cc743d18972bfc56316dc264f217e3dc887a2c58f0",
+      "parent_sha256": [
+        "6b29a2a27b3c62ff5f0b26716f2d7252262d6613c202f68095ab7677d57841e6",
+        "cb90e482140d0c1f2f2292e24737da6e3a3ceb14063abea443f97be592270ace",
+        "e4fa825db4f1956c562c69f4459cf4d487124b23b0cfbe67a2c8cb93720999e7",
+        "a67f647b8f5a10e559766cf1165d23493e1e854ca05ccf1f88ef088239e963c3"
+      ],
+      "request_sha256": "f6d611657509c56dcfaca9bdec62075b5aaf2781b9a665ae27a0788cf2dec443",
+      "terra_sha256": "2c6547976d967de81baad10b36ec594cf3d19422d7267bf4f721a58a84e30fad",
+      "input_versions": [
+        "2cbda8cc-e788-5cf1-9315-48a29e8b1ad5",
+        "9b151fe8-3b94-526f-8149-7187d90b3daa",
+        "5c82df02-bf9e-573d-88f7-d0f8db8dcba0",
+        "61e9dbe1-1584-5098-8827-ac4eda3441c0",
+        "bcf0ceef-563a-502f-a5fa-559e0053cf65",
+        "9dddfa73-ae97-5544-8ab0-dfb842990de7",
+        "9c93cf11-81c3-5c2c-a8ae-3a788b937fd4"
+      ],
+      "time": "2026-12-17T18:42:44.151759+00:00",
+      "protocol_sha256": "00a8847813691e31e39449faa3f047f4449231700e9faa15b4155a055c5c9d00",
+      "reserved_usd": "0.015",
+      "counted_input": 891,
+      "finished": "2026-12-17T18:42:56.328411+00:00",
+      "state": "valid",
+      "counted_usd": "0.00412375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2c6547976d967de81baad10b36ec594cf3d19422d7267bf4f721a58a84e30fad",
+        "input": 891,
+        "output": 602,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 891,
+        "status": "completed",
+        "created_at": "2026-12-17T18:42:44+00:00",
+        "total_ms": 12414,
+        "estimated_usd": "0.00412375"
+      },
+      "response": {
+        "route_a": {
+          "scene_4_turn": "Elias reaches for the picture, but Agnes catches his wrist. She says she saw him turn the lamp away on the night of the wreck, after a quarrel with the ship’s captain. The water climbs around their ankles as she tells Mara that her sister reached the island alive.",
+          "scene_4_outcome": "Elias confesses that he locked the injured woman in the cellar, intending to send her away when the boat came. The sea rose in the night, and he was too afraid to open the door. At his words, the lamp steadies, though the water does not recede.",
+          "scene_5_summary": "Mara follows Agnes down to the cellar. Behind the swollen door they find her sister’s bones and a charcoal stub, worn almost to nothing. Mara carries the bones upstairs in a blanket while Elias keeps watch over the lamp.",
+          "scene_5_turn": "At dawn, Elias offers Mara the log if she will leave his name out of her account. She refuses. Agnes brings out paper and writes what she witnessed, signing beneath Elias’s confession after he has signed it himself.",
+          "scene_5_outcome": "Mara takes the picture, the log and both statements to the mainland with her sister’s remains. Elias stays to tend the light until the authorities arrive. The next morning, no picture waits beneath his door."
+        },
+        "route_b": {
+          "scene_4_turn": "Elias seizes the picture, but the lamp goes black before he can reach the hearth. In its glass he sees the wreck beneath a clear sky and a woman beating against the cellar door. Agnes pulls the picture from his hand and gives it back to Mara.",
+          "scene_4_outcome": "The light returns, faintly. Elias admits he locked Mara’s sister below after she came ashore and left her there when the sea rose. He will not surrender the log: he says the island will lose its keeper, and perhaps its light, if the mainland learns the truth.",
+          "scene_5_summary": "Mara goes to the cellar with Agnes and finds her sister’s remains. They wrap them in a blanket. Upstairs, water gathers beneath the table, and the lamp begins to fail again.",
+          "scene_5_turn": "Agnes tells Mara to take the picture and catch the morning boat. She will stay and tend the light. Elias bars the door, but Agnes gives Mara the drawer key and stands between them while she fetches the log.",
+          "scene_5_outcome": "Mara leaves with the picture, the log and her sister’s remains. Behind her, the lighthouse goes dark. Agnes rings the harbor bell until dawn, warning the fishing boats away; when they come ashore, she tells them what Elias did."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Write two genuinely different endings to the same short story. Use the writing prompt, cast and shared plan provided. Continue from the exact stopping point. Keep the premise, established events and viewpoints intact.\nConsider these four questions for the endings:\n1. What happens if nobody yields?\n2. What remains unresolved if everybody already knows the truth?\n3. Who must make the final consequential decision?\n4. What other ending could emerge from these same characters?\nThe two endings should differ in what settles the conflict, with distinct choices and consequences that suit the characters, setting and genre. Either may take any direction the story supports. Give them equal care and comparable length.\nReturn only the remaining scene fields for each ending. Each must stand alone as a continuation. Match the plan's concise style and level of detail. Use plain text without headings, labels, analysis, comparisons or commentary. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nCast\nElias Vane — Keep the lighthouse burning and escape punishment for the wreck he caused.\nMara Bell — Discover her sister’s fate and preserve proof of what happened to her.\nAgnes Rook — Protect her island home, but finally make amends for her silence about the wreck.\n\nScene 1 · Elias Vane\nSummary · On a bleak island in 1906, Elias wakes to another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month, one has appeared every morning without footprints outside. Once he kept a picture until evening; the lamp dimmed and seawater rose through the floor until he burned it. He burns this one too.\nTurn · At noon, Mara arrives from the mainland with a photograph of her sister, who vanished in a shipwreck. Elias tells her about the pictures, but she is furious that he has destroyed them.\nOutcome · Elias lets her stay until the next boat, then hides the photograph, fearing what she might uncover.\n\nScene 2 · Mara Bell\nSummary · While Elias tends the lamp, Mara searches his rooms and finds a locked drawer. Agnes, the elderly housekeeper, catches her trying to open it.\nTurn · Agnes produces the key and admits she has waited years for someone to ask about the wreck.\nOutcome · Inside, the lighthouse log records a clear sky, though the official account blamed fog. Elias returns before Mara can read further.\n\nScene 3 · Agnes Rook\nSummary · Agnes prepares rabbit stew as rain darkens the windows. She remembers hearing the cries from the wreck and has never forgiven herself for keeping Elias’s secret.\nTurn · Before dusk, a picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s missing photograph. Mara recognizes her sister’s distinctive way of drawing hands.\nOutcome · Agnes retrieves the photograph from Elias’s room and sets it at the table. Mara refuses to burn the picture, though Elias warns that keeping it will endanger the lamp.\n\nScene 4 · Elias Vane\nSummary · Mara keeps the picture beside her as the three sit down. The lamp flickers and seawater seeps toward the empty chair. Elias begs her to burn it, but she will not destroy the only message her sister has left.\n\nContinuation to supply\nScene 4 · Elias Vane · turn, outcome\nScene 5 · Mara Bell · summary, turn, outcome\nAim for 202 words per ending across those fields, within about 15% either way."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "route_a": {
+              "type": "object",
+              "properties": {
+                "scene_4_turn": {
+                  "type": "string"
+                },
+                "scene_4_outcome": {
+                  "type": "string"
+                },
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_4_turn",
+                "scene_4_outcome",
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            },
+            "route_b": {
+              "type": "object",
+              "properties": {
+                "scene_4_turn": {
+                  "type": "string"
+                },
+                "scene_4_outcome": {
+                  "type": "string"
+                },
+                "scene_5_summary": {
+                  "type": "string"
+                },
+                "scene_5_turn": {
+                  "type": "string"
+                },
+                "scene_5_outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scene_4_turn",
+                "scene_4_outcome",
+                "scene_5_summary",
+                "scene_5_turn",
+                "scene_5_outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "route_a",
+            "route_b"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

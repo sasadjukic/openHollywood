@@ -1,0 +1,25 @@
+{
+  "study": "Experiment A - independent Terra endings v1",
+  "protocol_sha256": "35c16b0ac1214da44639852a8cf6fe944f1272f02320070a7c5ad061138f8b2c",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reader.html": "94eb23d0199a31397d9e2e11a6954723a13ca959f69881680ae31f0c369a1165",
+    "reading.md": "4084812a5a0639786209d1e38e2c33bd8840fa84066e18be23f8bda61932cd42",
+    "gate.md": "33ca94c6aa269faeaa0c026040f57e0f2aa93115bd24e9bc7268d021d5fa7eb4",
+    "mayor.md": "d793921579c4205c75fba466a56833c5ec4477228811107d1edbb989b70d35df",
+    "luggage.md": "1848962046b1e0a7229cd987d125eeda4a454c53c681f480d89415128f6ea9b1",
+    "portrait.md": "6f0a3a4178a42b6fc98f4d49214b7a63afc40a79a040ccb2ebdcee0745d01a57"
+  },
+  "usage": {
+    "input": 6468,
+    "cached": 0,
+    "output": 1617,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.01617000",
+  "calls": 8,
+  "identical_request_pairs": 4,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "sealed_record_sha256": "d809cce4e1cf09be25934cb142aa5a7fc2938a304f4c6f5b6ff8c2580d1551dc"
+}
