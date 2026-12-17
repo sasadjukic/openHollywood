@@ -58,7 +58,9 @@
 
 **Experiment B · 17 December 2026 · COMPLETE.** The producer chose *Before Dusk* Three, an Astra ending, and had no preference for the other three stories. Little overall improvement at 7.62 times the estimated cost. [Review and reveal](astra-independent-endings-2026-12-17/producer-review.md) · [Compare the new endings](astra-independent-endings-2026-12-17/comparison.html).
 
-**Next proposed check under step 3.** Keep Terra for a test of one additional question about an assumed choice. Hold stopping points fixed. Retain *Before Dusk* Three for evaluation outside writing inputs. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Experiment C · 17 December 2026 · COMPLETE.** The producer preferred *Unclaimed* Two. The fifth question made alternatives visible but often left decisions unchanged. The producer questioned why Elias would offer a confession so readily. [Review and reveal](terra-fifth-question-2026-12-17/producer-review.md) · [Compare four and five questions](terra-fifth-question-2026-12-17/comparison.html). Estimated $0.01653 of $0.08.
+
+**Next proposed check under step 3.** Start from the [producer’s five-conflict exercise](terra-fifth-question-2026-12-17/premise-test.md). Evaluate what Terra proposes, what it chooses and what survives planning separately. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 

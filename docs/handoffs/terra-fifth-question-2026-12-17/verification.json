@@ -1,0 +1,31 @@
+{
+  "study": "Experiment C - fifth question for independent Terra endings v1",
+  "experiment_a_records_sha256": "d809cce4e1cf09be25934cb142aa5a7fc2938a304f4c6f5b6ff8c2580d1551dc",
+  "matched_requests_with_original_system_text": 8,
+  "provider_differences": [
+    "system message question count",
+    "system message question five"
+  ],
+  "protocol_sha256": "f12eb5ff757b42fb8a39682c28f397f10d750acdd2f6c5f23e3e09b397af6446",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reader.html": "271c547568fac5ecf8fce56a4c8755074d9146a5b2fa0e66f9cb714d82d68a34",
+    "reading.md": "a7ba21ecfcfbe9fe529b5795f40f3637f44c06514f10eb49b5986815fae8902a",
+    "gate.md": "2ce0e6f7778cfe7d060e80a9fe3794eedef952681922e1bc74a94713490b6134",
+    "mayor.md": "7db28fed40908af329647e9a2c9c1505117612633f6faebe043f9f67713b1b43",
+    "luggage.md": "66f1fa82a4a7a4669b16222622b21ba31c3d0f0f4ef10bae6b054c62d21572c0",
+    "portrait.md": "f6d3b1e1b8562da3a019676e96b764a89c241dbdb7f4a2893083ad632ab813e7"
+  },
+  "usage": {
+    "input": 6676,
+    "cached": 0,
+    "output": 1637,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.01653000",
+  "calls": 8,
+  "identical_request_pairs": 4,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "sealed_record_sha256": "1d9f2d5bca9ceba6490a746d9935aec83e4be86d6e5e6c96acab9c3f93ea1a68"
+}

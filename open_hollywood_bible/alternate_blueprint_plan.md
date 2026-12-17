@@ -46,6 +46,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment B · Independent Astra endings · COMPLETE · 2026-12-17.** The producer chose *Before Dusk* Three, a new Astra continuation, and had no preference in the other three stories. The producer saw little overall improvement. Verified both seals and compared the eight new endings from each experiment, excluding the shared originals. [Review and reveal](../docs/handoffs/astra-independent-endings-2026-12-17/producer-review.md) · [Compare both models](../docs/handoffs/astra-independent-endings-2026-12-17/comparison.html) · [Method and limitations](../docs/handoffs/astra-independent-endings-2026-12-17/README.md).
 
+**Experiment C · Terra’s fifth question · COMPLETE · 2026-12-17.** The producer preferred *Unclaimed* Two. Two stories drew no preference, and no winner was named for *Before Dusk*, where Elias gave up too readily. The question made options more explicit without consistently changing the outcome. [Review and reveal](../docs/handoffs/terra-fifth-question-2026-12-17/producer-review.md) · [Comparison](../docs/handoffs/terra-fifth-question-2026-12-17/comparison.html) · [Proposed conflict exercise](../docs/handoffs/terra-fifth-question-2026-12-17/premise-test.md).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
