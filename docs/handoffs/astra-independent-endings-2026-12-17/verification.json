@@ -1,0 +1,32 @@
+{
+  "study": "Experiment B - independent Astra endings v1",
+  "experiment_a_records_sha256": "d809cce4e1cf09be25934cb142aa5a7fc2938a304f4c6f5b6ff8c2580d1551dc",
+  "matched_experiment_a_requests": 8,
+  "provider_differences": [
+    "model",
+    "reasoning",
+    "temperature"
+  ],
+  "protocol_sha256": "b43e1dc00d593fd8738fa5a4e495944181b5af1c1e4f81ca263df758c5894e44",
+  "source_sha256": "23e75dbdbb5a83ba8f44e89e5693ef1a83df217545b671fd52c7faeef9f6c49c",
+  "reading_sha256": {
+    "reader.html": "2871f6fd7db1c738384a0527bddd7163ba762e39d6e38ec48674b5e038ee2759",
+    "reading.md": "8936f537826acedc1050a5ae37077fb26217b6b30578c718967d4c37440fc447",
+    "gate.md": "d1d16ca55dede122bf6ba3980ebbf1d53cadf97f0aea479b91462f4564e95ebd",
+    "mayor.md": "673ecc63adb04b7479c0f7ad7983d3df54e3c2606cbfcd6dd78149f784a5ffd1",
+    "luggage.md": "f06bbed51ca6157e6194fc286cba824a2cf9e17f2a3b3952a0a3b91125274eda",
+    "portrait.md": "38dabe699cc2c6141f0efd1899ce7bf3dbda540b4a11a8360115d8e200d36364"
+  },
+  "usage": {
+    "input": 6468,
+    "cached": 0,
+    "output": 1463,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.12320",
+  "calls": 8,
+  "identical_request_pairs": 4,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "sealed_record_sha256": "29f78330f97d9dd783d6ef75f953e2d4ea91cf5aaab6b67be0d602cd2ff55ac9"
+}

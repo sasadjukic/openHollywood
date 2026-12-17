@@ -44,6 +44,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment A · Independent Terra endings · COMPLETE · 2026-12-17.** The [producer review and reveal](../docs/handoffs/terra-independent-endings-2026-12-17/producer-review.md) records one preference for the new nod callback in *Unclaimed* Three and no preference elsewhere. Separate calls with identical input still converged on specific inventions. Keep the distinction between what resolves the immediate danger and how the ending feels. [Blind reader](../docs/handoffs/terra-independent-endings-2026-12-17/reader.html) · [Method and limits](../docs/handoffs/terra-independent-endings-2026-12-17/README.md). A matched Astra comparison is proposed.
 
+**Experiment B · Independent Astra endings · COMPLETE · 2026-12-17.** The producer chose *Before Dusk* Three, a new Astra continuation, and had no preference in the other three stories. The producer saw little overall improvement. Verified both seals and compared the eight new endings from each experiment, excluding the shared originals. [Review and reveal](../docs/handoffs/astra-independent-endings-2026-12-17/producer-review.md) · [Compare both models](../docs/handoffs/astra-independent-endings-2026-12-17/comparison.html) · [Method and limitations](../docs/handoffs/astra-independent-endings-2026-12-17/README.md).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

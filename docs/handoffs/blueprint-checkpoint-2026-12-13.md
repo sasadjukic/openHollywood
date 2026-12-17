@@ -56,7 +56,9 @@
 
 **Experiment A · 17 December 2026 · COMPLETE.** The [producer review and reveal](terra-independent-endings-2026-12-17/producer-review.md) records one preference for *Unclaimed* Three, a new ending that recalled the auction nod. The other three stories drew no preference. Two isolated Terra calls per story did not reliably broaden the choices. [Blind reader](terra-independent-endings-2026-12-17/reader.html) · [Method and checks](terra-independent-endings-2026-12-17/README.md). All eight receipts were verified. Estimated cost was $0.01617 of $0.08.
 
-**Next proposed check under step 3.** Give Astra the same four story inputs and questions in two isolated calls per story. Compare consequential choices and reader preference separately. Reserve the fifth question for a separate test. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Experiment B · 17 December 2026 · COMPLETE.** The producer chose *Before Dusk* Three, an Astra ending, and had no preference for the other three stories. Little overall improvement at 7.62 times the estimated cost. [Review and reveal](astra-independent-endings-2026-12-17/producer-review.md) · [Compare the new endings](astra-independent-endings-2026-12-17/comparison.html).
+
+**Next proposed check under step 3.** Keep Terra for a test of one additional question about an assumed choice. Hold stopping points fixed. Retain *Before Dusk* Three for evaluation outside writing inputs. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
 
 ## Evidence at the checkpoint
 

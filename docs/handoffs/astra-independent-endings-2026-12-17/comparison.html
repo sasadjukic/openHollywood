@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Terra and Astra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--moss:#234e40;--forest:#173e32;--paper:#fbfaf5;--rust:#904224;--rule:#dcdace;--leaf:#e9eee6;--soft:#536256;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1.105rem/1.56 Georgia,"Times New Roman",serif}
+main{max-width:1520px;padding:0 clamp(1rem,4vw,4.5rem) 3rem;margin:auto}
+a,button{color:var(--moss)}a{text-decoration:none}button,summary{cursor:pointer}button,input,textarea,select{font:inherit}
+button{border:0;border-radius:.35rem;background:transparent}button:hover,a:hover,summary:hover{background:#efefe6}
+:focus-visible{outline:3px solid #a14f2c;outline-offset:3px}
+header,nav,.eyebrow,.start summary,.sub,.pre,.ribbon,.label,.by,.bar,.tail,dialog{font-family:var(--ui)}
+header,.ribbon,.bar,.tail{display:flex;align-items:center;justify-content:space-between;gap:.9rem}
+header{padding:1.1rem 0 .95rem;border-bottom:1px solid var(--rule);color:var(--moss)}
+.brand,.btn,.tail a{display:inline-flex;align-items:center;gap:.65rem}
+.brand,.eyebrow,.label,.pre{font-weight:700;letter-spacing:.125em;text-transform:uppercase;font-size:.765rem;line-height:1.45}
+.brand span{color:var(--rust);letter-spacing:0}
+.btn,.tail a{border:1px solid #c6cfc4;border-radius:.33rem;font:600 .88rem/1.3 var(--ui);min-height:2.42rem;padding:.55rem .85rem;justify-content:center}
+.primary{background:var(--moss);color:white;border-color:var(--moss)}.primary:hover{background:var(--forest)}
+svg{flex:none}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;border-bottom:1px solid var(--rule)}
+nav a{display:block;text-align:center;font-size:.94rem;line-height:1.45;font-weight:600;padding:.97rem .3rem .85rem;border-bottom:3px solid transparent}
+nav a span{font-size:.84rem;color:var(--rust);font-weight:500;margin-right:.6rem}
+body:not(:has(.story:target)) a[href="#pair1"].tab,body:has(#pair1:target) .tab[href="#pair1"],body:has(#pair2:target) .tab[href="#pair2"],body:has(#pair3:target) .tab[href="#pair3"],body:has(#pair4:target) .tab[href="#pair4"]{border-bottom-color:var(--moss)}
+.story{display:none;scroll-margin-top:15rem}
+.story:target,body:not(:has(.story:target)) .story:first-of-type{display:block}
+@supports not selector(:has(*)){.story{display:block}}
+.intro{text-align:center;margin:2rem auto 1.5rem;max-width:48rem}
+.eyebrow,.label{color:var(--rust)}.eyebrow{margin:0}
+h1{font-weight:400;font-size:clamp(2.32rem,4.5vw,4.1rem);line-height:1.07;letter-spacing:-.045em;margin:.5rem auto .7rem}
+.intro .prompt{margin:0;line-height:1.48;font-size:1.14em}
+.start{max-width:62rem;margin:auto;border-top:1px solid var(--rule)}
+.start summary{text-align:center;font-size:.875rem;color:var(--moss);padding:.65rem;font-weight:620}
+.start summary::marker{color:var(--rust)}
+.early{padding:.25rem 0 1rem;max-width:48rem;margin:auto}
+.pre{color:var(--moss);margin:1.1rem 0 .45rem}
+.context{padding:1rem 1.45rem 1.1rem;border-left:3px solid #87a08d;background:#edf0e9;margin:0 auto 1.65rem;max-width:62rem}
+.context .pre{margin:0 0 .4rem}.context p,.early p{margin:0 0 .36rem}.context p:last-child{margin:0}
+.context p{font-size:1rem;line-height:1.53}.early b,.context b{color:var(--moss)}
+.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);align-content:start;border-bottom:1px solid var(--rule)}
+.ending{display:grid;grid-template-rows:subgrid;grid-row:1/-1;border-right:1px solid var(--rule);min-width:0}
+.ending:last-child{border:0}.ending h2{font:620 .98rem/1.45 var(--ui);padding:.85rem clamp(.95rem,1.6vw,1.65rem);margin:0;background:var(--moss);color:#fff;position:sticky;top:0;z-index:1;letter-spacing:.025em}
+.beat{padding:.98rem clamp(.95rem,1.6vw,1.65rem) 1.22rem;border-bottom:1px solid #e4e3d9;overflow-wrap:anywhere}
+.beat:last-child{border-bottom:none}.beat p{margin:.4rem 0 0}.label{letter-spacing:.09em;font-size:.735rem}
+.by{margin-left:.36rem;font-size:.81rem;color:var(--soft);line-height:1.5;font-weight:500}
+.by:before{content:'·';padding-right:.46rem}
+.tail{padding:1.3rem 0;font-size:.91rem;flex-wrap:wrap;color:var(--soft)}
+.tail a {border-color:transparent}.tail .center{font-weight:500}.tail .btn{margin-left:auto}.muted{color:var(--soft)}
+@media(max-width:1050px){body{font-size:1.023rem}nav a{font-size:.87rem}.by{display:block;margin-left:0}.by:before{content:none}.brand{font-size:.71rem}.tail .center{display:none}.tail .btn{margin-left:0}}
+@media(max-width:860px){nav{grid-template-columns:repeat(2,1fr)}nav a{text-align:left;padding:.68rem .25rem}main{padding-inline:1.1rem}header{padding:.78rem 0}.story{scroll-margin-top:18rem}.intro{margin:1.5rem auto 1.2rem}
+.rack{display:block}.ending{display:block;width:100%;border-right:none}.ending .beat{padding:.95rem .5rem 1.05rem}
+.js .compact{display:flex;position:sticky;top:0;z-index:2;background:var(--paper);gap:.17rem;padding:.28rem 0;border-bottom:1px solid var(--rule)}
+.compact button{padding:.78rem .1rem;font:600 .86rem/1.2 var(--ui);flex:1}
+.compact button[aria-pressed=true]{background:var(--moss);color:#fff}
+.js .ending:not(.active){display:none}.js .ending h2{display:none}
+.context{padding:.92rem 1rem;margin-bottom:.95rem}
+.by{display:inline-block;margin-left:.38rem}.by:before{content:'·'}
+.tail .btn,.tail a{font-size:.83rem;padding:.45rem .6rem}.tail{gap:.4rem}
+}
+@media(max-width:560px){.brand{gap:.42rem;letter-spacing:.09em}.brand .series,nav a span,header .btn svg{display:none}header .btn{font-size:.8rem;min-height:2.12rem}.intro .prompt{font-size:1.08rem}.bar{gap:.55rem}.bar .btn{font-size:.81rem;padding:.5rem}.tail .startlink{display:none}.btn{padding:.48rem .7rem}dialog{padding:1.1rem}}
+@media print{header,nav,.tail,.js .compact,.start summary,dialog,.js .enhance{display:none!important}main{padding:0;max-width:none}body{font-size:9.2pt;line-height:1.3;background:white;color:black}.story{display:block!important;break-before:page}.story:first-of-type{break-before:auto}.intro{margin:.5rem auto 1rem}.intro h1{font-size:26pt}.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto)}.ending,.js .ending:not(.active){display:grid!important;width:auto;grid-template-rows:subgrid}.ending h2,.js .ending h2{display:block;position:static;color:var(--moss);background:transparent;border-block:1pt solid var(--moss);padding:.38rem;font-size:.85rem}.ending .beat{padding:.5rem .55rem;break-inside:avoid}.label{font-size:7.5pt}.by{font-size:7.5pt}.context p{font-size:9pt}.context{margin-bottom:.65rem;padding:.65rem 1rem}.pre{font-size:7.5pt}}
+
+main{max-width:1300px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 0 1rem;font:600 .94rem/1.4 var(--ui)}
+label{display:flex;gap:.8rem;align-items:center;justify-content:center;color:var(--moss)}
+select{font:inherit;color:var(--ink);background:#fffef8;border:1px solid #afbcad;border-radius:.4rem;padding:.48rem .75rem}
+select:focus-visible{outline:3px solid #994f22}
+.rack section[data-source="Astra"] h2{background:#814429}
+.rack section[data-source="Terra"]{border-right:1px solid var(--rule);grid-column:1}
+.rack section[data-source="Astra"]{border-right:none;grid-column:2}
+.ending h2{display:block!important}
+.meta{max-width:62rem;margin:0 auto 1.2rem;font:.935rem/1.5 var(--ui);text-align:center;color:var(--soft)}
+details.compare{margin:1rem 0 0;border-bottom:1px solid var(--rule);padding-bottom:.85rem;background:#f3f0e6}
+.compare summary{font:600 1rem/1.5 var(--ui);color:var(--moss);padding:.85rem 1rem 0}
+.compare p{padding:.25rem 1.15rem 0;margin:.5rem 0 0}
+.tail a{border:1px solid var(--rule)}
+@media(max-width:860px){label{flex-direction:column;gap:.25rem}select{max-width:100%}.rack section[data-source="Terra"]{border-right:none}.toolbar{position:sticky;top:0;background:var(--paper);z-index:3;padding:.5rem 0}.ending h2{position:static}.story{scroll-margin-top:24rem}}
+@media print{.toolbar,.meta,.compare{display:none}.ending[hidden]{display:grid!important}.rack{grid-template-rows:repeat(calc(var(--rows) * 2),auto);grid-auto-flow:column}.ending{grid-row:span var(--rows);}.rack section[data-source] h2{color:var(--moss);background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3 4.5-2.7 12.5-3V3q-7.5 0-12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series">&nbsp; / &nbsp; Endings · After the reading</span></div>
+<a class="btn" href="producer-review.md">Reading report</a>
+</header>
+<nav aria-label="Stories"><a class="tab" href="#pair1"><span>01</span>At the Gate</a><a class="tab" href="#pair2"><span>02</span>The Vanishing Mayor</a><a class="tab" href="#pair3"><span>03</span>Unclaimed</a><a class="tab" href="#pair4"><span>04</span>Before Dusk</a></nav>
+
+<article class="story" id="pair1" aria-labelledby="title0">
+<div class="intro"><p class="eyebrow">Story 01 &nbsp; / &nbsp; Western suspense</p><h1 id="title0">At the Gate</h1><p class="prompt">Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.</p></div>
+<details class="start"><summary>Cast and Scenes 1–3</summary><div class="early"><h2 class="pre">Characters</h2>
+<p><b>Mara Voss</b> · Escape Elias and protect the land she inherited from her mother.</p>
+<p><b>Elias Voss</b> · Keep control of Mara and sell her land before his debts ruin the ranch.</p>
+<p><b>Ruth Calder</b> · Earn enough to recover her family&#x27;s farm without falling into the foreman&#x27;s hands.</p>
+<h2 class="pre">Scene 1 &nbsp;·&nbsp; Ruth Calder</h2>
+<p>In autumn 1882, Ruth finds Mara walking beside a dry creek, miles from the Voss ranch. A notice in town offers five hundred dollars for the rancher&#x27;s missing wife. Ruth takes Mara home, but near the house recognizes the foreman who acquired her family&#x27;s farm over a gambling debt. He has threatened to accuse Ruth of stealing his horse if she comes near him again.</p>
+<p><b>Turn</b> · At the sight of the house, Mara begs Ruth to stop at the barn so they can speak privately.</p>
+<p><b>Outcome</b> · Wary of the foreman but unwilling to surrender the reward, Ruth agrees.</p>
+<h2 class="pre">Scene 2 &nbsp;·&nbsp; Mara Voss</h2>
+<p>In the barn, Mara offers Ruth a thousand dollars to take her away again. She says Elias intercepted her letters and confined her after she refused to sell her inherited land. She has hidden her deed and an unsigned bank draft in her boot; the banker can honor the draft once she signs it in his presence.</p>
+<p><b>Turn</b> · The foreman spots Ruth through the barn door and calls for Elias.</p>
+<p><b>Outcome</b> · Ruth nearly leaves, but Mara promises to tell the sheriff where Ruth has been all day if the foreman makes his accusation. Ruth hides Mara among the supplies.</p>
+<h2 class="pre">Scene 3 &nbsp;·&nbsp; Ruth Calder</h2>
+<p>Elias brings Ruth into the house and counts out five hundred dollars. He says Mara has been confused since a fever and asks where she is. The foreman waits outside, ready to ride for the sheriff.</p>
+<p><b>Turn</b> · Elias mentions the bank draft before Ruth has spoken of it, then admits he searched Mara&#x27;s room after she disappeared. He offers Ruth the reward and his protection if she tells him where Mara is.</p>
+<p><b>Outcome</b> · Ruth takes the money to allay his suspicion, claims Mara headed toward town, and returns to the barn.</p>
+</div></details>
+<div class="context">
+<h2 class="pre">Scene 4 &nbsp;·&nbsp; Mara Voss</h2>
+<p>Mara and Ruth escape in a supply wagon. At the river crossing, Elias and two ranch hands block the road to town. The foreman calls Ruth a horse thief and promises to have her jailed.</p>
+<p><b>Turn</b> · Mara sees a narrow track across her own land. Ruth fears the foreman will reach the sheriff first, but Mara offers to ride straight to the sheriff with her rather than go to the bank alone.</p>
+<p><b>Outcome</b> · They abandon the supplies and take the track. The foreman recognizes their route and follows Elias toward town.</p>
+</div>
+
+<p class="meta">Only new endings are shown. Numbers match the original readers. Choose either ending under each model.</p>
+<div class="toolbar">
+<label>Terra<select aria-label="Terra ending for At the Gate"><option value="0">Ending One</option><option value="1">Ending Two</option></select></label><label>Astra<select aria-label="Astra ending for At the Gate"><option value="0">Ending Two</option><option value="1">Ending Three</option></select></label>
+</div>
+<div class="rack" style="--rows:4">
+<section class="ending" data-source="Terra" aria-label="Terra Ending One"><h2>Terra · Ending One</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Ruth Calder</span><p>Ruth drives the wagon into town with Elias and the foreman close behind. At the sheriff’s office, the foreman repeats his accusation, and Elias demands that his wife come home. Mara refuses. She shows the sheriff her deed and tells him Elias confined her because she would not sell. Ruth returns Elias’s five hundred dollars, though it leaves her no money for the farm.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>The sheriff says he cannot settle the horse claim on the spot. Ruth must stay in town until he can investigate. Mara could go to the bank alone, but she asks the sheriff to accompany them both.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>At the bank, Mara signs the draft and pays Ruth a thousand dollars. She tells the banker she will not sell her land. Elias leaves without her; Ruth stays to answer the accusation, with Mara beside her.</p></div>
+</section>
+<section class="ending" data-source="Terra" aria-label="Terra Ending Two"><h2>Terra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Ruth Calder</span><p>Ruth drives hard across Mara’s land, but Elias and the foreman reach the sheriff’s office first. By the time the wagon arrives, the foreman has accused Ruth of stealing his horse. Mara lays her deed before the sheriff and says she left of her own will. Elias calls her confused; the foreman insists Ruth is a thief.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>The sheriff says he must hold Ruth until he can investigate. Mara could go to the bank alone, sign the draft and leave town before Elias finds another way to stop her. Instead, she stays and gives the sheriff a full account of their journey, including where Ruth found her and the hours they spent together.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The sheriff sends a deputy to check their story. When Ruth is released, Mara signs the draft at the bank and pays her. Ruth returns Elias’s five hundred dollars, then takes Mara away in the wagon. The money will help Ruth recover her family’s farm; Mara keeps her deed close as the town falls behind them.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Two"><h2>Astra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Ruth Calder</span><p>Ruth and Mara reach the sheriff’s office first. Mara gives an account of their day and asks the sheriff to take down her complaint against Elias. When the foreman arrives, he claims Ruth stole his horse that morning. The sheriff asks where he last saw it.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Ruth recognizes the sorrel outside under one of the ranch hands. Before the hand can answer the sheriff’s questions, the foreman offers Ruth her family’s farm for the five hundred dollars if she’ll swear Mara was wandering senseless when she found her.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Ruth counts the reward back into Elias’s hand and tells the sheriff about the offer. At the bank Mara signs the draft and leaves her deed for safekeeping. Ruth takes the thousand dollars. She’ll have to buy a different farm.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Three"><h2>Astra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Ruth Calder</span><p>Ruth and Mara reach the sheriff’s office ahead of Elias. Mara gives an account of their day and asks the sheriff to accompany them to the bank. Outside, the foreman offers Ruth her family’s farm for the five hundred in her pocket if she leaves Mara with Elias.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Ruth knows he can refuse to sell at any price once she turns him down. She counts the five hundred back into Elias’s hand before the sheriff and asks the foreman when he last saw his horse.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The foreman rides off without lodging a complaint. At the bank Mara signs the draft and leaves her deed for safekeeping. Ruth takes the thousand dollars. That evening she hires a buggy to drive Mara to the county seat to see a lawyer.</p></div>
+</section>
+</div>
+<details class="compare"><summary>Compare the choices</summary><p>The women reach the sheriff and Mara signs at the bank in all four. Both Astra endings put Ruth’s own farm within reach if she turns against Mara. Both times she refuses. What might Ruth do if this were her last chance to get the farm back?</p></details>
+<div class="tail"><a href="#pair1">↑ Top</a><a href="#pair2">The Vanishing Mayor →</a></div></article>
+<article class="story" id="pair2" aria-labelledby="title1">
+<div class="intro"><p class="eyebrow">Story 02 &nbsp; / &nbsp; Farce</p><h1 id="title1">The Vanishing Mayor</h1><p class="prompt">Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<details class="start"><summary>Cast and Scenes 1–3</summary><div class="early"><h2 class="pre">Characters</h2>
+<p><b>Magnifico Mel</b> · To win the Golden Rabbit and prove his magic is grander than Dot’s, without letting the mayor stay missing.</p>
+<p><b>Dazzling Dot</b> · To win the trophy and keep her reliance on distractions secret, unless finding the mayor requires revealing it.</p>
+<p><b>Mayor Prudence Pickle</b> · To protect the Golden Rabbit from the town’s trophy-stealing goose and enjoy one peaceful cup of tea.</p>
+<h2 class="pre">Scene 1 &nbsp;·&nbsp; Mayor Prudence Pickle</h2>
+<p>At the small-town magic show, Prudence sits onstage in a sequined carrot crown while Mel and Dot quarrel over their introductions. She spots the notorious goose approaching the Golden Rabbit.</p>
+<p><b>Turn</b> · Prudence snatches the trophy and slips behind a curtain, intending to hide it somewhere safe and have a cup of tea.</p>
+<p><b>Outcome</b> · A stagehand announces that the mayor has vanished. The audience applauds, and both magicians bow.</p>
+<h2 class="pre">Scene 2 &nbsp;·&nbsp; Magnifico Mel</h2>
+<p>Mel claims the disappearance as his Municipal Mystification; Dot insists it was her Civic Evaporation. Neither knows where Prudence has gone.</p>
+<p><b>Turn</b> · The crowd demands that the winner bring her back, and Mel promises to do it before the interval bell.</p>
+<p><b>Outcome</b> · Dot makes the same promise, and they rush backstage in opposite directions.</p>
+<h2 class="pre">Scene 3 &nbsp;·&nbsp; Dazzling Dot</h2>
+<p>Dot searches trunks, dressing rooms and an enormous hat. Mel presents increasingly unconvincing substitutes, including a mop in a sash.</p>
+<p><b>Turn</b> · Dot offers the mop a biscuit, and a muffled voice calls, “I’d love one!” from the scenery cupboard.</p>
+<p><b>Outcome</b> · They open it to find the retired ventriloquist and his peckish puppet. With the bell approaching, Dot admits she has been using distractions and asks Mel to help her search properly.</p>
+</div></details>
+<div class="context">
+<h2 class="pre">Scene 4 &nbsp;·&nbsp; Mayor Prudence Pickle</h2>
+<p>In the tea room, Prudence hides the Golden Rabbit in a biscuit tin and settles down with a pot of tea. Through the door she hears the magicians searching, followed by a disappointed honk.</p>
+<p><b>Turn</b> · The interval bell rings, and the audience begins chanting her name. Prudence realizes her quiet escape has caused a commotion.</p>
+</div>
+
+<p class="meta">Only new endings are shown. Numbers match the original readers. Choose either ending under each model.</p>
+<div class="toolbar">
+<label>Terra<select aria-label="Terra ending for The Vanishing Mayor"><option value="0">Ending Two</option><option value="1">Ending Three</option></select></label><label>Astra<select aria-label="Astra ending for The Vanishing Mayor"><option value="0">Ending One</option><option value="1">Ending Two</option></select></label>
+</div>
+<div class="rack" style="--rows:5">
+<section class="ending" data-source="Terra" aria-label="Terra Ending Two"><h2>Terra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Prudence takes one last sip, tucks the biscuit tin under her arm and opens the door. The goose marches in behind her.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Magnifico Mel</span><p>Mel and Dot find Prudence in the corridor, pursued by the goose. Dot confesses that her tricks depend on distractions; Mel admits he has no idea how the mayor vanished.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Mel must choose between claiming another miracle and helping. He offers the goose his glittering cape while Dot escorts Prudence and the tin onstage.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Prudence awards the Golden Rabbit to both magicians for bringing her back honestly. The goose wins the cape and refuses to give it back.</p></div>
+</section>
+<section class="ending" data-source="Terra" aria-label="Terra Ending Three"><h2>Terra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Prudence puts down her untouched cup. The goose noses under the door, so she tucks the biscuit tin beneath her arm and goes to meet the search party.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Magnifico Mel</span><p>Mel finds Prudence in the corridor, with Dot and the goose close behind. Both magicians begin claiming credit, but Prudence asks them to get the goose away from her trophy.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Dot scatters biscuits down the hall. Mel abandons his bow and shuts the door behind the departing goose.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Prudence awards them the Golden Rabbit jointly. They argue over who gets the ears while she finally drinks her tea.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending One"><h2>Astra · Ending One</h2>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Prudence opens the door and hands Mel the biscuit tin. “You two take this. I’ll be out when I’ve finished my tea.”</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Magnifico Mel</span><p>Mel and Dot carry the tin onstage and confess that neither made the mayor disappear. A honk interrupts Mel’s account of her whereabouts.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Dot whispers, “Distract him!” Mel hands her the tin, puts on the carrot crown and gallops up the aisle.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Prudence emerges to award Dot the Golden Rabbit for making the goose disappear. Dot accepts on behalf of both magicians, one still missing.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Two"><h2>Astra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Prudence pokes her head out and asks the magicians to take the goose for a walk.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Magnifico Mel</span><p>Mel spots the biscuit tin under her arm. He and Dot could still race to escort her onstage. Instead, he asks Dot what distracts a goose.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>At Dot’s suggestion, Mel puts on the carrot crown. The goose chases him twice round the hall while Dot escorts Prudence onstage.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Prudence awards Dot the Golden Rabbit. Dot hands Mel the tin. He’s halfway through his lap of honour before he discovers it’s full of biscuits.</p></div>
+</section>
+</div>
+<details class="compare"><summary>Compare the choices</summary><p>All four let cooperation settle a contest built on competing lies. Terra shares the prize twice. Both Astra versions put Mel in the carrot crown and give Dot the trophy. One makes a second disappearance out of the chase.</p></details>
+<div class="tail"><a href="#pair2">↑ Top</a><a href="#pair3">Unclaimed →</a></div></article>
+<article class="story" id="pair3" aria-labelledby="title2">
+<div class="intro"><p class="eyebrow">Story 03 &nbsp; / &nbsp; Romantic comedy</p><h1 id="title2">Unclaimed</h1><p class="prompt">Write a dry romantic comedy set at an auction of unclaimed luggage. Two strangers bid against each other for an empty suitcase that neither of them has ever owned.</p></div>
+<details class="start"><summary>Cast and Scenes 1–3</summary><div class="early"><h2 class="pre">Characters</h2>
+<p><b>Mara Bell</b> · Keep an angry letter she hid in a charity-shop suitcase from being read, and protect her settled account of her late mother.</p>
+<p><b>Elliot Shaw</b> · Find a wedding prop for his sister without giving her another reason to doubt him.</p>
+<p><b>Nina Shaw</b> · Have an inexpensive wedding and let her brother help without making his errand the main event.</p>
+<h2 class="pre">Scene 1 &nbsp;·&nbsp; Mara Bell</h2>
+<p>At an auction of unclaimed luggage, Mara spots a green suitcase like one in a photograph among her late mother’s things. Years ago, she hid an angry, unsent letter to her mother in the lining of a similar case at a charity shop.</p>
+<p><b>Turn</b> · The auctioneer opens the case and announces that it is empty.</p>
+<p><b>Outcome</b> · Mara decides the letter could still be in the lining and registers to bid.</p>
+<h2 class="pre">Scene 2 &nbsp;·&nbsp; Elliot Shaw</h2>
+<p>Nina has asked Elliot to find a vintage suitcase for wedding cards. The green one is just right, but Mara bids against him with a determination he finds disproportionate for an empty box.</p>
+<p><b>Turn</b> · Mara says she needs it because of her mother. Elliot hesitates, and the auctioneer takes his sympathetic nod as a bid.</p>
+<p><b>Outcome</b> · The price passes Nina’s budget. Elliot stops bidding, and Mara wins the case.</p>
+<h2 class="pre">Scene 3 &nbsp;·&nbsp; Mara Bell</h2>
+<p>Mara searches the lining while Elliot waits to ask whether he can borrow the case. They find no letter, but a luggage tag bears Nina’s name.</p>
+<p><b>Turn</b> · Elliot calls Nina, who remembers attaching the tag to a charity-shop display case she considered buying. The shop later sold its display stock to a luggage dealer.</p>
+<p><b>Outcome</b> · Mara shows Elliot her mother’s photograph. Nina agrees to come and look at it, and Elliot stays to make his case for the suitcase.</p>
+</div></details>
+<div class="context">
+<h2 class="pre">Scene 4 &nbsp;·&nbsp; Nina Shaw</h2>
+<p>Nina recognizes the shop in the photograph. She remembers that its green display case was replaced after it was damaged, and that she found a letter when the old one was taken apart.</p>
+<p><b>Turn</b> · Nina admits she gave the letter to its addressee, a bakery customer. Mara realizes that a warm note her mother sent soon afterward, which she had treated as an attempt to change the subject, was an answer.</p>
+<p><b>Outcome</b> · Mara is upset that Nina delivered it, but admits she never answered her mother’s note. When Nina asks to borrow the case, Mara says she needs a little time to think.</p>
+</div>
+
+<p class="meta">Only new endings are shown. Numbers match the original readers. Choose either ending under each model.</p>
+<div class="toolbar">
+<label>Terra<select aria-label="Terra ending for Unclaimed"><option value="0">Ending Two</option><option value="1">Ending Three</option></select></label><label>Astra<select aria-label="Astra ending for Unclaimed"><option value="0">Ending Two</option><option value="1">Ending Three</option></select></label>
+</div>
+<div class="rack" style="--rows:4">
+<section class="ending" data-source="Terra" aria-label="Terra Ending Two"><h2>Terra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara rereads her mother’s note on her phone. It is no more an apology than Mara’s letter was a request for one. She tells Nina she is still angry about the delivery; Nina says she understands.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Elliot offers to repay Mara for the suitcase. Mara says Nina can borrow it, provided Elliot collects it himself afterward. He asks whether that is a condition or an invitation.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Mara says he can decide when he returns it. Nina accepts the case and leaves them to negotiate collection times.</p></div>
+</section>
+<section class="ending" data-source="Terra" aria-label="Terra Ending Three"><h2>Terra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara sits with the case and remembers her mother’s note. It had not settled anything, but it had been an answer. Nina waits while Elliot tries not to look hopeful.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Mara agrees to lend them the case if Elliot returns it himself. Nina, who has seen him forget his own birthday, asks whether Mara is sure.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Elliot promises to bring it back and offers to buy Mara a coffee when he does. She accepts, provided he doesn’t mistake her nod for a higher bid.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Two"><h2>Astra · Ending Two</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>While Nina goes to fetch the car, Mara tells Elliot she’s spent six years telling people her mother never listened. Elliot asks if she’s told very many people.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Mara says she’ll lend Nina the case provided Elliot brings it back himself. He asks whether he ought to allow time for tea.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Mara says he ought to allow time for lunch. She catches up with Nina to tell her she’s still cross about the letter and grateful it got there.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Three"><h2>Astra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara asks Nina whether her mother said anything. Nina says she asked for the usual six rolls. Mara is relieved to have reached the limit of what Nina can tell her.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Mara offers to lend them the case. Nina thanks her, puts Elliot in charge of returning it and leaves before he can suggest a deposit.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>Elliot asks if he can take Mara to dinner when he brings it back. Mara asks how soon his sister is getting married.</p></div>
+</section>
+</div>
+<details class="compare"><summary>Compare the choices</summary><p>In all four, lending the case brings Elliot and Mara back together. Look at who arranges the return. The small change from Mara imposing a condition to Nina assigning her brother an errand gives a different character the initiative.</p></details>
+<div class="tail"><a href="#pair3">↑ Top</a><a href="#pair4">Before Dusk →</a></div></article>
+<article class="story" id="pair4" aria-labelledby="title3">
+<div class="intro"><p class="eyebrow">Story 04 &nbsp; / &nbsp; Gothic horror</p><h1 id="title3">Before Dusk</h1><p class="prompt">Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<details class="start"><summary>Cast and Scenes 1–3</summary><div class="early"><h2 class="pre">Characters</h2>
+<p><b>Elias Vane</b> · Keep the lighthouse burning and escape punishment for the wreck he caused.</p>
+<p><b>Mara Bell</b> · Discover her sister’s fate and preserve proof of what happened to her.</p>
+<p><b>Agnes Rook</b> · Protect her island home, but finally make amends for her silence about the wreck.</p>
+<h2 class="pre">Scene 1 &nbsp;·&nbsp; Elias Vane</h2>
+<p>On a bleak island in 1906, Elias wakes to another charcoal picture beneath the lighthouse door: the fish and potatoes he ate the night before. For a month, one has appeared every morning without footprints outside. Once he kept a picture until evening; the lamp dimmed and seawater rose through the floor until he burned it. He burns this one too.</p>
+<p><b>Turn</b> · At noon, Mara arrives from the mainland with a photograph of her sister, who vanished in a shipwreck. Elias tells her about the pictures, but she is furious that he has destroyed them.</p>
+<p><b>Outcome</b> · Elias lets her stay until the next boat, then hides the photograph, fearing what she might uncover.</p>
+<h2 class="pre">Scene 2 &nbsp;·&nbsp; Mara Bell</h2>
+<p>While Elias tends the lamp, Mara searches his rooms and finds a locked drawer. Agnes, the elderly housekeeper, catches her trying to open it.</p>
+<p><b>Turn</b> · Agnes produces the key and admits she has waited years for someone to ask about the wreck.</p>
+<p><b>Outcome</b> · Inside, the lighthouse log records a clear sky, though the official account blamed fog. Elias returns before Mara can read further.</p>
+<h2 class="pre">Scene 3 &nbsp;·&nbsp; Agnes Rook</h2>
+<p>Agnes prepares rabbit stew as rain darkens the windows. She remembers hearing the cries from the wreck and has never forgiven herself for keeping Elias’s secret.</p>
+<p><b>Turn</b> · Before dusk, a picture slides under the door. It shows three bowls of stew and a fourth place set with Mara’s missing photograph. Mara recognizes her sister’s distinctive way of drawing hands.</p>
+<p><b>Outcome</b> · Agnes retrieves the photograph from Elias’s room and sets it at the table. Mara refuses to burn the picture, though Elias warns that keeping it will endanger the lamp.</p>
+</div></details>
+<div class="context">
+<h2 class="pre">Scene 4 &nbsp;·&nbsp; Elias Vane</h2>
+<p>Mara keeps the picture beside her as the three sit down. The lamp flickers and seawater seeps toward the empty chair. Elias begs her to burn it, but she will not destroy the only message her sister has left.</p>
+</div>
+
+<p class="meta">Only new endings are shown. Numbers match the original readers. Choose either ending under each model.</p>
+<div class="toolbar">
+<label>Terra<select aria-label="Terra ending for Before Dusk"><option value="0">Ending One</option><option value="1">Ending Three</option></select></label><label>Astra<select aria-label="Astra ending for Before Dusk"><option value="0">Ending One</option><option value="1">Ending Three</option></select></label>
+</div>
+<div class="rack" style="--rows:6">
+<section class="ending" data-source="Terra" aria-label="Terra Ending One"><h2>Terra · Ending One</h2>
+<div class="beat"><span class="label">Scene 4 · Turn</span><p>Elias reaches for the picture, but Agnes catches his wrist. She says she saw him turn the lamp away that night, when the ship was close enough for its passengers to see the island. He had feared the cargo aboard would expose his smuggling. Now the water laps at their feet, and the lamp gutters above them.</p></div>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Elias pulls free and runs upstairs to save the light. Agnes opens the log to the night of the wreck and sets it beside the picture. At the fourth place, the photograph curls in the damp, though no water has touched it.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara carries the log and picture to the door. Outside, the sea has covered the path, and the mainland boat will not come until morning. Behind her, Agnes calls Elias down: the lamp has gone out.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Elias comes to the table and takes up the picture. Mara tells him that if he burns it, she will still take the log ashore. Agnes promises to go with her and speak of what she saw. Elias holds the paper over the hearth, then lays it down. He writes his confession beneath the false entry and signs his name.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The water drains slowly beneath the door. By dawn the lamp is burning again. Mara takes the log, the picture and her sister’s photograph aboard the boat; Agnes goes with her, leaving Elias to wait on the island for the authorities.</p></div>
+</section>
+<section class="ending" data-source="Terra" aria-label="Terra Ending Three"><h2>Terra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 4 · Turn</span><p>As the water reaches the photograph, Elias confesses that he turned the lamp away from the ship to conceal a smuggling boat. Mara’s sister reached the island alive; he locked her in the cellar until the boatmen could take her away. By morning she had drowned there in the rising tide.</p></div>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Elias offers the log in exchange for the picture, but Mara refuses. Agnes takes the log and the photograph upstairs, beyond the water’s reach. With the lamp nearly dark, Elias goes after her, leaving Mara at the table.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara hears Elias struggling with the lamp above. The water gathers around the fourth chair, and the charcoal hands on the picture seem to darken. Agnes returns with the log wrapped in oilcloth. She says she will testify to what Elias has confessed, though it may cost her home.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Elias calls down that he cannot keep the lamp burning much longer. Mara must choose between the picture and the ships approaching the island. She carries her sister’s message to the hearth and burns it, keeping the photograph and the log.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The water drains away and the lamp steadies. At dawn Mara and Agnes take the evidence to the mainland, leaving Elias to face the inquiry. The next morning, beneath the lighthouse door, he finds a drawing of an empty bowl.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending One"><h2>Astra · Ending One</h2>
+<div class="beat"><span class="label">Scene 4 · Turn</span><p>Across the table Elias sees a wet hand turn the pages of the log. It stops at the entry for the wreck. Outside, a steamer whistles for bearings.</p></div>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>Elias takes up his pen. Beneath the weather entry he writes that he let the lamp go out and that a girl from the wreck reached the lighthouse steps. He had barred the door against her for fear she would tell. He signs his name. The lamp goes out.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>Mara asks Agnes how long her sister stood outside. Until the tide took her, Agnes says. She writes what she heard beneath Elias’s confession and signs it. Overhead Elias struggles to light the lamp again.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>The steamer whistles a second time, close enough to rattle the spoons. Mara holds the charcoal picture to the kitchen flame. She watches her sister’s lovely crooked fingers curl into ash.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The beam sweeps across the kitchen wall. At first light Mara takes the log and photograph aboard the mainland boat. Agnes comes with her to give evidence. As they pull away, Mara sees a square of white beneath the lighthouse door. She lets Elias go down alone to fetch it.</p></div>
+</section>
+<section class="ending" data-source="Astra" aria-label="Astra Ending Three"><h2>Astra · Ending Three</h2>
+<div class="beat"><span class="label">Scene 4 · Turn</span><p>From the empty chair comes the sound of a woman calling up to him, just as she called from the rocks the night he let the lamp go out. This time Elias answers. He tells Mara he heard her sister give her name and beg him to fetch a rope.</p></div>
+<div class="beat"><span class="label">Scene 4 · Outcome</span><p>He admits he stayed in the lantern room until the tide covered the rocks. The calling stops. Overhead the lamp goes out.</p></div>
+<div class="beat"><span class="label">Scene 5</span><span class="by">Mara Bell</span><p>By candlelight Mara watches Agnes enter Elias’s account in the log. Beneath it Agnes writes that she too heard the cries and that Elias had gone drinking at her house that evening, leaving the lamp untended. She signs her name and hands Elias the pen.</p></div>
+<div class="beat"><span class="label">Scene 5 · Turn</span><p>Elias signs. Still the water rises. Through the rain Mara hears a steamer’s whistle. She holds the drawing to the candle, watching her sister’s long, crooked fingers curl into ash.</p></div>
+<div class="beat"><span class="label">Scene 5 · Outcome</span><p>The light sweeps across the windows. At dawn Mara takes the log aboard the mainland boat, leaving Agnes to tend the lamp until a relief keeper comes. Elias goes with her. In the shelter of the harbour Mara opens the log to dry its pages. Beneath the two signatures a third hand has signed her sister’s name.</p></div>
+</section>
+</div>
+<details class="compare"><summary>Compare the choices</summary><p>Both Astra endings and Terra Three have Mara burn the picture after the confession. In Terra One the signature itself stops the rising water. What is the last thing Mara loses, and what power does the drawing still have when the story ends?</p></details>
+<div class="tail"><a href="#pair4">↑ Top</a><a href="#pair1">At the Gate →</a></div></article>
+</main>
+<script>
+for(const story of document.querySelectorAll('.story')){
+  for(const [i,picker] of [...story.querySelectorAll('select')].entries()){
+    const cols=[...story.querySelectorAll('.ending')].filter((c,k)=>Math.floor(k/2)===i)
+    const show=()=>cols.forEach((col,k)=>col.hidden=k!==picker.selectedIndex)
+    picker.addEventListener('change',show)
+    show()
+  }
+}
+</script></body></html>

@@ -1,0 +1,171 @@
+{
+  "experiment_a_sha256": "d809cce4e1cf09be25934cb142aa5a7fc2938a304f4c6f5b6ff8c2580d1551dc",
+  "experiment_b_sha256": "29f78330f97d9dd783d6ef75f953e2d4ea91cf5aaab6b67be0d602cd2ff55ac9",
+  "method": "Longest contiguous common word sequence per pair in the new ending fields. Lowercase with punctuation removed, retaining apostrophes within words. An example is the earliest longest match in the first text. Excludes shared context and all four original endings.",
+  "stories": [
+    {
+      "slug": "gate",
+      "same_original_at_positions": {
+        "astra": 1,
+        "terra": 3
+      },
+      "new_ending_comparisons": [
+        {
+          "astra_position": 2,
+          "terra_position": 1,
+          "words": 8,
+          "example": "at the bank mara signs the draft and"
+        },
+        {
+          "astra_position": 2,
+          "terra_position": 2,
+          "words": 5,
+          "example": "reach the sheriff's office first"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 1,
+          "words": 8,
+          "example": "at the bank mara signs the draft and"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 2,
+          "words": 4,
+          "example": "reach the sheriff's office"
+        }
+      ],
+      "within_astra": {
+        "words": 18,
+        "example": "at the bank mara signs the draft and leaves her deed for safekeeping ruth takes the thousand dollars"
+      },
+      "within_terra": {
+        "words": 11,
+        "example": "until he can investigate mara could go to the bank alone"
+      }
+    },
+    {
+      "slug": "mayor",
+      "same_original_at_positions": {
+        "astra": 3,
+        "terra": 1
+      },
+      "new_ending_comparisons": [
+        {
+          "astra_position": 1,
+          "terra_position": 2,
+          "words": 3,
+          "example": "opens the door"
+        },
+        {
+          "astra_position": 1,
+          "terra_position": 3,
+          "words": 3,
+          "example": "the biscuit tin"
+        },
+        {
+          "astra_position": 2,
+          "terra_position": 2,
+          "words": 6,
+          "example": "the biscuit tin under her arm"
+        },
+        {
+          "astra_position": 2,
+          "terra_position": 3,
+          "words": 3,
+          "example": "the biscuit tin"
+        }
+      ],
+      "within_astra": {
+        "words": 5,
+        "example": "puts on the carrot crown"
+      },
+      "within_terra": {
+        "words": 4,
+        "example": "tucks the biscuit tin"
+      }
+    },
+    {
+      "slug": "luggage",
+      "same_original_at_positions": {
+        "astra": 1,
+        "terra": 1
+      },
+      "new_ending_comparisons": [
+        {
+          "astra_position": 2,
+          "terra_position": 2,
+          "words": 3,
+          "example": "he asks whether"
+        },
+        {
+          "astra_position": 2,
+          "terra_position": 3,
+          "words": 2,
+          "example": "the case"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 2,
+          "words": 3,
+          "example": "nina says she"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 3,
+          "words": 5,
+          "example": "to lend them the case"
+        }
+      ],
+      "within_astra": {
+        "words": 3,
+        "example": "elliot asks if"
+      },
+      "within_terra": {
+        "words": 3,
+        "example": "the case and"
+      }
+    },
+    {
+      "slug": "portrait",
+      "same_original_at_positions": {
+        "astra": 2,
+        "terra": 2
+      },
+      "new_ending_comparisons": [
+        {
+          "astra_position": 1,
+          "terra_position": 1,
+          "words": 4,
+          "example": "signs his name the"
+        },
+        {
+          "astra_position": 1,
+          "terra_position": 3,
+          "words": 4,
+          "example": "takes the log and"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 1,
+          "words": 4,
+          "example": "mara takes the log"
+        },
+        {
+          "astra_position": 3,
+          "terra_position": 3,
+          "words": 3,
+          "example": "at dawn mara"
+        }
+      ],
+      "within_astra": {
+        "words": 6,
+        "example": "he let the lamp go out"
+      },
+      "within_terra": {
+        "words": 4,
+        "example": "for the picture but"
+      }
+    }
+  ]
+}
