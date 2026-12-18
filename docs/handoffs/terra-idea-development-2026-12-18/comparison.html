@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Results · Experiment E · Terra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:1fr 1fr}
+.intro{margin-bottom:1.45rem}
+.seed{max-width:61rem;margin:0 auto 1.6rem;border-block:1px solid #d8d8c9;padding:.25rem 0}
+.seed>div{display:grid;grid-template-columns:minmax(7rem,1fr) 5fr;gap:.65rem;align-items:baseline;padding:.65rem .35rem}
+.seed>div+div{border-top:1px solid #e7e5d9}
+.seed p{font-size:1.05rem}
+.seed .tag{letter-spacing:.075em}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads{position:sticky;top:0;z-index:2;color:var(--paper);background:var(--forest);border-radius:.28rem;box-shadow:0 3px 9px #20372b10;font:600 .9rem/1.25 var(--ui);letter-spacing:.03em;text-align:center}
+.heads>div{padding:.82rem}
+.heads>div+div{border-left:1px solid #739889}
+.copy{padding:.5rem 1.55rem .25rem 1.2rem;overflow-wrap:anywhere}
+.copy+.copy{border-left:1px solid var(--line);padding-left:1.65rem}
+.copy b{font-weight:600;color:var(--pine)}
+.copy h3{display:none}
+.copy p+p{margin-top:.6rem}
+.group{padding:1.35rem 0;scroll-margin-top:3rem}
+.group h2{margin:0 0 .34rem .1rem}
+.group h2:after{display:none}
+.group h2:before{content:'';height:1px;background:var(--line);flex:0 0 1rem}
+.group:nth-of-type(odd){background:#f6f5ec70}
+.view{font:600 .84rem/1.38 var(--ui);color:var(--soft);margin-bottom:.62rem}
+.mode{font:600 .88rem/1.35 var(--ui);color:var(--pine);display:flex;align-items:center;gap:.36rem;cursor:pointer}
+.mode input{accent-color:var(--pine);width:1rem;height:1rem}
+article:has(.mode input:checked) :is(.cast,.view,.summary){display:none}
+article:has(.mode input:checked) .turn{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 .65rem;flex-wrap:wrap;gap:.5rem}
+.toolbar .jump{font-size:.81rem;display:flex}
+.rank{display:flex;gap:.42rem;flex-wrap:wrap;margin:.65rem 0;align-items:center}
+.rank b{color:var(--forest);min-width:7rem;font-size:.88rem}
+.rank .none{padding:.42rem .6rem}
+.entry textarea{margin-top:.35rem}
+.entryhead{margin-bottom:.4rem}
+.dialogtop,.dialogfoot{z-index:1}
+.entryhead .result{font-size:.77rem}
+.jump a{min-width:1.85rem}
+@media(max-width:820px){.copy,.copy+.copy{padding:.3rem .8rem}.toolbar .jump{display:none}.group{padding:.96rem 0}.seed p{font-size:1rem}}
+@media(max-width:650px){.seed>div{display:block}.seed .tag{display:block;margin:.2rem 0}.heads{display:none}.twins{grid-template-columns:minmax(0,1fr);gap:.5rem}.copy,.copy+.copy{background:#fffef8;padding:.8rem .83rem .95rem;border:1px solid var(--line);border-radius:.3rem}.copy h3{display:block;margin-bottom:.45rem}.group h2{margin:0 0 .45rem}.toolbar{margin-bottom:.25rem}.rank b{min-width:100%}.rank .none{font-size:.77rem;padding:.34rem .4rem}.rank{gap:.3rem}.entryhead{flex-direction:column;align-items:flex-start;gap:.25rem}.entry textarea{min-height:4.5rem}.dialogfoot .line{gap:.35rem}.intro{margin:1.5rem auto 1rem}.seed{margin-bottom:1.1rem}nav a{font-size:.81rem}.brand{font-size:.66rem}h1{font-size:2.25rem}}
+@media print{.toolbar,.mode,.guide,.heads{display:none}.group,.intro,.seed{padding:.4rem 0;margin:0 auto}.seed p{font-size:9pt}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.copy,.copy+.copy{padding:.26rem .65rem}.copy p+p{margin-top:.25rem}.copy h3{display:block;margin-bottom:.22rem}.cast,.view,.summary{display:block!important}.view{font-size:8pt}}
+
+.resultbox,.working{max-width:61rem;margin:.8rem auto 1.4rem}
+.resultbox{padding:.9rem 1.2rem;background:#e8efe7;color:var(--forest);border-left:3px solid var(--pine)}
+.verdict{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;flex-wrap:wrap;font:600 .9rem/1.55 var(--ui)}
+.verdict+div{font-size:1.03rem;margin-top:.5rem}
+.working .tag{margin-bottom:.45rem}
+.working p{font-size:.96rem;line-height:1.5;color:#445047}
+details{border:1px solid var(--line);border-radius:.35rem;margin-top:.42rem;background:#fffefa}
+summary{padding:.66rem .86rem;font:600 .91rem/1.4 var(--ui);color:var(--forest)}
+details[open] summary{border-bottom:1px solid var(--line)}
+.raw{padding:.55rem .85rem}
+.raw p{margin:.3rem auto .7rem;white-space:pre-line;font-size:1.04rem;color:var(--ink)}
+.raw b{font:600 .81rem/1.5 var(--ui);color:var(--pine);margin-right:.45rem}
+.raw h4{font:600 .98rem var(--ui);margin:.45rem 0 0}
+.worknote{margin-top:.45rem;font-family:var(--ui);font-size:.84rem!important}
+header a.btn{display:inline-block}
+.tail a:hover{text-decoration:underline}
+article+article{border-top:1px solid var(--line)}
+@media(max-width:650px){.verdict{display:grid;gap:.15rem}.resultbox{padding:.75rem}.brand{font-size:.63rem}}
+@media print{.working,.toolbar{display:none}.resultbox{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment E</span></div>
+<a class="btn" href="reader.html" target="_blank" rel="noopener">Blind reader ↗</a>
+</header>
+
+<nav aria-label="Stories">
+<a href="#dusk"><span>01</span>Before Dusk</a>
+<a href="#mayor"><span>02</span>The Vanishing Mayor</a>
+</nav>
+<article id="dusk" aria-labelledby="title0">
+<div class="intro"><p class="tag">Story 01 &nbsp; / &nbsp; Gothic horror · 1906</p><h1 id="title0">Before Dusk</h1>
+<p class="prompt">Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<div class="seed"><div><b class="tag">Shared conflict</b><p>The early photograph shows a lavish supper laid out for the island&#x27;s long-dead inhabitants, with the keeper&#x27;s young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.</p></div>
+<div><b class="tag">Proposed ending</b><p>His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.</p></div></div>
+<section class="resultbox" aria-label="Producer reading"><div class="verdict"><span>Human feel · Plan Two</span><span>Potential · Plan Two</span></div><div>The producer preferred Thomas and Mabel for the danger they face together and the way the plan builds toward it. Both fathers could offer more resistance. Compare the character draft below with the decision at the door in Scene 3.</div></section>
+<section class="working" aria-label="Staged drafts"><h2 class="tag">Inside Plan Two · Staged</h2><p>The character and world drafts each used the encounter. The final planning call received all three. Plan One · Direct was written in one call.</p>
+<details><summary>Encounter</summary><div class="raw">
+<p><b>History</b><span>In 1906, each morning brought the lighthouse keeper a photograph of the previous night’s supper, slipped beneath his door. No boat had visited the island in years.</span></p>
+<p><b>Action</b><span>Before dusk, another photograph arrived. It showed a feast in the drowned village church: the island’s dead sat at table, and among them was his daughter. A bell began tolling beneath the sea. He barred the door and hid the picture in the stove.</span></p>
+<p><b>Response</b><span>“You mustn’t answer it,” he told her.
+
+She listened, her cheek against the cold wall. “But Mother says she’s kept my place.”</span></p>
+<p><b>Open choice</b><span>The bell tolled again. His daughter reached for the bar; he could hold it down, or let her lift it.</span></p>
+</div></details>
+<details><summary>Characters</summary><div class="raw">
+<h4>Thomas Vale</h4>
+<p><b>Motivation</b><span>The lighthouse keeper once let his wife go alone to the shore; by morning, the village had drowned and she had vanished. He has barred the door to keep their daughter from answering the bell. Proof that his wife lives might persuade him to lift the bar himself.</span></p>
+<p><b>Choice under pressure</b><span>As the bell tolls beneath the sea, Thomas puts his hand over his daughter&#x27;s on the bar.</span></p>
+<h4>Mabel Vale</h4>
+<p><b>Motivation</b><span>Mabel remembers her mother&#x27;s voice better than her face. She wants to believe the voice in the wall is hers, though leaving Thomas could mean losing him too.</span></p>
+<p><b>Choice under pressure</b><span>She reaches for the bar, listening for another word.</span></p>
+<h4>Eleanor Vale</h4>
+<p><b>Motivation</b><span>Eleanor vanished when the village drowned. Each morning since, a photograph of the previous night&#x27;s supper has appeared beneath the lighthouse door, though no boat has visited in years. She may be trying to bring Mabel to her—or warn her away.</span></p>
+<p><b>Choice under pressure</b><span>Before dusk, Eleanor sends a photograph of a feast in the drowned church, with Mabel seated among the dead.</span></p>
+<p><b>Relationships</b><span>Thomas hid the photograph in the stove. Now Mabel presses her cheek to the cold wall. “Mother says she&#x27;s kept my place,” she whispers.</span></p>
+</div></details>
+<details><summary>World</summary><div class="raw">
+<p><b>Places</b><span>The lighthouse stands above the drowned village. At low tide, the church spire breaks the water; its bell sounds through stone and bone. The keeper’s wife vanished there years ago.</span></p>
+<p><b>Rules</b><span>Since 1906, each morning has brought a photograph of the previous night’s supper beneath the keeper’s door. No boat visits the island. Today’s photograph arrived before dusk, showing the dead at a feast, with his daughter among them.</span></p>
+<p><b>Cost of choice</b><span>The keeper barred the door and hid the picture in the stove. “You mustn’t answer the bell,” he said.
+
+“Mother says she’s kept my place.”
+
+His daughter reached for the bar. If he held it down, he might keep her safe—and silence the only word they had heard from her mother.</span></p>
+</div></details>
+<p class="worknote">Estimated cost &nbsp; · &nbsp; Direct $0.0043625 &nbsp; · &nbsp; Staged $0.0095650</p></section>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#dusk-1">1</a><a href="#dusk-2">2</a><a href="#dusk-3">3</a><a href="#dusk-4">4</a><a href="#dusk-5">5</a></div></div>
+<div class="heads"><div>Plan One · Direct</div><div>Plan Two · Staged</div></div>
+<section id="dusk-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p><b>Elias Vale</b> Keep his daughter safe, even if it means abandoning the lighthouse.</p>
+<p><b>Nora Vale</b> Learn what became of the mother she scarcely remembers.</p>
+<p><b>Mara Vale</b> Lead her daughter to the drowned village before its inhabitants forget her.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p><b>Thomas Vale</b> The lighthouse keeper wants to protect his daughter without abandoning his vanished wife a second time.</p>
+<p><b>Mabel Vale</b> Mabel wants to find the mother whose voice she remembers better than her face.</p>
+<p><b>Eleanor Vale</b> Eleanor wants to warn her family that the drowned village is coming back for them.</p>
+</div>
+</div></section>
+<section id="dusk-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Elias Vale</p>
+<p class="summary">On a bleak island in 1906, Elias tends the lighthouse and raises Nora alone. Every morning, a photograph of the previous night’s supper appears beneath the locked door. He has burned each one without discovering who leaves it.</p>
+<p class="turn"><b>Turn</b> Before dusk, another photograph slips across the floor.</p>
+<p class="outcome"><b>Outcome</b> It shows a lavish supper set in the drowned village church, with Nora seated among the islanders who died there decades ago.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Thomas Vale</p>
+<p class="summary">On an island in 1906, Thomas tends the lighthouse above a village drowned years ago. Every morning he finds a photograph of the previous night’s supper beneath his door, though no boat visits the island.</p>
+<p class="turn"><b>Turn</b> Before dusk, a fresh photograph slides across the floor: the dead sit at a lavish feast in the submerged church, with Mabel among them.</p>
+<p class="outcome"><b>Outcome</b> A bell tolls beneath the sea. Thomas bars the door and hides the photograph in the stove.</p>
+</div>
+</div></section>
+<section id="dusk-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Nora Vale</p>
+<p class="summary">Nora recognizes her mother’s silver comb beside an empty plate. Mara vanished seven years earlier, and Elias insists the sea took her. Nora has always suspected he knows more.</p>
+<p class="turn"><b>Turn</b> A church bell begins to toll beneath the waves, and Nora hears her mother calling her by a childhood name.</p>
+<p class="outcome"><b>Outcome</b> Elias bolts the door and covers Nora’s ears, but she sees him glance toward the cellar key.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Mabel Vale</p>
+<p class="summary">Mabel presses her cheek to the cold wall and hears her mother’s voice beneath the bell. Thomas tells her she must not answer it.</p>
+<p class="turn"><b>Turn</b> “Mother says she’s kept my place,” Mabel whispers, and reaches for the bar.</p>
+<p class="outcome"><b>Outcome</b> Thomas puts his hand over hers. He cannot tell whether the voice is an invitation or a warning.</p>
+</div>
+</div></section>
+<section id="dusk-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Elias Vale</p>
+<p class="summary">Elias confesses that Mara went searching for the village after finding its church bell washed ashore. The next morning the bell was gone, and so was she. He has kept her belongings in the cellar ever since.</p>
+<p class="turn"><b>Turn</b> Among Mara’s things, Nora finds a photograph of herself as an infant, taken at the same church table. Mara stands behind her, smiling.</p>
+<p class="outcome"><b>Outcome</b> Elias realizes Mara knew the village before she vanished; Nora demands to know why he hid the picture.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Thomas Vale</p>
+<p class="summary">Thomas retrieves the photograph before the stove has consumed it. At the edge of the feast stands Eleanor, pale and blurred, with one hand raised.</p>
+<p class="turn"><b>Turn</b> In her fingers is the little silver locket she wore the night she vanished. Its open lid reflects the lighthouse door—and a dark crowd waiting outside.</p>
+<p class="outcome"><b>Outcome</b> The bell falls silent. Thomas lifts the bar, and Mabel steps into the gathering dusk.</p>
+</div>
+</div></section>
+<section id="dusk-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Nora Vale</p>
+<p class="summary">Elias admits he feared the photograph would draw Nora to the sea. As the bell tolls again, she takes the silver comb and slips out through the cellar’s coal hatch.</p>
+<p class="turn"><b>Turn</b> At the shore, the water parts around a descending road, and Mara appears at its far end, holding out her hand.</p>
+<p class="outcome"><b>Outcome</b> Nora follows her willingly. Elias reaches the water too late and waits through the night with the lighthouse lamp burning.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Eleanor Vale</p>
+<p class="summary">In the drowned church, Eleanor waits beside Mabel’s empty place while the dead listen for footsteps. She has sent the supper photographs for years, trying to show Thomas that someone watches his family.</p>
+<p class="turn"><b>Turn</b> Mabel arrives alone. Eleanor gives her the locket and presses a photograph into her hand: Eleanor on the shore, taken the night the village drowned, with the church door standing open behind her.</p>
+<p class="outcome"><b>Outcome</b> Eleanor tells Mabel to return before sunrise and keep the lighthouse lamp burning. The dead have begun to rise from their chairs.</p>
+</div>
+</div></section>
+<section id="dusk-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Elias Vale</p>
+<p class="summary">At sunrise Nora returns alone, damp to the knees and carrying a photograph of Mara seated at the supper table. Nora says her mother cannot cross the water yet.</p>
+<p class="turn"><b>Turn</b> The tide recedes farther than Elias has ever seen, exposing the road all the way to the drowned village.</p>
+<p class="outcome"><b>Outcome</b> Behind its dark windows, lamps kindle one by one. Nora places Mara’s comb in Elias’s hand and asks him to come with her.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Mabel Vale</p>
+<p class="summary">At sunrise Mabel returns to the lighthouse, soaked and shivering. Thomas embraces her as she gives him the photograph and locket.</p>
+<p class="turn"><b>Turn</b> Behind her, the tide withdraws farther than either has ever seen, uncovering a road descending to the drowned village.</p>
+<p class="outcome"><b>Outcome</b> Figures gather along the road. Thomas and Mabel climb to the lamp together, while far below, the church bell begins to toll again.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#top" class="toplink">All stories ↑</a><a href="#mayor">The Vanishing Mayor →</a></div></article>
+<article id="mayor" aria-labelledby="title1">
+<div class="intro"><p class="tag">Story 02 &nbsp; / &nbsp; Farce</p><h1 id="title1">The Vanishing Mayor</h1>
+<p class="prompt">Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<div class="seed"><div><b class="tag">Shared conflict</b><p>The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.</p></div>
+<div><b class="tag">Proposed ending</b><p>The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.</p></div></div>
+<section class="resultbox" aria-label="Producer reading"><div class="verdict"><span>Human feel · Tie</span><span>Potential · Tie</span></div><div>The producer found both plans funny and close to ready for production. Both end by rewarding the rivals. Compare the roles the ferret plays in the character draft and in Scene 5.</div></section>
+<section class="working" aria-label="Staged drafts"><h2 class="tag">Inside Plan Two · Staged</h2><p>The character and world drafts each used the encounter. The final planning call received all three. Plan One · Direct was written in one call.</p>
+<details><summary>Encounter</summary><div class="raw">
+<p><b>History</b><span>At the Little Puddle magic show, rival magicians Merv and The Great Kevin both claimed to have vanished the mayor. Neither knew where she was.</span></p>
+<p><b>Action</b><span>Merv flourished his cape and shouted, “I shall restore her!” The cape swallowed the town clerk instead. Kevin countered by sawing a cabinet in half; both halves vanished, along with the fire chief and a tray of sausage rolls.</span></p>
+<p><b>Response</b><span>From Merv’s top hat came the mayor’s voice: “Motion to approve the new roundabout?” Several muffled voices said aye. Merv and Kevin stared at the hat. The hat burped.</span></p>
+<p><b>Open choice</b><span>Should they lift it, or let the council finish voting?</span></p>
+</div></details>
+<details><summary>Characters</summary><div class="raw">
+<h4>Merv</h4>
+<p><b>Motivation</b><span>Merv wants to beat Kevin and win the mayor’s contract for Little Puddle’s centenary show. After losing last year’s booking to Kevin’s juggling ferret, he has remortgaged his rabbit hutch for a spectacular cape.</span></p>
+<p><b>Choice under pressure</b><span>His cape has swallowed the town clerk. Now the mayor’s voice is coming from his burping top hat, and lifting it might expose his trick—or rescue the clerk.</span></p>
+<h4>The Great Kevin</h4>
+<p><b>Motivation</b><span>Kevin wants to remain the town’s favourite magician, though his vanishing cabinet has just taken the fire chief and a tray of sausage rolls. The chief is also his mother, who lent him the cabinet.</span></p>
+<p><b>Choice under pressure</b><span>He could snatch up Merv’s hat and claim the rescue, but his mother’s muffled “aye” suggests she may be busy.</span></p>
+<h4>Mayor Prunella Phipps</h4>
+<p><b>Motivation</b><span>Prunella wants the council to approve a roundabout before the centenary. Years of meetings in the draughty town hall have made her appreciate the hat’s cosy efficiency.</span></p>
+<p><b>Choice under pressure</b><span>She calls for the final vote as two hands reach for the brim.</span></p>
+<p><b>Relationships</b><span>Merv and Kevin glare at each other; inside the hat, the clerk clears his throat. The hat burps again.</span></p>
+</div></details>
+<details><summary>World</summary><div class="raw">
+<p><b>Places</b><span>The Little Puddle community hall has a stage, twelve folding chairs, and a strict ban on indoor livestock. Inside Merv’s top hat is a surprisingly spacious council chamber, currently fragrant with sausage rolls.</span></p>
+<p><b>Rules</b><span>Anything vanished during a magic show lands in the hat. Lifting it returns everyone at once, but also releases whatever the hat has eaten. By town ordinance, council votes count only if the meeting is uninterrupted.</span></p>
+<p><b>Cost of choice</b><span>Lift the hat, and the mayor returns—but the roundabout vote fails, and something large may emerge. Leave it on the table, and council can finish, though Kevin is already reaching for another cabinet.</span></p>
+</div></details>
+<p class="worknote">Estimated cost &nbsp; · &nbsp; Direct $0.0043 &nbsp; · &nbsp; Staged $0.00985375</p></section>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#mayor-1">1</a><a href="#mayor-2">2</a><a href="#mayor-3">3</a><a href="#mayor-4">4</a><a href="#mayor-5">5</a></div></div>
+<div class="heads"><div>Plan One · Direct</div><div>Plan Two · Staged</div></div>
+<section id="mayor-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p><b>The Great Bellini</b> Win the town’s admiration and prove he is more magnificent than his rival.</p>
+<p><b>Madame Marmalade</b> Secure the annual fair contract by exposing Bellini as a fraud.</p>
+<p><b>Mayor Prudence Pottle</b> Pass the long-delayed plan for a public duck pond.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p><b>Merv</b> Merv wants the centenary show contract badly enough to justify remortgaging his rabbit hutch for a spectacular cape.</p>
+<p><b>The Great Kevin</b> Kevin wants to remain Little Puddle’s favourite magician and return his mother’s borrowed cabinet in respectable condition.</p>
+<p><b>Mayor Prunella Phipps</b> Prunella wants the council to approve a roundabout before the centenary, preferably somewhere warmer than the town hall.</p>
+</div>
+</div></section>
+<section id="mayor-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · The Great Bellini</p>
+<p class="summary">At the town-hall magic show, Bellini invites Mayor Pottle into a curtained cabinet. Madame Marmalade flourishes her wand from the next stage, determined to steal his applause. When the curtain opens, the cabinet is empty.</p>
+<p class="turn"><b>Turn</b> Both magicians claim credit, then quietly discover that neither has the slightest idea where the mayor went.</p>
+<p class="outcome"><b>Outcome</b> The audience demands an encore; the mayor’s assistant demands the mayor.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Merv</p>
+<p class="summary">At the community hall, Merv and Kevin simultaneously announce that they have made the mayor disappear. Neither has the faintest idea where she is, but both bow to the twelve folding chairs.</p>
+<p class="turn"><b>Turn</b> A spectator asks which magician will bring her back.</p>
+<p class="outcome"><b>Outcome</b> Merv declares that his magnificent cape will restore her, while Kevin rolls out his mother’s cabinet.</p>
+</div>
+</div></section>
+<section id="mayor-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Madame Marmalade</p>
+<p class="summary">Marmalade promises to restore the mayor before Bellini can finish bowing. She borrows the assistant, a tablecloth and a large bowl of custard for what she calls a reverse disappearance.</p>
+<p class="turn"><b>Turn</b> The tablecloth drops, revealing the custard untouched and the assistant gone. From somewhere nearby comes a muffled request for a spoon.</p>
+<p class="outcome"><b>Outcome</b> Marmalade insists the assistant is scouting ahead. Bellini offers to rescue them both.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · The Great Kevin</p>
+<p class="summary">Merv flourishes his cape, which swallows the town clerk. Kevin produces two cabinets where there was one; both promptly vanish, taking the fire chief and a tray of sausage rolls with them.</p>
+<p class="turn"><b>Turn</b> The fire chief’s voice calls, “Kevin, that cabinet was borrowed!” from somewhere beneath Merv’s top hat.</p>
+<p class="outcome"><b>Outcome</b> The rivals discover that everything vanished during the show has landed inside the hat. Kevin reaches for its brim.</p>
+</div>
+</div></section>
+<section id="mayor-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · The Great Bellini</p>
+<p class="summary">Bellini recruits two councillors to hold his enormous top hat while he chants a spell he invents on the spot. The hat wriggles, and a voice inside calls for order.</p>
+<p class="turn"><b>Turn</b> The councillors peer into the hat and tumble out of sight. Bellini hears one of them ask whether the minutes have been approved.</p>
+<p class="outcome"><b>Outcome</b> He clamps the hat shut, convinced Marmalade has hidden a rival act inside it.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Mayor Prunella Phipps</p>
+<p class="summary">Inside the surprisingly spacious hat, Prunella has found a cosy council chamber, a clerk, a fire chief and refreshments. She calls a meeting, and the councillors begin approving long-delayed business.</p>
+<p class="turn"><b>Turn</b> As she proposes the roundabout, two enormous hands appear at the brim. She reminds the magicians that an interrupted meeting makes every vote invalid.</p>
+<p class="outcome"><b>Outcome</b> The hands retreat. The hat burps, and the clerk records it as an abstention.</p>
+</div>
+</div></section>
+<section id="mayor-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Mayor Prudence Pottle</p>
+<p class="summary">Inside the hat is a surprisingly comfortable chamber, furnished with folding chairs and a biscuit tin. The mayor has found the assistant, the councillors and, to her delight, a quorum.</p>
+<p class="turn"><b>Turn</b> The councillors, unable to wander off or demand a tea break, unanimously approve the duck pond.</p>
+<p class="outcome"><b>Outcome</b> Pottle sends the assistant to fetch the hat’s owner so she can announce the decision.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · Merv</p>
+<p class="summary">Merv guards the hat while Kevin fetches another cabinet, hoping to produce the mayor without interrupting her. Merv stops him just as the cabinet begins to wobble.</p>
+<p class="turn"><b>Turn</b> From inside comes Prunella’s call for the final vote, followed by a chorus of ayes.</p>
+<p class="outcome"><b>Outcome</b> The roundabout passes. Prunella announces that the meeting is adjourned and asks to be let out before Kevin tries anything else.</p>
+</div>
+</div></section>
+<section id="mayor-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One · Direct"><h3 class="tag">Plan One · Direct</h3>
+<p class="view">Viewpoint · Madame Marmalade</p>
+<p class="summary">Marmalade and Bellini tug at opposite sides of the hat, each claiming the right to reveal its contents. The assistant pops out and hands them the signed minutes.</p>
+<p class="turn"><b>Turn</b> The mayor emerges, followed by the councillors, who are still debating biscuit allocations.</p>
+<p class="outcome"><b>Outcome</b> The audience applauds the most productive trick in town history. The magicians agree to share credit until the mayor asks them to make the paperwork disappear.</p>
+</div>
+<div class="copy" aria-label="Plan Two · Staged"><h3 class="tag">Plan Two · Staged</h3>
+<p class="view">Viewpoint · The Great Kevin</p>
+<p class="summary">Together, the rivals lift the hat. The mayor, clerk, fire chief, cabinets and sausage rolls tumble out, followed by a large, indignant juggling ferret.</p>
+<p class="turn"><b>Turn</b> The hall steward points to the strict ban on indoor livestock. The ferret bows and presents Prunella with the approved minutes.</p>
+<p class="outcome"><b>Outcome</b> Prunella awards Merv and Kevin a joint centenary booking: one to perform, the other to keep the hat on the table. The ferret is hired as minute-taker.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#top" class="toplink">All stories ↑</a><a href="#dusk">Before Dusk →</a></div></article>
+</main>
+</body>
+</html>

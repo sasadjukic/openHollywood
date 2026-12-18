@@ -1,0 +1,723 @@
+{
+  "study": "Experiment E - direct and staged development of saved ideas v1",
+  "references": {
+    "docs/handoffs/terra-conflict-menus-2026-12-18/records.json": "8c7eb8999637169efd4252f2ae9061e9d1bf14c0cd809d790fb70ea2a0dad355",
+    "docs/handoffs/terra-conflict-menus-2026-12-18/protocol.json": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+    "docs/handoffs/terra-fresh-motives-2026-12-16/protocol.json": "7f902b0e6691036467eeb4ba3d92dde7911d3f7af28e5b611025d468667d6bfe"
+  },
+  "rules": [
+    "Use the prompt, conflict and ending verbatim from the verified Experiment D record. No other ideas, titles, opinions, selections, development criteria, solutions or history are sent.",
+    "One direct plan and one staged plan per story. Save the encounter, then develop character and world independently from it. Give all three artifacts to integration. No shared session or cross-arm reference.",
+    "Use compact research roles. Final plans share one schema, length target, token limits and model settings. Equal USD ceilings per story and path. Preliminary work consumes part of the staged allowance.",
+    "Assign each pair with a private random draw before generation. Keep identities, intermediate work and audit sealed until both reviews. Present both seeds and both final plans unchanged.",
+    "Read for human feel and development potential separately. Allow ties, neither and undecided. Locate the earliest change to a decision and its consequences. Consider whether a replacement earns its effect, even when the original image changes.",
+    "No retries or transfers. Missing receipts consume their full reservations. No production approval or prose."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "2ed66965a41be216813195405d42b5861184f1e4e5f0afc78729eac794d64974",
+  "reader_key_sha256": "3c2af23a156f342d86f251214546656ddb26d92c857340884eedd16f0faf9a3c",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 10,
+    "technical_retries": 0,
+    "provider_usd": "0.20",
+    "per_path_per_story_usd": "0.05",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "title": "Before Dusk",
+      "code": "4C",
+      "sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "conflict": "The early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.",
+      "ending": "His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village."
+    },
+    {
+      "title": "The Vanishing Mayor",
+      "code": "2A",
+      "sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "conflict": "The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.",
+      "ending": "The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting."
+    }
+  ],
+  "instructions": {
+    "direct": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons.",
+    "encounter": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop one action and reply. If generic, try another within this call. Return the history, action, reply and unresolved choice. Leave the outcome open. Write about 100 words in total.",
+    "characters": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the three principal characters and their relationships up to the decisive choice in the encounter. Give each a distinct name. Ground what each wants, what could sway them and what they stand to lose in their history together, genre and setting. Leave the outcome open. Write about 150 words in total.",
+    "world": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the places and rules of the story world that change the cost of a choice in the encounter. Keep to what this story needs and leave the outcome open. Write about 100 words in total.",
+    "integration": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons. Use the supplied encounter, cast and world as working material when developing the plan."
+  },
+  "schemas": {
+    "direct": {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    "encounter": {
+      "type": "object",
+      "properties": {
+        "history": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "response": {
+          "type": "string"
+        },
+        "open_choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "history",
+        "action",
+        "response",
+        "open_choice"
+      ],
+      "additionalProperties": false
+    },
+    "characters": {
+      "type": "object",
+      "properties": {
+        "person_1": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "motivation": {
+              "type": "string"
+            },
+            "choice_under_pressure": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "motivation",
+            "choice_under_pressure"
+          ],
+          "additionalProperties": false
+        },
+        "person_2": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "motivation": {
+              "type": "string"
+            },
+            "choice_under_pressure": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "motivation",
+            "choice_under_pressure"
+          ],
+          "additionalProperties": false
+        },
+        "person_3": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "motivation": {
+              "type": "string"
+            },
+            "choice_under_pressure": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "motivation",
+            "choice_under_pressure"
+          ],
+          "additionalProperties": false
+        },
+        "relationships": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "person_1",
+        "person_2",
+        "person_3",
+        "relationships"
+      ],
+      "additionalProperties": false
+    },
+    "world": {
+      "type": "object",
+      "properties": {
+        "places": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "string"
+        },
+        "cost_of_choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "places",
+        "rules",
+        "cost_of_choice"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "direct",
+      "parents": [],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.05"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "encounter",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "characters",
+      "parents": [
+        2
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "world",
+      "parents": [
+        2
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "integration",
+      "parents": [
+        2,
+        3,
+        4
+      ],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.02"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "direct",
+      "parents": [],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.05"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "encounter",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "characters",
+      "parents": [
+        7
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "kind": "world",
+      "parents": [
+        7
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "integration",
+      "parents": [
+        7,
+        8,
+        9
+      ],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.02"
+    }
+  ]
+}

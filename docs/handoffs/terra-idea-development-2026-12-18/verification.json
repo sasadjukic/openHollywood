@@ -1,0 +1,25 @@
+{
+  "study": "Experiment E - direct and staged development of saved ideas v1",
+  "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+  "reading_sha256": {
+    "dusk.md": "593792102560e32d0a2a56b3a5ccee514cb7e7a67307fcff571ea88c4a5b432b",
+    "mayor.md": "2ad08ba82bc4b20aed850238aa06b387a89297242948ac65b71497c74a194f60",
+    "reading.md": "2e22b49fffdcd7a2cad6da72da0d96bdfda5e8c753821b3febc915a77f143f03",
+    "reader.html": "54c87913437d7e7bd5527ab1b3dcb49b83899756b17d2dbcb2d81311b9516268"
+  },
+  "paired_sources": 2,
+  "plans": 4,
+  "scenes": 20,
+  "intermediates": 6,
+  "calls": 10,
+  "retries": 0,
+  "unreceipted": 0,
+  "estimated_usd": "0.02808125",
+  "usage": {
+    "input": 5765,
+    "output": 4175,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "sealed_record_sha256": "7640b95b8453797dbd1ae961067f241afa5a5849c1175cf166dd831190962366"
+}

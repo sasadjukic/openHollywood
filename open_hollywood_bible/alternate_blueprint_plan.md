@@ -50,6 +50,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment D · Terra conflict menus · COMPLETE · 2026-12-18.** The producer kept 34 endings under 17 conflicts. Terra’s one selection per story overlapped on three conflicts and two exact combinations. The earlier Western encounters converged on testimony or conviction before the ending was chosen. Development remains untested for these ideas. [Revealed reader](../docs/handoffs/terra-conflict-menus-2026-12-18/comparison.html) · [Findings and proposed follow-up](../docs/handoffs/terra-conflict-menus-2026-12-18/producer-review.md) · [Method](../docs/handoffs/terra-conflict-menus-2026-12-18/README.md) · [Verification](../docs/handoffs/terra-conflict-menus-2026-12-18/verification.json).
 
+**Experiment E · Developing saved ideas · COMPLETE · 2026-12-18.** The producer preferred staged development for both human feel and potential in *Before Dusk*. Both measures tied for *The Vanishing Mayor*. All four plans were rated substantially above earlier Terra work. The two selected ideas leave autonomous selection untested. [Revealed plans and working drafts](../docs/handoffs/terra-idea-development-2026-12-18/comparison.html) · [Review and proposed follow-up](../docs/handoffs/terra-idea-development-2026-12-18/producer-review.md) · [Verification](../docs/handoffs/terra-idea-development-2026-12-18/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

@@ -62,7 +62,9 @@
 
 **Experiment D · 18 December 2026 · COMPLETE.** The producer kept 34 of 60 endings across 17 of 20 conflicts. Terra chose a shortlisted combination twice and a shortlisted conflict three times in four readings. [Revealed reader](terra-conflict-menus-2026-12-18/comparison.html) · [Review and comparison of the planning stages](terra-conflict-menus-2026-12-18/producer-review.md) · [Blind reader](terra-conflict-menus-2026-12-18/reader.html) · [Method](terra-conflict-menus-2026-12-18/README.md). Eight verified receipts, estimated $0.02327125 of $0.18.
 
-**Next check under step 3.** Proposed only. Follow *Before Dusk* 4C and *The Vanishing Mayor* 2A from the same provisional ideas through direct and staged planning. Identify where a choice first stops changing the outcome. Keep the producer review and prior examples outside generation. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment E · 18 December 2026 · COMPLETE.** The producer rated all four plans above earlier Terra work, preferred the staged *Before Dusk* on both questions and tied *The Vanishing Mayor* on both. Thomas’s history and the reason for Merv’s rivalry with the ferret were clearer in the intermediate drafts. Both farces ended with shared wins. [Revealed reader](terra-idea-development-2026-12-18/comparison.html) · [Review](terra-idea-development-2026-12-18/producer-review.md) · [Blind reader](terra-idea-development-2026-12-18/reader.html). Ten verified calls cost an estimated $0.02808125 of $0.20.
+
+**Next check under step 3.** Proposed only. On fresh prompts, compare direct plans with and without an idea Terra generated and selected autonomously. Keep final planning conditions matched and measure the extra cost. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

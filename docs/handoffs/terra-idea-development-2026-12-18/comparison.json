@@ -1,0 +1,65 @@
+{
+  "record_sha256": "7640b95b8453797dbd1ae961067f241afa5a5849c1175cf166dd831190962366",
+  "observations_sha256": "7ba8749643fae5ce5952a7543e635669988fcd22b4a09d29c02672c225bd4580",
+  "source": "Producer ratings from the blind reader, provided in chat. Near-readiness does not constitute production approval.",
+  "stories": [
+    {
+      "title": "Before Dusk",
+      "source": "4C",
+      "ratings": {
+        "human_feel": "Plan Two",
+        "potential": "Plan Two"
+      },
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Direct",
+          "calls": [
+            1
+          ],
+          "estimated_usd": "0.0043625"
+        },
+        {
+          "label": "Plan Two",
+          "path": "Staged",
+          "calls": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "estimated_usd": "0.0095650"
+        }
+      ]
+    },
+    {
+      "title": "The Vanishing Mayor",
+      "source": "2A",
+      "ratings": {
+        "human_feel": "Tie",
+        "potential": "Tie"
+      },
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Direct",
+          "calls": [
+            6
+          ],
+          "estimated_usd": "0.0043"
+        },
+        {
+          "label": "Plan Two",
+          "path": "Staged",
+          "calls": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "estimated_usd": "0.00985375"
+        }
+      ]
+    }
+  ]
+}

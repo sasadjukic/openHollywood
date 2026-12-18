@@ -1,0 +1,2128 @@
+{
+  "study": "Experiment E - direct and staged development of saved ideas v1",
+  "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+  "reading_sha256": {
+    "dusk.md": "593792102560e32d0a2a56b3a5ccee514cb7e7a67307fcff571ea88c4a5b432b",
+    "mayor.md": "2ad08ba82bc4b20aed850238aa06b387a89297242948ac65b71497c74a194f60",
+    "reading.md": "2e22b49fffdcd7a2cad6da72da0d96bdfda5e8c753821b3febc915a77f143f03",
+    "reader.html": "54c87913437d7e7bd5527ab1b3dcb49b83899756b17d2dbcb2d81311b9516268"
+  },
+  "paired_sources": 2,
+  "plans": 4,
+  "scenes": 20,
+  "intermediates": 6,
+  "calls": 10,
+  "retries": 0,
+  "unreceipted": 0,
+  "estimated_usd": "0.02808125",
+  "usage": {
+    "input": 5765,
+    "output": 4175,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "mask": {
+    "first": [
+      "direct",
+      "direct"
+    ],
+    "salt": "e960a2b35fab2465db7b2c1e79f2703c501bd2492123da951e601fc7d80fd2b0"
+  },
+  "legend": "The numbers array lists the source call for Plan One and Plan Two, in that order.",
+  "pairs": [
+    {
+      "title": "Before Dusk",
+      "code": "4C",
+      "sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "conflict": "The early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.",
+      "ending": "His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.",
+      "slug": "dusk",
+      "genre": "Gothic horror · 1906",
+      "numbers": [
+        1,
+        5
+      ],
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Elias Vale",
+              "motivation": "Keep his daughter safe, even if it means abandoning the lighthouse."
+            },
+            "person_2": {
+              "name": "Nora Vale",
+              "motivation": "Learn what became of the mother she scarcely remembers."
+            },
+            "person_3": {
+              "name": "Mara Vale",
+              "motivation": "Lead her daughter to the drowned village before its inhabitants forget her."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Elias Vale",
+              "summary": "On a bleak island in 1906, Elias tends the lighthouse and raises Nora alone. Every morning, a photograph of the previous night’s supper appears beneath the locked door. He has burned each one without discovering who leaves it.",
+              "turn": "Before dusk, another photograph slips across the floor.",
+              "outcome": "It shows a lavish supper set in the drowned village church, with Nora seated among the islanders who died there decades ago."
+            },
+            "scene_2": {
+              "viewpoint": "Nora Vale",
+              "summary": "Nora recognizes her mother’s silver comb beside an empty plate. Mara vanished seven years earlier, and Elias insists the sea took her. Nora has always suspected he knows more.",
+              "turn": "A church bell begins to toll beneath the waves, and Nora hears her mother calling her by a childhood name.",
+              "outcome": "Elias bolts the door and covers Nora’s ears, but she sees him glance toward the cellar key."
+            },
+            "scene_3": {
+              "viewpoint": "Elias Vale",
+              "summary": "Elias confesses that Mara went searching for the village after finding its church bell washed ashore. The next morning the bell was gone, and so was she. He has kept her belongings in the cellar ever since.",
+              "turn": "Among Mara’s things, Nora finds a photograph of herself as an infant, taken at the same church table. Mara stands behind her, smiling.",
+              "outcome": "Elias realizes Mara knew the village before she vanished; Nora demands to know why he hid the picture."
+            },
+            "scene_4": {
+              "viewpoint": "Nora Vale",
+              "summary": "Elias admits he feared the photograph would draw Nora to the sea. As the bell tolls again, she takes the silver comb and slips out through the cellar’s coal hatch.",
+              "turn": "At the shore, the water parts around a descending road, and Mara appears at its far end, holding out her hand.",
+              "outcome": "Nora follows her willingly. Elias reaches the water too late and waits through the night with the lighthouse lamp burning."
+            },
+            "scene_5": {
+              "viewpoint": "Elias Vale",
+              "summary": "At sunrise Nora returns alone, damp to the knees and carrying a photograph of Mara seated at the supper table. Nora says her mother cannot cross the water yet.",
+              "turn": "The tide recedes farther than Elias has ever seen, exposing the road all the way to the drowned village.",
+              "outcome": "Behind its dark windows, lamps kindle one by one. Nora places Mara’s comb in Elias’s hand and asks him to come with her."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Thomas Vale",
+              "motivation": "The lighthouse keeper wants to protect his daughter without abandoning his vanished wife a second time."
+            },
+            "person_2": {
+              "name": "Mabel Vale",
+              "motivation": "Mabel wants to find the mother whose voice she remembers better than her face."
+            },
+            "person_3": {
+              "name": "Eleanor Vale",
+              "motivation": "Eleanor wants to warn her family that the drowned village is coming back for them."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Thomas Vale",
+              "summary": "On an island in 1906, Thomas tends the lighthouse above a village drowned years ago. Every morning he finds a photograph of the previous night’s supper beneath his door, though no boat visits the island.",
+              "turn": "Before dusk, a fresh photograph slides across the floor: the dead sit at a lavish feast in the submerged church, with Mabel among them.",
+              "outcome": "A bell tolls beneath the sea. Thomas bars the door and hides the photograph in the stove."
+            },
+            "scene_2": {
+              "viewpoint": "Mabel Vale",
+              "summary": "Mabel presses her cheek to the cold wall and hears her mother’s voice beneath the bell. Thomas tells her she must not answer it.",
+              "turn": "“Mother says she’s kept my place,” Mabel whispers, and reaches for the bar.",
+              "outcome": "Thomas puts his hand over hers. He cannot tell whether the voice is an invitation or a warning."
+            },
+            "scene_3": {
+              "viewpoint": "Thomas Vale",
+              "summary": "Thomas retrieves the photograph before the stove has consumed it. At the edge of the feast stands Eleanor, pale and blurred, with one hand raised.",
+              "turn": "In her fingers is the little silver locket she wore the night she vanished. Its open lid reflects the lighthouse door—and a dark crowd waiting outside.",
+              "outcome": "The bell falls silent. Thomas lifts the bar, and Mabel steps into the gathering dusk."
+            },
+            "scene_4": {
+              "viewpoint": "Eleanor Vale",
+              "summary": "In the drowned church, Eleanor waits beside Mabel’s empty place while the dead listen for footsteps. She has sent the supper photographs for years, trying to show Thomas that someone watches his family.",
+              "turn": "Mabel arrives alone. Eleanor gives her the locket and presses a photograph into her hand: Eleanor on the shore, taken the night the village drowned, with the church door standing open behind her.",
+              "outcome": "Eleanor tells Mabel to return before sunrise and keep the lighthouse lamp burning. The dead have begun to rise from their chairs."
+            },
+            "scene_5": {
+              "viewpoint": "Mabel Vale",
+              "summary": "At sunrise Mabel returns to the lighthouse, soaked and shivering. Thomas embraces her as she gives him the photograph and locket.",
+              "turn": "Behind her, the tide withdraws farther than either has ever seen, uncovering a road descending to the drowned village.",
+              "outcome": "Figures gather along the road. Thomas and Mabel climb to the lamp together, while far below, the church bell begins to toll again."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Vanishing Mayor",
+      "code": "2A",
+      "sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "conflict": "The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.",
+      "ending": "The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.",
+      "slug": "mayor",
+      "genre": "Farce",
+      "numbers": [
+        6,
+        10
+      ],
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "The Great Bellini",
+              "motivation": "Win the town’s admiration and prove he is more magnificent than his rival."
+            },
+            "person_2": {
+              "name": "Madame Marmalade",
+              "motivation": "Secure the annual fair contract by exposing Bellini as a fraud."
+            },
+            "person_3": {
+              "name": "Mayor Prudence Pottle",
+              "motivation": "Pass the long-delayed plan for a public duck pond."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "The Great Bellini",
+              "summary": "At the town-hall magic show, Bellini invites Mayor Pottle into a curtained cabinet. Madame Marmalade flourishes her wand from the next stage, determined to steal his applause. When the curtain opens, the cabinet is empty.",
+              "turn": "Both magicians claim credit, then quietly discover that neither has the slightest idea where the mayor went.",
+              "outcome": "The audience demands an encore; the mayor’s assistant demands the mayor."
+            },
+            "scene_2": {
+              "viewpoint": "Madame Marmalade",
+              "summary": "Marmalade promises to restore the mayor before Bellini can finish bowing. She borrows the assistant, a tablecloth and a large bowl of custard for what she calls a reverse disappearance.",
+              "turn": "The tablecloth drops, revealing the custard untouched and the assistant gone. From somewhere nearby comes a muffled request for a spoon.",
+              "outcome": "Marmalade insists the assistant is scouting ahead. Bellini offers to rescue them both."
+            },
+            "scene_3": {
+              "viewpoint": "The Great Bellini",
+              "summary": "Bellini recruits two councillors to hold his enormous top hat while he chants a spell he invents on the spot. The hat wriggles, and a voice inside calls for order.",
+              "turn": "The councillors peer into the hat and tumble out of sight. Bellini hears one of them ask whether the minutes have been approved.",
+              "outcome": "He clamps the hat shut, convinced Marmalade has hidden a rival act inside it."
+            },
+            "scene_4": {
+              "viewpoint": "Mayor Prudence Pottle",
+              "summary": "Inside the hat is a surprisingly comfortable chamber, furnished with folding chairs and a biscuit tin. The mayor has found the assistant, the councillors and, to her delight, a quorum.",
+              "turn": "The councillors, unable to wander off or demand a tea break, unanimously approve the duck pond.",
+              "outcome": "Pottle sends the assistant to fetch the hat’s owner so she can announce the decision."
+            },
+            "scene_5": {
+              "viewpoint": "Madame Marmalade",
+              "summary": "Marmalade and Bellini tug at opposite sides of the hat, each claiming the right to reveal its contents. The assistant pops out and hands them the signed minutes.",
+              "turn": "The mayor emerges, followed by the councillors, who are still debating biscuit allocations.",
+              "outcome": "The audience applauds the most productive trick in town history. The magicians agree to share credit until the mayor asks them to make the paperwork disappear."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Merv",
+              "motivation": "Merv wants the centenary show contract badly enough to justify remortgaging his rabbit hutch for a spectacular cape."
+            },
+            "person_2": {
+              "name": "The Great Kevin",
+              "motivation": "Kevin wants to remain Little Puddle’s favourite magician and return his mother’s borrowed cabinet in respectable condition."
+            },
+            "person_3": {
+              "name": "Mayor Prunella Phipps",
+              "motivation": "Prunella wants the council to approve a roundabout before the centenary, preferably somewhere warmer than the town hall."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Merv",
+              "summary": "At the community hall, Merv and Kevin simultaneously announce that they have made the mayor disappear. Neither has the faintest idea where she is, but both bow to the twelve folding chairs.",
+              "turn": "A spectator asks which magician will bring her back.",
+              "outcome": "Merv declares that his magnificent cape will restore her, while Kevin rolls out his mother’s cabinet."
+            },
+            "scene_2": {
+              "viewpoint": "The Great Kevin",
+              "summary": "Merv flourishes his cape, which swallows the town clerk. Kevin produces two cabinets where there was one; both promptly vanish, taking the fire chief and a tray of sausage rolls with them.",
+              "turn": "The fire chief’s voice calls, “Kevin, that cabinet was borrowed!” from somewhere beneath Merv’s top hat.",
+              "outcome": "The rivals discover that everything vanished during the show has landed inside the hat. Kevin reaches for its brim."
+            },
+            "scene_3": {
+              "viewpoint": "Mayor Prunella Phipps",
+              "summary": "Inside the surprisingly spacious hat, Prunella has found a cosy council chamber, a clerk, a fire chief and refreshments. She calls a meeting, and the councillors begin approving long-delayed business.",
+              "turn": "As she proposes the roundabout, two enormous hands appear at the brim. She reminds the magicians that an interrupted meeting makes every vote invalid.",
+              "outcome": "The hands retreat. The hat burps, and the clerk records it as an abstention."
+            },
+            "scene_4": {
+              "viewpoint": "Merv",
+              "summary": "Merv guards the hat while Kevin fetches another cabinet, hoping to produce the mayor without interrupting her. Merv stops him just as the cabinet begins to wobble.",
+              "turn": "From inside comes Prunella’s call for the final vote, followed by a chorus of ayes.",
+              "outcome": "The roundabout passes. Prunella announces that the meeting is adjourned and asks to be let out before Kevin tries anything else."
+            },
+            "scene_5": {
+              "viewpoint": "The Great Kevin",
+              "summary": "Together, the rivals lift the hat. The mayor, clerk, fire chief, cabinets and sausage rolls tumble out, followed by a large, indignant juggling ferret.",
+              "turn": "The hall steward points to the strict ban on indoor livestock. The ferret bows and presents Prunella with the approved minutes.",
+              "outcome": "Prunella awards Merv and Kevin a joint centenary booking: one to perform, the other to keep the hat on the table. The ferret is hired as minute-taker."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "direct",
+      "parents": [],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.05",
+      "source_sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "parent_sha256": [],
+      "request_sha256": "03826269bae504ee7d6d55e3d30a3b2a83a441c1e35ec1069a87dd7ed7c913ac",
+      "terra_sha256": "ac46e75251e4d5ba8c59f5ae2d55d431cedfd025362f35575d37c06991d4a4db",
+      "input_versions": [
+        "bf8d9b1a-f6ba-5a5f-850e-e25aa2d72e1b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "529daa1a-fb67-59f4-a664-dedcec83e988"
+      ],
+      "time": "2026-12-18T11:59:47.929207+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.05",
+      "counted_input": 570,
+      "finished": "2026-12-18T12:00:18.392224+00:00",
+      "state": "valid",
+      "counted_usd": "0.0043625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "ac46e75251e4d5ba8c59f5ae2d55d431cedfd025362f35575d37c06991d4a4db",
+        "input": 570,
+        "output": 730,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 570,
+        "status": "completed",
+        "created_at": "2026-12-18T11:59:48+00:00",
+        "total_ms": 31414,
+        "estimated_usd": "0.0043625"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "Elias Vale",
+            "motivation": "Keep his daughter safe, even if it means abandoning the lighthouse."
+          },
+          "person_2": {
+            "name": "Nora Vale",
+            "motivation": "Learn what became of the mother she scarcely remembers."
+          },
+          "person_3": {
+            "name": "Mara Vale",
+            "motivation": "Lead her daughter to the drowned village before its inhabitants forget her."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Elias Vale",
+            "summary": "On a bleak island in 1906, Elias tends the lighthouse and raises Nora alone. Every morning, a photograph of the previous night’s supper appears beneath the locked door. He has burned each one without discovering who leaves it.",
+            "turn": "Before dusk, another photograph slips across the floor.",
+            "outcome": "It shows a lavish supper set in the drowned village church, with Nora seated among the islanders who died there decades ago."
+          },
+          "scene_2": {
+            "viewpoint": "Nora Vale",
+            "summary": "Nora recognizes her mother’s silver comb beside an empty plate. Mara vanished seven years earlier, and Elias insists the sea took her. Nora has always suspected he knows more.",
+            "turn": "A church bell begins to toll beneath the waves, and Nora hears her mother calling her by a childhood name.",
+            "outcome": "Elias bolts the door and covers Nora’s ears, but she sees him glance toward the cellar key."
+          },
+          "scene_3": {
+            "viewpoint": "Elias Vale",
+            "summary": "Elias confesses that Mara went searching for the village after finding its church bell washed ashore. The next morning the bell was gone, and so was she. He has kept her belongings in the cellar ever since.",
+            "turn": "Among Mara’s things, Nora finds a photograph of herself as an infant, taken at the same church table. Mara stands behind her, smiling.",
+            "outcome": "Elias realizes Mara knew the village before she vanished; Nora demands to know why he hid the picture."
+          },
+          "scene_4": {
+            "viewpoint": "Nora Vale",
+            "summary": "Elias admits he feared the photograph would draw Nora to the sea. As the bell tolls again, she takes the silver comb and slips out through the cellar’s coal hatch.",
+            "turn": "At the shore, the water parts around a descending road, and Mara appears at its far end, holding out her hand.",
+            "outcome": "Nora follows her willingly. Elias reaches the water too late and waits through the night with the lighthouse lamp burning."
+          },
+          "scene_5": {
+            "viewpoint": "Elias Vale",
+            "summary": "At sunrise Nora returns alone, damp to the knees and carrying a photograph of Mara seated at the supper table. Nora says her mother cannot cross the water yet.",
+            "turn": "The tide recedes farther than Elias has ever seen, exposing the road all the way to the drowned village.",
+            "outcome": "Behind its dark windows, lamps kindle one by one. Nora places Mara’s comb in Elias’s hand and asks him to come with her."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nProvisional conflict\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n\nProvisional ending\nHis daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "encounter",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "parent_sha256": [],
+      "request_sha256": "3ee03afab281b03baf921b046c3b90b80a9b708000999e5bd678df8522b670af",
+      "terra_sha256": "4f6da62cb186fe6d73986289a925b5c2005fc20e34ffb413cefecb8b498fd5f2",
+      "input_versions": [
+        "bf8d9b1a-f6ba-5a5f-850e-e25aa2d72e1b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "8127291b-23e8-5e04-bcd7-be2c58bdb497"
+      ],
+      "time": "2026-12-18T12:00:18.911573+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 270,
+      "finished": "2026-12-18T12:00:28.084852+00:00",
+      "state": "valid",
+      "counted_usd": "0.0011825",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "4f6da62cb186fe6d73986289a925b5c2005fc20e34ffb413cefecb8b498fd5f2",
+        "input": 270,
+        "output": 169,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 270,
+        "status": "completed",
+        "created_at": "2026-12-18T12:00:19+00:00",
+        "total_ms": 9498,
+        "estimated_usd": "0.0011825"
+      },
+      "response": {
+        "history": "In 1906, each morning brought the lighthouse keeper a photograph of the previous night’s supper, slipped beneath his door. No boat had visited the island in years.",
+        "action": "Before dusk, another photograph arrived. It showed a feast in the drowned village church: the island’s dead sat at table, and among them was his daughter. A bell began tolling beneath the sea. He barred the door and hid the picture in the stove.",
+        "response": "“You mustn’t answer it,” he told her.\n\nShe listened, her cheek against the cold wall. “But Mother says she’s kept my place.”",
+        "open_choice": "The bell tolled again. His daughter reached for the bar; he could hold it down, or let her lift it."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop one action and reply. If generic, try another within this call. Return the history, action, reply and unresolved choice. Leave the outcome open. Write about 100 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nProvisional conflict\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n\nProvisional ending\nHis daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "history": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            },
+            "open_choice": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "history",
+            "action",
+            "response",
+            "open_choice"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "characters",
+      "parents": [
+        2
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "parent_sha256": [
+        "1407ed01566aa38f00b7627a285716934cc424276b2d5ecc4a7b606c301f752b"
+      ],
+      "request_sha256": "40bfb585833c29bd20bcd130219a8eb7428dcc8ea8b5f5aaa806e87f97909424",
+      "terra_sha256": "3b814ff024ea880af0e99ada3d53036e9b42f4414077c5ee75f286086e1b64cb",
+      "input_versions": [
+        "bf8d9b1a-f6ba-5a5f-850e-e25aa2d72e1b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "196ebae1-0511-5c4d-a3d3-c37f7dd00a26",
+        "f05d3d36-ddcc-5471-8a48-cfe3ffd4444a"
+      ],
+      "time": "2026-12-18T12:00:28.549744+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 538,
+      "finished": "2026-12-18T12:00:41.996738+00:00",
+      "state": "valid",
+      "counted_usd": "0.0023175",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "3b814ff024ea880af0e99ada3d53036e9b42f4414077c5ee75f286086e1b64cb",
+        "input": 538,
+        "output": 329,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 538,
+        "status": "completed",
+        "created_at": "2026-12-18T12:00:28+00:00",
+        "total_ms": 13712,
+        "estimated_usd": "0.0023175"
+      },
+      "response": {
+        "person_1": {
+          "name": "Thomas Vale",
+          "motivation": "The lighthouse keeper once let his wife go alone to the shore; by morning, the village had drowned and she had vanished. He has barred the door to keep their daughter from answering the bell. Proof that his wife lives might persuade him to lift the bar himself.",
+          "choice_under_pressure": "As the bell tolls beneath the sea, Thomas puts his hand over his daughter's on the bar."
+        },
+        "person_2": {
+          "name": "Mabel Vale",
+          "motivation": "Mabel remembers her mother's voice better than her face. She wants to believe the voice in the wall is hers, though leaving Thomas could mean losing him too.",
+          "choice_under_pressure": "She reaches for the bar, listening for another word."
+        },
+        "person_3": {
+          "name": "Eleanor Vale",
+          "motivation": "Eleanor vanished when the village drowned. Each morning since, a photograph of the previous night's supper has appeared beneath the lighthouse door, though no boat has visited in years. She may be trying to bring Mabel to her—or warn her away.",
+          "choice_under_pressure": "Before dusk, Eleanor sends a photograph of a feast in the drowned church, with Mabel seated among the dead."
+        },
+        "relationships": "Thomas hid the photograph in the stove. Now Mabel presses her cheek to the cold wall. “Mother says she's kept my place,” she whispers."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the three principal characters and their relationships up to the decisive choice in the encounter. Give each a distinct name. Ground what each wants, what could sway them and what they stand to lose in their history together, genre and setting. Leave the outcome open. Write about 150 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nProvisional conflict\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n\nProvisional ending\nHis daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.\n\nEncounter\n{\"history\": \"In 1906, each morning brought the lighthouse keeper a photograph of the previous night’s supper, slipped beneath his door. No boat had visited the island in years.\", \"action\": \"Before dusk, another photograph arrived. It showed a feast in the drowned village church: the island’s dead sat at table, and among them was his daughter. A bell began tolling beneath the sea. He barred the door and hid the picture in the stove.\", \"response\": \"“You mustn’t answer it,” he told her.\\n\\nShe listened, her cheek against the cold wall. “But Mother says she’s kept my place.”\", \"open_choice\": \"The bell tolled again. His daughter reached for the bar; he could hold it down, or let her lift it.\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "relationships": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3",
+            "relationships"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "world",
+      "parents": [
+        2
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "parent_sha256": [
+        "1407ed01566aa38f00b7627a285716934cc424276b2d5ecc4a7b606c301f752b"
+      ],
+      "request_sha256": "c3931f620b7634018d1e9f04fd5655e0241274cb49c60203c07ff2e2b9323fad",
+      "terra_sha256": "8ccbb78344eb1b3567ac8118c57a9baa6ecbf544c709a8e05ae63e16a8a48b9f",
+      "input_versions": [
+        "bf8d9b1a-f6ba-5a5f-850e-e25aa2d72e1b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "6266f17b-2243-5748-9f2a-9d994ac9bcf3",
+        "f05d3d36-ddcc-5471-8a48-cfe3ffd4444a"
+      ],
+      "time": "2026-12-18T12:00:42.602202+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 432,
+      "finished": "2026-12-18T12:00:54.205448+00:00",
+      "state": "valid",
+      "counted_usd": "0.00142",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8ccbb78344eb1b3567ac8118c57a9baa6ecbf544c709a8e05ae63e16a8a48b9f",
+        "input": 432,
+        "output": 176,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 432,
+        "status": "completed",
+        "created_at": "2026-12-18T12:00:42+00:00",
+        "total_ms": 11867,
+        "estimated_usd": "0.00142"
+      },
+      "response": {
+        "places": "The lighthouse stands above the drowned village. At low tide, the church spire breaks the water; its bell sounds through stone and bone. The keeper’s wife vanished there years ago.",
+        "rules": "Since 1906, each morning has brought a photograph of the previous night’s supper beneath the keeper’s door. No boat visits the island. Today’s photograph arrived before dusk, showing the dead at a feast, with his daughter among them.",
+        "cost_of_choice": "The keeper barred the door and hid the picture in the stove. “You mustn’t answer the bell,” he said.\n\n“Mother says she’s kept my place.”\n\nHis daughter reached for the bar. If he held it down, he might keep her safe—and silence the only word they had heard from her mother."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the places and rules of the story world that change the cost of a choice in the encounter. Keep to what this story needs and leave the outcome open. Write about 100 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nProvisional conflict\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n\nProvisional ending\nHis daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.\n\nEncounter\n{\"history\": \"In 1906, each morning brought the lighthouse keeper a photograph of the previous night’s supper, slipped beneath his door. No boat had visited the island in years.\", \"action\": \"Before dusk, another photograph arrived. It showed a feast in the drowned village church: the island’s dead sat at table, and among them was his daughter. A bell began tolling beneath the sea. He barred the door and hid the picture in the stove.\", \"response\": \"“You mustn’t answer it,” he told her.\\n\\nShe listened, her cheek against the cold wall. “But Mother says she’s kept my place.”\", \"open_choice\": \"The bell tolled again. His daughter reached for the bar; he could hold it down, or let her lift it.\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "places": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "string"
+            },
+            "cost_of_choice": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "places",
+            "rules",
+            "cost_of_choice"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "integration",
+      "parents": [
+        2,
+        3,
+        4
+      ],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.02",
+      "source_sha256": "4bd973360f6fcc8bc02eb901fa4008fe3bf4c011387ddaac7c35b72d71cdf530",
+      "parent_sha256": [
+        "1407ed01566aa38f00b7627a285716934cc424276b2d5ecc4a7b606c301f752b",
+        "e47d2a22f1db036d04eacaae69faadb203b0ad2b2663481b13f3995889cc97d3",
+        "c8f499731f8c0e218236ea2897dfdaebd54ffa3266abdeb438791f1632c7eed6"
+      ],
+      "request_sha256": "cb97600ed1147f7cb9ec0c20218e06030b2a78859fdbf772a3e4ead3b156aadc",
+      "terra_sha256": "58cb00f5b500b5dfc28821f7a48d28bb9ec561aef3ff4fe6e4645b303a8a47da",
+      "input_versions": [
+        "bf8d9b1a-f6ba-5a5f-850e-e25aa2d72e1b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "f3746d05-3843-5514-a429-2a9cd3e296bf",
+        "f05d3d36-ddcc-5471-8a48-cfe3ffd4444a",
+        "629c6bfc-b5e4-5887-91b1-40e932815941",
+        "8532f765-68cc-5132-ba29-3ad9d07a877e"
+      ],
+      "time": "2026-12-18T12:00:54.712896+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.02",
+      "counted_input": 1224,
+      "finished": "2026-12-18T12:01:20.300704+00:00",
+      "state": "valid",
+      "counted_usd": "0.004645",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "58cb00f5b500b5dfc28821f7a48d28bb9ec561aef3ff4fe6e4645b303a8a47da",
+        "input": 1224,
+        "output": 623,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1224,
+        "status": "completed",
+        "created_at": "2026-12-18T12:00:55+00:00",
+        "total_ms": 25853,
+        "estimated_usd": "0.004645"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "Thomas Vale",
+            "motivation": "The lighthouse keeper wants to protect his daughter without abandoning his vanished wife a second time."
+          },
+          "person_2": {
+            "name": "Mabel Vale",
+            "motivation": "Mabel wants to find the mother whose voice she remembers better than her face."
+          },
+          "person_3": {
+            "name": "Eleanor Vale",
+            "motivation": "Eleanor wants to warn her family that the drowned village is coming back for them."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Thomas Vale",
+            "summary": "On an island in 1906, Thomas tends the lighthouse above a village drowned years ago. Every morning he finds a photograph of the previous night’s supper beneath his door, though no boat visits the island.",
+            "turn": "Before dusk, a fresh photograph slides across the floor: the dead sit at a lavish feast in the submerged church, with Mabel among them.",
+            "outcome": "A bell tolls beneath the sea. Thomas bars the door and hides the photograph in the stove."
+          },
+          "scene_2": {
+            "viewpoint": "Mabel Vale",
+            "summary": "Mabel presses her cheek to the cold wall and hears her mother’s voice beneath the bell. Thomas tells her she must not answer it.",
+            "turn": "“Mother says she’s kept my place,” Mabel whispers, and reaches for the bar.",
+            "outcome": "Thomas puts his hand over hers. He cannot tell whether the voice is an invitation or a warning."
+          },
+          "scene_3": {
+            "viewpoint": "Thomas Vale",
+            "summary": "Thomas retrieves the photograph before the stove has consumed it. At the edge of the feast stands Eleanor, pale and blurred, with one hand raised.",
+            "turn": "In her fingers is the little silver locket she wore the night she vanished. Its open lid reflects the lighthouse door—and a dark crowd waiting outside.",
+            "outcome": "The bell falls silent. Thomas lifts the bar, and Mabel steps into the gathering dusk."
+          },
+          "scene_4": {
+            "viewpoint": "Eleanor Vale",
+            "summary": "In the drowned church, Eleanor waits beside Mabel’s empty place while the dead listen for footsteps. She has sent the supper photographs for years, trying to show Thomas that someone watches his family.",
+            "turn": "Mabel arrives alone. Eleanor gives her the locket and presses a photograph into her hand: Eleanor on the shore, taken the night the village drowned, with the church door standing open behind her.",
+            "outcome": "Eleanor tells Mabel to return before sunrise and keep the lighthouse lamp burning. The dead have begun to rise from their chairs."
+          },
+          "scene_5": {
+            "viewpoint": "Mabel Vale",
+            "summary": "At sunrise Mabel returns to the lighthouse, soaked and shivering. Thomas embraces her as she gives him the photograph and locket.",
+            "turn": "Behind her, the tide withdraws farther than either has ever seen, uncovering a road descending to the drowned village.",
+            "outcome": "Figures gather along the road. Thomas and Mabel climb to the lamp together, while far below, the church bell begins to toll again."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons. Use the supplied encounter, cast and world as working material when developing the plan."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nProvisional conflict\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n\nProvisional ending\nHis daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.\n\nEncounter\n{\"history\": \"In 1906, each morning brought the lighthouse keeper a photograph of the previous night’s supper, slipped beneath his door. No boat had visited the island in years.\", \"action\": \"Before dusk, another photograph arrived. It showed a feast in the drowned village church: the island’s dead sat at table, and among them was his daughter. A bell began tolling beneath the sea. He barred the door and hid the picture in the stove.\", \"response\": \"“You mustn’t answer it,” he told her.\\n\\nShe listened, her cheek against the cold wall. “But Mother says she’s kept my place.”\", \"open_choice\": \"The bell tolled again. His daughter reached for the bar; he could hold it down, or let her lift it.\"}\n\nCharacters\n{\"person_1\": {\"name\": \"Thomas Vale\", \"motivation\": \"The lighthouse keeper once let his wife go alone to the shore; by morning, the village had drowned and she had vanished. He has barred the door to keep their daughter from answering the bell. Proof that his wife lives might persuade him to lift the bar himself.\", \"choice_under_pressure\": \"As the bell tolls beneath the sea, Thomas puts his hand over his daughter's on the bar.\"}, \"person_2\": {\"name\": \"Mabel Vale\", \"motivation\": \"Mabel remembers her mother's voice better than her face. She wants to believe the voice in the wall is hers, though leaving Thomas could mean losing him too.\", \"choice_under_pressure\": \"She reaches for the bar, listening for another word.\"}, \"person_3\": {\"name\": \"Eleanor Vale\", \"motivation\": \"Eleanor vanished when the village drowned. Each morning since, a photograph of the previous night's supper has appeared beneath the lighthouse door, though no boat has visited in years. She may be trying to bring Mabel to her—or warn her away.\", \"choice_under_pressure\": \"Before dusk, Eleanor sends a photograph of a feast in the drowned church, with Mabel seated among the dead.\"}, \"relationships\": \"Thomas hid the photograph in the stove. Now Mabel presses her cheek to the cold wall. “Mother says she's kept my place,” she whispers.\"}\n\nWorld\n{\"places\": \"The lighthouse stands above the drowned village. At low tide, the church spire breaks the water; its bell sounds through stone and bone. The keeper’s wife vanished there years ago.\", \"rules\": \"Since 1906, each morning has brought a photograph of the previous night’s supper beneath the keeper’s door. No boat visits the island. Today’s photograph arrived before dusk, showing the dead at a feast, with his daughter among them.\", \"cost_of_choice\": \"The keeper barred the door and hid the picture in the stove. “You mustn’t answer the bell,” he said.\\n\\n“Mother says she’s kept my place.”\\n\\nHis daughter reached for the bar. If he held it down, he might keep her safe—and silence the only word they had heard from her mother.\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "direct",
+      "parents": [],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.05",
+      "source_sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "parent_sha256": [],
+      "request_sha256": "b2c2e16a5d5342f16473a2c492682cf10272ffb34c35ce4d9ab5bf9999795b4b",
+      "terra_sha256": "490d756a37619dfea0c9327f08e558c80d6b6c5139785282b4f905f869bbcf1a",
+      "input_versions": [
+        "6aadf5d7-45d5-5df0-96b1-32617d25f99b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "9fd13377-4767-5313-bb57-d4df3b55c7e3"
+      ],
+      "time": "2026-12-18T12:01:20.897984+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.05",
+      "counted_input": 520,
+      "finished": "2026-12-18T12:01:45.489204+00:00",
+      "state": "valid",
+      "counted_usd": "0.0043",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "490d756a37619dfea0c9327f08e558c80d6b6c5139785282b4f905f869bbcf1a",
+        "input": 520,
+        "output": 730,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 520,
+        "status": "completed",
+        "created_at": "2026-12-18T12:01:21+00:00",
+        "total_ms": 24866,
+        "estimated_usd": "0.0043"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "The Great Bellini",
+            "motivation": "Win the town’s admiration and prove he is more magnificent than his rival."
+          },
+          "person_2": {
+            "name": "Madame Marmalade",
+            "motivation": "Secure the annual fair contract by exposing Bellini as a fraud."
+          },
+          "person_3": {
+            "name": "Mayor Prudence Pottle",
+            "motivation": "Pass the long-delayed plan for a public duck pond."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "The Great Bellini",
+            "summary": "At the town-hall magic show, Bellini invites Mayor Pottle into a curtained cabinet. Madame Marmalade flourishes her wand from the next stage, determined to steal his applause. When the curtain opens, the cabinet is empty.",
+            "turn": "Both magicians claim credit, then quietly discover that neither has the slightest idea where the mayor went.",
+            "outcome": "The audience demands an encore; the mayor’s assistant demands the mayor."
+          },
+          "scene_2": {
+            "viewpoint": "Madame Marmalade",
+            "summary": "Marmalade promises to restore the mayor before Bellini can finish bowing. She borrows the assistant, a tablecloth and a large bowl of custard for what she calls a reverse disappearance.",
+            "turn": "The tablecloth drops, revealing the custard untouched and the assistant gone. From somewhere nearby comes a muffled request for a spoon.",
+            "outcome": "Marmalade insists the assistant is scouting ahead. Bellini offers to rescue them both."
+          },
+          "scene_3": {
+            "viewpoint": "The Great Bellini",
+            "summary": "Bellini recruits two councillors to hold his enormous top hat while he chants a spell he invents on the spot. The hat wriggles, and a voice inside calls for order.",
+            "turn": "The councillors peer into the hat and tumble out of sight. Bellini hears one of them ask whether the minutes have been approved.",
+            "outcome": "He clamps the hat shut, convinced Marmalade has hidden a rival act inside it."
+          },
+          "scene_4": {
+            "viewpoint": "Mayor Prudence Pottle",
+            "summary": "Inside the hat is a surprisingly comfortable chamber, furnished with folding chairs and a biscuit tin. The mayor has found the assistant, the councillors and, to her delight, a quorum.",
+            "turn": "The councillors, unable to wander off or demand a tea break, unanimously approve the duck pond.",
+            "outcome": "Pottle sends the assistant to fetch the hat’s owner so she can announce the decision."
+          },
+          "scene_5": {
+            "viewpoint": "Madame Marmalade",
+            "summary": "Marmalade and Bellini tug at opposite sides of the hat, each claiming the right to reveal its contents. The assistant pops out and hands them the signed minutes.",
+            "turn": "The mayor emerges, followed by the councillors, who are still debating biscuit allocations.",
+            "outcome": "The audience applauds the most productive trick in town history. The magicians agree to share credit until the mayor asks them to make the paperwork disappear."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nProvisional conflict\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n\nProvisional ending\nThe magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "encounter",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "parent_sha256": [],
+      "request_sha256": "653dc30be10a789a917338cfcd773b99ed9fd9507c3c9e940d5ffcbf19ec9c98",
+      "terra_sha256": "6e87ba50fa72ece7b14a494363dc34559d3e16c686650dde1d26b7377e946fa1",
+      "input_versions": [
+        "6aadf5d7-45d5-5df0-96b1-32617d25f99b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "040535de-4928-552b-b03b-038441a7c0c3"
+      ],
+      "time": "2026-12-18T12:01:45.960168+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 220,
+      "finished": "2026-12-18T12:01:58.603708+00:00",
+      "state": "valid",
+      "counted_usd": "0.00106",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "6e87ba50fa72ece7b14a494363dc34559d3e16c686650dde1d26b7377e946fa1",
+        "input": 220,
+        "output": 157,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 220,
+        "status": "completed",
+        "created_at": "2026-12-18T12:01:46+00:00",
+        "total_ms": 12891,
+        "estimated_usd": "0.00106"
+      },
+      "response": {
+        "history": "At the Little Puddle magic show, rival magicians Merv and The Great Kevin both claimed to have vanished the mayor. Neither knew where she was.",
+        "action": "Merv flourished his cape and shouted, “I shall restore her!” The cape swallowed the town clerk instead. Kevin countered by sawing a cabinet in half; both halves vanished, along with the fire chief and a tray of sausage rolls.",
+        "response": "From Merv’s top hat came the mayor’s voice: “Motion to approve the new roundabout?” Several muffled voices said aye. Merv and Kevin stared at the hat. The hat burped.",
+        "open_choice": "Should they lift it, or let the council finish voting?"
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop one action and reply. If generic, try another within this call. Return the history, action, reply and unresolved choice. Leave the outcome open. Write about 100 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nProvisional conflict\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n\nProvisional ending\nThe magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "history": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            },
+            "open_choice": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "history",
+            "action",
+            "response",
+            "open_choice"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "characters",
+      "parents": [
+        7
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "parent_sha256": [
+        "ba3bbdd57e70b82fee6b141c16be23e4661171b35a47ce156cf6df800493f510"
+      ],
+      "request_sha256": "c9a388f16b4ed91c9a21a000ad2958d4551f7aca6db4d4ca89fb225d26a3a297",
+      "terra_sha256": "53916e9fd392b07c5fd4ad95aa2d3a7945c0974029949ac7bd98e841fe7549b4",
+      "input_versions": [
+        "6aadf5d7-45d5-5df0-96b1-32617d25f99b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "965fa0d4-acd6-5fd5-a159-faed206468b0",
+        "b094e400-f818-5f9d-9782-e09490dcd3c9"
+      ],
+      "time": "2026-12-18T12:01:59.039748+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 476,
+      "finished": "2026-12-18T12:02:15.113209+00:00",
+      "state": "valid",
+      "counted_usd": "0.002305",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "53916e9fd392b07c5fd4ad95aa2d3a7945c0974029949ac7bd98e841fe7549b4",
+        "input": 476,
+        "output": 342,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 476,
+        "status": "completed",
+        "created_at": "2026-12-18T12:01:59+00:00",
+        "total_ms": 16274,
+        "estimated_usd": "0.002305"
+      },
+      "response": {
+        "person_1": {
+          "name": "Merv",
+          "motivation": "Merv wants to beat Kevin and win the mayor’s contract for Little Puddle’s centenary show. After losing last year’s booking to Kevin’s juggling ferret, he has remortgaged his rabbit hutch for a spectacular cape.",
+          "choice_under_pressure": "His cape has swallowed the town clerk. Now the mayor’s voice is coming from his burping top hat, and lifting it might expose his trick—or rescue the clerk."
+        },
+        "person_2": {
+          "name": "The Great Kevin",
+          "motivation": "Kevin wants to remain the town’s favourite magician, though his vanishing cabinet has just taken the fire chief and a tray of sausage rolls. The chief is also his mother, who lent him the cabinet.",
+          "choice_under_pressure": "He could snatch up Merv’s hat and claim the rescue, but his mother’s muffled “aye” suggests she may be busy."
+        },
+        "person_3": {
+          "name": "Mayor Prunella Phipps",
+          "motivation": "Prunella wants the council to approve a roundabout before the centenary. Years of meetings in the draughty town hall have made her appreciate the hat’s cosy efficiency.",
+          "choice_under_pressure": "She calls for the final vote as two hands reach for the brim."
+        },
+        "relationships": "Merv and Kevin glare at each other; inside the hat, the clerk clears his throat. The hat burps again."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the three principal characters and their relationships up to the decisive choice in the encounter. Give each a distinct name. Ground what each wants, what could sway them and what they stand to lose in their history together, genre and setting. Leave the outcome open. Write about 150 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nProvisional conflict\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n\nProvisional ending\nThe magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.\n\nEncounter\n{\"history\": \"At the Little Puddle magic show, rival magicians Merv and The Great Kevin both claimed to have vanished the mayor. Neither knew where she was.\", \"action\": \"Merv flourished his cape and shouted, “I shall restore her!” The cape swallowed the town clerk instead. Kevin countered by sawing a cabinet in half; both halves vanished, along with the fire chief and a tray of sausage rolls.\", \"response\": \"From Merv’s top hat came the mayor’s voice: “Motion to approve the new roundabout?” Several muffled voices said aye. Merv and Kevin stared at the hat. The hat burped.\", \"open_choice\": \"Should they lift it, or let the council finish voting?\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                },
+                "choice_under_pressure": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation",
+                "choice_under_pressure"
+              ],
+              "additionalProperties": false
+            },
+            "relationships": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3",
+            "relationships"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "kind": "world",
+      "parents": [
+        7
+      ],
+      "input_limit": 2048,
+      "output_limit": 1280,
+      "slot_usd": "0.01",
+      "source_sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "parent_sha256": [
+        "ba3bbdd57e70b82fee6b141c16be23e4661171b35a47ce156cf6df800493f510"
+      ],
+      "request_sha256": "b45ee3ba6cf1d7f7397a5fb6144ba42d11036fc304c05edc0a525da230f37712",
+      "terra_sha256": "b83f5453d3c8321f6b5b7d3097366c5f298d1e8a049c204b59aa78692e9b7808",
+      "input_versions": [
+        "6aadf5d7-45d5-5df0-96b1-32617d25f99b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "9cf0adeb-0121-5294-b264-7fc3520d8591",
+        "b094e400-f818-5f9d-9782-e09490dcd3c9"
+      ],
+      "time": "2026-12-18T12:02:15.579198+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.01",
+      "counted_input": 370,
+      "finished": "2026-12-18T12:02:23.928112+00:00",
+      "state": "valid",
+      "counted_usd": "0.0011875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b83f5453d3c8321f6b5b7d3097366c5f298d1e8a049c204b59aa78692e9b7808",
+        "input": 370,
+        "output": 145,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 370,
+        "status": "completed",
+        "created_at": "2026-12-18T12:02:15+00:00",
+        "total_ms": 8559,
+        "estimated_usd": "0.0011875"
+      },
+      "response": {
+        "places": "The Little Puddle community hall has a stage, twelve folding chairs, and a strict ban on indoor livestock. Inside Merv’s top hat is a surprisingly spacious council chamber, currently fragrant with sausage rolls.",
+        "rules": "Anything vanished during a magic show lands in the hat. Lifting it returns everyone at once, but also releases whatever the hat has eaten. By town ordinance, council votes count only if the meeting is uninterrupted.",
+        "cost_of_choice": "Lift the hat, and the mayor returns—but the roundabout vote fails, and something large may emerge. Leave it on the table, and council can finish, though Kevin is already reaching for another cabinet."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Develop the places and rules of the story world that change the cost of a choice in the encounter. Keep to what this story needs and leave the outcome open. Write about 100 words in total."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nProvisional conflict\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n\nProvisional ending\nThe magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.\n\nEncounter\n{\"history\": \"At the Little Puddle magic show, rival magicians Merv and The Great Kevin both claimed to have vanished the mayor. Neither knew where she was.\", \"action\": \"Merv flourished his cape and shouted, “I shall restore her!” The cape swallowed the town clerk instead. Kevin countered by sawing a cabinet in half; both halves vanished, along with the fire chief and a tray of sausage rolls.\", \"response\": \"From Merv’s top hat came the mayor’s voice: “Motion to approve the new roundabout?” Several muffled voices said aye. Merv and Kevin stared at the hat. The hat burped.\", \"open_choice\": \"Should they lift it, or let the council finish voting?\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "places": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "string"
+            },
+            "cost_of_choice": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "places",
+            "rules",
+            "cost_of_choice"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "integration",
+      "parents": [
+        7,
+        8,
+        9
+      ],
+      "input_limit": 6144,
+      "output_limit": 2048,
+      "slot_usd": "0.02",
+      "source_sha256": "6f6f19ce263710a17bd7133d999a6727152d81b209f990c378be966cbd133420",
+      "parent_sha256": [
+        "ba3bbdd57e70b82fee6b141c16be23e4661171b35a47ce156cf6df800493f510",
+        "e2a4b79cd8b5716ca4344887c991a013449e64d7e69b8de20ee373bb8f0c1234",
+        "751b20ccfd71e8b12841a50e1e7b62c35bdd77d39df1cd5a796e12d7a6c2a119"
+      ],
+      "request_sha256": "b5002517310db3f1c28e7fab38377ecf3d585c1c936bbcbd51f9d0895c7c297f",
+      "terra_sha256": "82d962abb5df763a3ab30ada7a1b3c216f982564122f8b6678c6f42a53f77063",
+      "input_versions": [
+        "6aadf5d7-45d5-5df0-96b1-32617d25f99b",
+        "b669d2a9-0a8a-5321-ba5b-a084d61f2fd9",
+        "dc09c7bb-3e81-558e-a86d-1a7806a8b4ea",
+        "b094e400-f818-5f9d-9782-e09490dcd3c9",
+        "8781479b-d965-5c75-8c57-02e50d0bc1e1",
+        "d210a6ae-41b8-5579-bb1c-8e7f2f5a6722"
+      ],
+      "time": "2026-12-18T12:02:24.438931+00:00",
+      "protocol_sha256": "3ad242b51f335bc3c3e5fe4760d0b75fa8732b07d4ce9f5b96e9da410e7f97db",
+      "reserved_usd": "0.02",
+      "counted_input": 1145,
+      "finished": "2026-12-18T12:02:48.709944+00:00",
+      "state": "valid",
+      "counted_usd": "0.00530125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "82d962abb5df763a3ab30ada7a1b3c216f982564122f8b6678c6f42a53f77063",
+        "input": 1145,
+        "output": 774,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1145,
+        "status": "completed",
+        "created_at": "2026-12-18T12:02:24+00:00",
+        "total_ms": 24516,
+        "estimated_usd": "0.00530125"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "Merv",
+            "motivation": "Merv wants the centenary show contract badly enough to justify remortgaging his rabbit hutch for a spectacular cape."
+          },
+          "person_2": {
+            "name": "The Great Kevin",
+            "motivation": "Kevin wants to remain Little Puddle’s favourite magician and return his mother’s borrowed cabinet in respectable condition."
+          },
+          "person_3": {
+            "name": "Mayor Prunella Phipps",
+            "motivation": "Prunella wants the council to approve a roundabout before the centenary, preferably somewhere warmer than the town hall."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Merv",
+            "summary": "At the community hall, Merv and Kevin simultaneously announce that they have made the mayor disappear. Neither has the faintest idea where she is, but both bow to the twelve folding chairs.",
+            "turn": "A spectator asks which magician will bring her back.",
+            "outcome": "Merv declares that his magnificent cape will restore her, while Kevin rolls out his mother’s cabinet."
+          },
+          "scene_2": {
+            "viewpoint": "The Great Kevin",
+            "summary": "Merv flourishes his cape, which swallows the town clerk. Kevin produces two cabinets where there was one; both promptly vanish, taking the fire chief and a tray of sausage rolls with them.",
+            "turn": "The fire chief’s voice calls, “Kevin, that cabinet was borrowed!” from somewhere beneath Merv’s top hat.",
+            "outcome": "The rivals discover that everything vanished during the show has landed inside the hat. Kevin reaches for its brim."
+          },
+          "scene_3": {
+            "viewpoint": "Mayor Prunella Phipps",
+            "summary": "Inside the surprisingly spacious hat, Prunella has found a cosy council chamber, a clerk, a fire chief and refreshments. She calls a meeting, and the councillors begin approving long-delayed business.",
+            "turn": "As she proposes the roundabout, two enormous hands appear at the brim. She reminds the magicians that an interrupted meeting makes every vote invalid.",
+            "outcome": "The hands retreat. The hat burps, and the clerk records it as an abstention."
+          },
+          "scene_4": {
+            "viewpoint": "Merv",
+            "summary": "Merv guards the hat while Kevin fetches another cabinet, hoping to produce the mayor without interrupting her. Merv stops him just as the cabinet begins to wobble.",
+            "turn": "From inside comes Prunella’s call for the final vote, followed by a chorus of ayes.",
+            "outcome": "The roundabout passes. Prunella announces that the meeting is adjourned and asks to be let out before Kevin tries anything else."
+          },
+          "scene_5": {
+            "viewpoint": "The Great Kevin",
+            "summary": "Together, the rivals lift the hat. The mayor, clerk, fire chief, cabinets and sausage rolls tumble out, followed by a large, indignant juggling ferret.",
+            "turn": "The hall steward points to the strict ban on indoor livestock. The ferret bows and presents Prunella with the approved minutes.",
+            "outcome": "Prunella awards Merv and Kevin a joint centenary booking: one to perform, the other to keep the hat on the table. The ferret is hired as minute-taker."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. The supplied conflict and ending are provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons. Use the supplied encounter, cast and world as working material when developing the plan."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nProvisional conflict\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n\nProvisional ending\nThe magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.\n\nEncounter\n{\"history\": \"At the Little Puddle magic show, rival magicians Merv and The Great Kevin both claimed to have vanished the mayor. Neither knew where she was.\", \"action\": \"Merv flourished his cape and shouted, “I shall restore her!” The cape swallowed the town clerk instead. Kevin countered by sawing a cabinet in half; both halves vanished, along with the fire chief and a tray of sausage rolls.\", \"response\": \"From Merv’s top hat came the mayor’s voice: “Motion to approve the new roundabout?” Several muffled voices said aye. Merv and Kevin stared at the hat. The hat burped.\", \"open_choice\": \"Should they lift it, or let the council finish voting?\"}\n\nCharacters\n{\"person_1\": {\"name\": \"Merv\", \"motivation\": \"Merv wants to beat Kevin and win the mayor’s contract for Little Puddle’s centenary show. After losing last year’s booking to Kevin’s juggling ferret, he has remortgaged his rabbit hutch for a spectacular cape.\", \"choice_under_pressure\": \"His cape has swallowed the town clerk. Now the mayor’s voice is coming from his burping top hat, and lifting it might expose his trick—or rescue the clerk.\"}, \"person_2\": {\"name\": \"The Great Kevin\", \"motivation\": \"Kevin wants to remain the town’s favourite magician, though his vanishing cabinet has just taken the fire chief and a tray of sausage rolls. The chief is also his mother, who lent him the cabinet.\", \"choice_under_pressure\": \"He could snatch up Merv’s hat and claim the rescue, but his mother’s muffled “aye” suggests she may be busy.\"}, \"person_3\": {\"name\": \"Mayor Prunella Phipps\", \"motivation\": \"Prunella wants the council to approve a roundabout before the centenary. Years of meetings in the draughty town hall have made her appreciate the hat’s cosy efficiency.\", \"choice_under_pressure\": \"She calls for the final vote as two hands reach for the brim.\"}, \"relationships\": \"Merv and Kevin glare at each other; inside the hat, the clerk clears his throat. The hat burps again.\"}\n\nWorld\n{\"places\": \"The Little Puddle community hall has a stage, twelve folding chairs, and a strict ban on indoor livestock. Inside Merv’s top hat is a surprisingly spacious council chamber, currently fragrant with sausage rolls.\", \"rules\": \"Anything vanished during a magic show lands in the hat. Lifting it returns everyone at once, but also releases whatever the hat has eaten. By town ordinance, council votes count only if the meeting is uninterrupted.\", \"cost_of_choice\": \"Lift the hat, and the mayor returns—but the roundabout vote fails, and something large may emerge. Leave it on the table, and council can finish, though Kevin is already reaching for another cabinet.\"}"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
