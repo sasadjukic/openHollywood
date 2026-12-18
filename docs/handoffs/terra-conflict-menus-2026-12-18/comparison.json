@@ -1,0 +1,154 @@
+{
+  "source_sha256": "8c7eb8999637169efd4252f2ae9061e9d1bf14c0cd809d790fb70ea2a0dad355",
+  "producer_source": "Shortlists supplied in chat after the blind reading on 18 December 2026. Multiple selections allowed. No rankings inferred.",
+  "by_story": [
+    {
+      "story": "Paid in Advance",
+      "kept": [
+        "1B",
+        "2B",
+        "3A",
+        "3C",
+        "4A",
+        "4B",
+        "4C",
+        "5A",
+        "5C"
+      ],
+      "represented": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "1A",
+      "reason": "The empty coffin turns the apparent murder mystery into a tense confrontation over the wife's freedom. The approaching dust storm offers a vivid setting for her return.",
+      "exact": false,
+      "same_conflict": true,
+      "shortlist_for_that_conflict": [
+        "1B"
+      ],
+      "kept_counts_by_generation_order": [
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "first_generated_conflict_display_number": 4
+    },
+    {
+      "story": "At the Gate",
+      "kept": [
+        "1A",
+        "1B",
+        "1C",
+        "2B",
+        "2C",
+        "4C"
+      ],
+      "represented": [
+        "1",
+        "2",
+        "4"
+      ],
+      "terra": "3C",
+      "reason": "The stranger’s choice puts family loyalty against justice, and the wife’s response gives her agency without erasing his betrayal. Their uneasy alliance could sustain suspense even after the ledger is destroyed.",
+      "exact": false,
+      "same_conflict": false,
+      "shortlist_for_that_conflict": [],
+      "kept_counts_by_generation_order": [
+        2,
+        3,
+        0,
+        1,
+        0
+      ],
+      "first_generated_conflict_display_number": 2
+    },
+    {
+      "story": "The Vanishing Mayor",
+      "kept": [
+        "2A",
+        "2B",
+        "2C",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "5C"
+      ],
+      "represented": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "2A",
+      "reason": "The escalating disappearances offer plenty of room for slapstick, and the mayor calmly conducting council business inside a top hat is a wonderfully silly payoff.",
+      "exact": true,
+      "same_conflict": true,
+      "shortlist_for_that_conflict": [
+        "2A",
+        "2B",
+        "2C"
+      ],
+      "kept_counts_by_generation_order": [
+        3,
+        2,
+        1,
+        2,
+        0
+      ],
+      "first_generated_conflict_display_number": 2
+    },
+    {
+      "story": "Before Dusk",
+      "kept": [
+        "1A",
+        "1C",
+        "2A",
+        "2B",
+        "2C",
+        "3A",
+        "3B",
+        "3C",
+        "4B",
+        "4C",
+        "5C"
+      ],
+      "represented": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "3B",
+      "reason": "The locked lantern room and the keeper’s preserved body offer a haunting mystery with a bleak, fitting conclusion. The light going out makes his discovery consequential beyond the island.",
+      "exact": true,
+      "same_conflict": true,
+      "shortlist_for_that_conflict": [
+        "3A",
+        "3B",
+        "3C"
+      ],
+      "kept_counts_by_generation_order": [
+        3,
+        1,
+        2,
+        2,
+        3
+      ],
+      "first_generated_conflict_display_number": 2
+    }
+  ],
+  "post_hoc_kept_by_conflict_generation_position": [
+    11,
+    7,
+    5,
+    6,
+    5
+  ]
+}

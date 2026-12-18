@@ -1,0 +1,28 @@
+{
+  "study": "Experiment D - premise only, five conflicts and three endings v1",
+  "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+  "reading_sha256": {
+    "reader.html": "06c700914d7b3da149e4d7a5163e0ce8eee9910f423b4658dddc71296e878492",
+    "reading.md": "aa415374363f821d4b009b853f34d8285c3a690f7b02489e2aa8a4c1a3fbb535",
+    "paid.md": "04ba25c5a31f11db8bb5df85a8c27350e6f27d81e80dc84eb43cfbc015f6894b",
+    "gate.md": "7be791b3f78cb53d8c2f6778b6424d5b76f8d0c5e1ab65626f0b68d2518fd7ee",
+    "mayor.md": "90b76eac60321710625c9c529676d0b5f2e26fd4661b8bfd6ae36e96db57c694",
+    "dusk.md": "277f7a7d6823726dbed3a3b4d25fe8fe430c255262a450fb2e25da9b8ad97054"
+  },
+  "premises": 4,
+  "conflicts": 20,
+  "endings": 60,
+  "verified_menu_to_reader_mappings": 60,
+  "verified_selector_to_reader_mappings": 60,
+  "usage": {
+    "input": 4873,
+    "output": 3436,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.02327125",
+  "calls": 8,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "sealed_record_sha256": "8c7eb8999637169efd4252f2ae9061e9d1bf14c0cd809d790fb70ea2a0dad355"
+}

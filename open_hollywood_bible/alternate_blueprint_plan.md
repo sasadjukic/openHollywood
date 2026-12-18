@@ -48,6 +48,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment C · Terra’s fifth question · COMPLETE · 2026-12-17.** The producer preferred *Unclaimed* Two. Two stories drew no preference, and no winner was named for *Before Dusk*, where Elias gave up too readily. The question made options more explicit without consistently changing the outcome. [Review and reveal](../docs/handoffs/terra-fifth-question-2026-12-17/producer-review.md) · [Comparison](../docs/handoffs/terra-fifth-question-2026-12-17/comparison.html) · [Proposed conflict exercise](../docs/handoffs/terra-fifth-question-2026-12-17/premise-test.md).
 
+**Experiment D · Terra conflict menus · COMPLETE · 2026-12-18.** The producer kept 34 endings under 17 conflicts. Terra’s one selection per story overlapped on three conflicts and two exact combinations. The earlier Western encounters converged on testimony or conviction before the ending was chosen. Development remains untested for these ideas. [Revealed reader](../docs/handoffs/terra-conflict-menus-2026-12-18/comparison.html) · [Findings and proposed follow-up](../docs/handoffs/terra-conflict-menus-2026-12-18/producer-review.md) · [Method](../docs/handoffs/terra-conflict-menus-2026-12-18/README.md) · [Verification](../docs/handoffs/terra-conflict-menus-2026-12-18/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

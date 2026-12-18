@@ -1,0 +1,338 @@
+{
+  "study": "Experiment D - premise only, five conflicts and three endings v1",
+  "references": {
+    "docs/handoffs/terra-fifth-question-2026-12-17/premise-test.md": "d88a7d95dd9cca2ab50b30257db03bc0e75f746af7c6598d769e2a4b1eb6c5ad",
+    "docs/handoffs/terra-fifth-question-2026-12-17/protocol.json": "f12eb5ff757b42fb8a39682c28f397f10d750acdd2f6c5f23e3e09b397af6446",
+    "docs/handoffs/terra-fifth-question-2026-12-17/reading.md": "a7ba21ecfcfbe9fe529b5795f40f3637f44c06514f10eb49b5986815fae8902a",
+    "docs/handoffs/terra-maturity-2026-12-13/README.md": "f5580a68a8e956057100296bcfc74fb8c07616c1b81f4aca409b6cd763351734"
+  },
+  "rules": [
+    "One request per verbatim premise. No title, plan, cast, review, worked example, creative hints, additional questions or previous conversation. The only addition to the producer request is a brief format instruction.",
+    "Save all four menus before selection. Preserve every supplied choice exactly, including repeated or weak ideas. Each menu is one joint generation. The 60 endings are grouped under 20 conflicts in four responses.",
+    "Shuffle conflicts and the three endings within each conflict before the calls. Use the same shuffled numbers and letters for the producer and the model. Each selection has a fresh context with just its premise and menu, one option code and a short reason. No ranking guidance.",
+    "Keep selections, mapping and editorial notes sealed until the producer has reviewed the material. The producer may keep several possibilities or none. Compare the conflict, ending and full combination separately.",
+    "No retries. Count unreceipted generations at the full slot. No automatic development, drafting or approval."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "50a70548be462406220038641a1c0e958555ce8bb9db61f915f9b4262672a933",
+  "reader_key_sha256": "028e0caad506f212c098bfcb269638aaad27bf3f3189af666b2e20faea182199",
+  "cap": {
+    "seconds": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.18",
+    "menu_usd": "0.03",
+    "selection_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "sha256": "73c4246cc849b372218e15a344e10362ded5a7cc8c4820d0bf1316c14f8ee517"
+    },
+    {
+      "prompt": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.",
+      "sha256": "cabb53c99934e54034a7af1ea78c70cbe35d9f9c5861c4068a3b0fe0a8bba264"
+    },
+    {
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "sha256": "fb4d7f43841314b3a82aedeb903620db0e5e1140efd5e35e0d1fdf2638c512a6"
+    },
+    {
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "sha256": "72aea927cc64d844f50fe1cc743d18972bfc56316dc264f217e3dc887a2c58f0"
+    }
+  ],
+  "instructions": {
+    "menu": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields.",
+    "selection": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+  },
+  "schemas": {
+    "menu": {
+      "type": "object",
+      "properties": {
+        "idea_1": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "ending_1": {
+              "type": "string"
+            },
+            "ending_2": {
+              "type": "string"
+            },
+            "ending_3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "ending_1",
+            "ending_2",
+            "ending_3"
+          ],
+          "additionalProperties": false
+        },
+        "idea_2": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "ending_1": {
+              "type": "string"
+            },
+            "ending_2": {
+              "type": "string"
+            },
+            "ending_3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "ending_1",
+            "ending_2",
+            "ending_3"
+          ],
+          "additionalProperties": false
+        },
+        "idea_3": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "ending_1": {
+              "type": "string"
+            },
+            "ending_2": {
+              "type": "string"
+            },
+            "ending_3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "ending_1",
+            "ending_2",
+            "ending_3"
+          ],
+          "additionalProperties": false
+        },
+        "idea_4": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "ending_1": {
+              "type": "string"
+            },
+            "ending_2": {
+              "type": "string"
+            },
+            "ending_3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "ending_1",
+            "ending_2",
+            "ending_3"
+          ],
+          "additionalProperties": false
+        },
+        "idea_5": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "ending_1": {
+              "type": "string"
+            },
+            "ending_2": {
+              "type": "string"
+            },
+            "ending_3": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "ending_1",
+            "ending_2",
+            "ending_3"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "idea_1",
+        "idea_2",
+        "idea_3",
+        "idea_4",
+        "idea_5"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "1A",
+            "1B",
+            "1C",
+            "2A",
+            "2B",
+            "2C",
+            "3A",
+            "3B",
+            "3C",
+            "4A",
+            "4B",
+            "4C",
+            "5A",
+            "5B",
+            "5C"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "selection",
+      "parents": [
+        1
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "selection",
+      "parents": [
+        2
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "selection",
+      "parents": [
+        3
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "selection",
+      "parents": [
+        4
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    }
+  ]
+}

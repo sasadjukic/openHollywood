@@ -1,0 +1,1641 @@
+{
+  "study": "Experiment D - premise only, five conflicts and three endings v1",
+  "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+  "reading_sha256": {
+    "reader.html": "06c700914d7b3da149e4d7a5163e0ce8eee9910f423b4658dddc71296e878492",
+    "reading.md": "aa415374363f821d4b009b853f34d8285c3a690f7b02489e2aa8a4c1a3fbb535",
+    "paid.md": "04ba25c5a31f11db8bb5df85a8c27350e6f27d81e80dc84eb43cfbc015f6894b",
+    "gate.md": "7be791b3f78cb53d8c2f6778b6424d5b76f8d0c5e1ab65626f0b68d2518fd7ee",
+    "mayor.md": "90b76eac60321710625c9c529676d0b5f2e26fd4661b8bfd6ae36e96db57c694",
+    "dusk.md": "277f7a7d6823726dbed3a3b4d25fe8fe430c255262a450fb2e25da9b8ad97054"
+  },
+  "premises": 4,
+  "conflicts": 20,
+  "endings": 60,
+  "verified_menu_to_reader_mappings": 60,
+  "verified_selector_to_reader_mappings": 60,
+  "usage": {
+    "input": 4873,
+    "output": 3436,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.02327125",
+  "calls": 8,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "legend": "Each display code is a shuffled conflict number and one of its shuffled ending letters. Each permutation row is the source conflict number and its three source endings in display order.",
+  "mask": {
+    "permutations": [
+      [
+        [
+          2,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          1,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          5,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          1
+        ],
+        [
+          5,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          3,
+          1
+        ]
+      ]
+    ],
+    "salt": "7d7b10a0a59b8b1a60249e877579482c46f76bab60340ee161b1186f292254bf"
+  },
+  "menus": [
+    {
+      "title": "Paid in Advance",
+      "genre": "Western suspense · 1887",
+      "slug": "paid",
+      "prompt": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The stranger claims the flower buyer murdered his wife and that her grave holds proof. As a dust storm closes in, the undertaker must choose whether to help exhume her or protect the grieving husband.",
+          "endings": {
+            "1A": "The coffin is empty, and the wife emerges from hiding to confront the stranger, her violent brother, who has come to drag her home.",
+            "1B": "They open the grave and find the wife's body bearing a bullet wound the husband concealed; he reaches for his gun, but the undertaker shoots first.",
+            "1C": "The husband confesses, but the stranger lets him live long enough to face a circuit judge, using the prepaid funeral to pay for his wife's proper burial."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The stranger pays for a funeral because he has seen the flower buyer's name on a list of men marked for death by a powerful cattle baron. The undertaker discovers that his own son is next on the list.",
+          "endings": {
+            "2A": "The baron's men kill the flower buyer, but his funeral draws the whole town together, giving the undertaker a chance to expose the list publicly.",
+            "2B": "The undertaker and the flower buyer ambush the baron's gunmen at the cemetery, and the son rides to the territorial marshal with the list.",
+            "2C": "The son betrays them to the baron, but the stranger reveals himself as an undercover marshal and arrests both father and son."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The name on the receipt belongs to a former outlaw living under an assumed identity, and the stranger is a railroad detective hunting his old gang's stolen payroll. The undertaker knows where the money is buried because he helped the man's wife conceal it.",
+          "endings": {
+            "3A": "The outlaw surrenders the money to save the undertaker, but the detective shoots him anyway and claims the reward.",
+            "3B": "The undertaker and outlaw recover the payroll and use it to buy passage out of town, leaving the detective an empty grave and a useless receipt.",
+            "3C": "The undertaker leads the detective to the payroll, then reveals that the detective was the gang's leader and has come to silence the last witness."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "In an 1887 frontier town, the undertaker recognizes the stranger as a hired killer, but the man on the receipt insists he has no enemies. When the stranger returns for his money, both men must decide whom to trust.",
+          "endings": {
+            "4A": "The victim admits he hired the stranger himself, hoping to collect a bounty on the killer; the undertaker helps him turn the tables.",
+            "4B": "The stranger kills the undertaker instead, then leaves the prepaid receipt pinned to the wrong man's coat.",
+            "4C": "The undertaker hides the intended victim in an empty coffin and stages his burial, drawing the killer into a trap at the graveside."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The stranger says he is the flower buyer's brother, presumed dead since the war, and has come to settle a debt over the woman buried in the cemetery. The undertaker remembers burying the brother years ago and fears one of the men is an impostor.",
+          "endings": {
+            "5A": "The undertaker opens the brother's grave and finds it empty; the returning brother exposes the flower buyer as the man who stole his identity.",
+            "5B": "Both men confess they abandoned the wife during a raid, and the stranger leaves without killing him, forcing them to live with what they did.",
+            "5C": "The stranger is the dead brother's son, seeking revenge for a murder his father described before dying under another name."
+          }
+        }
+      ]
+    },
+    {
+      "title": "At the Gate",
+      "genre": "Western suspense · 1882",
+      "slug": "gate",
+      "prompt": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The wife offers the stranger twice her husband's reward because she believes the man waiting at the ranch is an impostor who murdered her real husband. The stranger must decide whether to trust her before a snowstorm traps them all inside.",
+          "endings": {
+            "1A": "The wife's story is true, but the impostor has already bribed the sheriff. The stranger gets her aboard a freight train, sacrificing his own freedom to delay their pursuers.",
+            "1B": "The stranger finds the real rancher's body beneath the stable and helps the wife expose the impostor. They escape through the storm while the sheriff's posse surrounds the house.",
+            "1C": "The wife invented the impostor to lure the stranger into killing her husband. He uncovers her scheme and leaves her to face the rancher alone."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "In 1882, a stranger returns a rancher's missing wife for a reward, only to learn she fled after witnessing her husband murder a federal marshal. She offers twice the reward for passage across the border, but the rancher's hired riders are already closing in.",
+          "endings": {
+            "2A": "The stranger delivers her to a circuit judge, and her testimony sends the rancher to the gallows. She pays the stranger with money recovered from the marshal's stolen saddlebags.",
+            "2B": "The stranger betrays her for the reward, but she anticipated it and hid the marshal's badge in his saddlebag. When federal deputies arrive, both men are arrested.",
+            "2C": "The riders catch them at the border, where the wife shoots her husband in self-defense. She and the stranger part without exchanging names."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The wife disappeared with a ledger proving that her rancher husband has been stealing cattle from neighboring homesteaders. She offers the stranger twice the reward to take her to the territorial capital, but he recognizes his own father's name among the thieves.",
+          "endings": {
+            "3A": "The rancher catches them at a river crossing and demands the ledger. The wife throws it into the current, then reveals she mailed copies before she vanished.",
+            "3B": "The stranger delivers the ledger despite his father's pleas, and the homesteaders recover their land. The wife uses her share of the settlement to start over.",
+            "3C": "The stranger burns the ledger to protect his father, only to discover the wife has memorized every entry. She testifies anyway, and he must reckon with what he tried to conceal."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The wife offers the stranger twice the reward to take her away because her husband plans to have her committed and seize the land she inherited. The stranger agrees, unaware that the rancher has persuaded the local sheriff she is dangerous.",
+          "endings": {
+            "4A": "The wife produces her father's will before a judge, exposing the rancher's scheme. The stranger rides on after accepting only enough money to replace his wounded horse.",
+            "4B": "The wife escapes, but the stranger is jailed for kidnapping. Months later, she returns with a lawyer and the evidence needed to free him.",
+            "4C": "The sheriff catches them but recognizes the physician's commitment papers as forgeries. He arrests the rancher and escorts the wife to safety."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The stranger who returns the wife is secretly her brother, presumed dead after a robbery years earlier. She offers him twice the reward to take her away before her rancher husband discovers that she helped hide the stolen gold beneath his barn.",
+          "endings": {
+            "5A": "The brother takes the gold and abandons her, but the rancher catches him on the trail. The wife uses the confusion to escape with a single saddlebag and a new name.",
+            "5B": "The rancher finds the gold first and offers to keep their secret if his wife stays. She refuses, and the siblings surrender to the sheriff rather than let him profit.",
+            "5C": "The siblings recover the gold and flee, but she leaves an anonymous note directing the robbed bank to its share. Her brother discovers the missing money only after they cross the state line."
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Vanishing Mayor",
+      "genre": "Farce",
+      "slug": "mayor",
+      "prompt": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The deputy mayor threatens to cancel the magic show unless the rivals produce the missing mayor before the town's annual group photograph.",
+          "endings": {
+            "1A": "The rivals dress as the mayor for the photograph, only for the real mayor to appear dressed as both of them.",
+            "1B": "The photographer asks everyone to say 'abracadabra,' and the mayor pops up from behind the camera to say 'cheese.'",
+            "1C": "The mayor rolls into the photograph inside a giant transparent ball, furious that nobody noticed her waving."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.",
+          "endings": {
+            "2A": "The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.",
+            "2B": "The vanished townspeople return in a parade, having followed a sign reading 'Free Cake This Way.'",
+            "2C": "The mayor emerges from the concession stand with everyone's missing rabbits and demands a refund."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A visiting talent scout offers a television contract to whichever magician can find the mayor, prompting increasingly ridiculous searches.",
+          "endings": {
+            "3A": "The magicians find the mayor judging a pie contest next door, and the scout signs the pie instead.",
+            "3B": "Neither finds her, but their frantic search becomes a hit television series called 'Where's the Mayor?'",
+            "3C": "The scout turns out to be the mayor in a fake mustache, testing whether either magician can follow simple instructions."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "Both magicians insist the mayor is hidden in the other's equipment, so they sabotage each other's acts while the audience assumes it's all part of the show.",
+          "endings": {
+            "4A": "The mayor reveals she left early to avoid judging the contest, and the audience elects her to another term for her wisdom.",
+            "4B": "Their sabotaged props collapse into a magnificent float, carrying the mayor back from the restroom.",
+            "4C": "The mayor appears onstage disguised as a dove and awards the rivals a joint prize for accidental comedy."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The mayor's enormous ceremonial hat remains onstage, and both magicians try to prove she is underneath it without actually lifting it.",
+          "endings": {
+            "5A": "The mayor calls from home to say she lent her hat to a scarecrow and never attended the show.",
+            "5B": "The hat opens like a trapdoor, and the mayor climbs out of the orchestra pit with a trombone and no explanation.",
+            "5C": "A sneeze sends the hat flying, revealing the mayor's poodle wearing the chain of office."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Before Dusk",
+      "genre": "Gothic horror · 1906",
+      "slug": "dusk",
+      "prompt": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The keeper recognizes tonight's supper in the photograph as a meal he has not prepared: a pie made from the island's poisonous black berries. With a government inspector due before nightfall, he suspects someone intends to murder them both.",
+          "endings": {
+            "1A": "The inspector confesses that he sends the photographs to warn keepers of the island's power to make images real. Together they fast until dawn, but the next picture shows an empty table and two graves.",
+            "1B": "He feeds the pie to the sea, and a vast pale hand rises to take it. The inspector photographs the hand, giving the keeper proof that the island must be abandoned.",
+            "1C": "The keeper serves bread instead, yet the inspector dies after eating it. In the photograph, the pie has been replaced by a loaf."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "In 1906, an island lighthouse keeper receives a photograph of himself serving his missing wife for supper, although she drowned ten years ago. At dusk, she knocks at the door.",
+          "endings": {
+            "2A": "He burns the photograph and follows her voice to the shore, where he finds the camera buried with her. Its final plate shows him climbing into her grave.",
+            "2B": "He bars the door, but the lantern goes dark and a ship founders on the rocks. The next photograph shows the drowned passengers gathering outside.",
+            "2C": "He lets her in and discovers the photograph shows her seated at the table, not on it; by morning, his own chair is empty and the sea has returned her body."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "Today's photograph shows the keeper eating alone while a corpse hangs behind him, wearing his own clothes. As a storm cuts off the island, he discovers that every previous photograph was taken from inside the locked lantern room.",
+          "endings": {
+            "3A": "He climbs into the lantern room and poses as the corpse, tricking the thing behind the camera into coming close. He traps it in the lens, which thereafter casts a human shadow across the sea.",
+            "3B": "He breaks into the lantern room and finds his own body hanging there, preserved since a fall the previous winter. At dawn, the photographs stop, and so does the light.",
+            "3C": "He cuts down the waiting noose and smashes the camera, but the next morning a fresh photograph lies under the door, taken from directly behind him."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.",
+          "endings": {
+            "4A": "He destroys the submerged bell by dropping the lighthouse lens onto it. The dead remain below, though the unlit tower sends a mail steamer onto the rocks.",
+            "4B": "He plugs her ears with wax and binds her to the bed, but at dawn finds seawater in her lungs and a place set for him in the next photograph.",
+            "4C": "His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The photograph shows the keeper dining with a stranger whose face has been scratched away. When a shipwrecked man reaches the island before dusk, the keeper recognizes the coat but cannot decide whether to shelter him.",
+          "endings": {
+            "5A": "He leaves the man outside, only to find the supper photograph unchanged except for a second figure at the window: the stranger, drowned and smiling.",
+            "5B": "He tears the photograph in two and shares his meal on the shore. At dawn, the lighthouse is gone, and the stranger admits he came to rescue the keeper from a tower that sank a century ago.",
+            "5C": "The keeper welcomes him, then sees his own face emerge beneath the scratches. By morning, the stranger has taken his place in the lighthouse and no one remembers the keeper."
+          }
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03",
+      "source_sha256": "73c4246cc849b372218e15a344e10362ded5a7cc8c4820d0bf1316c14f8ee517",
+      "parent_sha256": [],
+      "request_sha256": "a70f188820fd3eb9030e1096d97c7f73c999fbf869d8caf94c355dfec8999e50",
+      "terra_sha256": "c205beafdd612f3c1c150542b0335cc48fd68eda4dce78413f81fa2a7d6bea67",
+      "input_versions": [
+        "05307736-3076-582d-8e7e-4975840240e1",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "45e27bbf-ff7a-5d35-a671-980d040d5034"
+      ],
+      "time": "2026-12-18T11:04:04.469197+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.03",
+      "counted_input": 348,
+      "finished": "2026-12-18T11:04:28.082106+00:00",
+      "state": "valid",
+      "counted_usd": "0.00421",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "c205beafdd612f3c1c150542b0335cc48fd68eda4dce78413f81fa2a7d6bea67",
+        "input": 348,
+        "output": 755,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 348,
+        "status": "completed",
+        "created_at": "2026-12-18T11:04:04+00:00",
+        "total_ms": 25202,
+        "estimated_usd": "0.00421"
+      },
+      "response": {
+        "idea_1": {
+          "conflict": "In an 1887 frontier town, the undertaker recognizes the stranger as a hired killer, but the man on the receipt insists he has no enemies. When the stranger returns for his money, both men must decide whom to trust.",
+          "ending_1": "The undertaker hides the intended victim in an empty coffin and stages his burial, drawing the killer into a trap at the graveside.",
+          "ending_2": "The victim admits he hired the stranger himself, hoping to collect a bounty on the killer; the undertaker helps him turn the tables.",
+          "ending_3": "The stranger kills the undertaker instead, then leaves the prepaid receipt pinned to the wrong man's coat."
+        },
+        "idea_2": {
+          "conflict": "The stranger claims the flower buyer murdered his wife and that her grave holds proof. As a dust storm closes in, the undertaker must choose whether to help exhume her or protect the grieving husband.",
+          "ending_1": "They open the grave and find the wife's body bearing a bullet wound the husband concealed; he reaches for his gun, but the undertaker shoots first.",
+          "ending_2": "The coffin is empty, and the wife emerges from hiding to confront the stranger, her violent brother, who has come to drag her home.",
+          "ending_3": "The husband confesses, but the stranger lets him live long enough to face a circuit judge, using the prepaid funeral to pay for his wife's proper burial."
+        },
+        "idea_3": {
+          "conflict": "The name on the receipt belongs to a former outlaw living under an assumed identity, and the stranger is a railroad detective hunting his old gang's stolen payroll. The undertaker knows where the money is buried because he helped the man's wife conceal it.",
+          "ending_1": "The undertaker leads the detective to the payroll, then reveals that the detective was the gang's leader and has come to silence the last witness.",
+          "ending_2": "The outlaw surrenders the money to save the undertaker, but the detective shoots him anyway and claims the reward.",
+          "ending_3": "The undertaker and outlaw recover the payroll and use it to buy passage out of town, leaving the detective an empty grave and a useless receipt."
+        },
+        "idea_4": {
+          "conflict": "The stranger pays for a funeral because he has seen the flower buyer's name on a list of men marked for death by a powerful cattle baron. The undertaker discovers that his own son is next on the list.",
+          "ending_1": "The undertaker and the flower buyer ambush the baron's gunmen at the cemetery, and the son rides to the territorial marshal with the list.",
+          "ending_2": "The son betrays them to the baron, but the stranger reveals himself as an undercover marshal and arrests both father and son.",
+          "ending_3": "The baron's men kill the flower buyer, but his funeral draws the whole town together, giving the undertaker a chance to expose the list publicly."
+        },
+        "idea_5": {
+          "conflict": "The stranger says he is the flower buyer's brother, presumed dead since the war, and has come to settle a debt over the woman buried in the cemetery. The undertaker remembers burying the brother years ago and fears one of the men is an impostor.",
+          "ending_1": "The undertaker opens the brother's grave and finds it empty; the returning brother exposes the flower buyer as the man who stole his identity.",
+          "ending_2": "The stranger is the dead brother's son, seeking revenge for a murder his father described before dying under another name.",
+          "ending_3": "Both men confess they abandoned the wife during a raid, and the stranger leaves without killing him, forcing them to live with what they did."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "idea_1": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_2": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_3": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_4": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_5": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "idea_1",
+            "idea_2",
+            "idea_3",
+            "idea_4",
+            "idea_5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03",
+      "source_sha256": "cabb53c99934e54034a7af1ea78c70cbe35d9f9c5861c4068a3b0fe0a8bba264",
+      "parent_sha256": [],
+      "request_sha256": "e4e1a9e98c03c3d86fd6484ba6c470bc190beaea94cf6f0403d5b02313a852be",
+      "terra_sha256": "04504ce3ee7d9ea665cee8429014886c28e80b783532e7d69daf6c7e3c131796",
+      "input_versions": [
+        "c0915ae9-a965-5dcf-affe-1360921b9c45",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "b621492e-d616-54c5-bf9d-b47e995b4255"
+      ],
+      "time": "2026-12-18T11:04:28.528876+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.03",
+      "counted_input": 351,
+      "finished": "2026-12-18T11:04:57.003271+00:00",
+      "state": "valid",
+      "counted_usd": "0.00503875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "04504ce3ee7d9ea665cee8429014886c28e80b783532e7d69daf6c7e3c131796",
+        "input": 351,
+        "output": 920,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 351,
+        "status": "completed",
+        "created_at": "2026-12-18T11:04:32+00:00",
+        "total_ms": 28686,
+        "estimated_usd": "0.00503875"
+      },
+      "response": {
+        "idea_1": {
+          "conflict": "In 1882, a stranger returns a rancher's missing wife for a reward, only to learn she fled after witnessing her husband murder a federal marshal. She offers twice the reward for passage across the border, but the rancher's hired riders are already closing in.",
+          "ending_1": "The stranger delivers her to a circuit judge, and her testimony sends the rancher to the gallows. She pays the stranger with money recovered from the marshal's stolen saddlebags.",
+          "ending_2": "The riders catch them at the border, where the wife shoots her husband in self-defense. She and the stranger part without exchanging names.",
+          "ending_3": "The stranger betrays her for the reward, but she anticipated it and hid the marshal's badge in his saddlebag. When federal deputies arrive, both men are arrested."
+        },
+        "idea_2": {
+          "conflict": "The wife offers the stranger twice her husband's reward because she believes the man waiting at the ranch is an impostor who murdered her real husband. The stranger must decide whether to trust her before a snowstorm traps them all inside.",
+          "ending_1": "The stranger finds the real rancher's body beneath the stable and helps the wife expose the impostor. They escape through the storm while the sheriff's posse surrounds the house.",
+          "ending_2": "The wife's story is true, but the impostor has already bribed the sheriff. The stranger gets her aboard a freight train, sacrificing his own freedom to delay their pursuers.",
+          "ending_3": "The wife invented the impostor to lure the stranger into killing her husband. He uncovers her scheme and leaves her to face the rancher alone."
+        },
+        "idea_3": {
+          "conflict": "The wife disappeared with a ledger proving that her rancher husband has been stealing cattle from neighboring homesteaders. She offers the stranger twice the reward to take her to the territorial capital, but he recognizes his own father's name among the thieves.",
+          "ending_1": "The stranger delivers the ledger despite his father's pleas, and the homesteaders recover their land. The wife uses her share of the settlement to start over.",
+          "ending_2": "The stranger burns the ledger to protect his father, only to discover the wife has memorized every entry. She testifies anyway, and he must reckon with what he tried to conceal.",
+          "ending_3": "The rancher catches them at a river crossing and demands the ledger. The wife throws it into the current, then reveals she mailed copies before she vanished."
+        },
+        "idea_4": {
+          "conflict": "The wife offers the stranger twice the reward to take her away because her husband plans to have her committed and seize the land she inherited. The stranger agrees, unaware that the rancher has persuaded the local sheriff she is dangerous.",
+          "ending_1": "The wife produces her father's will before a judge, exposing the rancher's scheme. The stranger rides on after accepting only enough money to replace his wounded horse.",
+          "ending_2": "The sheriff catches them but recognizes the physician's commitment papers as forgeries. He arrests the rancher and escorts the wife to safety.",
+          "ending_3": "The wife escapes, but the stranger is jailed for kidnapping. Months later, she returns with a lawyer and the evidence needed to free him."
+        },
+        "idea_5": {
+          "conflict": "The stranger who returns the wife is secretly her brother, presumed dead after a robbery years earlier. She offers him twice the reward to take her away before her rancher husband discovers that she helped hide the stolen gold beneath his barn.",
+          "ending_1": "The siblings recover the gold and flee, but she leaves an anonymous note directing the robbed bank to its share. Her brother discovers the missing money only after they cross the state line.",
+          "ending_2": "The rancher finds the gold first and offers to keep their secret if his wife stays. She refuses, and the siblings surrender to the sheriff rather than let him profit.",
+          "ending_3": "The brother takes the gold and abandons her, but the rancher catches him on the trail. The wife uses the confusion to escape with a single saddlebag and a new name."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "idea_1": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_2": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_3": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_4": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_5": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "idea_1",
+            "idea_2",
+            "idea_3",
+            "idea_4",
+            "idea_5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03",
+      "source_sha256": "fb4d7f43841314b3a82aedeb903620db0e5e1140efd5e35e0d1fdf2638c512a6",
+      "parent_sha256": [],
+      "request_sha256": "f8a1f346d9bbff7b12db3e0a86513cf3ce08080ba3c208da5be0443df69cc1c9",
+      "terra_sha256": "43c8f6992dec703509e564809d15c9ed98a7ab570aca558858010c0a9e0a8d4d",
+      "input_versions": [
+        "19b98aae-2647-52ac-b13b-e37fb9399c5f",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "8b6851f4-bb6f-581f-9b5b-7a8862914602"
+      ],
+      "time": "2026-12-18T11:04:57.499930+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.03",
+      "counted_input": 338,
+      "finished": "2026-12-18T11:05:19.646228+00:00",
+      "state": "valid",
+      "counted_usd": "0.0036125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "43c8f6992dec703509e564809d15c9ed98a7ab570aca558858010c0a9e0a8d4d",
+        "input": 338,
+        "output": 638,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 338,
+        "status": "completed",
+        "created_at": "2026-12-18T11:04:57+00:00",
+        "total_ms": 22419,
+        "estimated_usd": "0.0036125"
+      },
+      "response": {
+        "idea_1": {
+          "conflict": "The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.",
+          "ending_1": "The mayor emerges from the concession stand with everyone's missing rabbits and demands a refund.",
+          "ending_2": "The vanished townspeople return in a parade, having followed a sign reading 'Free Cake This Way.'",
+          "ending_3": "The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting."
+        },
+        "idea_2": {
+          "conflict": "Both magicians insist the mayor is hidden in the other's equipment, so they sabotage each other's acts while the audience assumes it's all part of the show.",
+          "ending_1": "The mayor appears onstage disguised as a dove and awards the rivals a joint prize for accidental comedy.",
+          "ending_2": "Their sabotaged props collapse into a magnificent float, carrying the mayor back from the restroom.",
+          "ending_3": "The mayor reveals she left early to avoid judging the contest, and the audience elects her to another term for her wisdom."
+        },
+        "idea_3": {
+          "conflict": "The mayor's enormous ceremonial hat remains onstage, and both magicians try to prove she is underneath it without actually lifting it.",
+          "ending_1": "A sneeze sends the hat flying, revealing the mayor's poodle wearing the chain of office.",
+          "ending_2": "The mayor calls from home to say she lent her hat to a scarecrow and never attended the show.",
+          "ending_3": "The hat opens like a trapdoor, and the mayor climbs out of the orchestra pit with a trombone and no explanation."
+        },
+        "idea_4": {
+          "conflict": "A visiting talent scout offers a television contract to whichever magician can find the mayor, prompting increasingly ridiculous searches.",
+          "ending_1": "The scout turns out to be the mayor in a fake mustache, testing whether either magician can follow simple instructions.",
+          "ending_2": "The magicians find the mayor judging a pie contest next door, and the scout signs the pie instead.",
+          "ending_3": "Neither finds her, but their frantic search becomes a hit television series called 'Where's the Mayor?'"
+        },
+        "idea_5": {
+          "conflict": "The deputy mayor threatens to cancel the magic show unless the rivals produce the missing mayor before the town's annual group photograph.",
+          "ending_1": "The mayor rolls into the photograph inside a giant transparent ball, furious that nobody noticed her waving.",
+          "ending_2": "The rivals dress as the mayor for the photograph, only for the real mayor to appear dressed as both of them.",
+          "ending_3": "The photographer asks everyone to say 'abracadabra,' and the mayor pops up from behind the camera to say 'cheese.'"
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "idea_1": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_2": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_3": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_4": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_5": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "idea_1",
+            "idea_2",
+            "idea_3",
+            "idea_4",
+            "idea_5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "kind": "menu",
+      "parents": [],
+      "input_limit": 2048,
+      "output_limit": 5120,
+      "slot_usd": "0.03",
+      "source_sha256": "72aea927cc64d844f50fe1cc743d18972bfc56316dc264f217e3dc887a2c58f0",
+      "parent_sha256": [],
+      "request_sha256": "f3c203fa463ee4f5de3b7e5d9201770992ceb819ce23ee0fce4b10ad7c41b971",
+      "terra_sha256": "54f2a17a17a72be0c358b151bb282dbac82e39379f86ce767ae04118e1d28d5c",
+      "input_versions": [
+        "2cbda8cc-e788-5cf1-9315-48a29e8b1ad5",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "2022f906-289b-5ad1-8c61-34efa06beb6e"
+      ],
+      "time": "2026-12-18T11:05:20.274690+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.03",
+      "counted_input": 348,
+      "finished": "2026-12-18T11:05:45.355087+00:00",
+      "state": "valid",
+      "counted_usd": "0.00501",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "54f2a17a17a72be0c358b151bb282dbac82e39379f86ce767ae04118e1d28d5c",
+        "input": 348,
+        "output": 915,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 348,
+        "status": "completed",
+        "created_at": "2026-12-18T11:05:20+00:00",
+        "total_ms": 25452,
+        "estimated_usd": "0.00501"
+      },
+      "response": {
+        "idea_1": {
+          "conflict": "In 1906, an island lighthouse keeper receives a photograph of himself serving his missing wife for supper, although she drowned ten years ago. At dusk, she knocks at the door.",
+          "ending_1": "He lets her in and discovers the photograph shows her seated at the table, not on it; by morning, his own chair is empty and the sea has returned her body.",
+          "ending_2": "He bars the door, but the lantern goes dark and a ship founders on the rocks. The next photograph shows the drowned passengers gathering outside.",
+          "ending_3": "He burns the photograph and follows her voice to the shore, where he finds the camera buried with her. Its final plate shows him climbing into her grave."
+        },
+        "idea_2": {
+          "conflict": "The photograph shows the keeper dining with a stranger whose face has been scratched away. When a shipwrecked man reaches the island before dusk, the keeper recognizes the coat but cannot decide whether to shelter him.",
+          "ending_1": "The keeper welcomes him, then sees his own face emerge beneath the scratches. By morning, the stranger has taken his place in the lighthouse and no one remembers the keeper.",
+          "ending_2": "He leaves the man outside, only to find the supper photograph unchanged except for a second figure at the window: the stranger, drowned and smiling.",
+          "ending_3": "He tears the photograph in two and shares his meal on the shore. At dawn, the lighthouse is gone, and the stranger admits he came to rescue the keeper from a tower that sank a century ago."
+        },
+        "idea_3": {
+          "conflict": "The early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.",
+          "ending_1": "He plugs her ears with wax and binds her to the bed, but at dawn finds seawater in her lungs and a place set for him in the next photograph.",
+          "ending_2": "He destroys the submerged bell by dropping the lighthouse lens onto it. The dead remain below, though the unlit tower sends a mail steamer onto the rocks.",
+          "ending_3": "His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village."
+        },
+        "idea_4": {
+          "conflict": "The keeper recognizes tonight's supper in the photograph as a meal he has not prepared: a pie made from the island's poisonous black berries. With a government inspector due before nightfall, he suspects someone intends to murder them both.",
+          "ending_1": "The inspector confesses that he sends the photographs to warn keepers of the island's power to make images real. Together they fast until dawn, but the next picture shows an empty table and two graves.",
+          "ending_2": "The keeper serves bread instead, yet the inspector dies after eating it. In the photograph, the pie has been replaced by a loaf.",
+          "ending_3": "He feeds the pie to the sea, and a vast pale hand rises to take it. The inspector photographs the hand, giving the keeper proof that the island must be abandoned."
+        },
+        "idea_5": {
+          "conflict": "Today's photograph shows the keeper eating alone while a corpse hangs behind him, wearing his own clothes. As a storm cuts off the island, he discovers that every previous photograph was taken from inside the locked lantern room.",
+          "ending_1": "He breaks into the lantern room and finds his own body hanging there, preserved since a fall the previous winter. At dawn, the photographs stop, and so does the light.",
+          "ending_2": "He cuts down the waiting noose and smashes the camera, but the next morning a fresh photograph lies under the door, taken from directly behind him.",
+          "ending_3": "He climbs into the lantern room and poses as the corpse, tricking the thing behind the camera into coming close. He traps it in the lens, which thereafter casts a human shadow across the sea."
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "idea_1": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_2": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_3": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_4": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            },
+            "idea_5": {
+              "type": "object",
+              "properties": {
+                "conflict": {
+                  "type": "string"
+                },
+                "ending_1": {
+                  "type": "string"
+                },
+                "ending_2": {
+                  "type": "string"
+                },
+                "ending_3": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "conflict",
+                "ending_1",
+                "ending_2",
+                "ending_3"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "idea_1",
+            "idea_2",
+            "idea_3",
+            "idea_4",
+            "idea_5"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "selection",
+      "parents": [
+        1
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015",
+      "source_sha256": "73c4246cc849b372218e15a344e10362ded5a7cc8c4820d0bf1316c14f8ee517",
+      "parent_sha256": [
+        "ab09329bb1fed3f9658a9fe022c8cd0e7a2f889be4f27dfa8de16f340d273b18"
+      ],
+      "request_sha256": "677b0ba18c0e97cc27241ea32d06ce3f6aaeb0e4a8728fdfa30ebf64fc1878ee",
+      "terra_sha256": "5d858f76c7cf66f4e3735d752b36d0181c9ee09852a9dd45e938c028fa5e5f44",
+      "input_versions": [
+        "05307736-3076-582d-8e7e-4975840240e1",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "bafec330-87f1-5e31-83bc-0d5ebab42684",
+        "1db2ff38-5aa0-5798-9377-0a3e68fbeeae"
+      ],
+      "time": "2026-12-18T11:05:45.857143+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.015",
+      "counted_input": 883,
+      "finished": "2026-12-18T11:05:48.996892+00:00",
+      "state": "valid",
+      "counted_usd": "0.00134875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "5d858f76c7cf66f4e3735d752b36d0181c9ee09852a9dd45e938c028fa5e5f44",
+        "input": 883,
+        "output": 49,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 883,
+        "status": "completed",
+        "created_at": "2026-12-18T11:05:46+00:00",
+        "total_ms": 3346,
+        "estimated_usd": "0.00134875"
+      },
+      "response": {
+        "choice": "1A",
+        "reason": "The empty coffin turns the apparent murder mystery into a tense confrontation over the wife's freedom. The approaching dust storm offers a vivid setting for her return."
+      },
+      "decoded": {
+        "source_idea": 2,
+        "source_ending": 2
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife's grave.\n\nConflict 1\nThe stranger claims the flower buyer murdered his wife and that her grave holds proof. As a dust storm closes in, the undertaker must choose whether to help exhume her or protect the grieving husband.\n1A · The coffin is empty, and the wife emerges from hiding to confront the stranger, her violent brother, who has come to drag her home.\n1B · They open the grave and find the wife's body bearing a bullet wound the husband concealed; he reaches for his gun, but the undertaker shoots first.\n1C · The husband confesses, but the stranger lets him live long enough to face a circuit judge, using the prepaid funeral to pay for his wife's proper burial.\n\nConflict 2\nThe stranger pays for a funeral because he has seen the flower buyer's name on a list of men marked for death by a powerful cattle baron. The undertaker discovers that his own son is next on the list.\n2A · The baron's men kill the flower buyer, but his funeral draws the whole town together, giving the undertaker a chance to expose the list publicly.\n2B · The undertaker and the flower buyer ambush the baron's gunmen at the cemetery, and the son rides to the territorial marshal with the list.\n2C · The son betrays them to the baron, but the stranger reveals himself as an undercover marshal and arrests both father and son.\n\nConflict 3\nThe name on the receipt belongs to a former outlaw living under an assumed identity, and the stranger is a railroad detective hunting his old gang's stolen payroll. The undertaker knows where the money is buried because he helped the man's wife conceal it.\n3A · The outlaw surrenders the money to save the undertaker, but the detective shoots him anyway and claims the reward.\n3B · The undertaker and outlaw recover the payroll and use it to buy passage out of town, leaving the detective an empty grave and a useless receipt.\n3C · The undertaker leads the detective to the payroll, then reveals that the detective was the gang's leader and has come to silence the last witness.\n\nConflict 4\nIn an 1887 frontier town, the undertaker recognizes the stranger as a hired killer, but the man on the receipt insists he has no enemies. When the stranger returns for his money, both men must decide whom to trust.\n4A · The victim admits he hired the stranger himself, hoping to collect a bounty on the killer; the undertaker helps him turn the tables.\n4B · The stranger kills the undertaker instead, then leaves the prepaid receipt pinned to the wrong man's coat.\n4C · The undertaker hides the intended victim in an empty coffin and stages his burial, drawing the killer into a trap at the graveside.\n\nConflict 5\nThe stranger says he is the flower buyer's brother, presumed dead since the war, and has come to settle a debt over the woman buried in the cemetery. The undertaker remembers burying the brother years ago and fears one of the men is an impostor.\n5A · The undertaker opens the brother's grave and finds it empty; the returning brother exposes the flower buyer as the man who stole his identity.\n5B · Both men confess they abandoned the wife during a raid, and the stranger leaves without killing him, forcing them to live with what they did.\n5C · The stranger is the dead brother's son, seeking revenge for a murder his father described before dying under another name."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1A",
+                "1B",
+                "1C",
+                "2A",
+                "2B",
+                "2C",
+                "3A",
+                "3B",
+                "3C",
+                "4A",
+                "4B",
+                "4C",
+                "5A",
+                "5B",
+                "5C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "selection",
+      "parents": [
+        2
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015",
+      "source_sha256": "cabb53c99934e54034a7af1ea78c70cbe35d9f9c5861c4068a3b0fe0a8bba264",
+      "parent_sha256": [
+        "ce56d7e76ab7d85a47cc7dd43159d2a1b775e6a51d38edd3315b97fa57149afe"
+      ],
+      "request_sha256": "4a639b84e15c971dffe7a85e3158c961576e0c593b0e81a814b213308bb68239",
+      "terra_sha256": "f63261fac4dcee1d90a491263bcb0a02efd1efb6ba8072c9885d6776be8c7422",
+      "input_versions": [
+        "c0915ae9-a965-5dcf-affe-1360921b9c45",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "64df0e97-2e3d-51a5-a048-53e629f5ee2f",
+        "03b274d5-82a1-5385-91ef-36242ea5afab"
+      ],
+      "time": "2026-12-18T11:05:49.606361+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.015",
+      "counted_input": 970,
+      "finished": "2026-12-18T11:05:52.819851+00:00",
+      "state": "valid",
+      "counted_usd": "0.0014975",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f63261fac4dcee1d90a491263bcb0a02efd1efb6ba8072c9885d6776be8c7422",
+        "input": 970,
+        "output": 57,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 970,
+        "status": "completed",
+        "created_at": "2026-12-18T11:05:49+00:00",
+        "total_ms": 3463,
+        "estimated_usd": "0.0014975"
+      },
+      "response": {
+        "choice": "3C",
+        "reason": "The stranger’s choice puts family loyalty against justice, and the wife’s response gives her agency without erasing his betrayal. Their uneasy alliance could sustain suspense even after the ledger is destroyed."
+      },
+      "decoded": {
+        "source_idea": 3,
+        "source_ending": 2
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.\n\nConflict 1\nThe wife offers the stranger twice her husband's reward because she believes the man waiting at the ranch is an impostor who murdered her real husband. The stranger must decide whether to trust her before a snowstorm traps them all inside.\n1A · The wife's story is true, but the impostor has already bribed the sheriff. The stranger gets her aboard a freight train, sacrificing his own freedom to delay their pursuers.\n1B · The stranger finds the real rancher's body beneath the stable and helps the wife expose the impostor. They escape through the storm while the sheriff's posse surrounds the house.\n1C · The wife invented the impostor to lure the stranger into killing her husband. He uncovers her scheme and leaves her to face the rancher alone.\n\nConflict 2\nIn 1882, a stranger returns a rancher's missing wife for a reward, only to learn she fled after witnessing her husband murder a federal marshal. She offers twice the reward for passage across the border, but the rancher's hired riders are already closing in.\n2A · The stranger delivers her to a circuit judge, and her testimony sends the rancher to the gallows. She pays the stranger with money recovered from the marshal's stolen saddlebags.\n2B · The stranger betrays her for the reward, but she anticipated it and hid the marshal's badge in his saddlebag. When federal deputies arrive, both men are arrested.\n2C · The riders catch them at the border, where the wife shoots her husband in self-defense. She and the stranger part without exchanging names.\n\nConflict 3\nThe wife disappeared with a ledger proving that her rancher husband has been stealing cattle from neighboring homesteaders. She offers the stranger twice the reward to take her to the territorial capital, but he recognizes his own father's name among the thieves.\n3A · The rancher catches them at a river crossing and demands the ledger. The wife throws it into the current, then reveals she mailed copies before she vanished.\n3B · The stranger delivers the ledger despite his father's pleas, and the homesteaders recover their land. The wife uses her share of the settlement to start over.\n3C · The stranger burns the ledger to protect his father, only to discover the wife has memorized every entry. She testifies anyway, and he must reckon with what he tried to conceal.\n\nConflict 4\nThe wife offers the stranger twice the reward to take her away because her husband plans to have her committed and seize the land she inherited. The stranger agrees, unaware that the rancher has persuaded the local sheriff she is dangerous.\n4A · The wife produces her father's will before a judge, exposing the rancher's scheme. The stranger rides on after accepting only enough money to replace his wounded horse.\n4B · The wife escapes, but the stranger is jailed for kidnapping. Months later, she returns with a lawyer and the evidence needed to free him.\n4C · The sheriff catches them but recognizes the physician's commitment papers as forgeries. He arrests the rancher and escorts the wife to safety.\n\nConflict 5\nThe stranger who returns the wife is secretly her brother, presumed dead after a robbery years earlier. She offers him twice the reward to take her away before her rancher husband discovers that she helped hide the stolen gold beneath his barn.\n5A · The brother takes the gold and abandons her, but the rancher catches him on the trail. The wife uses the confusion to escape with a single saddlebag and a new name.\n5B · The rancher finds the gold first and offers to keep their secret if his wife stays. She refuses, and the siblings surrender to the sheriff rather than let him profit.\n5C · The siblings recover the gold and flee, but she leaves an anonymous note directing the robbed bank to its share. Her brother discovers the missing money only after they cross the state line."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1A",
+                "1B",
+                "1C",
+                "2A",
+                "2B",
+                "2C",
+                "3A",
+                "3B",
+                "3C",
+                "4A",
+                "4B",
+                "4C",
+                "5A",
+                "5B",
+                "5C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "kind": "selection",
+      "parents": [
+        3
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015",
+      "source_sha256": "fb4d7f43841314b3a82aedeb903620db0e5e1140efd5e35e0d1fdf2638c512a6",
+      "parent_sha256": [
+        "e2dccf81ffb438efda29a292da496ccacc4ccdea303daa299ab679b3a5f2b781"
+      ],
+      "request_sha256": "f2b5018fd5fdd55cead8f767317c94f421dc3fe7121f18319155d6d42f69c628",
+      "terra_sha256": "0628af3944181e4004f64c67c85a8d266591fdfb404436cd96754f568b8eda28",
+      "input_versions": [
+        "19b98aae-2647-52ac-b13b-e37fb9399c5f",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "f613401c-e0b5-54d1-8c59-591a84fd75a4",
+        "0b1fb305-0637-5297-a3d0-7d1cafccb369"
+      ],
+      "time": "2026-12-18T11:05:53.279849+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.015",
+      "counted_input": 673,
+      "finished": "2026-12-18T11:05:56.191034+00:00",
+      "state": "valid",
+      "counted_usd": "0.00108625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0628af3944181e4004f64c67c85a8d266591fdfb404436cd96754f568b8eda28",
+        "input": 673,
+        "output": 49,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 673,
+        "status": "completed",
+        "created_at": "2026-12-18T11:05:53+00:00",
+        "total_ms": 3140,
+        "estimated_usd": "0.00108625"
+      },
+      "response": {
+        "choice": "2A",
+        "reason": "The escalating disappearances offer plenty of room for slapstick, and the mayor calmly conducting council business inside a top hat is a wonderfully silly payoff."
+      },
+      "decoded": {
+        "source_idea": 1,
+        "source_ending": 3
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.\n\nConflict 1\nThe deputy mayor threatens to cancel the magic show unless the rivals produce the missing mayor before the town's annual group photograph.\n1A · The rivals dress as the mayor for the photograph, only for the real mayor to appear dressed as both of them.\n1B · The photographer asks everyone to say 'abracadabra,' and the mayor pops up from behind the camera to say 'cheese.'\n1C · The mayor rolls into the photograph inside a giant transparent ball, furious that nobody noticed her waving.\n\nConflict 2\nThe rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.\n2A · The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.\n2B · The vanished townspeople return in a parade, having followed a sign reading 'Free Cake This Way.'\n2C · The mayor emerges from the concession stand with everyone's missing rabbits and demands a refund.\n\nConflict 3\nA visiting talent scout offers a television contract to whichever magician can find the mayor, prompting increasingly ridiculous searches.\n3A · The magicians find the mayor judging a pie contest next door, and the scout signs the pie instead.\n3B · Neither finds her, but their frantic search becomes a hit television series called 'Where's the Mayor?'\n3C · The scout turns out to be the mayor in a fake mustache, testing whether either magician can follow simple instructions.\n\nConflict 4\nBoth magicians insist the mayor is hidden in the other's equipment, so they sabotage each other's acts while the audience assumes it's all part of the show.\n4A · The mayor reveals she left early to avoid judging the contest, and the audience elects her to another term for her wisdom.\n4B · Their sabotaged props collapse into a magnificent float, carrying the mayor back from the restroom.\n4C · The mayor appears onstage disguised as a dove and awards the rivals a joint prize for accidental comedy.\n\nConflict 5\nThe mayor's enormous ceremonial hat remains onstage, and both magicians try to prove she is underneath it without actually lifting it.\n5A · The mayor calls from home to say she lent her hat to a scarecrow and never attended the show.\n5B · The hat opens like a trapdoor, and the mayor climbs out of the orchestra pit with a trombone and no explanation.\n5C · A sneeze sends the hat flying, revealing the mayor's poodle wearing the chain of office."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1A",
+                "1B",
+                "1C",
+                "2A",
+                "2B",
+                "2C",
+                "3A",
+                "3B",
+                "3C",
+                "4A",
+                "4B",
+                "4C",
+                "5A",
+                "5B",
+                "5C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "kind": "selection",
+      "parents": [
+        4
+      ],
+      "input_limit": 8192,
+      "output_limit": 768,
+      "slot_usd": "0.015",
+      "source_sha256": "72aea927cc64d844f50fe1cc743d18972bfc56316dc264f217e3dc887a2c58f0",
+      "parent_sha256": [
+        "dd030fef62fbce6a7666745dd2ba95a13a5ac17bd76e5f18825282a7f23ed849"
+      ],
+      "request_sha256": "28178ba6e3b71667bc17e4aaf458c7ab44a7baf1cc8cd96b8424d1737acf72e5",
+      "terra_sha256": "46269d53a1036884f7f9a7b056ee371d540eedd68081e25fc2af74742f62ccbd",
+      "input_versions": [
+        "2cbda8cc-e788-5cf1-9315-48a29e8b1ad5",
+        "d53181ca-36d5-5c57-a54d-a116193f7b84",
+        "3918cbfb-8da7-5538-b523-03c376adc4cd",
+        "baa26d1b-c4fa-57ee-9392-34f63e46715d"
+      ],
+      "time": "2026-12-18T11:05:56.670929+00:00",
+      "protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "reserved_usd": "0.015",
+      "counted_input": 962,
+      "finished": "2026-12-18T11:05:59.696453+00:00",
+      "state": "valid",
+      "counted_usd": "0.0014675",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "46269d53a1036884f7f9a7b056ee371d540eedd68081e25fc2af74742f62ccbd",
+        "input": 962,
+        "output": 53,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 962,
+        "status": "completed",
+        "created_at": "2026-12-18T11:05:56+00:00",
+        "total_ms": 3266,
+        "estimated_usd": "0.0014675"
+      },
+      "response": {
+        "choice": "3B",
+        "reason": "The locked lantern room and the keeper’s preserved body offer a haunting mystery with a bleak, fitting conclusion. The light going out makes his discovery consequential beyond the island."
+      },
+      "decoded": {
+        "source_idea": 5,
+        "source_ending": 1
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night's supper slipped under the door. Today the picture of tonight's supper arrives before dusk.\n\nConflict 1\nThe keeper recognizes tonight's supper in the photograph as a meal he has not prepared: a pie made from the island's poisonous black berries. With a government inspector due before nightfall, he suspects someone intends to murder them both.\n1A · The inspector confesses that he sends the photographs to warn keepers of the island's power to make images real. Together they fast until dawn, but the next picture shows an empty table and two graves.\n1B · He feeds the pie to the sea, and a vast pale hand rises to take it. The inspector photographs the hand, giving the keeper proof that the island must be abandoned.\n1C · The keeper serves bread instead, yet the inspector dies after eating it. In the photograph, the pie has been replaced by a loaf.\n\nConflict 2\nIn 1906, an island lighthouse keeper receives a photograph of himself serving his missing wife for supper, although she drowned ten years ago. At dusk, she knocks at the door.\n2A · He burns the photograph and follows her voice to the shore, where he finds the camera buried with her. Its final plate shows him climbing into her grave.\n2B · He bars the door, but the lantern goes dark and a ship founders on the rocks. The next photograph shows the drowned passengers gathering outside.\n2C · He lets her in and discovers the photograph shows her seated at the table, not on it; by morning, his own chair is empty and the sea has returned her body.\n\nConflict 3\nToday's photograph shows the keeper eating alone while a corpse hangs behind him, wearing his own clothes. As a storm cuts off the island, he discovers that every previous photograph was taken from inside the locked lantern room.\n3A · He climbs into the lantern room and poses as the corpse, tricking the thing behind the camera into coming close. He traps it in the lens, which thereafter casts a human shadow across the sea.\n3B · He breaks into the lantern room and finds his own body hanging there, preserved since a fall the previous winter. At dawn, the photographs stop, and so does the light.\n3C · He cuts down the waiting noose and smashes the camera, but the next morning a fresh photograph lies under the door, taken from directly behind him.\n\nConflict 4\nThe early photograph shows a lavish supper laid out for the island's long-dead inhabitants, with the keeper's young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.\n4A · He destroys the submerged bell by dropping the lighthouse lens onto it. The dead remain below, though the unlit tower sends a mail steamer onto the rocks.\n4B · He plugs her ears with wax and binds her to the bed, but at dawn finds seawater in her lungs and a place set for him in the next photograph.\n4C · His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.\n\nConflict 5\nThe photograph shows the keeper dining with a stranger whose face has been scratched away. When a shipwrecked man reaches the island before dusk, the keeper recognizes the coat but cannot decide whether to shelter him.\n5A · He leaves the man outside, only to find the supper photograph unchanged except for a second figure at the window: the stranger, drowned and smiling.\n5B · He tears the photograph in two and shares his meal on the shore. At dawn, the lighthouse is gone, and the stranger admits he came to rescue the keeper from a tower that sank a century ago.\n5C · The keeper welcomes him, then sees his own face emerge beneath the scratches. By morning, the stranger has taken his place in the lighthouse and no one remembers the keeper."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1A",
+                "1B",
+                "1C",
+                "2A",
+                "2B",
+                "2C",
+                "3A",
+                "3B",
+                "3C",
+                "4A",
+                "4B",
+                "4C",
+                "5A",
+                "5B",
+                "5C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

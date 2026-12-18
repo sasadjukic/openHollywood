@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment D · The reveal · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+
+
+.option.kept{background:#e6efe4;border-color:var(--pine)}
+.option.pick{border-color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}
+.code{flex-wrap:wrap;font-size:.8rem;gap:.5rem}
+.badge{font-weight:650;font-size:.78rem;letter-spacing:0;text-transform:none}
+.pick .badge,.choice{color:var(--rust)}
+nav a:hover,.reviewbar a:hover,.tail a:hover{text-decoration:underline}
+.summary{margin:1.8rem auto 0;max-width:58rem;text-align:center}
+.summary p{margin:.7rem auto}
+.summary .guide{margin:.7rem auto 1.4rem}
+.intro{margin-bottom:1rem}
+.choice{font:650 .95rem var(--ui)}
+.choice a{text-decoration:underline;color:inherit}
+.why{font-size:1.12em;max-width:43em}
+.tail{font-size:.95rem;font-weight:600;flex-wrap:wrap;padding:1.15rem 0}
+article{scroll-margin-top:.25rem}
+article+article{border-top:1px solid var(--line)}
+@media(max-width:990px){main{padding-inline:1.25rem}body{font-size:1rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.jump{display:none}}
+@media(max-width:750px){.brand .series{display:none}nav{grid-template-columns:1fr 1fr}.endings{grid-template-columns:1fr}.reviewbar{position:static}.group{scroll-margin-top:0;padding:1.1rem 0}.intro{margin-top:1.3rem}.jump{display:flex}.prompt,.conflict{font-size:1.06rem}.tail{font-size:.87rem}.summary{margin-top:.85rem}nav a{padding:.7rem 0}}
+@media print{header,nav,.jump,.tail{display:none}.reviewbar{position:static}body{font-size:10pt}article+article{break-before:page}.endings{grid-template-columns:repeat(3,1fr)}.group{break-inside:avoid;padding-block:.65rem}.intro{margin:.85rem auto}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment D</span></div>
+<a class="btn" href="reader.html" target="_blank" rel="noopener">Blind reader ↗</a>
+</header>
+<nav aria-label="Stories">
+<a href="#paid"><span>01</span>Paid in Advance</a>
+<a href="#gate"><span>02</span>At the Gate</a>
+<a href="#mayor"><span>03</span>The Vanishing Mayor</a>
+<a href="#dusk"><span>04</span>Before Dusk</a>
+</nav>
+<div class="summary"><p class="tag">18 December 2026 &nbsp; / &nbsp; Selections revealed</p>
+<p>You kept 34 of 60 endings across 17 conflicts. Terra chose one ending per story. Two of those four choices were on your shortlist.</p>
+<p class="guide">Green marks your shortlist. A copper outline marks Terra’s pick. Labels and wording match the blind reader.</p></div>
+<article id="paid" aria-labelledby="title0">
+<div class="intro"><p class="tag">Story 01 &nbsp; / &nbsp; Western suspense · 1887</p><h1 id="title0">Paid in Advance</h1>
+<p class="prompt">Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife&#x27;s grave.</p></div>
+<div class="summary"><p class="choice">Terra chose <a href="#paid-1">1A</a> &nbsp; · &nbsp; Same conflict, different ending</p>
+<p class="why">“The empty coffin turns the apparent murder mystery into a tense confrontation over the wife&#x27;s freedom. The approaching dust storm offers a vivid setting for her return.”</p></div>
+<div class="reviewbar"><div class="jump">Conflict <a href="#paid-1">1</a><a href="#paid-2">2</a><a href="#paid-3">3</a><a href="#paid-4">4</a><a href="#paid-5">5</a></div>
+<span class="status">Your shortlist &nbsp; · &nbsp; 1B, 2B, 3A, 3C, 4A, 4B, 4C, 5A, 5C</span><a href="#top">All stories ↑</a></div>
+<section id="paid-1" class="group"><h2 class="tag">Conflict 1</h2>
+<p class="conflict">The stranger claims the flower buyer murdered his wife and that her grave holds proof. As a dust storm closes in, the undertaker must choose whether to help exhume her or protect the grieving husband.</p><div class="endings">
+<div class="option pick" data-code="1A"><h3 class="code">Ending 1A<span class="badge">Terra’s pick</span></h3><p class="text">The coffin is empty, and the wife emerges from hiding to confront the stranger, her violent brother, who has come to drag her home.</p></div>
+<div class="option kept" data-code="1B"><h3 class="code">Ending 1B<span class="badge">Your shortlist</span></h3><p class="text">They open the grave and find the wife&#x27;s body bearing a bullet wound the husband concealed; he reaches for his gun, but the undertaker shoots first.</p></div>
+<div class="option" data-code="1C"><h3 class="code">Ending 1C<span class="badge"></span></h3><p class="text">The husband confesses, but the stranger lets him live long enough to face a circuit judge, using the prepaid funeral to pay for his wife&#x27;s proper burial.</p></div>
+</div></section>
+<section id="paid-2" class="group"><h2 class="tag">Conflict 2</h2>
+<p class="conflict">The stranger pays for a funeral because he has seen the flower buyer&#x27;s name on a list of men marked for death by a powerful cattle baron. The undertaker discovers that his own son is next on the list.</p><div class="endings">
+<div class="option" data-code="2A"><h3 class="code">Ending 2A<span class="badge"></span></h3><p class="text">The baron&#x27;s men kill the flower buyer, but his funeral draws the whole town together, giving the undertaker a chance to expose the list publicly.</p></div>
+<div class="option kept" data-code="2B"><h3 class="code">Ending 2B<span class="badge">Your shortlist</span></h3><p class="text">The undertaker and the flower buyer ambush the baron&#x27;s gunmen at the cemetery, and the son rides to the territorial marshal with the list.</p></div>
+<div class="option" data-code="2C"><h3 class="code">Ending 2C<span class="badge"></span></h3><p class="text">The son betrays them to the baron, but the stranger reveals himself as an undercover marshal and arrests both father and son.</p></div>
+</div></section>
+<section id="paid-3" class="group"><h2 class="tag">Conflict 3</h2>
+<p class="conflict">The name on the receipt belongs to a former outlaw living under an assumed identity, and the stranger is a railroad detective hunting his old gang&#x27;s stolen payroll. The undertaker knows where the money is buried because he helped the man&#x27;s wife conceal it.</p><div class="endings">
+<div class="option kept" data-code="3A"><h3 class="code">Ending 3A<span class="badge">Your shortlist</span></h3><p class="text">The outlaw surrenders the money to save the undertaker, but the detective shoots him anyway and claims the reward.</p></div>
+<div class="option" data-code="3B"><h3 class="code">Ending 3B<span class="badge"></span></h3><p class="text">The undertaker and outlaw recover the payroll and use it to buy passage out of town, leaving the detective an empty grave and a useless receipt.</p></div>
+<div class="option kept" data-code="3C"><h3 class="code">Ending 3C<span class="badge">Your shortlist</span></h3><p class="text">The undertaker leads the detective to the payroll, then reveals that the detective was the gang&#x27;s leader and has come to silence the last witness.</p></div>
+</div></section>
+<section id="paid-4" class="group"><h2 class="tag">Conflict 4</h2>
+<p class="conflict">In an 1887 frontier town, the undertaker recognizes the stranger as a hired killer, but the man on the receipt insists he has no enemies. When the stranger returns for his money, both men must decide whom to trust.</p><div class="endings">
+<div class="option kept" data-code="4A"><h3 class="code">Ending 4A<span class="badge">Your shortlist</span></h3><p class="text">The victim admits he hired the stranger himself, hoping to collect a bounty on the killer; the undertaker helps him turn the tables.</p></div>
+<div class="option kept" data-code="4B"><h3 class="code">Ending 4B<span class="badge">Your shortlist</span></h3><p class="text">The stranger kills the undertaker instead, then leaves the prepaid receipt pinned to the wrong man&#x27;s coat.</p></div>
+<div class="option kept" data-code="4C"><h3 class="code">Ending 4C<span class="badge">Your shortlist</span></h3><p class="text">The undertaker hides the intended victim in an empty coffin and stages his burial, drawing the killer into a trap at the graveside.</p></div>
+</div></section>
+<section id="paid-5" class="group"><h2 class="tag">Conflict 5</h2>
+<p class="conflict">The stranger says he is the flower buyer&#x27;s brother, presumed dead since the war, and has come to settle a debt over the woman buried in the cemetery. The undertaker remembers burying the brother years ago and fears one of the men is an impostor.</p><div class="endings">
+<div class="option kept" data-code="5A"><h3 class="code">Ending 5A<span class="badge">Your shortlist</span></h3><p class="text">The undertaker opens the brother&#x27;s grave and finds it empty; the returning brother exposes the flower buyer as the man who stole his identity.</p></div>
+<div class="option" data-code="5B"><h3 class="code">Ending 5B<span class="badge"></span></h3><p class="text">Both men confess they abandoned the wife during a raid, and the stranger leaves without killing him, forcing them to live with what they did.</p></div>
+<div class="option kept" data-code="5C"><h3 class="code">Ending 5C<span class="badge">Your shortlist</span></h3><p class="text">The stranger is the dead brother&#x27;s son, seeking revenge for a murder his father described before dying under another name.</p></div>
+</div></section>
+<div class="tail"><a href="#top">All stories ↑</a><a href="#gate">At the Gate →</a></div></article>
+<article id="gate" aria-labelledby="title1">
+<div class="intro"><p class="tag">Story 02 &nbsp; / &nbsp; Western suspense · 1882</p><h1 id="title1">At the Gate</h1>
+<p class="prompt">Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.</p></div>
+<div class="summary"><p class="choice">Terra chose <a href="#gate-3">3C</a> &nbsp; · &nbsp; Different conflict</p>
+<p class="why">“The stranger’s choice puts family loyalty against justice, and the wife’s response gives her agency without erasing his betrayal. Their uneasy alliance could sustain suspense even after the ledger is destroyed.”</p></div>
+<div class="reviewbar"><div class="jump">Conflict <a href="#gate-1">1</a><a href="#gate-2">2</a><a href="#gate-3">3</a><a href="#gate-4">4</a><a href="#gate-5">5</a></div>
+<span class="status">Your shortlist &nbsp; · &nbsp; 1A, 1B, 1C, 2B, 2C, 4C</span><a href="#top">All stories ↑</a></div>
+<section id="gate-1" class="group"><h2 class="tag">Conflict 1</h2>
+<p class="conflict">The wife offers the stranger twice her husband&#x27;s reward because she believes the man waiting at the ranch is an impostor who murdered her real husband. The stranger must decide whether to trust her before a snowstorm traps them all inside.</p><div class="endings">
+<div class="option kept" data-code="1A"><h3 class="code">Ending 1A<span class="badge">Your shortlist</span></h3><p class="text">The wife&#x27;s story is true, but the impostor has already bribed the sheriff. The stranger gets her aboard a freight train, sacrificing his own freedom to delay their pursuers.</p></div>
+<div class="option kept" data-code="1B"><h3 class="code">Ending 1B<span class="badge">Your shortlist</span></h3><p class="text">The stranger finds the real rancher&#x27;s body beneath the stable and helps the wife expose the impostor. They escape through the storm while the sheriff&#x27;s posse surrounds the house.</p></div>
+<div class="option kept" data-code="1C"><h3 class="code">Ending 1C<span class="badge">Your shortlist</span></h3><p class="text">The wife invented the impostor to lure the stranger into killing her husband. He uncovers her scheme and leaves her to face the rancher alone.</p></div>
+</div></section>
+<section id="gate-2" class="group"><h2 class="tag">Conflict 2</h2>
+<p class="conflict">In 1882, a stranger returns a rancher&#x27;s missing wife for a reward, only to learn she fled after witnessing her husband murder a federal marshal. She offers twice the reward for passage across the border, but the rancher&#x27;s hired riders are already closing in.</p><div class="endings">
+<div class="option" data-code="2A"><h3 class="code">Ending 2A<span class="badge"></span></h3><p class="text">The stranger delivers her to a circuit judge, and her testimony sends the rancher to the gallows. She pays the stranger with money recovered from the marshal&#x27;s stolen saddlebags.</p></div>
+<div class="option kept" data-code="2B"><h3 class="code">Ending 2B<span class="badge">Your shortlist</span></h3><p class="text">The stranger betrays her for the reward, but she anticipated it and hid the marshal&#x27;s badge in his saddlebag. When federal deputies arrive, both men are arrested.</p></div>
+<div class="option kept" data-code="2C"><h3 class="code">Ending 2C<span class="badge">Your shortlist</span></h3><p class="text">The riders catch them at the border, where the wife shoots her husband in self-defense. She and the stranger part without exchanging names.</p></div>
+</div></section>
+<section id="gate-3" class="group"><h2 class="tag">Conflict 3</h2>
+<p class="conflict">The wife disappeared with a ledger proving that her rancher husband has been stealing cattle from neighboring homesteaders. She offers the stranger twice the reward to take her to the territorial capital, but he recognizes his own father&#x27;s name among the thieves.</p><div class="endings">
+<div class="option" data-code="3A"><h3 class="code">Ending 3A<span class="badge"></span></h3><p class="text">The rancher catches them at a river crossing and demands the ledger. The wife throws it into the current, then reveals she mailed copies before she vanished.</p></div>
+<div class="option" data-code="3B"><h3 class="code">Ending 3B<span class="badge"></span></h3><p class="text">The stranger delivers the ledger despite his father&#x27;s pleas, and the homesteaders recover their land. The wife uses her share of the settlement to start over.</p></div>
+<div class="option pick" data-code="3C"><h3 class="code">Ending 3C<span class="badge">Terra’s pick</span></h3><p class="text">The stranger burns the ledger to protect his father, only to discover the wife has memorized every entry. She testifies anyway, and he must reckon with what he tried to conceal.</p></div>
+</div></section>
+<section id="gate-4" class="group"><h2 class="tag">Conflict 4</h2>
+<p class="conflict">The wife offers the stranger twice the reward to take her away because her husband plans to have her committed and seize the land she inherited. The stranger agrees, unaware that the rancher has persuaded the local sheriff she is dangerous.</p><div class="endings">
+<div class="option" data-code="4A"><h3 class="code">Ending 4A<span class="badge"></span></h3><p class="text">The wife produces her father&#x27;s will before a judge, exposing the rancher&#x27;s scheme. The stranger rides on after accepting only enough money to replace his wounded horse.</p></div>
+<div class="option" data-code="4B"><h3 class="code">Ending 4B<span class="badge"></span></h3><p class="text">The wife escapes, but the stranger is jailed for kidnapping. Months later, she returns with a lawyer and the evidence needed to free him.</p></div>
+<div class="option kept" data-code="4C"><h3 class="code">Ending 4C<span class="badge">Your shortlist</span></h3><p class="text">The sheriff catches them but recognizes the physician&#x27;s commitment papers as forgeries. He arrests the rancher and escorts the wife to safety.</p></div>
+</div></section>
+<section id="gate-5" class="group"><h2 class="tag">Conflict 5</h2>
+<p class="conflict">The stranger who returns the wife is secretly her brother, presumed dead after a robbery years earlier. She offers him twice the reward to take her away before her rancher husband discovers that she helped hide the stolen gold beneath his barn.</p><div class="endings">
+<div class="option" data-code="5A"><h3 class="code">Ending 5A<span class="badge"></span></h3><p class="text">The brother takes the gold and abandons her, but the rancher catches him on the trail. The wife uses the confusion to escape with a single saddlebag and a new name.</p></div>
+<div class="option" data-code="5B"><h3 class="code">Ending 5B<span class="badge"></span></h3><p class="text">The rancher finds the gold first and offers to keep their secret if his wife stays. She refuses, and the siblings surrender to the sheriff rather than let him profit.</p></div>
+<div class="option" data-code="5C"><h3 class="code">Ending 5C<span class="badge"></span></h3><p class="text">The siblings recover the gold and flee, but she leaves an anonymous note directing the robbed bank to its share. Her brother discovers the missing money only after they cross the state line.</p></div>
+</div></section>
+<div class="tail"><a href="#top">All stories ↑</a><a href="#mayor">The Vanishing Mayor →</a></div></article>
+<article id="mayor" aria-labelledby="title2">
+<div class="intro"><p class="tag">Story 03 &nbsp; / &nbsp; Farce</p><h1 id="title2">The Vanishing Mayor</h1>
+<p class="prompt">Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<div class="summary"><p class="choice">Terra chose <a href="#mayor-2">2A</a> &nbsp; · &nbsp; On your shortlist</p>
+<p class="why">“The escalating disappearances offer plenty of room for slapstick, and the mayor calmly conducting council business inside a top hat is a wonderfully silly payoff.”</p></div>
+<div class="reviewbar"><div class="jump">Conflict <a href="#mayor-1">1</a><a href="#mayor-2">2</a><a href="#mayor-3">3</a><a href="#mayor-4">4</a><a href="#mayor-5">5</a></div>
+<span class="status">Your shortlist &nbsp; · &nbsp; 2A, 2B, 2C, 3B, 3C, 4A, 4B, 5C</span><a href="#top">All stories ↑</a></div>
+<section id="mayor-1" class="group"><h2 class="tag">Conflict 1</h2>
+<p class="conflict">The deputy mayor threatens to cancel the magic show unless the rivals produce the missing mayor before the town&#x27;s annual group photograph.</p><div class="endings">
+<div class="option" data-code="1A"><h3 class="code">Ending 1A<span class="badge"></span></h3><p class="text">The rivals dress as the mayor for the photograph, only for the real mayor to appear dressed as both of them.</p></div>
+<div class="option" data-code="1B"><h3 class="code">Ending 1B<span class="badge"></span></h3><p class="text">The photographer asks everyone to say &#x27;abracadabra,&#x27; and the mayor pops up from behind the camera to say &#x27;cheese.&#x27;</p></div>
+<div class="option" data-code="1C"><h3 class="code">Ending 1C<span class="badge"></span></h3><p class="text">The mayor rolls into the photograph inside a giant transparent ball, furious that nobody noticed her waving.</p></div>
+</div></section>
+<section id="mayor-2" class="group"><h2 class="tag">Conflict 2</h2>
+<p class="conflict">The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.</p><div class="endings">
+<div class="option kept pick" data-code="2A"><h3 class="code">Ending 2A<span class="badge">You and Terra</span></h3><p class="text">The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.</p></div>
+<div class="option kept" data-code="2B"><h3 class="code">Ending 2B<span class="badge">Your shortlist</span></h3><p class="text">The vanished townspeople return in a parade, having followed a sign reading &#x27;Free Cake This Way.&#x27;</p></div>
+<div class="option kept" data-code="2C"><h3 class="code">Ending 2C<span class="badge">Your shortlist</span></h3><p class="text">The mayor emerges from the concession stand with everyone&#x27;s missing rabbits and demands a refund.</p></div>
+</div></section>
+<section id="mayor-3" class="group"><h2 class="tag">Conflict 3</h2>
+<p class="conflict">A visiting talent scout offers a television contract to whichever magician can find the mayor, prompting increasingly ridiculous searches.</p><div class="endings">
+<div class="option" data-code="3A"><h3 class="code">Ending 3A<span class="badge"></span></h3><p class="text">The magicians find the mayor judging a pie contest next door, and the scout signs the pie instead.</p></div>
+<div class="option kept" data-code="3B"><h3 class="code">Ending 3B<span class="badge">Your shortlist</span></h3><p class="text">Neither finds her, but their frantic search becomes a hit television series called &#x27;Where&#x27;s the Mayor?&#x27;</p></div>
+<div class="option kept" data-code="3C"><h3 class="code">Ending 3C<span class="badge">Your shortlist</span></h3><p class="text">The scout turns out to be the mayor in a fake mustache, testing whether either magician can follow simple instructions.</p></div>
+</div></section>
+<section id="mayor-4" class="group"><h2 class="tag">Conflict 4</h2>
+<p class="conflict">Both magicians insist the mayor is hidden in the other&#x27;s equipment, so they sabotage each other&#x27;s acts while the audience assumes it&#x27;s all part of the show.</p><div class="endings">
+<div class="option kept" data-code="4A"><h3 class="code">Ending 4A<span class="badge">Your shortlist</span></h3><p class="text">The mayor reveals she left early to avoid judging the contest, and the audience elects her to another term for her wisdom.</p></div>
+<div class="option kept" data-code="4B"><h3 class="code">Ending 4B<span class="badge">Your shortlist</span></h3><p class="text">Their sabotaged props collapse into a magnificent float, carrying the mayor back from the restroom.</p></div>
+<div class="option" data-code="4C"><h3 class="code">Ending 4C<span class="badge"></span></h3><p class="text">The mayor appears onstage disguised as a dove and awards the rivals a joint prize for accidental comedy.</p></div>
+</div></section>
+<section id="mayor-5" class="group"><h2 class="tag">Conflict 5</h2>
+<p class="conflict">The mayor&#x27;s enormous ceremonial hat remains onstage, and both magicians try to prove she is underneath it without actually lifting it.</p><div class="endings">
+<div class="option" data-code="5A"><h3 class="code">Ending 5A<span class="badge"></span></h3><p class="text">The mayor calls from home to say she lent her hat to a scarecrow and never attended the show.</p></div>
+<div class="option" data-code="5B"><h3 class="code">Ending 5B<span class="badge"></span></h3><p class="text">The hat opens like a trapdoor, and the mayor climbs out of the orchestra pit with a trombone and no explanation.</p></div>
+<div class="option kept" data-code="5C"><h3 class="code">Ending 5C<span class="badge">Your shortlist</span></h3><p class="text">A sneeze sends the hat flying, revealing the mayor&#x27;s poodle wearing the chain of office.</p></div>
+</div></section>
+<div class="tail"><a href="#top">All stories ↑</a><a href="#dusk">Before Dusk →</a></div></article>
+<article id="dusk" aria-labelledby="title3">
+<div class="intro"><p class="tag">Story 04 &nbsp; / &nbsp; Gothic horror · 1906</p><h1 id="title3">Before Dusk</h1>
+<p class="prompt">Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<div class="summary"><p class="choice">Terra chose <a href="#dusk-3">3B</a> &nbsp; · &nbsp; On your shortlist</p>
+<p class="why">“The locked lantern room and the keeper’s preserved body offer a haunting mystery with a bleak, fitting conclusion. The light going out makes his discovery consequential beyond the island.”</p></div>
+<div class="reviewbar"><div class="jump">Conflict <a href="#dusk-1">1</a><a href="#dusk-2">2</a><a href="#dusk-3">3</a><a href="#dusk-4">4</a><a href="#dusk-5">5</a></div>
+<span class="status">Your shortlist &nbsp; · &nbsp; 1A, 1C, 2A, 2B, 2C, 3A, 3B, 3C, 4B, 4C, 5C</span><a href="#top">All stories ↑</a></div>
+<section id="dusk-1" class="group"><h2 class="tag">Conflict 1</h2>
+<p class="conflict">The keeper recognizes tonight&#x27;s supper in the photograph as a meal he has not prepared: a pie made from the island&#x27;s poisonous black berries. With a government inspector due before nightfall, he suspects someone intends to murder them both.</p><div class="endings">
+<div class="option kept" data-code="1A"><h3 class="code">Ending 1A<span class="badge">Your shortlist</span></h3><p class="text">The inspector confesses that he sends the photographs to warn keepers of the island&#x27;s power to make images real. Together they fast until dawn, but the next picture shows an empty table and two graves.</p></div>
+<div class="option" data-code="1B"><h3 class="code">Ending 1B<span class="badge"></span></h3><p class="text">He feeds the pie to the sea, and a vast pale hand rises to take it. The inspector photographs the hand, giving the keeper proof that the island must be abandoned.</p></div>
+<div class="option kept" data-code="1C"><h3 class="code">Ending 1C<span class="badge">Your shortlist</span></h3><p class="text">The keeper serves bread instead, yet the inspector dies after eating it. In the photograph, the pie has been replaced by a loaf.</p></div>
+</div></section>
+<section id="dusk-2" class="group"><h2 class="tag">Conflict 2</h2>
+<p class="conflict">In 1906, an island lighthouse keeper receives a photograph of himself serving his missing wife for supper, although she drowned ten years ago. At dusk, she knocks at the door.</p><div class="endings">
+<div class="option kept" data-code="2A"><h3 class="code">Ending 2A<span class="badge">Your shortlist</span></h3><p class="text">He burns the photograph and follows her voice to the shore, where he finds the camera buried with her. Its final plate shows him climbing into her grave.</p></div>
+<div class="option kept" data-code="2B"><h3 class="code">Ending 2B<span class="badge">Your shortlist</span></h3><p class="text">He bars the door, but the lantern goes dark and a ship founders on the rocks. The next photograph shows the drowned passengers gathering outside.</p></div>
+<div class="option kept" data-code="2C"><h3 class="code">Ending 2C<span class="badge">Your shortlist</span></h3><p class="text">He lets her in and discovers the photograph shows her seated at the table, not on it; by morning, his own chair is empty and the sea has returned her body.</p></div>
+</div></section>
+<section id="dusk-3" class="group"><h2 class="tag">Conflict 3</h2>
+<p class="conflict">Today&#x27;s photograph shows the keeper eating alone while a corpse hangs behind him, wearing his own clothes. As a storm cuts off the island, he discovers that every previous photograph was taken from inside the locked lantern room.</p><div class="endings">
+<div class="option kept" data-code="3A"><h3 class="code">Ending 3A<span class="badge">Your shortlist</span></h3><p class="text">He climbs into the lantern room and poses as the corpse, tricking the thing behind the camera into coming close. He traps it in the lens, which thereafter casts a human shadow across the sea.</p></div>
+<div class="option kept pick" data-code="3B"><h3 class="code">Ending 3B<span class="badge">You and Terra</span></h3><p class="text">He breaks into the lantern room and finds his own body hanging there, preserved since a fall the previous winter. At dawn, the photographs stop, and so does the light.</p></div>
+<div class="option kept" data-code="3C"><h3 class="code">Ending 3C<span class="badge">Your shortlist</span></h3><p class="text">He cuts down the waiting noose and smashes the camera, but the next morning a fresh photograph lies under the door, taken from directly behind him.</p></div>
+</div></section>
+<section id="dusk-4" class="group"><h2 class="tag">Conflict 4</h2>
+<p class="conflict">The early photograph shows a lavish supper laid out for the island&#x27;s long-dead inhabitants, with the keeper&#x27;s young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.</p><div class="endings">
+<div class="option" data-code="4A"><h3 class="code">Ending 4A<span class="badge"></span></h3><p class="text">He destroys the submerged bell by dropping the lighthouse lens onto it. The dead remain below, though the unlit tower sends a mail steamer onto the rocks.</p></div>
+<div class="option kept" data-code="4B"><h3 class="code">Ending 4B<span class="badge">Your shortlist</span></h3><p class="text">He plugs her ears with wax and binds her to the bed, but at dawn finds seawater in her lungs and a place set for him in the next photograph.</p></div>
+<div class="option kept" data-code="4C"><h3 class="code">Ending 4C<span class="badge">Your shortlist</span></h3><p class="text">His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.</p></div>
+</div></section>
+<section id="dusk-5" class="group"><h2 class="tag">Conflict 5</h2>
+<p class="conflict">The photograph shows the keeper dining with a stranger whose face has been scratched away. When a shipwrecked man reaches the island before dusk, the keeper recognizes the coat but cannot decide whether to shelter him.</p><div class="endings">
+<div class="option" data-code="5A"><h3 class="code">Ending 5A<span class="badge"></span></h3><p class="text">He leaves the man outside, only to find the supper photograph unchanged except for a second figure at the window: the stranger, drowned and smiling.</p></div>
+<div class="option" data-code="5B"><h3 class="code">Ending 5B<span class="badge"></span></h3><p class="text">He tears the photograph in two and shares his meal on the shore. At dawn, the lighthouse is gone, and the stranger admits he came to rescue the keeper from a tower that sank a century ago.</p></div>
+<div class="option kept" data-code="5C"><h3 class="code">Ending 5C<span class="badge">Your shortlist</span></h3><p class="text">The keeper welcomes him, then sees his own face emerge beneath the scratches. By morning, the stranger has taken his place in the lighthouse and no one remembers the keeper.</p></div>
+</div></section>
+<div class="tail"><a href="#top">All stories ↑</a><a href="#paid">Paid in Advance →</a></div></article>
+</main>
+</body>
+</html>

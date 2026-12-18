@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment D · Terra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment D</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+<nav aria-label="Stories">
+<a href="#paid"><span>01</span>Paid in Advance</a>
+<a href="#gate"><span>02</span>At the Gate</a>
+<a href="#mayor"><span>03</span>The Vanishing Mayor</a>
+<a href="#dusk"><span>04</span>Before Dusk</a>
+</nav>
+<article id="paid" aria-labelledby="title0">
+<div class="intro"><p class="tag">Story 01 &nbsp; / &nbsp; Western suspense · 1887</p><h1 id="title0">Paid in Advance</h1>
+<p class="prompt">Write a Western suspense story set in 1887. A stranger pays the town undertaker in advance for a funeral. An hour later the man named on the receipt walks in to buy flowers for his wife&#x27;s grave.</p></div>
+<p class="guide">Five possible conflicts, each with three endings. Select any endings you’d develop. Select again to remove.</p>
+<div class="reviewbar hidejs"><div class="jump">Conflict <a href="#paid-1" aria-label="Conflict 1">1</a><a href="#paid-2" aria-label="Conflict 2">2</a><a href="#paid-3" aria-label="Conflict 3">3</a><a href="#paid-4" aria-label="Conflict 4">4</a><a href="#paid-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="paid-1" class="group" aria-labelledby="group01">
+<h2 class="tag" id="group01">Conflict 1</h2>
+<p class="conflict">The stranger claims the flower buyer murdered his wife and that her grave holds proof. As a dust storm closes in, the undertaker must choose whether to help exhume her or protect the grieving husband.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The coffin is empty, and the wife emerges from hiding to confront the stranger, her violent brother, who has come to drag her home.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">They open the grave and find the wife&#x27;s body bearing a bullet wound the husband concealed; he reaches for his gun, but the undertaker shoots first.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The husband confesses, but the stranger lets him live long enough to face a circuit judge, using the prepaid funeral to pay for his wife&#x27;s proper burial.</span></button>
+</div></section>
+<section id="paid-2" class="group" aria-labelledby="group02">
+<h2 class="tag" id="group02">Conflict 2</h2>
+<p class="conflict">The stranger pays for a funeral because he has seen the flower buyer&#x27;s name on a list of men marked for death by a powerful cattle baron. The undertaker discovers that his own son is next on the list.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The baron&#x27;s men kill the flower buyer, but his funeral draws the whole town together, giving the undertaker a chance to expose the list publicly.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The undertaker and the flower buyer ambush the baron&#x27;s gunmen at the cemetery, and the son rides to the territorial marshal with the list.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The son betrays them to the baron, but the stranger reveals himself as an undercover marshal and arrests both father and son.</span></button>
+</div></section>
+<section id="paid-3" class="group" aria-labelledby="group03">
+<h2 class="tag" id="group03">Conflict 3</h2>
+<p class="conflict">The name on the receipt belongs to a former outlaw living under an assumed identity, and the stranger is a railroad detective hunting his old gang&#x27;s stolen payroll. The undertaker knows where the money is buried because he helped the man&#x27;s wife conceal it.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The outlaw surrenders the money to save the undertaker, but the detective shoots him anyway and claims the reward.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The undertaker and outlaw recover the payroll and use it to buy passage out of town, leaving the detective an empty grave and a useless receipt.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The undertaker leads the detective to the payroll, then reveals that the detective was the gang&#x27;s leader and has come to silence the last witness.</span></button>
+</div></section>
+<section id="paid-4" class="group" aria-labelledby="group04">
+<h2 class="tag" id="group04">Conflict 4</h2>
+<p class="conflict">In an 1887 frontier town, the undertaker recognizes the stranger as a hired killer, but the man on the receipt insists he has no enemies. When the stranger returns for his money, both men must decide whom to trust.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The victim admits he hired the stranger himself, hoping to collect a bounty on the killer; the undertaker helps him turn the tables.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger kills the undertaker instead, then leaves the prepaid receipt pinned to the wrong man&#x27;s coat.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The undertaker hides the intended victim in an empty coffin and stages his burial, drawing the killer into a trap at the graveside.</span></button>
+</div></section>
+<section id="paid-5" class="group" aria-labelledby="group05">
+<h2 class="tag" id="group05">Conflict 5</h2>
+<p class="conflict">The stranger says he is the flower buyer&#x27;s brother, presumed dead since the war, and has come to settle a debt over the woman buried in the cemetery. The undertaker remembers burying the brother years ago and fears one of the men is an impostor.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The undertaker opens the brother&#x27;s grave and finds it empty; the returning brother exposes the flower buyer as the man who stole his identity.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Both men confess they abandoned the wife during a raid, and the stranger leaves without killing him, forcing them to live with what they did.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger is the dead brother&#x27;s son, seeking revenge for a murder his father described before dying under another name.</span></button>
+</div></section>
+<div class="tail"><a class="toplink" href="#paid">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><a href="#gate">At the Gate →</a></div></article>
+<article id="gate" aria-labelledby="title1">
+<div class="intro"><p class="tag">Story 02 &nbsp; / &nbsp; Western suspense · 1882</p><h1 id="title1">At the Gate</h1>
+<p class="prompt">Write a Western suspense story set in 1882. A rancher has offered a reward for the return of his missing wife. When a stranger brings her home, she offers the stranger twice as much to take her away again.</p></div>
+<p class="guide">Five possible conflicts, each with three endings. Select any endings you’d develop. Select again to remove.</p>
+<div class="reviewbar hidejs"><div class="jump">Conflict <a href="#gate-1" aria-label="Conflict 1">1</a><a href="#gate-2" aria-label="Conflict 2">2</a><a href="#gate-3" aria-label="Conflict 3">3</a><a href="#gate-4" aria-label="Conflict 4">4</a><a href="#gate-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="gate-1" class="group" aria-labelledby="group11">
+<h2 class="tag" id="group11">Conflict 1</h2>
+<p class="conflict">The wife offers the stranger twice her husband&#x27;s reward because she believes the man waiting at the ranch is an impostor who murdered her real husband. The stranger must decide whether to trust her before a snowstorm traps them all inside.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife&#x27;s story is true, but the impostor has already bribed the sheriff. The stranger gets her aboard a freight train, sacrificing his own freedom to delay their pursuers.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger finds the real rancher&#x27;s body beneath the stable and helps the wife expose the impostor. They escape through the storm while the sheriff&#x27;s posse surrounds the house.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife invented the impostor to lure the stranger into killing her husband. He uncovers her scheme and leaves her to face the rancher alone.</span></button>
+</div></section>
+<section id="gate-2" class="group" aria-labelledby="group12">
+<h2 class="tag" id="group12">Conflict 2</h2>
+<p class="conflict">In 1882, a stranger returns a rancher&#x27;s missing wife for a reward, only to learn she fled after witnessing her husband murder a federal marshal. She offers twice the reward for passage across the border, but the rancher&#x27;s hired riders are already closing in.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger delivers her to a circuit judge, and her testimony sends the rancher to the gallows. She pays the stranger with money recovered from the marshal&#x27;s stolen saddlebags.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger betrays her for the reward, but she anticipated it and hid the marshal&#x27;s badge in his saddlebag. When federal deputies arrive, both men are arrested.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The riders catch them at the border, where the wife shoots her husband in self-defense. She and the stranger part without exchanging names.</span></button>
+</div></section>
+<section id="gate-3" class="group" aria-labelledby="group13">
+<h2 class="tag" id="group13">Conflict 3</h2>
+<p class="conflict">The wife disappeared with a ledger proving that her rancher husband has been stealing cattle from neighboring homesteaders. She offers the stranger twice the reward to take her to the territorial capital, but he recognizes his own father&#x27;s name among the thieves.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The rancher catches them at a river crossing and demands the ledger. The wife throws it into the current, then reveals she mailed copies before she vanished.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger delivers the ledger despite his father&#x27;s pleas, and the homesteaders recover their land. The wife uses her share of the settlement to start over.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The stranger burns the ledger to protect his father, only to discover the wife has memorized every entry. She testifies anyway, and he must reckon with what he tried to conceal.</span></button>
+</div></section>
+<section id="gate-4" class="group" aria-labelledby="group14">
+<h2 class="tag" id="group14">Conflict 4</h2>
+<p class="conflict">The wife offers the stranger twice the reward to take her away because her husband plans to have her committed and seize the land she inherited. The stranger agrees, unaware that the rancher has persuaded the local sheriff she is dangerous.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife produces her father&#x27;s will before a judge, exposing the rancher&#x27;s scheme. The stranger rides on after accepting only enough money to replace his wounded horse.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife escapes, but the stranger is jailed for kidnapping. Months later, she returns with a lawyer and the evidence needed to free him.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The sheriff catches them but recognizes the physician&#x27;s commitment papers as forgeries. He arrests the rancher and escorts the wife to safety.</span></button>
+</div></section>
+<section id="gate-5" class="group" aria-labelledby="group15">
+<h2 class="tag" id="group15">Conflict 5</h2>
+<p class="conflict">The stranger who returns the wife is secretly her brother, presumed dead after a robbery years earlier. She offers him twice the reward to take her away before her rancher husband discovers that she helped hide the stolen gold beneath his barn.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The brother takes the gold and abandons her, but the rancher catches him on the trail. The wife uses the confusion to escape with a single saddlebag and a new name.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The rancher finds the gold first and offers to keep their secret if his wife stays. She refuses, and the siblings surrender to the sheriff rather than let him profit.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The siblings recover the gold and flee, but she leaves an anonymous note directing the robbed bank to its share. Her brother discovers the missing money only after they cross the state line.</span></button>
+</div></section>
+<div class="tail"><a class="toplink" href="#gate">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><a href="#mayor">The Vanishing Mayor →</a></div></article>
+<article id="mayor" aria-labelledby="title2">
+<div class="intro"><p class="tag">Story 03 &nbsp; / &nbsp; Farce</p><h1 id="title2">The Vanishing Mayor</h1>
+<p class="prompt">Write a very silly farce set at a small-town magic show. Two rival magicians each claim to have made the mayor disappear. Neither knows where she is.</p></div>
+<p class="guide">Five possible conflicts, each with three endings. Select any endings you’d develop. Select again to remove.</p>
+<div class="reviewbar hidejs"><div class="jump">Conflict <a href="#mayor-1" aria-label="Conflict 1">1</a><a href="#mayor-2" aria-label="Conflict 2">2</a><a href="#mayor-3" aria-label="Conflict 3">3</a><a href="#mayor-4" aria-label="Conflict 4">4</a><a href="#mayor-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="mayor-1" class="group" aria-labelledby="group21">
+<h2 class="tag" id="group21">Conflict 1</h2>
+<p class="conflict">The deputy mayor threatens to cancel the magic show unless the rivals produce the missing mayor before the town&#x27;s annual group photograph.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The rivals dress as the mayor for the photograph, only for the real mayor to appear dressed as both of them.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer asks everyone to say &#x27;abracadabra,&#x27; and the mayor pops up from behind the camera to say &#x27;cheese.&#x27;</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor rolls into the photograph inside a giant transparent ball, furious that nobody noticed her waving.</span></button>
+</div></section>
+<section id="mayor-2" class="group" aria-labelledby="group22">
+<h2 class="tag" id="group22">Conflict 2</h2>
+<p class="conflict">The rival magicians compete to bring back the mayor, accidentally making more townspeople vanish with every attempt.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The magicians finally reveal the mayor inside a top hat, where she has been holding a very productive council meeting.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The vanished townspeople return in a parade, having followed a sign reading &#x27;Free Cake This Way.&#x27;</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor emerges from the concession stand with everyone&#x27;s missing rabbits and demands a refund.</span></button>
+</div></section>
+<section id="mayor-3" class="group" aria-labelledby="group23">
+<h2 class="tag" id="group23">Conflict 3</h2>
+<p class="conflict">A visiting talent scout offers a television contract to whichever magician can find the mayor, prompting increasingly ridiculous searches.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The magicians find the mayor judging a pie contest next door, and the scout signs the pie instead.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Neither finds her, but their frantic search becomes a hit television series called &#x27;Where&#x27;s the Mayor?&#x27;</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The scout turns out to be the mayor in a fake mustache, testing whether either magician can follow simple instructions.</span></button>
+</div></section>
+<section id="mayor-4" class="group" aria-labelledby="group24">
+<h2 class="tag" id="group24">Conflict 4</h2>
+<p class="conflict">Both magicians insist the mayor is hidden in the other&#x27;s equipment, so they sabotage each other&#x27;s acts while the audience assumes it&#x27;s all part of the show.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor reveals she left early to avoid judging the contest, and the audience elects her to another term for her wisdom.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Their sabotaged props collapse into a magnificent float, carrying the mayor back from the restroom.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor appears onstage disguised as a dove and awards the rivals a joint prize for accidental comedy.</span></button>
+</div></section>
+<section id="mayor-5" class="group" aria-labelledby="group25">
+<h2 class="tag" id="group25">Conflict 5</h2>
+<p class="conflict">The mayor&#x27;s enormous ceremonial hat remains onstage, and both magicians try to prove she is underneath it without actually lifting it.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor calls from home to say she lent her hat to a scarecrow and never attended the show.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The hat opens like a trapdoor, and the mayor climbs out of the orchestra pit with a trombone and no explanation.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">A sneeze sends the hat flying, revealing the mayor&#x27;s poodle wearing the chain of office.</span></button>
+</div></section>
+<div class="tail"><a class="toplink" href="#mayor">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><a href="#dusk">Before Dusk →</a></div></article>
+<article id="dusk" aria-labelledby="title3">
+<div class="intro"><p class="tag">Story 04 &nbsp; / &nbsp; Gothic horror · 1906</p><h1 id="title3">Before Dusk</h1>
+<p class="prompt">Write a gothic horror story set on an island in 1906. Every morning a lighthouse keeper finds a picture of the previous night&#x27;s supper slipped under the door. Today the picture of tonight&#x27;s supper arrives before dusk.</p></div>
+<p class="guide">Five possible conflicts, each with three endings. Select any endings you’d develop. Select again to remove.</p>
+<div class="reviewbar hidejs"><div class="jump">Conflict <a href="#dusk-1" aria-label="Conflict 1">1</a><a href="#dusk-2" aria-label="Conflict 2">2</a><a href="#dusk-3" aria-label="Conflict 3">3</a><a href="#dusk-4" aria-label="Conflict 4">4</a><a href="#dusk-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="dusk-1" class="group" aria-labelledby="group31">
+<h2 class="tag" id="group31">Conflict 1</h2>
+<p class="conflict">The keeper recognizes tonight&#x27;s supper in the photograph as a meal he has not prepared: a pie made from the island&#x27;s poisonous black berries. With a government inspector due before nightfall, he suspects someone intends to murder them both.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The inspector confesses that he sends the photographs to warn keepers of the island&#x27;s power to make images real. Together they fast until dawn, but the next picture shows an empty table and two graves.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He feeds the pie to the sea, and a vast pale hand rises to take it. The inspector photographs the hand, giving the keeper proof that the island must be abandoned.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The keeper serves bread instead, yet the inspector dies after eating it. In the photograph, the pie has been replaced by a loaf.</span></button>
+</div></section>
+<section id="dusk-2" class="group" aria-labelledby="group32">
+<h2 class="tag" id="group32">Conflict 2</h2>
+<p class="conflict">In 1906, an island lighthouse keeper receives a photograph of himself serving his missing wife for supper, although she drowned ten years ago. At dusk, she knocks at the door.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He burns the photograph and follows her voice to the shore, where he finds the camera buried with her. Its final plate shows him climbing into her grave.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He bars the door, but the lantern goes dark and a ship founders on the rocks. The next photograph shows the drowned passengers gathering outside.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He lets her in and discovers the photograph shows her seated at the table, not on it; by morning, his own chair is empty and the sea has returned her body.</span></button>
+</div></section>
+<section id="dusk-3" class="group" aria-labelledby="group33">
+<h2 class="tag" id="group33">Conflict 3</h2>
+<p class="conflict">Today&#x27;s photograph shows the keeper eating alone while a corpse hangs behind him, wearing his own clothes. As a storm cuts off the island, he discovers that every previous photograph was taken from inside the locked lantern room.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He climbs into the lantern room and poses as the corpse, tricking the thing behind the camera into coming close. He traps it in the lens, which thereafter casts a human shadow across the sea.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He breaks into the lantern room and finds his own body hanging there, preserved since a fall the previous winter. At dawn, the photographs stop, and so does the light.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He cuts down the waiting noose and smashes the camera, but the next morning a fresh photograph lies under the door, taken from directly behind him.</span></button>
+</div></section>
+<section id="dusk-4" class="group" aria-labelledby="group34">
+<h2 class="tag" id="group34">Conflict 4</h2>
+<p class="conflict">The early photograph shows a lavish supper laid out for the island&#x27;s long-dead inhabitants, with the keeper&#x27;s young daughter among them. He must keep her from answering the church bell that begins to toll beneath the sea.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He destroys the submerged bell by dropping the lighthouse lens onto it. The dead remain below, though the unlit tower sends a mail steamer onto the rocks.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He plugs her ears with wax and binds her to the bed, but at dawn finds seawater in her lungs and a place set for him in the next photograph.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">His daughter follows the bell willingly and returns at sunrise carrying a photograph of her mother, who vanished years before. Behind her, the tide recedes to reveal a road leading down to the drowned village.</span></button>
+</div></section>
+<section id="dusk-5" class="group" aria-labelledby="group35">
+<h2 class="tag" id="group35">Conflict 5</h2>
+<p class="conflict">The photograph shows the keeper dining with a stranger whose face has been scratched away. When a shipwrecked man reaches the island before dusk, the keeper recognizes the coat but cannot decide whether to shelter him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He leaves the man outside, only to find the supper photograph unchanged except for a second figure at the window: the stranger, drowned and smiling.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He tears the photograph in two and shares his meal on the shore. At dawn, the lighthouse is gone, and the stranger admits he came to rescue the keeper from a tower that sank a century ago.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The keeper welcomes him, then sees his own face emerge beneath the scratches. By morning, the stranger has taken his place in the lighthouse and no one remembers the keeper.</span></button>
+</div></section>
+<div class="tail"><a class="toplink" href="#dusk">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><a href="#paid">Paid in Advance →</a></div></article>
+</main>
+<dialog aria-labelledby="notes-title">
+<div class="dialogtop">
+<div class="line"><h2 id="notes-title">Reading notes</h2><button class="close" aria-label="Close reading notes">×</button></div>
+<p class="help"><strong>Choose Copy all notes and paste into chat to share.</strong> Nothing is sent automatically. Save a text copy before closing or reloading this tab.</p>
+</div>
+<div id="entries"></div>
+<div class="dialogfoot">
+<p class="feedback" role="status"></p>
+<textarea id="fallback" hidden readonly aria-label="All reading notes"></textarea>
+<div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div>
+</div>
+</dialog>
+<script>
+(()=>{
+ const $=(selector,base=document)=>base.querySelector(selector)
+ const all=(selector,base=document)=>[...base.querySelectorAll(selector)]
+ const stories=all('article'),links=all('nav a'),dialog=$('dialog'),feedback=$('.feedback'),fallback=$('#fallback')
+ const entries=stories.map((story,i)=>{
+   const name=$('h1',story).textContent,entry=document.createElement('div')
+   entry.className='entry'
+   entry.innerHTML='<div class="entryhead"><h3></h3><span class="result"></span></div><textarea rows="3" placeholder="What would you develop? What would you change?"></textarea>'
+   $('h3',entry).textContent=name
+   $('textarea',entry).setAttribute('aria-label',name+' observations')
+   $('#entries').append(entry)
+   return entry
+ })
+ const marked=b=>b.getAttribute('aria-pressed')==='true'
+ function set(b,flag){
+   b.setAttribute('aria-pressed',String(flag))
+   if($('.symbol',b))$('.symbol',b).textContent=flag?'✓':'+'
+ }
+ function selection(story){
+   return all('.option',story).filter(marked).map(b=>b.dataset.code)
+ }
+ function choice(story){
+   if(marked($('.none',story)))return 'No preference'
+   return selection(story).join(', ')
+ }
+ function refresh(){
+   let n=0
+   stories.forEach((s,i)=>{
+     const labels=choice(s)
+     n+=selection(s).length
+     $('.status',s).textContent=labels? (selection(s).length?'Kept · ':'')+labels:'Nothing selected'
+     $('.result',entries[i]).textContent=labels||'Undecided'
+   })
+   $('#count').textContent=String(n)
+   feedback.textContent=''
+   fallback.hidden=true
+ }
+ function current(){
+   const hash=location.hash.slice(1).split('-')[0]
+   return stories.find(s=>s.id===hash)||stories[0]
+ }
+ function show(){
+   const active=current()
+   stories.forEach((s,i)=>{
+      s.classList.toggle('current',s===active)
+      if(s===active)links[i].setAttribute('aria-current','page')
+      else links[i].removeAttribute('aria-current')
+   })
+   const target=document.getElementById(location.hash.slice(1))
+   if(target && active.contains(target) && target!==active)target.scrollIntoView()
+   else window.scrollTo(0,0)
+ }
+ stories.forEach((s,i)=>{
+   const none=$('.none',s),buttons=all('.option',s)
+   buttons.forEach(b=>b.onclick=()=>{set(none,false);set(b,!marked(b));refresh()})
+   none.onclick=()=>{buttons.forEach(b=>set(b,false));set(none,!marked(none));refresh()}
+ })
+ addEventListener('hashchange',show)
+ all('a[href^="#"]').forEach(a=>a.onclick=e=>{if(a.hash===location.hash){e.preventDefault();show()}})
+ function notes(){
+   const content=stories.map((s,i)=>{
+     const chosen=choice(s),comment=$('textarea',entries[i]).value.trim()
+     if(!chosen && !comment)return ''
+     return [$('h1',s).textContent,chosen&&('Choices — '+chosen),comment].filter(Boolean).join('\n')
+   }).filter(Boolean)
+   return content.length?'Experiment D · Terra\n\n'+content.join('\n\n'):''
+ }
+ all('[data-notes]').forEach(b=>b.onclick=()=>{
+   refresh()
+   const idx=stories.indexOf(current())
+   entries.forEach((s,i)=>s.classList.toggle('focused',i===idx))
+   dialog.showModal()
+   dialog.scrollTop=entries[idx].offsetTop-$('.dialogtop').offsetHeight
+ })
+ $('.close').onclick=()=>dialog.close()
+ dialog.oninput=()=>{fallback.hidden=true;feedback.textContent=''}
+ function ready(){
+   const content=notes()
+   if(!content)feedback.textContent='Select an option or add a note first.'
+   return content
+ }
+ $('#copy').onclick=async()=>{
+   const content=ready()
+   if(!content)return
+   try{
+     await navigator.clipboard.writeText(content)
+     feedback.textContent='Copied. Paste your notes into chat when ready.'
+     fallback.hidden=true
+   }catch{
+     fallback.hidden=false
+     fallback.value=content
+     fallback.focus()
+     fallback.select()
+     feedback.textContent='Copy the selected text and paste it into chat.'
+   }
+ }
+ $('#download').onclick=()=>{
+   const content=ready()
+   if(!content)return
+   const a=document.createElement('a')
+   const url=URL.createObjectURL(new Blob([content+'\n'],{type:'text/plain;charset=utf-8'}))
+   a.href=url
+   a.download='Open-Hollywood-Experiment-D-notes.txt'
+   document.body.appendChild(a)
+   a.click()
+   a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),5000)
+   feedback.textContent='Check your downloads for the text file. Paste your notes into chat to share.'
+ }
+ document.documentElement.classList.add('js')
+ refresh()
+ show()
+})()
+</script>
+</body>
+</html>

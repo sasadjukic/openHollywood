@@ -60,7 +60,9 @@
 
 **Experiment C · 17 December 2026 · COMPLETE.** The producer preferred *Unclaimed* Two. The fifth question made alternatives visible but often left decisions unchanged. The producer questioned why Elias would offer a confession so readily. [Review and reveal](terra-fifth-question-2026-12-17/producer-review.md) · [Compare four and five questions](terra-fifth-question-2026-12-17/comparison.html). Estimated $0.01653 of $0.08.
 
-**Next proposed check under step 3.** Start from the [producer’s five-conflict exercise](terra-fifth-question-2026-12-17/premise-test.md). Evaluate what Terra proposes, what it chooses and what survives planning separately. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs. Keep *Slow Lane* and *Two Beginners* for dialogue development and *Night Crossing* for behavior under personal stakes.
+**Experiment D · 18 December 2026 · COMPLETE.** The producer kept 34 of 60 endings across 17 of 20 conflicts. Terra chose a shortlisted combination twice and a shortlisted conflict three times in four readings. [Revealed reader](terra-conflict-menus-2026-12-18/comparison.html) · [Review and comparison of the planning stages](terra-conflict-menus-2026-12-18/producer-review.md) · [Blind reader](terra-conflict-menus-2026-12-18/reader.html) · [Method](terra-conflict-menus-2026-12-18/README.md). Eight verified receipts, estimated $0.02327125 of $0.18.
+
+**Next check under step 3.** Proposed only. Follow *Before Dusk* 4C and *The Vanishing Mayor* 2A from the same provisional ideas through direct and staged planning. Identify where a choice first stops changing the outcome. Keep the producer review and prior examples outside generation. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 
