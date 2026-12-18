@@ -1,0 +1,28 @@
+{
+  "study": "Experiment F",
+  "source": "Producer notes copied from the blind plan reader before release of the menus",
+  "plan_review_sha256": "79966e321a810357ea2b3517f79b54b2dc045c51e03cbf0237dac0f6f171a233",
+  "plan_reader_sha256": "417c9b6dbd20dc4f62d904ed6f270c6b8f3a2b0d60c70bd65397dbb35b913c70",
+  "ratings": [
+    {
+      "title": "His Father's Coat",
+      "human_feel": "Plan One",
+      "potential": "Plan One"
+    },
+    {
+      "title": "At Your Service",
+      "human_feel": "Plan Two",
+      "potential": "Plan Two"
+    },
+    {
+      "title": "The Friday Shift",
+      "human_feel": "Tie",
+      "potential": "Tie"
+    },
+    {
+      "title": "The Fitting",
+      "human_feel": "Tie",
+      "potential": "Tie"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "study": "Experiment F - autonomous ideas and direct development v1",
+  "protocol_sha256": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24",
+  "reading_sha256": {
+    "coat.md": "23d4fb2477f2311d2a3eb07b44c0fa2f68a00cf14782ec077d1bf9907a2d3f3b",
+    "service.md": "a57e2276e81eae922081e205a4dbf456bc9f51fb7877e9e5881c498a6fc9a2ab",
+    "friday.md": "55d06bf76986502974be75b13a51de4c0bd95b91b742d45718a11b0973126f44",
+    "fitting.md": "5c26e934c2cac6ba393bfff4b99a13faa5ebfee5a6f44681293feb0462d9dea5",
+    "reading.md": "7379648bef25f5b5a5032bbd00b8ae8cd55a81742b3c49bb76bd4e42c5c2015b",
+    "reader.html": "417c9b6dbd20dc4f62d904ed6f270c6b8f3a2b0d60c70bd65397dbb35b913c70"
+  },
+  "sealed_menu_index_sha256": "2289a7d7f2535d0ea259495f4b51c956b037d30b5149186d7645f5b45d9601c4",
+  "paired_sources": 4,
+  "plans": 8,
+  "scenes": 40,
+  "conflicts": 20,
+  "endings": 60,
+  "selections": 4,
+  "calls": 16,
+  "retries": 0,
+  "unreceipted": 0,
+  "estimated_usd": "0.05732750",
+  "usage": {
+    "input": 8898,
+    "output": 9241,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "sealed_record_sha256": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d"
+}

@@ -64,7 +64,9 @@
 
 **Experiment E · 18 December 2026 · COMPLETE.** The producer rated all four plans above earlier Terra work, preferred the staged *Before Dusk* on both questions and tied *The Vanishing Mayor* on both. Thomas’s history and the reason for Merv’s rivalry with the ferret were clearer in the intermediate drafts. Both farces ended with shared wins. [Revealed reader](terra-idea-development-2026-12-18/comparison.html) · [Review](terra-idea-development-2026-12-18/producer-review.md) · [Blind reader](terra-idea-development-2026-12-18/reader.html). Ten verified calls cost an estimated $0.02808125 of $0.20.
 
-**Next check under step 3.** Proposed only. On fresh prompts, compare direct plans with and without an idea Terra generated and selected autonomously. Keep final planning conditions matched and measure the extra cost. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment F · 18 December 2026 · COMPLETE.** The menu path won on both questions in *His Father’s Coat* and *At Your Service* and tied on both in *The Friday Shift* and *The Fitting*. Terra chose two of the 24 shortlisted combinations across four menus. For *The Friday Shift* the producer preferred conflict 5 and Terra selected 1C. [Revealed reader](terra-autonomous-ideas-2026-12-18/comparison.html) · [Review and findings](terra-autonomous-ideas-2026-12-18/producer-review.md).
+
+**Next check under step 3.** Proposed only. Test choosing a conflict before seeing endings on the saved menus, with matched whole-menu readings and reversed orders. Keep the producer’s preferences out of generation. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

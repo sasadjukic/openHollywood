@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment F · Terra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:805px){nav{grid-template-columns:1fr 1fr}}
+.intro{margin-bottom:1.45rem}
+.seed{max-width:61rem;margin:0 auto 1.6rem;border-block:1px solid #d8d8c9;padding:.25rem 0}
+.seed>div{display:grid;grid-template-columns:minmax(7rem,1fr) 5fr;gap:.65rem;align-items:baseline;padding:.65rem .35rem}
+.seed>div+div{border-top:1px solid #e7e5d9}
+.seed p{font-size:1.05rem}
+.seed .tag{letter-spacing:.075em}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads{position:sticky;top:0;z-index:2;color:var(--paper);background:var(--forest);border-radius:.28rem;box-shadow:0 3px 9px #20372b10;font:600 .9rem/1.25 var(--ui);letter-spacing:.03em;text-align:center}
+.heads>div{padding:.82rem}
+.heads>div+div{border-left:1px solid #739889}
+.copy{padding:.5rem 1.55rem .25rem 1.2rem;overflow-wrap:anywhere}
+.copy+.copy{border-left:1px solid var(--line);padding-left:1.65rem}
+.copy b{font-weight:600;color:var(--pine)}
+.copy h3{display:none}
+.copy p+p{margin-top:.6rem}
+.group{padding:1.35rem 0;scroll-margin-top:3rem}
+.group h2{margin:0 0 .34rem .1rem}
+.group h2:after{display:none}
+.group h2:before{content:'';height:1px;background:var(--line);flex:0 0 1rem}
+.group:nth-of-type(odd){background:#f6f5ec70}
+.view{font:600 .84rem/1.38 var(--ui);color:var(--soft);margin-bottom:.62rem}
+.mode{font:600 .88rem/1.35 var(--ui);color:var(--pine);display:flex;align-items:center;gap:.36rem;cursor:pointer}
+.mode input{accent-color:var(--pine);width:1rem;height:1rem}
+article:has(.mode input:checked) :is(.cast,.view,.summary){display:none}
+article:has(.mode input:checked) .turn{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 .65rem;flex-wrap:wrap;gap:.5rem}
+.toolbar .jump{font-size:.81rem;display:flex}
+.rank{display:flex;gap:.42rem;flex-wrap:wrap;margin:.65rem 0;align-items:center}
+.rank b{color:var(--forest);min-width:7rem;font-size:.88rem}
+.rank .none{padding:.42rem .6rem}
+.entry textarea{margin-top:.35rem}
+.entryhead{margin-bottom:.4rem}
+.dialogtop,.dialogfoot{z-index:1}
+.entryhead .result{font-size:.77rem}
+.jump a{min-width:1.85rem}
+@media(max-width:820px){.copy,.copy+.copy{padding:.3rem .8rem}.toolbar .jump{display:none}.group{padding:.96rem 0}.seed p{font-size:1rem}}
+@media(max-width:650px){.seed>div{display:block}.seed .tag{display:block;margin:.2rem 0}.heads{display:none}.twins{grid-template-columns:minmax(0,1fr);gap:.5rem}.copy,.copy+.copy{background:#fffef8;padding:.8rem .83rem .95rem;border:1px solid var(--line);border-radius:.3rem}.copy h3{display:block;margin-bottom:.45rem}.group h2{margin:0 0 .45rem}.toolbar{margin-bottom:.25rem}.rank b{min-width:100%}.rank .none{font-size:.77rem;padding:.34rem .4rem}.rank{gap:.3rem}.entryhead{flex-direction:column;align-items:flex-start;gap:.25rem}.entry textarea{min-height:4.5rem}.dialogfoot .line{gap:.35rem}.intro{margin:1.5rem auto 1rem}.seed{margin-bottom:1.1rem}nav a{font-size:.81rem}.brand{font-size:.66rem}h1{font-size:2.25rem}}
+@media print{.toolbar,.mode,.guide,.heads{display:none}.group,.intro,.seed{padding:.4rem 0;margin:0 auto}.seed p{font-size:9pt}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.copy,.copy+.copy{padding:.26rem .65rem}.copy p+p{margin-top:.25rem}.copy h3{display:block;margin-bottom:.22rem}.cast,.view,.summary{display:block!important}.view{font-size:8pt}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment F</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+
+<nav aria-label="Stories">
+<a href="#coat"><span>01</span>His Father&#x27;s Coat</a>
+<a href="#service"><span>02</span>At Your Service</a>
+<a href="#friday"><span>03</span>The Friday Shift</a>
+<a href="#fitting"><span>04</span>The Fitting</a>
+</nav>
+<article id="coat" aria-labelledby="title0">
+<div class="intro"><p class="tag">Story 01 &nbsp; / &nbsp; Western suspense · 1886</p><h1 id="title0">His Father&#x27;s Coat</h1>
+<p class="prompt">Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father&#x27;s coat.</p></div>
+<p class="guide">Read the two plans, then rate human feel and potential separately in <strong>Reading notes</strong>.</p>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#coat-1">1</a><a href="#coat-2">2</a><a href="#coat-3">3</a><a href="#coat-4">4</a><a href="#coat-5">5</a></div><button class="btn hidejs" data-notes>Reading notes</button></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section id="coat-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p><b>Mara Voss</b> Find her husband’s killer without losing her son to the same grief that consumed her.</p>
+<p><b>Eli Voss</b> Learn why his father died and prove he is more than a child left behind.</p>
+<p><b>Silas Rook</b> Escape the gallows by turning mother and son against each other.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p><b>Mara Voss</b> Find her husband’s killer and bring him to justice.</p>
+<p><b>Eli Voss</b> Learn why his father died without losing his mother.</p>
+<p><b>Calder Rusk</b> Deliver the evidence he has concealed for six years.</p>
+</div>
+</div></section>
+<section id="coat-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">In 1886, Mara reaches a sun-blasted Arizona waystation after six years on Rook’s trail. He rides in bound, escorted by her sixteen-year-old son, Eli, who is wearing his dead father’s coat.</p>
+<p class="turn"><b>Turn</b> Eli says he captured Rook for the reward and intends to deliver him to the territorial marshal before the next day’s hanging.</p>
+<p class="outcome"><b>Outcome</b> Mara insists on riding with them, though Eli resents her sudden claim to authority.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">In the autumn of 1886, Mara reaches a dusty Arizona rail town after six years following rumors of Calder Rusk. From a hotel window, she sees him ride into the square beside her seventeen-year-old son, Eli, who left home a month earlier. Eli wears his dead father’s coat.</p>
+<p class="turn"><b>Turn</b> Rusk spots Mara in the window and steers Eli toward the livery.</p>
+<p class="outcome"><b>Outcome</b> Mara follows, afraid that confronting Rusk openly will put her son in danger.</p>
+</div>
+</div></section>
+<section id="coat-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eli Voss</p>
+<p class="summary">At dusk, the three shelter in an abandoned stage barn. Rook quietly tells Eli that his father died because he betrayed a friend, and promises the whole story if Eli helps him escape.</p>
+<p class="turn"><b>Turn</b> Eli loosens Rook’s bonds, intending only to bargain, but Rook seizes him and forces him outside.</p>
+<p class="outcome"><b>Outcome</b> Mara emerges to find their horses gone and Eli apparently a hostage.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Eli Voss</p>
+<p class="summary">At the livery, Eli demands the truth Rusk promised him. He found Rusk using an old letter hidden in his father’s coat, then agreed to guide him into town. Rusk says Eli’s father was killed over a ledger naming men who stole land from homesteaders.</p>
+<p class="turn"><b>Turn</b> Rusk admits he fired the fatal shot, but claims the town’s respected judge ordered it.</p>
+<p class="outcome"><b>Outcome</b> Eli refuses to leave until Rusk shows him the ledger.</p>
+</div>
+</div></section>
+<section id="coat-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">Mara follows their tracks into a maze of dry washes, knowing a storm could erase the trail. She finds a strip of her husband’s coat caught on a thornbush.</p>
+<p class="turn"><b>Turn</b> The cloth has been deliberately knotted around the branch: Eli’s childhood signal that he wants her to follow.</p>
+<p class="outcome"><b>Outcome</b> Mara realizes her son may have helped Rook, but rides on before the rain arrives.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">Mara corners them among the stalls. Rusk says he kept the ledger as insurance and has arranged to hand it to a territorial marshal arriving on the evening train. Mara wants him held for murder; Eli begs her to hear the rest.</p>
+<p class="turn"><b>Turn</b> The stable boy brings word that the judge has sent riders to meet the train—and that the marshal never boarded it.</p>
+<p class="outcome"><b>Outcome</b> Mara realizes the judge knows Rusk is in town. She takes both men out through the rear gate.</p>
+</div>
+</div></section>
+<section id="coat-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eli Voss</p>
+<p class="summary">At a ruined mission, Rook admits that Eli’s father had agreed to guide him across the border, then refused after learning Rook intended to rob a family.</p>
+<p class="turn"><b>Turn</b> Eli demands to know why Rook shot him. Rook says he was angry at being refused, then reaches for Eli as Mara appears in the doorway.</p>
+<p class="outcome"><b>Outcome</b> Eli pulls away, and together he and Mara subdue Rook.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Calder Rusk</p>
+<p class="summary">The three shelter in an abandoned schoolhouse while riders search the road. Rusk gives Mara the ledger and confesses that her husband had tried to stop the thefts. Rusk has carried his guilt ever since, but fear kept him silent.</p>
+<p class="turn"><b>Turn</b> Eli finds a loose page in his father’s coat: a signed statement naming the judge, hidden there before his death.</p>
+<p class="outcome"><b>Outcome</b> With two pieces of evidence, Mara decides they must reach the territorial authorities themselves.</p>
+</div>
+</div></section>
+<section id="coat-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">On the road back, Eli confesses that he staged the escape. Mara is furious, but admits her silence about his father left him vulnerable to Rook’s promises.</p>
+<p class="turn"><b>Turn</b> Rook offers Mara a final chance at revenge before they reach town. She refuses, and Eli rides beside her as they deliver him alive to the marshal.</p>
+<p class="outcome"><b>Outcome</b> The hanging will proceed, but Mara and Eli leave the courthouse together, with a long conversation ahead.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">At dawn, they slip past the searchers and take a freight wagon to the next county. Mara gives the ledger and statement to the sheriff, then tells him what Rusk confessed.</p>
+<p class="turn"><b>Turn</b> Rusk stays to repeat his confession rather than flee.</p>
+<p class="outcome"><b>Outcome</b> As the sheriff takes him into custody, Eli offers Mara his father’s coat. She settles it back on her son’s shoulders, and they wait together to give their testimony.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#coat" class="toplink">Back to top ↑</a><button data-notes class="btn primary hidejs">Reading notes</button><a href="#service">At Your Service →</a></div></article>
+<article id="service" aria-labelledby="title1">
+<div class="intro"><p class="tag">Story 02 &nbsp; / &nbsp; Farce</p><h1 id="title1">At Your Service</h1>
+<p class="prompt">Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest&#x27;s first wish is to be the manager.</p></div>
+<p class="guide">Read the two plans, then rate human feel and potential separately in <strong>Reading notes</strong>.</p>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#service-1">1</a><a href="#service-2">2</a><a href="#service-3">3</a><a href="#service-4">4</a><a href="#service-5">5</a></div><button class="btn hidejs" data-notes>Reading notes</button></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section id="service-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p><b>Beatrice Bell</b> Keep the Grand Pelican Hotel solvent without surrendering its dignity.</p>
+<p><b>Percival Puddle</b> Experience the thrilling authority he imagines hotel managers possess.</p>
+<p><b>Mabel Finch</b> Protect the staff from foolish guests while securing a proper lunch break.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p><b>Beatrice Bell</b> Keep the Grand Meridian solvent and its guests blissfully unaware of disaster.</p>
+<p><b>Percival Puddle</b> Experience the glamorous authority he imagines hotel managers enjoy.</p>
+<p><b>Vera Vane</b> Acquire the Grand Meridian before her own seaside hotel slides into the sea.</p>
+</div>
+</div></section>
+<section id="service-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Beatrice Bell</p>
+<p class="summary">At the grand seaside hotel, Beatrice welcomes Percival, a wealthy guest whose patronage could fund repairs to the ballroom roof. To impress him, she promises that for one day his every wish will be granted.</p>
+<p class="turn"><b>Turn</b> Percival&#x27;s first wish is to be the manager.</p>
+<p class="outcome"><b>Outcome</b> Beatrice lends him her office, her keys and, after a brief struggle, her enormous ceremonial hat.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Beatrice Bell</p>
+<p class="summary">At breakfast beneath the Grand Meridian&#x27;s enormous glass dome, Beatrice welcomes Percival, a wealthy guest whose every wish she has promised to grant for one day. He immediately wishes to be the manager.</p>
+<p class="turn"><b>Turn</b> When Beatrice offers him a ceremonial badge, Percival demands her keys, office and extremely comfortable chair.</p>
+<p class="outcome"><b>Outcome</b> Bound by her promise and watched by a roomful of guests, Beatrice hands them over and becomes, temporarily, assistant to herself.</p>
+</div>
+</div></section>
+<section id="service-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Percival Puddle</p>
+<p class="summary">Percival settles behind the manager&#x27;s desk and issues his first orders: the lobby palms must face the sea, breakfast must be served all afternoon, and every guest must be addressed as Admiral.</p>
+<p class="turn"><b>Turn</b> Mabel points out that three actual admirals are staying and have begun saluting everyone, including the palms.</p>
+<p class="outcome"><b>Outcome</b> Percival declares the confusion a triumph of morale and schedules an inspection.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Percival Puddle</p>
+<p class="summary">Percival discovers that management involves complaints about towels rather than issuing splendid proclamations. Seeking help, he appoints a lobster from the aquarium as deputy and names it Sir Claws.</p>
+<p class="turn"><b>Turn</b> Sir Claws waves a claw over a stack of invoices, which Percival interprets as approval.</p>
+<p class="outcome"><b>Outcome</b> The staff begin bringing all important documents to the lobster, who receives them in a silver ice bucket on the manager&#x27;s desk.</p>
+</div>
+</div></section>
+<section id="service-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mabel Finch</p>
+<p class="summary">Mabel escorts Percival through a dining room full of admirals demanding afternoon kippers. Beatrice follows discreetly, apologizing and collecting bills that Percival has forgotten to present.</p>
+<p class="turn"><b>Turn</b> Percival wishes for the sea to be quieter during his inspection.</p>
+<p class="outcome"><b>Outcome</b> Mabel distributes complimentary earmuffs. The guests applaud, unable to hear one another&#x27;s complaints.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Vera Vane</p>
+<p class="summary">Vera arrives pretending to inspect the hotel&#x27;s famous dome. Hearing that the deputy approves paperwork, she produces a contract transferring the Grand Meridian to her for one pound.</p>
+<p class="turn"><b>Turn</b> Percival, distracted by a guest demanding a quieter sea, authorizes Sir Claws to sign anything bearing an official seal.</p>
+<p class="outcome"><b>Outcome</b> Vera borrows the hotel&#x27;s seal from reception and schedules a signing before afternoon tea. Beatrice spots the contract but cannot persuade Percival to read it.</p>
+</div>
+</div></section>
+<section id="service-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Beatrice Bell</p>
+<p class="summary">A sudden shower sends everyone into the ballroom, where the roof begins dripping onto Percival&#x27;s hat. He orders the staff to stop the rain; Mabel hands him a stack of repair estimates instead.</p>
+<p class="turn"><b>Turn</b> Percival discovers that being manager means choosing which problem to pay for first.</p>
+<p class="outcome"><b>Outcome</b> He wishes the roof repaired and signs a cheque, though he insists the work begin after his inspection.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Beatrice Bell</p>
+<p class="summary">Beatrice wheels in a tea trolley and announces a special seaside delicacy: contract à la lobster, served under a silver cover with melted butter.</p>
+<p class="turn"><b>Turn</b> Vera, who has been boasting that she eats every local specialty, snatches the butter-soaked contract before anyone can object and takes a triumphant bite.</p>
+<p class="outcome"><b>Outcome</b> The dining room applauds her dedication. By the time she notices the seal, the crucial page is beyond signing, and Sir Claws has escaped into the sugar bowl.</p>
+</div>
+</div></section>
+<section id="service-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Percival Puddle</p>
+<p class="summary">By evening, Percival has approved the repairs, settled the kipper bill and personally untangled two admirals from a palm. He returns the hat to Beatrice with a new appreciation of management.</p>
+<p class="turn"><b>Turn</b> He makes one final wish: that Mabel have a proper lunch break tomorrow.</p>
+<p class="outcome"><b>Outcome</b> Beatrice grants it immediately. Mabel thanks him and announces that, as tomorrow&#x27;s acting manager, she has already scheduled his breakfast for three.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Percival Puddle</p>
+<p class="summary">Percival spends the afternoon fielding complaints about buttery paperwork and a lobster in the sugar. Vera departs, muttering about indigestion and alternative properties.</p>
+<p class="turn"><b>Turn</b> At midnight, Percival&#x27;s day of wishes ends; he returns the keys to Beatrice with heartfelt relief.</p>
+<p class="outcome"><b>Outcome</b> Beatrice resumes command, Sir Claws retires to the aquarium, and Percival books another stay—on the strict condition that he remain a guest.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#service" class="toplink">Back to top ↑</a><button data-notes class="btn primary hidejs">Reading notes</button><a href="#friday">The Friday Shift →</a></div></article>
+<article id="friday" aria-labelledby="title2">
+<div class="intro"><p class="tag">Story 03 &nbsp; / &nbsp; Family drama</p><h1 id="title2">The Friday Shift</h1>
+<p class="prompt">Write a contemporary family drama. On the last night before two sisters sell their late father&#x27;s restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.</p></div>
+<p class="guide">Read the two plans, then rate human feel and potential separately in <strong>Reading notes</strong>.</p>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#friday-1">1</a><a href="#friday-2">2</a><a href="#friday-3">3</a><a href="#friday-4">4</a><a href="#friday-5">5</a></div><button class="btn hidejs" data-notes>Reading notes</button></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section id="friday-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p><b>Mara Bell</b> Sell the restaurant and use her share to keep her family afloat.</p>
+<p><b>Nina Bell</b> Protect the restaurant as the last place she felt close to her father.</p>
+<p><b>Eli Torres</b> Keep the Friday job that helps his mother pay their rent.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p><b>Mara Vale</b> To leave the restaurant without having her father&#x27;s version of their life become the only one.</p>
+<p><b>Nina Vale</b> To honor the father she loved without losing her sister.</p>
+<p><b>Eli Santos</b> To finish a school film about the place where he first felt useful.</p>
+</div>
+</div></section>
+<section id="friday-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Bell</p>
+<p class="summary">On the last night before the sale, Mara counts cutlery while Nina peels their father&#x27;s name from the front window. A teenage boy enters through the back door, takes an apron from its hook and says he works Fridays.</p>
+<p class="turn"><b>Turn</b> Mara tells him their father died three weeks ago. Eli goes still; nobody had called him.</p>
+<p class="outcome"><b>Outcome</b> Ashamed, Mara offers him a meal before he leaves.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">On the restaurant&#x27;s last night, Mara packs the spice jars while Nina sorts photographs for their father&#x27;s memorial. A teenager enters through the back door, hangs up his coat, and puts on an apron.</p>
+<p class="turn"><b>Turn</b> He introduces himself as Eli and says he works Fridays. Their father paid him in cash to wash dishes and close the kitchen.</p>
+<p class="outcome"><b>Outcome</b> Mara lets him stay for one final shift, though she resents discovering another part of her father&#x27;s life she knew nothing about.</p>
+</div>
+</div></section>
+<section id="friday-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eli Torres</p>
+<p class="summary">Eli explains that their father paid him in cash to wash dishes and prep vegetables. He had missed the previous Fridays because his mother was in the hospital.</p>
+<p class="turn"><b>Turn</b> When Eli asks whether he can collect the wages he is owed, Mara finds no record of him in the payroll files.</p>
+<p class="outcome"><b>Outcome</b> Nina believes him, but Mara refuses to pay from money already promised to the buyer.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Eli Santos</p>
+<p class="summary">Eli helps clear the dining room, then asks whether he can show the sisters his school project. He has been filming the restaurant on his phone for months, with their father&#x27;s permission.</p>
+<p class="turn"><b>Turn</b> The footage shows their father remembering customers&#x27; orders and slipping free desserts to a struggling family. In another clip, he mocks Mara for a mistake until she leaves the kitchen.</p>
+<p class="outcome"><b>Outcome</b> Nina wants to show the film at the memorial. Mara asks Eli to delete it.</p>
+</div>
+</div></section>
+<section id="friday-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Nina Bell</p>
+<p class="summary">Searching the office, Nina finds a notebook of Friday shifts and an envelope marked with Eli&#x27;s name. It contains only half the amount listed.</p>
+<p class="turn"><b>Turn</b> Tucked inside is a note from their father: he borrowed from Eli&#x27;s wages to cover a repair and meant to repay him.</p>
+<p class="outcome"><b>Outcome</b> Nina wants to cancel the sale in disgust. Mara admits their father had also borrowed from her, leaving her unable to cover her daughter&#x27;s tuition.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Nina Vale</p>
+<p class="summary">Nina argues that the film captures their father as people knew him. Mara asks why the memorial must include the worst moment of her own working life.</p>
+<p class="turn"><b>Turn</b> Nina admits she had seen him speak to Mara that way but believed Mara would have told her if it was serious.</p>
+<p class="outcome"><b>Outcome</b> Mara says she did tell her, more than once. Nina cannot remember the conversations, and her uncertainty hurts them both.</p>
+</div>
+</div></section>
+<section id="friday-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Bell</p>
+<p class="summary">The sisters argue over whether preserving the restaurant means preserving their father&#x27;s debts and secrets. Eli quietly removes his apron, embarrassed to have caused a fight.</p>
+<p class="turn"><b>Turn</b> Mara stops him and offers to pay the missing wages from her own share after the sale.</p>
+<p class="outcome"><b>Outcome</b> Nina adds the cash from the envelope and promises to send Eli a reference for another job.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Eli Santos</p>
+<p class="summary">Eli explains that he kept filming because the restaurant felt like a family, even when he could see something was wrong. He had hoped the film would make sense of both.</p>
+<p class="turn"><b>Turn</b> Mara asks whether he would want a roomful of strangers watching someone humiliate him. Eli deletes the footage, including his backups, while the sisters wait.</p>
+<p class="outcome"><b>Outcome</b> Nina offers no objection. Eli folds his apron, suddenly unsure what he has left to show for his Fridays.</p>
+</div>
+</div></section>
+<section id="friday-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eli Torres</p>
+<p class="summary">Eli helps the sisters cook the remaining food, and they eat together at the counter. Nina tells him their father always saved the crispiest potatoes for Fridays.</p>
+<p class="turn"><b>Turn</b> Mara laughs and says he told her the same thing about Tuesdays.</p>
+<p class="outcome"><b>Outcome</b> In the morning, the sale goes ahead. Eli leaves with his wages and a reference; the sisters lock the back door together.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">Before Eli leaves, Mara asks him to interview her instead. At a cleared table, she describes her father&#x27;s generous cooking and the dread of hearing him call her name from the kitchen.</p>
+<p class="turn"><b>Turn</b> She invites Nina to sit beside her. Nina listens, then adds a memory of her own without trying to correct Mara&#x27;s.</p>
+<p class="outcome"><b>Outcome</b> Eli makes their conversation his film. The next morning, the sisters sign the sale papers; at the memorial, they share photographs and let their father&#x27;s story remain unfinished.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#friday" class="toplink">Back to top ↑</a><button data-notes class="btn primary hidejs">Reading notes</button><a href="#fitting">The Fitting →</a></div></article>
+<article id="fitting" aria-labelledby="title3">
+<div class="intro"><p class="tag">Story 04 &nbsp; / &nbsp; Gothic horror · 1894</p><h1 id="title3">The Fitting</h1>
+<p class="prompt">Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.</p></div>
+<p class="guide">Read the two plans, then rate human feel and potential separately in <strong>Reading notes</strong>.</p>
+<div class="toolbar"><label class="mode"><input type="checkbox"> Turns and outcomes only</label><div class="jump">Scene <a href="#fitting-1">1</a><a href="#fitting-2">2</a><a href="#fitting-3">3</a><a href="#fitting-4">4</a><a href="#fitting-5">5</a></div><button class="btn hidejs" data-notes>Reading notes</button></div>
+<div class="heads"><div>Plan One</div><div>Plan Two</div></div>
+<section id="fitting-0" class="group cast"><h2 class="tag">Characters</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p><b>Mara Voss</b> To earn enough from one last commission to keep her dressmaking shop.</p>
+<p><b>Eleanor Vale</b> To return to her wedding day and prevent her own murder.</p>
+<p><b>Mr. Ash</b> To collect the life promised to him in Eleanor&#x27;s bargain.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p><b>Mara Vale</b> Earn enough from one commission to save her late mother’s dressmaking shop.</p>
+<p><b>Elinor Ash</b> Escape the wedding that has been stealing her years.</p>
+<p><b>Agnes Ash</b> Secure her family’s future by ensuring her daughter marries, whatever the cost.</p>
+</div>
+</div></section>
+<section id="fitting-1" class="group scene"><h2 class="tag">Scene 1</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">In the autumn of 1894, Mara arrives at a country house where Eleanor Vale lives alone. Eleanor orders a wedding gown of ivory silk and insists upon a fitting every evening. The house is richly furnished, but its mirrors are shrouded and its clocks have no hands.</p>
+<p class="turn"><b>Turn</b> Mara finds a wedding photograph in which the bride&#x27;s face has been scratched away. Beside her stands a younger Mara.</p>
+<p class="outcome"><b>Outcome</b> Eleanor says they have never met, and Mara, who remembers nothing of the photograph, accepts her payment.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">In the autumn of 1894, Mara arrives at Ash House, a country mansion smothered in ivy. Elinor, its solitary mistress, offers a generous fee for a wedding gown, though she cannot name the groom or the wedding day.</p>
+<p class="turn"><b>Turn</b> While measuring her, Mara notices an old wedding portrait in which the bride wears Elinor’s face.</p>
+<p class="outcome"><b>Outcome</b> Elinor calls the woman her mother and asks Mara to finish the gown before the first frost.</p>
+</div>
+</div></section>
+<section id="fitting-2" class="group scene"><h2 class="tag">Scene 2</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">At the second fitting, the gown hangs loose. Eleanor&#x27;s silvering hair has darkened, and the lines around her eyes have vanished. Mara takes in the seams while rain taps against the covered mirrors.</p>
+<p class="turn"><b>Turn</b> A stranger calling himself Mr. Ash appears in the glass beneath its shroud. He tells Mara that every stitch brings Eleanor closer to her wedding day.</p>
+<p class="outcome"><b>Outcome</b> Mara tries to leave, but the road carries her back to the house.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">At the second fitting, Elinor’s silver-streaked hair is dark and her lined hands are smooth. Mara must take in the bodice she cut only a week earlier.</p>
+<p class="turn"><b>Turn</b> Elinor admits that she has lived alone since her mother died, yet each morning finds fresh orange blossoms on the locked bridal-room door.</p>
+<p class="outcome"><b>Outcome</b> Mara agrees to stay overnight, despite hearing a woman humming behind the door.</p>
+</div>
+</div></section>
+<section id="fitting-3" class="group scene"><h2 class="tag">Scene 3</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eleanor Vale</p>
+<p class="summary">Eleanor remembers the bargain she made after waking in her grave: Ash would return her to the morning she died, provided another life was given in exchange. She has spent years alone, gathering the courage to summon Mara.</p>
+<p class="turn"><b>Turn</b> At the third fitting, Eleanor recognizes the brooch on Mara&#x27;s collar: the gift she gave her dearest friend on the eve of the wedding.</p>
+<p class="outcome"><b>Outcome</b> Eleanor asks why Mara killed her. Mara&#x27;s needle falls, and a buried memory begins to surface.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Elinor Ash</p>
+<p class="summary">Elinor wakes looking scarcely twenty. She remembers her mother, Agnes, promising her in marriage to the house itself, so its failing lands would prosper again.</p>
+<p class="turn"><b>Turn</b> Agnes’s voice comes through the bridal-room door: the house is returning Elinor to the age at which the promise was made.</p>
+<p class="outcome"><b>Outcome</b> Elinor confesses that she was seven. Once the gown fits her as a child, the wedding will take place.</p>
+</div>
+</div></section>
+<section id="fitting-4" class="group scene"><h2 class="tag">Scene 4</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Mara Voss</p>
+<p class="summary">Mara remembers loving Eleanor and begging her not to marry. When Eleanor refused to run away with her, Mara killed her in a jealous rage. Ash has kept Mara ignorant so she would finish the gown and seal the bargain.</p>
+<p class="turn"><b>Turn</b> Mara discovers that the last seam binds her life to Eleanor&#x27;s past; once Eleanor changes it, Mara&#x27;s present will vanish.</p>
+<p class="outcome"><b>Outcome</b> She leaves the seam unfinished, but Eleanor takes up the needle.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">At the third fitting, Elinor is a frightened girl in a gown that hangs from her shoulders. Mara searches the bridal room and finds Agnes’s marriage contract sewn into the portrait’s backing.</p>
+<p class="turn"><b>Turn</b> Agnes appears in the glass and offers Mara the house’s wealth if she completes the dress. Behind her, the painted bride begins to weep.</p>
+<p class="outcome"><b>Outcome</b> Mara tears the contract from the frame and stitches it into the gown’s hem, leaving one end of the thread loose.</p>
+</div>
+</div></section>
+<section id="fitting-5" class="group scene"><h2 class="tag">Scene 5</h2><div class="twins">
+<div class="copy" aria-label="Plan One"><h3 class="tag">Plan One</h3>
+<p class="view">Viewpoint · Eleanor Vale</p>
+<p class="summary">Eleanor finishes the gown and becomes a bride again. The house brightens with the lost wedding morning, and Mara stands before her, young and trembling.</p>
+<p class="turn"><b>Turn</b> Instead of meeting Mara alone, Eleanor calls her guests into the room and tells them what she fears. Mara is led away before she can harm her.</p>
+<p class="outcome"><b>Outcome</b> Eleanor lives. The older Mara remains in the silent house, watching through its windows as a life she can no longer enter unfolds beyond them.</p>
+</div>
+<div class="copy" aria-label="Plan Two"><h3 class="tag">Plan Two</h3>
+<p class="view">Viewpoint · Mara Vale</p>
+<p class="summary">On the morning of the first frost, the house fills with the sound of wedding bells. Mara dresses Elinor, then gives her the loose thread.</p>
+<p class="turn"><b>Turn</b> Elinor pulls. The hem unravels, and the contract falls into the hearth, where it blackens among the coals. Agnes cries out as the bells stop.</p>
+<p class="outcome"><b>Outcome</b> By evening Elinor is grown again, though the years she lost do not return. She leaves Ash House with Mara, carrying the unfinished gown to be made into something of her own choosing.</p>
+</div>
+</div></section>
+<div class="tail"><a href="#fitting" class="toplink">Back to top ↑</a><button data-notes class="btn primary hidejs">Reading notes</button><a href="#coat">His Father&#x27;s Coat →</a></div></article>
+
+</main>
+<dialog aria-labelledby="notes-title">
+<div class="dialogtop">
+<div class="line"><h2 id="notes-title">Reading notes</h2><button class="close" aria-label="Close reading notes">×</button></div>
+<p class="help"><strong>Choose Copy all notes and paste into chat to share.</strong> Nothing is sent automatically. Select an active rating again to clear it. Save a text copy before closing or reloading this tab.</p>
+</div>
+<div id="entries"></div>
+<div class="dialogfoot">
+<p class="feedback" role="status"></p>
+<textarea id="fallback" hidden readonly aria-label="All reading notes"></textarea>
+<div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div>
+</div>
+</dialog>
+<script>
+(()=>{
+ const $=(selector,base=document)=>base.querySelector(selector)
+ const all=(selector,base=document)=>[...base.querySelectorAll(selector)]
+ const stories=all('article'),links=all('nav a'),dialog=$('dialog'),feedback=$('.feedback'),fallback=$('#fallback')
+ const entries=stories.map((story,i)=>{
+   const name=$('h1',story).textContent,entry=document.createElement('div')
+   entry.className='entry'
+   entry.innerHTML='<div class="entryhead"><h3></h3><span class="result"></span></div><textarea rows="3" placeholder="What would you develop? What would you change?"></textarea>'
+
+   for(const axis of ['Human feel','Potential']){
+     const group=document.createElement('div')
+     group.className='rank'
+     group.setAttribute('role','group')
+     group.setAttribute('aria-label',name+' · '+axis)
+     group.dataset.axis=axis
+     const heading=document.createElement('b')
+     heading.textContent=axis
+     group.append(heading)
+     for(const label of ['Plan One','Plan Two','Tie','Neither']){
+        const b=document.createElement('button')
+        b.className='none'
+        b.type='button'
+        b.setAttribute('aria-pressed','false')
+        b.textContent=label
+        b.onclick=()=>{
+          const newState=b.getAttribute('aria-pressed')!=='true'
+          all('button',group).forEach(c=>c.setAttribute('aria-pressed',String(c===b && newState)))
+          refresh()
+        }
+        group.append(b)
+     }
+     entry.insertBefore(group,$('textarea',entry))
+   }
+   $('h3',entry).textContent=name
+   $('textarea',entry).setAttribute('aria-label',name+' observations')
+   $('#entries').append(entry)
+   return entry
+ })
+ const marked=b=>b.getAttribute('aria-pressed')==='true'
+
+ function choice(story){
+   return all('.rank',entries[stories.indexOf(story)]).map(group=>{
+     const b=all('button',group).find(marked)
+     return b?group.dataset.axis+' — '+b.textContent:''
+   }).filter(Boolean).join('\n')
+ }
+ function refresh(){
+   let n=0
+   entries.forEach((e,i)=>{
+     const k=all('.rank button',e).filter(marked).length
+     n+=k
+     $('.result',e).textContent=k?k+' of 2 rated':'Undecided'
+   })
+   $('#count').textContent=n+' / 8'
+   feedback.textContent=''
+   fallback.hidden=true
+ }
+ function current(){
+   const hash=location.hash.slice(1).split('-')[0]
+   return stories.find(s=>s.id===hash)||stories[0]
+ }
+ function show(){
+   const active=current()
+   stories.forEach((s,i)=>{
+      s.classList.toggle('current',s===active)
+      if(s===active)links[i].setAttribute('aria-current','page')
+      else links[i].removeAttribute('aria-current')
+   })
+   const target=document.getElementById(location.hash.slice(1))
+   if(target && active.contains(target) && target!==active)target.scrollIntoView()
+   else window.scrollTo(0,0)
+ }
+ addEventListener('hashchange',show)
+ all('a[href^="#"]').forEach(a=>a.onclick=e=>{if(a.hash===location.hash){e.preventDefault();show()}})
+ function notes(){
+   const content=stories.map((s,i)=>{
+     const chosen=choice(s),comment=$('textarea',entries[i]).value.trim()
+     if(!chosen && !comment)return ''
+     return [$('h1',s).textContent,chosen,comment].filter(Boolean).join('\n')
+   }).filter(Boolean)
+   return content.length?'Experiment F · Terra\n\n'+content.join('\n\n'):''
+ }
+ all('[data-notes]').forEach(b=>b.onclick=()=>{
+   refresh()
+   const idx=stories.indexOf(current())
+   entries.forEach((s,i)=>s.classList.toggle('focused',i===idx))
+   dialog.showModal()
+   dialog.scrollTop=entries[idx].offsetTop-$('.dialogtop').offsetHeight
+   $('button',entries[idx]).focus({preventScroll:true})
+ })
+ $('.close').onclick=()=>dialog.close()
+ dialog.oninput=()=>{fallback.hidden=true;feedback.textContent=''}
+ function ready(){
+   const content=notes()
+   if(!content)feedback.textContent='Choose a rating or add a note first.'
+   return content
+ }
+ $('#copy').onclick=async()=>{
+   const content=ready()
+   if(!content)return
+   try{
+     await navigator.clipboard.writeText(content)
+     feedback.textContent='Copied. Paste your notes into chat when ready.'
+     fallback.hidden=true
+   }catch{
+     fallback.hidden=false
+     fallback.value=content
+     fallback.focus()
+     fallback.select()
+     feedback.textContent='Copy the selected text and paste it into chat.'
+   }
+ }
+ $('#download').onclick=()=>{
+   const content=ready()
+   if(!content)return
+   const a=document.createElement('a')
+   const url=URL.createObjectURL(new Blob([content+'\n'],{type:'text/plain;charset=utf-8'}))
+   a.href=url
+   a.download='Open-Hollywood-Experiment-F-notes.txt'
+   document.body.appendChild(a)
+   a.click()
+   a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),5000)
+   feedback.textContent='Check your downloads for the text file. Paste your notes into chat to share.'
+ }
+ document.documentElement.classList.add('js')
+ refresh()
+ show()
+})()
+</script>
+</body>
+</html>

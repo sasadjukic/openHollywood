@@ -52,6 +52,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment E · Developing saved ideas · COMPLETE · 2026-12-18.** The producer preferred staged development for both human feel and potential in *Before Dusk*. Both measures tied for *The Vanishing Mayor*. All four plans were rated substantially above earlier Terra work. The two selected ideas leave autonomous selection untested. [Revealed plans and working drafts](../docs/handoffs/terra-idea-development-2026-12-18/comparison.html) · [Review and proposed follow-up](../docs/handoffs/terra-idea-development-2026-12-18/producer-review.md) · [Verification](../docs/handoffs/terra-idea-development-2026-12-18/verification.json).
 
+**Experiment F · Autonomous idea selection · COMPLETE · 2026-12-18.** The menu path won both clear preferences and tied twice. Two of Terra’s four selections matched the 24 shortlisted combinations. The winning Western came from a combination outside the producer’s shortlist. The strongest family-drama conflict for the producer did not reach development. [Revealed reader](../docs/handoffs/terra-autonomous-ideas-2026-12-18/comparison.html) · [Review and proposed next check](../docs/handoffs/terra-autonomous-ideas-2026-12-18/producer-review.md) · [Verification](../docs/handoffs/terra-autonomous-ideas-2026-12-18/verification.json). No normal workflow change.
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

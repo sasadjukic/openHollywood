@@ -1,0 +1,186 @@
+{
+  "study": "Experiment F",
+  "record_sha256": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+  "pre_reading_sha256": "09576fb90e497f2fc43b765cb9e638ac6e4bba7fa26748c0c0224f8b07c4a04e",
+  "plan_ratings_sha256": "6fccdbfdce489574e059e8178064245d99353b4ca201b331489c12ded0af3487",
+  "menu_hashes_sha256": "2289a7d7f2535d0ea259495f4b51c956b037d30b5149186d7645f5b45d9601c4",
+  "source": "First the producer rated blind plan pairs. Later the producer shortlisted ideas and singled out Conflict 5 for The Friday Shift. No preference between 5A and 5B was specified.",
+  "stories": [
+    {
+      "title": "His Father's Coat",
+      "human_feel": "Plan One",
+      "potential": "Plan One",
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Menu",
+          "source_call": 10
+        },
+        {
+          "label": "Plan Two",
+          "path": "Direct",
+          "source_call": 9
+        }
+      ],
+      "verdict": {
+        "human_feel": "Menu",
+        "potential": "Menu"
+      },
+      "shortlist": [
+        "1C",
+        "2A",
+        "3B",
+        "3C",
+        "4A",
+        "5B",
+        "5C"
+      ],
+      "conflicts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "preferred_conflict": null,
+      "terra": "4C",
+      "reason": "The staged escape gives the son agency while making his need to understand his father a compelling source of suspense. Bringing the outlaw in alive leaves room for a tense reckoning rather than an easy resolution.",
+      "match": false,
+      "shared_conflict": true,
+      "menu_plan": "Plan One",
+      "first_generated_conflict": 2
+    },
+    {
+      "title": "At Your Service",
+      "human_feel": "Plan Two",
+      "potential": "Plan Two",
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Direct",
+          "source_call": 12
+        },
+        {
+          "label": "Plan Two",
+          "path": "Menu",
+          "source_call": 11
+        }
+      ],
+      "verdict": {
+        "human_feel": "Menu",
+        "potential": "Menu"
+      },
+      "shortlist": [
+        "1B",
+        "1C",
+        "2A",
+        "3A",
+        "4A",
+        "5A",
+        "5C"
+      ],
+      "conflicts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "preferred_conflict": null,
+      "terra": "2A",
+      "reason": "A lobster deputy and a contract served with butter offer wonderfully absurd visual comedy, with a payoff that makes the rival complicit in his own defeat.",
+      "match": true,
+      "shared_conflict": true,
+      "menu_plan": "Plan Two",
+      "first_generated_conflict": 2
+    },
+    {
+      "title": "The Friday Shift",
+      "human_feel": "Tie",
+      "potential": "Tie",
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Direct",
+          "source_call": 13
+        },
+        {
+          "label": "Plan Two",
+          "path": "Menu",
+          "source_call": 14
+        }
+      ],
+      "verdict": {
+        "human_feel": "Tie",
+        "potential": "Tie"
+      },
+      "shortlist": [
+        "3A",
+        "5A",
+        "5B"
+      ],
+      "conflicts": [
+        3,
+        5
+      ],
+      "preferred_conflict": 5,
+      "terra": "1C",
+      "reason": "The daughter's decision to tell her own story creates a compelling arc about memory, consent, and reclaiming a complicated inheritance.",
+      "match": false,
+      "shared_conflict": false,
+      "menu_plan": "Plan Two",
+      "first_generated_conflict": 2
+    },
+    {
+      "title": "The Fitting",
+      "human_feel": "Tie",
+      "potential": "Tie",
+      "plans": [
+        {
+          "label": "Plan One",
+          "path": "Menu",
+          "source_call": 15
+        },
+        {
+          "label": "Plan Two",
+          "path": "Direct",
+          "source_call": 16
+        }
+      ],
+      "verdict": {
+        "human_feel": "Tie",
+        "potential": "Tie"
+      },
+      "shortlist": [
+        "1B",
+        "1C",
+        "2B",
+        "3A",
+        "3B",
+        "4C",
+        "5C"
+      ],
+      "conflicts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "preferred_conflict": null,
+      "terra": "1C",
+      "reason": "The dressmaker’s discovery makes the mystery personal, while the altered timeline gives her punishment an eerie, tragic shape. It offers a strong way to explore guilt and consequences within a gothic haunting.",
+      "match": true,
+      "shared_conflict": true,
+      "menu_plan": "Plan One",
+      "first_generated_conflict": 5
+    }
+  ],
+  "exploratory_counts_by_original_conflict_position": [
+    3,
+    6,
+    6,
+    4,
+    5
+  ]
+}
