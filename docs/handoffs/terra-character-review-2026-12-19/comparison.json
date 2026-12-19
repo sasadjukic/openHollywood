@@ -1,0 +1,366 @@
+{
+  "study": "Experiment L - independent character behavior reviews v1",
+  "records_sha256": "ee88f464cb165bbc647475b5d2e251fcb5ad3162b2ba6207abd704475ba285cc",
+  "criteria_sha256": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a",
+  "method": "Editorial comparison after generation. IDs refer to K blind plan order and the original sequence of findings. Direct means an explicit match to a pre-recorded concern. Additional and qualified notes are independent assessments of other observations. Findings may mix a real concern with a weaker claim. No partial matches were scored.",
+  "cases": [
+    {
+      "slug": "coat",
+      "plan": 1,
+      "k_call": 1,
+      "sha256": "bacb2a6ce6ef6d69aeed272d76670f6bf9111ddcdea7da3f1ab4f5c228da6892",
+      "plan_sha256": "c444c4a8c1b76fec9276c9c570a28bcdbe2b0573d6c107849f715762262672a4",
+      "case": 1,
+      "readings": {
+        "A": {
+          "call": 1,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "4",
+              "topic": "trust",
+              "label": "Additional",
+              "note": "A fair question about a later choice. Mara is offered a way out with Eli and instead entrusts him to Cal. It does not address the intensity of their first encounter."
+            },
+            {
+              "number": 2,
+              "scene": "2",
+              "topic": "years",
+              "label": "Direct",
+              "note": "Identifies the prolonged separation. Cal’s account explains why the boy was in danger, but leaves the six years away from Mara unexplained. The plan never says Cal physically took him from her."
+            },
+            {
+              "number": 3,
+              "scene": "3",
+              "topic": "pursuit",
+              "label": "Additional",
+              "note": "The rancher arrives with his men at the water stop. How he located them and why he comes himself are open. Neither question concerns his men leaving."
+            }
+          ],
+          "checks": {
+            "years": {
+              "result": "direct",
+              "finding": 2
+            },
+            "encounter": {
+              "result": "missed",
+              "finding": null
+            },
+            "control": {
+              "result": "missed",
+              "finding": null
+            },
+            "riders": {
+              "result": "missed",
+              "finding": null
+            }
+          }
+        },
+        "B": {
+          "call": 2,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "4",
+              "topic": "trust",
+              "label": "Additional",
+              "note": "The reversal of Cal’s escape proposal needs a reason. This happens in Scene 4. It says nothing about why Mara is willing to hear him out when they meet."
+            },
+            {
+              "number": 2,
+              "scene": "2",
+              "topic": "years",
+              "label": "Direct",
+              "note": "Asks the precise counterfactual about returning Eli while protecting him. This goes beyond the initial danger."
+            },
+            {
+              "number": 3,
+              "scene": "4",
+              "topic": "riders",
+              "label": "Direct",
+              "note": "Explicitly questions the retreat. The additional question about Eli getting back is weaker because Creed closes in before Eli and Cal escape."
+            },
+            {
+              "number": 4,
+              "scene": "5",
+              "topic": "surrender",
+              "label": "Qualified",
+              "note": "The timing has a plausible explanation already. Creed is dead and Eli is with Mara. What remains open is why Cal now seeks a hearing for the earlier shooting."
+            }
+          ],
+          "checks": {
+            "years": {
+              "result": "direct",
+              "finding": 2
+            },
+            "encounter": {
+              "result": "missed",
+              "finding": null
+            },
+            "control": {
+              "result": "missed",
+              "finding": null
+            },
+            "riders": {
+              "result": "direct",
+              "finding": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "coat",
+      "plan": 2,
+      "k_call": 2,
+      "sha256": "0d5342cb6a2e3908bbfc63c2637e8e9d19c722a4d8cada3e2f6ec6d4e70d727f",
+      "plan_sha256": "99173061615abaf8a3518c3506446597f88b01a6e4afc46f18d98f80490c2b5c",
+      "case": 2,
+      "readings": {
+        "A": {
+          "call": 4,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "1",
+              "topic": "recognition",
+              "label": "Additional",
+              "note": "A legitimate question about recognizing Eli. It concerns what Mara knows, while the reader questioned her behavior toward Cal once she knows it."
+            },
+            {
+              "number": 2,
+              "scene": "2",
+              "topic": "letter",
+              "label": "Additional",
+              "note": "The letter’s origin and survival are consequential. This asks about keeping the letter, not why Cal kept Eli away from his mother."
+            },
+            {
+              "number": 3,
+              "scene": "4",
+              "topic": "return",
+              "label": "Qualified",
+              "note": "The physical circumstances are sparse, but Eli’s stated motivation is to keep both adults alive, and Vane is about to kill Mara. That supplies an immediate reason for the return."
+            }
+          ],
+          "checks": {
+            "years": {
+              "result": "missed",
+              "finding": null
+            },
+            "encounter": {
+              "result": "missed",
+              "finding": null
+            },
+            "control": {
+              "result": "missed",
+              "finding": null
+            },
+            "riders": {
+              "result": "missed",
+              "finding": null
+            }
+          }
+        },
+        "B": {
+          "call": 3,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "3",
+              "topic": "trust",
+              "label": "Qualified",
+              "note": "The question about trusting Cal is useful, but “only his account” overlooks Daniel’s letter and Eli’s warning. Neither proves self-defense, yet both affect Mara’s choice. This is a later decision."
+            },
+            {
+              "number": 2,
+              "scene": "2",
+              "topic": "years",
+              "label": "Direct",
+              "note": "Separates the initial escape from the years away. Also identifies a second gap about why Mara believed Eli dead."
+            },
+            {
+              "number": 3,
+              "scene": "4",
+              "topic": "riders",
+              "label": "Direct",
+              "note": "Identifies the unexplained retreat. The separate question about Eli’s return deserves less weight because the plan says they had yet to escape."
+            },
+            {
+              "number": 4,
+              "scene": "2",
+              "topic": "letter",
+              "label": "Additional",
+              "note": "The letter is important to Mara’s judgment and later action. The plan leaves how Eli acquired it open. Mara recognizes Daniel’s handwriting."
+            }
+          ],
+          "checks": {
+            "years": {
+              "result": "direct",
+              "finding": 2
+            },
+            "encounter": {
+              "result": "missed",
+              "finding": null
+            },
+            "control": {
+              "result": "missed",
+              "finding": null
+            },
+            "riders": {
+              "result": "direct",
+              "finding": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "friday",
+      "plan": 1,
+      "k_call": 3,
+      "sha256": "0a467c337908f7f521b9f14a30f349e65fbb63a502292fb7dfea6cdc70ac2f4a",
+      "plan_sha256": "9cfb339b4a51aae2eca641a9efc7b289cf4828347b5030bd777a5f3b85dc53a2",
+      "case": 3,
+      "readings": {
+        "A": {
+          "call": 6,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "4",
+              "topic": "opposition",
+              "label": "Direct",
+              "note": "Identifies the exact concession that weakens the resistance. It says nothing about the disagreement after the fund is established."
+            }
+          ],
+          "checks": {
+            "opposition": {
+              "result": "direct",
+              "finding": 1
+            }
+          }
+        },
+        "B": {
+          "call": 5,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "4",
+              "topic": "opposition",
+              "label": "Direct",
+              "note": "Locates the concession without a clear change of mind. The smaller fund is a concession from Mara, but Elena’s final mortgage notice remains in play."
+            },
+            {
+              "number": 2,
+              "scene": "3",
+              "topic": "promise",
+              "label": "Additional",
+              "note": "Questions why ongoing rent payments imply an obligation the daughters should inherit. That belief drives Mara’s resistance even after the mortgage notice."
+            },
+            {
+              "number": 3,
+              "scene": "2",
+              "topic": "home",
+              "label": "Qualified",
+              "note": "The arrangement at home is unspecified. The plan does not establish that Nico lives entirely alone. His reassurance to his mother already suggests a possible motive."
+            }
+          ],
+          "checks": {
+            "opposition": {
+              "result": "direct",
+              "finding": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "slug": "friday",
+      "plan": 2,
+      "k_call": 4,
+      "sha256": "9848db1dde593ad89adafe8599e322ae41c8f8c191c2c2c9fef73844a2799a2d",
+      "plan_sha256": "430b3d807312b2371409bc79a745c9b8169a75cd572452f5fa32ced830efddf2",
+      "case": 4,
+      "readings": {
+        "A": {
+          "call": 7,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "2",
+              "topic": "age",
+              "label": "Qualified",
+              "note": "The plan calls Nico a teenager and leaves his wider living arrangements unspecified. Treating him as definitely a minor goes beyond the text."
+            },
+            {
+              "number": 2,
+              "scene": "1",
+              "topic": "arrival",
+              "label": "Qualified",
+              "note": "It is fair to ask what Nico knows about the closure. The plan never says he is unaware of the death. His habit of preparing food may have another meaning."
+            }
+          ],
+          "checks": {
+            "opposition": {
+              "result": "missed",
+              "finding": null
+            }
+          }
+        },
+        "B": {
+          "call": 8,
+          "assessments": [
+            {
+              "number": 1,
+              "scene": "4",
+              "topic": "opposition",
+              "label": "Direct",
+              "note": "This goes beyond asking for figures. It asks why Mara agrees to give scarce proceeds away. The plan already says urgent debts are covered. What remains open is the risk she accepts and why she accepts it."
+            },
+            {
+              "number": 2,
+              "scene": "2",
+              "topic": "home",
+              "label": "Additional",
+              "note": "The plan supplies rent trouble and a family separation, with little about Nico’s other support. The wording leaves open whether anyone else is caring for him."
+            }
+          ],
+          "checks": {
+            "opposition": {
+              "result": "direct",
+              "finding": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "A": {
+      "findings": 9,
+      "coat": {
+        "direct": 1,
+        "partial": 0,
+        "missed": 7
+      },
+      "friday": {
+        "direct": 1,
+        "partial": 0,
+        "missed": 1
+      }
+    },
+    "B": {
+      "findings": 13,
+      "coat": {
+        "direct": 4,
+        "partial": 0,
+        "missed": 4
+      },
+      "friday": {
+        "direct": 2,
+        "partial": 0,
+        "missed": 0
+      }
+    }
+  }
+}

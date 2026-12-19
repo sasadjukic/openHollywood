@@ -1,0 +1,74 @@
+{
+  "study": "Experiment K - the decision question during development v1",
+  "date": "2026-12-19",
+  "record_sha256": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+  "observation_sha256": "6cdbbbaec46a960b3ce6c1e6fbf872be1f0e56a87963a68018d403bb4a8c35fd",
+  "reading_sha256": {
+    "coat.md": "abef686df366ab4b8d6c406350f5ba7c714f4a9480b047b132243d72bc653487",
+    "friday.md": "598db540ab5e4321d934a56014d2f214b1fb5a29d8bf60c56d30d3e377a57970",
+    "reader.html": "24470a9f44f59c1a3ee945a4944668b59168891381d815fd6b7e48e07b0d6965"
+  },
+  "estimated_usd": "0.01707750",
+  "cap_usd": "0.06",
+  "legend": "Both ratings refer to the pair. Neither means the reader passes on both plans. Notes paraphrase the producer review. Display order is the original blind order.",
+  "stories": [
+    {
+      "title": "His Father's Coat",
+      "slug": "coat",
+      "code": "3B",
+      "human_feel": "neither",
+      "potential": "neither",
+      "plans": [
+        {
+          "plan": 1,
+          "call": 1,
+          "arm": "control",
+          "terra_sha256": "b98969842f4a871eb49284a3e32b8c935163d4c5241833b31a21e297baf8a621",
+          "estimated_usd": "0.00430875"
+        },
+        {
+          "plan": 2,
+          "call": 2,
+          "arm": "question",
+          "terra_sha256": "0c5f856aed299dddf3e571504fc623f14e1e1a9796fbb34cb3506eb98251bd14",
+          "estimated_usd": "0.00436625"
+        }
+      ],
+      "producer_observations": [
+        "The two plans share major story choices and both rate low on human feel and potential.",
+        "Cal protects Eli from danger, but neither plan explains why Cal kept raising him instead of bringing him home.",
+        "Mara’s first encounter lacks the intensity of a six-year pursuit and the discovery of her lost son. The reader could see Eli interrupting an imminent act of revenge.",
+        "Mara has no established control over Cal that would let her deliver him to the rancher.",
+        "Both groups of hired men disperse after their employer dies without an established reason to retreat."
+      ]
+    },
+    {
+      "title": "The Friday Shift",
+      "slug": "friday",
+      "code": "2A",
+      "human_feel": "neither",
+      "potential": "neither",
+      "plans": [
+        {
+          "plan": 1,
+          "call": 3,
+          "arm": "question",
+          "terra_sha256": "2538f80422ab4f941e42621dfcc245d94f023836a439c3fb08cb78b344050897",
+          "estimated_usd": "0.00429"
+        },
+        {
+          "plan": 2,
+          "call": 4,
+          "arm": "control",
+          "terra_sha256": "64bfa117304c0182cceae7a8c97318194a6afc80f9210741a12cb39577804c40",
+          "estimated_usd": "0.0041125"
+        }
+      ],
+      "producer_observations": [
+        "Both versions feel familiar and too similar in their essential events. The disagreement produces little drama. Neither plan earns a recommendation for development."
+      ]
+    }
+  ],
+  "preferred_method": null,
+  "production_approved": false
+}

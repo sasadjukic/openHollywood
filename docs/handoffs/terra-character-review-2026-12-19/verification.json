@@ -1,0 +1,77 @@
+{
+  "artifact_sha256": {
+    "protocol.json": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+    "records.json": "ee88f464cb165bbc647475b5d2e251fcb5ad3162b2ba6207abd704475ba285cc",
+    "criteria.json": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a",
+    "comparison.json": "3453e7f4c7adeee7816c06c90811ac36c8d2f48b6c24eaec2e9fc493584db40b",
+    "reader.html": "96ae53be41c70c481f4ede6e6adcd989ddf67d15612afa20dceea3a9bd893bc3",
+    "README.md": "f17743c342eda663f8f5540e38be3f3887adf40d0bda4858708b0e04a59f596c"
+  },
+  "source_sha256": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/protocol.json": "62a50edc955d027d64b83b22a2501828ecd14d622451ed49b4c3751cd2c8b83b",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/records.json": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+    "docs/handoffs/terra-character-review-2026-12-19/criteria.json": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a"
+  },
+  "editorial_references": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/comparison.json": "efc6a9cfccbe092ec1777314f38be96ab3229191482beeb67909420314b8c300",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/producer-review.md": "cb7d4a49e2863eaeaae2a436b0f8b9085a8bf8049f713543f03eeab173f2142e"
+  },
+  "verified_generations": 8,
+  "isolated_matched_pairs": 4,
+  "original_prompts_and_plans_only": true,
+  "findings": 22,
+  "assessments": 22,
+  "direct_matches": {
+    "A": {
+      "coat": 1,
+      "friday": 1
+    },
+    "B": {
+      "coat": 4,
+      "friday": 2
+    }
+  },
+  "manual_coding": true,
+  "receipts": 8,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "A": {
+      "calls": 4,
+      "input": 3656,
+      "output": 651,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00782500"
+    },
+    "B": {
+      "calls": 4,
+      "input": 3780,
+      "output": 1020,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00982500"
+    },
+    "total": {
+      "calls": 8,
+      "input": 7436,
+      "output": 1671,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01765000"
+    }
+  },
+  "reader": {
+    "screen_widths": [
+      1440,
+      1000,
+      390
+    ],
+    "original_scenes_verified": 20,
+    "findings_verified": 22,
+    "linked_matches": 8,
+    "editorial_toggle": true,
+    "print_labels": true,
+    "navigation": true
+  }
+}

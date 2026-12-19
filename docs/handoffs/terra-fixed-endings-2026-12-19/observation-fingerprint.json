@@ -1,0 +1,10 @@
+{
+  "sha256": "6cdbbbaec46a960b3ce6c1e6fbf872be1f0e56a87963a68018d403bb4a8c35fd",
+  "record_sha256": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+  "reading_sha256": {
+    "coat.md": "abef686df366ab4b8d6c406350f5ba7c714f4a9480b047b132243d72bc653487",
+    "friday.md": "598db540ab5e4321d934a56014d2f214b1fb5a29d8bf60c56d30d3e377a57970",
+    "reader.html": "24470a9f44f59c1a3ee945a4944668b59168891381d815fd6b7e48e07b0d6965"
+  },
+  "status": "Sealed before the producer reading"
+}

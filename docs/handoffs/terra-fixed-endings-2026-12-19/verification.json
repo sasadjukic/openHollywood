@@ -1,0 +1,24 @@
+{
+  "study": "Experiment K - the decision question during development v1",
+  "protocol_sha256": "62a50edc955d027d64b83b22a2501828ecd14d622451ed49b4c3751cd2c8b83b",
+  "reading_sha256": {
+    "coat.md": "abef686df366ab4b8d6c406350f5ba7c714f4a9480b047b132243d72bc653487",
+    "friday.md": "598db540ab5e4321d934a56014d2f214b1fb5a29d8bf60c56d30d3e377a57970",
+    "reader.html": "24470a9f44f59c1a3ee945a4944668b59168891381d815fd6b7e48e07b0d6965"
+  },
+  "calls": 4,
+  "plans": 4,
+  "scenes": 20,
+  "fresh_responses": 4,
+  "matched_pairs": 2,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "usage": {
+    "input": 2406,
+    "output": 2814,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.01707750",
+  "sealed_record_sha256": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f"
+}

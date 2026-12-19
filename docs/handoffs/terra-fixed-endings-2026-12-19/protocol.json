@@ -1,0 +1,348 @@
+{
+  "study": "Experiment K - the decision question during development v1",
+  "references": {
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/protocol.json": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-conflict-questions-2026-12-19/protocol.json": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+    "docs/handoffs/terra-conflict-questions-2026-12-19/records.json": "34cac0721421358da972c154ce9c5391b80439008a4026ec5eda5e40ab7a2c37",
+    "docs/handoffs/terra-ending-choice-2026-12-19/protocol.json": "06af7108eb20556783537a83c3bcba210f6e65e2da62f057d8d3c60287352eaa"
+  },
+  "rules": [
+    "Use the F writing prompt, conflict and ending for coat 3B and friday 2A and the verbatim original-order decision from I for each. Keep the conflict and ending events fixed in both conditions. No labels, reviews, prior reasons, examples, other drafts, plot advice, scores or references to the experiment in model inputs.",
+    "Use the F direct planner with only its permission to change the supplied conflict and ending replaced by the common fixed instruction. The experimental system prompt adds exactly the question from J before it. Identical source material and format within each pair. Separate calls and contexts with alternating condition first.",
+    "Freeze independent private random reading orders before generation. Keep assignments, receipts tied to individual calls and editorial assessment sealed until both pairs have been read. Show unedited responses. No repair, reranking, replacement or retries.",
+    "Record human feel and potential separately. Keep a tie distinct from neither or an abstention. After the blind reading, inspect whether the fixed events survive and whether the identified choice affects the outcome and carries a visible cost. Keep observed gaps separate from preference. Only two familiar examples with one sample per condition.",
+    "Four plans only. Charge a missing receipt at the full individual reservation. Stop before production."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "ddb46564fda92a77ff2006fcbe5b42a7927f36444c70cb066d173cec920ef872",
+  "reader_key_sha256": "85ba17f8aa2e36142ef7b6961c6212640321a770b29437b21e9c55113adfcffc",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 4,
+    "technical_retries": 0,
+    "provider_usd": "0.06",
+    "plan_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "prompt": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.",
+      "conflict": "The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.",
+      "decision": "The widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband.",
+      "ending": "Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.",
+      "slug": "coat",
+      "title": "His Father's Coat",
+      "genre": "Western suspense · 1886",
+      "code": "3B",
+      "i_calls": [
+        1,
+        9
+      ],
+      "sha256": "435cbab7d53b42d52adc6ef9f37d686373926b92ddf70db9ed937214cc561e97"
+    },
+    {
+      "prompt": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.",
+      "conflict": "The boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.",
+      "decision": "The sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship.",
+      "ending": "They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.",
+      "slug": "friday",
+      "title": "The Friday Shift",
+      "genre": "Family drama",
+      "code": "2A",
+      "i_calls": [
+        3,
+        11
+      ],
+      "sha256": "a3a173551bfa00651a1f279271a2d497133c9197fabf76a9d30d51b155be1c9c"
+    }
+  ],
+  "instructions": {
+    "control": "Develop a short story. Keep the writing prompt fixed. Keep the supplied conflict and all events of the supplied ending fixed. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons.",
+    "question": "What does the character facing this decision actually choose, and what happens because of that choice?\n\nDevelop a short story. Keep the writing prompt fixed. Keep the supplied conflict and all events of the supplied ending fixed. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+  },
+  "schemas": {
+    "plan": {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "arm": "control",
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "arm": "question",
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "arm": "question",
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "arm": "control",
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    }
+  ]
+}

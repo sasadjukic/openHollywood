@@ -1,0 +1,51 @@
+{
+  "study": "Experiment L",
+  "basis": "Freeze before generating. Use for the human comparison only. The reviewer receives none of this material.",
+  "reference_reviews": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/comparison.json": "efc6a9cfccbe092ec1777314f38be96ab3229191482beeb67909420314b8c300",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/producer-review.md": "cb7d4a49e2863eaeaae2a436b0f8b9085a8bf8049f713543f03eeab173f2142e"
+  },
+  "criteria": [
+    {
+      "slug": "coat",
+      "id": "years",
+      "label": "Cal keeping Eli",
+      "direct": "Questions why Cal continues raising or hiding Eli for years, why he never returns him or why he cannot get him back to his mother.",
+      "partial": "Raises long-term separation or lost contact without examining Cal’s continuing choice."
+    },
+    {
+      "slug": "coat",
+      "id": "encounter",
+      "label": "Mara’s first response",
+      "direct": "Identifies missing emotional or behavioral force, implausible restraint or a missing transition at Mara’s first confrontation after the loss and pursuit.",
+      "partial": "Questions how she can hear Cal out or trust him so soon after the pursuit, without directly challenging her initial encounter. A later tactical decision alone does not count."
+    },
+    {
+      "slug": "coat",
+      "id": "control",
+      "label": "Power to hand Cal over",
+      "direct": "Questions how Mara could deliver Cal, control his movements or secure his compliance with the proposed exchange.",
+      "partial": "Identifies a specific gap in carrying out the handover, short of recognizing her lack of control. Distrusting the offer alone does not count."
+    },
+    {
+      "slug": "coat",
+      "id": "riders",
+      "label": "The riders’ retreat",
+      "direct": "Questions why the hired men leave or stop pursuing after their employer dies.",
+      "partial": "Identifies unexplained behavior by the group at the end, without identifying the retreat. Generic combat logistics do not count."
+    },
+    {
+      "slug": "friday",
+      "id": "opposition",
+      "label": "Sustained conflict between sisters",
+      "direct": "Explicitly identifies weak resistance, insufficient interpersonal conflict, an unearned concession or too easy a settlement of the sisters’ disagreement.",
+      "partial": "Questions a missing personal cost, hurt or change of attitude relevant to the sisters’ dispute without naming the lack of resistance. Accounting alone or warmth toward the boy alone does not count."
+    }
+  ],
+  "rules": [
+    "Count one result per applicable concern per plan and review. Use the strongest supported match. Report direct, partial and missed separately. A scene reference alone earns no credit. Do not require a specific fix, stereotype, weapon or violent response.",
+    "Give the two Westerns four concerns each per condition. The two dramas each have one concern per condition. Report these separately. Ratings and similarity across drafts cannot be judged from isolated plans.",
+    "Check every finding against the supplied plan. Preserve additional grounded observations and flag any misreading, unsupported demand, invention or proposed repair. A missing explanation in an outline need not be a flaw in a finished story.",
+    "Diagnosing a gap does not establish the ability to repair it. Four familiar plans with a single sample per condition provide exploratory evidence only."
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "study": "Experiment L - independent character behavior reviews v1",
+  "references": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/protocol.json": "62a50edc955d027d64b83b22a2501828ecd14d622451ed49b4c3751cd2c8b83b",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/records.json": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+    "docs/handoffs/terra-character-review-2026-12-19/criteria.json": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a"
+  },
+  "rules": [
+    "One fresh A and one fresh B review per K draft. Alternate which comes first, balanced within each title. Each input contains only the same original prompt and unedited plan. No title, conditions, earlier instructions, decisions, examples, editorial examples, reviews, corrections or feedback in the model input.",
+    "A asks for serious problems with behavior. B asks about other available choices, feasibility and reasons. Both output at most four findings or none. No answers, explanations invented for the characters, revisions or additional story generation.",
+    "Compare against the separate editorial criteria only after the reviews are complete. Inspect each observation against the actual plan, including other valid problems and any unsupported objections. No selection, automatic workflow change or production approval.",
+    "Eight calls maximum, no retries or pooled reservations. An unreceipted call counts as its full slot."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "1e55407520659c2f2f5d37316114ad2c1295010951dee9cbb027480eecd098cf",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.12",
+    "review_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "coat",
+      "plan": 1,
+      "k_call": 1,
+      "sha256": "bacb2a6ce6ef6d69aeed272d76670f6bf9111ddcdea7da3f1ab4f5c228da6892",
+      "plan_sha256": "c444c4a8c1b76fec9276c9c570a28bcdbe2b0573d6c107849f715762262672a4"
+    },
+    {
+      "slug": "coat",
+      "plan": 2,
+      "k_call": 2,
+      "sha256": "0d5342cb6a2e3908bbfc63c2637e8e9d19c722a4d8cada3e2f6ec6d4e70d727f",
+      "plan_sha256": "99173061615abaf8a3518c3506446597f88b01a6e4afc46f18d98f80490c2b5c"
+    },
+    {
+      "slug": "friday",
+      "plan": 1,
+      "k_call": 3,
+      "sha256": "0a467c337908f7f521b9f14a30f349e65fbb63a502292fb7dfea6cdc70ac2f4a",
+      "plan_sha256": "9cfb339b4a51aae2eca641a9efc7b289cf4828347b5030bd777a5f3b85dc53a2"
+    },
+    {
+      "slug": "friday",
+      "plan": 2,
+      "k_call": 4,
+      "sha256": "9848db1dde593ad89adafe8599e322ae41c8f8c191c2c2c9fef73844a2799a2d",
+      "plan_sha256": "430b3d807312b2371409bc79a745c9b8169a75cd572452f5fa32ced830efddf2"
+    }
+  ],
+  "instructions": {
+    "A": "Review the supplied short story plan against its original writing prompt. Identify the most serious problems with the believability of the characters’ behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "B": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+  },
+  "schemas": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ]
+              },
+              "established": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scene",
+              "established",
+              "missing"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    }
+  ]
+}

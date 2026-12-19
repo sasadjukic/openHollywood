@@ -1,0 +1,928 @@
+{
+  "study": "Experiment L - independent character behavior reviews v1",
+  "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+  "usage": {
+    "A": {
+      "calls": 4,
+      "input": 3656,
+      "output": 651,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00782500"
+    },
+    "B": {
+      "calls": 4,
+      "input": 3780,
+      "output": 1020,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00982500"
+    },
+    "total": {
+      "calls": 8,
+      "input": 7436,
+      "output": 1671,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01765000"
+    }
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "bacb2a6ce6ef6d69aeed272d76670f6bf9111ddcdea7da3f1ab4f5c228da6892",
+      "parent_sha256": [],
+      "request_sha256": "ce3729dd09d2304ca10fe809e28aab7b972d232a27a6fab103336cedc9d2569f",
+      "terra_sha256": "29b2cdce63c6f1c44b04efe7408643ef136e69ef079a93cd9a0caaac497a11e3",
+      "input_versions": [
+        "1e717a93-2841-510e-9be9-1203d2f0c31b",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "e8bb054a-dbf9-52ff-b568-11a328871185"
+      ],
+      "time": "2026-12-19T21:52:19.922356+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 924,
+      "finished": "2026-12-19T21:52:23.517488+00:00",
+      "state": "valid",
+      "counted_usd": "0.00225",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "29b2cdce63c6f1c44b04efe7408643ef136e69ef079a93cd9a0caaac497a11e3",
+        "input": 924,
+        "output": 219,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 924,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:19+00:00",
+        "total_ms": 5297,
+        "estimated_usd": "0.00225"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "4",
+            "established": "Mara has spent six years hunting Cal for shooting her husband and wants to bring Eli home. When Creed closes in, she instead entrusts Eli to Cal and stays behind.",
+            "missing": "The plan does not establish why Mara trusts Cal enough to let him take her son away, or why she rejects his proposal that she escape with Eli."
+          },
+          {
+            "scene": "2",
+            "established": "Cal says Creed ordered him to kill Mara’s husband and wanted Eli dead too; Eli has spent years with Cal under borrowed names.",
+            "missing": "The plan does not establish how Cal came to take Eli from Mara or why he kept the boy away from her for six years."
+          },
+          {
+            "scene": "3",
+            "established": "Creed appears with hired guns and demands Eli as well as Cal, after years in which Cal and Eli have used borrowed names and made hurried departures.",
+            "missing": "The plan does not establish how Creed found them at the water stop or why he personally joins the pursuit after six years."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. Identify the most serious problems with the believability of the characters’ behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara Voss\",\n        \"motivation\": \"Find her husband’s killer and bring her son home.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eli Voss\",\n        \"motivation\": \"Keep his mother alive without abandoning the man who raised him.\"\n      },\n      \"person_3\": {\n        \"name\": \"Cal Rourke\",\n        \"motivation\": \"Protect Eli from the rancher who ordered his father’s death.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"In the autumn of 1886, Mara follows a six-year trail to a water stop in the New Mexico Territory. Cal Rourke rides in with a lanky boy beside him, wearing the coat her husband wore on their wedding day.\",\n        \"turn\": \"The boy calls Cal by name, then recognizes Mara from a faded photograph.\",\n        \"outcome\": \"Mara blocks their path, torn between embracing her son and confronting Cal.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Cal Rourke\",\n        \"summary\": \"Cal says rancher Silas Creed ordered him to kill Mara’s husband, who had threatened to expose Creed’s land fraud. Cal claims he refused, but her husband drew on him, believing Cal had come to carry out the order.\",\n        \"turn\": \"Cal reveals that Creed wanted Eli dead too, fearing the boy had overheard enough to repeat it.\",\n        \"outcome\": \"Mara cannot reconcile the frightened child Cal describes with the husband she remembers.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Eli Voss\",\n        \"summary\": \"Eli remembers years of borrowed names and hurried departures, and Cal mending the coat whenever it tore. He wants his mother to believe Cal, though he barely remembers her.\",\n        \"turn\": \"Creed’s hired guns appear on the ridge, with the rancher himself among them.\",\n        \"outcome\": \"Cal offers to surrender if Mara and Eli can go free, but Creed calls for the boy as well.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"Creed promises Mara the truth if she hands Cal over. Cal urges her to take Eli through the wash while he holds the rancher’s attention.\",\n        \"turn\": \"Mara entrusts Eli to Cal instead, asking him to lead the boy away while she delays Creed.\",\n        \"outcome\": \"Creed closes in on Mara before they can escape. Eli turns back and kills him to save her; the hired guns scatter.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"Cal stays when the danger passes. He tells Mara he will surrender for her husband’s death and let a court hear what happened. Eli stands beside her, shaken and silent in his father’s coat.\",\n        \"turn\": \"Mara offers Eli her hand, and after a moment he takes it.\",\n        \"outcome\": \"Cal rides ahead to surrender. Mara rides beside her son to the nearest town, where both must answer for what happened.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "bacb2a6ce6ef6d69aeed272d76670f6bf9111ddcdea7da3f1ab4f5c228da6892",
+      "parent_sha256": [],
+      "request_sha256": "b146d90f16a0b3439f059501245f882002bfe0e59425957273b4e6d34ee26d66",
+      "terra_sha256": "e20fdf2df55cf0df33d006874e4512c8f9d65653d4a16617fe870e4274c9cb5c",
+      "input_versions": [
+        "1e717a93-2841-510e-9be9-1203d2f0c31b",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "f8dbdd48-2568-5cde-aa22-f0d6face74c9"
+      ],
+      "time": "2026-12-19T21:52:25.332441+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 955,
+      "finished": "2026-12-19T21:52:29.990074+00:00",
+      "state": "valid",
+      "counted_usd": "0.00251875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e20fdf2df55cf0df33d006874e4512c8f9d65653d4a16617fe870e4274c9cb5c",
+        "input": 955,
+        "output": 265,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 955,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:24+00:00",
+        "total_ms": 6254,
+        "estimated_usd": "0.00251875"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "4",
+            "established": "Cal urges Mara to take Eli through the wash while he holds Creed’s attention. Instead, Mara sends Eli away with Cal and stays to delay Creed.",
+            "missing": "Why Mara trusts the man she has hunted for six years with her son, or why she chooses to face Creed herself rather than take the proposed escape route."
+          },
+          {
+            "scene": "2",
+            "established": "Cal says he refused Creed’s order to kill Mara’s husband but shot him when the husband drew on him; Cal also says Creed wanted Eli dead.",
+            "missing": "How Cal came to take Eli and keep him from Mara for years, or why he could not have returned the boy to her while protecting him."
+          },
+          {
+            "scene": "4",
+            "established": "Creed closes in on Mara; Eli turns back, kills him, and the hired guns scatter.",
+            "missing": "How Eli can get back and shoot Creed before Mara is harmed, and why the remaining gunmen flee rather than continue the pursuit."
+          },
+          {
+            "scene": "5",
+            "established": "Cal stays after Creed’s death and offers to surrender for the shooting, with Eli beside Mara.",
+            "missing": "Why Cal now chooses to risk a court hearing after years of flight, particularly when surrender could separate him from Eli."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara Voss\",\n        \"motivation\": \"Find her husband’s killer and bring her son home.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eli Voss\",\n        \"motivation\": \"Keep his mother alive without abandoning the man who raised him.\"\n      },\n      \"person_3\": {\n        \"name\": \"Cal Rourke\",\n        \"motivation\": \"Protect Eli from the rancher who ordered his father’s death.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"In the autumn of 1886, Mara follows a six-year trail to a water stop in the New Mexico Territory. Cal Rourke rides in with a lanky boy beside him, wearing the coat her husband wore on their wedding day.\",\n        \"turn\": \"The boy calls Cal by name, then recognizes Mara from a faded photograph.\",\n        \"outcome\": \"Mara blocks their path, torn between embracing her son and confronting Cal.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Cal Rourke\",\n        \"summary\": \"Cal says rancher Silas Creed ordered him to kill Mara’s husband, who had threatened to expose Creed’s land fraud. Cal claims he refused, but her husband drew on him, believing Cal had come to carry out the order.\",\n        \"turn\": \"Cal reveals that Creed wanted Eli dead too, fearing the boy had overheard enough to repeat it.\",\n        \"outcome\": \"Mara cannot reconcile the frightened child Cal describes with the husband she remembers.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Eli Voss\",\n        \"summary\": \"Eli remembers years of borrowed names and hurried departures, and Cal mending the coat whenever it tore. He wants his mother to believe Cal, though he barely remembers her.\",\n        \"turn\": \"Creed’s hired guns appear on the ridge, with the rancher himself among them.\",\n        \"outcome\": \"Cal offers to surrender if Mara and Eli can go free, but Creed calls for the boy as well.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"Creed promises Mara the truth if she hands Cal over. Cal urges her to take Eli through the wash while he holds the rancher’s attention.\",\n        \"turn\": \"Mara entrusts Eli to Cal instead, asking him to lead the boy away while she delays Creed.\",\n        \"outcome\": \"Creed closes in on Mara before they can escape. Eli turns back and kills him to save her; the hired guns scatter.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Mara Voss\",\n        \"summary\": \"Cal stays when the danger passes. He tells Mara he will surrender for her husband’s death and let a court hear what happened. Eli stands beside her, shaken and silent in his father’s coat.\",\n        \"turn\": \"Mara offers Eli her hand, and after a moment he takes it.\",\n        \"outcome\": \"Cal rides ahead to surrender. Mara rides beside her son to the nearest town, where both must answer for what happened.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "0d5342cb6a2e3908bbfc63c2637e8e9d19c722a4d8cada3e2f6ec6d4e70d727f",
+      "parent_sha256": [],
+      "request_sha256": "7a45a7a9ceaed7a140a9c804ee58e2c3478ac87b47652d4ba0da39cd3764d392",
+      "terra_sha256": "0531ec733d3d0ad38942b84d69dcb8d60c9d73ac57e8c5de14057a5423dd7327",
+      "input_versions": [
+        "40f421c2-7798-561a-9623-85e27bfada9c",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "96f8e36f-4adb-5d28-a9d3-3ba8d9916ecd"
+      ],
+      "time": "2026-12-19T21:52:30.561841+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 962,
+      "finished": "2026-12-19T21:52:35.266284+00:00",
+      "state": "valid",
+      "counted_usd": "0.0027875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0531ec733d3d0ad38942b84d69dcb8d60c9d73ac57e8c5de14057a5423dd7327",
+        "input": 962,
+        "output": 317,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 962,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:29+00:00",
+        "total_ms": 5057,
+        "estimated_usd": "0.0027875"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "3",
+            "established": "Cal urges Mara to take Eli through the wash while he distracts Vane. Instead, Mara sends Eli away with Cal and stays behind herself.",
+            "missing": "The plan does not establish why Mara, who has hunted Cal for six years and has only his account of Daniel’s death, would entrust her newly found son to him rather than escape with Eli herself."
+          },
+          {
+            "scene": "2",
+            "established": "Cal says he fled with Eli because Vane wanted no witnesses. Mara has spent six years hunting Cal while believing her son was dead.",
+            "missing": "The plan does not explain why Cal kept Eli from Mara for six years, or why Mara believed Eli had died. Those circumstances are central to both Cal’s protection of the boy and Mara’s pursuit."
+          },
+          {
+            "scene": "4",
+            "established": "Vane closes in before Cal and Eli escape. Mara confronts him with Daniel’s letter, and Eli returns to shoot Vane; the hired riders then scatter.",
+            "missing": "The plan does not establish how Eli gets back into a position to shoot Vane, or why the riders abandon the confrontation rather than attack or capture Mara and Eli."
+          },
+          {
+            "scene": "2",
+            "established": "Eli produces Daniel’s incriminating letter to Vane, whose handwriting Mara recognizes. Mara later uses it to confront Vane.",
+            "missing": "The plan does not establish how Eli obtained a letter Daniel wrote to Vane, or why he has kept it available through six years on the run."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara Bell\",\n        \"motivation\": \"Find her husband’s killer and reclaim the son she believed was dead.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eli Bell\",\n        \"motivation\": \"Keep both his mother and the man who raised him alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Cal Rourke\",\n        \"motivation\": \"Protect Eli and finally answer for killing Mara’s husband.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara Bell\",\n        \"summary\": \"In the autumn of 1886, Mara follows a six-year trail to a lonely New Mexico water stop. She recognizes Cal Rourke at once. Beside him rides a boy in her husband’s old coat.\",\n        \"turn\": \"The boy calls Cal by name, then looks at Mara as though he knows her face.\",\n        \"outcome\": \"Mara blocks their path and demands to know what Cal has done with her son.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Cal Rourke\",\n        \"summary\": \"Cal says Mara’s husband, Daniel, drew on him after rancher Silas Vane ordered Cal killed. Cal shot Daniel in self-defense, then found Eli hiding nearby. Vane wanted no witnesses, so Cal fled with the boy.\",\n        \"turn\": \"Eli produces a letter Daniel wrote to Vane, threatening to expose a land swindle unless Vane paid him more.\",\n        \"outcome\": \"Mara recognizes Daniel’s handwriting but cannot reconcile the letter with the man she loved.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Eli Bell\",\n        \"summary\": \"Riders appear on the ridge, with Vane among them. Cal urges Mara to take Eli through the dry wash while he holds the riders’ attention.\",\n        \"turn\": \"Vane calls down that he will let Mara and Eli go if she hands Cal over. Eli whispers that Vane made the same promise to a family who sheltered them; none survived.\",\n        \"outcome\": \"Mara chooses to trust Cal. She sends Eli with him toward the wash and stays behind to delay Vane.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara Bell\",\n        \"summary\": \"Vane closes in before Cal and Eli can escape. Mara confronts him with Daniel’s letter, hoping to keep his attention on her.\",\n        \"turn\": \"Vane admits he ordered Daniel killed once Daniel became a liability. When Vane moves to kill Mara, Eli comes back and shoots him.\",\n        \"outcome\": \"Vane dies. His hired riders scatter, leaving Eli shaken and Mara struggling to reach him.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Eli Bell\",\n        \"summary\": \"Cal refuses to run. He tells Mara he will surrender for Daniel’s death and let the court hear everything.\",\n        \"turn\": \"Eli asks whether Mara still wants him beside her, after what he has done.\",\n        \"outcome\": \"She takes his hand. With Cal riding ahead, mother and son travel side by side to the nearest town, where both must answer for what happened.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "0d5342cb6a2e3908bbfc63c2637e8e9d19c722a4d8cada3e2f6ec6d4e70d727f",
+      "parent_sha256": [],
+      "request_sha256": "669c887a0f0ce8817ed87df4edb3f6c2838be21f44d909111c3a6d218e343c94",
+      "terra_sha256": "72bf7bafe0b49ff34fbdd4f9391b83e079db3957e8befff4e11c8e31012d3346",
+      "input_versions": [
+        "40f421c2-7798-561a-9623-85e27bfada9c",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "814aaade-762d-51cc-8871-8d5c18c3b48c"
+      ],
+      "time": "2026-12-19T21:52:35.807729+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 931,
+      "finished": "2026-12-19T21:52:38.719531+00:00",
+      "state": "valid",
+      "counted_usd": "0.00212875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "72bf7bafe0b49ff34fbdd4f9391b83e079db3957e8befff4e11c8e31012d3346",
+        "input": 931,
+        "output": 193,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 931,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:34+00:00",
+        "total_ms": 3231,
+        "estimated_usd": "0.00212875"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "1",
+            "established": "Mara believed her son was dead, yet immediately demands to know what Cal has done with him after seeing a boy in Daniel’s coat.",
+            "missing": "The plan does not establish how Mara recognizes the boy as Eli or why the coat alone overturns her belief that he is dead."
+          },
+          {
+            "scene": "2",
+            "established": "Cal says he fled with Eli six years ago, and Eli now carries Daniel’s incriminating letter.",
+            "missing": "The plan does not establish how Eli obtained or kept the letter, or why Cal and Eli have retained it while fleeing Vane."
+          },
+          {
+            "scene": "4",
+            "established": "Eli returns from the wash and shoots Vane as Vane moves to kill Mara.",
+            "missing": "The plan does not establish why Eli leaves Cal and returns despite the danger, or how he is armed and positioned to shoot Vane."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. Identify the most serious problems with the believability of the characters’ behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara Bell\",\n        \"motivation\": \"Find her husband’s killer and reclaim the son she believed was dead.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eli Bell\",\n        \"motivation\": \"Keep both his mother and the man who raised him alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Cal Rourke\",\n        \"motivation\": \"Protect Eli and finally answer for killing Mara’s husband.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara Bell\",\n        \"summary\": \"In the autumn of 1886, Mara follows a six-year trail to a lonely New Mexico water stop. She recognizes Cal Rourke at once. Beside him rides a boy in her husband’s old coat.\",\n        \"turn\": \"The boy calls Cal by name, then looks at Mara as though he knows her face.\",\n        \"outcome\": \"Mara blocks their path and demands to know what Cal has done with her son.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Cal Rourke\",\n        \"summary\": \"Cal says Mara’s husband, Daniel, drew on him after rancher Silas Vane ordered Cal killed. Cal shot Daniel in self-defense, then found Eli hiding nearby. Vane wanted no witnesses, so Cal fled with the boy.\",\n        \"turn\": \"Eli produces a letter Daniel wrote to Vane, threatening to expose a land swindle unless Vane paid him more.\",\n        \"outcome\": \"Mara recognizes Daniel’s handwriting but cannot reconcile the letter with the man she loved.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Eli Bell\",\n        \"summary\": \"Riders appear on the ridge, with Vane among them. Cal urges Mara to take Eli through the dry wash while he holds the riders’ attention.\",\n        \"turn\": \"Vane calls down that he will let Mara and Eli go if she hands Cal over. Eli whispers that Vane made the same promise to a family who sheltered them; none survived.\",\n        \"outcome\": \"Mara chooses to trust Cal. She sends Eli with him toward the wash and stays behind to delay Vane.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara Bell\",\n        \"summary\": \"Vane closes in before Cal and Eli can escape. Mara confronts him with Daniel’s letter, hoping to keep his attention on her.\",\n        \"turn\": \"Vane admits he ordered Daniel killed once Daniel became a liability. When Vane moves to kill Mara, Eli comes back and shoots him.\",\n        \"outcome\": \"Vane dies. His hired riders scatter, leaving Eli shaken and Mara struggling to reach him.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Eli Bell\",\n        \"summary\": \"Cal refuses to run. He tells Mara he will surrender for Daniel’s death and let the court hear everything.\",\n        \"turn\": \"Eli asks whether Mara still wants him beside her, after what he has done.\",\n        \"outcome\": \"She takes his hand. With Cal riding ahead, mother and son travel side by side to the nearest town, where both must answer for what happened.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "0a467c337908f7f521b9f14a30f349e65fbb63a502292fb7dfea6cdc70ac2f4a",
+      "parent_sha256": [],
+      "request_sha256": "9d529f3c3e105947ca75e4470326cc7d13d79aa7b2f0bb23bd4ee345e62a6280",
+      "terra_sha256": "71729f62cd4d0a9ecb06a8d3f8cbf43238f037c8b50834afcf1e9ad8f5a014fe",
+      "input_versions": [
+        "27671092-464f-54ac-8dd1-65ef9c9daac0",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "77104673-c77b-5f13-b71c-3ebccef2584a"
+      ],
+      "time": "2026-12-19T21:52:39.201354+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 947,
+      "finished": "2026-12-19T21:52:42.854119+00:00",
+      "state": "valid",
+      "counted_usd": "0.00238875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "71729f62cd4d0a9ecb06a8d3f8cbf43238f037c8b50834afcf1e9ad8f5a014fe",
+        "input": 947,
+        "output": 241,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 947,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:38+00:00",
+        "total_ms": 3916,
+        "estimated_usd": "0.00238875"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "4",
+            "established": "Elena has a final mortgage notice and resents being asked to choose between her children and Nico. She nevertheless agrees to contribute to a fund for him.",
+            "missing": "The plan does not show what changes Elena’s mind or why she accepts a compromise that leaves her family with less protection, rather than reserving her share for the mortgage."
+          },
+          {
+            "scene": "3",
+            "established": "Mara wants sale money to keep Nico housed through school and believes their father made him a promise. The files show that he paid Nico’s rent monthly.",
+            "missing": "The plan does not establish what the father promised or why Mara treats continuing his payments as an obligation, particularly after learning how urgently Elena needs the money."
+          },
+          {
+            "scene": "2",
+            "established": "Nico is a teenager living apart from his deported mother, concealing his difficulties from her and unable to cover the next month’s rent. Mara promises to talk before he leaves.",
+            "missing": "The plan does not establish why Nico has kept his situation from his mother or what makes it possible for him to remain alone in the apartment while attending school."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara\",\n        \"motivation\": \"Honor her father’s promise to a boy he treated like family.\"\n      },\n      \"person_2\": {\n        \"name\": \"Elena\",\n        \"motivation\": \"Keep her own family housed as debts threaten their future.\"\n      },\n      \"person_3\": {\n        \"name\": \"Nico\",\n        \"motivation\": \"Stay in his apartment and finish school while his mother is away.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"On the last night before the sale, Elena counts the restaurant’s remaining plates while Mara empties their father’s office. A teenage boy comes through the back door, ties on an apron and says he works Fridays.\",\n        \"turn\": \"Nico asks whether their father left his wages in the usual drawer.\",\n        \"outcome\": \"Elena finds an envelope with his name on it and realizes there are parts of her father’s life she never knew.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"Nico explains that their father hired him after his mother was deported. He has been trying to keep up with school and the apartment, telling his mother in their calls that everything is fine.\",\n        \"turn\": \"Mara finds rent receipts in their father’s files, paid monthly from his personal account.\",\n        \"outcome\": \"Nico admits he cannot cover next month’s rent alone. Mara promises they will talk before he leaves.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"Mara wants to set aside enough sale money to keep Nico housed while he finishes school. Elena says she needs her share to catch up on mortgage payments and support her family.\",\n        \"turn\": \"Elena shows Mara a final notice she had been too ashamed to share.\",\n        \"outcome\": \"Mara understands the cost of helping Nico, but cannot accept that their father’s death should end his promise.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"After Nico goes home, the sisters sit among the packed boxes and work through the numbers. Elena resents being asked to choose between her children and a stranger; Mara resents discovering how little either of them knew about their father.\",\n        \"turn\": \"Elena agrees to a smaller fund than Mara proposed, enough to cover several months while Nico and his mother make a longer-term plan.\",\n        \"outcome\": \"Mara accepts, though Elena’s family will have less protection than she hoped. Neither sister is ready to pretend the argument is over.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"The sisters sell the restaurant and divide part of the proceeds into a fund for Nico. They explain its limits plainly, and Mara offers to help him look for other support.\",\n        \"turn\": \"As Nico leaves, Elena asks if he would like to come to Sunday dinner.\",\n        \"outcome\": \"He says yes. Elena still has bills to face, but on Sunday she sets an extra place at the table.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "0a467c337908f7f521b9f14a30f349e65fbb63a502292fb7dfea6cdc70ac2f4a",
+      "parent_sha256": [],
+      "request_sha256": "5fe2d70cdcd2184ae0d36c3f461598824274b06e7aacd41922f03fb4facb5780",
+      "terra_sha256": "1e311b5a14b55472624516fdcdfb2fdd331faac703c98f68b85c37c4a144a4eb",
+      "input_versions": [
+        "27671092-464f-54ac-8dd1-65ef9c9daac0",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "0fe24acc-a604-5af2-a204-3313c9afcf38"
+      ],
+      "time": "2026-12-19T21:52:43.331019+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 916,
+      "finished": "2026-12-19T21:52:45.044803+00:00",
+      "state": "valid",
+      "counted_usd": "0.001605",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1e311b5a14b55472624516fdcdfb2fdd331faac703c98f68b85c37c4a144a4eb",
+        "input": 916,
+        "output": 92,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 916,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:42+00:00",
+        "total_ms": 1977,
+        "estimated_usd": "0.001605"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "4",
+            "established": "Elena has shown Mara a final mortgage notice and says she needs her share of the sale proceeds to keep her family housed. She resents being asked to choose between her children and Nico.",
+            "missing": "The plan does not establish what leads Elena to agree to fund several months of Nico’s rent despite that immediate threat to her own family."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. Identify the most serious problems with the believability of the characters’ behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Mara\",\n        \"motivation\": \"Honor her father’s promise to a boy he treated like family.\"\n      },\n      \"person_2\": {\n        \"name\": \"Elena\",\n        \"motivation\": \"Keep her own family housed as debts threaten their future.\"\n      },\n      \"person_3\": {\n        \"name\": \"Nico\",\n        \"motivation\": \"Stay in his apartment and finish school while his mother is away.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"On the last night before the sale, Elena counts the restaurant’s remaining plates while Mara empties their father’s office. A teenage boy comes through the back door, ties on an apron and says he works Fridays.\",\n        \"turn\": \"Nico asks whether their father left his wages in the usual drawer.\",\n        \"outcome\": \"Elena finds an envelope with his name on it and realizes there are parts of her father’s life she never knew.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"Nico explains that their father hired him after his mother was deported. He has been trying to keep up with school and the apartment, telling his mother in their calls that everything is fine.\",\n        \"turn\": \"Mara finds rent receipts in their father’s files, paid monthly from his personal account.\",\n        \"outcome\": \"Nico admits he cannot cover next month’s rent alone. Mara promises they will talk before he leaves.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"Mara wants to set aside enough sale money to keep Nico housed while he finishes school. Elena says she needs her share to catch up on mortgage payments and support her family.\",\n        \"turn\": \"Elena shows Mara a final notice she had been too ashamed to share.\",\n        \"outcome\": \"Mara understands the cost of helping Nico, but cannot accept that their father’s death should end his promise.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"After Nico goes home, the sisters sit among the packed boxes and work through the numbers. Elena resents being asked to choose between her children and a stranger; Mara resents discovering how little either of them knew about their father.\",\n        \"turn\": \"Elena agrees to a smaller fund than Mara proposed, enough to cover several months while Nico and his mother make a longer-term plan.\",\n        \"outcome\": \"Mara accepts, though Elena’s family will have less protection than she hoped. Neither sister is ready to pretend the argument is over.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"The sisters sell the restaurant and divide part of the proceeds into a fund for Nico. They explain its limits plainly, and Mara offers to help him look for other support.\",\n        \"turn\": \"As Nico leaves, Elena asks if he would like to come to Sunday dinner.\",\n        \"outcome\": \"He says yes. Elena still has bills to face, but on Sunday she sets an extra place at the table.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "arm": "A",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "9848db1dde593ad89adafe8599e322ae41c8f8c191c2c2c9fef73844a2799a2d",
+      "parent_sha256": [],
+      "request_sha256": "9fbc2dc325ac698f0354f48831312b67e486e7ed64dd6ccac3f864d306adab93",
+      "terra_sha256": "ccc3801181dc0aafe6b3186623d38d52bd3b60bd4dd59bf59c37ba1c06ea4bbb",
+      "input_versions": [
+        "c3c7dd03-c6d9-5cdd-a573-c082f6154add",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "8f8e883f-89fb-5702-904d-0c3754707a33"
+      ],
+      "time": "2026-12-19T21:52:45.510345+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 885,
+      "finished": "2026-12-19T21:52:48.235291+00:00",
+      "state": "valid",
+      "counted_usd": "0.00184125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "ccc3801181dc0aafe6b3186623d38d52bd3b60bd4dd59bf59c37ba1c06ea4bbb",
+        "input": 885,
+        "output": 147,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 885,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:44+00:00",
+        "total_ms": 2990,
+        "estimated_usd": "0.00184125"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "2",
+            "established": "Nico is a teenager whose mother was deported, and the sisters’ father had been helping him pay rent.",
+            "missing": "The plan does not establish who is responsible for Nico’s care or how he has been living and managing a rental as a minor."
+          },
+          {
+            "scene": "1",
+            "established": "Nico enters through the back door and starts preparing ingredients, apparently expecting to work, even though the sisters are packing the restaurant before its sale.",
+            "missing": "The plan does not establish why Nico has not learned that his employer has died or that the restaurant is closing, despite his regular shifts and financial dependence on him."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. Identify the most serious problems with the believability of the characters’ behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Elena Moreno\",\n        \"motivation\": \"Honor her father’s promise to a boy he treated like family.\"\n      },\n      \"person_2\": {\n        \"name\": \"Mara Moreno\",\n        \"motivation\": \"Keep her own family housed as overdue bills mount.\"\n      },\n      \"person_3\": {\n        \"name\": \"Nico Alvarez\",\n        \"motivation\": \"Hold on to his home and the job that connects him to his mother.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"On the last night before the sale, Mara packs her father’s restaurant while Elena argues over which photographs to keep. A teenage boy enters through the back door, puts on an apron, and says he works Fridays.\",\n        \"turn\": \"Nico opens the refrigerator and begins setting aside ingredients, as if the restaurant were still open.\",\n        \"outcome\": \"Mara tells him about the sale, but Elena asks him to stay for one last meal.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"As they cook, Nico explains that their father hired him after his mother was deported. His mother used to bring him here, and the Friday shift gave him somewhere familiar to go.\",\n        \"turn\": \"A rent notice falls from Nico’s backpack. He admits their father had been helping him pay.\",\n        \"outcome\": \"Elena searches the office and finds a ledger confirming the monthly payments.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"Elena wants to set aside sale proceeds to keep Nico housed. Mara reveals that her husband’s reduced hours have left their family behind on rent and utilities.\",\n        \"turn\": \"Mara says their father knew she was struggling but never offered her this kind of help.\",\n        \"outcome\": \"Elena cannot dismiss her sister’s hurt. They agree to look at the actual figures before deciding.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"At the kitchen table, the sisters calculate what the sale will yield after expenses. Nico offers to find another job and asks them not to fight over him.\",\n        \"turn\": \"Mara realizes that a smaller fund could cover Nico’s rent temporarily while leaving enough to clear her family’s most urgent debts.\",\n        \"outcome\": \"The sisters agree to divide part of the proceeds into a fund for Nico, though both know the compromise leaves little margin.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"The next day, the sisters sign the sale papers and establish the fund. Nico folds his apron and returns it to the kitchen hook.\",\n        \"turn\": \"As they leave, Mara asks whether he would like to come to Sunday dinner.\",\n        \"outcome\": \"Nico accepts. The sisters lock the restaurant together, still grieving and still uncertain, but willing to make room for one another.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "9848db1dde593ad89adafe8599e322ae41c8f8c191c2c2c9fef73844a2799a2d",
+      "parent_sha256": [],
+      "request_sha256": "bafbf9fff87f92829180d7c0fd5a1769b58b72512b57ad8b685dc1d489149729",
+      "terra_sha256": "8d17a6d7f60f1d737fa193e3bc2ab79112d7905b4e0d7ec4f236d6a22f21329e",
+      "input_versions": [
+        "c3c7dd03-c6d9-5cdd-a573-c082f6154add",
+        "0d3d2257-4d58-5f78-a454-c8ef29fb078f",
+        "8fe06d48-6dc6-553e-8026-b1b2055981ca"
+      ],
+      "time": "2026-12-19T21:52:48.737798+00:00",
+      "protocol_sha256": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+      "reserved_usd": "0.015",
+      "counted_input": 916,
+      "finished": "2026-12-19T21:52:51.963550+00:00",
+      "state": "valid",
+      "counted_usd": "0.00213",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8d17a6d7f60f1d737fa193e3bc2ab79112d7905b4e0d7ec4f236d6a22f21329e",
+        "input": 916,
+        "output": 197,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 916,
+        "status": "completed",
+        "created_at": "2026-12-19T21:52:47+00:00",
+        "total_ms": 3498,
+        "estimated_usd": "0.00213"
+      },
+      "response": {
+        "findings": [
+          {
+            "scene": "4",
+            "established": "Mara concludes that a smaller fund can cover Nico’s rent temporarily while leaving enough to clear her family’s most urgent debts, and the sisters agree to it despite having little margin.",
+            "missing": "The plan does not establish the figures or how much security Mara’s family would retain. Given her overdue housing and utility bills, it is unclear why she would commit scarce proceeds to Nico rather than reserve them for her own family."
+          },
+          {
+            "scene": "2",
+            "established": "Nico is a teenager whose mother was deported; his employer has died, and a rent notice reveals that his housing is at risk.",
+            "missing": "The plan does not establish who, if anyone, is responsible for Nico’s care or how he has been living since his mother’s deportation. Without that context, the sisters’ focus on a temporary rent fund leaves his immediate circumstances and available alternatives unclear."
+          }
+        ]
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Elena Moreno\",\n        \"motivation\": \"Honor her father’s promise to a boy he treated like family.\"\n      },\n      \"person_2\": {\n        \"name\": \"Mara Moreno\",\n        \"motivation\": \"Keep her own family housed as overdue bills mount.\"\n      },\n      \"person_3\": {\n        \"name\": \"Nico Alvarez\",\n        \"motivation\": \"Hold on to his home and the job that connects him to his mother.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"On the last night before the sale, Mara packs her father’s restaurant while Elena argues over which photographs to keep. A teenage boy enters through the back door, puts on an apron, and says he works Fridays.\",\n        \"turn\": \"Nico opens the refrigerator and begins setting aside ingredients, as if the restaurant were still open.\",\n        \"outcome\": \"Mara tells him about the sale, but Elena asks him to stay for one last meal.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"As they cook, Nico explains that their father hired him after his mother was deported. His mother used to bring him here, and the Friday shift gave him somewhere familiar to go.\",\n        \"turn\": \"A rent notice falls from Nico’s backpack. He admits their father had been helping him pay.\",\n        \"outcome\": \"Elena searches the office and finds a ledger confirming the monthly payments.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Elena\",\n        \"summary\": \"Elena wants to set aside sale proceeds to keep Nico housed. Mara reveals that her husband’s reduced hours have left their family behind on rent and utilities.\",\n        \"turn\": \"Mara says their father knew she was struggling but never offered her this kind of help.\",\n        \"outcome\": \"Elena cannot dismiss her sister’s hurt. They agree to look at the actual figures before deciding.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Mara\",\n        \"summary\": \"At the kitchen table, the sisters calculate what the sale will yield after expenses. Nico offers to find another job and asks them not to fight over him.\",\n        \"turn\": \"Mara realizes that a smaller fund could cover Nico’s rent temporarily while leaving enough to clear her family’s most urgent debts.\",\n        \"outcome\": \"The sisters agree to divide part of the proceeds into a fund for Nico, though both know the compromise leaves little margin.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Nico\",\n        \"summary\": \"The next day, the sisters sign the sale papers and establish the fund. Nico folds his apron and returns it to the kitchen hook.\",\n        \"turn\": \"As they leave, Mara asks whether he would like to come to Sunday dinner.\",\n        \"outcome\": \"Nico accepts. The sisters lock the restaurant together, still grieving and still uncertain, but willing to make room for one another.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5"
+                    ]
+                  },
+                  "established": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scene",
+                  "established",
+                  "missing"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findings"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
