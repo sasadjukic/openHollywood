@@ -56,6 +56,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment G · Conflict-first selection · COMPLETE · 2026-12-19.** Across the saved F menus, choosing a conflict before seeing endings repeated the same combination on three stories across orders. Whole menus repeated two. Three of four identical full-menu replays changed the earlier pick, so order effects remain uncertain. The film persisted on *The Friday Shift*. [Results reader](../docs/handoffs/terra-conflict-first-2026-12-19/reader.html) · [Findings](../docs/handoffs/terra-conflict-first-2026-12-19/README.md) · [Verification](../docs/handoffs/terra-conflict-first-2026-12-19/verification.json). The experiment did not assess the quality of new developed plans.
 
+**Experiment H · The Fitting · COMPLETE · 2026-12-19.** The producer rated both plans highly and tied them on human feel and potential. Plan One (whole menu, 2B) had the preferred horror ending on taste alone. Plan Two (conflict first, 1C) changed the motive and rescue from F under the same request. No selector winner or production approval. [Revealed comparison](../docs/handoffs/terra-fitting-pair-2026-12-19/comparison.html) · [Review and proposed next test](../docs/handoffs/terra-fitting-pair-2026-12-19/producer-review.md) · [Verification](../docs/handoffs/terra-fitting-pair-2026-12-19/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

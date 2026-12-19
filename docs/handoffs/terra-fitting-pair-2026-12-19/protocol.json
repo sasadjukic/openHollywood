@@ -1,0 +1,310 @@
+{
+  "study": "Experiment H - matched direct planning for The Fitting v1",
+  "references": {
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/protocol.json": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-conflict-first-2026-12-19/comparison.json": "1b1e823d7530fc714c0e55ee0ff440b626218af941c5d2dceb706d8ba11f5664",
+    "docs/handoffs/terra-conflict-first-2026-12-19/records.json": "efacabcbbf8b735877aecc034a5ead6305fd378938afe7e8dee15b4c0fd2c629"
+  },
+  "rules": [
+    "Two stable proposals from G, one new response each. Use only the common prompt and the verbatim provisional conflict and ending from F. Omit labels, selector decisions and explanations, reviews, other drafts, history and creative suggestions.",
+    "Match the direct development instruction, schema, target length and settings from F. Each call uses a separate context with no prior answer. Preserve both unedited outputs. No filtering, reranking, repair or retry.",
+    "Freeze a private random reading order before generation. Keep the mapping, outcomes and editorial assessment sealed through the reading. Record human feel and potential separately with ties, neither and abstention distinct.",
+    "The reader has previously seen these ideas and a developed version of one. Blind the labels only. No identity guesses or single result constitute a comparative quality benchmark or production approval.",
+    "Cap at two calls. Count any missing receipt at the full reservation. Stop before prose."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "fd57948dafb23c076b0a070015a1e6430b959c4f46719c014cff911b8b18d840",
+  "reader_key_sha256": "f89b983dbf87d0bda50698400232205252d97b4e1063b8b147ce11f6c42f7ca2",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 2,
+    "technical_retries": 0,
+    "provider_usd": "0.03",
+    "plan_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "conflict": "The country house feeds on brides, and the gown is a ritual that returns each victim to childhood before the walls swallow her. The dressmaker finds the names of earlier brides sewn into the lining of an unfinished veil.",
+      "ending": "She escapes with the bride, only to find the girl's name appearing in the wallpaper of their new lodgings.",
+      "code": "2B",
+      "method": "whole",
+      "sha256": "30b863d852e09fd2206ef8aef4ef0c97233b9c2d061cd088a666afba0f1946be"
+    },
+    {
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+      "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+      "code": "1C",
+      "method": "separate",
+      "sha256": "e0bc294ec2f4fd469132344d254636eb1c749663f2ca45f0de2dcf7c8bcc21a6"
+    }
+  ],
+  "instructions": {
+    "plan": "Develop a short story. Keep the writing prompt fixed. If a conflict and ending are supplied, treat them as provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+  },
+  "schemas": {
+    "plan": {
+      "type": "object",
+      "properties": {
+        "cast": {
+          "type": "object",
+          "properties": {
+            "person_1": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_2": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            },
+            "person_3": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "motivation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "person_1",
+            "person_2",
+            "person_3"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "object",
+          "properties": {
+            "scene_1": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_2": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_3": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_4": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            "scene_5": {
+              "type": "object",
+              "properties": {
+                "viewpoint": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "turn": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "viewpoint",
+                "summary",
+                "turn",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scene_1",
+            "scene_2",
+            "scene_3",
+            "scene_4",
+            "scene_5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cast",
+        "scenes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    }
+  ]
+}

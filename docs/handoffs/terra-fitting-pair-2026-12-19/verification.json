@@ -1,0 +1,23 @@
+{
+  "study": "Experiment H - matched direct planning for The Fitting v1",
+  "protocol_sha256": "be508e4301fb4eb6609a7ce222c15e93291572992c352ac7833aaaaa49c85bfb",
+  "reading_sha256": {
+    "fitting.md": "ef64d21c21b299c1bbdbc0967cfa4deaa83e07788af0302c7784291cf652a47d",
+    "reader.html": "2515ccff5499101f81da1a59571a01ed3fd5474e6c8822dd7753f0998ba5755d"
+  },
+  "calls": 2,
+  "plans": 2,
+  "scenes": 10,
+  "fresh_responses": 2,
+  "matched_g_choices": 2,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "usage": {
+    "input": 1113,
+    "output": 1556,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.00917125",
+  "sealed_record_sha256": "f9280795a8d20433891f2ce07842dd3daadbc5c62f4bc8090ae2de6421962359"
+}

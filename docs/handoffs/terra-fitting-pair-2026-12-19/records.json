@@ -1,0 +1,766 @@
+{
+  "study": "Experiment H - matched direct planning for The Fitting v1",
+  "protocol_sha256": "be508e4301fb4eb6609a7ce222c15e93291572992c352ac7833aaaaa49c85bfb",
+  "reading_sha256": {
+    "fitting.md": "ef64d21c21b299c1bbdbc0967cfa4deaa83e07788af0302c7784291cf652a47d",
+    "reader.html": "2515ccff5499101f81da1a59571a01ed3fd5474e6c8822dd7753f0998ba5755d"
+  },
+  "calls": 2,
+  "plans": 2,
+  "scenes": 10,
+  "fresh_responses": 2,
+  "matched_g_choices": 2,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "usage": {
+    "input": 1113,
+    "output": 1556,
+    "cached": 0,
+    "reasoning": 0
+  },
+  "estimated_usd": "0.00917125",
+  "mask": {
+    "order": [
+      1,
+      2
+    ],
+    "salt": "a35c811e3fc8934323fa479fdc21c9eb9dd57c706747ab02299c1cdfbf5a135e"
+  },
+  "legend": "The numbers array lists the generation numbers for Plan One and Plan Two in blind reading order.",
+  "sources": [
+    {
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "conflict": "The country house feeds on brides, and the gown is a ritual that returns each victim to childhood before the walls swallow her. The dressmaker finds the names of earlier brides sewn into the lining of an unfinished veil.",
+      "ending": "She escapes with the bride, only to find the girl's name appearing in the wallpaper of their new lodgings.",
+      "code": "2B",
+      "method": "whole",
+      "sha256": "30b863d852e09fd2206ef8aef4ef0c97233b9c2d061cd088a666afba0f1946be"
+    },
+    {
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+      "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+      "code": "1C",
+      "method": "separate",
+      "sha256": "e0bc294ec2f4fd469132344d254636eb1c749663f2ca45f0de2dcf7c8bcc21a6"
+    }
+  ],
+  "pairs": [
+    {
+      "title": "The Fitting",
+      "genre": "Gothic horror · 1894",
+      "slug": "fitting",
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "numbers": [
+        1,
+        2
+      ],
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Mara Voss",
+              "motivation": "The dressmaker wants enough money to keep her late mother's shop open."
+            },
+            "person_2": {
+              "name": "Elinor Vale",
+              "motivation": "The secluded bride longs to leave the house and learn who she was before it claimed her."
+            },
+            "person_3": {
+              "name": "Mrs. Bell",
+              "motivation": "The village laundress wants to find her sister, who vanished at the house years ago."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Mara",
+              "summary": "In the wet autumn of 1894, Mara arrives at Vale House to make a wedding gown for Elinor, a solemn young woman who says she lives alone. No groom is named. The commission pays generously, and Mara cannot afford to refuse it.",
+              "turn": "During the fitting, Elinor asks Mara to measure her quickly: the last dressmaker, she says, left before the work was done.",
+              "outcome": "Mara promises to return, though she notices a child's muddy footprints leading up the stairs beside Elinor's."
+            },
+            "scene_2": {
+              "viewpoint": "Mara",
+              "summary": "At the second fitting, Elinor looks several years younger. The bodice hangs loose, though Mara knows her measurements were exact. Elinor remembers no change, but trembles when the house settles around them.",
+              "turn": "In the sewing room, Mara finds an unfinished veil with women's names stitched into its lining. One matches the name of the previous dressmaker.",
+              "outcome": "Mara hides the veil in her bag and takes it to the village."
+            },
+            "scene_3": {
+              "viewpoint": "Mrs. Bell",
+              "summary": "Mrs. Bell recognizes her missing sister's name among the stitches. She tells Mara that her sister went to Vale House as a bride, then returned to the village as a little girl whom nobody but Mrs. Bell recognized. By morning, she had vanished.",
+              "turn": "Mrs. Bell notices that the final name on the veil is Elinor's, stitched in thread so pale it is barely visible.",
+              "outcome": "She gives Mara her sister's old shawl and begs her to bring Elinor away before the name darkens."
+            },
+            "scene_4": {
+              "viewpoint": "Elinor",
+              "summary": "At the third fitting, Elinor is a frightened child. Mara wraps her in the shawl and leads her toward the door, while the walls whisper promises of a wedding and a home. Elinor remembers other girls calling from inside them.",
+              "turn": "The front door opens when Elinor says her own name aloud, refusing the house's endearment of 'bride.'",
+              "outcome": "Mara carries her into the rain, leaving the unfinished gown behind."
+            },
+            "scene_5": {
+              "viewpoint": "Mara",
+              "summary": "Mara and Elinor take rooms above the dressmaker's shop. Mrs. Bell visits each evening, bringing stories and small comforts. Elinor begins to sleep without a candle.",
+              "turn": "One morning, Mara sees Elinor's name emerging in the faded roses of the bedroom wallpaper.",
+              "outcome": "She tears down the paper, but beneath it the plaster is warm, and a child's voice asks when the wedding will be."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Mara Voss",
+              "motivation": "To earn enough from one last commission to leave the village and its troubling memories."
+            },
+            "person_2": {
+              "name": "Evelyn Ashcombe",
+              "motivation": "To return to her wedding day and spare the woman who killed her."
+            },
+            "person_3": {
+              "name": "Mr. Vale",
+              "motivation": "To collect the life promised to him when Evelyn’s bargain is fulfilled."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Mara Voss",
+              "summary": "In the autumn of 1894, Mara arrives at Ashcombe House to make a wedding gown for a young woman who lives alone. Evelyn receives her beneath portraits whose faces have been scraped away. She asks for a high collar to conceal a dark mark at her throat.",
+              "turn": "Evelyn recognizes a scar on Mara’s hand, though Mara is certain they have never met.",
+              "outcome": "Mara accepts the generous commission, unsettled by Evelyn’s tenderness toward her."
+            },
+            "scene_2": {
+              "viewpoint": "Mara Voss",
+              "summary": "At the second fitting, Evelyn seems several years younger. The gown hangs loose, and the house smells faintly of lilies, though the garden is dead. Mara finds an old wedding announcement bearing Evelyn’s name and a date thirty years past.",
+              "turn": "Mr. Vale appears in a mirror behind Mara and says the gown must be finished before the last fitting.",
+              "outcome": "When Mara turns, the room is empty; in the glass, Vale remains, smiling."
+            },
+            "scene_3": {
+              "viewpoint": "Evelyn Ashcombe",
+              "summary": "Evelyn remembers the bargain she made after death: Vale would carry her backward through her years if she gave him the life left behind. She had expected to save herself, but seeing Mara again has revived an older love.",
+              "turn": "Evelyn recalls that Mara killed her after discovering the marriage would bind Evelyn to a cruel man.",
+              "outcome": "Evelyn resolves to change more than her own fate, though she cannot tell Mara the whole truth without hastening the bargain."
+            },
+            "scene_4": {
+              "viewpoint": "Mara Voss",
+              "summary": "As Mara alters the gown again, memories return: a locked bridal chamber, Evelyn’s desperate pleading, and Mara’s own terrible choice. She had believed death was the only escape she could offer.",
+              "turn": "Evelyn, now scarcely older than a girl, takes Mara’s hand and says there was always another door.",
+              "outcome": "The clocks begin to run backward. Mara finishes the gown as Vale waits beyond the window."
+            },
+            "scene_5": {
+              "viewpoint": "Evelyn Ashcombe",
+              "summary": "On the restored wedding morning, Evelyn finds the younger Mara outside the bridal chamber and leads her through the servants’ passage. Together they leave Ashcombe House before the guests arrive.",
+              "turn": "In the abandoned sewing room, the older Mara watches their footsteps vanish from the snow. Vale has come for the life she lived after the murder.",
+              "outcome": "The house and its years close around her. Far away, Evelyn and the younger Mara begin a life neither remembers losing."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "30b863d852e09fd2206ef8aef4ef0c97233b9c2d061cd088a666afba0f1946be",
+      "parent_sha256": [],
+      "request_sha256": "5362d28e5342f641bc0a615c4a8b372b09ea420fdddf3a7fcc1753f0b02a7219",
+      "terra_sha256": "249b00589d17e2017a310f49874362a95f9d8a5ce89429d65c4b92b144008e51",
+      "input_versions": [
+        "f9714e3a-749b-58cc-9a27-0fe9a87f60f3",
+        "374ab46a-b3e6-5376-ab61-1fa6681bda46",
+        "fc044c7b-adb1-53d9-beae-c00358b79c4c"
+      ],
+      "time": "2026-12-19T18:58:49.402152+00:00",
+      "protocol_sha256": "be508e4301fb4eb6609a7ce222c15e93291572992c352ac7833aaaaa49c85bfb",
+      "reserved_usd": "0.015",
+      "counted_input": 557,
+      "finished": "2026-12-19T18:59:06.901171+00:00",
+      "state": "valid",
+      "counted_usd": "0.00465125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "249b00589d17e2017a310f49874362a95f9d8a5ce89429d65c4b92b144008e51",
+        "input": 557,
+        "output": 791,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 557,
+        "status": "completed",
+        "created_at": "2026-12-19T18:58:48+00:00",
+        "total_ms": 18696,
+        "estimated_usd": "0.00465125"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "Mara Voss",
+            "motivation": "The dressmaker wants enough money to keep her late mother's shop open."
+          },
+          "person_2": {
+            "name": "Elinor Vale",
+            "motivation": "The secluded bride longs to leave the house and learn who she was before it claimed her."
+          },
+          "person_3": {
+            "name": "Mrs. Bell",
+            "motivation": "The village laundress wants to find her sister, who vanished at the house years ago."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Mara",
+            "summary": "In the wet autumn of 1894, Mara arrives at Vale House to make a wedding gown for Elinor, a solemn young woman who says she lives alone. No groom is named. The commission pays generously, and Mara cannot afford to refuse it.",
+            "turn": "During the fitting, Elinor asks Mara to measure her quickly: the last dressmaker, she says, left before the work was done.",
+            "outcome": "Mara promises to return, though she notices a child's muddy footprints leading up the stairs beside Elinor's."
+          },
+          "scene_2": {
+            "viewpoint": "Mara",
+            "summary": "At the second fitting, Elinor looks several years younger. The bodice hangs loose, though Mara knows her measurements were exact. Elinor remembers no change, but trembles when the house settles around them.",
+            "turn": "In the sewing room, Mara finds an unfinished veil with women's names stitched into its lining. One matches the name of the previous dressmaker.",
+            "outcome": "Mara hides the veil in her bag and takes it to the village."
+          },
+          "scene_3": {
+            "viewpoint": "Mrs. Bell",
+            "summary": "Mrs. Bell recognizes her missing sister's name among the stitches. She tells Mara that her sister went to Vale House as a bride, then returned to the village as a little girl whom nobody but Mrs. Bell recognized. By morning, she had vanished.",
+            "turn": "Mrs. Bell notices that the final name on the veil is Elinor's, stitched in thread so pale it is barely visible.",
+            "outcome": "She gives Mara her sister's old shawl and begs her to bring Elinor away before the name darkens."
+          },
+          "scene_4": {
+            "viewpoint": "Elinor",
+            "summary": "At the third fitting, Elinor is a frightened child. Mara wraps her in the shawl and leads her toward the door, while the walls whisper promises of a wedding and a home. Elinor remembers other girls calling from inside them.",
+            "turn": "The front door opens when Elinor says her own name aloud, refusing the house's endearment of 'bride.'",
+            "outcome": "Mara carries her into the rain, leaving the unfinished gown behind."
+          },
+          "scene_5": {
+            "viewpoint": "Mara",
+            "summary": "Mara and Elinor take rooms above the dressmaker's shop. Mrs. Bell visits each evening, bringing stories and small comforts. Elinor begins to sleep without a candle.",
+            "turn": "One morning, Mara sees Elinor's name emerging in the faded roses of the bedroom wallpaper.",
+            "outcome": "She tears down the paper, but beneath it the plaster is warm, and a child's voice asks when the wedding will be."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. If a conflict and ending are supplied, treat them as provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nProvisional conflict\nThe country house feeds on brides, and the gown is a ritual that returns each victim to childhood before the walls swallow her. The dressmaker finds the names of earlier brides sewn into the lining of an unfinished veil.\n\nProvisional ending\nShe escapes with the bride, only to find the girl's name appearing in the wallpaper of their new lodgings."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "plan",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015",
+      "source_sha256": "e0bc294ec2f4fd469132344d254636eb1c749663f2ca45f0de2dcf7c8bcc21a6",
+      "parent_sha256": [],
+      "request_sha256": "5b8cff02ac657789354ae3b6958886d434517e24286cd30f48e288f8e3f4c196",
+      "terra_sha256": "4d6bb4f9dc83b0cbf0eee8382fa375049e07305673c1d51ff97a45db52adcd9b",
+      "input_versions": [
+        "acaf0767-2326-5906-8429-09f81dc55810",
+        "374ab46a-b3e6-5376-ab61-1fa6681bda46",
+        "527da977-d074-5e43-af3b-5a5cce0f0764"
+      ],
+      "time": "2026-12-19T18:59:07.573431+00:00",
+      "protocol_sha256": "be508e4301fb4eb6609a7ce222c15e93291572992c352ac7833aaaaa49c85bfb",
+      "reserved_usd": "0.015",
+      "counted_input": 556,
+      "finished": "2026-12-19T18:59:24.357197+00:00",
+      "state": "valid",
+      "counted_usd": "0.00452",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "4d6bb4f9dc83b0cbf0eee8382fa375049e07305673c1d51ff97a45db52adcd9b",
+        "input": 556,
+        "output": 765,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 556,
+        "status": "completed",
+        "created_at": "2026-12-19T18:59:06+00:00",
+        "total_ms": 17185,
+        "estimated_usd": "0.00452"
+      },
+      "response": {
+        "cast": {
+          "person_1": {
+            "name": "Mara Voss",
+            "motivation": "To earn enough from one last commission to leave the village and its troubling memories."
+          },
+          "person_2": {
+            "name": "Evelyn Ashcombe",
+            "motivation": "To return to her wedding day and spare the woman who killed her."
+          },
+          "person_3": {
+            "name": "Mr. Vale",
+            "motivation": "To collect the life promised to him when Evelyn’s bargain is fulfilled."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Mara Voss",
+            "summary": "In the autumn of 1894, Mara arrives at Ashcombe House to make a wedding gown for a young woman who lives alone. Evelyn receives her beneath portraits whose faces have been scraped away. She asks for a high collar to conceal a dark mark at her throat.",
+            "turn": "Evelyn recognizes a scar on Mara’s hand, though Mara is certain they have never met.",
+            "outcome": "Mara accepts the generous commission, unsettled by Evelyn’s tenderness toward her."
+          },
+          "scene_2": {
+            "viewpoint": "Mara Voss",
+            "summary": "At the second fitting, Evelyn seems several years younger. The gown hangs loose, and the house smells faintly of lilies, though the garden is dead. Mara finds an old wedding announcement bearing Evelyn’s name and a date thirty years past.",
+            "turn": "Mr. Vale appears in a mirror behind Mara and says the gown must be finished before the last fitting.",
+            "outcome": "When Mara turns, the room is empty; in the glass, Vale remains, smiling."
+          },
+          "scene_3": {
+            "viewpoint": "Evelyn Ashcombe",
+            "summary": "Evelyn remembers the bargain she made after death: Vale would carry her backward through her years if she gave him the life left behind. She had expected to save herself, but seeing Mara again has revived an older love.",
+            "turn": "Evelyn recalls that Mara killed her after discovering the marriage would bind Evelyn to a cruel man.",
+            "outcome": "Evelyn resolves to change more than her own fate, though she cannot tell Mara the whole truth without hastening the bargain."
+          },
+          "scene_4": {
+            "viewpoint": "Mara Voss",
+            "summary": "As Mara alters the gown again, memories return: a locked bridal chamber, Evelyn’s desperate pleading, and Mara’s own terrible choice. She had believed death was the only escape she could offer.",
+            "turn": "Evelyn, now scarcely older than a girl, takes Mara’s hand and says there was always another door.",
+            "outcome": "The clocks begin to run backward. Mara finishes the gown as Vale waits beyond the window."
+          },
+          "scene_5": {
+            "viewpoint": "Evelyn Ashcombe",
+            "summary": "On the restored wedding morning, Evelyn finds the younger Mara outside the bridal chamber and leads her through the servants’ passage. Together they leave Ashcombe House before the guests arrive.",
+            "turn": "In the abandoned sewing room, the older Mara watches their footsteps vanish from the snow. Vale has come for the life she lived after the murder.",
+            "outcome": "The house and its years close around her. Far away, Evelyn and the younger Mara begin a life neither remembers losing."
+          }
+        }
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Develop a short story. Keep the writing prompt fixed. If a conflict and ending are supplied, treat them as provisional ideas for this story. You may refine them or change them if the story works better. Give the three principal characters distinct names and one concise motivation each. Give five scenes in reading order. Each needs a viewpoint name, a short summary of the action, a specific turning point and an outcome. Include the ending. Aim for about 350 words across the motivations and scene prose combined. Return only the standalone plan. Avoid technical descriptions of violence or weapons."
+          },
+          {
+            "role": "user",
+            "content": "Writing prompt\nWrite a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nProvisional conflict\nThe bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.\n\nProvisional ending\nThe bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "cast": {
+              "type": "object",
+              "properties": {
+                "person_1": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_2": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                },
+                "person_3": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "motivation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "motivation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "person_1",
+                "person_2",
+                "person_3"
+              ],
+              "additionalProperties": false
+            },
+            "scenes": {
+              "type": "object",
+              "properties": {
+                "scene_1": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_2": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_3": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_4": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                },
+                "scene_5": {
+                  "type": "object",
+                  "properties": {
+                    "viewpoint": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "turn": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "viewpoint",
+                    "summary",
+                    "turn",
+                    "outcome"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "scene_1",
+                "scene_2",
+                "scene_3",
+                "scene_4",
+                "scene_5"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cast",
+            "scenes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

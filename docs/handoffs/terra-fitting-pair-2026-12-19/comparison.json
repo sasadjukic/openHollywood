@@ -1,0 +1,45 @@
+{
+  "study": "Experiment H - matched direct planning for The Fitting v1",
+  "title": "The Fitting",
+  "date": "2026-12-19",
+  "reading_sha256": {
+    "fitting.md": "ef64d21c21b299c1bbdbc0967cfa4deaa83e07788af0302c7784291cf652a47d",
+    "reader.html": "2515ccff5499101f81da1a59571a01ed3fd5474e6c8822dd7753f0998ba5755d"
+  },
+  "record_sha256": "f9280795a8d20433891f2ce07842dd3daadbc5c62f4bc8090ae2de6421962359",
+  "observations_sha256": "62fb22717cfac793493c8405f752bd26f4d68ef7c449f96320d40cd9335b7d14",
+  "human_feel": "tie",
+  "potential": "tie",
+  "both_strong_candidates": true,
+  "conditional_preference": {
+    "plan": 1,
+    "reason": "The unsettling ending especially suits the reader’s taste in horror.",
+    "counts_as_win": false
+  },
+  "plans": [
+    {
+      "plan": 1,
+      "method": "whole",
+      "code": "2B",
+      "matches_both_g_orders": true,
+      "source_sha256": "30b863d852e09fd2206ef8aef4ef0c97233b9c2d061cd088a666afba0f1946be",
+      "terra_sha256": "249b00589d17e2017a310f49874362a95f9d8a5ce89429d65c4b92b144008e51",
+      "estimated_usd": "0.00465125",
+      "reader_comment": "Flows well. The unsettling ending is a particular strength."
+    },
+    {
+      "plan": 2,
+      "method": "separate",
+      "code": "1C",
+      "matches_both_g_orders": true,
+      "source_sha256": "e0bc294ec2f4fd469132344d254636eb1c749663f2ca45f0de2dcf7c8bcc21a6",
+      "terra_sha256": "4d6bb4f9dc83b0cbf0eee8382fa375049e07305673c1d51ff97a45db52adcd9b",
+      "estimated_usd": "0.00452",
+      "reader_comment": "Flows well. Especially strong opening and a somewhat happier ending."
+    }
+  ],
+  "estimated_usd": "0.00917125",
+  "cap_usd": "0.03",
+  "selection_method_winner": null,
+  "production_approved": false
+}
