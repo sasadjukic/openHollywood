@@ -1,0 +1,393 @@
+{
+  "study": "Experiment I - three questions before conflict selection v1",
+  "record_sha256": "34cac0721421358da972c154ce9c5391b80439008a4026ec5eda5e40ab7a2c37",
+  "g_comparison_sha256": "1b1e823d7530fc714c0e55ee0ff440b626218af941c5d2dceb706d8ba11f5664",
+  "shortlists_sha256": "0409b92d2e3de2888fa5ce6218dad3ae0cde43b5350c1fad3f8c90c0112f07b4",
+  "legend": "Original Experiment F reading codes throughout. Presented choice is the position shown to Terra within that call. G is the saved conflict-first arm. I adds three questions. Calls are local to each study. Producer shortlists were matched only after generation.",
+  "results": {
+    "G": {
+      "same_conflict_across_orders": 4,
+      "same_pair_across_orders": 3,
+      "same_display_number": 1,
+      "same_display_code": 0,
+      "shortlisted": 5,
+      "conflict_shortlisted": 6,
+      "matches_f": 6,
+      "same_conflict_as_f": 6
+    },
+    "I": {
+      "same_conflict_across_orders": 3,
+      "same_pair_across_orders": 2,
+      "same_display_number": 1,
+      "same_display_code": 1,
+      "shortlisted": 5,
+      "conflict_shortlisted": 6,
+      "matches_f": 4,
+      "same_conflict_as_f": 5
+    },
+    "between": {
+      "same_conflict": 7,
+      "same_ending_within_shared_conflict": 5,
+      "shortlist_gained": 1,
+      "shortlist_lost": 1
+    }
+  },
+  "stories": [
+    {
+      "title": "His Father's Coat",
+      "slug": "coat",
+      "prompt": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.",
+      "sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37",
+      "shortlist": [
+        "1C",
+        "2A",
+        "3B",
+        "3C",
+        "4A",
+        "5B",
+        "5C"
+      ],
+      "preferred_conflict": null,
+      "experiment_f": {
+        "choice": "4C",
+        "reason": "The staged escape gives the son agency while making his need to understand his father a compelling source of suspense. Bringing the outlaw in alive leaves room for a tense reckoning rather than an easy resolution."
+      },
+      "readings": {
+        "original": {
+          "G": {
+            "code": "3A",
+            "conflict": "The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.",
+            "ending": "She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.",
+            "reason": "It gives her a difficult, suspenseful choice and lets her pursuit of revenge become a fight for her son and the truth.",
+            "shortlisted": false,
+            "conflict_shortlisted": true,
+            "matches_f": false,
+            "same_conflict_as_f": false,
+            "decision": "She must decide whether to trust the man she has hunted for six years or turn him over to the approaching gunmen, risking her son's life.",
+            "calls": [
+              2,
+              17
+            ],
+            "presented_choice": "3A"
+          },
+          "I": {
+            "code": "3B",
+            "conflict": "The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.",
+            "ending": "Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.",
+            "reason": "The son’s choice gives the story a sharp emotional cost, while the outlaw’s surrender leaves room for uncertainty about guilt and justice. The ride to town offers a compelling ending without making their troubles disappear.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": false,
+            "same_conflict_as_f": false,
+            "decision": "The widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband.",
+            "calls": [
+              1,
+              9
+            ],
+            "presented_choice": "3B"
+          }
+        },
+        "reversed": {
+          "G": {
+            "code": "3B",
+            "conflict": "The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.",
+            "ending": "Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.",
+            "reason": "The son’s choice brings the conflict to a tense climax, while the outlaw’s surrender leaves room for the widow to reckon with the truth. Riding to town together gives mother and son an uncertain future beyond the gunfight.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": false,
+            "same_conflict_as_f": false,
+            "decision": "The widow must decide whether to trust the man she has hunted for six years and fight beside him, or kill him and leave her son exposed to the approaching gunmen.",
+            "calls": [
+              10,
+              21
+            ],
+            "presented_choice": "3B"
+          },
+          "I": {
+            "code": "3B",
+            "conflict": "The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.",
+            "ending": "Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.",
+            "reason": "It gives the son a consequential choice while leaving the widow to reckon with both justice and the cost of violence. The ride to town offers a tense, morally complicated ending.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": false,
+            "same_conflict_as_f": false,
+            "decision": "With the rancher’s guns closing in, the widow must decide whether to trust her husband’s killer with her son’s life or shoot him and face the attackers alone.",
+            "calls": [
+              5,
+              13
+            ],
+            "presented_choice": "3B"
+          }
+        }
+      }
+    },
+    {
+      "title": "At Your Service",
+      "slug": "service",
+      "prompt": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.",
+      "sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc",
+      "shortlist": [
+        "1B",
+        "1C",
+        "2A",
+        "3A",
+        "4A",
+        "5A",
+        "5C"
+      ],
+      "preferred_conflict": null,
+      "experiment_f": {
+        "choice": "2A",
+        "reason": "A lobster deputy and a contract served with butter offer wonderfully absurd visual comedy, with a payoff that makes the rival complicit in his own defeat."
+      },
+      "readings": {
+        "original": {
+          "G": {
+            "code": "2A",
+            "conflict": "The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.",
+            "ending": "The former manager serves the contract with melted butter, and the rival eats it.",
+            "reason": "It turns the former manager’s dilemma into a deliciously absurd act of sabotage while preserving the guest’s promise.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The former manager must decide whether to expose the lobster as unfit for office or honor the guest’s promise and risk losing the hotel.",
+            "calls": [
+              11,
+              22
+            ],
+            "presented_choice": "2A"
+          },
+          "I": {
+            "code": "2B",
+            "conflict": "The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.",
+            "ending": "The lobster pinches the rival's pen in half and is promoted to manager.",
+            "reason": "The lobster unexpectedly saves the hotel, resolving the conflict while rewarding the guest’s absurd appointment.",
+            "shortlisted": false,
+            "conflict_shortlisted": true,
+            "matches_f": false,
+            "same_conflict_as_f": true,
+            "decision": "The former manager must decide whether to expose the lobster’s appointment as a sham, breaking the hotel’s promise to the guest, or honor it and risk losing the hotel to a rival.",
+            "calls": [
+              6,
+              14
+            ],
+            "presented_choice": "2B"
+          }
+        },
+        "reversed": {
+          "G": {
+            "code": "2A",
+            "conflict": "The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.",
+            "ending": "The former manager serves the contract with melted butter, and the rival eats it.",
+            "reason": "It lets the former manager honor the promise while saving the hotel through a suitably ridiculous act of culinary sabotage.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The former manager must decide whether to expose the lobster’s lack of legal authority or honor the guest’s promise and risk losing the hotel.",
+            "calls": [
+              3,
+              18
+            ],
+            "presented_choice": "4C"
+          },
+          "I": {
+            "code": "2A",
+            "conflict": "The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.",
+            "ending": "The former manager serves the contract with melted butter, and the rival eats it.",
+            "reason": "It resolves the dilemma through a wonderfully absurd misunderstanding and gives the former manager a chance to save the hotel without openly defying the guest.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The former manager must decide whether to expose the lobster as unfit to sign, breaking the promise to the guest, or honor the arrangement and risk losing the hotel to its rival.",
+            "calls": [
+              2,
+              10
+            ],
+            "presented_choice": "4C"
+          }
+        }
+      }
+    },
+    {
+      "title": "The Friday Shift",
+      "slug": "friday",
+      "prompt": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.",
+      "sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d",
+      "shortlist": [
+        "3A",
+        "5A",
+        "5B"
+      ],
+      "preferred_conflict": 5,
+      "experiment_f": {
+        "choice": "1C",
+        "reason": "The daughter's decision to tell her own story creates a compelling arc about memory, consent, and reclaiming a complicated inheritance."
+      },
+      "readings": {
+        "original": {
+          "G": {
+            "code": "1C",
+            "conflict": "The boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.",
+            "ending": "The boy deletes the footage at the daughter's request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.",
+            "reason": "It gives the daughter control over how her experience is told while preserving the possibility of remembering the restaurant. Her decision to speak afterward offers a quiet, character-driven resolution.",
+            "shortlisted": false,
+            "conflict_shortlisted": false,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The sisters must decide whether to share footage that honors their father’s kindness but exposes his cruelty, or destroy it and leave part of their family history untold.",
+            "calls": [
+              5,
+              19
+            ],
+            "presented_choice": "1C"
+          },
+          "I": {
+            "code": "2A",
+            "conflict": "The boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.",
+            "ending": "They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.",
+            "reason": "It preserves the sisters’ difficult financial compromise while leaving room to explore how an unexpected invitation might begin to mend their relationship.",
+            "shortlisted": false,
+            "conflict_shortlisted": false,
+            "matches_f": false,
+            "same_conflict_as_f": false,
+            "decision": "The sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship.",
+            "calls": [
+              3,
+              11
+            ],
+            "presented_choice": "2A"
+          }
+        },
+        "reversed": {
+          "G": {
+            "code": "1C",
+            "conflict": "The boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.",
+            "ending": "The boy deletes the footage at the daughter's request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.",
+            "reason": "It respects the daughter’s request while giving her control over how her experience is remembered. Her decision to tell the story herself offers a compelling emotional turn.",
+            "shortlisted": false,
+            "conflict_shortlisted": false,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The sisters must decide whether to honor one sister’s request to destroy the footage or show it at their father’s memorial, exposing a truth that could change how their family remembers him.",
+            "calls": [
+              13,
+              23
+            ],
+            "presented_choice": "5A"
+          },
+          "I": {
+            "code": "1C",
+            "conflict": "The boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.",
+            "ending": "The boy deletes the footage at the daughter's request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.",
+            "reason": "It honors the hurt sister’s agency while leaving room for a more complicated family history to emerge in her own words.",
+            "shortlisted": false,
+            "conflict_shortlisted": false,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The sisters must decide whether to show the footage at their father’s memorial against the wishes of the sister he hurt, or destroy a record that could change how their family remembers him.",
+            "calls": [
+              7,
+              15
+            ],
+            "presented_choice": "5A"
+          }
+        }
+      }
+    },
+    {
+      "title": "The Fitting",
+      "slug": "fitting",
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e",
+      "shortlist": [
+        "1B",
+        "1C",
+        "2B",
+        "3A",
+        "3B",
+        "4C",
+        "5C"
+      ],
+      "preferred_conflict": null,
+      "experiment_f": {
+        "choice": "1C",
+        "reason": "The dressmaker’s discovery makes the mystery personal, while the altered timeline gives her punishment an eerie, tragic shape. It offers a strong way to explore guilt and consequences within a gothic haunting."
+      },
+      "readings": {
+        "original": {
+          "G": {
+            "code": "1C",
+            "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+            "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+            "reason": "It makes the bride’s escape both a victory and a haunting punishment, with the dressmaker stranded in the consequences of a life erased.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The dressmaker must decide whether to help the bride undo the murder, even if restoring the past exposes her own guilt, or destroy the gown and let the bride vanish into childhood.",
+            "calls": [
+              16,
+              24
+            ],
+            "presented_choice": "1C"
+          },
+          "I": {
+            "code": "1C",
+            "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+            "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+            "reason": "It lets the bride reclaim her fate while giving the dressmaker a haunting punishment shaped by the life she tried to erase.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The dressmaker must decide whether to help the bride undo her murder, exposing herself as the killer, or stop the reversal and condemn the bride to die again. The bride must choose whether to trust the woman who killed her.",
+            "calls": [
+              8,
+              16
+            ],
+            "presented_choice": "1C"
+          }
+        },
+        "reversed": {
+          "G": {
+            "code": "1C",
+            "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+            "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+            "reason": "It turns the dressmaker’s choice into a haunting consequence: by helping her victim, she risks becoming a ghost of a life erased. The altered wedding day offers a compelling climax for the story.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing the dressmaker’s guilt, or destroy it and condemn her victim to die again.",
+            "calls": [
+              8,
+              20
+            ],
+            "presented_choice": "5A"
+          },
+          "I": {
+            "code": "1C",
+            "conflict": "The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.",
+            "ending": "The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.",
+            "reason": "The dressmaker’s fate turns her attempt to preserve herself into a haunting erasure, while giving the bride a chance to reclaim her life.",
+            "shortlisted": true,
+            "conflict_shortlisted": true,
+            "matches_f": true,
+            "same_conflict_as_f": true,
+            "decision": "The dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing her own crime, or destroy it and condemn her client to vanish. The bride must decide whether to trust the woman who killed her with the only means of saving her life.",
+            "calls": [
+              4,
+              12
+            ],
+            "presented_choice": "5A"
+          }
+        }
+      }
+    }
+  ]
+}

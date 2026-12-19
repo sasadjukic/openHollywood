@@ -1,0 +1,64 @@
+{
+  "artifact_sha256": {
+    "protocol.json": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+    "records.json": "34cac0721421358da972c154ce9c5391b80439008a4026ec5eda5e40ab7a2c37",
+    "comparison.json": "a89d47cb0cd7893ae5ed2bb6948c5eee6265eb4accb390dd4836fd5e164577f0",
+    "reader.html": "0bcf52f3ac8d98048431abbf0373376b11540ff4cfdd3f75c22f63d204374efd",
+    "README.md": "379337e803375596c780196b48cb19fa4f6bbe98503f19bcac741cf0cbdc19e4"
+  },
+  "source_sha256": {
+    "docs/handoffs/terra-conflict-first-2026-12-19/records.json": "efacabcbbf8b735877aecc034a5ead6305fd378938afe7e8dee15b4c0fd2c629",
+    "docs/handoffs/terra-conflict-first-2026-12-19/protocol.json": "5a07fa438ec5cdb01ea8b0f3e54330057d9e2c0a89c355919d3922f03e5e11fb",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/protocol.json": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24"
+  },
+  "shortlists_sha256": "0409b92d2e3de2888fa5ce6218dad3ae0cde43b5350c1fad3f8c90c0112f07b4",
+  "baseline_comparison_sha256": "1b1e823d7530fc714c0e55ee0ff440b626218af941c5d2dceb706d8ba11f5664",
+  "verified_generations": 16,
+  "matched_G_conflict_requests_without_prefix": 8,
+  "matched_G_ending_requests_using_prior_decisions": 8,
+  "order_mappings": 120,
+  "possible_handoffs_checked_offline": 40,
+  "live_handoffs": 8,
+  "all_decisions_frozen_first": true,
+  "receipts": 16,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "conflict": {
+      "calls": 8,
+      "input": 3276,
+      "output": 477,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00648000"
+    },
+    "ending": {
+      "calls": 8,
+      "input": 2496,
+      "output": 370,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00497000"
+    },
+    "total": {
+      "calls": 16,
+      "input": 5772,
+      "output": 847,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01145000"
+    }
+  },
+  "reader": {
+    "screen_widths": [
+      1440,
+      1000,
+      390
+    ],
+    "saved_readings": 16,
+    "alternative_endings_verified": 15,
+    "print_labels": true,
+    "navigation": true
+  }
+}

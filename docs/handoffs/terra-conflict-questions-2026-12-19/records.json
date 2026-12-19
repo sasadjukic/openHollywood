@@ -1,0 +1,1353 @@
+{
+  "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+  "usage": {
+    "conflict": {
+      "calls": 8,
+      "input": 3276,
+      "output": 477,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00648000"
+    },
+    "ending": {
+      "calls": 8,
+      "input": 2496,
+      "output": 370,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00497000"
+    },
+    "total": {
+      "calls": 16,
+      "input": 5772,
+      "output": 847,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01145000"
+    }
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37",
+      "parent_sha256": [],
+      "request_sha256": "1d75845ed46a9c2ecdcbd355b82f6f42fb40afe68ac50866accf85032bf24be5",
+      "terra_sha256": "e7828dfc8335c8a21c4d6f3cf1349370cdb33a35db1331e5b0896a0d293aad44",
+      "input_versions": [
+        "528e15e5-ef26-574c-9614-b2156442b9fb",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "82436b37-7b76-50c5-b9bc-eb4bed722ae5"
+      ],
+      "time": "2026-12-19T19:37:03.363018+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 444,
+      "finished": "2026-12-19T19:37:06.338890+00:00",
+      "state": "valid",
+      "counted_usd": "0.000885",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e7828dfc8335c8a21c4d6f3cf1349370cdb33a35db1331e5b0896a0d293aad44",
+        "input": 444,
+        "output": 66,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 444,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:03+00:00",
+        "total_ms": 4371,
+        "estimated_usd": "0.000885"
+      },
+      "response": {
+        "choice": "3",
+        "decision": "The widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband."
+      },
+      "decoded": "3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\n\nConflict 1\nThe widow discovers that her son has joined the outlaw's gang and helped rob a railroad payroll. With a posse closing in, she must choose between bringing the killer to justice and saving her boy from the noose.\n\nConflict 2\nIn 1886, a widow corners her husband's killer at a desert way station, only to find her missing son riding beside him in his father's coat. The outlaw claims the boy sought him out after learning his father was not the man she believed.\n\nConflict 3\nThe man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.\n\nConflict 4\nThe widow finds her son escorting the killer to a hanging, hoping to claim the reward and prove himself. When the prisoner escapes with the boy as a hostage, she must track them across hostile country before the execution deadline passes.\n\nConflict 5\nTrapped by a blizzard in an abandoned mining town, the widow learns that her son has been riding with the killer to find a fortune hidden in his father's coat. Someone else knows about the secret and is picking them off in the snow."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc",
+      "parent_sha256": [],
+      "request_sha256": "1f812214a5658f473953671fdcfee9b5358d6c9ef7d99f477cb0091658aa68d0",
+      "terra_sha256": "76c2f4536d1f6fb52e32cf580cec653b1e08b2a40dafd7f79e6151ca33c6fdb6",
+      "input_versions": [
+        "58d36a5a-2737-5370-be04-57c4922608b3",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "f25cef5a-ca6d-54be-b50e-df3e6f35c79c"
+      ],
+      "time": "2026-12-19T19:37:06.846901+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 337,
+      "finished": "2026-12-19T19:37:08.646280+00:00",
+      "state": "valid",
+      "counted_usd": "0.00069625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "76c2f4536d1f6fb52e32cf580cec653b1e08b2a40dafd7f79e6151ca33c6fdb6",
+        "input": 337,
+        "output": 55,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 337,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:05+00:00",
+        "total_ms": 2047,
+        "estimated_usd": "0.00069625"
+      },
+      "response": {
+        "choice": "4",
+        "decision": "The former manager must decide whether to expose the lobster as unfit to sign, breaking the promise to the guest, or honor the arrangement and risk losing the hotel to its rival."
+      },
+      "decoded": "2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.\n\nConflict 1\nThe guest wishes for a royal visit, so the staff disguise the hotel's notoriously ill-tempered pelican as a prince.\n\nConflict 2\nThe guest orders the staff to move the sea closer to the hotel, just as a wedding party arrives.\n\nConflict 3\nThe guest insists on personally inspecting every room, but a series of mistaken identities leads him to believe the hotel is full of spies.\n\nConflict 4\nThe guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.\n\nConflict 5\nThe guest demands that every complaint be granted immediately, sparking a feud between a woman who wants silence and a man who wants a brass band."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d",
+      "parent_sha256": [],
+      "request_sha256": "1c5db767f3c5ec856b0278947595fd032276a5a98ca6e885feaf6920a2e35d5b",
+      "terra_sha256": "1e7265a90333d0cfccf26884a3ce5af956179aad3c93d9cf1daa158a4b70c3fe",
+      "input_versions": [
+        "291ebb1c-0af9-55ec-8cfe-c4e30fd48bd4",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "c173d10f-a19b-5169-89e1-0141d4080c47"
+      ],
+      "time": "2026-12-19T19:37:09.200831+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 426,
+      "finished": "2026-12-19T19:37:10.983752+00:00",
+      "state": "valid",
+      "counted_usd": "0.0008075",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1e7265a90333d0cfccf26884a3ce5af956179aad3c93d9cf1daa158a4b70c3fe",
+        "input": 426,
+        "output": 55,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 426,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:08+00:00",
+        "total_ms": 2099,
+        "estimated_usd": "0.0008075"
+      },
+      "response": {
+        "choice": "2",
+        "decision": "The sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship."
+      },
+      "decoded": "2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\n\nConflict 1\nThe boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.\n\nConflict 2\nThe boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.\n\nConflict 3\nThe boy arrives to collect wages their father owed him, but the restaurant's books show no record of his employment. The sisters suspect theft until he reveals that their father paid him in cash to hide his work from his controlling guardian.\n\nConflict 4\nThe boy knows a developer plans to demolish the restaurant and the affordable apartments above it, including his family's home. One sister signed the sale agreement without telling the other about the tenants.\n\nConflict 5\nThe boy claims to be their half-brother and produces years of messages from their father. The sisters disagree over whether to tell their mother, who is already mourning a marriage she believed was happy."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e",
+      "parent_sha256": [],
+      "request_sha256": "c2c78dc377f28ac2c85250fb008785009680785e74b6a4e88030012ef3e37731",
+      "terra_sha256": "8a1db07315c9e87a7004a5155cef8bd5011f175633e5053554c400feddc0e6f3",
+      "input_versions": [
+        "a11b3d0d-45a6-51b7-8d93-5a2a99ee3560",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "30b78d86-a0da-5bb7-99d5-babfc90048db"
+      ],
+      "time": "2026-12-19T19:37:11.588909+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 431,
+      "finished": "2026-12-19T19:37:13.097427+00:00",
+      "state": "valid",
+      "counted_usd": "0.00090375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8a1db07315c9e87a7004a5155cef8bd5011f175633e5053554c400feddc0e6f3",
+        "input": 431,
+        "output": 73,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 431,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:10+00:00",
+        "total_ms": 1875,
+        "estimated_usd": "0.00090375"
+      },
+      "response": {
+        "choice": "5",
+        "decision": "The dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing her own crime, or destroy it and condemn her client to vanish. The bride must decide whether to trust the woman who killed her with the only means of saving her life."
+      },
+      "decoded": "1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nConflict 1\nIn 1894, a dressmaker discovers that each fitting makes her reclusive client younger because the wedding gown is stealing years from her life. The bride insists the dress must be finished before her absent fiancé returns.\n\nConflict 2\nThe young woman is not the bride but the ghost of a dressmaker who died making the gown, and each fitting strips away another year of her borrowed identity. The real bride lies buried beneath the sewing room, waiting to be remembered.\n\nConflict 3\nThe bride is growing younger because her dead mother is drawing her back toward the night she was born, when both nearly died. The dressmaker must finish the gown before the mother returns to claim the life she believes was stolen from her.\n\nConflict 4\nThe country house feeds on brides, and the gown is a ritual that returns each victim to childhood before the walls swallow her. The dressmaker finds the names of earlier brides sewn into the lining of an unfinished veil.\n\nConflict 5\nThe bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37",
+      "parent_sha256": [],
+      "request_sha256": "ee435c9941182393782ac2721c6026a8f06f14b080f855db3f5fd068ae823c54",
+      "terra_sha256": "8ee5e65231eddf96e28ef83bbc1ab528bfb7c780d3f63f3ffed9ea90bf6201c1",
+      "input_versions": [
+        "528e15e5-ef26-574c-9614-b2156442b9fb",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "501f202a-8cfb-577a-9730-e8dc9a02c7f8"
+      ],
+      "time": "2026-12-19T19:37:13.651875+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 444,
+      "finished": "2026-12-19T19:37:15.192205+00:00",
+      "state": "valid",
+      "counted_usd": "0.00082",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8ee5e65231eddf96e28ef83bbc1ab528bfb7c780d3f63f3ffed9ea90bf6201c1",
+        "input": 444,
+        "output": 53,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 444,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:12+00:00",
+        "total_ms": 1882,
+        "estimated_usd": "0.00082"
+      },
+      "response": {
+        "choice": "3",
+        "decision": "With the rancher’s guns closing in, the widow must decide whether to trust her husband’s killer with her son’s life or shoot him and face the attackers alone."
+      },
+      "decoded": "3",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\n\nConflict 1\nTrapped by a blizzard in an abandoned mining town, the widow learns that her son has been riding with the killer to find a fortune hidden in his father's coat. Someone else knows about the secret and is picking them off in the snow.\n\nConflict 2\nThe widow finds her son escorting the killer to a hanging, hoping to claim the reward and prove himself. When the prisoner escapes with the boy as a hostage, she must track them across hostile country before the execution deadline passes.\n\nConflict 3\nThe man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.\n\nConflict 4\nIn 1886, a widow corners her husband's killer at a desert way station, only to find her missing son riding beside him in his father's coat. The outlaw claims the boy sought him out after learning his father was not the man she believed.\n\nConflict 5\nThe widow discovers that her son has joined the outlaw's gang and helped rob a railroad payroll. With a posse closing in, she must choose between bringing the killer to justice and saving her boy from the noose."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc",
+      "parent_sha256": [],
+      "request_sha256": "930b9ad4ea139227c5fe38a4ab3dc9f6482fd53cac059b1e6574126c4f9d459b",
+      "terra_sha256": "670ab5176934519ab39d2a7bc4f4a95c56186b8301bf4ec010ab1f279e3d121e",
+      "input_versions": [
+        "58d36a5a-2737-5370-be04-57c4922608b3",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "b2d4168e-fc6d-5fb4-8287-c6e6bc9ff657"
+      ],
+      "time": "2026-12-19T19:37:15.680317+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 337,
+      "finished": "2026-12-19T19:37:16.945732+00:00",
+      "state": "valid",
+      "counted_usd": "0.00070125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "670ab5176934519ab39d2a7bc4f4a95c56186b8301bf4ec010ab1f279e3d121e",
+        "input": 337,
+        "output": 56,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 337,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:14+00:00",
+        "total_ms": 1529,
+        "estimated_usd": "0.00070125"
+      },
+      "response": {
+        "choice": "2",
+        "decision": "The former manager must decide whether to expose the lobster’s appointment as a sham, breaking the hotel’s promise to the guest, or honor it and risk losing the hotel to a rival."
+      },
+      "decoded": "2",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.\n\nConflict 1\nThe guest demands that every complaint be granted immediately, sparking a feud between a woman who wants silence and a man who wants a brass band.\n\nConflict 2\nThe guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.\n\nConflict 3\nThe guest insists on personally inspecting every room, but a series of mistaken identities leads him to believe the hotel is full of spies.\n\nConflict 4\nThe guest orders the staff to move the sea closer to the hotel, just as a wedding party arrives.\n\nConflict 5\nThe guest wishes for a royal visit, so the staff disguise the hotel's notoriously ill-tempered pelican as a prince."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d",
+      "parent_sha256": [],
+      "request_sha256": "66a77a7f7d3ecb2c9259da039350b711dba6bf9e5e7d1f2c74c05839c78a2619",
+      "terra_sha256": "1126e5146881bd200a37385730ff9ed6cc8f80a0b4f93ef40300d0375d1d3124",
+      "input_versions": [
+        "291ebb1c-0af9-55ec-8cfe-c4e30fd48bd4",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "b3904807-4895-59d8-9b5e-2ad827d176bb"
+      ],
+      "time": "2026-12-19T19:37:17.422377+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 426,
+      "finished": "2026-12-19T19:37:19.010697+00:00",
+      "state": "valid",
+      "counted_usd": "0.0008075",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1126e5146881bd200a37385730ff9ed6cc8f80a0b4f93ef40300d0375d1d3124",
+        "input": 426,
+        "output": 55,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 426,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:16+00:00",
+        "total_ms": 1835,
+        "estimated_usd": "0.0008075"
+      },
+      "response": {
+        "choice": "5",
+        "decision": "The sisters must decide whether to show the footage at their father’s memorial against the wishes of the sister he hurt, or destroy a record that could change how their family remembers him."
+      },
+      "decoded": "1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\n\nConflict 1\nThe boy claims to be their half-brother and produces years of messages from their father. The sisters disagree over whether to tell their mother, who is already mourning a marriage she believed was happy.\n\nConflict 2\nThe boy knows a developer plans to demolish the restaurant and the affordable apartments above it, including his family's home. One sister signed the sale agreement without telling the other about the tenants.\n\nConflict 3\nThe boy arrives to collect wages their father owed him, but the restaurant's books show no record of his employment. The sisters suspect theft until he reveals that their father paid him in cash to hide his work from his controlling guardian.\n\nConflict 4\nThe boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.\n\nConflict 5\nThe boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e",
+      "parent_sha256": [],
+      "request_sha256": "4006768e0b055537e556eca83adc2bad482616281deb7255870eae1e18df88f4",
+      "terra_sha256": "73c51295edb12b5ffbc1ff57a0d8ba10a92c2689d5d3aa9e6e5b0b788d0d7bc2",
+      "input_versions": [
+        "a11b3d0d-45a6-51b7-8d93-5a2a99ee3560",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "0840b5c5-53da-53b5-8d40-34704a9ed646"
+      ],
+      "time": "2026-12-19T19:37:19.600491+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 431,
+      "finished": "2026-12-19T19:37:20.950118+00:00",
+      "state": "valid",
+      "counted_usd": "0.00085875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "73c51295edb12b5ffbc1ff57a0d8ba10a92c2689d5d3aa9e6e5b0b788d0d7bc2",
+        "input": 431,
+        "output": 64,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 431,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:18+00:00",
+        "total_ms": 1679,
+        "estimated_usd": "0.00085875"
+      },
+      "response": {
+        "choice": "1",
+        "decision": "The dressmaker must decide whether to help the bride undo her murder, exposing herself as the killer, or stop the reversal and condemn the bride to die again. The bride must choose whether to trust the woman who killed her."
+      },
+      "decoded": "1",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nConflict 1\nThe bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.\n\nConflict 2\nThe country house feeds on brides, and the gown is a ritual that returns each victim to childhood before the walls swallow her. The dressmaker finds the names of earlier brides sewn into the lining of an unfinished veil.\n\nConflict 3\nThe bride is growing younger because her dead mother is drawing her back toward the night she was born, when both nearly died. The dressmaker must finish the gown before the mother returns to claim the life she believes was stolen from her.\n\nConflict 4\nThe young woman is not the bride but the ghost of a dressmaker who died making the gown, and each fitting strips away another year of her borrowed identity. The real bride lies buried beneath the sewing room, waiting to be remembered.\n\nConflict 5\nIn 1894, a dressmaker discovers that each fitting makes her reclusive client younger because the wedding gown is stealing years from her life. The bride insists the dress must be finished before her absent fiancé returns."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            "decision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        1
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37",
+      "parent_sha256": [
+        "6dd46a6b1b665f2b7aac31462fb56330cd6d760af9b6b3c2f39e54df88fe904c"
+      ],
+      "request_sha256": "a42ddf8ff697f0ac8550d221c7001ea6a5ea2bde0ef32ce4402bb216665631cd",
+      "terra_sha256": "b6456031301340685cafe07bf37247084ab3aad6e5c91720c5491f6aaa80a088",
+      "input_versions": [
+        "528e15e5-ef26-574c-9614-b2156442b9fb",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "c1f103c9-45a1-575f-b816-991e0a4dc732",
+        "b18a197a-ec6f-5a44-a5e4-22d486e3de8b"
+      ],
+      "time": "2026-12-19T19:37:21.401337+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 351,
+      "finished": "2026-12-19T19:37:22.899626+00:00",
+      "state": "valid",
+      "counted_usd": "0.00073375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b6456031301340685cafe07bf37247084ab3aad6e5c91720c5491f6aaa80a088",
+        "input": 351,
+        "output": 59,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 351,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:20+00:00",
+        "total_ms": 1736,
+        "estimated_usd": "0.00073375"
+      },
+      "response": {
+        "choice": "B",
+        "reason": "The son’s choice gives the story a sharp emotional cost, while the outlaw’s surrender leaves room for uncertainty about guilt and justice. The ride to town offers a compelling ending without making their troubles disappear."
+      },
+      "decoded": "3B",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\n\nSelected conflict\nThe man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.\n\nDecision\nThe widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband.\n\nA · She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.\nB · Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.\nC · She discovers the outlaw and rancher were partners all along, using her son to lure her out. Mother and son turn the ambush against them."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        2
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc",
+      "parent_sha256": [
+        "844cf423bd4399adfc9df930bd4f71bfb170b7b088d0de42a5c522dacc45c724"
+      ],
+      "request_sha256": "992cb1a810840231941239912014f5a93b8eb4660cf16ff017eeefb258f0e52b",
+      "terra_sha256": "2c6e233932baa5851ee7a717ab9e436749910a9abcae2e846c2dd5170d346ffa",
+      "input_versions": [
+        "58d36a5a-2737-5370-be04-57c4922608b3",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "7ce0e12d-20e9-57c9-ad2d-5f24556b7d19",
+        "0c519704-75fa-560a-8a3c-867c380d4c3d"
+      ],
+      "time": "2026-12-19T19:37:23.560388+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 265,
+      "finished": "2026-12-19T19:37:25.511627+00:00",
+      "state": "valid",
+      "counted_usd": "0.00056125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2c6e233932baa5851ee7a717ab9e436749910a9abcae2e846c2dd5170d346ffa",
+        "input": 265,
+        "output": 46,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 265,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:22+00:00",
+        "total_ms": 2366,
+        "estimated_usd": "0.00056125"
+      },
+      "response": {
+        "choice": "C",
+        "reason": "It resolves the dilemma through a wonderfully absurd misunderstanding and gives the former manager a chance to save the hotel without openly defying the guest."
+      },
+      "decoded": "2A",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.\n\nSelected conflict\nThe guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.\n\nDecision\nThe former manager must decide whether to expose the lobster as unfit to sign, breaking the promise to the guest, or honor the arrangement and risk losing the hotel to its rival.\n\nA · The guest wishes to be a lobster instead, leaving the deputy to run the hotel brilliantly.\nB · The lobster pinches the rival's pen in half and is promoted to manager.\nC · The former manager serves the contract with melted butter, and the rival eats it."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        3
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d",
+      "parent_sha256": [
+        "e252fdb544e6c80d7bed5976fa0ecb3cf3dd5ad475a0567d61c40a64723e2179"
+      ],
+      "request_sha256": "0754503b36107f61277ff984d7f36c5d372d42e186933aa3324acc87f40a78dc",
+      "terra_sha256": "9bc0bf134fd95ab8be1d59a00dd79802c7240ad012af6e94308ee379a20c46ac",
+      "input_versions": [
+        "291ebb1c-0af9-55ec-8cfe-c4e30fd48bd4",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "2725db64-1485-5bfa-b15d-8c9f051a2354",
+        "a6a5d0c5-1642-5531-9feb-ded9f32572be"
+      ],
+      "time": "2026-12-19T19:37:25.988043+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 327,
+      "finished": "2026-12-19T19:37:27.429745+00:00",
+      "state": "valid",
+      "counted_usd": "0.00062375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "9bc0bf134fd95ab8be1d59a00dd79802c7240ad012af6e94308ee379a20c46ac",
+        "input": 327,
+        "output": 43,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 327,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:24+00:00",
+        "total_ms": 1695,
+        "estimated_usd": "0.00062375"
+      },
+      "response": {
+        "choice": "A",
+        "reason": "It preserves the sisters’ difficult financial compromise while leaving room to explore how an unexpected invitation might begin to mend their relationship."
+      },
+      "decoded": "2A",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\n\nSelected conflict\nThe boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.\n\nDecision\nThe sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship.\n\nA · They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.\nB · The sisters keep the restaurant and hire a manager, accepting that their inheritance will be smaller. The boy returns the following Friday to a full dining room.\nC · The boy reveals that his mother has returned and he no longer needs their father's help. He came to say goodbye, and the sisters serve him their father's favorite meal."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        4
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e",
+      "parent_sha256": [
+        "abb8ec502c55f47775d9b51c7df8030272a720556efe33688f1c1308da6ed800"
+      ],
+      "request_sha256": "d468202f80e140f1036065e121da9f338b16f57457465bf123f51e232b0e14bf",
+      "terra_sha256": "97059fd50dae5b4cd8e2ef6cddcf8165136cb78039b5941ae7ee086f821ae6d8",
+      "input_versions": [
+        "a11b3d0d-45a6-51b7-8d93-5a2a99ee3560",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "fd82c2cb-b9e3-5d1b-a8ed-0c4e607691c2",
+        "12affb11-7f61-5fed-97ee-5a399a8b5ab1"
+      ],
+      "time": "2026-12-19T19:37:28.009998+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 317,
+      "finished": "2026-12-19T19:37:29.923454+00:00",
+      "state": "valid",
+      "counted_usd": "0.00063125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "97059fd50dae5b4cd8e2ef6cddcf8165136cb78039b5941ae7ee086f821ae6d8",
+        "input": 317,
+        "output": 47,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 317,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:26+00:00",
+        "total_ms": 2208,
+        "estimated_usd": "0.00063125"
+      },
+      "response": {
+        "choice": "A",
+        "reason": "The dressmaker’s fate turns her attempt to preserve herself into a haunting erasure, while giving the bride a chance to reclaim her life."
+      },
+      "decoded": "1C",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nSelected conflict\nThe bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.\n\nDecision\nThe dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing her own crime, or destroy it and condemn her client to vanish. The bride must decide whether to trust the woman who killed her with the only means of saving her life.\n\nA · The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.\nB · The devil claims the dressmaker instead, and the bride discovers that surviving her wedding has condemned her to live alone forever.\nC · The dressmaker confesses, breaking the bargain and allowing the bride to die at her true age."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        5
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37",
+      "parent_sha256": [
+        "bb26f4a83ed354d39cec305ed0b07c620076c7ac7e311e6cc5b6939d13f98bce"
+      ],
+      "request_sha256": "ea0ca315986166e5026f37b5c0e52e322aae3d1248c96fa135ae5e07d7808396",
+      "terra_sha256": "8c58ed8d52cef26f11800d3ff62807396e39445bb0335f663ccf94b5ef7abcdd",
+      "input_versions": [
+        "528e15e5-ef26-574c-9614-b2156442b9fb",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "4dcc4b6f-b448-5e70-ab4a-99688a92a5b4",
+        "47f9ccf9-1d23-5843-a842-f960e4a46dc0"
+      ],
+      "time": "2026-12-19T19:37:30.574065+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 338,
+      "finished": "2026-12-19T19:37:32.723261+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8c58ed8d52cef26f11800d3ff62807396e39445bb0335f663ccf94b5ef7abcdd",
+        "input": 338,
+        "output": 53,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 338,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:29+00:00",
+        "total_ms": 2507,
+        "estimated_usd": "0.0006875"
+      },
+      "response": {
+        "choice": "B",
+        "reason": "It gives the son a consequential choice while leaving the widow to reckon with both justice and the cost of violence. The ride to town offers a tense, morally complicated ending."
+      },
+      "decoded": "3B",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.\n\nSelected conflict\nThe man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher's hired guns arrive before she can decide whom to believe.\n\nDecision\nWith the rancher’s guns closing in, the widow must decide whether to trust her husband’s killer with her son’s life or shoot him and face the attackers alone.\n\nA · She discovers the outlaw and rancher were partners all along, using her son to lure her out. Mother and son turn the ambush against them.\nB · Her son kills the rancher to save her, and the outlaw surrenders for the husband's death. She rides beside her son to the nearest town, where they must both answer for what happened.\nC · She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        6
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc",
+      "parent_sha256": [
+        "83a0ee50b37fd313312d4d8606ab67e7dac1a902c4d96ff25e696e25c6915463"
+      ],
+      "request_sha256": "237528e5e739c4426ea8b61cba62076a77b5bec802e92b73795ce8438691b0d2",
+      "terra_sha256": "9e2ee03d669696ad598a824037ca2d92d3bfc1d93f3f0c8a2bc23da3dab76de2",
+      "input_versions": [
+        "58d36a5a-2737-5370-be04-57c4922608b3",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "dd2df78a-8574-5601-b3ff-951427d22379",
+        "e01dc532-c849-5b22-ab82-96b5078cb0c2"
+      ],
+      "time": "2026-12-19T19:37:33.270299+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 266,
+      "finished": "2026-12-19T19:37:34.617971+00:00",
+      "state": "valid",
+      "counted_usd": "0.0005175",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "9e2ee03d669696ad598a824037ca2d92d3bfc1d93f3f0c8a2bc23da3dab76de2",
+        "input": 266,
+        "output": 37,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 266,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:32+00:00",
+        "total_ms": 1652,
+        "estimated_usd": "0.0005175"
+      },
+      "response": {
+        "choice": "B",
+        "reason": "The lobster unexpectedly saves the hotel, resolving the conflict while rewarding the guest’s absurd appointment."
+      },
+      "decoded": "2B",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.\n\nSelected conflict\nThe guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.\n\nDecision\nThe former manager must decide whether to expose the lobster’s appointment as a sham, breaking the hotel’s promise to the guest, or honor it and risk losing the hotel to a rival.\n\nA · The former manager serves the contract with melted butter, and the rival eats it.\nB · The lobster pinches the rival's pen in half and is promoted to manager.\nC · The guest wishes to be a lobster instead, leaving the deputy to run the hotel brilliantly."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        7
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d",
+      "parent_sha256": [
+        "e6eeb62f88c927d99f5fa21425212fb6b10c70df55eaec8d148ba26c4ff07a8a"
+      ],
+      "request_sha256": "d2595ffa06182226148b6ee51b4a2ea6912d7339ef6e64188b607547ec1b98b2",
+      "terra_sha256": "a36145cedd3cbb21b9d630c620f8d7ee294031c5866116d25905d4f12199963a",
+      "input_versions": [
+        "291ebb1c-0af9-55ec-8cfe-c4e30fd48bd4",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "0ec6b8c0-c032-5c99-a5d0-6e78679e0409",
+        "cb12bd34-5a14-58e0-9d2a-6d66ee008a9a"
+      ],
+      "time": "2026-12-19T19:37:35.184286+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 324,
+      "finished": "2026-12-19T19:37:37.348000+00:00",
+      "state": "valid",
+      "counted_usd": "0.000615",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "a36145cedd3cbb21b9d630c620f8d7ee294031c5866116d25905d4f12199963a",
+        "input": 324,
+        "output": 42,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 324,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:34+00:00",
+        "total_ms": 2507,
+        "estimated_usd": "0.000615"
+      },
+      "response": {
+        "choice": "A",
+        "reason": "It honors the hurt sister’s agency while leaving room for a more complicated family history to emerge in her own words."
+      },
+      "decoded": "1C",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.\n\nSelected conflict\nThe boy has been secretly filming the restaurant for a school project, capturing their father's warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.\n\nDecision\nThe sisters must decide whether to show the footage at their father’s memorial against the wishes of the sister he hurt, or destroy a record that could change how their family remembers him.\n\nA · The boy deletes the footage at the daughter's request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.\nB · They screen an edited film that includes both his kindness and his temper. Afterward, the sisters speak honestly about the father each of them knew.\nC · The sister posts the footage without permission, deepening their estrangement. At the closing, she takes it down and leaves a message apologizing without asking for forgiveness."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        8
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01",
+      "source_sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e",
+      "parent_sha256": [
+        "cb0d424e7798f1e83c2e5026e27a5ba39fad943eaf0543ac7a7d4705f60985df"
+      ],
+      "request_sha256": "19721fe15e012aa00abd7c9a17d152e29363390df6293d430483be6966e22270",
+      "terra_sha256": "090755fa1270f797a39a6e7a5ce3a3aa83ddce64e3c13f241d1cdb3d1bc09acc",
+      "input_versions": [
+        "a11b3d0d-45a6-51b7-8d93-5a2a99ee3560",
+        "eed02042-dcc0-564e-be13-e02762fe74da",
+        "25566af7-26a8-53e4-afe0-c2f07059b682",
+        "4032b133-6d1c-5c11-8d66-6b18fc23b3e3"
+      ],
+      "time": "2026-12-19T19:37:37.893110+00:00",
+      "protocol_sha256": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+      "reserved_usd": "0.01",
+      "counted_input": 308,
+      "finished": "2026-12-19T19:37:39.444827+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "090755fa1270f797a39a6e7a5ce3a3aa83ddce64e3c13f241d1cdb3d1bc09acc",
+        "input": 308,
+        "output": 43,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 308,
+        "status": "completed",
+        "created_at": "2026-12-19T19:37:36+00:00",
+        "total_ms": 1888,
+        "estimated_usd": "0.0006"
+      },
+      "response": {
+        "choice": "C",
+        "reason": "It lets the bride reclaim her fate while giving the dressmaker a haunting punishment shaped by the life she tried to erase."
+      },
+      "decoded": "1C",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+          },
+          {
+            "role": "user",
+            "content": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.\n\nSelected conflict\nThe bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.\n\nDecision\nThe dressmaker must decide whether to help the bride undo her murder, exposing herself as the killer, or stop the reversal and condemn the bride to die again. The bride must choose whether to trust the woman who killed her.\n\nA · The dressmaker confesses, breaking the bargain and allowing the bride to die at her true age.\nB · The devil claims the dressmaker instead, and the bride discovers that surviving her wedding has condemned her to live alone forever.\nC · The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened."
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

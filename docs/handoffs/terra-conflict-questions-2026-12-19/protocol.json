@@ -1,0 +1,320 @@
+{
+  "study": "Experiment I - three questions before conflict selection v1",
+  "references": {
+    "docs/handoffs/terra-conflict-first-2026-12-19/records.json": "efacabcbbf8b735877aecc034a5ead6305fd378938afe7e8dee15b4c0fd2c629",
+    "docs/handoffs/terra-conflict-first-2026-12-19/protocol.json": "5a07fa438ec5cdb01ea8b0f3e54330057d9e2c0a89c355919d3922f03e5e11fb",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/protocol.json": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24"
+  },
+  "rules": [
+    "Reuse the conflict-first arm from G on the four F prompts and menus, in the same two orders. The only change to selection is the three-question prefix. No titles, shortlists, earlier decisions, reviews, examples or suggested story solutions in either request.",
+    "Select a single conflict and state the consequential decision in the unchanged G schema. Withhold all endings until all eight conflict selections are frozen. Give each fresh ending call the prompt, the selected conflict, its verbatim decision and its three original endings only. Preserve G ending instruction and schema.",
+    "Reverse and relabel both lists by position. Alternate order across cases exactly as in G, with the G whole-menu runs omitted. Report original F codes.",
+    "Compare I with saved conflict-first choices from G in each order. Report same conflict and same exact combination across orders, changes of ending for shared conflicts, and matches to previously recorded producer shortlists. Review if each ending makes the character face the identified decision and cost. Inspect all four stories for tradeoffs.",
+    "One sample per story and order. Do not target a specific selection, treat duplicate readings as independent story wins or infer an effect for an entire genre. No plans or production changes.",
+    "No retries or pooled reservations. Count missing receipts at full slot. Skip dependent calls without a valid parent."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "000faa5af70d297d29768c7bd5d7eb163341e2b6e19116a4b796fbf74e189e92",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 16,
+    "technical_retries": 0,
+    "provider_usd": "0.16",
+    "conflict_usd": "0.01",
+    "ending_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "title": "His Father's Coat",
+      "slug": "coat",
+      "prompt": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.",
+      "sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37"
+    },
+    {
+      "title": "At Your Service",
+      "slug": "service",
+      "prompt": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.",
+      "sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc"
+    },
+    {
+      "title": "The Friday Shift",
+      "slug": "friday",
+      "prompt": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.",
+      "sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d"
+    },
+    {
+      "title": "The Fitting",
+      "slug": "fitting",
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e"
+    }
+  ],
+  "instructions": {
+    "conflict": "Consider these three questions before choosing a conflict.\nWhich relationships could be permanently changed by this conflict?\nWhat does each character stand to lose, even if they achieve their goal?\nWhat makes it difficult for the characters to settle their disagreement through a reasonable compromise?\n\nWhich one conflict would you most want to develop into a short story for this prompt? Select one listed conflict by its number and state the consequential decision the characters would face in one or two sentences. Do not rewrite the choices.",
+    "ending": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+  },
+  "schemas": {
+    "conflict": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        "decision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "decision"
+      ],
+      "additionalProperties": false
+    },
+    "ending": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 3,
+      "order": "reversed",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "order": "original",
+      "kind": "conflict",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        1
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        2
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        3
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        4
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        5
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        6
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "order": "reversed",
+      "kind": "ending",
+      "parents": [
+        7
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "order": "original",
+      "kind": "ending",
+      "parents": [
+        8
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    }
+  ]
+}
