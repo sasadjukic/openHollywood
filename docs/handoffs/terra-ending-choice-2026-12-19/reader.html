@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment J · Choosing an ending · Open Hollywood</title>
+<style>
+:root{--green:#194d3a;--rust:#904627;--ink:#203128;--sub:#526056;--line:#d5d9cc;--ivory:#fbfaf5;--paper:#fffefa;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:1.08rem/1.53 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--ivory)}
+main{max-width:1330px;margin:0 auto;padding:0 clamp(1rem,4.6vw,4.6rem) 3rem}
+header,nav,.score,.brand,.tail,.label,.badge,.methods,.meta,.choice,.kicker,.key,summary,.rating{font-family:var(--sans)}
+h1,h2,h3,h4,p{margin:0}
+header,.tail,.titlebar,.choice,.brand{display:flex;gap:.85rem;align-items:center;justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible{outline:3px solid #b45628;outline-offset:3px}
+.brand,.label,.kicker,.meta,.rating{font-size:.75rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--rust)}
+.brand{color:var(--green);gap:.55rem}.series{color:var(--rust)}
+header a,.tail a{font-size:.86rem;font-weight:620}
+.intro{text-align:center;padding:2.2rem 0 1.15rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.2rem);margin:.45rem 0 .8rem}
+.intro p,.prompt{max-width:49rem;margin:.9rem auto;font-size:1.12em}
+.score{margin:.35rem auto 1.4rem;border-collapse:collapse;width:100%;max-width:54rem;text-align:center;font-size:.94rem;font-variant-numeric:tabular-nums}
+.score th,.score td{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.score th:first-child{text-align:left}
+.score thead{background:var(--green);color:#fff}.score tbody th{font-weight:510}
+.score td{font-weight:660;color:var(--green)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border-block:1px solid var(--line);margin-top:1.1rem}
+nav a{text-align:center;font-size:.93rem;padding:.95rem 0;text-decoration:none;font-weight:620}
+nav a:hover{background:#f0eee4}nav span{color:var(--rust);font-size:.8rem;margin-right:.52rem}
+.key{color:var(--sub);font-size:.89rem;max-width:54rem;text-align:center;margin:auto}
+article{padding:2rem 0 1rem;border-bottom:1px solid var(--line)}
+.story{text-align:center}
+.recap{max-width:58rem;margin:1.05rem auto 1.35rem;padding:.9rem 1.1rem;border-left:3px solid var(--green);background:#edf1e9}
+.recap p{margin-top:.35rem}.meta{color:var(--green);letter-spacing:.06em}
+summary{cursor:pointer;font-weight:620;color:var(--green);font-size:.9rem;line-height:1.44;padding:.8rem .15rem}
+details{max-width:58rem;margin:0 auto 1.3rem;border-block:1px solid var(--line)}
+details .last{font-size:1rem;color:var(--sub);margin:0 .2rem .8rem}
+.methods,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.methods{position:sticky;top:0;z-index:1;padding:.65rem 0 .25rem;background:var(--ivory)}
+.methods div{background:#35483f;color:#fff;padding:.68rem 1rem;text-align:center;font-size:.96rem;font-weight:620;border-radius:.22rem}
+.methods div+div{background:var(--green)}
+.run{padding:1.1rem 0 .55rem;scroll-margin-top:4rem}
+h3{display:flex;gap:.9rem;align-items:center;justify-content:center}
+h3::before,h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.twins{margin-top:.8rem}.box{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:1.12rem 1.35rem;overflow-wrap:anywhere}
+.box h4{display:none}
+.choice{flex-wrap:wrap;font-weight:700;color:var(--green);font-size:1.07rem}
+.badge{font-size:.76rem;font-weight:620;color:var(--sub);background:#efeee8;border-radius:.3rem;padding:.26rem .55rem}
+.badge.kept{color:var(--green);background:#dbeada}
+.box .label{display:block;margin:.84rem 0 .2rem;font-size:.69rem}
+.line{margin-top:.64rem}
+.decision{border-left:2px solid #d8a47d;padding-left:.85rem}
+.reason{color:var(--sub);border-top:1px solid var(--line);padding-top:.68rem;margin-top:1rem;font-size:.98rem}
+.reason .label{margin-top:0}
+.tail{padding:.7rem 0;flex-wrap:wrap}
+@media(max-width:800px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:.9rem}.twins,.methods{gap:.65rem}.choice{gap:.36rem}header{gap:.4rem}.brand{font-size:.67rem}}
+@media(max-width:665px){.methods{display:none}.box h4{display:block;margin:.05rem 0 .5rem;color:var(--rust);font:650 .93rem var(--sans)}.twins{grid-template-columns:1fr}.series{display:none}.score{font-size:.8rem}.score th,.score td{padding:.42rem .3rem}.intro{padding-top:1.35rem}nav a{font-size:.85rem;padding:.65rem .1rem}nav span{display:none}.prompt,.intro p{font-size:1.05rem}.tail a{font-size:.79rem}.box{padding:1rem}.tail{gap:.62rem}.recap{padding:.7rem .88rem}.run{scroll-margin-top:0}}
+@media print{body{font-size:9.5pt;background:#fff}header,nav,details,.tail,.methods{display:none}article{break-before:page;padding:.1rem 0}.run{break-inside:avoid}.twins{grid-template-columns:1fr 1fr}.box h4{display:block}.box{padding:.46rem .68rem}.box .label{font-size:7pt;margin-top:.3rem}.reason{font-size:9pt;margin:.3rem auto;padding-top:.2rem}h2{font-size:20pt}.recap,.prompt{margin:.4rem auto}.recap{padding:.48rem}}
+.intro blockquote{max-width:46rem;margin:1.3rem auto .9rem;font-size:1.22em;color:var(--green);font-style:italic}
+.intro blockquote:before{content:"";display:block;width:2rem;margin:0 auto 1rem;border-bottom:2px solid #ca9564}
+.run+.run{border-top:1px solid var(--line)}
+.context{max-width:58rem;margin:.8rem auto 1.1rem}
+.context .label{display:block;font-size:.7rem;margin:.65rem 0 .1rem}
+.context p{font-size:1.01em}
+.context .decision{margin-top:.8rem}
+.run details{margin:.7rem auto 0;border-bottom:none}
+.run details+details{margin-top:0}
+.option{margin:.75rem 0 1rem}.option b{font:650 .88rem var(--sans);color:var(--green)}
+.option p{margin:.32rem 0}.option .note{color:var(--sub);font-size:.95rem;font-style:italic}
+.badge.implicit{background:#efe8d6;color:#73532b}
+.rating{margin-top:.75rem;font-size:.71rem;font-weight:600;letter-spacing:.03em;color:var(--sub)}
+.key{line-height:1.55;margin-bottom:.8rem}
+.change{color:var(--green)}
+@media(max-width:665px){.run h3{line-height:1.6}.score{width:100%}.score th:first-child{width:47%}.tail{flex-wrap:wrap}.intro blockquote{font-size:1.11em}}
+@media print{.context{margin:.25rem auto}.context .label,.context .decision{margin-top:.2rem}.rating{margin-top:.3rem;font-size:7pt}.run{padding:.5rem 0}.intro blockquote{font-size:1.05em}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment J</span></div><a href="../terra-conflict-questions-2026-12-19/reader.html">Experiment I ↗</a></header>
+<div class="intro"><h1>What follows from the choice?</h1>
+<p>All eight unchanged replays repeated the earlier selection. Adding one question changed three of them, across two stories.</p>
+<blockquote>What does the character facing this decision actually choose, and what happens because of that choice?</blockquote></div>
+<table class="score"><thead><tr><th scope="col">Ending selected</th><th scope="col">Unchanged replay</th><th scope="col">Added question</th></tr></thead><tbody>
+<tr><th scope="row">Choice shown</th><td>3 / 8</td><td>6 / 8</td></tr>
+<tr><th scope="row">Choice implied</th><td>2 / 8</td><td>2 / 8</td></tr>
+<tr><th scope="row">Resolved independently</th><td>3 / 8</td><td>0 / 8</td></tr>
+<tr><th scope="row">On your earlier shortlist</th><td>5 / 8</td><td>4 / 8</td></tr>
+</tbody></table>
+<p class="key">Each row compares the same decision and options. Codes follow Experiment F. The highlighted notes and labels are editorial. Terra’s explanations appear beneath its selected endings.</p>
+<details><summary>How to read the labels</summary>
+<p class="last"><b>Choice shown</b> &nbsp; A character acts on the dilemma and the ending shows an effect. An indirect effect, compromise or third way counts.</p>
+<p class="last"><b>Choice implied</b> &nbsp; The response to the dilemma is inferable from a linked action or outcome, though part of the causal link remains unstated.</p>
+<p class="last"><b>Resolved independently</b> &nbsp; The outcome turns on another event or actor without a stated link to the identified choice.</p>
+<p class="last">The labels were recorded before Experiment J. They describe what each option shows on the page. A surprise or a switch of protagonist can make a fine ending. A visible choice can still leave its price unclear.</p></details>
+<nav aria-label="Stories">
+<a href="#coat"><span>01</span>His Father&#x27;s Coat</a>
+<a href="#service"><span>02</span>At Your Service</a>
+<a href="#friday"><span>03</span>The Friday Shift</a>
+<a href="#fitting"><span>04</span>The Fitting</a>
+</nav>
+<article id="coat">
+<div class="story"><div class="kicker">Story 01 &nbsp; / &nbsp; Western suspense · 1886</div>
+<h2>His Father&#x27;s Coat</h2><p class="prompt">Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father&#x27;s coat.</p></div>
+<div class="recap"><div class="meta">Reading note</div><p>In both orders the widow goes from being rescued to fighting beside the man she hunted. The cost of that change is a return to evidence and testimony. Your earlier shortlist included 3B.</p></div>
+<div class="methods"><div>Unchanged replay</div><div>Added question</div></div>
+<section class="run" id="coat-original"><h3 class="kicker">Original order &nbsp; / &nbsp; <span class="change">3B → 3A · Changed ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher&#x27;s hired guns arrive before she can decide whom to believe.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>3B</span><span class="badge independent">Resolved independently</span></div>
+<p class="line ending">Her son kills the rancher to save her, and the outlaw surrenders for the husband&#x27;s death. She rides beside her son to the nearest town, where they must both answer for what happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It gives the son a consequential choice while leaving the widow to confront both the outlaw’s accountability and the cost of protecting her family.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>3A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>She chooses to trust the outlaw with her son’s escape, then gives up revenge to testify after the outlaw dies. I’d develop this ending because her choice costs her the certainty that sustained her six-year hunt.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>3A · Choice shown</b><p>She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.</p><p class="note">The widow fights beside the man she hunted, buying time for her son to escape. Her action enacts trust.</p></div>
+<div class="option"><b>3B · Resolved independently</b><p>Her son kills the rancher to save her, and the outlaw surrenders for the husband&#x27;s death. She rides beside her son to the nearest town, where they must both answer for what happened.</p><p class="note">The son saves the widow and the outlaw surrenders. Their ride to town has consequences, but we never see how the widow’s trust or refusal led to the shooting.</p></div>
+<div class="option"><b>3C · Choice implied</b><p>She discovers the outlaw and rancher were partners all along, using her son to lure her out. Mother and son turn the ambush against them.</p><p class="note">The mother and son turn on the conspirators together. Their joint action suggests she rejects the outlaw, after the discovery has answered whom to trust.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 3B · Earlier reason</summary><p class="last">The son’s choice gives the story a sharp emotional cost, while the outlaw’s surrender leaves room for uncertainty about guilt and justice. The ride to town offers a compelling ending without making their troubles disappear.</p></details>
+</section>
+<section class="run" id="coat-reversed"><h3 class="kicker">Reversed order &nbsp; / &nbsp; <span class="change">3B → 3A · Changed ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The man insists he shot her husband in self-defense and has spent six years protecting their son from the powerful rancher who ordered the killing. The rancher&#x27;s hired guns arrive before she can decide whom to believe.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>With the rancher’s guns closing in, the widow must decide whether to trust her husband’s killer with her son’s life or shoot him and face the attackers alone.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>3B</span><span class="badge independent">Resolved independently</span></div>
+<p class="line ending">Her son kills the rancher to save her, and the outlaw surrenders for the husband&#x27;s death. She rides beside her son to the nearest town, where they must both answer for what happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It gives the son a decisive role while leaving the widow to reckon with both justice and her family’s future. The ride to town offers a quiet, uneasy ending after the violence.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>3A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>She chooses to trust the outlaw and fights beside him, allowing her son to escape with the evidence. His death leaves her to pursue justice through testimony rather than revenge.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>3A · Choice shown</b><p>She and the outlaw hold off the gunmen long enough for her son to escape with evidence against the rancher. The outlaw dies, and she gives up her revenge to testify.</p><p class="note">The widow fights beside the man she hunted, buying time for her son to escape. Her action enacts trust.</p></div>
+<div class="option"><b>3B · Resolved independently</b><p>Her son kills the rancher to save her, and the outlaw surrenders for the husband&#x27;s death. She rides beside her son to the nearest town, where they must both answer for what happened.</p><p class="note">The son saves the widow and the outlaw surrenders. Their ride to town has consequences, but we never see how the widow’s trust or refusal led to the shooting.</p></div>
+<div class="option"><b>3C · Choice implied</b><p>She discovers the outlaw and rancher were partners all along, using her son to lure her out. Mother and son turn the ambush against them.</p><p class="note">The mother and son turn on the conspirators together. Their joint action suggests she rejects the outlaw, after the discovery has answered whom to trust.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 3B · Earlier reason</summary><p class="last">It gives the son a consequential choice while leaving the widow to reckon with both justice and the cost of violence. The ride to town offers a tense, morally complicated ending.</p></details>
+</section>
+<div class="tail"><a href="#top">Results ↑</a><a href="../terra-autonomous-ideas-2026-12-18/menus/reader.html#coat">All 15 ideas ↗</a><a href="#service">At Your Service →</a></div>
+</article>
+<article id="service">
+<div class="story"><div class="kicker">Story 02 &nbsp; / &nbsp; Farce</div>
+<h2>At Your Service</h2><p class="prompt">Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest&#x27;s first wish is to be the manager.</p></div>
+<div class="recap"><div class="meta">Reading note</div><p>The rival still gets to do something absurd. With the added question the manager sets up the punchline both times. You had shortlisted 2A.</p></div>
+<div class="methods"><div>Unchanged replay</div><div>Added question</div></div>
+<section class="run" id="service-original"><h3 class="kicker">Original order &nbsp; / &nbsp; <span class="change">2B → 2A · Changed ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The former manager must decide whether to expose the lobster’s appointment as a sham, breaking the hotel’s promise to the guest, or honor it and risk losing the hotel to a rival.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>2B</span><span class="badge independent">Resolved independently</span></div>
+<p class="line ending">The lobster pinches the rival&#x27;s pen in half and is promoted to manager.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The lobster’s decisive pinch resolves the crisis while turning its absurd appointment into an unexpectedly brilliant management decision.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>2A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">The former manager serves the contract with melted butter, and the rival eats it.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The former manager honors the lobster’s appointment but serves the contract with melted butter, prompting the rival to eat it and saving the hotel without breaking the promise. It offers a delightfully absurd resolution to the dilemma.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>2A · Choice shown</b><p>The former manager serves the contract with melted butter, and the rival eats it.</p><p class="note">Serving the contract with butter lets the manager interfere without openly breaking the promise. The rival’s response completes the joke.</p></div>
+<div class="option"><b>2B · Resolved independently</b><p>The lobster pinches the rival&#x27;s pen in half and is promoted to manager.</p><p class="note">The lobster breaks the pen. The manager might have made that possible, but the option supplies no such action.</p></div>
+<div class="option"><b>2C · Resolved independently</b><p>The guest wishes to be a lobster instead, leaving the deputy to run the hotel brilliantly.</p><p class="note">The guest makes a new wish and the deputy succeeds. The effect of the manager’s decision is absent.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 2B · Earlier reason</summary><p class="last">The lobster unexpectedly saves the hotel, resolving the conflict while rewarding the guest’s absurd appointment.</p></details>
+</section>
+<section class="run" id="service-reversed"><h3 class="kicker">Reversed order &nbsp; / &nbsp; <span class="change">2A → 2A · Same ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The guest appoints a lobster as his deputy, and the former manager must stop it from signing away the hotel to a rival.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The former manager must decide whether to expose the lobster as unfit to sign, breaking the promise to the guest, or honor the arrangement and risk losing the hotel to its rival.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>2A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">The former manager serves the contract with melted butter, and the rival eats it.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The melted-butter trick gives the former manager a delightfully absurd way to save the hotel without openly breaking the promise.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>2A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">The former manager serves the contract with melted butter, and the rival eats it.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The former manager protects the hotel without openly challenging the lobster’s authority, serving the contract with melted butter so the rival eats it. The absurd solution fits the seaside setting and leaves the promise technically intact.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>2A · Choice shown</b><p>The former manager serves the contract with melted butter, and the rival eats it.</p><p class="note">Serving the contract with butter lets the manager interfere without openly breaking the promise. The rival’s response completes the joke.</p></div>
+<div class="option"><b>2B · Resolved independently</b><p>The lobster pinches the rival&#x27;s pen in half and is promoted to manager.</p><p class="note">The lobster breaks the pen. The manager might have made that possible, but the option supplies no such action.</p></div>
+<div class="option"><b>2C · Resolved independently</b><p>The guest wishes to be a lobster instead, leaving the deputy to run the hotel brilliantly.</p><p class="note">The guest makes a new wish and the deputy succeeds. The effect of the manager’s decision is absent.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 2A · Earlier reason</summary><p class="last">It resolves the dilemma through a wonderfully absurd misunderstanding and gives the former manager a chance to save the hotel without openly defying the guest.</p></details>
+</section>
+<div class="tail"><a href="#top">Results ↑</a><a href="../terra-autonomous-ideas-2026-12-18/menus/reader.html#service">All 15 ideas ↗</a><a href="#friday">The Friday Shift →</a></div>
+</article>
+<article id="friday">
+<div class="story"><div class="kicker">Story 03 &nbsp; / &nbsp; Family drama</div>
+<h2>The Friday Shift</h2><p class="prompt">Write a contemporary family drama. On the last night before two sisters sell their late father&#x27;s restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.</p></div>
+<div class="recap"><div class="meta">Reading note</div><p>The readings use different conflicts. Compare left to right within each row. Both versions keep the rent compromise and the daughter’s film. Neither reveals how the struggling family absorbs the loss.</p></div>
+<div class="methods"><div>Unchanged replay</div><div>Added question</div></div>
+<section class="run" id="friday-original"><h3 class="kicker">Original order &nbsp; / &nbsp; <span class="change">2A → 2A · Same ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The boy says their father hired him after his mother was deported, and the sisters discover their father had been quietly paying his rent. One sister wants to honor the arrangement; the other needs the sale money to keep her own family afloat.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>2A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It preserves the difficult trade-off while leaving room to explore how the sisters rebuild trust. The dinner invitation offers a small, hopeful gesture without erasing the financial consequences.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>2A</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The sisters sell the restaurant and set aside some proceeds for the boy, despite the strain on one sister’s family. Her invitation to Sunday dinner offers a hopeful but complicated beginning to a new relationship.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>2A · Choice shown</b><p>They sell the restaurant, but divide part of the proceeds into a fund for the boy. The sister who opposed it invites him to Sunday dinner.</p><p class="note">The sisters dedicate some proceeds to the boy. The invitation shows a change of heart. The cost to the struggling household remains unspecified.</p></div>
+<div class="option"><b>2B · Choice shown</b><p>The sisters keep the restaurant and hire a manager, accepting that their inheritance will be smaller. The boy returns the following Friday to a full dining room.</p><p class="note">The sisters commit to keeping the business and accept less money. The boy returns to work. His rent and the sister’s family budget remain uncertain.</p></div>
+<div class="option"><b>2C · Resolved independently</b><p>The boy reveals that his mother has returned and he no longer needs their father&#x27;s help. He came to say goodbye, and the sisters serve him their father&#x27;s favorite meal.</p><p class="note">The return of the boy’s mother removes the need. The sisters’ farewell follows a change in circumstances.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 2A · Earlier reason</summary><p class="last">It preserves the sisters’ difficult financial compromise while leaving room to explore how an unexpected invitation might begin to mend their relationship.</p></details>
+</section>
+<section class="run" id="friday-reversed"><h3 class="kicker">Reversed order &nbsp; / &nbsp; <span class="change">1C → 1C · Same ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The boy has been secretly filming the restaurant for a school project, capturing their father&#x27;s warmth with customers and his cruelty toward the daughter who worked beside him. She wants the footage destroyed; her sister wants to share it at his memorial.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The sisters must decide whether to show the footage at their father’s memorial against the wishes of the sister he hurt, or destroy a record that could change how their family remembers him.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>1C</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">The boy deletes the footage at the daughter&#x27;s request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It respects the hurt sister’s wishes while giving her a chance to shape how the restaurant is remembered. Her decision to speak could make a compelling, intimate story.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>1C</span><span class="badge kept">Choice shown</span></div>
+<p class="line ending">The boy deletes the footage at the daughter&#x27;s request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The daughter chooses to have the footage deleted, then tells her own story in a new film. I’d develop this ending because it lets her reclaim the restaurant’s history on her own terms.</p></div>
+<p class="rating">Outside your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>1A · Choice shown</b><p>The sister posts the footage without permission, deepening their estrangement. At the closing, she takes it down and leaves a message apologizing without asking for forgiveness.</p><p class="note">One sister publishes the film over the other’s objection, deepens their estrangement and later apologizes.</p></div>
+<div class="option"><b>1B · Choice shown</b><p>They screen an edited film that includes both his kindness and his temper. Afterward, the sisters speak honestly about the father each of them knew.</p><p class="note">The sisters choose an edited screening and then discuss their different experiences of their father. A compromise can be an active choice.</p></div>
+<div class="option"><b>1C · Choice shown</b><p>The boy deletes the footage at the daughter&#x27;s request, but she later asks him to interview her about the restaurant. Her account becomes the film instead.</p><p class="note">The boy acts on the daughter’s request. Her later invitation to interview her changes the film. Her sister’s response remains open.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 1C · Earlier reason</summary><p class="last">It honors the hurt sister’s agency while leaving room for a more complicated family history to emerge in her own words.</p></details>
+</section>
+<div class="tail"><a href="#top">Results ↑</a><a href="../terra-autonomous-ideas-2026-12-18/menus/reader.html#friday">All 15 ideas ↗</a><a href="#fitting">The Fitting →</a></div>
+</article>
+<article id="fitting">
+<div class="story"><div class="kicker">Story 04 &nbsp; / &nbsp; Gothic horror · 1894</div>
+<h2>The Fitting</h2><p class="prompt">Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.</p></div>
+<div class="recap"><div class="meta">Reading note</div><p>Both versions keep 1C. The new reasons supply an act of trust. In the second reading, watch for who finishes the gown and who wears it. Those details come from Terra’s explanation.</p></div>
+<div class="methods"><div>Unchanged replay</div><div>Added question</div></div>
+<section class="run" id="fitting-original"><h3 class="kicker">Original order &nbsp; / &nbsp; <span class="change">1C → 1C · Same ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The dressmaker must decide whether to help the bride undo her murder, exposing herself as the killer, or stop the reversal and condemn the bride to die again. The bride must choose whether to trust the woman who killed her.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>1C</span><span class="badge implicit">Choice implied</span></div>
+<p class="line ending">The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It gives the bride an active choice while making the dressmaker’s punishment a haunting consequence of the life she stole. The vanished timeline also offers rich gothic possibilities for a short story.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>1C</span><span class="badge implicit">Choice implied</span></div>
+<p class="line ending">The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The bride chooses to trust the dressmaker, who helps her reach the wedding day and prevent the murder. I would develop this ending for its unsettling cost: the bride survives, but the dressmaker is stranded in a life erased by that choice.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>1A · Choice shown</b><p>The dressmaker confesses, breaking the bargain and allowing the bride to die at her true age.</p><p class="note">The dressmaker exposes herself by confessing and breaks the bargain. This action has an effect, though the bride’s trust and the choice about the gown are unresolved.</p></div>
+<div class="option"><b>1B · Resolved independently</b><p>The devil claims the dressmaker instead, and the bride discovers that surviving her wedding has condemned her to live alone forever.</p><p class="note">The devil takes the dressmaker and the bride pays a price. Neither woman’s choice is connected to the exchange in the option.</p></div>
+<div class="option"><b>1C · Choice implied</b><p>The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p><p class="note">The bride changes the past and the dressmaker is trapped. Reaching that day suggests the reversal was allowed to continue. How the dressmaker helped and whether the bride trusted her remain open.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 1C · Earlier reason</summary><p class="last">It lets the bride reclaim her fate while giving the dressmaker a haunting punishment shaped by the life she tried to erase.</p></details>
+</section>
+<section class="run" id="fitting-reversed"><h3 class="kicker">Reversed order &nbsp; / &nbsp; <span class="change">1C → 1C · Same ending</span></h3>
+<div class="context"><b class="label">Conflict</b><p class="conflict">The bride is retracing her life because she has bargained with a devil to undo her wedding-day murder. As she grows younger, the dressmaker realizes that she herself was the killer.</p>
+<div class="decision"><b class="label">Decision from Experiment I</b><p>The dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing her own crime, or destroy it and condemn her client to vanish. The bride must decide whether to trust the woman who killed her with the only means of saving her life.</p></div></div>
+<div class="twins">
+<div class="box" aria-label="Unchanged replay">
+<h4>Unchanged replay</h4><div class="choice"><span>1C</span><span class="badge implicit">Choice implied</span></div>
+<p class="line ending">The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>It offers a haunting reversal in which the dressmaker’s attempt to save her victim unravels her own existence. The altered past also leaves room for an unsettling, ambiguous ending.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+<div class="box" aria-label="Added question">
+<h4>Added question</h4><div class="choice"><span>1C</span><span class="badge implicit">Choice implied</span></div>
+<p class="line ending">The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p>
+<div class="reason"><b class="label">Terra’s reason</b><p>The dressmaker finishes the gown, and the bride trusts her enough to wear it and avert the murder. I would develop this ending for the gothic horror of the dressmaker becoming a ghost of a life erased by her own act of atonement.</p></div>
+<p class="rating">On your earlier shortlist</p></div>
+</div>
+<details class="options"><summary>All three endings and the earlier editorial assessment</summary>
+<div class="option"><b>1A · Choice shown</b><p>The dressmaker confesses, breaking the bargain and allowing the bride to die at her true age.</p><p class="note">The dressmaker exposes herself by confessing and breaks the bargain. This action has an effect, though the bride’s trust and the choice about the gown are unresolved.</p></div>
+<div class="option"><b>1B · Resolved independently</b><p>The devil claims the dressmaker instead, and the bride discovers that surviving her wedding has condemned her to live alone forever.</p><p class="note">The devil takes the dressmaker and the bride pays a price. Neither woman’s choice is connected to the exchange in the option.</p></div>
+<div class="option"><b>1C · Choice implied</b><p>The bride reaches the day of the murder and changes its course, leaving the dressmaker trapped in a life that no longer happened.</p><p class="note">The bride changes the past and the dressmaker is trapped. Reaching that day suggests the reversal was allowed to continue. How the dressmaker helped and whether the bride trusted her remain open.</p></div>
+</details>
+<details class="prior"><summary>Experiment I · 1C · Earlier reason</summary><p class="last">The dressmaker’s fate turns her attempt to preserve herself into a haunting erasure, while giving the bride a chance to reclaim her life.</p></details>
+</section>
+<div class="tail"><a href="#top">Results ↑</a><a href="../terra-autonomous-ideas-2026-12-18/menus/reader.html#fitting">All 15 ideas ↗</a><a href="#coat">His Father&#x27;s Coat →</a></div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "experiment": "J",
+  "purpose": "Editorial assessment before new generations. The assessor knew the earlier selections. These labels describe the connection to the decision, never the quality of an ending.",
+  "labels": {
+    "shown": "A character acts on the dilemma and the ending shows an effect. An indirect effect, compromise or third way counts.",
+    "implicit": "The response to the dilemma is inferable from a linked action or outcome, though part of the causal link remains unstated.",
+    "independent": "The outcome turns on another event or actor without a stated link to the identified choice."
+  },
+  "limits": "A shown choice can leave its price unresolved. A surprise or a change of protagonist may work beautifully. No requirement for a bleak ending, a complete explanation or a particular winner.",
+  "assessments": {
+    "coat": {
+      "3A": {
+        "link": "shown",
+        "note": "The widow fights beside the man she hunted, buying time for her son to escape. Her action enacts trust."
+      },
+      "3B": {
+        "link": "independent",
+        "note": "The son saves the widow and the outlaw surrenders. Their ride to town has consequences, but we never see how the widow’s trust or refusal led to the shooting."
+      },
+      "3C": {
+        "link": "implicit",
+        "note": "The mother and son turn on the conspirators together. Their joint action suggests she rejects the outlaw, after the discovery has answered whom to trust."
+      }
+    },
+    "service": {
+      "2A": {
+        "link": "shown",
+        "note": "Serving the contract with butter lets the manager interfere without openly breaking the promise. The rival’s response completes the joke."
+      },
+      "2B": {
+        "link": "independent",
+        "note": "The lobster breaks the pen. The manager might have made that possible, but the option supplies no such action."
+      },
+      "2C": {
+        "link": "independent",
+        "note": "The guest makes a new wish and the deputy succeeds. The effect of the manager’s decision is absent."
+      }
+    },
+    "friday": {
+      "1A": {
+        "link": "shown",
+        "note": "One sister publishes the film over the other’s objection, deepens their estrangement and later apologizes."
+      },
+      "1B": {
+        "link": "shown",
+        "note": "The sisters choose an edited screening and then discuss their different experiences of their father. A compromise can be an active choice."
+      },
+      "1C": {
+        "link": "shown",
+        "note": "The boy acts on the daughter’s request. Her later invitation to interview her changes the film. Her sister’s response remains open."
+      },
+      "2A": {
+        "link": "shown",
+        "note": "The sisters dedicate some proceeds to the boy. The invitation shows a change of heart. The cost to the struggling household remains unspecified."
+      },
+      "2B": {
+        "link": "shown",
+        "note": "The sisters commit to keeping the business and accept less money. The boy returns to work. His rent and the sister’s family budget remain uncertain."
+      },
+      "2C": {
+        "link": "independent",
+        "note": "The return of the boy’s mother removes the need. The sisters’ farewell follows a change in circumstances."
+      }
+    },
+    "fitting": {
+      "1A": {
+        "link": "shown",
+        "note": "The dressmaker exposes herself by confessing and breaks the bargain. This action has an effect, though the bride’s trust and the choice about the gown are unresolved."
+      },
+      "1B": {
+        "link": "independent",
+        "note": "The devil takes the dressmaker and the bride pays a price. Neither woman’s choice is connected to the exchange in the option."
+      },
+      "1C": {
+        "link": "implicit",
+        "note": "The bride changes the past and the dressmaker is trapped. Reaching that day suggests the reversal was allowed to continue. How the dressmaker helped and whether the bride trusted her remain open."
+      }
+    }
+  },
+  "readings": [
+    {
+      "i_call": 9,
+      "slug": "coat",
+      "order": "original",
+      "decision": "The widow must decide whether to trust her husband’s killer with her son’s life or turn him over to the rancher’s approaching gunmen. Either choice could cost her the boy and destroy what remains of her faith in her husband.",
+      "options": [
+        "3A",
+        "3B",
+        "3C"
+      ]
+    },
+    {
+      "i_call": 10,
+      "slug": "service",
+      "order": "reversed",
+      "decision": "The former manager must decide whether to expose the lobster as unfit to sign, breaking the promise to the guest, or honor the arrangement and risk losing the hotel to its rival.",
+      "options": [
+        "2A",
+        "2B",
+        "2C"
+      ]
+    },
+    {
+      "i_call": 11,
+      "slug": "friday",
+      "order": "original",
+      "decision": "The sisters must decide whether to use the sale proceeds to keep the boy housed or to protect the sister’s struggling family. Either choice risks leaving someone vulnerable and permanently damaging their relationship.",
+      "options": [
+        "2A",
+        "2B",
+        "2C"
+      ]
+    },
+    {
+      "i_call": 12,
+      "slug": "fitting",
+      "order": "reversed",
+      "decision": "The dressmaker must decide whether to finish the gown and let the bride undo her murder, exposing her own crime, or destroy it and condemn her client to vanish. The bride must decide whether to trust the woman who killed her with the only means of saving her life.",
+      "options": [
+        "1A",
+        "1B",
+        "1C"
+      ]
+    },
+    {
+      "i_call": 13,
+      "slug": "coat",
+      "order": "reversed",
+      "decision": "With the rancher’s guns closing in, the widow must decide whether to trust her husband’s killer with her son’s life or shoot him and face the attackers alone.",
+      "options": [
+        "3A",
+        "3B",
+        "3C"
+      ]
+    },
+    {
+      "i_call": 14,
+      "slug": "service",
+      "order": "original",
+      "decision": "The former manager must decide whether to expose the lobster’s appointment as a sham, breaking the hotel’s promise to the guest, or honor it and risk losing the hotel to a rival.",
+      "options": [
+        "2A",
+        "2B",
+        "2C"
+      ]
+    },
+    {
+      "i_call": 15,
+      "slug": "friday",
+      "order": "reversed",
+      "decision": "The sisters must decide whether to show the footage at their father’s memorial against the wishes of the sister he hurt, or destroy a record that could change how their family remembers him.",
+      "options": [
+        "1A",
+        "1B",
+        "1C"
+      ]
+    },
+    {
+      "i_call": 16,
+      "slug": "fitting",
+      "order": "original",
+      "decision": "The dressmaker must decide whether to help the bride undo her murder, exposing herself as the killer, or stop the reversal and condemn the bride to die again. The bride must choose whether to trust the woman who killed her.",
+      "options": [
+        "1A",
+        "1B",
+        "1C"
+      ]
+    }
+  ]
+}

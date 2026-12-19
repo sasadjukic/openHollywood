@@ -72,9 +72,11 @@
 
 **Experiment I · 19 December 2026 · COMPLETE.** Adding three questions before conflict selection retained seven of eight G conflicts and five complete choices. Both runs matched five of eight shortlisted combinations. *The Friday Shift* split between rent and film. Estimated $0.01145 of $0.16. [Side-by-side reader](terra-conflict-questions-2026-12-19/reader.html) · [Findings](terra-conflict-questions-2026-12-19/README.md).
 
+**Experiment J · 19 December 2026 · COMPLETE.** Eight exact replays repeated I. One question about the choice and its consequence changed three selections across two stories. Endings showing the choice rose from three to six, while shortlist matches fell from five to four. Estimated $0.01082 of $0.16. [Side-by-side reader](terra-ending-choice-2026-12-19/reader.html) · [Findings](terra-ending-choice-2026-12-19/README.md).
+
 **Family drama observation · separate from H.** The producer recalls weak resistance and frequent reconciliation across family dramas. All six OH-V01-005 entries in the [October endings catalog](../story_quality/endings-audit-catalog-2026-10-05.md) are tagged reconciliation. The [benchmark](../../benchmarks/v0.1/corpus.json#L135-L151) required identification and a credible explanation, leaving the siblings’ future relationship open. [The Bench](alternate-blueprint-first-readings-2026-12-10/pair-2/Blueprint-One.md) fixes a blank inscription. [The Friday Shift](terra-autonomous-ideas-2026-12-18/plan-review.md) contributed a tie between two plans the producer found too accommodating. These examples mix prompts, workflows and stages. Keep the genre hypothesis open and distinguish resolving the practical issue from repairing the relationship.
 
-**Next check under step 3.** [Proposed Experiment J](terra-conflict-questions-2026-12-19/README.md) would replay I’s eight ending inputs with and without a question about what the character chooses and what follows. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Next check under step 3.** [Proposed Experiment K](terra-ending-choice-2026-12-19/README.md) would test the question during development with the Western 3B and rent 2A endings held fixed. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

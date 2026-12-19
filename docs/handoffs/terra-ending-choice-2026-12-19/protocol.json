@@ -1,0 +1,328 @@
+{
+  "study": "Experiment J - ending choice after a fixed decision v1",
+  "references": {
+    "docs/handoffs/terra-conflict-questions-2026-12-19/protocol.json": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+    "docs/handoffs/terra-conflict-questions-2026-12-19/records.json": "34cac0721421358da972c154ce9c5391b80439008a4026ec5eda5e40ab7a2c37",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-ending-choice-2026-12-19/coverage.json": "e5b23e7fb91551cad76b6ced2707703746b302334b97610169020564cf08a5a7"
+  },
+  "rules": [
+    "Every ending request in I gets a fresh unchanged control and an independent reading with only one question prefixed to the system instruction. No other changes to provider input, schema, order or limits.",
+    "Keep I order within each request, with its own prompt, conflict, decision and three options. Alternate which arm leads within cases and across the two blocks. No prior answers, editorial labels, user reviews, examples, scorecards, other calls or new story ideas in either input.",
+    "Preserve an editorial description of all three options per decision before generating. Inspect links to the decision separately from creative quality, genre fit and consequences left unresolved. An indirect or surprising result can be earned.",
+    "Compare each control to its I result, then compare the two matched arms and their reasons. Compare both against the pre-run descriptions. Repeated readings of the same four stories are not independent story wins. The two family drama requests cover different conflicts.",
+    "Use original F option codes for reporting. No new story plans, automatic selections or product changes. No retries. Count any unreceipted call at its full individual reservation."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "0012f9c4f71cef7266df59a9cf56716aba340c2095fee15d593754d137f3cf33",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 16,
+    "technical_retries": 0,
+    "provider_usd": "0.16",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "title": "His Father's Coat",
+      "slug": "coat",
+      "prompt": "Write a Western suspense story set in 1886. A woman has spent six years hunting the man who shot her husband. When she finally catches up with him, her son is riding beside him, wearing his father's coat.",
+      "sha256": "f62fd27563cea1486acf14885eb1c4085ad5e5cdd5cad82b46e560b4f68a4a37"
+    },
+    {
+      "title": "At Your Service",
+      "slug": "service",
+      "prompt": "Write a very silly farce set in a grand seaside hotel. The manager has promised a wealthy guest that for one day his every wish will be granted. The guest's first wish is to be the manager.",
+      "sha256": "f5799938573681f2e73d1c6d5fe53a946189caf9c30c2d42f6a1dfcbb69da8fc"
+    },
+    {
+      "title": "The Friday Shift",
+      "slug": "friday",
+      "prompt": "Write a contemporary family drama. On the last night before two sisters sell their late father's restaurant, a teenage boy comes in through the back door and puts on an apron. He says he works Fridays.",
+      "sha256": "a4833bbc00ecf2805271de388e5c032deb38075273e17744b6126fe055bfac1d"
+    },
+    {
+      "title": "The Fitting",
+      "slug": "fitting",
+      "prompt": "Write a gothic horror story set in 1894. A dressmaker is hired to make a wedding gown for a young woman who lives alone in a country house. At each fitting, the bride is a little younger.",
+      "sha256": "add9d6f19f2b0ba6cd441ab7b6770f5d7558c13e06e62646d90ebde054de4c2e"
+    }
+  ],
+  "question": "What does the character facing this decision actually choose, and what happens because of that choice?",
+  "instructions": {
+    "control": "Given the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices.",
+    "question": "What does the character facing this decision actually choose, and what happens because of that choice?\n\nGiven the selected conflict and the decision you identified, which one ending would you most want to develop into a short story for this prompt? Select one listed ending by its letter and give your reason in one or two sentences. Do not rewrite the choices."
+  },
+  "schemas": {
+    "ending": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "order": "original",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 9,
+      "i_decision": 1,
+      "i_provider_sha256": "b6456031301340685cafe07bf37247084ab3aad6e5c91720c5491f6aaa80a088",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "order": "original",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 9,
+      "i_decision": 1,
+      "i_provider_sha256": "b6456031301340685cafe07bf37247084ab3aad6e5c91720c5491f6aaa80a088",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 10,
+      "i_decision": 2,
+      "i_provider_sha256": "2c6e233932baa5851ee7a717ab9e436749910a9abcae2e846c2dd5170d346ffa",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 10,
+      "i_decision": 2,
+      "i_provider_sha256": "2c6e233932baa5851ee7a717ab9e436749910a9abcae2e846c2dd5170d346ffa",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "order": "original",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 11,
+      "i_decision": 3,
+      "i_provider_sha256": "9bc0bf134fd95ab8be1d59a00dd79802c7240ad012af6e94308ee379a20c46ac",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "order": "original",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 11,
+      "i_decision": 3,
+      "i_provider_sha256": "9bc0bf134fd95ab8be1d59a00dd79802c7240ad012af6e94308ee379a20c46ac",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 12,
+      "i_decision": 4,
+      "i_provider_sha256": "97059fd50dae5b4cd8e2ef6cddcf8165136cb78039b5941ae7ee086f821ae6d8",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 12,
+      "i_decision": 4,
+      "i_provider_sha256": "97059fd50dae5b4cd8e2ef6cddcf8165136cb78039b5941ae7ee086f821ae6d8",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 1,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 13,
+      "i_decision": 5,
+      "i_provider_sha256": "8c58ed8d52cef26f11800d3ff62807396e39445bb0335f663ccf94b5ef7abcdd",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 10,
+      "case": 1,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 13,
+      "i_decision": 5,
+      "i_provider_sha256": "8c58ed8d52cef26f11800d3ff62807396e39445bb0335f663ccf94b5ef7abcdd",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 11,
+      "case": 2,
+      "order": "original",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 14,
+      "i_decision": 6,
+      "i_provider_sha256": "9e2ee03d669696ad598a824037ca2d92d3bfc1d93f3f0c8a2bc23da3dab76de2",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 12,
+      "case": 2,
+      "order": "original",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 14,
+      "i_decision": 6,
+      "i_provider_sha256": "9e2ee03d669696ad598a824037ca2d92d3bfc1d93f3f0c8a2bc23da3dab76de2",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 13,
+      "case": 3,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 15,
+      "i_decision": 7,
+      "i_provider_sha256": "a36145cedd3cbb21b9d630c620f8d7ee294031c5866116d25905d4f12199963a",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 14,
+      "case": 3,
+      "order": "reversed",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 15,
+      "i_decision": 7,
+      "i_provider_sha256": "a36145cedd3cbb21b9d630c620f8d7ee294031c5866116d25905d4f12199963a",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 15,
+      "case": 4,
+      "order": "original",
+      "kind": "ending",
+      "arm": "control",
+      "i_call": 16,
+      "i_decision": 8,
+      "i_provider_sha256": "090755fa1270f797a39a6e7a5ce3a3aa83ddce64e3c13f241d1cdb3d1bc09acc",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "order": "original",
+      "kind": "ending",
+      "arm": "question",
+      "i_call": 16,
+      "i_decision": 8,
+      "i_provider_sha256": "090755fa1270f797a39a6e7a5ce3a3aa83ddce64e3c13f241d1cdb3d1bc09acc",
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.01"
+    }
+  ]
+}

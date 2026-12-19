@@ -1,0 +1,65 @@
+{
+  "artifact_sha256": {
+    "protocol.json": "06af7108eb20556783537a83c3bcba210f6e65e2da62f057d8d3c60287352eaa",
+    "records.json": "ca507209df071f12092fa7915cb61ebca2c512780e51434b46039c9a828afe53",
+    "coverage.json": "e5b23e7fb91551cad76b6ced2707703746b302334b97610169020564cf08a5a7",
+    "comparison.json": "11da276f4c68a9e812e54e4ef6c65cb1df3b45eac878e8bccdbffc321ca437f4",
+    "reader.html": "c222ca02740930ff8d7fbd301b0e7e8cff596171ac2dd538f6f88b1f0b542131",
+    "README.md": "9154be42e171845d8633ec6474ad5f36afcbed39728da73428bbda4c116a6c08"
+  },
+  "source_sha256": {
+    "docs/handoffs/terra-conflict-questions-2026-12-19/protocol.json": "bfa0b8304c82d179590eaeb9a6637542c0c0bf6a9053468ceca6c0704ddb73bb",
+    "docs/handoffs/terra-conflict-questions-2026-12-19/records.json": "34cac0721421358da972c154ce9c5391b80439008a4026ec5eda5e40ab7a2c37",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-ending-choice-2026-12-19/coverage.json": "e5b23e7fb91551cad76b6ced2707703746b302334b97610169020564cf08a5a7"
+  },
+  "shortlists_sha256": "0409b92d2e3de2888fa5ce6218dad3ae0cde43b5350c1fad3f8c90c0112f07b4",
+  "baseline_comparison_sha256": "a89d47cb0cd7893ae5ed2bb6948c5eee6265eb4accb390dd4836fd5e164577f0",
+  "verified_generations": 16,
+  "matched_I_provider_request_hashes": 8,
+  "single_question_differences": 8,
+  "option_mappings_checked": 48,
+  "coverage_in_protocol": true,
+  "receipts": 16,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "control": {
+      "calls": 8,
+      "input": 2496,
+      "output": 395,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00509500"
+    },
+    "question": {
+      "calls": 8,
+      "input": 2640,
+      "output": 485,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00572500"
+    },
+    "total": {
+      "calls": 16,
+      "input": 5136,
+      "output": 880,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01082000"
+    }
+  },
+  "reader": {
+    "screen_widths": [
+      1440,
+      1000,
+      390
+    ],
+    "saved_readings": 16,
+    "prior_decisions_and_reasons": 8,
+    "ending_assessments_verified": 24,
+    "distinct_options": 15,
+    "print_labels": true,
+    "navigation": true
+  }
+}

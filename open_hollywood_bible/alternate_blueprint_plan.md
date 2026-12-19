@@ -60,6 +60,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment I · Three questions before choosing a conflict · COMPLETE · 2026-12-19.** Terra repeated seven of eight conflicts from G and five complete combinations. Shortlist matches stayed at five of eight, while the same combination appeared in both orders for two stories, down from three. Keep the existing research baseline. [Reader](../docs/handoffs/terra-conflict-questions-2026-12-19/reader.html) · [Interpretation and proposed next test](../docs/handoffs/terra-conflict-questions-2026-12-19/README.md) · [Verification](../docs/handoffs/terra-conflict-questions-2026-12-19/verification.json).
 
+**Experiment J · Character choice and consequence · COMPLETE · 2026-12-19.** All eight control selections repeated I. The extra question changed both Western readings and one farce reading. More endings showed the character’s decision, with one fewer match to the earlier shortlist overall. Test the question during development before changing the selector. [Reader](../docs/handoffs/terra-ending-choice-2026-12-19/reader.html) · [Findings and proposed follow-up](../docs/handoffs/terra-ending-choice-2026-12-19/README.md) · [Verification](../docs/handoffs/terra-ending-choice-2026-12-19/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
