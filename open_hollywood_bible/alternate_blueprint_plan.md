@@ -54,6 +54,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment F · Autonomous idea selection · COMPLETE · 2026-12-18.** The menu path won both clear preferences and tied twice. Two of Terra’s four selections matched the 24 shortlisted combinations. The winning Western came from a combination outside the producer’s shortlist. The strongest family-drama conflict for the producer did not reach development. [Revealed reader](../docs/handoffs/terra-autonomous-ideas-2026-12-18/comparison.html) · [Review and proposed next check](../docs/handoffs/terra-autonomous-ideas-2026-12-18/producer-review.md) · [Verification](../docs/handoffs/terra-autonomous-ideas-2026-12-18/verification.json). No normal workflow change.
 
+**Experiment G · Conflict-first selection · COMPLETE · 2026-12-19.** Across the saved F menus, choosing a conflict before seeing endings repeated the same combination on three stories across orders. Whole menus repeated two. Three of four identical full-menu replays changed the earlier pick, so order effects remain uncertain. The film persisted on *The Friday Shift*. [Results reader](../docs/handoffs/terra-conflict-first-2026-12-19/reader.html) · [Findings](../docs/handoffs/terra-conflict-first-2026-12-19/README.md) · [Verification](../docs/handoffs/terra-conflict-first-2026-12-19/verification.json). The experiment did not assess the quality of new developed plans.
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

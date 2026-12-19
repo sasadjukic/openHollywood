@@ -1,0 +1,63 @@
+{
+  "study": "Experiment G - conflict first versus full menu v1",
+  "release_sha256": {
+    "protocol.json": "5a07fa438ec5cdb01ea8b0f3e54330057d9e2c0a89c355919d3922f03e5e11fb",
+    "records.json": "efacabcbbf8b735877aecc034a5ead6305fd378938afe7e8dee15b4c0fd2c629",
+    "comparison.json": "1b1e823d7530fc714c0e55ee0ff440b626218af941c5d2dceb706d8ba11f5664",
+    "reader.html": "85cd81d1dbd1ca013d9657026d2664c5797457952314277c08d6ad4a7004249a",
+    "README.md": "1de141f8c749d0f946e78b0cc7b038e5f6b181b31f8839e5cf061ef2e888afc2"
+  },
+  "source_sha256": {
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/records.json": "fb46b207f561fe84b2b3d24bbe4c0ea02ebbb7040a9fc252631bad96b0ca717d",
+    "docs/handoffs/terra-autonomous-ideas-2026-12-18/protocol.json": "df060a97641a19701b8180d46c58309606c59109d392bcaaddeb07d3cc7b3b24"
+  },
+  "shortlists_sha256": "0409b92d2e3de2888fa5ce6218dad3ae0cde43b5350c1fad3f8c90c0112f07b4",
+  "verified_generations": 24,
+  "whole_menu_requests_matching_F": 4,
+  "order_mappings": 120,
+  "conflict_only_calls": 8,
+  "ending_handoffs": 8,
+  "possible_handoffs_checked_offline": 40,
+  "receipts": 24,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "conflict": {
+      "calls": 8,
+      "input": 2876,
+      "output": 409,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00564000"
+    },
+    "ending": {
+      "calls": 8,
+      "input": 2425,
+      "output": 393,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00499625"
+    },
+    "whole": {
+      "calls": 8,
+      "input": 6696,
+      "output": 420,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01047000"
+    },
+    "total": {
+      "calls": 24,
+      "input": 11997,
+      "output": 1222,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02110625"
+    }
+  },
+  "reader_widths": [
+    1440,
+    1000,
+    390
+  ]
+}

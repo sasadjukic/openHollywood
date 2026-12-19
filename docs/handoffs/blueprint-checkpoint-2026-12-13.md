@@ -66,7 +66,9 @@
 
 **Experiment F · 18 December 2026 · COMPLETE.** The menu path won on both questions in *His Father’s Coat* and *At Your Service* and tied on both in *The Friday Shift* and *The Fitting*. Terra chose two of the 24 shortlisted combinations across four menus. For *The Friday Shift* the producer preferred conflict 5 and Terra selected 1C. [Revealed reader](terra-autonomous-ideas-2026-12-18/comparison.html) · [Review and findings](terra-autonomous-ideas-2026-12-18/producer-review.md).
 
-**Next check under step 3.** Proposed only. Test choosing a conflict before seeing endings on the saved menus, with matched whole-menu readings and reversed orders. Keep the producer’s preferences out of generation. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment G · 19 December 2026 · COMPLETE.** Conflict-first selection repeated four conflicts and three exact combinations across orders. Full menus repeated three conflicts and two combinations. The farce accounted for the two extra shortlist matches. All four new family drama readings chose the film. [Results reader](terra-conflict-first-2026-12-19/reader.html) · [Assessment and controls](terra-conflict-first-2026-12-19/README.md).
+
+**Next check under step 3.** Proposed only. Compare fresh direct development of *The Fitting* 2B and 1C, the two stable selections where methods diverged and the producer kept both. Keep selector explanations and producer preferences out of the calls. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 
