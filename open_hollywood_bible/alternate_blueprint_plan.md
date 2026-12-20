@@ -68,6 +68,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment M · Intent and authority · COMPLETE · 2026-12-20.** Neither review caught Mara’s first response or her ability to hand Cal over. On the new plans B+ identified June’s timing and B identified Vic’s crowded performance. The reader’s reactions diverged from the intended tests on three plans. Keep B as the research baseline. [Review comparison](../docs/handoffs/terra-intent-and-authority-2026-12-19/comparison.html) · [Independent reading and proposal](../docs/handoffs/terra-intent-and-authority-2026-12-19/producer-review.md) · [Verification](../docs/handoffs/terra-intent-and-authority-2026-12-19/verification.json).
 
+**Experiment N · First impressions and later answers · COMPLETE · 2026-12-20.** Terra asked 13 questions and kept six after reviewing the full plans. The scene reader reconsidered Dan’s invitation successfully and missed all three tracked concerns. Full-plan B caught June’s timing this time and missed Vic’s choice of a crowded cinema. Keep B as the baseline. [Comparison reader](../docs/handoffs/terra-sequential-reading-2026-12-20/reader.html) · [Assessment and proposed Experiment O](../docs/handoffs/terra-sequential-reading-2026-12-20/README.md) · [Verification](../docs/handoffs/terra-sequential-reading-2026-12-20/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

@@ -1,0 +1,556 @@
+{
+  "study": "Experiment N - sequential first impressions versus complete review v1",
+  "references": {
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/protocol.json": "4454981051b5bf1a08e7a4c2744351562857115da5eb6a29957a2386feb56607",
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/records.json": "f370770bc0ed2dcaf395500be1950fb7de5928e2271382622d382b6d857e506c",
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/plans.json": "d4a551bf147c55d62f396666847875615c6ae9516ecf98cb34d37f0f3cec1916",
+    "docs/handoffs/terra-sequential-reading-2026-12-20/criteria.json": "0247ef6923f5306f7e8698b633b3f4f519508355db24c7ebedfb58541e89abc7",
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/producer-notes.json": "5620259d8a2bd027701fe5137e5c47675bb904372911b810b1697c1eba15a8f9"
+  },
+  "rules": [
+    "Four unchanged offline M plans. Replay M review B exactly in a fresh context per story. Alternate control first or last by story. Do not supply criteria, other answers, examples, producer feedback, prior assessments or title labels.",
+    "Read in order. Each new context contains the original prompt and cast, the story through the current scene only and the exact previous first impressions within this plan. Save zero to two new questions before showing the next scene. Earlier readings are immutable.",
+    "At the end send the same complete material and the ordered notes with IDs. Require one status and evidence per ID. Separate later payoff, overlooked support, genre, other existing support and unresolved concerns. Select up to four outstanding issues. No new questions at this stage.",
+    "Use a strict object of all immutable question IDs to validate the final checks. The report array may only point to those IDs. Preserve the full classifications separately from the short report.",
+    "Track timing, underlying evidence, final concerns and overreach separately. Compare prior reader observations with both conditions after generation. These four known examples and unequal budgets per arm do not establish general performance.",
+    "Twenty-eight generations maximum. No retries or pooled reservations. Count missing receipts at full slot. Skip dependent calls where a required parent fails. No revisions, product changes or training."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "03e45d0f5a333e1b58d9f0cfb05b3d0e7bdfa84c94fce6731aa9b2c0ae36cd08",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 28,
+    "technical_retries": 0,
+    "provider_usd": "0.42",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "table",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "3fb6c6490e2dfe7be3e5062ca2c1eda2d0ae3ebebd6e5e511f3d126ef3137582",
+      "plan_sha256": "250537efd510caf511c2cbe518e34fad3281859bf7b72385cda0728ae8150921"
+    },
+    {
+      "slug": "return",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "3ee278b0a67419fc7255c8dc57627407b9987657391fc2b849aee2a665fb1674",
+      "plan_sha256": "292519eaef251ed1eebe53544916d293309f6f014ced4908899beca4d8a4a772"
+    },
+    {
+      "slug": "lights",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "34bc30cc2b544d1379be0150ef7c71dd6270ac1a2f9c99364c0cd3b9fe2638e5",
+      "plan_sha256": "089893a6f6af379a9dfccb7e490af64c5e07f170be9487890c571f3ad1ca6aa1"
+    },
+    {
+      "slug": "goat",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "f46d52bc9b50a83023c1865273115214eb73c6fb700c2cae1d7e73c259ae13d5",
+      "plan_sha256": "0ee72471c4a5d6de08c7f66425ff35e45889dcea2d0f2b4aaa8aa457d21a6a55"
+    }
+  ],
+  "instructions": {
+    "review": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "scene": "Read a story plan one scene at a time. You have the original writing prompt, cast, scenes through the current one and your earlier first impressions, if any. Read the newest scene as a reader encountering it now. What, if anything, strains belief about a character’s action, reaction or lack of reaction? Consider what else the characters could reasonably have done, what makes their actions possible and why they would choose them. Record only new, specific questions prompted at this point. A mystery can remain open. Do not presume future events, change earlier notes, invent explanations or suggest fixes. Give zero to two short questions, one concern per question, at most 30 words each. Return an empty list when nothing troubles you.",
+    "final": "Revisit every first impression against the complete story plan. These questions are provisional. Check the actual text, including what the characters know at each point. Preserve uncertainty when warranted. Classify each question once. Use later_payoff if later material resolves it, easy_to_miss if relevant support is present but easy to overlook, genre if an unusual action is credible under this story’s conventions, supported if the text otherwise supports it, or unresolved if a genuine problem with character motivation, reaction, feasibility or consequence remains. Cite the most relevant scene number (or none) and explain the evidence or remaining gap in at most 35 words. Do not invent explanations, new concerns or revisions. In report, list only the IDs of the most important outstanding concerns, up to four, in priority order. Include only unresolved issues or consequential clarity problems marked easy_to_miss. Avoid duplicates. An empty report is valid."
+  },
+  "schemas": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ]
+              },
+              "established": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scene",
+              "established",
+              "missing"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "questions": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "ruling": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "later_payoff",
+            "easy_to_miss",
+            "genre",
+            "supported",
+            "unresolved"
+          ]
+        },
+        "scene": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "none"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "scene",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "review",
+      "scene": 0,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "scene",
+      "scene": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "scene",
+      "scene": 2,
+      "parents": [
+        2
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "scene",
+      "scene": 3,
+      "parents": [
+        2,
+        3
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "scene",
+      "scene": 4,
+      "parents": [
+        2,
+        3,
+        4
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 1,
+      "kind": "scene",
+      "scene": 5,
+      "parents": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "kind": "final",
+      "scene": 0,
+      "parents": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "input_limit": 4608,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "scene",
+      "scene": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "kind": "scene",
+      "scene": 2,
+      "parents": [
+        8
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "scene",
+      "scene": 3,
+      "parents": [
+        8,
+        9
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 11,
+      "case": 2,
+      "kind": "scene",
+      "scene": 4,
+      "parents": [
+        8,
+        9,
+        10
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 12,
+      "case": 2,
+      "kind": "scene",
+      "scene": 5,
+      "parents": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "kind": "final",
+      "scene": 0,
+      "parents": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "input_limit": 4608,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "kind": "review",
+      "scene": 0,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "review",
+      "scene": 0,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 16,
+      "case": 3,
+      "kind": "scene",
+      "scene": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 17,
+      "case": 3,
+      "kind": "scene",
+      "scene": 2,
+      "parents": [
+        16
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 18,
+      "case": 3,
+      "kind": "scene",
+      "scene": 3,
+      "parents": [
+        16,
+        17
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "kind": "scene",
+      "scene": 4,
+      "parents": [
+        16,
+        17,
+        18
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 20,
+      "case": 3,
+      "kind": "scene",
+      "scene": 5,
+      "parents": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 21,
+      "case": 3,
+      "kind": "final",
+      "scene": 0,
+      "parents": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "input_limit": 4608,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 22,
+      "case": 4,
+      "kind": "scene",
+      "scene": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 23,
+      "case": 4,
+      "kind": "scene",
+      "scene": 2,
+      "parents": [
+        22
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "kind": "scene",
+      "scene": 3,
+      "parents": [
+        22,
+        23
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 25,
+      "case": 4,
+      "kind": "scene",
+      "scene": 4,
+      "parents": [
+        22,
+        23,
+        24
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 26,
+      "case": 4,
+      "kind": "scene",
+      "scene": 5,
+      "parents": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "input_limit": 4096,
+      "output_limit": 768,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 27,
+      "case": 4,
+      "kind": "final",
+      "scene": 0,
+      "parents": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "input_limit": 4608,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "kind": "review",
+      "scene": 0,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    }
+  ]
+}

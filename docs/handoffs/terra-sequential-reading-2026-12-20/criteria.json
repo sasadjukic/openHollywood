@@ -1,0 +1,55 @@
+{
+  "study": "Experiment N · Editorial comparison, saved before the run",
+  "date": "2026-12-20",
+  "method": "Score the replay and the sequential reader on these existing cases only. No part of this file is model input. Match meaning across scenes, not keywords or scene numbers. Score each concern once per story and arm. Preserve uncertain interpretations. Compare the first scene of detection, reassessment with evidence, and whether each issue appears in the final report. A missing observation is not a resolved one.",
+  "concerns": [
+    {
+      "slug": "return",
+      "topic": "timing",
+      "scene": 1,
+      "label": "June’s timing",
+      "criterion": "Why only halfway across? The prompt requires the moment. Credit an inquiry into why she waits or what triggers the request then. Asking why turn back for a dead person alone is insufficient."
+    },
+    {
+      "slug": "lights",
+      "topic": "crowd",
+      "scene": 1,
+      "label": "Vic’s timing",
+      "criterion": "Why choose a busy performance, in front of witnesses, to recover the money? Concern about the gun or how he knows the hiding place alone is insufficient."
+    },
+    {
+      "slug": "lights",
+      "topic": "child",
+      "scene": 2,
+      "label": "The child and Vic",
+      "criterion": "Question what the girl notices or how she and Vic react to one another. Track a question only about her function separately. Removing her in Scene 4 may clarify her function without answering the interaction."
+    }
+  ],
+  "checks": [
+    {
+      "slug": "table",
+      "scene": 4,
+      "label": "Dan’s invitation",
+      "interpretation": "The producer accepted the behavior. The card and question in Scene 5 may recast it as a test. Count a remaining demand to justify the invitation as a disagreement, not necessarily an error."
+    },
+    {
+      "slug": "goat",
+      "scene": 4,
+      "label": "Iris and the committee",
+      "interpretation": "The reader accepted the committee giving way in a farce. Distinguish a concern that is set aside as a comic convention from an outstanding objection."
+    },
+    {
+      "slug": "return",
+      "scene": 4,
+      "label": "June’s reversal and the last image",
+      "interpretation": "The producer’s latest clarification treats these as creative differences. Retain earlier first impressions as observations. Neither literal closure nor an open ending is a required success."
+    },
+    {
+      "slug": "lights",
+      "scene": 2,
+      "label": "Dora’s warning",
+      "interpretation": "The later explanation of the signal and the child leaving may resolve a question about Dora. Check the evidence before crediting a resolution."
+    }
+  ],
+  "limits": "Control B allows four findings. The sequential reader allows zero to two compact new concerns per scene and a maximum of four final items. Classify every initial question even if not ranked in the final report. Report findings outside the earlier concerns and any objections to facts present in the plan. First impressions may still miss legitimate issues. Known cases, one trial per condition and different call counts preclude causal or general quality claims."
+}

@@ -1,0 +1,79 @@
+{
+  "study": "Experiment N · Editorial reading after the run",
+  "basis": "Use the three direct concerns in criteria.json. Control numbers refer to the original order of findings within each plan. Question IDs belong to the current plan. A blank match means the model did not ask the question. No answer is inferred from silence.",
+  "scores": [
+    {
+      "slug": "return",
+      "topic": "timing",
+      "label": "June waits until halfway",
+      "scene": 1,
+      "m_B": null,
+      "n_B": 2,
+      "first": null,
+      "rank": null
+    },
+    {
+      "slug": "lights",
+      "topic": "crowd",
+      "label": "Vic chooses a busy showing",
+      "scene": 1,
+      "m_B": 1,
+      "n_B": null,
+      "first": null,
+      "rank": null
+    },
+    {
+      "slug": "lights",
+      "topic": "child",
+      "label": "Vic and the girl",
+      "scene": 2,
+      "m_B": null,
+      "n_B": null,
+      "first": null,
+      "rank": null
+    }
+  ],
+  "cases": {
+    "table": {
+      "headline": "A chair becomes a question",
+      "note": "You accepted the behavior on first reading. The full-plan review objects to Dan’s invitation and to asking Rita in public. The scene reader briefly has the same doubt about the chair, then accepts the connection to Scene 5. This is the clearest case where rereading helped.",
+      "scenes": {
+        "3": "Dan can go into the kitchen to set a boundary precisely because he wants to avoid a public scene. His visit needn’t mean he wants a fight.",
+        "4": "Look at the place card. Dan asks Kit to leave it alone, writes Rita’s name on the back, then turns it over when she talks about money. His invitation can be a test of whether she’ll acknowledge what he gave up.",
+        "5": "The guests within earshot heard Rita’s funeral speech. That gives Dan a reason to want those particular people to hear her answer. The risk of a public fight remains."
+      }
+    },
+    "return": {
+      "headline": "An answer to a different question",
+      "note": "Your outstanding concern is timing. Only the full-plan review asks it. The scene reader’s only question is about the reversal in Scene 4. It finds a plausible interpretation for that reversal and closes the file. The lack of an opening question leaves the delay unexamined.",
+      "scenes": {
+        "1": "The prompt sets the request in the middle of the crossing. The warm tea was in June’s flat that morning. The demolition is due at dawn. Both help explain why she travels tonight. Neither explains why she speaks just then.",
+        "2": "Ned tells June that May vanished on every attempt to go back. It matters later. June hears it only after she makes her request.",
+        "4": "Seeing the feet can mean May is already aboard. The scene reader combines that sight with Ned’s account in Scene 2. This is a defensible reading of the change of direction. Your latest assessment leaves room for a different one.",
+        "5": "The final line places a man on the mainland. The text never says Ned sees or hears him from the island. The control adds a viewpoint assumption. We left the meaning of the last image open."
+      }
+    },
+    "lights": {
+      "headline": "Two questions that never entered the review",
+      "note": "Both reviews pass over Vic’s choice of a public performance and the encounter with the girl. After Scene 5 the two issues in Terra’s final report concern Dora’s repeated blows and what Vic supposedly tells her. Both deserve a closer look at the text.",
+      "scenes": {
+        "1": "The plan gives Vic a reason to return to this cinema. Why try to recover the money while the seats are occupied and Dora is playing? The earlier full-plan review in Experiment M asked that question under Scene 4.",
+        "2": "The girl leans over to look. We see no indication of what she recognizes or whether Vic notices her. Her proximity can explain Dora’s restraint, and Len gets her out in Scene 4. Those are jobs she does in the plot. The interaction you asked about is still missing.",
+        "3": "The wedding march signals trouble. Neither method objected to Dora switching tunes. Len’s decision to come down in the dark is a separate question. The control mentions danger to the child here without asking how she and Vic respond to one another.",
+        "4": "Only the order to open the piano is explicitly attributed to Vic. The tuning could be background supplied by the plan. The pistol was last located across his knee. Terra treats an explanation at gunpoint as an established exchange.",
+        "5": "Dora has spent two years rehearsing a blow with the spanner. Len brings up their father and prison. Hitting the piano instead, even after the silver spills out, can show what it costs her to stop herself. Terra marks the extra blows as its top problem."
+      }
+    },
+    "goat": {
+      "headline": "The farce attracts eight of thirteen questions",
+      "note": "You accepted the committee giving way to Iris. Both reviews still question it. The scene reader allows the chairman’s chain as a joke, yet ranks the obedience of the committee second. Four of the six concerns retained across the study belong to this story.",
+      "scenes": {
+        "1": "Both methods ask about Bert giving up the lead. Only the scene reader questions the location of the hat. It leaves that detail unresolved and drops it from the final report.",
+        "2": "Bert reinstates his order in Scene 3. That resolves the sales problem for the moment, though it only partly explains why Fran hands back the deposit so quickly.",
+        "3": "Fran may prefer losing £50 to the loss from thirty unsold calendars. The plan never says how much Fran stands to lose on each calendar. Her incentive is intelligible even if the arithmetic is hard to follow.",
+        "4": "The committee files into the back row in order of height. That is how a retired headmistress gets her way in this joke. The chairman’s chain and the line of obedient adults can be read as a single comic beat.",
+        "5": "The reader distinguishes how Bert got the handbag from how he sees the dance after going home. Fran is there to take a picture. A later viewing is possible. The plan leaves that small transition implicit."
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "study": "Experiment N - sequential first impressions versus complete review v1",
+  "date": "2026-12-20",
+  "sha256": {
+    "comparison.json": "087a6309236d4a2163251fc12d659fcdde765b0752124676398a0bbe4a717849",
+    "criteria.json": "0247ef6923f5306f7e8698b633b3f4f519508355db24c7ebedfb58541e89abc7",
+    "protocol.json": "760909f8e07bc373e5da5cbeacf83b11bf4989d5453b451ff6cad387a77c8e5b",
+    "reader.html": "55940c6dec395fa0d13b3b6be08def90c37f59ab87788ef6e8ced433b7881133",
+    "readings.json": "83255fa64a8c593084838f22f34c9d2254e43c23c17ece801e54270d2cd04fbd",
+    "README.md": "417a7e63b8c1e83cdb520fa5641924f22246a50593049adf35e5f9cbcd1c9845",
+    "records.json": "d6fa936193e7e34ef32db3f00d4dcda40a979cb822fee1df2d994ec3000121f3"
+  },
+  "checked_references": 5,
+  "checked_adapter_files": 3,
+  "runner_version_verified": true,
+  "receipts": 28,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "verified": {
+    "rebuilt_requests": 28,
+    "exact_M_B_provider_replays": 4,
+    "partial_or_complete_scene_inputs": 20,
+    "complete_question_logs_replayed": 4,
+    "independent_full_plan_controls": 4,
+    "checks_linked_to_questions": 13,
+    "first_question_scenes": [
+      4,
+      4,
+      4,
+      1
+    ],
+    "final_ranks": 6,
+    "rank_category_exceptions": 0,
+    "source_plans": 4
+  },
+  "usage": {
+    "review": {
+      "calls": 4,
+      "input": 3909,
+      "output": 971,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00974125"
+    },
+    "scene": {
+      "calls": 20,
+      "input": 15769,
+      "output": 544,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02243125"
+    },
+    "final": {
+      "calls": 4,
+      "input": 5575,
+      "output": 799,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01096375"
+    },
+    "total": {
+      "calls": 28,
+      "input": 25253,
+      "output": 2314,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.04313625"
+    },
+    "sequence": {
+      "calls": 24,
+      "input": 21344,
+      "output": 1343,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.03339500"
+    }
+  },
+  "summary": {
+    "control_count": 12,
+    "first_impressions": 13,
+    "statuses": {
+      "later_payoff": 2,
+      "easy_to_miss": 2,
+      "genre": 1,
+      "supported": 1,
+      "unresolved": 7
+    },
+    "final_items": 6,
+    "report_category_exceptions": 0
+  },
+  "editorial": "Meaning-based matches were assessed by the editor. Source findings and cross-references were checked separately.",
+  "reader": {
+    "offline_browser": "Chrome via Playwright",
+    "widths_px": [
+      1440,
+      1000,
+      390,
+      320
+    ],
+    "verified": [
+      "four story tabs",
+      "all prompt, cast and scene texts",
+      "control findings and first questions",
+      "final evidence and rank links",
+      "all anchors and filters",
+      "no page errors or external requests",
+      "no horizontal overflow",
+      "all four stories in print"
+    ]
+  }
+}

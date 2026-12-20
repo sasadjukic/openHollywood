@@ -1,0 +1,288 @@
+{
+  "study": "Experiment N - sequential first impressions versus complete review v1",
+  "records_sha256": "d6fa936193e7e34ef32db3f00d4dcda40a979cb822fee1df2d994ec3000121f3",
+  "summary": {
+    "control_count": 12,
+    "first_impressions": 13,
+    "statuses": {
+      "later_payoff": 2,
+      "easy_to_miss": 2,
+      "genre": 1,
+      "supported": 1,
+      "unresolved": 7
+    },
+    "final_items": 6,
+    "report_category_exceptions": 0
+  },
+  "stories": [
+    {
+      "slug": "table",
+      "title": "Table Nine",
+      "case": 1,
+      "m_control_call": 5,
+      "control_call": 1,
+      "scene_calls": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "final_call": 7,
+      "control": [
+        {
+          "scene": "4",
+          "established": "Dan has told Rita to stay in the kitchen, and she has repeated the belief that caused their estrangement. He then invites her to sit in his father’s chair.",
+          "missing": "The plan gives no reason for Dan’s reversal, or why he would bring Rita into the room rather than preserve the separation he requested, especially when he wants to avoid another public fight."
+        },
+        {
+          "scene": "5",
+          "established": "Dan asks Rita to tell nearby guests what caring for his father cost him, although he wants a quiet wedding without another public fight about those years.",
+          "missing": "It is unclear why Dan chooses a public reckoning at his wedding rather than keeping his distance or speaking to Rita privately."
+        },
+        {
+          "scene": "3",
+          "established": "After Kit promises to tell Dan that Rita is working in the kitchen, he goes straight there, despite wanting to avoid a confrontation.",
+          "missing": "The plan does not establish what Dan hopes to accomplish by seeking Rita out, rather than letting her remain out of sight during service."
+        }
+      ],
+      "impressions": [
+        {
+          "id": "S4Q1",
+          "scene": 4,
+          "question": "Why does Dan invite Rita to sit in his father’s chair after telling her to stay in the kitchen?",
+          "status": "later_payoff",
+          "evidence_scene": "5",
+          "evidence": "Dan asks Rita to tell the table what caring for his father cost him, revealing a purpose for inviting her despite his earlier boundary.",
+          "rank": null
+        }
+      ],
+      "report": [],
+      "report_category_exceptions": []
+    },
+    {
+      "slug": "return",
+      "title": "The Long Return",
+      "case": 2,
+      "m_control_call": 8,
+      "control_call": 14,
+      "scene_calls": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "final_call": 13,
+      "control": [
+        {
+          "scene": "4",
+          "established": "June has urged Ned to turn back for May, but changes her mind when she sees bare feet beneath her bench and remembers hiding there on an earlier crossing.",
+          "missing": "The plan does not establish why June knows turning back would endanger May, or why she understands the feet as a reason to continue rather than look for her sister on the mainland."
+        },
+        {
+          "scene": "1",
+          "established": "June wants to get May home before the house is demolished, but waits until halfway across to ask Ned to return for her.",
+          "missing": "The plan does not explain why June boards without May or waits until they are mid-crossing, rather than asking Ned to look for her before departure."
+        },
+        {
+          "scene": "5",
+          "established": "After reaching the island, Ned sees large prints leading to the stern; a man in Ned’s old oilskins is calling from the mainland steps.",
+          "missing": "The plan does not establish how Ned can see or hear the man from the island, or how the figure reached the mainland after apparently being aboard."
+        }
+      ],
+      "impressions": [
+        {
+          "id": "S4Q1",
+          "scene": 4,
+          "question": "Why does seeing the feet make June abandon her urgent request to turn back for May?",
+          "status": "easy_to_miss",
+          "evidence_scene": "4",
+          "evidence": "The feet echo June’s childhood hiding place, revealing May is already aboard. June knows that turning back would make her vanish before they reach the steps, as Ned described.",
+          "rank": null
+        }
+      ],
+      "report": [],
+      "report_category_exceptions": []
+    },
+    {
+      "slug": "lights",
+      "title": "The House Lights",
+      "case": 3,
+      "m_control_call": 9,
+      "control_call": 15,
+      "scene_calls": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "final_call": 21,
+      "control": [
+        {
+          "scene": "4",
+          "established": "Shaw came to recover money hidden in the piano, and Len has sent for a constable. Shaw rises with his pistol after seeing Len escort the child away.",
+          "missing": "The plan does not establish why Shaw rises with the gun at that moment rather than keeping Dora at gunpoint, making her open the piano, or leaving when he sees he has attracted attention."
+        },
+        {
+          "scene": "5",
+          "established": "Len and two men hold Shaw down, and Dora has a spanner. Len fears she will attack Shaw, but she smashes the piano lock and continues hitting the piano after the money spills out.",
+          "missing": "The plan does not establish why Dora attacks the piano instead of Shaw, helps restrain him, or stops once the bag is out. Her continued blows are especially unexplained given her aim of keeping Shaw from escaping."
+        },
+        {
+          "scene": "3",
+          "established": "Len sees the gun, keeps the auditorium dark, sends for a constable, and descends with an usher’s torch.",
+          "missing": "The plan does not establish why Len approaches Shaw himself rather than waiting for the constable, warning more people, or using the house lights. His choice exposes him and potentially the nearby child to an armed man."
+        }
+      ],
+      "impressions": [
+        {
+          "id": "S4Q1",
+          "scene": 4,
+          "question": "Why does Shaw explain his partner’s connection to the piano while holding Dora at gunpoint?",
+          "status": "unresolved",
+          "evidence_scene": "4",
+          "evidence": "Shaw wants Dora to open the piano, but the plan gives no reason for him to explain his partner’s connection while holding her at gunpoint.",
+          "rank": 2
+        },
+        {
+          "id": "S5Q1",
+          "scene": 5,
+          "question": "Why does Dora smash the piano open while Shaw is restrained, rather than waiting for the constable?",
+          "status": "supported",
+          "evidence_scene": "5",
+          "evidence": "Shaw has identified the piano as the hiding place, and Dora smashes its lock rather than striking the restrained man.",
+          "rank": null
+        },
+        {
+          "id": "S5Q2",
+          "scene": 5,
+          "question": "Why does Dora keep hitting the piano after the money has fallen out and Shaw is held down?",
+          "status": "unresolved",
+          "evidence_scene": "5",
+          "evidence": "Dora continues hitting the piano after the money falls out and Shaw is restrained; the plan does not establish why.",
+          "rank": 1
+        }
+      ],
+      "report": [
+        "S5Q2",
+        "S4Q1"
+      ],
+      "report_category_exceptions": []
+    },
+    {
+      "slug": "goat",
+      "title": "The Guest of Honour",
+      "case": 4,
+      "m_control_call": 12,
+      "control_call": 28,
+      "scene_calls": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "final_call": 27,
+      "control": [
+        {
+          "scene": "4",
+          "established": "The committee orders the goat removed, but Iris dismisses it and declares the photograph will be taken on her terms. The chairman then hands her his chain of office, and the committee poses.",
+          "missing": "The plan gives Iris no apparent authority over the committee or its photograph, and gives the committee no reason to accept her reversal rather than remove the goat or refuse to pose."
+        },
+        {
+          "scene": "3",
+          "established": "Fran is thirty calendar orders short of breaking even after Bert cancels. She offers Iris fifty pounds of her own money to include the goat, and Bert restores his deposit.",
+          "missing": "The plan does not establish that restoring Bert’s order would earn Fran enough to offset the fifty-pound payment, or why she would make that offer rather than leave the goat out."
+        },
+        {
+          "scene": "1",
+          "established": "Iris needs the committee’s fee and trades her handbag to Bert for the goat’s lead, then takes the goat to an empty tent.",
+          "missing": "It is unclear why Bert, whose goal is to get the goat into the photograph, would surrender control of her to the person hired to keep her out, rather than retain the lead."
+        }
+      ],
+      "impressions": [
+        {
+          "id": "S1Q1",
+          "scene": 1,
+          "question": "Why does Bert hand over the goat’s lead when he wants the goat in the photograph?",
+          "status": "unresolved",
+          "evidence_scene": "1",
+          "evidence": "Bert accepts Iris’s handbag for the lead, but the plan gives no reason he would surrender the goat to the person hired to exclude it.",
+          "rank": 3
+        },
+        {
+          "id": "S1Q2",
+          "scene": 1,
+          "question": "Why was Iris’s best straw hat at the fancy dress stall?",
+          "status": "unresolved",
+          "evidence_scene": "1",
+          "evidence": "The hat was at the unattended fancy dress stall, but the plan does not say why Iris’s best hat was there.",
+          "rank": null
+        },
+        {
+          "id": "S2Q1",
+          "scene": 2,
+          "question": "Why does Fran refund Bert’s deposit rather than negotiate to keep his order, given that she needs the sales to break even?",
+          "status": "later_payoff",
+          "evidence_scene": "3",
+          "evidence": "Fran subsequently negotiates with Iris to include the goat, and Bert restores his deposit.",
+          "rank": null
+        },
+        {
+          "id": "S3Q1",
+          "scene": 3,
+          "question": "Why does Fran offer fifty pounds from her own pocket when Bert’s order only brings her calendar sales to break-even?",
+          "status": "unresolved",
+          "evidence_scene": "3",
+          "evidence": "Restoring Bert’s order brings calendar sales to break-even, but Fran’s fifty-pound personal payment leaves her out of pocket without an explained compensating benefit.",
+          "rank": 1
+        },
+        {
+          "id": "S4Q1",
+          "scene": 4,
+          "question": "Why does the committee obey Iris and pose with the goat after ordering it removed?",
+          "status": "unresolved",
+          "evidence_scene": "4",
+          "evidence": "Iris dismisses the committee and declares her terms, but the plan gives no reason the committee accepts her authority after ordering the goat removed.",
+          "rank": 2
+        },
+        {
+          "id": "S4Q2",
+          "scene": 4,
+          "question": "Why does the chairman hand Iris his chain of office?",
+          "status": "genre",
+          "evidence_scene": "4",
+          "evidence": "The chairman’s surrender of his chain is an exaggerated gesture of submission suited to the farce, though the committee’s underlying compliance remains unexplained.",
+          "rank": null
+        },
+        {
+          "id": "S5Q1",
+          "scene": 5,
+          "question": "Why does Bert go home with Iris’s handbag instead of taking his goat back?",
+          "status": "easy_to_miss",
+          "evidence_scene": "1",
+          "evidence": "Iris traded her handbag for the goat’s lead, explaining why Bert has it and Iris still has the goat.",
+          "rank": null
+        },
+        {
+          "id": "S5Q2",
+          "scene": 5,
+          "question": "How does Bert see his goat dancing if he has gone home?",
+          "status": "unresolved",
+          "evidence_scene": "5",
+          "evidence": "Bert has gone home, yet later sees the goat dancing. The plan does not say whether he returns or sees Fran’s picture.",
+          "rank": 4
+        }
+      ],
+      "report": [
+        "S3Q1",
+        "S4Q1",
+        "S1Q1",
+        "S5Q2"
+      ],
+      "report_category_exceptions": []
+    }
+  ]
+}
