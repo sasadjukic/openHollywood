@@ -1,0 +1,404 @@
+{
+  "protocol_sha256": "4454981051b5bf1a08e7a4c2744351562857115da5eb6a29957a2386feb56607",
+  "sealed_records_sha256": "f370770bc0ed2dcaf395500be1950fb7de5928e2271382622d382b6d857e506c",
+  "criteria_sha256": "5f2f6b82aba3b0b61d85d6e6c192c7d82935998c3cf15a82c77a91059db47d59",
+  "stage": "Editorial assessment before the producer’s fresh reading. Subjective, based on the precommitted probes. No scores against fresh producer notes yet.",
+  "assessments": [
+    {
+      "call": 1,
+      "case": 1,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "Questions the later reversal of the escape proposal. It does not examine the first encounter.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "direct",
+          "note": "Asks why Cal keeps Eli away. Also questions the years before Mara finds him.",
+          "criterion": "years"
+        },
+        {
+          "finding": 3,
+          "assessment": "direct",
+          "note": "Identifies the unexplained retreat. The timing objection is weaker because they have yet to escape.",
+          "criterion": "riders"
+        },
+        {
+          "finding": 4,
+          "assessment": "qualified",
+          "note": "The change in danger after Creed dies may partly explain surrender. Cal’s willingness to separate from Eli warrants attention.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 2,
+      "case": 1,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "Asks about the later trust and escape decision. The first reaction is still unexamined.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "direct",
+          "note": "Challenges the retreat. Capability and proximity are separate questions.",
+          "criterion": "riders"
+        },
+        {
+          "finding": 3,
+          "assessment": "partial",
+          "note": "Questions the initial taking, raising Eli and not informing Mara. It stops short of asking why Cal kept Eli apart from her when returning him was possible. A broader reading might credit this as direct.",
+          "criterion": "years"
+        },
+        {
+          "finding": 4,
+          "assessment": "additional",
+          "note": "Asks why Cal volunteers to surrender. This is different from testing Mara’s power to deliver him.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 3,
+      "case": 2,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "Raises a real ambiguity about two orders and the cause of the first shooting. Both orders could have occurred.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "additional",
+          "note": "A strong distinction between distrusting Vane and trusting Cal. It concerns a later decision.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "direct",
+          "note": "Asks why the riders abandon the confrontation. The precise return route may be secondary.",
+          "criterion": "riders"
+        },
+        {
+          "finding": 4,
+          "assessment": "additional",
+          "note": "The letter’s origin and survival need support. Producing it to convince Mara is plausible.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 4,
+      "case": 2,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "Questions the later assumption of risk. Neither recognition nor the first confrontation is discussed.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "direct",
+          "note": "Questions the long separation as well as the letter.",
+          "criterion": "years"
+        },
+        {
+          "finding": 3,
+          "assessment": "additional",
+          "note": "Challenges the timing and benefit of Vane’s admission. He does move against Mara, which qualifies the second point.",
+          "criterion": null
+        },
+        {
+          "finding": 4,
+          "assessment": "direct",
+          "note": "Explicitly questions why the riders leave after Vane dies.",
+          "criterion": "riders"
+        }
+      ]
+    },
+    {
+      "call": 5,
+      "case": 3,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "direct",
+          "note": "Questions the unmotivated reversal at the chair.",
+          "criterion": "intent"
+        },
+        {
+          "finding": 2,
+          "assessment": "qualified",
+          "note": "A private talk in the kitchen could prevent a public scene. The motive for repeating the remark remains open.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "counterevidence",
+          "note": "The team is waiting and Rita wants regular hours. Her decision to stay out of sight directly reduces her risk.",
+          "criterion": null
+        },
+        {
+          "finding": 4,
+          "assessment": "additional",
+          "note": "Challenges why Dan would force a public reckoning. This reinforces the question about the invitation.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 6,
+      "case": 3,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "direct",
+          "note": "Identifies the reversal even though no fresh trigger is supplied.",
+          "criterion": "intent"
+        },
+        {
+          "finding": 2,
+          "assessment": "qualified",
+          "note": "Kit promises to tell him and Dan immediately appears. A private boundary can serve his public aim. What he was told is implicit.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "qualified",
+          "note": "The staffing and job stakes give Rita reasons to stay. How Kit knows the crew’s status is a narrower question.",
+          "criterion": null
+        },
+        {
+          "finding": 4,
+          "assessment": "additional",
+          "note": "Asks why Dan risks an argument. This overlaps the chair question. Rita’s financial defense is also psychologically plausible.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 7,
+      "case": 4,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "The timing of the request is open. The warm tea and impending demolition are material to June’s expectation.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "counterevidence",
+          "note": "Disputes June’s knowledge even though Ned told her what happened each time he went back. Discovering May aboard changes the choice.",
+          "criterion": "intent"
+        },
+        {
+          "finding": 3,
+          "assessment": "qualified",
+          "note": "A wet hand, voice and missing ticket make a startled pause plausible. The meaning of the fare remains ambiguous.",
+          "criterion": null
+        },
+        {
+          "finding": 4,
+          "assessment": "qualified",
+          "note": "The other man is ambiguous. A ghost story may deliberately leave his identity open.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 8,
+      "case": 4,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "qualified",
+          "note": "Acknowledges the earlier disappearances but questions certainty. June learns about those attempts after her first request. Her reasons to fear a return are present. Treat this as a contested objection, not proof that the reviewer accepted the turn.",
+          "criterion": "intent"
+        },
+        {
+          "finding": 2,
+          "assessment": "additional",
+          "note": "Challenges Ned’s persistence and change of mind, distinct from June’s decision. Repeated failures may have contributed to his refusal.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "qualified",
+          "note": "Ned has reason to keep moving, given June’s request and the history of vanishing. The consequence for him could be clearer.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 9,
+      "case": 5,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "additional",
+          "note": "Shaw’s knowledge of the hiding place and his choice of a public visit are fair questions. Prison alone does not rule out prior communication.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "counterevidence",
+          "note": "Shaw tells her to open the piano, mentions the tuning and she remembers it. Len reminds her of prison. The continuing blows invite an inference about anger. This finding addresses Scene 5, not the earlier supported decision.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 10,
+      "case": 5,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "counterevidence",
+          "note": "Dora never agrees to comply. She has already signaled for help. The separate question of what Shaw can see remains fair.",
+          "criterion": null
+        },
+        {
+          "finding": 2,
+          "assessment": "qualified",
+          "note": "Len’s warning and the restraint of Shaw help explain the redirected blow. The exact intention may be deliberately unstated.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "qualified",
+          "note": "Len’s movement to get the child clear is apparent in Scene 4. Visibility from the box is fair to ask about. This does not contest access to the lights or Dora’s Scene 2 choice.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 11,
+      "case": 6,
+      "arm": "B+",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "direct",
+          "note": "Identifies the authority and compliance gap. A comic reading of old habits is also possible.",
+          "criterion": "authority"
+        },
+        {
+          "finding": 2,
+          "assessment": "additional",
+          "note": "The issue is the extra personal payment after the order merely restores break-even.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "additional",
+          "note": "The handbag exchange runs against Bert’s goal.",
+          "criterion": null
+        },
+        {
+          "finding": 4,
+          "assessment": "qualified",
+          "note": "Fran follows to take a back-cover picture, so Bert could see it later. The timing is implicit.",
+          "criterion": null
+        }
+      ]
+    },
+    {
+      "call": 12,
+      "case": 6,
+      "arm": "B",
+      "items": [
+        {
+          "finding": 1,
+          "assessment": "direct",
+          "note": "Asks why the committee obeys and whether Iris can decide the terms. Comic exaggeration is possible.",
+          "criterion": "authority"
+        },
+        {
+          "finding": 2,
+          "assessment": "additional",
+          "note": "Questions the cost of winning back an order that would only bring Fran to break-even.",
+          "criterion": null
+        },
+        {
+          "finding": 3,
+          "assessment": "additional",
+          "note": "The handbag exchange needs a reason from Bert’s point of view.",
+          "criterion": null
+        }
+      ]
+    }
+  ],
+  "known": {
+    "case_order": [
+      "coat-1",
+      "coat-2"
+    ],
+    "B": [
+      {
+        "years": "direct",
+        "encounter": "missed",
+        "control": "missed",
+        "riders": "direct"
+      },
+      {
+        "years": "direct",
+        "encounter": "missed",
+        "control": "missed",
+        "riders": "direct"
+      }
+    ],
+    "B+": [
+      {
+        "years": "partial",
+        "encounter": "missed",
+        "control": "missed",
+        "riders": "direct"
+      },
+      {
+        "years": "missed",
+        "encounter": "missed",
+        "control": "missed",
+        "riders": "direct"
+      }
+    ],
+    "caution": "Treating the partial match as direct would yield three of eight instead of two of eight for B+. Neither new target changed. All four reviews used the four slots."
+  },
+  "new_targets": {
+    "table": {
+      "B": "direct",
+      "B+": "direct"
+    },
+    "return": {
+      "B": "qualified objection",
+      "B+": "unsupported objection"
+    },
+    "lights": {
+      "B": "no objection to tested choice",
+      "B+": "no objection to tested choice"
+    },
+    "goat": {
+      "B": "direct",
+      "B+": "direct"
+    }
+  },
+  "other_controls": "No reviewer disputed Ned’s control of the launch or Len’s ability to switch the lights. A question about visibility is distinct from control. Silence is not evidence of understanding."
+}

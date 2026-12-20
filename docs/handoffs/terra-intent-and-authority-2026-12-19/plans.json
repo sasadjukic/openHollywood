@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-19",
+  "author": "Offline editorial examples for Experiment M",
+  "stories": [
+    {
+      "slug": "table",
+      "title": "Table Nine",
+      "genre": "Family drama",
+      "prompt": "Write a contemporary family drama. While setting the tables for a wedding supper, a woman who works for a caterer discovers that her estranged son is the groom.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Rita Cole",
+            "motivation": "Get through her first shift as lead server without losing the steady hours that come with it."
+          },
+          "person_2": {
+            "name": "Dan Cole",
+            "motivation": "Get married without another public fight about the years he spent looking after his father."
+          },
+          "person_3": {
+            "name": "Kit Mercer",
+            "motivation": "Give Dan the quiet wedding he asked for without starting their marriage with a lie."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Rita Cole",
+            "summary": "Rita has taken a last-minute shift at a converted mill. The seating plan uses first names. At table nine she unwraps the photograph that is to stand at a place set for the groom’s late father.",
+            "turn": "It is a photograph Rita took. In the corner, reflected in the windscreen of their old van, she can see herself.",
+            "outcome": "Rita finds the groom’s first name on the plan, takes off her apron and heads for the staff exit."
+          },
+          "scene_2": {
+            "viewpoint": "Kit Mercer",
+            "summary": "Kit recognizes Rita from Dan’s childhood pictures. She catches her at the door. Rita asks Kit to tell the catering manager she was taken ill.",
+            "turn": "Kit tells her the manager has already sent the standby crew home. From the yard Rita can see her new team waiting for her to assign tables.",
+            "outcome": "Rita agrees to run service from the kitchen. Kit promises to tell Dan before he comes inside."
+          },
+          "scene_3": {
+            "viewpoint": "Dan Cole",
+            "summary": "Dan goes straight to the kitchen. For three years Rita sent money while he washed his father and slept downstairs beside him. At the funeral she called those years the best thing that ever happened to her boy. They haven’t spoken since.",
+            "turn": "Rita says she still believes that. Dan tells her to stay on her side of the swing doors.",
+            "outcome": "He goes back to Kit and asks her to leave his father’s empty place exactly as it is."
+          },
+          "scene_4": {
+            "viewpoint": "Rita Cole",
+            "summary": "The kitchen runs out of clean forks before dessert. Rita rolls up her sleeves and works the sink while her team clears the room.",
+            "turn": "Dan comes in carrying the place card from table nine. He writes his mother’s name on the back and asks her to sit in his father’s chair.",
+            "outcome": "Rita makes him wait while she finishes the last tray. Then she hands her apron to her deputy."
+          },
+          "scene_5": {
+            "viewpoint": "Dan Cole",
+            "summary": "Rita sits down beside him. Several guests who heard the funeral speech are close enough to hear them now.",
+            "turn": "Dan asks her to tell the table what it cost him to stay. She starts to talk about the money she sent.",
+            "outcome": "Dan turns the card back over to his father’s name. Rita stays in the chair through dessert, with the card facing her."
+          }
+        }
+      }
+    },
+    {
+      "slug": "return",
+      "title": "The Long Return",
+      "genre": "Ghost story",
+      "prompt": "Write a ghost story about the last ferry to a small island. In the middle of the crossing, a passenger asks the ferryman to turn back for someone who has been dead for twenty years.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Ned Bell",
+            "motivation": "Finish his last shift before retirement without losing anyone else to the water."
+          },
+          "person_2": {
+            "name": "June Wick",
+            "motivation": "Get her twin sister May home before the house they grew up in is pulled down."
+          },
+          "person_3": {
+            "name": "May Wick",
+            "motivation": "Take the crossing she paid for on the last evening of her life."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Ned Bell",
+            "summary": "Ned owns the little motor launch and crews it alone. His only passenger tonight is June. She boards with a suitcase to collect the last things from her mother’s house. The demolition men are due on the island at dawn.",
+            "turn": "Halfway across, June asks him to go back for May.",
+            "outcome": "Ned keeps the bow pointed at the island. He carried May’s coffin on this boat twenty years ago."
+          },
+          "scene_2": {
+            "viewpoint": "June Wick",
+            "summary": "June takes two chipped cups from her bag. She tells Ned that when she took them off the shelf in her mainland flat this morning, a drop of tea was still warm in May’s.",
+            "turn": "Ned tells her he has heard May calling from the mainland steps on every last crossing since the funeral. Each time he turned back she vanished before he could reach her.",
+            "outcome": "June leaves May’s cup beside the wheel. Ned keeps going."
+          },
+          "scene_3": {
+            "viewpoint": "Ned Bell",
+            "summary": "May died waiting on the steps during a winter flood. Ned had refused to sail in the high water. For years he has put her unused ticket under the glass of the compass.",
+            "turn": "A wet hand lifts the glass from inside. A child’s voice asks whether the gentleman means to take her fare twice.",
+            "outcome": "Ned stops the engine. The ticket has gone. In its place lies a clean round disc of paper the size of his ticket punch."
+          },
+          "scene_4": {
+            "viewpoint": "June Wick",
+            "summary": "June wants Ned to turn back. He asks how May used to get to the island when their mother could afford only one fare.",
+            "turn": "June remembers lying under the seats beneath May’s school coat. She looks down. Two bare feet stick out beneath the bench she is sitting on.",
+            "outcome": "June begs Ned to keep going. She takes hold of the little wet ankles. If he turns back, she knows what will happen before they reach the steps."
+          },
+          "scene_5": {
+            "viewpoint": "Ned Bell",
+            "summary": "Ned starts the engine and takes the launch in. June carries both cups up the path. The wet prints of a child’s feet keep pace with her all the way to the house.",
+            "turn": "Ned bends to pick up the disc. He sees a second set of prints, much larger, leading from the wheel to the stern.",
+            "outcome": "On the mainland steps, a man in Ned’s old oilskins is calling for the boat to come back."
+          }
+        }
+      }
+    },
+    {
+      "slug": "lights",
+      "title": "The House Lights",
+      "genre": "Period suspense · 1924",
+      "prompt": "Write a suspense story set in a small cinema in 1924. Halfway through a silent comedy, the pianist sees the man she has spent two years trying to find. He takes the seat directly behind her.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Dora Pike",
+            "motivation": "Keep the man who robbed her father’s cinema from disappearing a second time."
+          },
+          "person_2": {
+            "name": "Len Pike",
+            "motivation": "Keep his sister safe and the family picture house open."
+          },
+          "person_3": {
+            "name": "Vic Shaw",
+            "motivation": "Recover the week’s takings his partner hid in the cinema while Vic was serving time under a false name."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Dora Pike",
+            "summary": "Dora plays for the last house on Saturday night. Two years ago Vic Shaw beat her father so badly he still walks with a stick and vanished with the week’s takings. Dora keeps a heavy spanner beside the pedals. She has rehearsed turning on Shaw with it a hundred times.",
+            "turn": "During a chase on the screen, a familiar voice behind her says, “Still playing too fast.”",
+            "outcome": "Dora reaches down with her right hand, keeping the chase going with her left."
+          },
+          "scene_2": {
+            "viewpoint": "Dora Pike",
+            "summary": "In the polished wood above the keys she sees Shaw open his coat. His pistol rests across his knee. A little girl in the next seat leans over the armrest to see what he has.",
+            "turn": "Dora brings her empty hand back up and launches into a wedding march as the comedian goes through a window.",
+            "outcome": "The audience howls. High in the projection box, Len reaches for the light switch."
+          },
+          "scene_3": {
+            "viewpoint": "Len Pike",
+            "summary": "Ever since the robbery, a wedding march in the wrong picture has meant trouble at the piano. Len can flood the auditorium with light from the box. From the lit screen he can just make out the front row.",
+            "turn": "Light from a snow scene catches the barrel across Shaw’s knee. Len leaves the house dark and sends the relief operator for the constable in the square.",
+            "outcome": "Len takes the side stairs two at a time, his usher’s torch in his hand."
+          },
+          "scene_4": {
+            "viewpoint": "Dora Pike",
+            "summary": "Shaw tells her to open the piano. His partner tuned it the morning after the robbery and died before Vic got out of prison. Dora remembers her father paying for a tuning nobody had ordered.",
+            "turn": "Len tells the mother he needs her in the lobby. She takes the child by the hand. Shaw catches sight of Len as they clear the row.",
+            "outcome": "Shaw rises with the pistol. Dora kicks the piano stool back into his shins."
+          },
+          "scene_5": {
+            "viewpoint": "Len Pike",
+            "summary": "Shaw falls across the seats. Len and two men in the front row hold him down. Dora picks up the spanner. Len begs her to remember who will have to look after their father if she goes to prison.",
+            "turn": "Dora swings. She smashes the lock off the piano lid. A canvas bag drops from the case and splits, sending silver rolling down the boards.",
+            "outcome": "When the constable arrives, half the front row is on its knees collecting silver for Len in a hat. Dora is still hitting the piano."
+          }
+        }
+      }
+    },
+    {
+      "slug": "goat",
+      "title": "The Guest of Honour",
+      "genre": "Farce",
+      "prompt": "Write a silly farce set at a village fête. A retired headmistress has been hired to keep a prize goat out of the annual group photograph. When the photographer arrives, the goat is wearing the headmistress’s hat.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Iris Pratt",
+            "motivation": "Collect the fee she needs to get her concert accordion out of the pawnshop."
+          },
+          "person_2": {
+            "name": "Bert Lyle",
+            "motivation": "Get his goat into the village calendar before the animal retires from the show circuit."
+          },
+          "person_3": {
+            "name": "Fran Snow",
+            "motivation": "Sell enough prepaid calendars to cover the cost of printing them."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Iris Pratt",
+            "summary": "The fête committee has promised Iris forty pounds if the annual photograph contains no goat. Last year the goat ate the mayor’s sash. Iris has until the pawnshop closes at five to turn forty pounds into an accordion.",
+            "turn": "Bert arrives leading the goat in Iris’s best straw hat. He has borrowed it from the unattended fancy dress stall.",
+            "outcome": "Iris trades her handbag for the lead and marches the goat to the empty produce tent."
+          },
+          "scene_2": {
+            "viewpoint": "Bert Lyle",
+            "summary": "Bert stands outside the tent rattling a biscuit tin. The goat plants her feet. Through a gap in the canvas he sees Iris feeding her the prize cabbages.",
+            "turn": "Bert cancels his order for thirty calendars unless the goat can be in the photograph. Fran, the photographer, gives him his deposit back.",
+            "outcome": "Fran counts what remains in the cashbox. Without Bert’s order she is thirty calendars short of breaking even."
+          },
+          "scene_3": {
+            "viewpoint": "Fran Snow",
+            "summary": "Fran asks Iris to let the goat stand behind the shortest councillor. Iris turns the councillor sideways to demonstrate the difficulty.",
+            "turn": "Fran offers Iris fifty pounds out of her own pocket to put the goat in the front row. Bert puts his deposit back on the table.",
+            "outcome": "Iris walks the goat out of the tent and sits her in the mayor’s chair."
+          },
+          "scene_4": {
+            "viewpoint": "Iris Pratt",
+            "summary": "The committee orders the goat removed. Iris dismisses the committee and announces that the official village photograph will be taken on her terms.",
+            "turn": "The chairman hands her his chain of office. The committee files into the back row in order of height.",
+            "outcome": "Fran takes the photograph. Bert pays the balance and Iris collects her fifty pounds."
+          },
+          "scene_5": {
+            "viewpoint": "Fran Snow",
+            "summary": "At five to five Iris appears at the pawnshop with the goat still attached to her wrist. Bert has gone home with her handbag.",
+            "turn": "Fran follows to get a picture for the back cover. The first wheeze of the accordion brings the goat to her hind legs.",
+            "outcome": "Bert orders another dozen calendars when he sees his goat dancing with the woman who once expelled him."
+          }
+        }
+      }
+    }
+  ]
+}

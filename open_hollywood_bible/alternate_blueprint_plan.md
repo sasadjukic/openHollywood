@@ -66,6 +66,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment L · Independent character reviews · COMPLETE · 2026-12-19.** Against the producer’s earlier Western concerns, general review found one of eight matches and review with alternatives found four. The latter caught both family drama concessions. Neither approach examined Mara’s first emotional response or her ability to give Cal up. Detection only, with no revision, training or workflow change. [Reader](../docs/handoffs/terra-character-review-2026-12-19/reader.html) · [Assessment and next proposal](../docs/handoffs/terra-character-review-2026-12-19/README.md) · [Criteria](../docs/handoffs/terra-character-review-2026-12-19/criteria.json) · [Verification](../docs/handoffs/terra-character-review-2026-12-19/verification.json).
 
+**Experiment M · Intent and authority · COMPLETE · 2026-12-20.** Neither review caught Mara’s first response or her ability to hand Cal over. On the new plans B+ identified June’s timing and B identified Vic’s crowded performance. The reader’s reactions diverged from the intended tests on three plans. Keep B as the research baseline. [Review comparison](../docs/handoffs/terra-intent-and-authority-2026-12-19/comparison.html) · [Independent reading and proposal](../docs/handoffs/terra-intent-and-authority-2026-12-19/producer-review.md) · [Verification](../docs/handoffs/terra-intent-and-authority-2026-12-19/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

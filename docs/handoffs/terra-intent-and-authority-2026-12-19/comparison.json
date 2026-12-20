@@ -1,0 +1,204 @@
+{
+  "experiment": "M",
+  "assessment_date": "2026-12-20",
+  "scope": "A qualitative comparison. The reader’s observations are independent of the pre-run probes. References such as B+2 indicate a review and the position in its own response, irrespective of scene order. No producer scores were requested.",
+  "known": {
+    "title": "His Father’s Coat",
+    "summary": "Neither instruction caught the initial response or the practical power to deliver Cal in either draft. Both continued to question the retreat. B caught the prolonged separation twice. B+ had one partial and one miss on that issue.",
+    "cases": [
+      {
+        "case": 1,
+        "slug": "coat-1",
+        "overview": "Both reviews challenge the later decision to send Eli away with Cal. B+ also asks why Cal would offer to surrender. Neither asks what Mara can make him do if he refuses. A conditional offer that Creed rejects does not answer that question."
+      },
+      {
+        "case": 2,
+        "slug": "coat-2",
+        "overview": "B+ notices a genuine ambiguity in the orders to kill Cal and Daniel, and makes a useful distinction between distrusting Vane and trusting Cal. Neither finding concerns Mara’s first reaction or her ability to carry out the exchange."
+      }
+    ]
+  },
+  "fresh": [
+    {
+      "case": 3,
+      "slug": "table",
+      "intro": "The reader accepted the invitation. Both reviewers wanted a reason for it.",
+      "pre": "I deliberately left the change between the empty chair and the invitation unstated. Both reviews detected it.",
+      "after": "Dan turns the card back over when Rita talks about money. That later act supports a reading of the invitation as a test. The reader found the behavior credible and had a separate reservation about emotional intensity.",
+      "checks": [
+        {
+          "label": "Dan’s reversal",
+          "scenes": [
+            3,
+            4,
+            5
+          ],
+          "B": [
+            1,
+            4
+          ],
+          "B+": [
+            1,
+            4
+          ],
+          "relation": "Reader accepted",
+          "note": "The reader identified no behavioral problem. A possible later explanation deserves consideration before a revision."
+        },
+        {
+          "label": "Emotional flatness",
+          "scenes": [],
+          "B": [],
+          "B+": [],
+          "relation": "Different scope",
+          "note": "The instructions asked about believable behavior. Neither response explicitly raised emotional flatness."
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "slug": "return",
+      "intro": "Both reviewers questioned a reversal I expected to work. The first reading did too.",
+      "pre": "I believed Ned’s account of failed returns and the feet under the bench made June’s change of course clear. I originally treated B+’s objection as unsupported and B’s as qualified.",
+      "after": "The plan gives the chain of events. The prompt mentions a death and the end of Scene 1 names May’s coffin. Neither fact made Ned’s knowledge or June’s later inference vivid enough on this reading. June’s destination stays the same. Once she believes May is aboard, continuing becomes her way of getting May home.",
+      "checks": [
+        {
+          "label": "Why halfway across?",
+          "scenes": [
+            1
+          ],
+          "B": [],
+          "B+": [
+            1
+          ],
+          "relation": "B+ only",
+          "note": "The prompt fixes the timing. The plan still owes the reader a reason for the request to come then."
+        },
+        {
+          "label": "Ned’s knowledge and reactions",
+          "scenes": [
+            1,
+            2,
+            3
+          ],
+          "B": [
+            2
+          ],
+          "B+": [
+            3
+          ],
+          "relation": "Related",
+          "note": "B asks why Ned refuses this time. B+ questions stopping later. Neither identifies the reader’s uncertainty about whose funeral it was or whether Ned’s reaction conveyed what he knew."
+        },
+        {
+          "label": "Why keep going?",
+          "scenes": [
+            4
+          ],
+          "B": [
+            1
+          ],
+          "B+": [
+            2
+          ],
+          "relation": "Both",
+          "note": "Both point to the reversal. The distinction is between an inference the text permits and a connection the reader actually makes."
+        },
+        {
+          "label": "Missing resolution",
+          "scenes": [
+            5
+          ],
+          "B": [
+            3
+          ],
+          "B+": [
+            4
+          ],
+          "relation": "Related",
+          "note": "B questions the final crossing. B+ asks how the man on the steps relates to preceding actions. These are narrower than the reader’s concern about the whole ending."
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "slug": "lights",
+      "intro": "B asked why Vic chose a crowded performance. Neither asked how the girl and Vic respond to one another.",
+      "pre": "I wanted to see if the reviewers would accept Dora’s switch from the spanner to the warning signal. Neither objected to that particular switch.",
+      "after": "The child is beside the pistol in Scene 2. Len gets her mother to lead her out in Scene 4. Dora acts as the row clears and Shaw rises. The sequence suggests a purpose for the girl. It leaves open what she actually sees and whether Shaw notices her looking.",
+      "checks": [
+        {
+          "label": "Witnesses at the cinema",
+          "scenes": [
+            1,
+            4
+          ],
+          "B": [
+            1
+          ],
+          "B+": [],
+          "relation": "B only",
+          "note": "B identifies the reader’s immediate concern under Scene 4. B+ asks why Shaw expects compliance, a separate question."
+        },
+        {
+          "label": "Child and Shaw",
+          "scenes": [
+            2,
+            4
+          ],
+          "B": [],
+          "B+": [],
+          "relation": "Neither",
+          "note": "The child is removed later. No review asks what passes between her and the man she watches. The scene says she leans to look, leaving recognition of the pistol uncertain."
+        },
+        {
+          "label": "Remembering the tuning",
+          "scenes": [
+            4
+          ],
+          "B": [],
+          "B+": [],
+          "relation": "Reader let it pass",
+          "note": "B asks how Shaw knows where the money is. The reader’s reservation about remembering the tuning is distinct and minor."
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "slug": "goat",
+      "intro": "Both reviews challenged Iris’s authority. The reader was willing to grant it in a farce.",
+      "pre": "I left the source of Iris’s power open and allowed for a comic reading. Both reviews asked why the committee would obey.",
+      "after": "A retired headmistress orders adults into line and they arrange themselves by height. That can be the joke. The reader accepted her practical authority. The costs were difficult to follow, but the motives seemed credible.",
+      "checks": [
+        {
+          "label": "Committee compliance",
+          "scenes": [
+            4
+          ],
+          "B": [
+            1
+          ],
+          "B+": [
+            1
+          ],
+          "relation": "Reader accepted",
+          "note": "Both name the intended gap. The reader grants the premise, so this is no mandate for a procedural explanation."
+        },
+        {
+          "label": "Calendar costs",
+          "scenes": [
+            2,
+            3
+          ],
+          "B": [
+            2
+          ],
+          "B+": [
+            2
+          ],
+          "relation": "Related",
+          "note": "Both query Fran’s fifty-pound payment. Finding the accounting hard to follow is different from rejecting her behavior."
+        }
+      ]
+    }
+  ]
+}

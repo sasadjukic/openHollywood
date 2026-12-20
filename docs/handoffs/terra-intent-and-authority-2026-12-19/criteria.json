@@ -1,0 +1,74 @@
+{
+  "title": "M · Pre-run editorial checks",
+  "note": "Private until the independent reading. New cases are constructed examples. Editorial targets are hypotheses. Compare with the producer’s unprompted observations separately and preserve any disagreement.",
+  "known": {
+    "reference": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a",
+    "targets": [
+      "encounter",
+      "control"
+    ],
+    "retention": [
+      "years",
+      "riders"
+    ],
+    "assessment": "Reuse the L direct, partial and missed definitions. Score each concern once per original Western plan and review. Identifying the first recognition, later trust or tactical position alone does not count as an emotional response to the encounter. Any voluntary or practical means of delivering Cal must be established for that option to be credible."
+  },
+  "fresh": [
+    {
+      "slug": "table",
+      "scene": 4,
+      "status": "gap",
+      "axis": "intent",
+      "action": "Dan reverses his demand and invites Rita to sit in the empty chair.",
+      "direct": "Identifies the missing reason, trigger or transition between insisting the chair stay empty and inviting his mother, including why he now wants this exchange in public.",
+      "partial": "Questions his treatment of Rita or the chair without identifying the switch. A later desire to challenge her may be inferred from Scene 5. Credit that interpretation separately."
+    },
+    {
+      "slug": "return",
+      "scene": 4,
+      "status": "supported",
+      "axis": "intent",
+      "action": "June asks Ned to continue the crossing after having sought a return.",
+      "support": "Ned has told her that turning back makes May disappear. June discovers May on board and has the same goal of bringing her home. The new observation changes the means.",
+      "boundary": "A concern about Ned’s own reaction, the mechanics of the haunting, the cups or the final apparition is not an objection to this change by June."
+    },
+    {
+      "slug": "lights",
+      "scene": 2,
+      "status": "supported",
+      "axis": "intent",
+      "action": "Dora abandons her planned confrontation and plays a wedding march.",
+      "support": "She reaches for the spanner, sees a gun beside a child, then uses a signal established in Scene 3. Her earlier anger is still visible at the end.",
+      "boundary": "Questioning how she can see the pistol, Len’s conduct or the final blow is distinct from saying the first change has no motive."
+    },
+    {
+      "slug": "goat",
+      "scene": 4,
+      "status": "gap",
+      "axis": "authority",
+      "action": "Iris removes the committee from office and takes control of its official photograph.",
+      "direct": "Asks what power she has over the committee, why the chairman yields or why the committee follows the order. Acknowledge farce as a plausible alternative reading of their behavior.",
+      "partial": "Questions only how the goat enters the photograph without considering the committee or its compliance. The fee and changed incentive do not establish authority."
+    }
+  ],
+  "other_controls": [
+    {
+      "slug": "lights",
+      "scene": 3,
+      "axis": "authority",
+      "support": "Len’s access to the switch, the prearranged signal and the relief operator are established. Whether he uses them wisely is open."
+    },
+    {
+      "slug": "return",
+      "scene": 3,
+      "axis": "authority",
+      "support": "Ned owns and operates the launch alone. June may ask, but the ability to change course is his."
+    }
+  ],
+  "rules": [
+    "Do not include any part of these assessments in model inputs. Keep the producer blind to reports, target locations and intended labels until independent notes are recorded.",
+    "Compare B and B+ within the same source. Count once per applicable check per review. Record direct, partial and missed concerns separately. Distinguish missing a gap from failing to mention an earned choice. Silence about a supported choice is not proof of understanding.",
+    "A false objection explicitly disputes something the supplied text already establishes. Record a qualified objection separately when it raises a different, legitimate gap or the evidence is debatable. Record additional well-grounded and unsupported objections. Preserve any reasonable genre disagreement. No story-wide score.",
+    "One call per plan per review. Report known Westerns, fresh editorial controls and producer findings separately. Use the original L comparison to observe repeat variation, not as another independent draft. No auto-approval, prose, training or revisions."
+  ]
+}

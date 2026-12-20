@@ -1,0 +1,51 @@
+{
+  "study": "Experiment M - intent and authority in character behavior v1",
+  "protocol_sha256": "4454981051b5bf1a08e7a4c2744351562857115da5eb6a29957a2386feb56607",
+  "reading_sha256": {
+    "plans.json": "d4a551bf147c55d62f396666847875615c6ae9516ecf98cb34d37f0f3cec1916",
+    "reader.html": "37a2dd2636ff88ecb2c78617cbd09f05882f5e92d29e71bf3f9303cf4371abdf"
+  },
+  "source_sha256": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/protocol.json": "62a50edc955d027d64b83b22a2501828ecd14d622451ed49b4c3751cd2c8b83b",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/records.json": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+    "docs/handoffs/terra-character-review-2026-12-19/protocol.json": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+    "docs/handoffs/terra-character-review-2026-12-19/records.json": "ee88f464cb165bbc647475b5d2e251fcb5ad3162b2ba6207abd704475ba285cc",
+    "docs/handoffs/terra-character-review-2026-12-19/comparison.json": "3453e7f4c7adeee7816c06c90811ac36c8d2f48b6c24eaec2e9fc493584db40b",
+    "docs/handoffs/terra-character-review-2026-12-19/criteria.json": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a",
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/plans.json": "d4a551bf147c55d62f396666847875615c6ae9516ecf98cb34d37f0f3cec1916"
+  },
+  "sealed_sha256": {
+    "records.json": "f370770bc0ed2dcaf395500be1950fb7de5928e2271382622d382b6d857e506c",
+    "criteria.json": "5f2f6b82aba3b0b61d85d6e6c192c7d82935998c3cf15a82c77a91059db47d59",
+    "editorial.json": "53bead86aa9890fb8deea3674ac175f6cfee84b400e5f65fecd5116689cd756b"
+  },
+  "verified_generations": 12,
+  "matched_pairs": 6,
+  "exact_L_provider_replays": 2,
+  "receipts": 12,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "calls": 12,
+    "input": 11916,
+    "output": 3640,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.03309500"
+  },
+  "reader": {
+    "screen_widths": [
+      1440,
+      1000,
+      390
+    ],
+    "motivations": 12,
+    "scenes": 20,
+    "original_prompts": 4,
+    "scene_notes": true,
+    "clipboard_fallback": true,
+    "text_export": true,
+    "navigation": true,
+    "print_visibility": true
+  }
+}

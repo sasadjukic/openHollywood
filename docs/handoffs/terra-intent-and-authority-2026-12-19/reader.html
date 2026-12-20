@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment M · First reading · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:805px){nav{grid-template-columns:1fr 1fr}}
+.intro{margin-bottom:1.45rem}
+.seed{max-width:61rem;margin:0 auto 1.6rem;border-block:1px solid #d8d8c9;padding:.25rem 0}
+.seed>div{display:grid;grid-template-columns:minmax(7rem,1fr) 5fr;gap:.65rem;align-items:baseline;padding:.65rem .35rem}
+.seed>div+div{border-top:1px solid #e7e5d9}
+.seed p{font-size:1.05rem}
+.seed .tag{letter-spacing:.075em}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads{position:sticky;top:0;z-index:2;color:var(--paper);background:var(--forest);border-radius:.28rem;box-shadow:0 3px 9px #20372b10;font:600 .9rem/1.25 var(--ui);letter-spacing:.03em;text-align:center}
+.heads>div{padding:.82rem}
+.heads>div+div{border-left:1px solid #739889}
+.copy{padding:.5rem 1.55rem .25rem 1.2rem;overflow-wrap:anywhere}
+.copy+.copy{border-left:1px solid var(--line);padding-left:1.65rem}
+.copy b{font-weight:600;color:var(--pine)}
+.copy h3{display:none}
+.copy p+p{margin-top:.6rem}
+.group{padding:1.35rem 0;scroll-margin-top:3rem}
+.group h2{margin:0 0 .34rem .1rem}
+.group h2:after{display:none}
+.group h2:before{content:'';height:1px;background:var(--line);flex:0 0 1rem}
+.group:nth-of-type(odd){background:#f6f5ec70}
+.view{font:600 .84rem/1.38 var(--ui);color:var(--soft);margin-bottom:.62rem}
+.mode{font:600 .88rem/1.35 var(--ui);color:var(--pine);display:flex;align-items:center;gap:.36rem;cursor:pointer}
+.mode input{accent-color:var(--pine);width:1rem;height:1rem}
+article:has(.mode input:checked) :is(.cast,.view,.summary){display:none}
+article:has(.mode input:checked) .turn{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 .65rem;flex-wrap:wrap;gap:.5rem}
+.toolbar .jump{font-size:.81rem;display:flex}
+.rank{display:flex;gap:.42rem;flex-wrap:wrap;margin:.65rem 0;align-items:center}
+.rank b{color:var(--forest);min-width:7rem;font-size:.88rem}
+.rank .none{padding:.42rem .6rem}
+.entry textarea{margin-top:.35rem}
+.entryhead{margin-bottom:.4rem}
+.dialogtop,.dialogfoot{z-index:1}
+.entryhead .result{font-size:.77rem}
+.jump a{min-width:1.85rem}
+@media(max-width:820px){.copy,.copy+.copy{padding:.3rem .8rem}.toolbar .jump{display:none}.group{padding:.96rem 0}.seed p{font-size:1rem}}
+@media(max-width:650px){.seed>div{display:block}.seed .tag{display:block;margin:.2rem 0}.heads{display:none}.twins{grid-template-columns:minmax(0,1fr);gap:.5rem}.copy,.copy+.copy{background:#fffef8;padding:.8rem .83rem .95rem;border:1px solid var(--line);border-radius:.3rem}.copy h3{display:block;margin-bottom:.45rem}.group h2{margin:0 0 .45rem}.toolbar{margin-bottom:.25rem}.rank b{min-width:100%}.rank .none{font-size:.77rem;padding:.34rem .4rem}.rank{gap:.3rem}.entryhead{flex-direction:column;align-items:flex-start;gap:.25rem}.entry textarea{min-height:4.5rem}.dialogfoot .line{gap:.35rem}.intro{margin:1.5rem auto 1rem}.seed{margin-bottom:1.1rem}nav a{font-size:.81rem}.brand{font-size:.66rem}h1{font-size:2.25rem}}
+@media print{.toolbar,.mode,.guide,.heads{display:none}.group,.intro,.seed{padding:.4rem 0;margin:0 auto}.seed p{font-size:9pt}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.copy,.copy+.copy{padding:.26rem .65rem}.copy p+p{margin-top:.25rem}.copy h3{display:block;margin-bottom:.22rem}.cast,.view,.summary{display:block!important}.view{font-size:8pt}}
+main{max-width:1260px}
+header{gap:.5rem}
+nav a{font-size:.95rem}
+.intro{max-width:48rem}
+.intro .guide{margin:1.1rem 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(17rem,1fr);gap:clamp(1.2rem,3vw,2.75rem);align-items:start}
+.readrow{border-top:1px solid var(--line);padding:1.45rem 0}
+.readrow h2{margin:.1rem 0 .8rem}
+.text p+p{margin-top:.62rem}.text b{color:var(--pine)}
+.notefield{font:500 .86rem/1.45 var(--ui);color:var(--soft);display:block}
+.notefield textarea{margin-top:.65rem;min-height:7rem;font:400 .98rem/1.52 var(--ui);border-color:#ced5c9;background:#fffefc}
+.notefield textarea:not(:placeholder-shown){border-left:3px solid var(--pine);background:#f5f8ef}
+input[type=checkbox]{accent-color:var(--pine);height:1rem;width:1rem}
+.check{display:flex;align-items:center;gap:.45rem;font:520 .9rem/1.4 var(--ui);color:var(--pine);margin-top:.75rem}
+.overall{background:#f1f3e9;padding:1rem 1.25rem;border-radius:.4rem;align-items:center}
+.overall p{font-size:1.05rem}.overall .notefield textarea{min-height:6rem}
+.notesbar{border-block:1px solid var(--line);position:sticky;top:0;z-index:3;background:var(--paper);padding:.64rem 0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;font:600 .87rem/1.45 var(--ui);color:var(--pine)}
+.notesbar .jump{display:flex;flex-wrap:wrap}
+.notesbar .jump a{font-size:.84rem;padding:.34rem .6rem}
+.readrow,.overall{scroll-margin-top:5rem}
+.readrow:target h2,.overall:target h2{color:var(--pine)}
+#export{font:400 .97rem/1.5 var(--ui);border:none;background:#fffef8;min-height:40vh;border-radius:0;padding:1.15rem 1.5rem}
+.tail a:last-child{margin-left:auto}
+.stamp{font:500 .82rem/1.5 var(--ui);padding:.8rem 0;color:var(--soft)}
+.js .counter{padding-inline:.48rem}
+@media(max-width:760px){.workspace{grid-template-columns:1fr;gap:.92rem}.notefield textarea,.overall .notefield textarea{min-height:4.7rem;margin-top:.34rem;font-size:1rem}.brand .series{display:none}.notesbar .jump{gap:.24rem}.notesbar .jump a{padding:.33rem .42rem}.notesbar .btn{font-size:.78rem;padding:.42rem .52rem}.readrow{padding:1.25rem 0}.overall{padding:.85rem}.intro .guide{font-size:.88rem}.notesbar .long{display:none}.tail{font-size:.84rem}.stamp{font-size:.79rem}}
+@media(max-width:400px){.notesbar .jump a{padding:.28rem .36rem}.notesbar{gap:.35rem}.notesbar .btn{font-size:.76rem}nav a{font-size:.86rem}}
+@media print{.notesbar,.notefield,.overall,.stamp,.help{display:none}.workspace{display:block}.readrow{break-inside:avoid;padding:.5rem 0}.text p+p{margin-top:.25rem}.intro{margin-bottom:.65rem}article{break-before:page}article:first-of-type{break-before:auto}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Experiment M</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+
+<nav aria-label="Fresh story plans">
+<a href="#table"><span>01</span>Table Nine</a>
+<a href="#return"><span>02</span>The Long Return</a>
+<a href="#lights"><span>03</span>The House Lights</a>
+<a href="#goat"><span>04</span>The Guest of Honour</a>
+</nav>
+<article id="table" aria-labelledby="table-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Family drama</p>
+<h1 id="table-title">Table Nine</h1>
+<p class="prompt">Write a contemporary family drama. While setting the tables for a wedding supper, a woman who works for a caterer discovers that her estranged son is the groom.</p>
+<p class="guide">Which actions or reactions, if any, feel hard to believe? Leave notes where they occur, or use the overall box at the end.</p></div>
+<div class="notesbar"><div class="jump"><a href="#table-cast">Cast</a><a href="#table-1" aria-label="Scene 1">1</a><a href="#table-2" aria-label="Scene 2">2</a><a href="#table-3" aria-label="Scene 3">3</a><a href="#table-4" aria-label="Scene 4">4</a><a href="#table-5" aria-label="Scene 5">5</a><a href="#table-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="table-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Rita Cole</b> <span>Get through her first shift as lead server without losing the steady hours that come with it.</span></p>
+<p><b>Dan Cole</b> <span>Get married without another public fight about the years he spent looking after his father.</span></p>
+<p><b>Kit Mercer</b> <span>Give Dan the quiet wedding he asked for without starting their marriage with a lie.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="Table Nine · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="table-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Rita Cole</h2><div class="text"><p class="summary">Rita has taken a last-minute shift at a converted mill. The seating plan uses first names. At table nine she unwraps the photograph that is to stand at a place set for the groom’s late father.</p><p><b>Turn</b> <span>It is a photograph Rita took. In the corner, reflected in the windscreen of their old van, she can see herself.</span></p><p><b>Outcome</b> <span>Rita finds the groom’s first name on the plan, takes off her apron and heads for the staff exit.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="Table Nine · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="table-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Kit Mercer</h2><div class="text"><p class="summary">Kit recognizes Rita from Dan’s childhood pictures. She catches her at the door. Rita asks Kit to tell the catering manager she was taken ill.</p><p><b>Turn</b> <span>Kit tells her the manager has already sent the standby crew home. From the yard Rita can see her new team waiting for her to assign tables.</span></p><p><b>Outcome</b> <span>Rita agrees to run service from the kitchen. Kit promises to tell Dan before he comes inside.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="Table Nine · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="table-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Dan Cole</h2><div class="text"><p class="summary">Dan goes straight to the kitchen. For three years Rita sent money while he washed his father and slept downstairs beside him. At the funeral she called those years the best thing that ever happened to her boy. They haven’t spoken since.</p><p><b>Turn</b> <span>Rita says she still believes that. Dan tells her to stay on her side of the swing doors.</span></p><p><b>Outcome</b> <span>He goes back to Kit and asks her to leave his father’s empty place exactly as it is.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="Table Nine · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="table-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Rita Cole</h2><div class="text"><p class="summary">The kitchen runs out of clean forks before dessert. Rita rolls up her sleeves and works the sink while her team clears the room.</p><p><b>Turn</b> <span>Dan comes in carrying the place card from table nine. He writes his mother’s name on the back and asks her to sit in his father’s chair.</span></p><p><b>Outcome</b> <span>Rita makes him wait while she finishes the last tray. Then she hands her apron to her deputy.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="Table Nine · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="table-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Dan Cole</h2><div class="text"><p class="summary">Rita sits down beside him. Several guests who heard the funeral speech are close enough to hear them now.</p><p><b>Turn</b> <span>Dan asks her to tell the table what it cost him to stay. She starts to talk about the money she sent.</span></p><p><b>Outcome</b> <span>Dan turns the card back over to his father’s name. Rita stays in the chair through dessert, with the card facing her.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="Table Nine · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="table-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="Table Nine · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#table">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#return">The Long Return →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="return" aria-labelledby="return-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Ghost story</p>
+<h1 id="return-title">The Long Return</h1>
+<p class="prompt">Write a ghost story about the last ferry to a small island. In the middle of the crossing, a passenger asks the ferryman to turn back for someone who has been dead for twenty years.</p>
+<p class="guide">Which actions or reactions, if any, feel hard to believe? Leave notes where they occur, or use the overall box at the end.</p></div>
+<div class="notesbar"><div class="jump"><a href="#return-cast">Cast</a><a href="#return-1" aria-label="Scene 1">1</a><a href="#return-2" aria-label="Scene 2">2</a><a href="#return-3" aria-label="Scene 3">3</a><a href="#return-4" aria-label="Scene 4">4</a><a href="#return-5" aria-label="Scene 5">5</a><a href="#return-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="return-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Ned Bell</b> <span>Finish his last shift before retirement without losing anyone else to the water.</span></p>
+<p><b>June Wick</b> <span>Get her twin sister May home before the house they grew up in is pulled down.</span></p>
+<p><b>May Wick</b> <span>Take the crossing she paid for on the last evening of her life.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The Long Return · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="return-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Ned Bell</h2><div class="text"><p class="summary">Ned owns the little motor launch and crews it alone. His only passenger tonight is June. She boards with a suitcase to collect the last things from her mother’s house. The demolition men are due on the island at dawn.</p><p><b>Turn</b> <span>Halfway across, June asks him to go back for May.</span></p><p><b>Outcome</b> <span>Ned keeps the bow pointed at the island. He carried May’s coffin on this boat twenty years ago.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The Long Return · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="return-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; June Wick</h2><div class="text"><p class="summary">June takes two chipped cups from her bag. She tells Ned that when she took them off the shelf in her mainland flat this morning, a drop of tea was still warm in May’s.</p><p><b>Turn</b> <span>Ned tells her he has heard May calling from the mainland steps on every last crossing since the funeral. Each time he turned back she vanished before he could reach her.</span></p><p><b>Outcome</b> <span>June leaves May’s cup beside the wheel. Ned keeps going.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The Long Return · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="return-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Ned Bell</h2><div class="text"><p class="summary">May died waiting on the steps during a winter flood. Ned had refused to sail in the high water. For years he has put her unused ticket under the glass of the compass.</p><p><b>Turn</b> <span>A wet hand lifts the glass from inside. A child’s voice asks whether the gentleman means to take her fare twice.</span></p><p><b>Outcome</b> <span>Ned stops the engine. The ticket has gone. In its place lies a clean round disc of paper the size of his ticket punch.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The Long Return · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="return-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; June Wick</h2><div class="text"><p class="summary">June wants Ned to turn back. He asks how May used to get to the island when their mother could afford only one fare.</p><p><b>Turn</b> <span>June remembers lying under the seats beneath May’s school coat. She looks down. Two bare feet stick out beneath the bench she is sitting on.</span></p><p><b>Outcome</b> <span>June begs Ned to keep going. She takes hold of the little wet ankles. If he turns back, she knows what will happen before they reach the steps.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The Long Return · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="return-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Ned Bell</h2><div class="text"><p class="summary">Ned starts the engine and takes the launch in. June carries both cups up the path. The wet prints of a child’s feet keep pace with her all the way to the house.</p><p><b>Turn</b> <span>Ned bends to pick up the disc. He sees a second set of prints, much larger, leading from the wheel to the stern.</span></p><p><b>Outcome</b> <span>On the mainland steps, a man in Ned’s old oilskins is calling for the boat to come back.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The Long Return · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="return-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="The Long Return · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#return">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#lights">The House Lights →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="lights" aria-labelledby="lights-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Period suspense · 1924</p>
+<h1 id="lights-title">The House Lights</h1>
+<p class="prompt">Write a suspense story set in a small cinema in 1924. Halfway through a silent comedy, the pianist sees the man she has spent two years trying to find. He takes the seat directly behind her.</p>
+<p class="guide">Which actions or reactions, if any, feel hard to believe? Leave notes where they occur, or use the overall box at the end.</p></div>
+<div class="notesbar"><div class="jump"><a href="#lights-cast">Cast</a><a href="#lights-1" aria-label="Scene 1">1</a><a href="#lights-2" aria-label="Scene 2">2</a><a href="#lights-3" aria-label="Scene 3">3</a><a href="#lights-4" aria-label="Scene 4">4</a><a href="#lights-5" aria-label="Scene 5">5</a><a href="#lights-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="lights-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Dora Pike</b> <span>Keep the man who robbed her father’s cinema from disappearing a second time.</span></p>
+<p><b>Len Pike</b> <span>Keep his sister safe and the family picture house open.</span></p>
+<p><b>Vic Shaw</b> <span>Recover the week’s takings his partner hid in the cinema while Vic was serving time under a false name.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The House Lights · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lights-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Dora Pike</h2><div class="text"><p class="summary">Dora plays for the last house on Saturday night. Two years ago Vic Shaw beat her father so badly he still walks with a stick and vanished with the week’s takings. Dora keeps a heavy spanner beside the pedals. She has rehearsed turning on Shaw with it a hundred times.</p><p><b>Turn</b> <span>During a chase on the screen, a familiar voice behind her says, “Still playing too fast.”</span></p><p><b>Outcome</b> <span>Dora reaches down with her right hand, keeping the chase going with her left.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The House Lights · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lights-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Dora Pike</h2><div class="text"><p class="summary">In the polished wood above the keys she sees Shaw open his coat. His pistol rests across his knee. A little girl in the next seat leans over the armrest to see what he has.</p><p><b>Turn</b> <span>Dora brings her empty hand back up and launches into a wedding march as the comedian goes through a window.</span></p><p><b>Outcome</b> <span>The audience howls. High in the projection box, Len reaches for the light switch.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The House Lights · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lights-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Len Pike</h2><div class="text"><p class="summary">Ever since the robbery, a wedding march in the wrong picture has meant trouble at the piano. Len can flood the auditorium with light from the box. From the lit screen he can just make out the front row.</p><p><b>Turn</b> <span>Light from a snow scene catches the barrel across Shaw’s knee. Len leaves the house dark and sends the relief operator for the constable in the square.</span></p><p><b>Outcome</b> <span>Len takes the side stairs two at a time, his usher’s torch in his hand.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The House Lights · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lights-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Dora Pike</h2><div class="text"><p class="summary">Shaw tells her to open the piano. His partner tuned it the morning after the robbery and died before Vic got out of prison. Dora remembers her father paying for a tuning nobody had ordered.</p><p><b>Turn</b> <span>Len tells the mother he needs her in the lobby. She takes the child by the hand. Shaw catches sight of Len as they clear the row.</span></p><p><b>Outcome</b> <span>Shaw rises with the pistol. Dora kicks the piano stool back into his shins.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The House Lights · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lights-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Len Pike</h2><div class="text"><p class="summary">Shaw falls across the seats. Len and two men in the front row hold him down. Dora picks up the spanner. Len begs her to remember who will have to look after their father if she goes to prison.</p><p><b>Turn</b> <span>Dora swings. She smashes the lock off the piano lid. A canvas bag drops from the case and splits, sending silver rolling down the boards.</span></p><p><b>Outcome</b> <span>When the constable arrives, half the front row is on its knees collecting silver for Len in a hat. Dora is still hitting the piano.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The House Lights · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="lights-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="The House Lights · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#lights">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#goat">The Guest of Honour →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="goat" aria-labelledby="goat-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Farce</p>
+<h1 id="goat-title">The Guest of Honour</h1>
+<p class="prompt">Write a silly farce set at a village fête. A retired headmistress has been hired to keep a prize goat out of the annual group photograph. When the photographer arrives, the goat is wearing the headmistress’s hat.</p>
+<p class="guide">Which actions or reactions, if any, feel hard to believe? Leave notes where they occur, or use the overall box at the end.</p></div>
+<div class="notesbar"><div class="jump"><a href="#goat-cast">Cast</a><a href="#goat-1" aria-label="Scene 1">1</a><a href="#goat-2" aria-label="Scene 2">2</a><a href="#goat-3" aria-label="Scene 3">3</a><a href="#goat-4" aria-label="Scene 4">4</a><a href="#goat-5" aria-label="Scene 5">5</a><a href="#goat-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="goat-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Iris Pratt</b> <span>Collect the fee she needs to get her concert accordion out of the pawnshop.</span></p>
+<p><b>Bert Lyle</b> <span>Get his goat into the village calendar before the animal retires from the show circuit.</span></p>
+<p><b>Fran Snow</b> <span>Sell enough prepaid calendars to cover the cost of printing them.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The Guest of Honour · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="goat-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Iris Pratt</h2><div class="text"><p class="summary">The fête committee has promised Iris forty pounds if the annual photograph contains no goat. Last year the goat ate the mayor’s sash. Iris has until the pawnshop closes at five to turn forty pounds into an accordion.</p><p><b>Turn</b> <span>Bert arrives leading the goat in Iris’s best straw hat. He has borrowed it from the unattended fancy dress stall.</span></p><p><b>Outcome</b> <span>Iris trades her handbag for the lead and marches the goat to the empty produce tent.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The Guest of Honour · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="goat-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Bert Lyle</h2><div class="text"><p class="summary">Bert stands outside the tent rattling a biscuit tin. The goat plants her feet. Through a gap in the canvas he sees Iris feeding her the prize cabbages.</p><p><b>Turn</b> <span>Bert cancels his order for thirty calendars unless the goat can be in the photograph. Fran, the photographer, gives him his deposit back.</span></p><p><b>Outcome</b> <span>Fran counts what remains in the cashbox. Without Bert’s order she is thirty calendars short of breaking even.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The Guest of Honour · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="goat-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Fran Snow</h2><div class="text"><p class="summary">Fran asks Iris to let the goat stand behind the shortest councillor. Iris turns the councillor sideways to demonstrate the difficulty.</p><p><b>Turn</b> <span>Fran offers Iris fifty pounds out of her own pocket to put the goat in the front row. Bert puts his deposit back on the table.</span></p><p><b>Outcome</b> <span>Iris walks the goat out of the tent and sits her in the mayor’s chair.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The Guest of Honour · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="goat-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Iris Pratt</h2><div class="text"><p class="summary">The committee orders the goat removed. Iris dismisses the committee and announces that the official village photograph will be taken on her terms.</p><p><b>Turn</b> <span>The chairman hands her his chain of office. The committee files into the back row in order of height.</span></p><p><b>Outcome</b> <span>Fran takes the photograph. Bert pays the balance and Iris collects her fifty pounds.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The Guest of Honour · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="goat-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Fran Snow</h2><div class="text"><p class="summary">At five to five Iris appears at the pawnshop with the goat still attached to her wrist. Bert has gone home with her handbag.</p><p><b>Turn</b> <span>Fran follows to get a picture for the back cover. The first wheeze of the accordion brings the goat to her hind legs.</span></p><p><b>Outcome</b> <span>Bert orders another dozen calendars when he sees his goat dancing with the woman who once expelled him.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The Guest of Honour · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="goat-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="The Guest of Honour · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#goat">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#table">Return to Table Nine →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+</main>
+<dialog aria-labelledby="title-notes">
+<div class="dialogtop"><div class="line"><h2 id="title-notes">Reading notes</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<p class="help">Copy your notes into chat to share them. Nothing is sent automatically. Return to a plan to edit your notes.</p></div>
+<textarea readonly id="export" aria-label="Notes for all plans" placeholder="Your observations will appear here."></textarea>
+<div class="dialogfoot"><p class="feedback" role="status"></p><div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div></div>
+</dialog>
+<script>
+(()=>{
+const $=(q,x=document)=>x.querySelector(q)
+const all=(q,x=document)=>Array.from(x.querySelectorAll(q))
+const stories=all('article'),links=all('nav a'),dialog=$('dialog'),feedback=$('.feedback'),output=$('#export')
+function note(story){
+ const lines=all('[data-topic]',story).filter(x=>x.value.trim()).map(x=>x.dataset.topic+' — '+x.value.trim())
+ if($('.check input',story).checked)lines.push('No significant concerns')
+ return lines.length?[$('h1',story).textContent,...lines].join('\n'):''
+}
+function update(){
+ const notes=stories.map(note).filter(Boolean)
+ $('#count').textContent=notes.length+' / 4'
+ output.value=notes.length?'Experiment M · First reading\n\n'+notes.join('\n\n'):''
+ feedback.textContent=''
+}
+function show(){
+ const id=location.hash.slice(1),current=stories.find(x=>x.id===id.split('-')[0])||stories[0]
+ stories.forEach((s,i)=>{
+   s.classList.toggle('current',s===current)
+   if(s===current)links[i].setAttribute('aria-current','page')
+   else links[i].removeAttribute('aria-current')
+ })
+ const target=document.getElementById(id)
+ if(target&&target!==current&&current.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+ update()
+}
+for(const a of all('a[href^="#"]'))a.onclick=ev=>{if(location.hash===a.hash){ev.preventDefault();show()}}
+addEventListener('hashchange',show)
+for(const btn of all('[data-notes]'))btn.onclick=()=>{update();dialog.showModal();output.scrollTop=0}
+$('main').addEventListener('input',update)
+$('.close').onclick=()=>dialog.close()
+function ready(){if(!output.value)feedback.textContent='Add a note or mark a plan as having no significant concerns.';return !!output.value}
+$('#copy').onclick=async()=>{
+ if(!ready())return
+ try{await navigator.clipboard.writeText(output.value);feedback.textContent='Copied. Paste your notes into chat.'}
+ catch{output.focus();output.select();feedback.textContent='Copy the selected text and paste it into chat.'}
+}
+$('#download').onclick=()=>{
+ if(!ready())return
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([output.value+'\n'],{type:'text/plain;charset=utf-8'}))
+ a.download='Open-Hollywood-Experiment-M-notes.txt';a.href=url;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+ feedback.textContent='Check your downloads for the text file.'
+}
+document.documentElement.classList.add('js')
+show()
+})()
+</script>
+</body>
+</html>

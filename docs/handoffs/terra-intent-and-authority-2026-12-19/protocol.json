@@ -1,0 +1,283 @@
+{
+  "study": "Experiment M - intent and authority in character behavior v1",
+  "references": {
+    "docs/handoffs/terra-fixed-endings-2026-12-19/protocol.json": "62a50edc955d027d64b83b22a2501828ecd14d622451ed49b4c3751cd2c8b83b",
+    "docs/handoffs/terra-fixed-endings-2026-12-19/records.json": "fa7703904ef9d7d9e5d7e71865a3ed5781250a8ff9097dac9d3331034f48ed0f",
+    "docs/handoffs/terra-character-review-2026-12-19/protocol.json": "f9cc7f5cb76a8af2b037eb64f8ca43361bbc9e9892b7bcd7285a4eccb8447417",
+    "docs/handoffs/terra-character-review-2026-12-19/records.json": "ee88f464cb165bbc647475b5d2e251fcb5ad3162b2ba6207abd704475ba285cc",
+    "docs/handoffs/terra-character-review-2026-12-19/comparison.json": "3453e7f4c7adeee7816c06c90811ac36c8d2f48b6c24eaec2e9fc493584db40b",
+    "docs/handoffs/terra-character-review-2026-12-19/criteria.json": "49e85df4ffe53ccba33b75c32e42942202b3c8a206ea81efdb6fa47e8e94866a",
+    "docs/handoffs/terra-intent-and-authority-2026-12-19/plans.json": "d4a551bf147c55d62f396666847875615c6ae9516ecf98cb34d37f0f3cec1916"
+  },
+  "rules": [
+    "Two fresh independent reviews per draft. Retain L review B, then compare with B plus only the two additional questions. Alternate order within the known and fresh sets. Exactly match the earlier control requests on both Westerns.",
+    "Supply only writing_prompt and plan from the K Westerns or the four new offline story plans. No title, label, other drafts, plans for revisions, ratings, diagnostic targets, examples, prior reviews, historical assumptions or suggested fixes. Keep schemas and limits identical. Up to four findings per review, including zero.",
+    "Keep model reports and editorial checks separate from the fresh reading copies. Record the producer’s concerns before revealing reports. Evaluate known and fresh sets separately, including unsupported objections to already justified behavior. Do not interpret silence as explicit recognition.",
+    "No training, automatic selection, production changes or plan rewrites. Up to 12 generations. No retries or shared reservations. A missing receipt counts as the full individual slot."
+  ],
+  "questions": [
+    "Immediately before the situation changes, what does each character know, expect and intend to do? What new information would justify changing that intention?",
+    "What gives each character the ability or authority to carry out the action they are considering?"
+  ],
+  "assessment_sha256": "5f2f6b82aba3b0b61d85d6e6c192c7d82935998c3cf15a82c77a91059db47d59",
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "889f054e8be6d25feaf4334625f04a5d856c3ffeaae433e4f9d74e9a789d606b",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 12,
+    "technical_retries": 0,
+    "provider_usd": "0.18",
+    "review_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "coat",
+      "plan": 1,
+      "k_call": 1,
+      "sha256": "bacb2a6ce6ef6d69aeed272d76670f6bf9111ddcdea7da3f1ab4f5c228da6892",
+      "plan_sha256": "c444c4a8c1b76fec9276c9c570a28bcdbe2b0573d6c107849f715762262672a4"
+    },
+    {
+      "slug": "coat",
+      "plan": 2,
+      "k_call": 2,
+      "sha256": "0d5342cb6a2e3908bbfc63c2637e8e9d19c722a4d8cada3e2f6ec6d4e70d727f",
+      "plan_sha256": "99173061615abaf8a3518c3506446597f88b01a6e4afc46f18d98f80490c2b5c"
+    },
+    {
+      "slug": "table",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "3fb6c6490e2dfe7be3e5062ca2c1eda2d0ae3ebebd6e5e511f3d126ef3137582",
+      "plan_sha256": "250537efd510caf511c2cbe518e34fad3281859bf7b72385cda0728ae8150921"
+    },
+    {
+      "slug": "return",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "3ee278b0a67419fc7255c8dc57627407b9987657391fc2b849aee2a665fb1674",
+      "plan_sha256": "292519eaef251ed1eebe53544916d293309f6f014ced4908899beca4d8a4a772"
+    },
+    {
+      "slug": "lights",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "34bc30cc2b544d1379be0150ef7c71dd6270ac1a2f9c99364c0cd3b9fe2638e5",
+      "plan_sha256": "089893a6f6af379a9dfccb7e490af64c5e07f170be9487890c571f3ad1ca6aa1"
+    },
+    {
+      "slug": "goat",
+      "plan": 1,
+      "k_call": null,
+      "sha256": "f46d52bc9b50a83023c1865273115214eb73c6fb700c2cae1d7e73c259ae13d5",
+      "plan_sha256": "0ee72471c4a5d6de08c7f66425ff35e45889dcea2d0f2b4aaa8aa457d21a6a55"
+    }
+  ],
+  "instructions": {
+    "B": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "B+": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\nImmediately before the situation changes, what does each character know, expect and intend to do? What new information would justify changing that intention?\nWhat gives each character the ability or authority to carry out the action they are considering?\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan."
+  },
+  "schemas": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ]
+              },
+              "established": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scene",
+              "established",
+              "missing"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 9,
+      "case": 5,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 10,
+      "case": 5,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 11,
+      "case": 6,
+      "arm": "B+",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 12,
+      "case": 6,
+      "arm": "B",
+      "kind": "review",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    }
+  ]
+}

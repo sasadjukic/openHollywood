@@ -1,0 +1,74 @@
+{
+  "experiment": "M",
+  "date": "2026-12-20",
+  "format": "Scene-by-scene paraphrases of the independent first reading, recorded before releasing the reports. No scores for human feel or potential. An omitted scene indicates no note, not a rating.",
+  "stories": [
+    {
+      "slug": "table",
+      "title": "Table Nine",
+      "no_significant_concerns": true,
+      "notes": [],
+      "overall": "The actions are believable. Some emotions feel flat."
+    },
+    {
+      "slug": "return",
+      "title": "The Long Return",
+      "no_significant_concerns": null,
+      "notes": [
+        {
+          "scene": 1,
+          "text": "The cast entry in the present tense suggested May was alive. With June as the only passenger, why would she wait until halfway to notice or ask about her sister?"
+        },
+        {
+          "scene": 2,
+          "text": "The cups and tea register, but whose funeral is Ned referring to? If he knows May died, his response to June needs explanation. The reader is willing to wait for one."
+        },
+        {
+          "scene": 3,
+          "text": "May’s death feels certain here. The fare suggests the ghost is May. Ned knew about the death all along, but his earlier response did not convey that knowledge."
+        },
+        {
+          "scene": 4,
+          "text": "Why does June reverse her request when she sees the feet? June seems to know what turning back would mean, but the reader does not."
+        },
+        {
+          "scene": 5,
+          "text": "The final scene does not resolve the earlier questions about the characters’ choices."
+        }
+      ],
+      "overall": "An opening mystery is welcome. The motives and reversals still feel unresolved at the end."
+    },
+    {
+      "slug": "lights",
+      "title": "The House Lights",
+      "no_significant_concerns": null,
+      "notes": [
+        {
+          "scene": 1,
+          "text": "Why does Vic choose a packed performance when he could seek the money with fewer witnesses?"
+        },
+        {
+          "scene": 2,
+          "text": "The reader takes the child to have seen the gun. How do she and Vic react to each other? If she only appears here, what function does she serve?"
+        },
+        {
+          "scene": 4,
+          "text": "Remembering the tuning two years later stretches belief a little, but the reader accepts it."
+        }
+      ],
+      "overall": "Vic’s timing and the purpose of the girl remain the main concerns."
+    },
+    {
+      "slug": "goat",
+      "title": "The Guest of Honour",
+      "no_significant_concerns": null,
+      "notes": [
+        {
+          "scene": 4,
+          "text": "The limits of the committee’s power are unclear. In a farce the reader is willing to grant Iris the final say."
+        }
+      ],
+      "overall": "The amounts were hard to follow, but the characters pursuing their own interests felt plausible."
+    }
+  ]
+}
