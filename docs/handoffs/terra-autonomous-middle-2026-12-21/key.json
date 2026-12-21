@@ -1,0 +1,36 @@
+{
+  "study": "Experiment T - autonomous refinement of two middles v1",
+  "stories": [
+    {
+      "slug": "lesson",
+      "order": [
+        "candidate",
+        "original"
+      ],
+      "decision": {
+        "decision": "revise",
+        "changed": [
+          "scene_3",
+          "scene_4"
+        ],
+        "scenes_sha256": "80d7023e20a13341615e5f8ffa462948625ad9eefbe5e381b2c39580add48261"
+      },
+      "observation": "Terry’s response to Jo asking him to leave can make her success feel less like a simple escape and give his later drawing more emotional weight."
+    },
+    {
+      "slug": "bertie",
+      "order": [
+        "original",
+        "candidate"
+      ],
+      "decision": {
+        "decision": "revise",
+        "changed": [
+          "scene_3"
+        ],
+        "scenes_sha256": "bed6a0e77f256baaf1e038e1cc2cc012bce4c78c84eaacae93cf9a8237df5096"
+      },
+      "observation": "Pam’s decision to expose Sylvia’s divorce can provoke Sylvia into staging the duet, turning their rivalry into an accidental partnership."
+    }
+  ]
+}

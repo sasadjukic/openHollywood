@@ -80,6 +80,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment S · Can Terra repeat a preference in the farce? · COMPLETE · 2026-12-21.** Six independent Method A readings of *Bertie’s Last Request* selected the first text six times. Both plans won three times. The reasons favored surprise in one order and preparation in the other. Neither plan was rejected. Proposed Experiment T would test independent revision while distinguishing story problems from taste. [Reader](../docs/handoffs/terra-farce-order-2026-12-21/comparison.html) · [Assessment](../docs/handoffs/terra-farce-order-2026-12-21/README.md) · [Checks](../docs/handoffs/terra-farce-order-2026-12-21/verification.json).
 
+**Experiment T · Independent development of the middle · COMPLETE · 2026-12-21.** The producer rated all four plans sound, preferred Terra’s revision of the family drama and called the farce a tie. Jo looks for Terry after asking him to leave, but the later exchange about the flat is intact. The farce adds a motive without a new action. Proposed Experiment U would test whether a follow-up question helps carry a response into a later decision. [Comparison](../docs/handoffs/terra-autonomous-middle-2026-12-21/comparison.html) · [Assessment](../docs/handoffs/terra-autonomous-middle-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-autonomous-middle-2026-12-21/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

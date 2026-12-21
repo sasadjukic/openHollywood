@@ -1,0 +1,13 @@
+{
+  "order": {
+    "lesson": [
+      "candidate",
+      "original"
+    ],
+    "bertie": [
+      "original",
+      "candidate"
+    ]
+  },
+  "nonce": "a6d88b62f7ad61ae45a9eb98375b620e"
+}

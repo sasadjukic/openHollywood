@@ -1,0 +1,29 @@
+{
+  "study": "Experiment T · Blind reading",
+  "date": "2026-12-21",
+  "stage": "Producer responses before the reveal. Text preserved from chat with formatting and trailing spaces removed.",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound"
+      },
+      "concerns": "I like scene 3 in plan 1, but scene 4 does not offer me as good dramatic closure as the one we had in one of our last plans (forgot which experiment it was).\n\nPlan 2 is one of our original plans for this story. There are no major concerns about it, except, I believe I raised questions about level of drama in it.",
+      "preference": "Plan One",
+      "worth_keeping": "Plan 1 could use a better closure for scene 3. Plan 2 could use more drama. So, we need to pick our poison here. Plan 1 is a bit closer to what I consider our best plan (the one where scene 4 closed nicely on conflict in scene 3).\n\nOne idea that literally just crossed my mind for plan 1 is this: in scene 4, when Terry heads back to the bakery, Jo's route takes her to the intersection Terry needs to cross to reach the bakery. Depending on what kind of intersection this is (with or without traffic lights, with stop sign and pedestrian crossing, etc...) we could get this awkward moment that Jo handles perfectly. After all, her dad would be the pedestrian she needs to yield to. This is just an idea, and it doesn't necessarily take away anything from our current plans offer."
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound"
+      },
+      "concerns": null,
+      "preference": "Tie",
+      "worth_keeping": "These plans looks so similar, that I believe I noticed the difference only in one sentence upon the first read (outcome of scene 3). But the conclusion of the outcome in scene 3 appears identical. In essence, I'd consider these plans to be the same."
+    }
+  ]
+}

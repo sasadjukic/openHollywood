@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment T · What changed in the middle? · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+body:not(:has(#raw:checked)) .exact,body:not(:has(#editor:checked)) .note{display:none}
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+
+section.story{margin:2.6rem 0;scroll-margin-top:1rem}
+.story>h2{font-size:clamp(2rem,3.25vw,2.95rem);margin:.65rem 0}
+.lede{text-align:center;max-width:44rem;margin:.65rem auto 1.05rem}
+.overline{text-align:center}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.3rem auto 1rem;max-width:52rem}
+nav a{display:block;padding:1rem;background:#edf0e8;border-radius:.4rem;text-align:center;font:680 .98rem var(--sans);text-decoration:none}
+nav span{display:block;font-size:.83rem;font-weight:500;margin-top:.4rem}
+blockquote{max-width:44rem;margin:1rem auto 1.25rem;font:italic 1.14rem/1.55 Georgia,serif;text-align:center;color:#334b41}
+blockquote small{display:block;font:650 .77rem var(--sans);letter-spacing:.065em;text-transform:uppercase;color:var(--rust);margin-bottom:.45rem}
+.change{break-inside:avoid;margin:.6rem 0}
+.change h3{margin:.5rem 0;text-align:center;font-size:.81rem;color:var(--rust)}
+.cell{padding:.9rem 1.15rem}
+.cell .fact{font:640 .78rem/1.4 var(--sans);color:#43574a;margin-bottom:.45rem}
+.source .cell h3{margin-bottom:.6rem}
+mark{background:#f6e1c8;color:inherit;border-radius:.12rem;padding:.04em 0}
+.cell.revision mark{background:#d8ebd9}
+body:not(:has(#highlight:checked)) mark{background:none}
+hr{border:0;border-top:1px solid var(--line)}
+.fulltext{white-space:pre-line}
+.post{margin:1rem auto 1.25rem;max-width:46rem}
+.post h3{font:650 .88rem var(--sans);margin-bottom:.4rem}
+.post p+p{margin-top:.62rem}
+.story details{margin:1rem auto;max-width:58rem}
+.ref .cell{margin-top:.55rem}
+.ref p span{font:680 .81rem var(--sans);color:var(--green)}
+.ref p+p{margin-top:.7rem}
+@media(max-width:700px){nav a{padding:.72rem .5rem;font-size:.87rem}nav span{font-size:.77rem}.change{margin:1.3rem 0}.duo{gap:.36rem}.cell{font-size:1.02rem}.change h3{text-align:left}.story>h2{font-size:2rem}}
+@media print{nav,.options,details{display:none}section.story{break-inside:auto;margin:1.5rem auto}.story>h2{font-size:20pt}.change{break-inside:avoid}.cell{font-size:10pt;padding:.6rem}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}mark{font-weight:700}.post{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand">Open Hollywood <span>/ Terra · Experiment T</span></div><a href="reader.html">Blind reader ↗</a></header>
+<div class="intro"><div class="overline">Experiment T &nbsp; / &nbsp; The reveal</div><h1>What changed in the middle?</h1>
+<p>You rated all four plans sound. One new exchange changed how you felt about the driving lesson. In the farce, exactly six words separated the two versions.</p></div>
+<nav aria-label="Story results"><a href="#lesson">One More Lesson<span>Plan One · Terra’s revision preferred</span></a><a href="#bertie">Bertie’s Last Request<span>Tie · Terra revised Plan Two</span></a></nav>
+<div class="options"><label><input id="highlight" type="checkbox" checked>Highlight changed passages</label><label><input id="editor" type="checkbox" checked>Editorial notes</label></div>
+<p class="sub">All five changed fields appear below in your original reading order. Gold marks the earlier wording and green the revision. The quoted observations are Terra’s complete comments from the two generation calls.</p>
+<section class="story" id="lesson"><div class="overline">01 &nbsp; / &nbsp; Family drama</div>
+<h2>One More Lesson</h2><p class="lede">Your preference · <strong>Plan One</strong> &nbsp; / &nbsp; <a href="reader.html#lesson-3">Full plans</a></p>
+<blockquote><small>Terra’s observation</small><span>Terry’s response to Jo asking him to leave can make her success feel less like a simple escape and give his later drawing more emotional weight.</span></blockquote>
+<div class="change" id="lesson-scene_3-turn"><h3>Scene 3 · Turn</h3>
+<div class="duo"><div class="cell revision plan_one"><div class="fact">Plan One · Terra revision · Sound</div><p class="passage">Jo asks him to get out. <mark>Terry takes down his mirror and asks whether she wants him to wait. She says no.</mark></p></div><div class="cell original plan_two"><div class="fact">Plan Two · Original · Sound</div><p class="passage">Jo asks him to get out. <mark>He leaves his mirror clipped up and takes a seat on the wall.</mark></p></div></div></div>
+<div class="change" id="lesson-scene_3-outcome"><h3>Scene 3 · Outcome</h3>
+<div class="duo"><div class="cell revision plan_one"><div class="fact">Plan One · Terra revision · Sound</div><p class="passage"><mark>He walks away toward the bakery.</mark> Jo drives the test route without a fault; on the second circuit, <mark>she catches herself looking for him at the gate.</mark></p></div><div class="cell original plan_two"><div class="fact">Plan Two · Original · Sound</div><p class="passage">Jo drives the test route without a fault. On the second circuit <mark>Terry is telling a boy on a scooter how to take a corner.</mark></p></div></div></div>
+<div class="change" id="lesson-scene_4-summary"><h3>Scene 4 · Summary</h3>
+<div class="duo"><div class="cell revision plan_one"><div class="fact">Plan One · Terra revision · Sound</div><p class="passage"><mark>Terry is back at the bakery when Jo and Denise return. He hears </mark>Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p></div><div class="cell original plan_two"><div class="fact">Plan Two · Original · Sound</div><p class="passage"><mark>As they draw up Terry hears </mark>Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p></div></div></div>
+<div class="change" id="lesson-scene_4-outcome"><h3>Scene 4 · Outcome</h3>
+<div class="duo"><div class="cell revision plan_one"><div class="fact">Plan One · Terra revision · Sound</div><p class="passage">He hands the drawing to Denise through the window and <mark>goes back inside.</mark></p></div><div class="cell original plan_two"><div class="fact">Plan Two · Original · Sound</div><p class="passage">He hands the drawing to Denise through the window and <mark>walks back to the bakery.</mark></p></div></div></div>
+<aside class="note"><b>Editorial assessment</b> · Jo tells Terry she does not want him to wait and then looks for him at the gate. His leaving changes what she does and what the reader can infer about her. Scene 4 accounts for where Terry went. The question about the flat, Jo’s answer and passing the drawing to Denise play out as before. The new feeling has no clear effect on a subsequent decision.</aside>
+<details><summary>Your first reading · Plan One</summary><div class="post"><h3>Fundamentals</h3><p class="fulltext">I like scene 3 in plan 1, but scene 4 does not offer me as good dramatic closure as the one we had in one of our last plans (forgot which experiment it was).
+
+Plan 2 is one of our original plans for this story. There are no major concerns about it, except, I believe I raised questions about level of drama in it.</p></div><div class="post"><h3>Worth keeping</h3><p class="fulltext">Plan 1 could use a better closure for scene 3. Plan 2 could use more drama. So, we need to pick our poison here. Plan 1 is a bit closer to what I consider our best plan (the one where scene 4 closed nicely on conflict in scene 3).
+
+One idea that literally just crossed my mind for plan 1 is this: in scene 4, when Terry heads back to the bakery, Jo's route takes her to the intersection Terry needs to cross to reach the bakery. Depending on what kind of intersection this is (with or without traffic lights, with stop sign and pedestrian crossing, etc...) we could get this awkward moment that Jo handles perfectly. After all, her dad would be the pedestrian she needs to yield to. This is just an idea, and it doesn't necessarily take away anything from our current plans offer.</p></div></details>
+<details class="ref"><summary>Earlier comparison · Experiment R, Plan One</summary><p>The offline version you remembered. Terra never saw it in Experiment T.</p>
+<div class="duo"><div class="cell"><h3>Scene 3</h3><p><span>Summary</span> · <em>They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</em></p><p><span>Turn</span> · <em>Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.</em></p><p><span>Outcome</span> · <em>Before he can shut the door Jo asks Denise what she charges for hers.</em></p></div><div class="cell"><h3>Scene 4</h3><p><span>Summary</span> · <em>Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.</em></p><p><span>Turn</span> · <em>When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.</em></p><p><span>Outcome</span> · <em>Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.</em></p></div></div><p class="sub"><a href="../terra-conflict-comparison-2026-12-21/reader.html#lesson-3">Read both earlier plans</a></p></details>
+</section>
+<hr>
+<section class="story" id="bertie"><div class="overline">02 &nbsp; / &nbsp; Farce</div>
+<h2>Bertie’s Last Request</h2><p class="lede">Your preference · <strong>Tie</strong> &nbsp; / &nbsp; <a href="reader.html#bertie-3">Full plans</a></p>
+<blockquote><small>Terra’s observation</small><span>Pam’s decision to expose Sylvia’s divorce can provoke Sylvia into staging the duet, turning their rivalry into an accidental partnership.</span></blockquote>
+<div class="change" id="bertie-scene_3-outcome"><h3>Scene 3 · Outcome</h3>
+<div class="duo"><div class="cell original plan_one"><div class="fact">Plan One · Original · Sound</div><p class="passage">Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div><div class="cell revision plan_two"><div class="fact">Plan Two · Terra revision · Sound</div><p class="passage"><mark>Determined to get her own laugh,</mark> Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div></div></div>
+<aside class="note"><b>Editorial assessment</b> · The phrase gives Sylvia a possible reason to stage the trick. Both versions still deliver the farce. Remove the six added words and the original plan returns exactly. Sylvia already sits the sailors on the pulpit and asks for water. The tape, Pam’s singing and the shared bow are unchanged.</aside>
+<details><summary>Your first reading · Tie</summary><div class="post"><h3>Worth keeping</h3><p class="fulltext">These plans looks so similar, that I believe I noticed the difference only in one sentence upon the first read (outcome of scene 3). But the conclusion of the outcome in scene 3 appears identical. In essence, I'd consider these plans to be the same.</p></div></details>
+
+</section>
+<footer><a href="#top">Back to top ↑</a><a href="comparison.json">Field comparison</a><a href="producer-notes.json">Reading notes</a><a href="protocol.json">Protocol</a></footer>
+</main>
+</body>
+</html>

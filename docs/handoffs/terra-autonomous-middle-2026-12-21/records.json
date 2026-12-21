@@ -1,0 +1,397 @@
+{
+  "study": "Experiment T - autonomous refinement of two middles v1",
+  "protocol_sha256": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+  "usage": {
+    "calls": 2,
+    "input": 2278,
+    "output": 830,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.0069975"
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "e5ecc4467994394085f12ae02ae0866a895744c205f6e39e860d9a59d9030e96",
+      "parent_sha256": [
+        "8c0ed2eba3f8f837c78c37ba7df6902509b9fd658474b6249dde702c898a4d38",
+        "ff7560cd60af8394b0c619b8c0b05f65df36b1e1f7cd28a3e2b1b64bcffaf9eb"
+      ],
+      "request_sha256": "0cd47325a99dffc10e292f6d2a32a6fe490a6b8a8bb2527dc2b26340c696cca1",
+      "terra_sha256": "80cf33e5e3b7b32678c07aeccbda633f0122a2b3b9354235280d1159bf9596cc",
+      "input_versions": [
+        "76abc3d8-a13c-5bcb-aa3c-39b97d9b79ea",
+        "2a60790f-23b6-5e37-92a4-8f2b6a99a39c",
+        "f21b3635-955b-529a-899a-addb9127ce52",
+        "729e7cb4-4ab4-5baf-91c4-609162bbb10e",
+        "cf2e9857-227f-5318-a924-8dfe1ade48ca"
+      ],
+      "time": "2026-12-21T20:50:19.666235+00:00",
+      "protocol_sha256": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+      "reserved_usd": "0.015",
+      "counted_input": 1110,
+      "finished": "2026-12-21T20:50:28.861840+00:00",
+      "state": "valid",
+      "counted_usd": "0.0035375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "80cf33e5e3b7b32678c07aeccbda633f0122a2b3b9354235280d1159bf9596cc",
+        "input": 1110,
+        "output": 430,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1110,
+        "status": "completed",
+        "created_at": "2026-12-21T20:50:19+00:00",
+        "total_ms": 10617,
+        "estimated_usd": "0.0035375"
+      },
+      "response": {
+        "observation": "Terry’s response to Jo asking him to leave can make her success feel less like a simple escape and give his later drawing more emotional weight.",
+        "middle": {
+          "scene_2": {
+            "viewpoint": "Denise Holt",
+            "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+            "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+            "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+          },
+          "scene_3": {
+            "viewpoint": "Jo Price",
+            "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+            "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no.",
+            "outcome": "He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate."
+          },
+          "scene_4": {
+            "viewpoint": "Terry Price",
+            "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+            "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+            "outcome": "He hands the drawing to Denise through the window and goes back inside."
+          }
+        }
+      },
+      "decoded": {
+        "decision": "revise",
+        "changed": [
+          "scene_3",
+          "scene_4"
+        ],
+        "scenes_sha256": "80d7023e20a13341615e5f8ffa462948625ad9eefbe5e381b2c39580add48261"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n        \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "observation": {
+              "type": "string"
+            },
+            "middle": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene_2": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_3": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_4": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "scene_2",
+                    "scene_3",
+                    "scene_4"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observation",
+            "middle"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "38005c7c55d66de10601d90c2a020028726b650aaa58cfc6d6d1342188685094",
+      "parent_sha256": [
+        "ca762d29d10df357052d163c7757566cb37ceff738deab0de97a76ff53e26f5e",
+        "aebfce0dc2c992b7dc174585bfc33506ed512ecb0b379307dc32bc742ba64a73"
+      ],
+      "request_sha256": "54e98cb7348e0d4306e2373ff952e2f63c3cfa3a765ed22d72902c22ed7ed7a4",
+      "terra_sha256": "0661214a8b990e8541e40d1394d0d03096bcac642cc12db3e8bf9ef80f0bf608",
+      "input_versions": [
+        "261b06a4-eb50-5f7e-a02b-3e55b6038815",
+        "2a60790f-23b6-5e37-92a4-8f2b6a99a39c",
+        "fdb7c9d6-3306-5f6b-80f5-19ef8d0ddf1f",
+        "eba1196f-2a76-5c8f-a5b3-5499a470f458",
+        "d7c61ae9-2359-502e-9391-82f0ced7e353"
+      ],
+      "time": "2026-12-21T20:50:29.628655+00:00",
+      "protocol_sha256": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+      "reserved_usd": "0.015",
+      "counted_input": 1168,
+      "finished": "2026-12-21T20:50:37.297957+00:00",
+      "state": "valid",
+      "counted_usd": "0.00346",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "0661214a8b990e8541e40d1394d0d03096bcac642cc12db3e8bf9ef80f0bf608",
+        "input": 1168,
+        "output": 400,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1168,
+        "status": "completed",
+        "created_at": "2026-12-21T20:50:29+00:00",
+        "total_ms": 8180,
+        "estimated_usd": "0.00346"
+      },
+      "response": {
+        "observation": "Pam’s decision to expose Sylvia’s divorce can provoke Sylvia into staging the duet, turning their rivalry into an accidental partnership.",
+        "middle": {
+          "scene_2": {
+            "viewpoint": "Pam March",
+            "summary": "Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.",
+            "turn": "Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.",
+            "outcome": "Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine."
+          },
+          "scene_3": {
+            "viewpoint": "Sylvia March",
+            "summary": "Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.",
+            "turn": "Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.",
+            "outcome": "Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water."
+          },
+          "scene_4": {
+            "viewpoint": "Les March",
+            "summary": "Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.",
+            "turn": "He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.",
+            "outcome": "Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up."
+          }
+        }
+      },
+      "decoded": {
+        "decision": "revise",
+        "changed": [
+          "scene_3"
+        ],
+        "scenes_sha256": "bed6a0e77f256baaf1e038e1cc2cc012bce4c78c84eaacae93cf9a8237df5096"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Sylvia March\",\n        \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n      },\n      \"person_2\": {\n        \"name\": \"Pam March\",\n        \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n      },\n      \"person_3\": {\n        \"name\": \"Les March\",\n        \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n        \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n        \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n        \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n        \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Sylvia March\",\n        \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n        \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n        \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n        \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n        \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n        \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n        \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "observation": {
+              "type": "string"
+            },
+            "middle": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene_2": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_3": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_4": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "scene_2",
+                    "scene_3",
+                    "scene_4"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observation",
+            "middle"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "study": "Experiment T · Blind results",
+  "date": "2026-12-21",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "original": "plan_two",
+      "revision": "plan_one",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound"
+      },
+      "preference": "Plan One",
+      "observation": "Terry’s response to Jo asking him to leave can make her success feel less like a simple escape and give his later drawing more emotional weight.",
+      "edits": [
+        {
+          "scene": "scene_3",
+          "field": "turn",
+          "original": "Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.",
+          "revision": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no."
+        },
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "original": "Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.",
+          "revision": "He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate."
+        },
+        {
+          "scene": "scene_4",
+          "field": "summary",
+          "original": "As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+          "revision": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays."
+        },
+        {
+          "scene": "scene_4",
+          "field": "outcome",
+          "original": "He hands the drawing to Denise through the window and walks back to the bakery.",
+          "revision": "He hands the drawing to Denise through the window and goes back inside."
+        }
+      ],
+      "assessment": {
+        "scope": "A new response and a different action in Scene 3. Partial follow-through.",
+        "gain": "Jo tells Terry she does not want him to wait and then looks for him at the gate. His leaving changes what she does and what the reader can infer about her.",
+        "limit": "Scene 4 accounts for where Terry went. The question about the flat, Jo’s answer and passing the drawing to Denise play out as before. The new feeling has no clear effect on a subsequent decision.",
+        "preservation": "The fixed ending remains plausible. No new fundamental concern identified."
+      }
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "original": "plan_one",
+      "revision": "plan_two",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound"
+      },
+      "preference": "Tie",
+      "observation": "Pam’s decision to expose Sylvia’s divorce can provoke Sylvia into staging the duet, turning their rivalry into an accidental partnership.",
+      "edits": [
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "original": "Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.",
+          "revision": "Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water."
+        }
+      ],
+      "assessment": {
+        "scope": "Added motive. No new action or consequence.",
+        "gain": "The phrase gives Sylvia a possible reason to stage the trick. Both versions still deliver the farce.",
+        "limit": "Remove the six added words and the original plan returns exactly. Sylvia already sits the sailors on the pulpit and asks for water. The tape, Pam’s singing and the shared bow are unchanged.",
+        "preservation": "The producer considered both plans sound. No new fundamental concern identified."
+      }
+    }
+  ],
+  "conclusion": "One preferred revision with a partial dramatic payoff, one tie with no change to the action. Neither case establishes general revision skill or supports automatic selection."
+}

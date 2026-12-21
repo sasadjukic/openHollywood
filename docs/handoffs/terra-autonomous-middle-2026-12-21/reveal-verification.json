@@ -1,0 +1,60 @@
+{
+  "study": "Experiment T - autonomous refinement of two middles v1",
+  "date": "2026-12-21",
+  "stage": "Complete",
+  "sealed_sha256": {
+    "design.json": "1df9e23b3eb2c5ee1807e9a91696c24244443a046dd22c0379f916415a68d899",
+    "criteria.json": "10a2bd0a69be8fc777839ae1a5d4231a95e437dcf78b76c790ddad22ade93c57",
+    "records.json": "bb28f68dd64da858ce2dc6b70a8f023c08ac37e3028652cfc0f5c41599ea24b4",
+    "key.json": "eec9b548618c5fb3a9adf4e3e196dc363325a4274e13ca63055d4b42f42cdbf9"
+  },
+  "sha256": {
+    "comparison.html": "7d05529751cfe02c3df641c45e75d9eb9213f70803e910732a71eb98751480b2",
+    "comparison.json": "dece9113a786247969e10fcc57a21daf2f9fb6786301888c22a86e7a76d726d9",
+    "criteria.json": "10a2bd0a69be8fc777839ae1a5d4231a95e437dcf78b76c790ddad22ade93c57",
+    "design.json": "1df9e23b3eb2c5ee1807e9a91696c24244443a046dd22c0379f916415a68d899",
+    "key.json": "eec9b548618c5fb3a9adf4e3e196dc363325a4274e13ca63055d4b42f42cdbf9",
+    "pairs.json": "1467fdb835afdeaac9c94b6232119dcf223a51a601aa3f43aac8d7e5966b6ca3",
+    "producer-notes.json": "5cd3f05fbf5ecbe42f761d58455c863b90c7a4930c8b3a9e2b83e1ed83f20ef1",
+    "producer-review.md": "196dbf98427d8ff625e13c28067b17999013fccb2f129a2d9f613b51b1b7d321",
+    "protocol.json": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+    "reader.html": "0d6cf5710b559fc5a14ba90b507ab591c4c576fcc40ceba71f3e2b279cf88a64",
+    "README.md": "ed6932ab6909a0d34932b1c3f776b23a9f46a82588f67eccb5d159651444afae",
+    "records.json": "bb28f68dd64da858ce2dc6b70a8f023c08ac37e3028652cfc0f5c41599ea24b4",
+    "verification.json": "a2cb508a3ffe7ecebad1d212270df92f81e0fa306669f6c170b9561a1c17af4a"
+  },
+  "reference_sha256": {
+    "pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca",
+    "key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "producer-notes.json": "8a1fdc621d0390db661bdf754aff7589ceb59fab7c57a12e0417b96ecb659536"
+  },
+  "scope": "Verified the four seals against the original blind verification. Verified request versions, the two fixed openings, casts and endings, both receipts, exact reading order, both producer ratings per pair, all five differences and both observations. Checked original plans against Experiment R.",
+  "usage": {
+    "calls": 2,
+    "input": 2278,
+    "output": 830,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.0069975"
+  },
+  "changed_fields": {
+    "lesson": 4,
+    "bertie": 1
+  },
+  "additional_calls": 0,
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All ten displayed passages, version labels, two observations and producer notes",
+      "Both Experiment R reference scenes, exact farce insertion",
+      "Navigation, layout, highlighting, editorial notes, offline use and print"
+    ]
+  }
+}

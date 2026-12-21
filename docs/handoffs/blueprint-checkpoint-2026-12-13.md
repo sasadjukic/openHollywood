@@ -94,7 +94,9 @@
 
 **Experiment S · 21 December 2026 · COMPLETE.** Terra chose the first plan in all six fresh comparisons of *Bertie’s Last Request*. Each text won three times. Position and label varied together. No winner across orders. Six receipts at an estimated $0.0075756 of $0.09. [Reader](terra-farce-order-2026-12-21/comparison.html) · [Assessment](terra-farce-order-2026-12-21/README.md).
 
-**Next check under step 3.** [Proposed Experiment T](terra-farce-order-2026-12-21/README.md) would let Terra independently develop the original middles of *One More Lesson* and *Bertie’s Last Request*. Separate fundamental concerns from creative preferences. No further calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment T · 21 December 2026 · COMPLETE.** The producer rated all four plans sound. Terra’s Plan One for *One More Lesson* earned a preference with a new exchange in Scene 3. Scene 4 mostly adjusted the location. The farce tied after Terra added six words of motivation to Plan Two without changing any action. Two receipts, estimated $0.0069975 of $0.03. [Comparison](terra-autonomous-middle-2026-12-21/comparison.html) · [Assessment](terra-autonomous-middle-2026-12-21/producer-review.md).
+
+**Next check under step 3.** [Proposed Experiment U](terra-autonomous-middle-2026-12-21/producer-review.md) would compare two independent second attempts from each T revision, with only one asking how removing the change would affect the next action. No further calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

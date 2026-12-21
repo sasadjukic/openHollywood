@@ -1,0 +1,43 @@
+{
+  "study": "Experiment T - autonomous refinement of two middles v1",
+  "date": "2026-12-21",
+  "stage": "Independent producer reading pending. Two model responses and the blind reader verified.",
+  "protocol_sha256": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+  "reading_sha256": "0d6cf5710b559fc5a14ba90b507ab591c4c576fcc40ceba71f3e2b279cf88a64",
+  "pairs_sha256": "1467fdb835afdeaac9c94b6232119dcf223a51a601aa3f43aac8d7e5966b6ca3",
+  "sealed_sha256": {
+    "design.json": "1df9e23b3eb2c5ee1807e9a91696c24244443a046dd22c0379f916415a68d899",
+    "criteria.json": "10a2bd0a69be8fc777839ae1a5d4231a95e437dcf78b76c790ddad22ade93c57",
+    "records.json": "bb28f68dd64da858ce2dc6b70a8f023c08ac37e3028652cfc0f5c41599ea24b4",
+    "key.json": "eec9b548618c5fb3a9adf4e3e196dc363325a4274e13ca63055d4b42f42cdbf9"
+  },
+  "scope": "Two original O inputs, two separate requests and validated responses, exact fixed scenes, all displayed scenes and labels checked against sealed records.",
+  "verified_receipts": 2,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.03",
+  "usage": {
+    "calls": 2,
+    "input": 2278,
+    "output": 830,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.0069975"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Four full plan texts and both casts, twenty scene copies including shared scenes",
+      "Both tabs, scene links, side by side and both single-plan views",
+      "Three fundamentals choices per plan, five preference options, clearing and navigation persistence",
+      "Notes, mock clipboard, downloaded text, offline use and print"
+    ]
+  }
+}

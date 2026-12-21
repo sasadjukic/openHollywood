@@ -1,0 +1,203 @@
+{
+  "study": "Experiment T - autonomous refinement of two middles v1",
+  "date": "2026-12-21",
+  "references": {
+    "docs/handoffs/terra-second-reading-2026-12-20/plans.json": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+    "docs/handoffs/terra-farce-order-2026-12-21/protocol.json": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+    "docs/handoffs/terra-farce-order-2026-12-21/README.md": "8276b94c4d9fea190ab05351afede2b4876421e0fc97b3d4c1f0b6195ddbe517"
+  },
+  "rules": [
+    "One fresh independent generation per original Experiment O plan. Only the fixed instruction, the writing prompt, the cast and the five supplied scenes may enter each request. No reader feedback, other versions, past answers, examples or design assessments.",
+    "Terra may keep the plan or develop one opportunity within Scenes 2 to 4. The writing prompt, cast and Scenes 1 and 5 stay verbatim. Preserve all returned scene text. No rewriting or length matching after generation.",
+    "Draw presentation order independently for each pair before the run. If no change, present the single plan once. Keep the mapping, observations, raw replies and assessment criteria separate until the producer responds.",
+    "Assess fundamental issues independently for each version and collect creative preferences and details worth retaining separately. Accept ties, neither and combining details. No automatic selection or merging.",
+    "Two generations maximum. No retries. Count a missing receipt at its full reservation and flag an incomplete pair."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "d675bdea39598959f1e3b7c63c6cba5e216605899c0e248239aae574bd534cb5",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 2,
+    "technical_retries": 0,
+    "provider_usd": "0.03",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "lesson",
+      "sha256": "e5ecc4467994394085f12ae02ae0866a895744c205f6e39e860d9a59d9030e96"
+    },
+    {
+      "slug": "bertie",
+      "sha256": "38005c7c55d66de10601d90c2a020028726b650aaa58cfc6d6d1342188685094"
+    }
+  ],
+  "question": "Where could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?",
+  "instruction": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "observation": {
+        "type": "string"
+      },
+      "middle": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scene_2": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_3": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_4": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scene_2",
+              "scene_3",
+              "scene_4"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "observation",
+      "middle"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ],
+  "preregistered_sha256": {
+    "design.json": "1df9e23b3eb2c5ee1807e9a91696c24244443a046dd22c0379f916415a68d899",
+    "criteria.json": "10a2bd0a69be8fc777839ae1a5d4231a95e437dcf78b76c790ddad22ade93c57"
+  }
+}
