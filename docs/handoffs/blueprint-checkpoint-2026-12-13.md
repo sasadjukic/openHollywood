@@ -100,7 +100,9 @@
 
 **Experiment V · 22 December 2026 · COMPLETE.** All three plans sound, a creative tie and all below R. Both revisions changed only the outcome of Scene 3. Scene 4 stayed identical across U and V. Two receipts, estimated $0.007435 of $0.03. [Results](terra-later-choice-2026-12-21/comparison.html) · [Assessment](terra-later-choice-2026-12-21/producer-review.md).
 
-**Next check under step 3.** [Proposed Experiment W](terra-later-choice-2026-12-21/producer-review.md) would test whether specifying a choice in Scene 4 that depends on Scene 3 helps, compared with C’s general later-choice question. Start from U Plan Two and keep reviews, R and all illustrations outside the inputs. No new calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment W · 22 December 2026 · COMPLETE.** The producer found all three plans sound, preferred Plan One (D) and judged it a match for R on fundamentals. D named Scenes 3 and 4. Jo confronts Terry about watching and he stops himself offering more help. The sighting already existed in Plan Two (U’s starting version). Plan Three (C) revised only Scene 3. Two receipts, estimated $0.00754625 of $0.03. [Results](terra-scene-transition-2026-12-22/comparison.html) · [Assessment](terra-scene-transition-2026-12-22/producer-review.md).
+
+**Next check under step 3.** [Proposed Experiment X](terra-scene-transition-2026-12-22/producer-review.md) would test whether Terra can independently locate a missed consequence or leave a sound cut alone. Use independent readings of fresh plans before asking for revisions. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

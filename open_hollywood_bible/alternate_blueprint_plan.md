@@ -86,6 +86,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment V · A later choice in One More Lesson · COMPLETE · 2026-12-22.** The producer rated all three plans sound and tied them below R. Both methods changed who decides when Terry leaves in Scene 3. Neither changed the bakery conversation in Scene 4. [Results](../docs/handoffs/terra-later-choice-2026-12-21/comparison.html) · [Assessment and proposed W](../docs/handoffs/terra-later-choice-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-later-choice-2026-12-21/reveal-verification.json).
 
+**Experiment W · Scene 3 into Scene 4 in One More Lesson · COMPLETE · 2026-12-22.** All three sound. The producer preferred Plan One (D) and judged it a match for R on fundamentals. D named the scenes and changed Terry’s response at the bakery. C used V’s exact request and changed the drive alone. Both received U Plan Two. Finding the weak transition independently remains open. [Results](../docs/handoffs/terra-scene-transition-2026-12-22/comparison.html) · [Assessment and proposed Experiment X](../docs/handoffs/terra-scene-transition-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-scene-transition-2026-12-22/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

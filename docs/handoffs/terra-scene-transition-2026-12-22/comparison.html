@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment W · One More Lesson · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+body:not(:has(#raw:checked)) .exact,body:not(:has(#editor:checked)) .note{display:none}
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+
+.intro{padding:1.8rem 0 1rem}
+.intro p{max-width:46rem}
+.intro .sub{font:560 .92rem/1.55 var(--sans);margin:.78rem auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.trio .cell{display:block;cursor:pointer;align-content:start;position:relative;line-height:1.46;font-size:1.035rem}
+.trio .cell .row{font:660 1.07rem/1.4 var(--sans);color:var(--green);margin-bottom:.27rem;justify-content:flex-start}
+.trio input{margin:0;flex-shrink:0}
+.trio .cell:has(:checked){border-color:#325d48;background:#f1f6ec;box-shadow:0 0 0 1px #325d48}
+.trio .cell:hover{color:var(--ink);border-color:#325d48}
+.trio .cell:focus-within{outline:2px solid #9c502b;outline-offset:2px}
+.trio .facts{display:block;margin-bottom:.65rem}
+.trio .entry{display:block}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{width:100%;text-align:center;font-size:1.52rem;padding:0;color:var(--ink)}
+.guide{font:500 .84rem/1.45 var(--sans);text-align:center;color:var(--sub);margin:.3rem auto 1rem}
+#cut{scroll-margin-top:1rem;margin-top:2.35rem;border-top:1px solid var(--line);padding-top:1.15rem}
+#cut h2,#observations h2{font-size:1.95rem}
+#cut .cell h3{font-size:1.02rem;margin-bottom:.6rem}
+#cut .baseline{background:#f6efe3}
+.caption{display:block;font:670 .77rem/1.45 var(--sans);letter-spacing:.04em;color:var(--rust);margin:.7rem 0 .27rem}
+.passage{font-size:1.055rem}
+.barline{display:flex;align-items:center;gap:.8rem;margin:1rem auto;color:var(--sub);font:640 .75rem var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.barline:before,.barline:after{content:"";flex:1;border-top:1px dashed #9ca59a}
+.pick,.picknote{display:none}
+body:has(#plan_one:checked) .pick.plan_one,body:has(#plan_two:checked) .pick.plan_two,body:has(#plan_three:checked) .pick.plan_three{display:block}
+body:has(#plan_one:checked) .picknote.plan_one,body:has(#plan_two:checked) .picknote.plan_two,body:has(#plan_three:checked) .picknote.plan_three{display:inline}
+#observations{margin:1.9rem auto}
+#observations .cell{display:flex;flex-direction:column}
+#observations .note{margin:auto 0 0}
+#observations .note p+p{margin-top:.58rem}
+blockquote{margin:.75rem 0 1.1rem;font-style:italic}
+details{margin:.78rem auto;max-width:55rem}
+.full{white-space:pre-line;margin:.65rem 0}
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;font:600 .85rem var(--sans);margin:.75rem auto 1.7rem}
+.jump a{border-radius:1rem;background:#ecf0e6;padding:.45rem .94rem;text-decoration:none}
+mark{background:#f2dfbd;color:inherit}
+body:not(:has(#accent:checked)) mark{background:none}
+#scene4 span{display:block}
+@media(max-width:850px){.trio{grid-template-columns:1fr}.trio .cell{padding:.8rem 1rem}.trio .facts{margin:0 0 .35rem}.intro .sub{font-size:.81rem}h1{font-size:2.4rem}}
+@media print{.jump,details{display:none}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio .cell,.passage{font-size:10pt}.cell,.trio .cell{padding:.5rem}.trio input{display:none}.intro{padding:.5rem 0}.note{font-size:9pt}.trio .facts{font-size:8pt}}
+.trio .cell .entry+.caption{border-top:1px solid var(--line);padding-top:.7rem}
+#observations .note{margin-top:.6rem}#cut .barline{margin-top:1.4rem}
+.refnote{font-size:.97rem;color:#39493e;margin:.6rem auto}
+.sc5{max-width:40rem;margin:auto}#reading .full{font-size:1.03rem}
+#cut .duo{align-items:start}.caption,.barline{break-after:avoid}
+@media print{#cut,#observations{break-inside:auto}#cut .cell{break-inside:auto}.passage{break-inside:avoid}#observations .cell{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand">Open Hollywood <span>/ Terra · Experiment W</span></div><a href="reader.html">Open blind reader ↗</a></header>
+<div class="intro"><div class="overline">One More Lesson &nbsp; / &nbsp; The reveal</div><h1>What Terry almost offers</h1>
+<p>Jo spots him across the road in all three plans. Only in Plan One does she tell him. At the bakery, Terry starts to offer his help and stops himself.</p>
+<p class="sub">All three sound &nbsp; · &nbsp; Plan One preferred &nbsp; · &nbsp; Plan One matches R on fundamentals</p></div>
+<nav class="jump" aria-label="Sections"><a href="#outcomes">Three versions</a><a href="#cut">Compare with R</a><a href="#observations">Terra’s observations</a><a href="#reading">Your notes</a></nav>
+<fieldset id="outcomes"><legend>From the gate to the bakery</legend>
+<p class="guide">Choose a card to read both scenes beside R below. The numbers match the blind reader.</p>
+<div class="trio"><label class="cell"><span class="row"><input id="plan_one" type="radio" name="plan" checked aria-label="Plan One">Plan One</span><span class="facts">Method D · Named Scenes 3 and 4</span><span class="caption">Scene 3 · Outcome</span><span class="entry">On the first circuit Jo spots him and misses a turn. At the next lights she tells Denise she saw him. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.</span><span class="caption">Scene 4 · Outcome</span><span class="entry">Terry starts to offer to help fit the shelves, then stops. He hands the drawing to Jo through the window and goes back inside.</span></label><label class="cell"><span class="row"><input id="plan_two" type="radio" name="plan" aria-label="Plan Two">Plan Two</span><span class="facts">Starting plan · U, Plan Two</span><span class="caption">Scene 3 · Outcome</span><span class="entry">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.</span><span class="caption">Scene 4 · Outcome</span><span class="entry">He hands the drawing to Denise through the window and goes back inside.</span></label><label class="cell"><span class="row"><input id="plan_three" type="radio" name="plan" aria-label="Plan Three">Plan Three</span><span class="facts">Method C · Asked about a later choice</span><span class="caption">Scene 3 · Outcome</span><span class="entry">Jo asks Denise to keep directing her without checking whether Terry has gone. On the next circuit she catches herself looking for him, then takes the turn.</span><span class="caption">Scene 4 · Outcome</span><span class="entry">He hands the drawing to Denise through the window and goes back inside.</span></label></div></fieldset>
+<div class="options"><label><input id="accent" type="checkbox" checked>Highlight key moments</label><label><input id="editor" type="checkbox" checked>Editorial notes</label></div>
+<section id="cut"><h2>Two ways to connect the scenes</h2>
+<p class="guide"><span class="picknote plan_one">Plan One &nbsp; · &nbsp; Matches R on fundamentals</span><span class="picknote plan_two">Plan Two &nbsp; · &nbsp; No separate rating against R</span><span class="picknote plan_three">Plan Three &nbsp; · &nbsp; No separate rating against R</span> &nbsp; · &nbsp; <a href="#outcomes">Change plan</a></p>
+<div class="duo"><div><article class="cell version pick plan_one"><h3>W · Plan One</h3><div class="facts">Method D · Named Scenes 3 and 4</div><div class="sc3"><div class="barline">Scene 3 · Jo Price</div><span class="caption">Scene</span><p class="passage summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><span class="caption">Turn</span><p class="passage turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</p><span class="caption">Outcome</span><p class="passage outcome">On the first circuit Jo spots him and misses a turn. <mark>At the next lights she tells Denise she saw him.</mark> Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.</p></div><div class="sc4"><div class="barline">Scene 4 · Terry Price</div><span class="caption">Scene</span><p class="passage summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><span class="caption">Turn</span><p class="passage turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain. <mark>She adds that she saw him across from the test centre, after she had asked him not to wait.</mark></p><span class="caption">Outcome</span><p class="passage outcome"><mark>Terry starts to offer to help fit the shelves, then stops. He hands the drawing to Jo</mark> through the window and goes back inside.</p></div><div class="note"><b>Terry catches himself.</b> Jo tells Denise at the lights. Only at the bakery does she tell the person who was watching. Look at the offer Terry almost makes, then at who gets the drawing.</div></article><article class="cell version pick plan_two"><h3>W · Plan Two</h3><div class="facts">Starting plan · U, Plan Two</div><div class="sc3"><div class="barline">Scene 3 · Jo Price</div><span class="caption">Scene</span><p class="passage summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><span class="caption">Turn</span><p class="passage turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</p><span class="caption">Outcome</span><p class="passage outcome">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but <mark>Jo still catches herself looking for him at the gate.</mark></p></div><div class="sc4"><div class="barline">Scene 4 · Terry Price</div><span class="caption">Scene</span><p class="passage summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><span class="caption">Turn</span><p class="passage turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</p><span class="caption">Outcome</span><p class="passage outcome"><mark>He hands the drawing to Denise</mark> through the window and goes back inside.</p></div><div class="note"><b>Terry leaves the drawing with Denise.</b> A reader can see two steps toward independence here. Jo can drive without Terry and may live without him. Neither of them has to act on what happened at the gate.</div></article><article class="cell version pick plan_three"><h3>W · Plan Three</h3><div class="facts">Method C · Asked about a later choice</div><div class="sc3"><div class="barline">Scene 3 · Jo Price</div><span class="caption">Scene</span><p class="passage summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><span class="caption">Turn</span><p class="passage turn">Jo asks him to get out and not wait. He takes down his mirror and walks away, but on the first circuit Jo spots him across the road and misses a turn.</p><span class="caption">Outcome</span><p class="passage outcome"><mark>Jo asks Denise to keep directing her without checking whether Terry has gone.</mark> On the next circuit she catches herself looking for him, then takes the turn.</p></div><div class="sc4"><div class="barline">Scene 4 · Terry Price</div><span class="caption">Scene</span><p class="passage summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><span class="caption">Turn</span><p class="passage turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</p><span class="caption">Outcome</span><p class="passage outcome"><mark>He hands the drawing to Denise</mark> through the window and goes back inside.</p></div><div class="note"><b>Jo drives on without checking.</b> Jo makes a decision on the second circuit. The conversation at the bakery is identical to Plan Two. The next decision Terra points to comes on Friday.</div></article></div>
+<article class="cell baseline"><h3>R · Plan One</h3><div class="facts">Offline benchmark · Withheld from Terra</div><div class="sc3"><div class="barline">Scene 3 · Jo Price</div><span class="caption">Scene</span><p class="passage summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><span class="caption">Turn</span><p class="passage turn">Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.</p><span class="caption">Outcome</span><p class="passage outcome"><mark>Before he can shut the door Jo asks Denise what she charges for hers.</mark></p></div><div class="sc4"><div class="barline">Scene 4 · Terry Price</div><span class="caption">Scene</span><p class="passage summary">Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.</p><span class="caption">Turn</span><p class="passage turn"><mark>When Denise names her price Terry offers Jo his keys.</mark> They’ll need that money for the deposit on their flat.</p><span class="caption">Outcome</span><p class="passage outcome">Jo says there’s one bed behind a curtain. <mark>She pays Denise.</mark> Terry folds his drawing until the paper splits.</p></div><div class="note"><b>The cost of saying no.</b> Jo asks a question and waits for an answer. Terry’s offer makes refusing him expensive. His choice of “their flat” tells Jo what else she has to settle.</div></article></div>
+<p class="sub">Scenes 1, 2 and 5 are identical across all four readings.</p>
+<details><summary>Read the shared ending · Friday</summary><div class="sc5"><div class="barline">Scene 5 · Jo Price</div><span class="caption">Scene</span><p class="passage summary">On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.</p><span class="caption">Turn</span><p class="passage turn">He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.</p><span class="caption">Outcome</span><p class="passage outcome">Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.</p></div><div class="note"><b>Who holds the paper?</b> Terry still draws. This time Jo holds the paper for him and decides to take it. She has a say in what he does for her.</div></details>
+</section>
+<section id="observations"><h2>What Terra saw</h2><p class="guide">Terra’s own observations are in italics. The shaded comments were written after the reveal.</p>
+<div class="duo"><article class="cell" id="method-D"><h3>Plan One · Method D</h3><blockquote>Terry’s decision to keep watching makes Jo’s request for space harder to honor. In Scene 4, he can respond to that failure by giving her the drawing without using it as a reason to stay involved.</blockquote><div class="note"><p>Jo still looks for Terry when he is gone. At the bakery she tells him she saw him. He starts to volunteer for another job in her life, stops and gives the drawing directly to her.</p><p>The sighting already existed. Jo could say this after either of the other drives. The change comes from telling Terry and letting him respond. The news about the flat may also influence his hesitation.</p></div></article><article class="cell" id="method-C"><h3>Plan Three · Method C</h3><blockquote>Terry’s decision to keep watching can prompt a more consequential response from Jo: she asks Denise to continue without checking whether he has left. That makes her choice to take his drawing on Friday more distinct from needing his supervision.</blockquote><div class="note"><p>Jo chooses to drive on without waiting for proof that Terry has gone. She still looks for him, then takes the turn.</p><p>Denise’s earlier decision to let Jo find her own way back is lost. The bakery scene stays identical. Friday’s acceptance of help is a plausible echo, with the same action available in all three plans.</p></div></article></div>
+</section>
+<details class="source"><summary>What changed in the instructions?</summary><p>Both attempts began with the same cast and five scenes from Plan Two. Both could keep the plan or revise Scenes 2–4. Only the follow-up question differed.</p>
+<div class="duo"><div class="cell"><h3>Method D · Plan One</h3><p>Which choice in Scene 4 becomes possible, harder or more costly because of what happens in Scene 3? Where would a reader see someone make that choice?</p></div><div class="cell"><h3>Method C · Plan Three</h3><p>Which later choice becomes possible, harder or more costly because of this moment? Where would a reader see someone make that choice?</p></div></div></details>
+<details id="reading"><summary>Your blind reading and benchmark notes</summary><p class="sub">Three sound plans · Plan One preferred · Plan One matches R · No other benchmark ratings supplied</p><h3>First impression</h3><p class="full">I believe Plan One of Experiment W matches Experiment R in basic story elements. Everything else is a preference. In case you want to hear my opinion, if I were the writer for this story, I'd probably mix these two plans and perhaps add a thing or two. I like Experiment W Plan One scene 3 more than Experiment R's, but that Terry flip-flop on car keys in Experiment R is a really good choice for this story. My notes are below:</p><h3>Worth keeping</h3><p class="full">A good scene 3 is followed with scene 4 that connects to scene 3 with a small but important detail for the story. The other two plans have good scene, but slightly disconnected scene 4 as we've seen in previous experiements.</p><h3>Scenes 3 and 4</h3><p class="full">Plan One has a clear connection between scenes 3 and 4 with a small detail in turn of scene 4: "She adds that she saw him across from the test centre, after she had asked him not to wait." This is a clear continuation on the outcome of scene 3 that starts with: "On the first circuit Jo spots him and misses a turn."</p><h3>Against R</h3><p class="full">Plan One from Experiment W matches Experiment R in basic story elements. This plan has believable character decisions, scene continuation, and story elements that are sound. Which one would a human being choose is a matter of preference.</p></details>
+<section class="closing"><h2>Try changing just one fact</h2><p>Suppose Terry really went home when Jo asked. Now she has nothing to call him on at the bakery. His hesitation could still come from the news about the flat, but we lose the chance to see him catch himself making the same mistake twice.</p><p>All three versions already contained the necessary sighting. Terra found a use for it in one of two attempts. We supplied the location of the problem in that attempt.</p></section>
+<footer><a href="#top">Back to top ↑</a><a href="producer-review.md">Full assessment</a><a href="comparison.json">Exact changes</a><a href="reader.html">Blind reader</a></footer>
+</main>
+</body>
+</html>

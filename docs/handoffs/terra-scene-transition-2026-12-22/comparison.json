@@ -1,0 +1,72 @@
+{
+  "study": "Experiment W · One More Lesson",
+  "date": "2026-12-22",
+  "start": "plan_two",
+  "fundamentals": {
+    "plan_one": "Sound",
+    "plan_two": "Sound",
+    "plan_three": "Sound"
+  },
+  "preference": "Plan One",
+  "vs_R": {
+    "plan_one": "Matches",
+    "plan_two": null,
+    "plan_three": null
+  },
+  "benchmark": "Experiment R, Plan One",
+  "methods": {
+    "C": {
+      "plan": "plan_three",
+      "call": 1,
+      "observation": "Terry’s decision to keep watching can prompt a more consequential response from Jo: she asks Denise to continue without checking whether he has left. That makes her choice to take his drawing on Friday more distinct from needing his supervision.",
+      "changes": [
+        {
+          "scene": "scene_3",
+          "field": "turn",
+          "before": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+          "after": "Jo asks him to get out and not wait. He takes down his mirror and walks away, but on the first circuit Jo spots him across the road and misses a turn."
+        },
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "before": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.",
+          "after": "Jo asks Denise to keep directing her without checking whether Terry has gone. On the next circuit she catches herself looking for him, then takes the turn."
+        }
+      ],
+      "assessment": {
+        "gain": "Jo chooses to drive on without waiting for proof that Terry has gone. She still looks for him, then takes the turn.",
+        "limit": "Denise’s earlier decision to let Jo find her own way back is lost. The bakery scene stays identical. Friday’s acceptance of help is a plausible echo, with the same action available in all three plans."
+      }
+    },
+    "D": {
+      "plan": "plan_one",
+      "call": 2,
+      "observation": "Terry’s decision to keep watching makes Jo’s request for space harder to honor. In Scene 4, he can respond to that failure by giving her the drawing without using it as a reason to stay involved.",
+      "changes": [
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "before": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.",
+          "after": "On the first circuit Jo spots him and misses a turn. At the next lights she tells Denise she saw him. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate."
+        },
+        {
+          "scene": "scene_4",
+          "field": "turn",
+          "before": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+          "after": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain. She adds that she saw him across from the test centre, after she had asked him not to wait."
+        },
+        {
+          "scene": "scene_4",
+          "field": "outcome",
+          "before": "He hands the drawing to Denise through the window and goes back inside.",
+          "after": "Terry starts to offer to help fit the shelves, then stops. He hands the drawing to Jo through the window and goes back inside."
+        }
+      ],
+      "assessment": {
+        "gain": "Jo still looks for Terry when he is gone. At the bakery she tells him she saw him. He starts to volunteer for another job in her life, stops and gives the drawing directly to her.",
+        "limit": "The sighting already existed. Jo could say this after either of the other drives. The change comes from telling Terry and letting him respond. The news about the flat may also influence his hesitation."
+      }
+    }
+  },
+  "finding": "Plan One matched R on fundamentals for the producer. D was given the scene numbers. Discovery of a weak transition remains untested here."
+}

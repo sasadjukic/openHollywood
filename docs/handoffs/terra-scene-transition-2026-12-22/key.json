@@ -1,0 +1,38 @@
+{
+  "study": "Experiment W - linking two scenes in One More Lesson v1",
+  "stories": [
+    {
+      "slug": "lesson",
+      "by_source": {
+        "D": "plan_one",
+        "start": "plan_two",
+        "C": "plan_three"
+      },
+      "evidence": {
+        "C": {
+          "n": 1,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3"
+            ],
+            "scenes_sha256": "1a9be69e6b9dd833624a945704d37cf722b1c989327e297ed780e6a6039916d6"
+          },
+          "observation": "Terry’s decision to keep watching can prompt a more consequential response from Jo: she asks Denise to continue without checking whether he has left. That makes her choice to take his drawing on Friday more distinct from needing his supervision."
+        },
+        "D": {
+          "n": 2,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3",
+              "scene_4"
+            ],
+            "scenes_sha256": "0703a4a19d32e06dd734d621b23c8373f7bdfe988ff85712ddd03d9644f3f7df"
+          },
+          "observation": "Terry’s decision to keep watching makes Jo’s request for space harder to honor. In Scene 4, he can respond to that failure by giving her the drawing without using it as a reason to stay involved."
+        }
+      }
+    }
+  ]
+}

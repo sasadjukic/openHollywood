@@ -1,0 +1,224 @@
+{
+  "study": "Experiment W - linking two scenes in One More Lesson v1",
+  "date": "2026-12-22",
+  "references": {
+    "docs/handoffs/terra-later-choice-2026-12-21/reveal-verification.json": "fa125f51897bbd3885c17c787b1b96024c6b686d38080d30d4a8088d07d0f63f",
+    "docs/handoffs/terra-follow-through-2026-12-21/reveal-verification.json": "3d63a60a34fd376687b9109fe7e4f7b171ff695ef15cc17eec40e6fa58567b5f",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/reveal-verification.json": "e25ffbc5c606450b64dc11f027b6edb1b1de0ee3e6057afc84cecc328f8eefdb",
+    "docs/handoffs/terra-later-choice-2026-12-21/protocol.json": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+    "docs/handoffs/terra-later-choice-2026-12-21/producer-review.md": "08ad59345c465c3b3e443a78fe8be24624fd868db43b4eb9194c49b57072200d",
+    "docs/handoffs/terra-later-choice-2026-12-21/records.json": "3b3114c16ece0fb48572139103998bc3264a445a4dd02fd2b087cc5b28aac656",
+    "docs/handoffs/terra-follow-through-2026-12-21/key.json": "55a42cecd237bcf411e7f8afdb46b980975b8f08d71c61dc883992921b31032e",
+    "docs/handoffs/terra-follow-through-2026-12-21/plans.json": "99b1f9c143ed1f0665792ef986270c0645d4374710690f27f0c90775846894db",
+    "docs/handoffs/terra-follow-through-2026-12-21/records.json": "ffccda70f6c93dac3be3d1a9a58f8c8933347cb4c8f281b42a54663205cad29b",
+    "docs/handoffs/terra-follow-through-2026-12-21/protocol.json": "0e5c34da905be4943bc7dc7f7ebe9903df0f074a2202c5b7943e35685a607ee1",
+    "docs/handoffs/terra-follow-through-2026-12-21/producer-review.md": "5d577cb1d3025480dd495021feee6d20d5ef9a129d957092117c296589192729",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca"
+  },
+  "rules": [
+    "Use the exact saved One More Lesson plan from U, Plan Two. C repeats V Method C. D replaces only its follow-up question, explicitly naming Scenes 3 and 4. Either method can change Scenes 2 through 4. The base question, story input, schema, settings and budgets are identical.",
+    "Two independent contexts. Exclude critique, source labels, producer suggestions, earlier commentary, earlier alternative plans and other generations. No automatic selection or editing. The cast, opening and ending stay fixed. Terra may keep the plan.",
+    "Independently randomize the display order per story before any calls. Show each distinct full plan once, collapsing exact duplicates only. Keep mappings, editorial observations, receipts and assessment criteria outside the reading materials pending the producer review.",
+    "Record fundamentals and creative preferences separately. Offer the saved Experiment R Plan One as a separate comparison for One More Lesson after the blind choices. Evaluate whether a version matches or beats that benchmark independently of which W plan wins. Never send the benchmark to Terra.",
+    "Two total generations maximum. No retries or tie breakers. Charge missing receipts in full and mark unreturned outputs missing."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "5bba1cb6a4acb9f59e39b3772ed100715b4bae775ca6700d380be09563a5fc00",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 2,
+    "technical_retries": 0,
+    "provider_usd": "0.03",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "lesson",
+      "sha256": "7eaaf574d035e83cff87396d9c306556fe891602d342575562e330ad7be430f9",
+      "scenes_sha256": "9e047ea59be5ee84d2d109003fec09afbb0e3bd9a40ed62608f289054db115be"
+    }
+  ],
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "question": "Where could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?",
+  "control_follow_up": "Which later choice becomes possible, harder or more costly because of this moment? Where would a reader see someone make that choice?",
+  "transition_follow_up": "Which choice in Scene 4 becomes possible, harder or more costly because of what happens in Scene 3? Where would a reader see someone make that choice?",
+  "instructions": {
+    "C": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nWhich later choice becomes possible, harder or more costly because of this moment? Where would a reader see someone make that choice?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan.",
+    "D": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nWhich choice in Scene 4 becomes possible, harder or more costly because of what happens in Scene 3? Where would a reader see someone make that choice?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "observation": {
+        "type": "string"
+      },
+      "middle": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scene_2": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_3": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_4": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scene_2",
+              "scene_3",
+              "scene_4"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "observation",
+      "middle"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "method": "C",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "method": "D",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ],
+  "preregistered_sha256": {
+    "design.json": "3d979627b567e14ec00508335b8012e6e401ff4d3f88f466ea67a1fd9f1f2a1b",
+    "criteria.json": "0572c3ade20aad79522a0a073a1e076516c48f5df1fa55b12fa4af0baac4c870"
+  }
+}

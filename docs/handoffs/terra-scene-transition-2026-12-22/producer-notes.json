@@ -1,0 +1,27 @@
+{
+  "study": "Experiment W · Blind reading",
+  "date": "2026-12-22",
+  "stage": "Producer reading recorded before opening sealed results. Chat formatting and trailing spaces removed.",
+  "introduction": "I believe Plan One of Experiment W matches Experiment R in basic story elements. Everything else is a preference. In case you want to hear my opinion, if I were the writer for this story, I'd probably mix these two plans and perhaps add a thing or two. I like Experiment W Plan One scene 3 more than Experiment R's, but that Terry flip-flop on car keys in Experiment R is a really good choice for this story. My notes are below:",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "preference": "Plan One",
+      "worth_keeping": "A good scene 3 is followed with scene 4 that connects to scene 3 with a small but important detail for the story. The other two plans have good scene, but slightly disconnected scene 4 as we've seen in previous experiements.",
+      "transition": "Plan One has a clear connection between scenes 3 and 4 with a small detail in turn of scene 4: \"She adds that she saw him across from the test centre, after she had asked him not to wait.\" This is a clear continuation on the outcome of scene 3 that starts with: \"On the first circuit Jo spots him and misses a turn.\"",
+      "vs_R": {
+        "plan_one": "Matches",
+        "plan_two": null,
+        "plan_three": null
+      },
+      "benchmark_notes": "Plan One from Experiment W matches Experiment R in basic story elements. This plan has believable character decisions, scene continuation, and story elements that are sound. Which one would a human being choose is a matter of preference."
+    }
+  ],
+  "missing_value": "Null means the producer did not give an explicit benchmark rating."
+}
