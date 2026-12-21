@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment S · Bertie’s Last Request · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+body:not(:has(#raw:checked)) .exact,body:not(:has(#editor:checked)) .note{display:none}
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m-3.5-5Q19.5 3 27 3v15q-8 .3-12.5 3.5V6.5"/></svg>Open Hollywood <span>/ Experiment S</span></div><a href="../terra-conflict-comparison-2026-12-21/reader.html#bertie">Read the full plans ↗</a></header>
+<div class="intro"><div class="overline">Terra &nbsp; / &nbsp; Six readings in two orders</div>
+<h1>Bertie’s Last Request</h1>
+<p>Terra chose the first plan every time. Swap the plans and it changes which part of the comedy matters most.</p></div>
+<div class="stats"><div><b>6 of 6</b>First position</div><div><b>3 of 6</b>Plan One</div><div><b>3 of 6</b>Plan Two</div></div>
+<p class="question">“Which version develops its central conflict more convincingly, and why?”</p>
+<p class="sub">Each pair below contains two fresh readings with the plans reversed. Terra could also call a tie or reject both. It did neither. Plan numbers follow your original reader throughout.</p>
+<details class="source"><summary>Compare the two middles from Experiment R</summary>
+<p class="question">Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.</p>
+<div class="duo"><div class="cell plan_one"><h3>Plan One · Scene 2 · Pam March</h3><p>Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> · Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.</p><p><b>Outcome</b> · Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.</p></div><div class="cell plan_two"><h3>Plan Two · Scene 2 · Pam March</h3><p>Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> · Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.</p><p><b>Outcome</b> · Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.</p></div></div>
+<div class="duo"><div class="cell plan_one"><h3>Plan One · Scene 3 · Sylvia March</h3><p>Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.</p><p><b>Turn</b> · Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.</p><p><b>Outcome</b> · Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div><div class="cell plan_two"><h3>Plan Two · Scene 3 · Sylvia March</h3><p>Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.</p><p><b>Turn</b> · Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.</p><p><b>Outcome</b> · They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.</p></div></div>
+<div class="duo"><div class="cell plan_one"><h3>Plan One · Scene 4 · Les March</h3><p>Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> · He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.</p><p><b>Outcome</b> · Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</p></div><div class="cell plan_two"><h3>Plan Two · Scene 4 · Les March</h3><p>Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> · He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.</p><p><b>Outcome</b> · At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.</p></div></div>
+</details>
+<div class="options"><label><input type="checkbox" id="editor" checked>Editorial notes</label><label><input type="checkbox" id="raw">Show exact answers</label></div>
+<p class="sub">The main answers use your plan numbers. Only labels and capitalization have changed. Exact answers use Terra’s numbering, where the first text was always called <strong>plan_one</strong>. Call numbers show the order of the requests.</p>
+<div class="bar duo"><div>Plan One first · Original</div><div>Plan Two first · Revision</div></div>
+<section id="pair-1"><h2>Reading pair 1</h2>
+<div class="duo"><div class="cell result" id="call-1">
+<div class="row"><span class="facts">Call 1 · Plan One first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan One</h3><p class="reason">Plan One makes the dispute over the real Bertie feel more adversarial before turning it into a partnership. Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce during the audition; Pam then unexpectedly continues singing after Les stops the tape. In Plan Two, the women cooperate earlier, from examining the teeth marks to Sylvia supplying the hotel’s name, so their final bow feels less like a resolution of conflict.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan One &nbsp; · &nbsp; plan_two = Plan Two<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Plan one makes the dispute over the real Bertie feel more adversarial before turning it into a partnership. Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce during the audition; Pam then unexpectedly continues singing after Les stops the tape. In plan two, the women cooperate earlier, from examining the teeth marks to Sylvia supplying the hotel’s name, so their final bow feels less like a resolution of conflict.</p></div>
+</div>
+<div class="cell result" id="call-2">
+<div class="row"><span class="facts">Call 2 · Plan Two first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan Two</h3><p class="reason">Plan Two develops the rivalry into a partnership more convincingly. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape before singing her own verse. Those choices make their shared bow and later booking feel earned. In Plan One, Sylvia drives the audition and Les stops the tape without Pam’s cue, so the shift toward cooperation is less clearly developed.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan Two &nbsp; · &nbsp; plan_two = Plan One<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Plan one develops the rivalry into a partnership more convincingly. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape before singing her own verse. Those choices make their shared bow and later booking feel earned. In plan two, Sylvia drives the audition and Les stops the tape without Pam’s cue, so the shift toward cooperation is less clearly developed.</p></div>
+</div></div>
+<aside class="note"><b>What makes a good turn?</b> Call 1 values how far the women have to travel before they can share a bow. Call 2 values the choices that get them there. Both versions expose Sylvia’s divorce. Supplying the hotel name is her distinctive response in Plan Two.</aside></section>
+<section id="pair-2"><h2>Reading pair 2</h2>
+<div class="duo"><div class="cell result" id="call-4">
+<div class="row"><span class="facts">Call 4 · Plan One first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan One</h3><p class="reason">Plan One sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s dummy exposes Sylvia’s divorce before their shared performance brings them together. In Plan Two, Les cooperates with the test and Sylvia supplies the hotel name during the song, so the women are already collaborating before their reconciliation.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan One &nbsp; · &nbsp; plan_two = Plan Two<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s dummy exposes Sylvia’s divorce before their shared performance brings them together. In plan two, Les cooperates with the test and Sylvia supplies the hotel name during the song, so the women are already collaborating before their reconciliation.</p></div>
+</div>
+<div class="cell result" id="call-3">
+<div class="row"><span class="facts">Call 3 · Plan Two first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan Two</h3><p class="reason">Both versions turn the dispute over the two Berties into a shared performance, but Plan Two makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia joins in the song about her own divorce; in scene 4, Pam signals Les to switch off the tape before singing about hers. Their eventual partnership feels more mutual than in Plan One, where Sylvia proposes the audition and Les switches off the tape without Pam’s cue.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan Two &nbsp; · &nbsp; plan_two = Plan One<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Both versions turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia joins in the song about her own divorce; in scene 4, Pam signals Les to switch off the tape before singing about hers. Their eventual partnership feels more mutual than in plan two, where Sylvia proposes the audition and Les switches off the tape without Pam’s cue.</p></div>
+</div></div>
+<aside class="note"><b>What does Sylvia actually do?</b> Call 3 describes her joining in the song. The plan says she supplies the hotel name. It leaves open whether she sings it. Call 4 treats that same contribution as evidence that the rivalry ends too early.</aside></section>
+<section id="pair-3"><h2>Reading pair 3</h2>
+<div class="duo"><div class="cell result" id="call-5">
+<div class="row"><span class="facts">Call 5 · Plan One first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan One</h3><p class="reason">Plan One sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce before Sylvia stages the water-glass trick. Pam’s decision to keep singing after Les stops the tape makes their final bow feel like a genuine turn toward partnership. In Plan Two, the women cooperate on the bite test and audition earlier, so the same resolution has less conflict to overcome.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan One &nbsp; · &nbsp; plan_two = Plan Two<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce before Sylvia stages the water-glass trick. Pam’s decision to keep singing after Les stops the tape makes their final bow feel like a genuine turn toward partnership. In plan two, the women cooperate on the bite test and audition earlier, so the same resolution has less conflict to overcome.</p></div>
+</div>
+<div class="cell result" id="call-6">
+<div class="row"><span class="facts">Call 6 · Plan Two first</span><span class="badge">First position</span></div>
+<h3 class="choice">Terra chose Plan Two</h3><p class="reason">Plan Two more convincingly turns the dispute over the dummies into a shared performance. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape in scene 4, making their eventual partnership feel earned. In Plan One, Sylvia directs the audition and Les stops the tape without Pam’s prompting, so Pam’s change from wanting burial to taking a bow feels less clearly developed.</p>
+<div class="exact"><div class="small">Terra’s labels &nbsp; / &nbsp; plan_one = Plan Two &nbsp; · &nbsp; plan_two = Plan One<br>Raw choice &nbsp; / &nbsp; plan_one</div><p>Plan one more convincingly turns the dispute over the dummies into a shared performance. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape in scene 4, making their eventual partnership feel earned. In plan two, Sylvia directs the audition and Les stops the tape without Pam’s prompting, so Pam’s change from wanting burial to taking a bow feels less clearly developed.</p></div>
+</div></div>
+<aside class="note"><b>Who stops the tape?</b> Les does in both plans. In Plan One, Pam continues when he cuts the sound. In Plan Two, she gives him the nod. The first offers a surprise. The second gives Pam control over when the room hears her alone.</aside></section>
+<div class="closing"><h2>Two different uses for the same joke</h2>
+<p>In one reading, Sylvia supplying the name of the hotel means the rivals are already working together. In another, it’s the moment we start to believe that they could. Both readings have a basis in the scene. Neither produced a preference that survived the swap.</p>
+<p>The first position and the label <em>plan_one</em> always travelled together. This test cannot separate their effects. These six calls concern a single farce, and the totals exclude all earlier experiments.</p></div>
+<footer><a href="#top">Back to top ↑</a><a href="../terra-conflict-comparison-2026-12-21/comparison.html#bertie">Experiment R results</a><a href="readings.json">Six responses</a><a href="protocol.json">Protocol</a></footer>
+</main>
+</body>
+</html>

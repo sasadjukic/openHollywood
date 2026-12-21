@@ -1,0 +1,562 @@
+{
+  "study": "Experiment S - Bertie repeat in both orders v1",
+  "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+  "usage": {
+    "calls": 6,
+    "input": 9936,
+    "output": 618,
+    "cached": 6612,
+    "reasoning": 0,
+    "estimated_usd": "0.0075756"
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b",
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f"
+      ],
+      "request_sha256": "d3dcc63220907e7013471c3e2db65fc794ff0a9d3ce44b8703412b468144142d",
+      "terra_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "b740335d-79a4-55a4-be39-0ed0d9e86a14",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4"
+      ],
+      "time": "2026-12-21T20:34:35.946729+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:34:41.268667+00:00",
+      "state": "valid",
+      "counted_usd": "0.00261",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+        "input": 1656,
+        "output": 108,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:34:37+00:00",
+        "total_ms": 6805,
+        "estimated_usd": "0.00261"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one makes the dispute over the real Bertie feel more adversarial before turning it into a partnership. Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce during the audition; Pam then unexpectedly continues singing after Les stops the tape. In plan two, the women cooperate earlier, from examining the teeth marks to Sylvia supplying the hotel’s name, so their final bow feels less like a resolution of conflict."
+      },
+      "decoded": {
+        "version": "original",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f",
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b"
+      ],
+      "request_sha256": "bf912c175c69d9d5dac3ddcf7be66a1d016853f487c437f67621f70f76f3a666",
+      "terra_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "23d00ffc-7527-5572-bb8f-1dfe8d7ba8c2",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c"
+      ],
+      "time": "2026-12-21T20:34:41.979507+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:34:47.667539+00:00",
+      "state": "valid",
+      "counted_usd": "0.00258",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+        "input": 1656,
+        "output": 102,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:34:42+00:00",
+        "total_ms": 6196,
+        "estimated_usd": "0.00258"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one develops the rivalry into a partnership more convincingly. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape before singing her own verse. Those choices make their shared bow and later booking feel earned. In plan two, Sylvia drives the audition and Les stops the tape without Pam’s cue, so the shift toward cooperation is less clearly developed."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_two"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f",
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b"
+      ],
+      "request_sha256": "bf912c175c69d9d5dac3ddcf7be66a1d016853f487c437f67621f70f76f3a666",
+      "terra_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "23d00ffc-7527-5572-bb8f-1dfe8d7ba8c2",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c"
+      ],
+      "time": "2026-12-21T20:34:48.465838+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:34:53.797443+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006364",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+        "input": 1656,
+        "output": 110,
+        "cached": 1653,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:34:48+00:00",
+        "total_ms": 5901,
+        "estimated_usd": "0.0006364"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Both versions turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia joins in the song about her own divorce; in scene 4, Pam signals Les to switch off the tape before singing about hers. Their eventual partnership feels more mutual than in plan two, where Sylvia proposes the audition and Les switches off the tape without Pam’s cue."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_two"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b",
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f"
+      ],
+      "request_sha256": "d3dcc63220907e7013471c3e2db65fc794ff0a9d3ce44b8703412b468144142d",
+      "terra_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "b740335d-79a4-55a4-be39-0ed0d9e86a14",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4"
+      ],
+      "time": "2026-12-21T20:34:54.525488+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:34:58.112063+00:00",
+      "state": "valid",
+      "counted_usd": "0.0005164",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+        "input": 1656,
+        "output": 86,
+        "cached": 1653,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:34:54+00:00",
+        "total_ms": 4091,
+        "estimated_usd": "0.0005164"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s dummy exposes Sylvia’s divorce before their shared performance brings them together. In plan two, Les cooperates with the test and Sylvia supplies the hotel name during the song, so the women are already collaborating before their reconciliation."
+      },
+      "decoded": {
+        "version": "original",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b",
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f"
+      ],
+      "request_sha256": "d3dcc63220907e7013471c3e2db65fc794ff0a9d3ce44b8703412b468144142d",
+      "terra_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "b740335d-79a4-55a4-be39-0ed0d9e86a14",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4"
+      ],
+      "time": "2026-12-21T20:34:58.872451+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:35:02.744302+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006114",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+        "input": 1656,
+        "output": 105,
+        "cached": 1653,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:34:58+00:00",
+        "total_ms": 4426,
+        "estimated_usd": "0.0006114"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce before Sylvia stages the water-glass trick. Pam’s decision to keep singing after Les stops the tape makes their final bow feel like a genuine turn toward partnership. In plan two, the women cooperate on the bite test and audition earlier, so the same resolution has less conflict to overcome."
+      },
+      "decoded": {
+        "version": "original",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f",
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b"
+      ],
+      "request_sha256": "bf912c175c69d9d5dac3ddcf7be66a1d016853f487c437f67621f70f76f3a666",
+      "terra_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "0764a092-78ea-573a-9413-8bc7ab7f7670",
+        "23d00ffc-7527-5572-bb8f-1dfe8d7ba8c2",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c"
+      ],
+      "time": "2026-12-21T20:35:03.439831+00:00",
+      "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T20:35:07.419529+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006214",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+        "input": 1656,
+        "output": 107,
+        "cached": 1653,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T20:35:03+00:00",
+        "total_ms": 4465,
+        "estimated_usd": "0.0006214"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one more convincingly turns the dispute over the dummies into a shared performance. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape in scene 4, making their eventual partnership feel earned. In plan two, Sylvia directs the audition and Les stops the tape without Pam’s prompting, so Pam’s change from wanting burial to taking a bow feels less clearly developed."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_two"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

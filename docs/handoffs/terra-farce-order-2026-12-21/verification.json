@@ -1,0 +1,67 @@
+{
+  "study": "Experiment S - Bertie repeat in both orders v1",
+  "date": "2026-12-21",
+  "status": "Complete",
+  "sha256": {
+    "comparison.html": "603dd134fb6bcafd226f89cc191915c71edaed4c2c75aed4345dbc1121f16667",
+    "protocol.json": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+    "readings.json": "7c55e733abc51ebef9359f840da73628003022259f4709587d87026f10fdb227",
+    "README.md": "8276b94c4d9fea190ab05351afede2b4876421e0fc97b3d4c1f0b6195ddbe517",
+    "records.json": "92a7a23eb9dee4ce610f6a9e9332efe187fa81097719e168b04ee5d4640ef797"
+  },
+  "protocol_sha256": "121cfd753f13349915a49fda698146a48617b73a099e3000774343a9262ef643",
+  "frozen": true,
+  "replays": [
+    7,
+    6,
+    6,
+    7,
+    7,
+    6
+  ],
+  "verified_requests": 6,
+  "unique_provider_bodies": 2,
+  "verified_receipts": 6,
+  "retries": 0,
+  "unreceipted": 0,
+  "prior_reads_in_totals": 0,
+  "usage": {
+    "calls": 6,
+    "input": 9936,
+    "output": 618,
+    "cached": 6612,
+    "reasoning": 0,
+    "estimated_usd": "0.0075756"
+  },
+  "approval_usd": "0.09",
+  "counts": {
+    "text": {
+      "plan_one": 3,
+      "plan_two": 3,
+      "tie": 0,
+      "neither": 0
+    },
+    "position": {
+      "first": 6,
+      "second": 0,
+      "tie": 0,
+      "neither": 0
+    }
+  },
+  "scope": "Verified R references and adapter, exact provider hashes and schema for both orders, source plans, all six labels, raw and normalized reasons, quotes and usage against saved records.",
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Original and normalized explanations, six results and matching labels",
+      "Scene comparison from original reader, six scenes",
+      "Editorial and raw text toggles, side-by-side and stacked layout, print, no network requests"
+    ]
+  }
+}

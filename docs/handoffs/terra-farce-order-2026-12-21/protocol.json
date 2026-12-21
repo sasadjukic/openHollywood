@@ -1,0 +1,182 @@
+{
+  "study": "Experiment S - Bertie repeat in both orders v1",
+  "date": "2026-12-21",
+  "references": {
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/protocol.json": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/records.json": "1f519caee00f313d23565531a47126c4d6c0b8a44d17d434bc211aafaf0199fd",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/producer-review.md": "27e281ba7288167f14ca1ee5141cf7b815fc20a62abbc19efbf7680230f16b25",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/reveal-verification.json": "e25ffbc5c606450b64dc11f027b6edb1b1de0ee3e6057afc84cecc328f8eefdb"
+  },
+  "rules": [
+    "Replicate the two complete Method A requests for the farce from R. Keep the writing prompt, cast, both plans, question, response options, schema, provider settings and limits unchanged. No reader opinions, earlier answers or conversational context sent.",
+    "Six independent calls in three blocks, one reading in each order per block. Respect the fixed sequence. Plan numbers in the results follow the R reader. Order 1 in R presents reader Plan Two first, order 2 presents Plan One first.",
+    "Count by order, text and position. Retain ties and rejections separately. Verify cited differences. Keep earlier readings separate and do not score against a correct answer.",
+    "Six first choices repeat the first-position pattern on this pair. Six choices of the same text survive reversal in the repeat. Mixed results remain unresolved. Report any other unanimous outcome explicitly. No additional calls to break a split.",
+    "No retries. Missing receipts count in full. Missing or invalid readings make the six-reading test incomplete."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "957bc6d5f45b16658c604001d9b36d1a6bcc399379be09ec2a796d201f997a45",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 6,
+    "technical_retries": 0,
+    "provider_usd": "0.09",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "source": {
+    "slug": "bertie",
+    "sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+    "middle_each": 252
+  },
+  "questions": [
+    "Which version develops its central conflict more convincingly, and why?"
+  ],
+  "instructions": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "choice": {
+        "type": "string",
+        "enum": [
+          "plan_one",
+          "plan_two",
+          "tie",
+          "neither"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "choice",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "request_hashes": {
+    "7": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+    "6": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f"
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "reader_first": "plan_one",
+      "replay_of": 7,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "reader_first": "plan_two",
+      "replay_of": 6,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ]
+}

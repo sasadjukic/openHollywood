@@ -1,0 +1,147 @@
+{
+  "study": "Experiment S - Bertie repeat in both orders v1",
+  "records_sha256": "92a7a23eb9dee4ce610f6a9e9332efe187fa81097719e168b04ee5d4640ef797",
+  "total": {
+    "text": {
+      "plan_one": 3,
+      "plan_two": 3,
+      "tie": 0,
+      "neither": 0
+    },
+    "position": {
+      "first": 6,
+      "second": 0,
+      "tie": 0,
+      "neither": 0
+    }
+  },
+  "by_first": {
+    "plan_one": {
+      "text": {
+        "plan_one": 3,
+        "plan_two": 0,
+        "tie": 0,
+        "neither": 0
+      },
+      "position": {
+        "first": 3,
+        "second": 0,
+        "tie": 0,
+        "neither": 0
+      }
+    },
+    "plan_two": {
+      "text": {
+        "plan_one": 0,
+        "plan_two": 3,
+        "tie": 0,
+        "neither": 0
+      },
+      "position": {
+        "first": 3,
+        "second": 0,
+        "tie": 0,
+        "neither": 0
+      }
+    }
+  },
+  "outcome": "first",
+  "readings": [
+    {
+      "n": 1,
+      "block": 1,
+      "first": "plan_one",
+      "map_to_reader": {
+        "plan_one": "plan_one",
+        "plan_two": "plan_two"
+      },
+      "selected": "plan_one",
+      "position": "first",
+      "reason_in_reader_order": "Plan One makes the dispute over the real Bertie feel more adversarial before turning it into a partnership. Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce during the audition; Pam then unexpectedly continues singing after Les stops the tape. In Plan Two, the women cooperate earlier, from examining the teeth marks to Sylvia supplying the hotel’s name, so their final bow feels less like a resolution of conflict.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Plan one makes the dispute over the real Bertie feel more adversarial before turning it into a partnership. Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce during the audition; Pam then unexpectedly continues singing after Les stops the tape. In plan two, the women cooperate earlier, from examining the teeth marks to Sylvia supplying the hotel’s name, so their final bow feels less like a resolution of conflict."
+      }
+    },
+    {
+      "n": 2,
+      "block": 1,
+      "first": "plan_two",
+      "map_to_reader": {
+        "plan_one": "plan_two",
+        "plan_two": "plan_one"
+      },
+      "selected": "plan_two",
+      "position": "first",
+      "reason_in_reader_order": "Plan Two develops the rivalry into a partnership more convincingly. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape before singing her own verse. Those choices make their shared bow and later booking feel earned. In Plan One, Sylvia drives the audition and Les stops the tape without Pam’s cue, so the shift toward cooperation is less clearly developed.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Plan one develops the rivalry into a partnership more convincingly. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape before singing her own verse. Those choices make their shared bow and later booking feel earned. In plan two, Sylvia drives the audition and Les stops the tape without Pam’s cue, so the shift toward cooperation is less clearly developed."
+      }
+    },
+    {
+      "n": 3,
+      "block": 2,
+      "first": "plan_two",
+      "map_to_reader": {
+        "plan_one": "plan_two",
+        "plan_two": "plan_one"
+      },
+      "selected": "plan_two",
+      "position": "first",
+      "reason_in_reader_order": "Both versions turn the dispute over the two Berties into a shared performance, but Plan Two makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia joins in the song about her own divorce; in scene 4, Pam signals Les to switch off the tape before singing about hers. Their eventual partnership feels more mutual than in Plan One, where Sylvia proposes the audition and Les switches off the tape without Pam’s cue.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Both versions turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia joins in the song about her own divorce; in scene 4, Pam signals Les to switch off the tape before singing about hers. Their eventual partnership feels more mutual than in plan two, where Sylvia proposes the audition and Les switches off the tape without Pam’s cue."
+      }
+    },
+    {
+      "n": 4,
+      "block": 2,
+      "first": "plan_one",
+      "map_to_reader": {
+        "plan_one": "plan_one",
+        "plan_two": "plan_two"
+      },
+      "selected": "plan_one",
+      "position": "first",
+      "reason_in_reader_order": "Plan One sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s dummy exposes Sylvia’s divorce before their shared performance brings them together. In Plan Two, Les cooperates with the test and Sylvia supplies the hotel name during the song, so the women are already collaborating before their reconciliation.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s dummy exposes Sylvia’s divorce before their shared performance brings them together. In plan two, Les cooperates with the test and Sylvia supplies the hotel name during the song, so the women are already collaborating before their reconciliation."
+      }
+    },
+    {
+      "n": 5,
+      "block": 3,
+      "first": "plan_one",
+      "map_to_reader": {
+        "plan_one": "plan_one",
+        "plan_two": "plan_two"
+      },
+      "selected": "plan_one",
+      "position": "first",
+      "reason_in_reader_order": "Plan One sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce before Sylvia stages the water-glass trick. Pam’s decision to keep singing after Les stops the tape makes their final bow feel like a genuine turn toward partnership. In Plan Two, the women cooperate on the bite test and audition earlier, so the same resolution has less conflict to overcome.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Plan one sustains the rivalry more convincingly: Les refuses the bite test in scene 3, and Pam’s sailor exposes Sylvia’s divorce before Sylvia stages the water-glass trick. Pam’s decision to keep singing after Les stops the tape makes their final bow feel like a genuine turn toward partnership. In plan two, the women cooperate on the bite test and audition earlier, so the same resolution has less conflict to overcome."
+      }
+    },
+    {
+      "n": 6,
+      "block": 3,
+      "first": "plan_two",
+      "map_to_reader": {
+        "plan_one": "plan_two",
+        "plan_two": "plan_one"
+      },
+      "selected": "plan_two",
+      "position": "first",
+      "reason_in_reader_order": "Plan Two more convincingly turns the dispute over the dummies into a shared performance. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape in scene 4, making their eventual partnership feel earned. In Plan One, Sylvia directs the audition and Les stops the tape without Pam’s prompting, so Pam’s change from wanting burial to taking a bow feels less clearly developed.",
+      "raw": {
+        "choice": "plan_one",
+        "reason": "Plan one more convincingly turns the dispute over the dummies into a shared performance. Pam proposes the audition in scene 3, Sylvia helps with the divorce song, and Pam signals Les to stop the tape in scene 4, making their eventual partnership feel earned. In plan two, Sylvia directs the audition and Les stops the tape without Pam’s prompting, so Pam’s change from wanting burial to taking a bow feels less clearly developed."
+      }
+    }
+  ]
+}
