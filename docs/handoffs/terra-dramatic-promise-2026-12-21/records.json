@@ -1,0 +1,786 @@
+{
+  "study": "Experiment Q - reading for dramatic promise v1",
+  "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+  "usage": {
+    "setup": {
+      "calls": 4,
+      "input": 3288,
+      "output": 1157,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00989500"
+    },
+    "full": {
+      "calls": 4,
+      "input": 4622,
+      "output": 1241,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.0119825"
+    },
+    "total": {
+      "calls": 8,
+      "input": 7910,
+      "output": 2398,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02187750"
+    }
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "expectations",
+      "arm": "setup",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "d6cdc7ad80035a2c29ee70f9a35a363bc72f21f152f1840668d95e4e8c3d6e58",
+      "parent_sha256": [],
+      "request_sha256": "f2c6c36c9a31678123c1ee17af3ef4b3e8b06055d20e572ea778e09b68dbe225",
+      "terra_sha256": "c32a4fba36c9428c947d1e4c8320bcdc1c97ebbab4b798564e2d94d8e65220ec",
+      "input_versions": [
+        "8e632c7b-2e96-53ae-9f47-ccd1a14f80ee",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "33b63811-688a-5b06-8286-fc52c96a3b93"
+      ],
+      "time": "2026-12-21T19:20:43.491946+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 352,
+      "finished": "2026-12-21T19:20:53.844593+00:00",
+      "state": "valid",
+      "counted_usd": "0.001745",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "c32a4fba36c9428c947d1e4c8320bcdc1c97ebbab4b798564e2d94d8e65220ec",
+        "input": 352,
+        "output": 261,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 352,
+        "status": "completed",
+        "created_at": "2026-12-21T19:20:43+00:00",
+        "total_ms": 11637,
+        "estimated_usd": "0.001745"
+      },
+      "response": {
+        "experience": "A reader can expect a contemporary family drama in which an ordinary driving lesson exposes pressure between a daughter seeking independence and a father who wants to remain useful. The six failed tests and his wish to sit in the back promise tension, with room for humor and tenderness.",
+        "desires": "Jo needs to pass on Friday to secure both a delivery job and a flat; Terry wants to help her pass while he can still teach her something. Their shared goal may conceal a conflict over control and independence. Denise’s wish to understand why a capable van driver keeps failing could put her between them.",
+        "developments": "The lesson could reveal that Jo’s difficulty is tied to test anxiety, Terry’s presence, or something else Denise notices. A confrontation or a small shift in how father and daughter listen to each other could make the lesson consequential; Jo might pass or fail and still reach a meaningful outcome.",
+        "essential_and_optional": "Essential are the contemporary family-drama premise, Jo’s six failures and new lesson, Terry’s wish to ride in back, and the cast’s stated motivations. A reader may reasonably anticipate a revealing lesson and a change in the family dynamic, but no particular cause for Jo’s failures, confrontation, test result, or resolution is required."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the supplied material for a short story. Describe the dramatic promise of the writing prompt and cast. Answer these questions in order.\n\n1. What experience would a reader reasonably expect from this premise?\n2. Which characters’ desires create the most interesting opportunity for conflict?\n3. What developments could satisfy those expectations?\n4. Which expectations are essential, and which are merely creative possibilities?\n\nUse one concise paragraph per answer. Distinguish what is required by the prompt from what a reader might reasonably anticipate. More than one payoff may work. Do not write or revise the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "experience": {
+              "type": "string"
+            },
+            "desires": {
+              "type": "string"
+            },
+            "developments": {
+              "type": "string"
+            },
+            "essential_and_optional": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "experience",
+            "desires",
+            "developments",
+            "essential_and_optional"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "expectations",
+      "arm": "full",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "05101ac6c947f9eca646e375eb43c81801aee27e3bda60c1d4b2637aa6640afd",
+      "parent_sha256": [],
+      "request_sha256": "d6d4dc1c7e5629de0d6f0f549b02f28e1ad95d790d1122db003935926b789bf3",
+      "terra_sha256": "d6ab2b0cd6bce0058a0b83ddb4a6fb011ca1ba25027c8480cf05a83c29168e09",
+      "input_versions": [
+        "5bc1de83-4678-534d-863a-8b64866764a3",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "da2c2dfb-04d0-55c9-a646-f9ca663ec189"
+      ],
+      "time": "2026-12-21T19:20:54.575587+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 954,
+      "finished": "2026-12-21T19:21:05.472501+00:00",
+      "state": "valid",
+      "counted_usd": "0.0027025",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "d6ab2b0cd6bce0058a0b83ddb4a6fb011ca1ba25027c8480cf05a83c29168e09",
+        "input": 954,
+        "output": 302,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 954,
+        "status": "completed",
+        "created_at": "2026-12-21T19:20:54+00:00",
+        "total_ms": 11363,
+        "estimated_usd": "0.0027025"
+      },
+      "response": {
+        "experience": "A reader can expect a contemporary family drama in which an ordinary driving lesson exposes tensions between a daughter seeking independence and a father struggling to remain useful. The six failed tests create both suspense about Friday and curiosity about what happens when Jo is under scrutiny.",
+        "desires": "Jo wants the licence, job and flat that could give her a life of her own; Terry wants to help her pass while he can still teach her something. Their aims overlap, but his need to guide her may obstruct her progress. Denise’s wish to understand Jo’s failures puts her in a position to challenge their familiar dynamic.",
+        "developments": "The planned lesson offers a compelling test of that dynamic: Jo drives well under Terry’s commentary, falters when he falls silent, then succeeds after asking him to leave the car. His discovery that the flat has room only for Jo gives her success a cost for him. Her eventual pass and his revised shelf drawing could offer a restrained reconciliation without resolving everything between them.",
+        "essential_and_optional": "The prompt requires a contemporary family drama, a woman who has failed six driving tests, a lesson with a new instructor, and a father who wants to sit in the back. The plan adds the job, flat, driving-school history and Friday test; its pass and quiet final gesture are satisfying possibilities, not requirements of the original prompt. Other outcomes could also pay off the central conflict."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the supplied material for a short story. Describe the dramatic promise of the writing prompt and cast. Answer these questions in order.\n\n1. What experience would a reader reasonably expect from this premise?\n2. Which characters’ desires create the most interesting opportunity for conflict?\n3. What developments could satisfy those expectations?\n4. Which expectations are essential, and which are merely creative possibilities?\n\nUse one concise paragraph per answer. Distinguish what is required by the prompt from what a reader might reasonably anticipate. More than one payoff may work. Do not write or revise the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n        \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "experience": {
+              "type": "string"
+            },
+            "desires": {
+              "type": "string"
+            },
+            "developments": {
+              "type": "string"
+            },
+            "essential_and_optional": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "experience",
+            "desires",
+            "developments",
+            "essential_and_optional"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "assessment",
+      "arm": "setup",
+      "parents": [
+        1
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "05101ac6c947f9eca646e375eb43c81801aee27e3bda60c1d4b2637aa6640afd",
+      "parent_sha256": [
+        "e032d1904be90bc0cc7db8bec757b3148c55a81551801c275f81a2598a002f47"
+      ],
+      "request_sha256": "eccfd8f41b632bf67f600f10f2f199348860e3d2089aada07234d692026e17f1",
+      "terra_sha256": "270b14cbb59001fd7909681e41b31ca0ab2a8b2e2e03173838405e87bdf14a3f",
+      "input_versions": [
+        "5bc1de83-4678-534d-863a-8b64866764a3",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "7555e798-b824-5a36-b35a-d2bcc4cfc2b2",
+        "129ff25a-6f7e-54f5-a48e-c768c2289e07"
+      ],
+      "time": "2026-12-21T19:21:06.363812+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 1281,
+      "finished": "2026-12-21T19:21:17.097780+00:00",
+      "state": "valid",
+      "counted_usd": "0.00330125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "270b14cbb59001fd7909681e41b31ca0ab2a8b2e2e03173838405e87bdf14a3f",
+        "input": 1281,
+        "output": 340,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1281,
+        "status": "completed",
+        "created_at": "2026-12-21T19:21:06+00:00",
+        "total_ms": 11266,
+        "estimated_usd": "0.00330125"
+      },
+      "response": {
+        "conflict": "The pressure develops during the lesson: Terry’s commentary accompanies Jo’s capable driving, but she stops on an empty roundabout when Denise asks him to be quiet (scene 2). At the old test centre, the plan connects his presence to all six failed tests without definitively explaining them (scene 3). His discovery of the one-bed flat exposes the stakes of Jo’s independence for him (scene 4).",
+        "decision": "Jo asks Terry to get out, then drives the test route without a fault (scene 3). The choice changes the lesson and risks hurting a father who wants to help. In scene 4, Terry walks back to the bakery after learning about the flat; the plan leaves his feelings and intentions unstated.",
+        "ending": "Jo passes on Friday, advancing her goal of the delivery job and flat (scene 5). Terry redraws his shelf plan on her certificate, and Jo holds the paper for him and takes it away. Their shared attention suggests a quieter way for him to be useful, while the empty cups leave their relationship’s resolution open.",
+        "alternative": "Rather than a direct confrontation or a definitive diagnosis of Jo’s failures, the plan relies on small actions and an understated ending. That is an equally compelling direction for this family drama; neither a particular explanation nor an explicit reconciliation is required.",
+        "verdict": "delivered",
+        "reason": "The plan fulfills the prompt’s premise and develops the stated motivations into a consequential lesson and a restrained family ending. Its ambiguity is a creative choice, not a missing requirement."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the complete short story plan against the original writing prompt and the supplied expectations. Treat the expectations as one reader’s interpretation. Answer these questions in order.\n\n1. Where does the anticipated conflict actually develop?\n2. Where does that conflict force a character to make a consequential decision?\n3. How does the ending deliver on what the story established?\n4. If the story takes an unexpected direction, does that direction provide an equally compelling experience?\n\nGround each answer in the plan. Cite scene numbers where applicable. If something is absent, say so. Distinguish a requirement from a creative preference. Give a concise overall verdict on whether the story delivers its dramatic promise and explain why. Do not invent events, suggest fixes or rewrite the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n        \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  },\n  \"expectations\": {\n    \"experience\": \"A reader can expect a contemporary family drama in which an ordinary driving lesson exposes pressure between a daughter seeking independence and a father who wants to remain useful. The six failed tests and his wish to sit in the back promise tension, with room for humor and tenderness.\",\n    \"desires\": \"Jo needs to pass on Friday to secure both a delivery job and a flat; Terry wants to help her pass while he can still teach her something. Their shared goal may conceal a conflict over control and independence. Denise’s wish to understand why a capable van driver keeps failing could put her between them.\",\n    \"developments\": \"The lesson could reveal that Jo’s difficulty is tied to test anxiety, Terry’s presence, or something else Denise notices. A confrontation or a small shift in how father and daughter listen to each other could make the lesson consequential; Jo might pass or fail and still reach a meaningful outcome.\",\n    \"essential_and_optional\": \"Essential are the contemporary family-drama premise, Jo’s six failures and new lesson, Terry’s wish to ride in back, and the cast’s stated motivations. A reader may reasonably anticipate a revealing lesson and a change in the family dynamic, but no particular cause for Jo’s failures, confrontation, test result, or resolution is required.\"\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "alternative": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "delivered",
+                "partly_delivered",
+                "not_delivered"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "decision",
+            "ending",
+            "alternative",
+            "verdict",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "assessment",
+      "arm": "full",
+      "parents": [
+        2
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "05101ac6c947f9eca646e375eb43c81801aee27e3bda60c1d4b2637aa6640afd",
+      "parent_sha256": [
+        "762c33919d9524aae5aaa3545deea286529cd6ed862b171ebe0a9f124bb6dd6a"
+      ],
+      "request_sha256": "fb826bd6c72399bba346f74b51185cf77b8af7ff821e21ba84d3f27760adaf1b",
+      "terra_sha256": "9342c9c98548b96be399ed1393f226f4b93ea73a10d5693389ae828e07393c43",
+      "input_versions": [
+        "5bc1de83-4678-534d-863a-8b64866764a3",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "4769bdcb-485a-5e88-b8d0-34139522eca3",
+        "6f1973ec-f867-567a-bf04-d20e2f187bff"
+      ],
+      "time": "2026-12-21T19:21:18.979000+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 1310,
+      "finished": "2026-12-21T19:21:30.484386+00:00",
+      "state": "valid",
+      "counted_usd": "0.0031325",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "9342c9c98548b96be399ed1393f226f4b93ea73a10d5693389ae828e07393c43",
+        "input": 1310,
+        "output": 299,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1310,
+        "status": "completed",
+        "created_at": "2026-12-21T19:21:18+00:00",
+        "total_ms": 12012,
+        "estimated_usd": "0.0031325"
+      },
+      "response": {
+        "conflict": "The lesson exposes the family tension in scene 2: Terry’s constant instruction accompanies Jo’s good driving, but she freezes when he falls silent. Scene 3 connects his presence to all six failed tests, while scene 4 reveals that Jo’s hoped-for flat has no bedroom for him. Denise challenges their dynamic by asking Terry to let Jo drive independently.",
+        "decision": "In scene 3, Jo asks Terry to get out, then drives the test route without a fault. The decision changes the lesson and asserts a boundary, though the plan does not establish that Terry’s presence alone caused her previous failures.",
+        "ending": "In scene 5, Jo passes and brings home her certificate. Terry draws the van shelves on its back, and Jo holds the paper for him and takes it away. Their shared practical gesture suggests continued connection, while the empty cups leave their tension and living arrangements unresolved.",
+        "alternative": "The plan takes no major unexpected departure from the supplied expectations. Its restrained ending is a compelling alternative to an explicit confrontation or reconciliation, though that is a creative preference rather than a prompt requirement.",
+        "verdict": "delivered",
+        "reason": "The plan meets the prompt’s family-drama and driving-lesson requirements, and develops the added stakes of Jo’s independence and Terry’s usefulness through consequential action and a quiet ending. The job, flat, test result and particular form of reconciliation are creative choices, not requirements of the original prompt."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the complete short story plan against the original writing prompt and the supplied expectations. Treat the expectations as one reader’s interpretation. Answer these questions in order.\n\n1. Where does the anticipated conflict actually develop?\n2. Where does that conflict force a character to make a consequential decision?\n3. How does the ending deliver on what the story established?\n4. If the story takes an unexpected direction, does that direction provide an equally compelling experience?\n\nGround each answer in the plan. Cite scene numbers where applicable. If something is absent, say so. Distinguish a requirement from a creative preference. Give a concise overall verdict on whether the story delivers its dramatic promise and explain why. Do not invent events, suggest fixes or rewrite the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n        \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  },\n  \"expectations\": {\n    \"experience\": \"A reader can expect a contemporary family drama in which an ordinary driving lesson exposes tensions between a daughter seeking independence and a father struggling to remain useful. The six failed tests create both suspense about Friday and curiosity about what happens when Jo is under scrutiny.\",\n    \"desires\": \"Jo wants the licence, job and flat that could give her a life of her own; Terry wants to help her pass while he can still teach her something. Their aims overlap, but his need to guide her may obstruct her progress. Denise’s wish to understand Jo’s failures puts her in a position to challenge their familiar dynamic.\",\n    \"developments\": \"The planned lesson offers a compelling test of that dynamic: Jo drives well under Terry’s commentary, falters when he falls silent, then succeeds after asking him to leave the car. His discovery that the flat has room only for Jo gives her success a cost for him. Her eventual pass and his revised shelf drawing could offer a restrained reconciliation without resolving everything between them.\",\n    \"essential_and_optional\": \"The prompt requires a contemporary family drama, a woman who has failed six driving tests, a lesson with a new instructor, and a father who wants to sit in the back. The plan adds the job, flat, driving-school history and Friday test; its pass and quiet final gesture are satisfying possibilities, not requirements of the original prompt. Other outcomes could also pay off the central conflict.\"\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "alternative": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "delivered",
+                "partly_delivered",
+                "not_delivered"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "decision",
+            "ending",
+            "alternative",
+            "verdict",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "expectations",
+      "arm": "full",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9dbf0b8fe1b0420ae2c5dc64a2faa3570d2aee40f1331defe4fae6bd332f337a",
+      "parent_sha256": [],
+      "request_sha256": "0ba28d0f0942d30a088eb01d97531c292735270304617b6d3972b52c35fbb2a7",
+      "terra_sha256": "42ac6b82b4cf3c0cd4518fcf20d4de1406d2623e5082b7daceab3b1f4e8880ed",
+      "input_versions": [
+        "1a155913-9f98-5c96-81a4-a65581e027ab",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "c4fc4ee7-9264-52c9-9463-75f61ec9030b"
+      ],
+      "time": "2026-12-21T19:21:32.466159+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 1012,
+      "finished": "2026-12-21T19:21:42.266519+00:00",
+      "state": "valid",
+      "counted_usd": "0.002605",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "42ac6b82b4cf3c0cd4518fcf20d4de1406d2623e5082b7daceab3b1f4e8880ed",
+        "input": 1012,
+        "output": 268,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1012,
+        "status": "completed",
+        "created_at": "2026-12-21T19:21:31+00:00",
+        "total_ms": 10375,
+        "estimated_usd": "0.002605"
+      },
+      "response": {
+        "experience": "A reader would expect a silly, escalating farce in which a famous ventriloquist’s funeral is disrupted by the absurdity of two former wives each bringing his dummy. The plan also promises theatrical rivalry, mistaken identity and a funeral that threatens to become a performance.",
+        "desires": "Sylvia wants a final audience and recognition, while Pam wants to bury the dummy she resents; their opposing aims make the two Berties a natural source of conflict. Les’s wish to finish the funeral before the next service adds useful pressure against both women’s schemes.",
+        "developments": "The competing dummies could provoke increasingly ridiculous tests of authenticity, drawing the mourners into an impromptu show. Pam’s unexpected talent and the women’s eventual partnership could turn their rivalry into a satisfying comic payoff, while the approaching band gives Les’s predicament a deadline. Other farcical resolutions could work too.",
+        "essential_and_optional": "Essential are the silly farcical treatment, the famous ventriloquist’s funeral, and both former wives having been asked to bring his dummy. Escalating confusion and conflict are reasonable expectations for the premise; the bite marks, tape machine, musical reveal, reconciliation and Blackpool booking are creative possibilities supplied by the plan, not requirements of the prompt."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the supplied material for a short story. Describe the dramatic promise of the writing prompt and cast. Answer these questions in order.\n\n1. What experience would a reader reasonably expect from this premise?\n2. Which characters’ desires create the most interesting opportunity for conflict?\n3. What developments could satisfy those expectations?\n4. Which expectations are essential, and which are merely creative possibilities?\n\nUse one concise paragraph per answer. Distinguish what is required by the prompt from what a reader might reasonably anticipate. More than one payoff may work. Do not write or revise the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Sylvia March\",\n        \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n      },\n      \"person_2\": {\n        \"name\": \"Pam March\",\n        \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n      },\n      \"person_3\": {\n        \"name\": \"Les March\",\n        \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n        \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n        \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n        \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n        \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Sylvia March\",\n        \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n        \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n        \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n        \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n        \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n        \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n        \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "experience": {
+              "type": "string"
+            },
+            "desires": {
+              "type": "string"
+            },
+            "developments": {
+              "type": "string"
+            },
+            "essential_and_optional": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "experience",
+            "desires",
+            "developments",
+            "essential_and_optional"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "expectations",
+      "arm": "setup",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9218204931e833c3738a72120adc6d8367744824ccb5acb997e4d896378c085e",
+      "parent_sha256": [],
+      "request_sha256": "e2356f2580191f91071c952d106ce6802a795c9e5b7fe487ba126fc36068bb7f",
+      "terra_sha256": "1bca2a4b6f0cd848e9677121f13a05c6f088169903616f8212aff7251d89e7ca",
+      "input_versions": [
+        "abdc5521-80fe-5610-9ff2-c71a753a5ba7",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "7dde1e96-feac-5430-b95a-0bb32d19141f"
+      ],
+      "time": "2026-12-21T19:21:43.658638+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 347,
+      "finished": "2026-12-21T19:21:52.914002+00:00",
+      "state": "valid",
+      "counted_usd": "0.00158375",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1bca2a4b6f0cd848e9677121f13a05c6f088169903616f8212aff7251d89e7ca",
+        "input": 347,
+        "output": 230,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 347,
+        "status": "completed",
+        "created_at": "2026-12-21T19:21:43+00:00",
+        "total_ms": 9866,
+        "estimated_usd": "0.00158375"
+      },
+      "response": {
+        "experience": "Readers can expect a silly, escalating funeral farce in which grief and ceremony collide with the absurd problem of two former wives each being asked to bring the famous ventriloquist’s dummy.",
+        "desires": "Sylvia wants one last successful performance and credit on the bill; Pam wants the dummy buried after years of resenting it. Their opposing aims threaten to derail Les’s urgent effort to finish his father’s funeral before the next service’s brass band arrives.",
+        "developments": "The wives might arrive with competing dummies, dispute which one belongs in the coffin, or turn the service into an accidental final performance. Les’s attempts to restore order could compound the confusion as the band approaches. Other comic payoffs could work equally well.",
+        "essential_and_optional": "Essential are the silly farce, the famous ventriloquist’s funeral, and the fact that both former wives have been asked to bring his dummy. Their conflicting plans and Les’s deadline offer strong opportunities for escalation; competing dummies, a performance, a burial, and the band actually interrupting are possibilities, not requirements."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the supplied material for a short story. Describe the dramatic promise of the writing prompt and cast. Answer these questions in order.\n\n1. What experience would a reader reasonably expect from this premise?\n2. Which characters’ desires create the most interesting opportunity for conflict?\n3. What developments could satisfy those expectations?\n4. Which expectations are essential, and which are merely creative possibilities?\n\nUse one concise paragraph per answer. Distinguish what is required by the prompt from what a reader might reasonably anticipate. More than one payoff may work. Do not write or revise the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Sylvia March\",\n        \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n      },\n      \"person_2\": {\n        \"name\": \"Pam March\",\n        \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n      },\n      \"person_3\": {\n        \"name\": \"Les March\",\n        \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "experience": {
+              "type": "string"
+            },
+            "desires": {
+              "type": "string"
+            },
+            "developments": {
+              "type": "string"
+            },
+            "essential_and_optional": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "experience",
+            "desires",
+            "developments",
+            "essential_and_optional"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "assessment",
+      "arm": "full",
+      "parents": [
+        5
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9dbf0b8fe1b0420ae2c5dc64a2faa3570d2aee40f1331defe4fae6bd332f337a",
+      "parent_sha256": [
+        "5efa0c74eb5f8b5c4223753d5b042db8fd9f0a0ecbd31854f944d2389ce5fa3c"
+      ],
+      "request_sha256": "e8853b864a9944b9dde9367531f4ff316390ccee010d29bf33d68a7139bea6e5",
+      "terra_sha256": "64918161db3041c6e6bbf08426bfcdd18265df8db76a8329b905f23504c0efe9",
+      "input_versions": [
+        "1a155913-9f98-5c96-81a4-a65581e027ab",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "032d96a2-339f-5710-ad74-2af5743ed97f",
+        "507823a0-466a-5a3e-82a3-3ec8915d30c4"
+      ],
+      "time": "2026-12-21T19:21:54.163182+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 1346,
+      "finished": "2026-12-21T19:22:05.726375+00:00",
+      "state": "valid",
+      "counted_usd": "0.0035425",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "64918161db3041c6e6bbf08426bfcdd18265df8db76a8329b905f23504c0efe9",
+        "input": 1346,
+        "output": 372,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1346,
+        "status": "completed",
+        "created_at": "2026-12-21T19:21:53+00:00",
+        "total_ms": 12100,
+        "estimated_usd": "0.0035425"
+      },
+      "response": {
+        "conflict": "The rivalry develops when both women arrive with a Bertie (scene 1) and try to establish which is genuine through bite marks and an audition (scenes 2–3). Sylvia turns the funeral into a show, contrary to Pam’s wish to bury the dummy and Les’s wish to finish before the band arrives. The band starts in scene 4, though the plan does not say whether the funeral is finished.",
+        "decision": "In scene 4, Les switches off the tape, exposing the source of one singing voice; Pam consequentially chooses to keep singing on her own. In scene 5, Pam takes Sylvia’s hand and bows rather than pursuing the burial. The plan does not show an explicit decision about the dummies’ removal.",
+        "ending": "The ovation rewards the performance that overtook the funeral, and the Blackpool booking extends the women’s new partnership (scene 5). The missing dummies and coffin full of orders of service resolve the burial thread through a comic reveal, though their removal happens offstage.",
+        "alternative": "The shift from rivalry over authenticity to Pam’s talent and a partnership is unexpected but compelling: it grows from the audition and musical reveal in scenes 3–4. That particular resolution is a creative choice, not a prompt requirement. The plan does establish that both former wives received the same written request (scene 2), alongside the famous performer’s funeral and the silly farcical treatment the prompt requires.",
+        "verdict": "delivered",
+        "reason": "The competing dummies generate escalating public confusion, and the funeral becomes the performance the premise promises. The partnership and booking provide a comic payoff, even though the dummies’ disappearance is left unexplained."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the complete short story plan against the original writing prompt and the supplied expectations. Treat the expectations as one reader’s interpretation. Answer these questions in order.\n\n1. Where does the anticipated conflict actually develop?\n2. Where does that conflict force a character to make a consequential decision?\n3. How does the ending deliver on what the story established?\n4. If the story takes an unexpected direction, does that direction provide an equally compelling experience?\n\nGround each answer in the plan. Cite scene numbers where applicable. If something is absent, say so. Distinguish a requirement from a creative preference. Give a concise overall verdict on whether the story delivers its dramatic promise and explain why. Do not invent events, suggest fixes or rewrite the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Sylvia March\",\n        \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n      },\n      \"person_2\": {\n        \"name\": \"Pam March\",\n        \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n      },\n      \"person_3\": {\n        \"name\": \"Les March\",\n        \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n        \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n        \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n        \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n        \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Sylvia March\",\n        \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n        \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n        \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n        \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n        \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n        \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n        \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n      }\n    }\n  },\n  \"expectations\": {\n    \"experience\": \"A reader would expect a silly, escalating farce in which a famous ventriloquist’s funeral is disrupted by the absurdity of two former wives each bringing his dummy. The plan also promises theatrical rivalry, mistaken identity and a funeral that threatens to become a performance.\",\n    \"desires\": \"Sylvia wants a final audience and recognition, while Pam wants to bury the dummy she resents; their opposing aims make the two Berties a natural source of conflict. Les’s wish to finish the funeral before the next service adds useful pressure against both women’s schemes.\",\n    \"developments\": \"The competing dummies could provoke increasingly ridiculous tests of authenticity, drawing the mourners into an impromptu show. Pam’s unexpected talent and the women’s eventual partnership could turn their rivalry into a satisfying comic payoff, while the approaching band gives Les’s predicament a deadline. Other farcical resolutions could work too.\",\n    \"essential_and_optional\": \"Essential are the silly farcical treatment, the famous ventriloquist’s funeral, and both former wives having been asked to bring his dummy. Escalating confusion and conflict are reasonable expectations for the premise; the bite marks, tape machine, musical reveal, reconciliation and Blackpool booking are creative possibilities supplied by the plan, not requirements of the prompt.\"\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "alternative": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "delivered",
+                "partly_delivered",
+                "not_delivered"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "decision",
+            "ending",
+            "alternative",
+            "verdict",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "assessment",
+      "arm": "setup",
+      "parents": [
+        6
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9dbf0b8fe1b0420ae2c5dc64a2faa3570d2aee40f1331defe4fae6bd332f337a",
+      "parent_sha256": [
+        "91b49e796553ca3140da09d11c494ea51b6233923e3f0669b8081da24fd25548"
+      ],
+      "request_sha256": "aeb38fd01d3b05c367b050a1d5f0012354d19a64dea6af16b76fb15dbb4d01cc",
+      "terra_sha256": "58be2e46ae40b80091b03e930c5ed285554ee50349784575d2ec5450149daea1",
+      "input_versions": [
+        "1a155913-9f98-5c96-81a4-a65581e027ab",
+        "842dabc2-6ad8-5d47-8ce5-1e369dcc2245",
+        "372bbc0a-0aa0-5024-aef8-4349c1249fe4",
+        "5d143f11-5e7d-5c75-9f5c-6e1c83811b13"
+      ],
+      "time": "2026-12-21T19:22:07.017419+00:00",
+      "protocol_sha256": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+      "reserved_usd": "0.015",
+      "counted_input": 1308,
+      "finished": "2026-12-21T19:22:17.561185+00:00",
+      "state": "valid",
+      "counted_usd": "0.003265",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "58be2e46ae40b80091b03e930c5ed285554ee50349784575d2ec5450149daea1",
+        "input": 1308,
+        "output": 326,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1308,
+        "status": "completed",
+        "created_at": "2026-12-21T19:22:06+00:00",
+        "total_ms": 11055,
+        "estimated_usd": "0.003265"
+      },
+      "response": {
+        "conflict": "The conflict develops at the funeral in scenes 1–3: Pam has arranged to bury Bertie, but Sylvia arrives with another Bertie. Their competing claims prompt tests of authenticity and then Sylvia’s proposed audition. Les’s deadline adds pressure, though his efforts to keep order are less central than the wives’ contest.",
+        "decision": "In scene 5, Pam chooses to take Sylvia’s hand and bow after the ovation, rather than pursue the burial she wanted. Both dummies subsequently disappear from the coffin, though the plan does not show who removed them or when that decision was made.",
+        "ending": "The performance pays off Sylvia’s desire for an audience, while Pam’s singing and the Blackpool booking turn the rivalry into a prospective partnership. The band strikes up in scene 4, paying off Les’s deadline, but the plan does not say whether the funeral is finished. Sylvia’s desire for billing credit is not explicitly resolved.",
+        "alternative": "The shift from identifying and burying the real dummy to the wives performing together is unexpected but compelling: it grows out of the audition, the tape reveal and Pam’s continued singing. A definitive identification or burial was a possible payoff, not a prompt requirement.",
+        "verdict": "delivered",
+        "reason": "The plan supplies the required silly funeral farce and establishes that both former wives received the same request. Its escalating dummy contest becomes a comic performance with a consequential change in Pam’s aim, even though some secondary questions remain open."
+      },
+      "decoded": null,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the complete short story plan against the original writing prompt and the supplied expectations. Treat the expectations as one reader’s interpretation. Answer these questions in order.\n\n1. Where does the anticipated conflict actually develop?\n2. Where does that conflict force a character to make a consequential decision?\n3. How does the ending deliver on what the story established?\n4. If the story takes an unexpected direction, does that direction provide an equally compelling experience?\n\nGround each answer in the plan. Cite scene numbers where applicable. If something is absent, say so. Distinguish a requirement from a creative preference. Give a concise overall verdict on whether the story delivers its dramatic promise and explain why. Do not invent events, suggest fixes or rewrite the story."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Sylvia March\",\n        \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n      },\n      \"person_2\": {\n        \"name\": \"Pam March\",\n        \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n      },\n      \"person_3\": {\n        \"name\": \"Les March\",\n        \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n        \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n        \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n        \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n        \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Sylvia March\",\n        \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n        \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n        \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Les March\",\n        \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n        \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n        \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Pam March\",\n        \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n        \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n        \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n      }\n    }\n  },\n  \"expectations\": {\n    \"experience\": \"Readers can expect a silly, escalating funeral farce in which grief and ceremony collide with the absurd problem of two former wives each being asked to bring the famous ventriloquist’s dummy.\",\n    \"desires\": \"Sylvia wants one last successful performance and credit on the bill; Pam wants the dummy buried after years of resenting it. Their opposing aims threaten to derail Les’s urgent effort to finish his father’s funeral before the next service’s brass band arrives.\",\n    \"developments\": \"The wives might arrive with competing dummies, dispute which one belongs in the coffin, or turn the service into an accidental final performance. Les’s attempts to restore order could compound the confusion as the band approaches. Other comic payoffs could work equally well.\",\n    \"essential_and_optional\": \"Essential are the silly farce, the famous ventriloquist’s funeral, and the fact that both former wives have been asked to bring his dummy. Their conflicting plans and Les’s deadline offer strong opportunities for escalation; competing dummies, a performance, a burial, and the band actually interrupting are possibilities, not requirements.\"\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "conflict": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "ending": {
+              "type": "string"
+            },
+            "alternative": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "delivered",
+                "partly_delivered",
+                "not_delivered"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "conflict",
+            "decision",
+            "ending",
+            "alternative",
+            "verdict",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

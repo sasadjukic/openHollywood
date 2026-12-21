@@ -1,0 +1,65 @@
+{
+  "study": "Experiment Q - reading for dramatic promise v1",
+  "date": "2026-12-21",
+  "sha256": {
+    "comparison.json": "5557ce562320cc90561d3f0a04f244a59c27efb56c0e7560c89f3a80ffb3a65b",
+    "criteria.json": "e93ab45ebfe8afd1b67997259be42656c88653792f7185f6c2d949a7e79d1e63",
+    "protocol.json": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+    "reader.html": "75a8a9e64827b73a36deca4fea97e5a3e959f0c43e83827fac94aa26f05ad812",
+    "readings.json": "1695fb3ce7e01f72d79f47e7ee9882575ee2fb3402ac14f0fc8515258efbe9b3",
+    "README.md": "7e252774e55ced154af7f2b1050b658be60ad3e8906eb688375aeefda4f94e10",
+    "records.json": "4321d58845ee485b74303c8521a6fca673d50d9542af20c79569e3388fb8196c"
+  },
+  "original_plans": 2,
+  "expectations_with_scenes_withheld": 2,
+  "expectations_with_complete_plan": 2,
+  "isolated_assessments": 4,
+  "matched_prompt_pairs": 4,
+  "verified_receipts": 8,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.12",
+  "usage": {
+    "setup": {
+      "calls": 4,
+      "input": 3288,
+      "output": 1157,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.00989500"
+    },
+    "full": {
+      "calls": 4,
+      "input": 4622,
+      "output": 1241,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.0119825"
+    },
+    "total": {
+      "calls": 8,
+      "input": 7910,
+      "output": 2398,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02187750"
+    }
+  },
+  "scope": "Verified protocol, adapter and source hashes, stage prompts, schemas, original material, isolated parent inputs, provider bodies, receipt estimates, rank-free verdicts and links. Agreement with the producer is an editorial judgment.",
+  "reader": {
+    "browser": "Chrome via Playwright, offline",
+    "widths": [
+      1440,
+      1000,
+      720,
+      390,
+      320
+    ],
+    "verified": [
+      "2 original plans with 10 scenes",
+      "all 8 questions in each plan",
+      "32 verbatim answers and 4 verdicts with reasons",
+      "navigation, anchors, filters, responsive columns and print"
+    ]
+  }
+}

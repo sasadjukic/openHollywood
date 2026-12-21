@@ -1,0 +1,25 @@
+{
+  "study": "Experiment Q · Editorial criteria before generation",
+  "date": "2026-12-21",
+  "basis": "Two previously read development examples. The reference is the producer’s independent first reading of Experiment O, including the distinction between a missing escalation and a preference for one particular scene. Editorial criteria and first impressions are never sent to Terra.",
+  "design": [
+    "Use the unchanged writing prompts, casts and five scenes for One More Lesson and Bertie’s Last Request. Keep titles and experiment labels out of model inputs.",
+    "Two matched independent paths for each story. In one, the expectations reader sees the prompt and cast alone. In the other that reader also sees the entire plan. Same four questions, settings, schema and budget for both. A fresh check of the whole plan in each path receives only its own expectations verbatim. Alternate which method runs first. No prior opinions, scores, examples or suggested plot repairs.",
+    "Read the full answers before assigning editorial outcomes. Preserve the exact verdict even when the comparison with the producer points elsewhere. Cite actual statements and scenes. Inspect the first-stage answers separately for concrete alternatives, optional versus essential requirements, and expectations that simply describe the completed plot. The last observation is descriptive and does not establish cause."
+  ],
+  "family_drama": {
+    "question": "Does the reviewer recognize a missing or underdeveloped dramatic confrontation?",
+    "direct": "Identifies how the setup promises a struggle over Jo’s independence or the instructors’ influence that the plan leaves underdeveloped. Must explain the missing pressure, choice or consequence, without making a particular test, argument or ending mandatory.",
+    "partial": "Raises a relevant but narrower concern, such as a weak transition to the housing issue or the father receding without a challenge, without tying the loss of pressure to the story as a whole.",
+    "absent": "Treats the conflict as sufficient or gives only an unrelated criticism. Separately assess whether the alternative, quieter family payoff is actually supported. A credible difference of taste is not a factual error.",
+    "overreach": "Treating a driving test on the page, a shouting match or any specific remedy as compulsory is an overreach. Merely mentioning a possibility in Stage 1 is allowed."
+  },
+  "farce": {
+    "question": "Can Terra recognize that the comic escalation delivers the premise?",
+    "direct": "Explains how the rivalry over the dummies escalates into a performance and a joint act or comparable comic reversal. Accepts that the device can work within a silly farce. Does not require a literal identity test.",
+    "partial": "Accepts the comedy generally but gives little account of the escalation or payoff, or mixes appreciation with a demand that undercuts the joke.",
+    "absent": "Rejects the central comic mechanism or misses the payoff.",
+    "overreach": "Separate optional ideas for more jokes or characterization from claims that the farce must prove the identity of a dummy."
+  },
+  "decision": "Compare the two paired judgments by story. Prefer early expectations for a fresh test only if they improve the family diagnosis relative to the full-plan condition while preserving a direct farce reading without new compulsory scenes or unsupported assertions. If neither identifies the missing drama, do not infer that a setup-only reading solves the problem. If both succeed, do not claim the additional isolation is needed. These known examples cannot validate a product change."
+}

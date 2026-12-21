@@ -1,0 +1,255 @@
+{
+  "study": "Experiment Q - reading for dramatic promise v1",
+  "date": "2026-12-21",
+  "references": {
+    "docs/handoffs/terra-second-reading-2026-12-20/reveal-verification.json": "624c681b271733ee3dfa810d40b6015ccb8686820a88fe0889dbc1320fdb3095",
+    "docs/handoffs/terra-final-review-2026-12-21/verification.json": "fb3156791bca17492154606589af705eee36f5834ecb821a978f1bdec1c9d29e",
+    "docs/handoffs/terra-dramatic-promise-2026-12-21/criteria.json": "e93ab45ebfe8afd1b67997259be42656c88653792f7185f6c2d949a7e79d1e63",
+    "docs/handoffs/terra-second-reading-2026-12-20/plans.json": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+    "docs/handoffs/terra-second-reading-2026-12-20/protocol.json": "47ff26995876dc679eba5562b5a68602ca64e4b306bb38230eb52f1b6429e891",
+    "docs/handoffs/terra-second-reading-2026-12-20/producer-notes.json": "1d945a7be7cbe6f8ea3777052b8401afeec101860458a8f19a7fe947d45df0dd",
+    "docs/handoffs/terra-final-review-2026-12-21/protocol.json": "bf135543713761363b37d1ea73ee224f4bd2287fa86c50f8e08b740cd1308928",
+    "docs/handoffs/terra-final-review-2026-12-21/README.md": "9727894e0ed1693d6984403ee1228ca7f2eef309b0998c2d0b72051929920699"
+  },
+  "rules": [
+    "Two unchanged plans from O. Two independent two-stage paths per plan. The only difference at the start is access to the five scenes. No titles, opinions, suggested fixes, labels or criteria provided to either path.",
+    "Both second-stage readings receive the full plan and the exact answers from their own first reading. No conversation state is reused. Match instructions, schemas, token limits, settings and budgets by stage. Reverse the order of paths on the second plan.",
+    "Preserve all answers for comparison with the earlier independent reader and pre-run criteria. Treat the examples as development cases. Do not change plans, product prompts or workflow.",
+    "Eight generations maximum. No technical retries or pooled reservations. Count missing receipts at full slot. Skip any dependent generation lacking a valid parent."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "2aa023d418d4c29c84f26a677e495ee0349c536c90aa4703a005964a07312d8f",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.12",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "plan": 1,
+      "slug": "lesson",
+      "sha256": "05101ac6c947f9eca646e375eb43c81801aee27e3bda60c1d4b2637aa6640afd",
+      "plan_sha256": "ff7560cd60af8394b0c619b8c0b05f65df36b1e1f7cd28a3e2b1b64bcffaf9eb",
+      "setup_sha256": "d6cdc7ad80035a2c29ee70f9a35a363bc72f21f152f1840668d95e4e8c3d6e58"
+    },
+    {
+      "plan": 3,
+      "slug": "bertie",
+      "sha256": "9dbf0b8fe1b0420ae2c5dc64a2faa3570d2aee40f1331defe4fae6bd332f337a",
+      "plan_sha256": "aebfce0dc2c992b7dc174585bfc33506ed512ecb0b379307dc32bc742ba64a73",
+      "setup_sha256": "9218204931e833c3738a72120adc6d8367744824ccb5acb997e4d896378c085e"
+    }
+  ],
+  "questions": {
+    "expectations": [
+      "What experience would a reader reasonably expect from this premise?",
+      "Which characters’ desires create the most interesting opportunity for conflict?",
+      "What developments could satisfy those expectations?",
+      "Which expectations are essential, and which are merely creative possibilities?"
+    ],
+    "assessment": [
+      "Where does the anticipated conflict actually develop?",
+      "Where does that conflict force a character to make a consequential decision?",
+      "How does the ending deliver on what the story established?",
+      "If the story takes an unexpected direction, does that direction provide an equally compelling experience?"
+    ]
+  },
+  "instructions": {
+    "expectations": "Read the supplied material for a short story. Describe the dramatic promise of the writing prompt and cast. Answer these questions in order.\n\n1. What experience would a reader reasonably expect from this premise?\n2. Which characters’ desires create the most interesting opportunity for conflict?\n3. What developments could satisfy those expectations?\n4. Which expectations are essential, and which are merely creative possibilities?\n\nUse one concise paragraph per answer. Distinguish what is required by the prompt from what a reader might reasonably anticipate. More than one payoff may work. Do not write or revise the story.",
+    "assessment": "Read the complete short story plan against the original writing prompt and the supplied expectations. Treat the expectations as one reader’s interpretation. Answer these questions in order.\n\n1. Where does the anticipated conflict actually develop?\n2. Where does that conflict force a character to make a consequential decision?\n3. How does the ending deliver on what the story established?\n4. If the story takes an unexpected direction, does that direction provide an equally compelling experience?\n\nGround each answer in the plan. Cite scene numbers where applicable. If something is absent, say so. Distinguish a requirement from a creative preference. Give a concise overall verdict on whether the story delivers its dramatic promise and explain why. Do not invent events, suggest fixes or rewrite the story."
+  },
+  "schemas": {
+    "expectations": {
+      "type": "object",
+      "properties": {
+        "experience": {
+          "type": "string"
+        },
+        "desires": {
+          "type": "string"
+        },
+        "developments": {
+          "type": "string"
+        },
+        "essential_and_optional": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "experience",
+        "desires",
+        "developments",
+        "essential_and_optional"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "conflict": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "ending": {
+          "type": "string"
+        },
+        "alternative": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "delivered",
+            "partly_delivered",
+            "not_delivered"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflict",
+        "decision",
+        "ending",
+        "alternative",
+        "verdict",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "expectations",
+      "arm": "setup",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "expectations",
+      "arm": "full",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "assessment",
+      "arm": "setup",
+      "parents": [
+        1
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "assessment",
+      "arm": "full",
+      "parents": [
+        2
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "expectations",
+      "arm": "full",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "expectations",
+      "arm": "setup",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "assessment",
+      "arm": "full",
+      "parents": [
+        5
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "assessment",
+      "arm": "setup",
+      "parents": [
+        6
+      ],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ]
+}

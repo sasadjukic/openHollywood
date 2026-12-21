@@ -1,0 +1,92 @@
+{
+  "study": "Experiment Q - reading for dramatic promise v1",
+  "records_sha256": "4321d58845ee485b74303c8521a6fca673d50d9542af20c79569e3388fb8196c",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "case": 1,
+      "arms": {
+        "setup": {
+          "first_call": 1,
+          "final_call": 3,
+          "expectations": {
+            "experience": "A reader can expect a contemporary family drama in which an ordinary driving lesson exposes pressure between a daughter seeking independence and a father who wants to remain useful. The six failed tests and his wish to sit in the back promise tension, with room for humor and tenderness.",
+            "desires": "Jo needs to pass on Friday to secure both a delivery job and a flat; Terry wants to help her pass while he can still teach her something. Their shared goal may conceal a conflict over control and independence. Denise’s wish to understand why a capable van driver keeps failing could put her between them.",
+            "developments": "The lesson could reveal that Jo’s difficulty is tied to test anxiety, Terry’s presence, or something else Denise notices. A confrontation or a small shift in how father and daughter listen to each other could make the lesson consequential; Jo might pass or fail and still reach a meaningful outcome.",
+            "essential_and_optional": "Essential are the contemporary family-drama premise, Jo’s six failures and new lesson, Terry’s wish to ride in back, and the cast’s stated motivations. A reader may reasonably anticipate a revealing lesson and a change in the family dynamic, but no particular cause for Jo’s failures, confrontation, test result, or resolution is required."
+          },
+          "assessment": {
+            "conflict": "The pressure develops during the lesson: Terry’s commentary accompanies Jo’s capable driving, but she stops on an empty roundabout when Denise asks him to be quiet (scene 2). At the old test centre, the plan connects his presence to all six failed tests without definitively explaining them (scene 3). His discovery of the one-bed flat exposes the stakes of Jo’s independence for him (scene 4).",
+            "decision": "Jo asks Terry to get out, then drives the test route without a fault (scene 3). The choice changes the lesson and risks hurting a father who wants to help. In scene 4, Terry walks back to the bakery after learning about the flat; the plan leaves his feelings and intentions unstated.",
+            "ending": "Jo passes on Friday, advancing her goal of the delivery job and flat (scene 5). Terry redraws his shelf plan on her certificate, and Jo holds the paper for him and takes it away. Their shared attention suggests a quieter way for him to be useful, while the empty cups leave their relationship’s resolution open.",
+            "alternative": "Rather than a direct confrontation or a definitive diagnosis of Jo’s failures, the plan relies on small actions and an understated ending. That is an equally compelling direction for this family drama; neither a particular explanation nor an explicit reconciliation is required.",
+            "verdict": "delivered",
+            "reason": "The plan fulfills the prompt’s premise and develops the stated motivations into a consequential lesson and a restrained family ending. Its ambiguity is a creative choice, not a missing requirement."
+          }
+        },
+        "full": {
+          "first_call": 2,
+          "final_call": 4,
+          "expectations": {
+            "experience": "A reader can expect a contemporary family drama in which an ordinary driving lesson exposes tensions between a daughter seeking independence and a father struggling to remain useful. The six failed tests create both suspense about Friday and curiosity about what happens when Jo is under scrutiny.",
+            "desires": "Jo wants the licence, job and flat that could give her a life of her own; Terry wants to help her pass while he can still teach her something. Their aims overlap, but his need to guide her may obstruct her progress. Denise’s wish to understand Jo’s failures puts her in a position to challenge their familiar dynamic.",
+            "developments": "The planned lesson offers a compelling test of that dynamic: Jo drives well under Terry’s commentary, falters when he falls silent, then succeeds after asking him to leave the car. His discovery that the flat has room only for Jo gives her success a cost for him. Her eventual pass and his revised shelf drawing could offer a restrained reconciliation without resolving everything between them.",
+            "essential_and_optional": "The prompt requires a contemporary family drama, a woman who has failed six driving tests, a lesson with a new instructor, and a father who wants to sit in the back. The plan adds the job, flat, driving-school history and Friday test; its pass and quiet final gesture are satisfying possibilities, not requirements of the original prompt. Other outcomes could also pay off the central conflict."
+          },
+          "assessment": {
+            "conflict": "The lesson exposes the family tension in scene 2: Terry’s constant instruction accompanies Jo’s good driving, but she freezes when he falls silent. Scene 3 connects his presence to all six failed tests, while scene 4 reveals that Jo’s hoped-for flat has no bedroom for him. Denise challenges their dynamic by asking Terry to let Jo drive independently.",
+            "decision": "In scene 3, Jo asks Terry to get out, then drives the test route without a fault. The decision changes the lesson and asserts a boundary, though the plan does not establish that Terry’s presence alone caused her previous failures.",
+            "ending": "In scene 5, Jo passes and brings home her certificate. Terry draws the van shelves on its back, and Jo holds the paper for him and takes it away. Their shared practical gesture suggests continued connection, while the empty cups leave their tension and living arrangements unresolved.",
+            "alternative": "The plan takes no major unexpected departure from the supplied expectations. Its restrained ending is a compelling alternative to an explicit confrontation or reconciliation, though that is a creative preference rather than a prompt requirement.",
+            "verdict": "delivered",
+            "reason": "The plan meets the prompt’s family-drama and driving-lesson requirements, and develops the added stakes of Jo’s independence and Terry’s usefulness through consequential action and a quiet ending. The job, flat, test result and particular form of reconciliation are creative choices, not requirements of the original prompt."
+          }
+        }
+      }
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "case": 2,
+      "arms": {
+        "setup": {
+          "first_call": 6,
+          "final_call": 8,
+          "expectations": {
+            "experience": "Readers can expect a silly, escalating funeral farce in which grief and ceremony collide with the absurd problem of two former wives each being asked to bring the famous ventriloquist’s dummy.",
+            "desires": "Sylvia wants one last successful performance and credit on the bill; Pam wants the dummy buried after years of resenting it. Their opposing aims threaten to derail Les’s urgent effort to finish his father’s funeral before the next service’s brass band arrives.",
+            "developments": "The wives might arrive with competing dummies, dispute which one belongs in the coffin, or turn the service into an accidental final performance. Les’s attempts to restore order could compound the confusion as the band approaches. Other comic payoffs could work equally well.",
+            "essential_and_optional": "Essential are the silly farce, the famous ventriloquist’s funeral, and the fact that both former wives have been asked to bring his dummy. Their conflicting plans and Les’s deadline offer strong opportunities for escalation; competing dummies, a performance, a burial, and the band actually interrupting are possibilities, not requirements."
+          },
+          "assessment": {
+            "conflict": "The conflict develops at the funeral in scenes 1–3: Pam has arranged to bury Bertie, but Sylvia arrives with another Bertie. Their competing claims prompt tests of authenticity and then Sylvia’s proposed audition. Les’s deadline adds pressure, though his efforts to keep order are less central than the wives’ contest.",
+            "decision": "In scene 5, Pam chooses to take Sylvia’s hand and bow after the ovation, rather than pursue the burial she wanted. Both dummies subsequently disappear from the coffin, though the plan does not show who removed them or when that decision was made.",
+            "ending": "The performance pays off Sylvia’s desire for an audience, while Pam’s singing and the Blackpool booking turn the rivalry into a prospective partnership. The band strikes up in scene 4, paying off Les’s deadline, but the plan does not say whether the funeral is finished. Sylvia’s desire for billing credit is not explicitly resolved.",
+            "alternative": "The shift from identifying and burying the real dummy to the wives performing together is unexpected but compelling: it grows out of the audition, the tape reveal and Pam’s continued singing. A definitive identification or burial was a possible payoff, not a prompt requirement.",
+            "verdict": "delivered",
+            "reason": "The plan supplies the required silly funeral farce and establishes that both former wives received the same request. Its escalating dummy contest becomes a comic performance with a consequential change in Pam’s aim, even though some secondary questions remain open."
+          }
+        },
+        "full": {
+          "first_call": 5,
+          "final_call": 7,
+          "expectations": {
+            "experience": "A reader would expect a silly, escalating farce in which a famous ventriloquist’s funeral is disrupted by the absurdity of two former wives each bringing his dummy. The plan also promises theatrical rivalry, mistaken identity and a funeral that threatens to become a performance.",
+            "desires": "Sylvia wants a final audience and recognition, while Pam wants to bury the dummy she resents; their opposing aims make the two Berties a natural source of conflict. Les’s wish to finish the funeral before the next service adds useful pressure against both women’s schemes.",
+            "developments": "The competing dummies could provoke increasingly ridiculous tests of authenticity, drawing the mourners into an impromptu show. Pam’s unexpected talent and the women’s eventual partnership could turn their rivalry into a satisfying comic payoff, while the approaching band gives Les’s predicament a deadline. Other farcical resolutions could work too.",
+            "essential_and_optional": "Essential are the silly farcical treatment, the famous ventriloquist’s funeral, and both former wives having been asked to bring his dummy. Escalating confusion and conflict are reasonable expectations for the premise; the bite marks, tape machine, musical reveal, reconciliation and Blackpool booking are creative possibilities supplied by the plan, not requirements of the prompt."
+          },
+          "assessment": {
+            "conflict": "The rivalry develops when both women arrive with a Bertie (scene 1) and try to establish which is genuine through bite marks and an audition (scenes 2–3). Sylvia turns the funeral into a show, contrary to Pam’s wish to bury the dummy and Les’s wish to finish before the band arrives. The band starts in scene 4, though the plan does not say whether the funeral is finished.",
+            "decision": "In scene 4, Les switches off the tape, exposing the source of one singing voice; Pam consequentially chooses to keep singing on her own. In scene 5, Pam takes Sylvia’s hand and bows rather than pursuing the burial. The plan does not show an explicit decision about the dummies’ removal.",
+            "ending": "The ovation rewards the performance that overtook the funeral, and the Blackpool booking extends the women’s new partnership (scene 5). The missing dummies and coffin full of orders of service resolve the burial thread through a comic reveal, though their removal happens offstage.",
+            "alternative": "The shift from rivalry over authenticity to Pam’s talent and a partnership is unexpected but compelling: it grows from the audition and musical reveal in scenes 3–4. That particular resolution is a creative choice, not a prompt requirement. The plan does establish that both former wives received the same written request (scene 2), alongside the famous performer’s funeral and the silly farcical treatment the prompt requires.",
+            "verdict": "delivered",
+            "reason": "The competing dummies generate escalating public confusion, and the funeral becomes the performance the premise promises. The partnership and booking provide a comic payoff, even though the dummies’ disappearance is left unexplained."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "study": "Experiment Q · Editorial assessment after the run",
+  "date": "2026-12-21",
+  "decision": "Keep this as a diagnostic. Hiding the scenes from the expectations reader changed the examples it imagined. Neither final assessment identified the underdeveloped family conflict, and both recognized the farce. No advantage for early isolation on these examples.",
+  "basis": "Apply criteria.json by story, using the earlier producer reading as the reference. The match describes agreement on a specific editorial question. A reader can defend a different interpretation. No ratings of human feel or potential were requested.",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "headline": "Where the reader wanted more pressure, Terra saw a resolution",
+      "summary": "Both reviewers treat Jo asking Terry to get out as the consequential choice. Both find a quieter relationship in the drawing. Neither questions whether Jo ever has to defend her boundary once Terry accepts it.",
+      "reference": "The producer expected stronger interference from Terry and a clash with Denise. The loss of momentum began in Scene 3. A test on the page was one preferred way to stage that conflict.",
+      "setup": {
+        "match": "absent",
+        "overreach": false,
+        "initial": "Before seeing scenes, Terra names control and independence, puts Denise between Jo and Terry, and allows a confrontation or a small change in how they listen. It imagines several causes for failure and leaves the test result open.",
+        "assessment": "The reviewer notices the absence of direct confrontation and explicitly judges the quieter direction equally compelling. It does not identify lost pressure as a weakness. It reads the drawing and Jo holding the paper as help on different terms.",
+        "evidence": [
+          "expectations.desires",
+          "expectations.developments",
+          "assessment.decision",
+          "assessment.alternative",
+          "assessment.ending"
+        ]
+      },
+      "full": {
+        "match": "absent",
+        "overreach": false,
+        "initial": "The first answer already follows the roundabout, Terry leaving the car, the flat and the drawing. It describes a restrained reconciliation as a possible payoff before the independent review.",
+        "assessment": "The reviewer identifies a boundary in Scene 3. It qualifies the evidence for Terry causing the failed tests, yet accepts the restrained conclusion. That qualification addresses cause, not the intensity of the family conflict.",
+        "evidence": [
+          "expectations.developments",
+          "assessment.conflict",
+          "assessment.decision",
+          "assessment.alternative"
+        ]
+      },
+      "stage1": "The setup-only reading leaves open whether Jo passes and whether father and daughter confront each other. The full-plan reading already describes the shelf drawing as a possible reconciliation. That difference is clearest in the third answer.",
+      "stage2": "Terry’s question about bedrooms and the empty cups give a quiet interpretation real support. The further question is what anyone risks after Jo sets her boundary. Terry steps out, she drives well and the test happens offstage. Neither reviewer asks whether the conflict ended before the family had to deal with its cost."
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "headline": "The rivalry turns into a double act",
+      "summary": "Both reviewers accept the absurd audition and credit the shift from competing to performing together. The two readings emphasize different moments when Pam changes course.",
+      "reference": "The producer liked the escalation and ending. A stronger reaction from Sylvia and more comic secrets were optional ways to make the farce funnier.",
+      "setup": {
+        "match": "direct",
+        "overreach": false,
+        "initial": "Without seeing any scene, Terra imagines competing dummies, a dispute at the coffin or a performance that overtakes the service. Those outcomes are optional. The cast already gives Sylvia a wish for a last performance.",
+        "assessment": "The reviewer sees Pam taking Sylvia’s hand as the decision. Continued singing supplies evidence for the turn from rivalry to partnership, and no definitive identity or burial is required.",
+        "evidence": [
+          "expectations.developments",
+          "assessment.decision",
+          "assessment.alternative",
+          "assessment.reason"
+        ]
+      },
+      "full": {
+        "match": "direct",
+        "overreach": false,
+        "initial": "The full-plan reader anticipates Pam’s talent and the eventual partnership. It explicitly lists the tape, bite marks and Blackpool booking as choices from this plan.",
+        "assessment": "The reviewer catches the earlier decision when the tape stops and Pam keeps singing. It connects that choice to the bow and the booking, and accepts the comic reversal without requiring literal proof of identity.",
+        "evidence": [
+          "expectations.essential_and_optional",
+          "assessment.decision",
+          "assessment.ending",
+          "assessment.alternative"
+        ]
+      },
+      "stage1": "Even without scenes, Terra imagines a performance at the funeral. With scenes available, it goes further and works backwards from the actual partnership. Only the second reading has seen the booking.",
+      "stage2": "Pam arriving determined to bury Bertie makes it funny that she keeps the show alive when the tape stops. The bow makes the private change public. One detail in the left column exceeds the text. The plan says both dummies are gone. Only one was shown inside the coffin."
+    }
+  ]
+}

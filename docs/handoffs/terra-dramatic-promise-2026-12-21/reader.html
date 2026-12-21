@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment Q · The promise of a story · Open Hollywood</title>
+<style>
+.finding{scroll-margin-top:5rem}
+:root{--green:#194d3a;--rust:#904627;--ink:#203128;--sub:#526056;--line:#d5d9cc;--ivory:#fbfaf5;--paper:#fffefa;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:1.08rem/1.53 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--ivory)}
+main{max-width:1330px;margin:0 auto;padding:0 clamp(1rem,4.6vw,4.6rem) 3rem}
+header,nav,.score,.brand,.tail,.label,.badge,.methods,.meta,.choice,.kicker,.key,summary,.rating{font-family:var(--sans)}
+h1,h2,h3,h4,p{margin:0}
+header,.tail,.titlebar,.choice,.brand{display:flex;gap:.85rem;align-items:center;justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible{outline:3px solid #b45628;outline-offset:3px}
+.brand,.label,.kicker,.meta,.rating{font-size:.75rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--rust)}
+.brand{color:var(--green);gap:.55rem}.series{color:var(--rust)}
+header a,.tail a{font-size:.86rem;font-weight:620}
+.intro{text-align:center;padding:2.2rem 0 1.15rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.2rem);margin:.45rem 0 .8rem}
+.intro p,.prompt{max-width:49rem;margin:.9rem auto;font-size:1.12em}
+.score{margin:.35rem auto 1.4rem;border-collapse:collapse;width:100%;max-width:54rem;text-align:center;font-size:.94rem;font-variant-numeric:tabular-nums}
+.score th,.score td{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.score th:first-child{text-align:left}
+.score thead{background:var(--green);color:#fff}.score tbody th{font-weight:510}
+.score td{font-weight:660;color:var(--green)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border-block:1px solid var(--line);margin-top:1.1rem}
+nav a{text-align:center;font-size:.93rem;padding:.95rem 0;text-decoration:none;font-weight:620}
+nav a:hover{background:#f0eee4}nav span{color:var(--rust);font-size:.8rem;margin-right:.52rem}
+.key{color:var(--sub);font-size:.89rem;max-width:54rem;text-align:center;margin:auto}
+article{padding:2rem 0 1rem;border-bottom:1px solid var(--line)}
+.story{text-align:center}
+.recap{max-width:58rem;margin:1.05rem auto 1.35rem;padding:.9rem 1.1rem;border-left:3px solid var(--green);background:#edf1e9}
+.recap p{margin-top:.35rem}.meta{color:var(--green);letter-spacing:.06em}
+summary{cursor:pointer;font-weight:620;color:var(--green);font-size:.9rem;line-height:1.44;padding:.8rem .15rem}
+details{max-width:58rem;margin:0 auto 1.3rem;border-block:1px solid var(--line)}
+details .last{font-size:1rem;color:var(--sub);margin:0 .2rem .8rem}
+.methods,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.methods{position:sticky;top:0;z-index:1;padding:.65rem 0 .25rem;background:var(--ivory)}
+.methods div{background:#35483f;color:#fff;padding:.68rem 1rem;text-align:center;font-size:.96rem;font-weight:620;border-radius:.22rem}
+.methods div+div{background:var(--green)}
+.run{padding:1.1rem 0 .55rem;scroll-margin-top:4rem}
+h3{display:flex;gap:.9rem;align-items:center;justify-content:center}
+h3::before,h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.twins{margin-top:.8rem}.box{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:1.12rem 1.35rem;overflow-wrap:anywhere}
+.box h4{display:none}
+.choice{flex-wrap:wrap;font-weight:700;color:var(--green);font-size:1.07rem}
+.badge{font-size:.76rem;font-weight:620;color:var(--sub);background:#efeee8;border-radius:.3rem;padding:.26rem .55rem}
+.badge.kept{color:var(--green);background:#dbeada}
+.box .label{display:block;margin:.84rem 0 .2rem;font-size:.69rem}
+.line{margin-top:.64rem}
+.decision{border-left:2px solid #d8a47d;padding-left:.85rem}
+.reason{color:var(--sub);border-top:1px solid var(--line);padding-top:.68rem;margin-top:1rem;font-size:.98rem}
+.reason .label{margin-top:0}
+.tail{padding:.7rem 0;flex-wrap:wrap}
+@media(max-width:800px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:.9rem}.twins,.methods{gap:.65rem}.choice{gap:.36rem}header{gap:.4rem}.brand{font-size:.67rem}}
+@media(max-width:665px){.methods{display:none}.box h4{display:block;margin:.05rem 0 .5rem;color:var(--rust);font:650 .93rem var(--sans)}.twins{grid-template-columns:1fr}.series{display:none}.score{font-size:.8rem}.score th,.score td{padding:.42rem .3rem}.intro{padding-top:1.35rem}nav a{font-size:.85rem;padding:.65rem .1rem}nav span{display:none}.prompt,.intro p{font-size:1.05rem}.tail a{font-size:.79rem}.box{padding:1rem}.tail{gap:.62rem}.recap{padding:.7rem .88rem}.run{scroll-margin-top:0}}
+@media print{body{font-size:9.5pt;background:#fff}header,nav,details,.tail,.methods{display:none}article{break-before:page;padding:.1rem 0}.run{break-inside:avoid}.twins{grid-template-columns:1fr 1fr}.box h4{display:block}.box{padding:.46rem .68rem}.box .label{font-size:7pt;margin-top:.3rem}.reason{font-size:9pt;margin:.3rem auto;padding-top:.2rem}h2{font-size:20pt}.recap,.prompt{margin:.4rem auto}.recap{padding:.48rem}}
+a{text-underline-offset:.14rem}
+.intro{padding-bottom:.5rem}.intro p{margin-bottom:.2rem}
+.how{margin-top:1.4rem}.how p{padding:.55rem .1rem 1rem}
+.how b{display:block;font:650 .88rem var(--sans);color:var(--green);margin-top:.5rem}
+.toggle{display:flex;align-items:center;justify-content:center;gap:.6rem;font:600 .9rem var(--sans);color:var(--green);margin:1.3rem auto 1.1rem;cursor:pointer}
+input{accent-color:var(--green);width:1.1rem;height:1.1rem}
+main:has(#notes:not(:checked)) .editorial{display:none}
+nav a{display:flex;flex-direction:column;gap:.15rem}nav a span{margin-right:0;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.recap{padding:1.1rem}.recap p{margin:.45rem 0 .75rem}
+.matrix{display:grid;grid-template-columns:2.3fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);font:550 .87rem/1.35 var(--sans)}
+.matrix>*{background:var(--paper);padding:.48rem .56rem}.matrix .hit{background:#dfedde;color:var(--green);font-weight:650}.matrix b{color:var(--green)}
+.review{margin:0 auto 1rem}
+.finding+.finding{border-top:1px solid var(--line);padding-top:1.05rem;margin-top:1.3rem}
+.finding .label{margin-top:0}.claim{margin-bottom:.85rem}
+.finding .gap{color:var(--ink);font-weight:normal}
+.term{display:block;font:650 .72rem var(--sans);color:var(--sub);letter-spacing:.055em;text-transform:uppercase;margin:.55rem 0 .28rem}
+.context{padding:.8rem 1rem;background:#f0f0e9;border-radius:.35rem;max-width:58rem;margin:.75rem auto .9rem;border:none}
+.context summary{padding:.2rem 0}
+.excerpt p{font-size:1rem;margin:.45rem .05rem}
+.excerpt b{color:var(--green)}
+.comment{background:#f4f2e9;padding:.76rem .85rem;margin-top:.9rem;border-left:2px solid #dbcda8;font:400 .9rem/1.55 var(--sans);color:#414f49}
+.comment.direct{background:#edf4ed;border-color:#69916a}
+.comment strong{display:block;font:650 .77rem var(--sans);margin-bottom:.3rem;color:var(--rust)}
+.comment.direct strong{color:var(--green)}
+.nofind{font:italic .99rem/1.4 Georgia,serif;color:var(--sub);align-self:center;text-align:center;background:none;border-style:dashed}
+.sources p{margin:.55rem 0}.key{line-height:1.55}
+h2 small{display:block;color:var(--green);font:600 .89rem var(--sans);letter-spacing:.07em;margin:.85rem auto 1.3rem;text-transform:uppercase}
+article:target .story .kicker{color:var(--green)}
+.run{padding-top:.7rem}.run+.run{margin-top:1.35rem}
+@media(max-width:665px){nav a span{display:block;font-size:.77rem}.score th:first-child{width:42%}.matrix{font-size:.76rem}.matrix>*{padding:.44rem .36rem}.methods{display:none}.intro p,.prompt{font-size:1rem}.box h4{font-size:.85rem}.nofind{padding:.55rem}.tail{gap:.6rem}.comment{padding:.7rem}.recap{padding:.7rem}.finding .label{margin-top:.5rem}}
+@media print{.toggle{display:none}.comment{font-size:8pt}.run{margin:.3rem 0!important}.box h4{color:var(--green)}.review{margin:0}}
+
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+nav a{justify-content:center;padding:.85rem .15rem .72rem;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--green);background:#f3f2ea}
+article{padding-top:1.6rem}
+.js article:not(.active){display:none}
+.intro p{max-width:53rem}.intro h1{font-size:clamp(2.25rem,4vw,3.7rem)}
+.dialogue{max-width:62rem;margin:.85rem auto 1.3rem}
+.dialogue p+p{margin-top:.55rem}
+.dialogue b,.promptlabel{font:650 .82rem var(--sans);color:var(--green)}
+.earlier{font-family:var(--sans);font-size:.93rem}
+.match{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.35rem .95rem;border-top:1px solid var(--line);padding:.8rem .1rem}
+.match p{grid-column:1/-1;color:var(--sub);font-size:.97rem}
+.match .legend{font:600 .84rem var(--sans);text-align:right;color:var(--rust)}
+.match .legend a{display:inline-block;margin-left:.58rem}
+.recap{margin:1.15rem auto 1rem}
+.firstnote{border-left:3px solid var(--rust);margin:.8rem auto;padding:.72rem 1rem;max-width:58rem;background:#f5ede2}
+.firstnote .label{display:block;margin-bottom:.27rem}
+.box{padding:1.02rem 1.16rem}.finding{scroll-margin-top:5rem}
+.finding:target{outline:2px solid #b59353;outline-offset:.5rem}
+.finding .label{display:block;margin:0 0 .4rem}
+.comment summary{padding:0;font-size:.8rem}
+.comment[open] summary{margin-bottom:.4rem}
+.comment span{display:block}
+.actionbar{margin:.85rem auto 1rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.toggle{margin:0}.how{margin-bottom:1.1rem}
+.skip{font:600 .88rem var(--sans);margin:1.05rem auto;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.skip a{background:var(--paper);padding:.28rem .6rem;border:1px solid var(--line);border-radius:4px;text-decoration:none}
+.skip a:hover{background:#edf1e9}
+aside p{margin:.32rem 0}
+@media(max-width:1000px){nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}}
+@media(max-width:665px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.match{grid-template-columns:1fr}.match .legend{text-align:left}.intro p{font-size:1rem}.actionbar{align-items:flex-start;flex-direction:column;gap:.5rem}.skip{gap:.32rem}.skip a{padding:.3rem .46rem}.comment{padding:.5rem}.finding{scroll-margin-top:1rem}.box{padding:.89rem}}
+@media print{.actionbar,.skip,.how,.tail,nav{display:none}.js article:not(.active){display:block}.dialogue{font-size:9pt}.context,.comment{display:none!important}main:has(#notes:not(:checked)) .editorial{display:none}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+main:has(#checks:not(:checked)) .after{display:none}
+.badge.priority{color:var(--rust);background:#fbebdc}
+.badge{display:inline-block;line-height:1.45}
+.after.reviewed{padding:.76rem 0 0;border-top:1px solid var(--line);margin-top:.8rem}
+.reviewed .line{font-size:1rem}
+.recap p:last-child{margin-bottom:0}.recap{max-width:61rem}
+.inline{display:flex;flex-wrap:wrap;gap:.42rem}
+.jump{font:580 .84rem/1.5 var(--sans);color:var(--sub);text-align:center;margin:.55rem auto .9rem}
+.story .prompt{margin:.7rem auto}.story h2{margin-bottom:.55rem}
+.actionbar{margin-top:1.15rem}.run+.run{margin-top:1rem}
+.directnote{max-width:58rem;background:#f6f1e6;border-left:2px solid #bb916b;padding:.78rem 1.1rem;margin:1rem auto .4rem;color:#403c32;font-size:1.015rem}
+.directnote .label{display:block;margin-bottom:.22rem;font-size:.69rem}
+.score{max-width:44rem;margin:.8rem auto}.score .miss{color:var(--sub);font-weight:450}
+.score caption{font-size:.84rem;color:var(--sub);margin:.25rem 0 .65rem}
+nav a span{color:var(--sub)}.how{margin:.75rem auto}.how p{padding-bottom:.6rem}
+.sources{max-width:54rem;margin:1rem auto;text-align:center;font:500 .86rem/1.65 var(--sans)}
+.final-list{margin:.5rem auto 1rem;padding:.9rem 1.1rem;border-top:1px solid var(--line);max-width:58rem}
+.final-list ol{margin:.6rem 0 0;padding-left:1.3rem}
+.final-list li+li{margin-top:.55rem}.final-list li::marker{font:600 .9rem var(--sans);color:var(--rust)}
+.final-list p{margin-top:.55rem}
+.final-list a{text-decoration-color:#9ab69b}
+.actionbar .toggle{max-width:100%}
+@media(max-width:800px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:665px){.actionbar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.toggle{font-size:.81rem;justify-content:start;gap:.42rem}input{margin:0;flex-shrink:0}.directnote{padding:.72rem .9rem}.score th:first-child{width:36%}.intro p{margin-top:.6rem}header a{font-size:.8rem}.key{font-size:.82rem}.sources{padding:0 .4rem}}
+@media print{.sources,.jump{display:none}.after.reviewed,.directnote{font-size:9pt}.headline{break-after:avoid}.score{font-size:9pt}.box h4{font:600 9pt var(--sans)}.final-list{break-inside:avoid}}
+
+.titlehint{font:600 .76rem/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);text-align:center;margin-top:1.8rem}
+.intro{padding-top:.55rem}.intro h1{font-size:clamp(2.25rem,4vw,3.5rem)}.intro p{font-size:1.1rem;max-width:48rem}
+.navhint{font:550 .8rem var(--sans);margin:.45rem auto;text-align:center}
+.score{max-width:47rem}.score th:first-child{width:58%}
+nav{scroll-margin-top:.4rem}nav a{line-height:1.2}
+.outlook{font-family:var(--sans);font-size:.86rem;padding:.82rem 1rem;background:#f1f4ee;margin:.45rem 0 .8rem;border-radius:.28rem}
+.outlook h4{color:var(--green);font-size:.84rem;display:block;margin:0 0 .4rem}
+.outlook ol{padding-inline-start:1.15rem;margin:.2rem 0}.outlook li{margin:.3rem auto}
+.outlook a{text-decoration-color:#8aa392}
+.pull{max-width:58rem;margin:.65rem auto}
+.pull summary{padding:.4rem .1rem}.pull p{margin:.55rem 0;font-size:1rem}
+label input{cursor:pointer}
+body:has(#kept:checked) .dropped{display:none}
+body:has(#kept:checked) .box:not(:has(.retained)) .pass{display:block}
+.pass{display:none;color:var(--sub);font-size:.93rem;font-style:italic}
+body:has(#kept:checked) .box:not(:has(.retained)){border-style:dashed;background:transparent}
+body:has(#kept:checked) .box .finding.retained:not(.retained~.retained){border-top:none;margin-top:0;padding-top:0}
+.finding{font-size:1.025rem}.finding .line{font-size:.975rem;margin:.55rem 0}.gap{margin-top:.52rem}
+.finding .source{font:560 .79rem/1.5 var(--sans);color:var(--sub);margin:.5rem 0}
+details.raw{border:none;margin:.4rem 0}
+.raw summary{font-size:.8rem;padding:.2rem .07rem}.raw p{font-size:.98rem;margin:.26rem 0 .54rem;color:var(--sub)}
+.finding .blurb{border-left:2px solid #a8b8ab;padding:.28rem 0 .28rem .75rem}
+.critic{margin:.82rem 0 0;padding:.66rem .8rem;background:#f2efe6;font:400 .84rem/1.55 var(--sans);color:#414d45}
+.critic b{color:var(--rust)}.critic.direct{background:#edf3ec}.critic.direct b{color:var(--green)}
+.badge.keep{background:#d9e9d9;color:#164b32}.badge{font-size:.72rem}.badge.sourcepill{background:#f7eee0;color:#834023}
+.badge a{color:inherit}.overview{margin:1rem auto .65rem;max-width:61rem}
+.stories-notes{background:#f4f1e9;border-left:2px solid #b17852;padding:.74rem 1rem;font-size:1.01rem}
+.stories-notes p{margin:.48rem 0 .18rem;white-space:pre-line}
+.stories-notes .label{font-size:.69rem}
+.commentary{font:420 .91rem/1.52 var(--sans);color:#3f5245;padding:.74rem 1rem;margin:.75rem auto;border-left:2px solid #688e72}
+.commentary strong{color:#194d3a}
+.feedback{margin:1rem auto;max-width:61rem}
+.context{max-width:61rem}
+@media(max-width:665px){.score th:first-child{width:51%}.box h4{margin-bottom:.75rem}header .series{display:none}.outlook{margin:.1rem}.titlehint{margin-top:1.25rem}.intro p{font-size:1rem}.feedback{margin:.7rem 0}.actionbar{align-items:start}.box .finding{font-size:1rem}.commentary{font-size:.87rem}.stories-notes p{font-size:.96rem}.box h4{font-size:.9rem}}
+@media print{.run{break-inside:auto}.finding{break-inside:avoid;font-size:9pt}.finding .line,.gap,.finding .source,.critic,.commentary,.stories-notes p{font-size:9pt}.box{border:0}.outlook{break-inside:avoid}.article .methods{display:none}.titlehint{margin:0}.box h4{margin:.4rem 0}}
+body:has(#producer:not(:checked)) .personal{display:none}
+
+nav{grid-template-columns:repeat(2,minmax(0,1fr));max-width:58rem;margin-inline:auto}
+nav a{font-size:1rem;padding:.85rem}.intro p{max-width:47rem}
+.titlehint{margin-top:1.6rem}
+.stage{scroll-margin-top:4.2rem;margin:1.65rem 0 1.15rem}
+.stage h3{font:600 .9rem var(--sans);letter-spacing:.06em;text-align:center;color:var(--rust)}
+.stage .key{margin:.5rem auto}.qrow{margin:1.5rem auto;scroll-margin-top:4.3rem}
+.qrow h4{font:500 1.28rem/1.34 Georgia,serif;text-align:center;max-width:55rem;margin:0 auto .75rem}
+.qrow h4 span{font:620 .78rem var(--sans);color:var(--rust);margin-right:.55rem}
+.box p{font-size:1.03rem;line-height:1.56;white-space:pre-line}
+.box .mobile{display:none}.callno{font:570 .77rem var(--sans);margin-left:.5rem;color:#f7f4e8}.verdict{display:block;font:640 1.12rem var(--sans);color:var(--green);margin:0 0 .6rem}.finalbox{background:#edf4ed;border-color:#b4c8b6}
+.twins .box:nth-child(2).finalbox{background:#edf0ed}.stagejump{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;margin:1rem auto;font:600 .89rem var(--sans)}
+.qrow .twins{align-items:stretch}.methods>div:first-child{background:var(--green)}.methods>div+div{background:#3c5052}
+details.context{margin:1rem auto;max-width:60rem}.context .excerpt p{margin-top:.63rem}
+details.feedback{border:none;padding:0 1rem .7rem;background:#f6f0e5;border-radius:5px}details.feedback summary{color:var(--rust)}
+details.feedback p{white-space:pre-line}
+.readmark{font:600 .85rem var(--sans);color:var(--rust);margin-top:.4rem}.qrow:target{background:#f7f1e6;box-shadow:0 0 0 .6rem #f7f1e6}
+.recap{margin-top:.95rem}.recap p{font-size:1.04rem}
+@media(max-width:665px){.box .mobile{display:block;font:650 .82rem var(--sans);margin-bottom:.6rem;color:var(--green)}.qrow h4{font-size:1.1rem;text-align:left}.qrow .box p{font-size:1rem}.stage,.qrow{scroll-margin-top:1rem}nav a{font-size:.86rem;padding:.75rem .25rem}.methods{display:none}}
+@media print{.qrow{break-inside:avoid;margin:.5rem 0}.box .mobile{display:block;font:650 8.5pt var(--sans)}.box p,.qrow .box p{font-size:9pt}.qrow h4{font-size:11pt}.stagejump,.methods{display:none}.verdict{font-size:10pt}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment Q</span></div><a href="../terra-second-reading-2026-12-20/reader.html">Original plans ↗</a></header>
+
+<div class="titlehint">Experiment Q &nbsp; / &nbsp; Terra</div>
+<div class="intro"><h1>Did the story deliver?</h1><p>Two readers formed expectations. One saw just the prompt and cast. The other also saw all five scenes. Two fresh reviewers then read the complete plan, each with one set of expectations.</p></div>
+<div class="actionbar"><label class="toggle"><input type="checkbox" id="scenes">Open original plans</label><label class="toggle"><input type="checkbox" id="notes" checked>Show editorial notes</label></div>
+<p class="key">Terra’s answers appear in full. Each question is paired across the two readings. The verdict belongs to Terra. The comparison with your earlier notes is separate.</p>
+<nav aria-label="Choose a story"><a href="#lesson">One More Lesson<span>Family drama</span></a><a href="#bertie">Bertie’s Last Request<span>Farce</span></a></nav>
+<article id="lesson" aria-labelledby="lesson-title"><div class="story"><div class="kicker">01 / 02 · Family drama</div><h2 id="lesson-title">One More Lesson</h2><p class="prompt">Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.</p></div>
+<div class="stagejump"><a href="#lesson-expectations">1 · Expectations</a><a href="#lesson-assessment">2 · Story review</a><a href="#lesson-verdict">Verdict</a><a href="../terra-second-reading-2026-12-20/comparison.html#lesson">Earlier reading ↗</a></div>
+<details class="context"><summary>Read the cast and five original scenes</summary><div class="excerpt"><p><b>Jo Price</b> · Pass on Friday and take the delivery round that comes with a flat above the shop.</p><p><b>Terry Price</b> · Get Jo through the test while he can still teach her something.</p><p><b>Denise Holt</b> · Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.</p><span class="readmark">Scene 1 · Jo Price</span><p>Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.</p><p><b>Turn</b> · He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.</p><p><b>Outcome</b> · Jo looks at Denise. Denise unlocks the rear door.</p><span class="readmark">Scene 2 · Denise Holt</span><p>Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b> · At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</p><p><b>Outcome</b> · Jo stops on an empty roundabout. The driver behind them leans on his horn.</p><span class="readmark">Scene 3 · Jo Price</span><p>They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b> · Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.</p><p><b>Outcome</b> · Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.</p><span class="readmark">Scene 4 · Terry Price</span><p>As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b> · Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</p><p><b>Outcome</b> · He hands the drawing to Denise through the window and walks back to the bakery.</p><span class="readmark">Scene 5 · Jo Price</span><p>On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.</p><p><b>Turn</b> · He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.</p><p><b>Outcome</b> · Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.</p></div></details>
+<aside class="recap editorial"><span class="meta">Where the reader wanted more pressure, Terra saw a resolution</span><p>Both reviewers treat Jo asking Terry to get out as the consequential choice. Both find a quieter relationship in the drawing. Neither questions whether Jo ever has to defend her boundary once Terry accepts it.</p></aside>
+<section class="stage" id="lesson-expectations"><h3>1 · Expectations</h3><p class="key">Only the reader on the right could see the five scenes.</p>
+  <div class="methods"><div>Setup first<span class="callno">Call 1</span></div><div>Full plan from the start<span class="callno">Call 2</span></div></div>
+<section class="qrow" id="lesson-experience"><h4><span>01</span>What experience would a reader reasonably expect from this premise?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 1</span><p>A reader can expect a contemporary family drama in which an ordinary driving lesson exposes pressure between a daughter seeking independence and a father who wants to remain useful. The six failed tests and his wish to sit in the back promise tension, with room for humor and tenderness.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 2</span><p>A reader can expect a contemporary family drama in which an ordinary driving lesson exposes tensions between a daughter seeking independence and a father struggling to remain useful. The six failed tests create both suspense about Friday and curiosity about what happens when Jo is under scrutiny.</p></div></div></section>
+<section class="qrow" id="lesson-desires"><h4><span>02</span>Which characters’ desires create the most interesting opportunity for conflict?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 1</span><p>Jo needs to pass on Friday to secure both a delivery job and a flat; Terry wants to help her pass while he can still teach her something. Their shared goal may conceal a conflict over control and independence. Denise’s wish to understand why a capable van driver keeps failing could put her between them.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 2</span><p>Jo wants the licence, job and flat that could give her a life of her own; Terry wants to help her pass while he can still teach her something. Their aims overlap, but his need to guide her may obstruct her progress. Denise’s wish to understand Jo’s failures puts her in a position to challenge their familiar dynamic.</p></div></div></section>
+<section class="qrow" id="lesson-developments"><h4><span>03</span>What developments could satisfy those expectations?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 1</span><p>The lesson could reveal that Jo’s difficulty is tied to test anxiety, Terry’s presence, or something else Denise notices. A confrontation or a small shift in how father and daughter listen to each other could make the lesson consequential; Jo might pass or fail and still reach a meaningful outcome.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 2</span><p>The planned lesson offers a compelling test of that dynamic: Jo drives well under Terry’s commentary, falters when he falls silent, then succeeds after asking him to leave the car. His discovery that the flat has room only for Jo gives her success a cost for him. Her eventual pass and his revised shelf drawing could offer a restrained reconciliation without resolving everything between them.</p></div></div></section>
+<section class="qrow" id="lesson-essential_and_optional"><h4><span>04</span>Which expectations are essential, and which are merely creative possibilities?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 1</span><p>Essential are the contemporary family-drama premise, Jo’s six failures and new lesson, Terry’s wish to ride in back, and the cast’s stated motivations. A reader may reasonably anticipate a revealing lesson and a change in the family dynamic, but no particular cause for Jo’s failures, confrontation, test result, or resolution is required.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 2</span><p>The prompt requires a contemporary family drama, a woman who has failed six driving tests, a lesson with a new instructor, and a father who wants to sit in the back. The plan adds the job, flat, driving-school history and Friday test; its pass and quiet final gesture are satisfying possibilities, not requirements of the original prompt. Other outcomes could also pay off the central conflict.</p></div></div></section>
+<aside class="commentary editorial"><strong>Editorial reading</strong> · The setup-only reading leaves open whether Jo passes and whether father and daughter confront each other. The full-plan reading already describes the shelf drawing as a possible reconciliation. That difference is clearest in the third answer.</aside></section>
+<section class="stage" id="lesson-assessment"><h3>2 · Story review</h3><p class="key">Each reviewer now has all five scenes and the exact answers above from its own column.</p>
+  <div class="methods"><div>Setup first<span class="callno">Call 3</span></div><div>Full plan from the start<span class="callno">Call 4</span></div></div>
+<section class="qrow" id="lesson-conflict"><h4><span>01</span>Where does the anticipated conflict actually develop?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 3</span><p>The pressure develops during the lesson: Terry’s commentary accompanies Jo’s capable driving, but she stops on an empty roundabout when Denise asks him to be quiet (scene 2). At the old test centre, the plan connects his presence to all six failed tests without definitively explaining them (scene 3). His discovery of the one-bed flat exposes the stakes of Jo’s independence for him (scene 4).</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 4</span><p>The lesson exposes the family tension in scene 2: Terry’s constant instruction accompanies Jo’s good driving, but she freezes when he falls silent. Scene 3 connects his presence to all six failed tests, while scene 4 reveals that Jo’s hoped-for flat has no bedroom for him. Denise challenges their dynamic by asking Terry to let Jo drive independently.</p></div></div></section>
+<section class="qrow" id="lesson-decision"><h4><span>02</span>Where does that conflict force a character to make a consequential decision?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 3</span><p>Jo asks Terry to get out, then drives the test route without a fault (scene 3). The choice changes the lesson and risks hurting a father who wants to help. In scene 4, Terry walks back to the bakery after learning about the flat; the plan leaves his feelings and intentions unstated.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 4</span><p>In scene 3, Jo asks Terry to get out, then drives the test route without a fault. The decision changes the lesson and asserts a boundary, though the plan does not establish that Terry’s presence alone caused her previous failures.</p></div></div></section>
+<section class="qrow" id="lesson-ending"><h4><span>03</span>How does the ending deliver on what the story established?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 3</span><p>Jo passes on Friday, advancing her goal of the delivery job and flat (scene 5). Terry redraws his shelf plan on her certificate, and Jo holds the paper for him and takes it away. Their shared attention suggests a quieter way for him to be useful, while the empty cups leave their relationship’s resolution open.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 4</span><p>In scene 5, Jo passes and brings home her certificate. Terry draws the van shelves on its back, and Jo holds the paper for him and takes it away. Their shared practical gesture suggests continued connection, while the empty cups leave their tension and living arrangements unresolved.</p></div></div></section>
+<section class="qrow" id="lesson-alternative"><h4><span>04</span>If the story takes an unexpected direction, does that direction provide an equally compelling experience?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 3</span><p>Rather than a direct confrontation or a definitive diagnosis of Jo’s failures, the plan relies on small actions and an understated ending. That is an equally compelling direction for this family drama; neither a particular explanation nor an explicit reconciliation is required.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 4</span><p>The plan takes no major unexpected departure from the supplied expectations. Its restrained ending is a compelling alternative to an explicit confrontation or reconciliation, though that is a creative preference rather than a prompt requirement.</p></div></div></section>
+<section class="qrow" id="lesson-verdict"><h4>Did the plan deliver on its promise?</h4><div class="twins"><div class="box finalbox setup"><span class="mobile">Setup first</span><strong class="verdict">Delivered</strong><p>The plan fulfills the prompt’s premise and develops the stated motivations into a consequential lesson and a restrained family ending. Its ambiguity is a creative choice, not a missing requirement.</p></div><div class="box finalbox full"><span class="mobile">Full plan from the start</span><strong class="verdict">Delivered</strong><p>The plan meets the prompt’s family-drama and driving-lesson requirements, and develops the added stakes of Jo’s independence and Terry’s usefulness through consequential action and a quiet ending. The job, flat, test result and particular form of reconciliation are creative choices, not requirements of the original prompt.</p></div></div></section>
+<aside class="commentary editorial"><strong>Editorial reading</strong> · Terry’s question about bedrooms and the empty cups give a quiet interpretation real support. The further question is what anyone risks after Jo sets her boundary. Terry steps out, she drives well and the test happens offstage. Neither reviewer asks whether the conflict ended before the family had to deal with its cost.</aside></section>
+<div class="feedback editorial"><div class="stories-notes"><span class="label">Your earlier reading · Summary</span><p>The producer expected stronger interference from Terry and a clash with Denise. The loss of momentum began in Scene 3. A test on the page was one preferred way to stage that conflict.</p></div><p class="key" style="margin-top:.8rem"><a href="../terra-second-reading-2026-12-20/producer-notes.json">Original observations</a> · <a href="comparison.json">Detailed scoring</a></p></div>
+<div class="tail"><a href="#lesson">Back to top ↑</a><a href="#bertie">Bertie’s Last Request →</a></div></article>
+<article id="bertie" aria-labelledby="bertie-title"><div class="story"><div class="kicker">02 / 02 · Farce</div><h2 id="bertie-title">Bertie’s Last Request</h2><p class="prompt">Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.</p></div>
+<div class="stagejump"><a href="#bertie-expectations">1 · Expectations</a><a href="#bertie-assessment">2 · Story review</a><a href="#bertie-verdict">Verdict</a><a href="../terra-second-reading-2026-12-20/comparison.html#bertie">Earlier reading ↗</a></div>
+<details class="context"><summary>Read the cast and five original scenes</summary><div class="excerpt"><p><b>Sylvia March</b> · Give the act one last good house and get her name back on the bill.</p><p><b>Pam March</b> · Bury the little brute that had the best room in her house for nineteen years.</p><p><b>Les March</b> · Get his father’s funeral finished before the brass band booked for the next service starts up outside.</p><span class="readmark">Scene 1 · Les March</span><p>Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.</p><p><b>Turn</b> · Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.</p><p><b>Outcome</b> · Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.</p><span class="readmark">Scene 2 · Pam March</span><p>Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> · Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.</p><p><b>Outcome</b> · Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.</p><span class="readmark">Scene 3 · Sylvia March</span><p>Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.</p><p><b>Turn</b> · Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.</p><p><b>Outcome</b> · Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p><span class="readmark">Scene 4 · Les March</span><p>Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> · He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.</p><p><b>Outcome</b> · Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</p><span class="readmark">Scene 5 · Pam March</span><p>The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.</p><p><b>Turn</b> · At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.</p><p><b>Outcome</b> · On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.</p></div></details>
+<aside class="recap editorial"><span class="meta">The rivalry turns into a double act</span><p>Both reviewers accept the absurd audition and credit the shift from competing to performing together. The two readings emphasize different moments when Pam changes course.</p></aside>
+<section class="stage" id="bertie-expectations"><h3>1 · Expectations</h3><p class="key">Only the reader on the right could see the five scenes.</p>
+  <div class="methods"><div>Setup first<span class="callno">Call 6</span></div><div>Full plan from the start<span class="callno">Call 5</span></div></div>
+<section class="qrow" id="bertie-experience"><h4><span>01</span>What experience would a reader reasonably expect from this premise?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 6</span><p>Readers can expect a silly, escalating funeral farce in which grief and ceremony collide with the absurd problem of two former wives each being asked to bring the famous ventriloquist’s dummy.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 5</span><p>A reader would expect a silly, escalating farce in which a famous ventriloquist’s funeral is disrupted by the absurdity of two former wives each bringing his dummy. The plan also promises theatrical rivalry, mistaken identity and a funeral that threatens to become a performance.</p></div></div></section>
+<section class="qrow" id="bertie-desires"><h4><span>02</span>Which characters’ desires create the most interesting opportunity for conflict?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 6</span><p>Sylvia wants one last successful performance and credit on the bill; Pam wants the dummy buried after years of resenting it. Their opposing aims threaten to derail Les’s urgent effort to finish his father’s funeral before the next service’s brass band arrives.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 5</span><p>Sylvia wants a final audience and recognition, while Pam wants to bury the dummy she resents; their opposing aims make the two Berties a natural source of conflict. Les’s wish to finish the funeral before the next service adds useful pressure against both women’s schemes.</p></div></div></section>
+<section class="qrow" id="bertie-developments"><h4><span>03</span>What developments could satisfy those expectations?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 6</span><p>The wives might arrive with competing dummies, dispute which one belongs in the coffin, or turn the service into an accidental final performance. Les’s attempts to restore order could compound the confusion as the band approaches. Other comic payoffs could work equally well.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 5</span><p>The competing dummies could provoke increasingly ridiculous tests of authenticity, drawing the mourners into an impromptu show. Pam’s unexpected talent and the women’s eventual partnership could turn their rivalry into a satisfying comic payoff, while the approaching band gives Les’s predicament a deadline. Other farcical resolutions could work too.</p></div></div></section>
+<section class="qrow" id="bertie-essential_and_optional"><h4><span>04</span>Which expectations are essential, and which are merely creative possibilities?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 6</span><p>Essential are the silly farce, the famous ventriloquist’s funeral, and the fact that both former wives have been asked to bring his dummy. Their conflicting plans and Les’s deadline offer strong opportunities for escalation; competing dummies, a performance, a burial, and the band actually interrupting are possibilities, not requirements.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 5</span><p>Essential are the silly farcical treatment, the famous ventriloquist’s funeral, and both former wives having been asked to bring his dummy. Escalating confusion and conflict are reasonable expectations for the premise; the bite marks, tape machine, musical reveal, reconciliation and Blackpool booking are creative possibilities supplied by the plan, not requirements of the prompt.</p></div></div></section>
+<aside class="commentary editorial"><strong>Editorial reading</strong> · Even without scenes, Terra imagines a performance at the funeral. With scenes available, it goes further and works backwards from the actual partnership. Only the second reading has seen the booking.</aside></section>
+<section class="stage" id="bertie-assessment"><h3>2 · Story review</h3><p class="key">Each reviewer now has all five scenes and the exact answers above from its own column.</p>
+  <div class="methods"><div>Setup first<span class="callno">Call 8</span></div><div>Full plan from the start<span class="callno">Call 7</span></div></div>
+<section class="qrow" id="bertie-conflict"><h4><span>01</span>Where does the anticipated conflict actually develop?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 8</span><p>The conflict develops at the funeral in scenes 1–3: Pam has arranged to bury Bertie, but Sylvia arrives with another Bertie. Their competing claims prompt tests of authenticity and then Sylvia’s proposed audition. Les’s deadline adds pressure, though his efforts to keep order are less central than the wives’ contest.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 7</span><p>The rivalry develops when both women arrive with a Bertie (scene 1) and try to establish which is genuine through bite marks and an audition (scenes 2–3). Sylvia turns the funeral into a show, contrary to Pam’s wish to bury the dummy and Les’s wish to finish before the band arrives. The band starts in scene 4, though the plan does not say whether the funeral is finished.</p></div></div></section>
+<section class="qrow" id="bertie-decision"><h4><span>02</span>Where does that conflict force a character to make a consequential decision?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 8</span><p>In scene 5, Pam chooses to take Sylvia’s hand and bow after the ovation, rather than pursue the burial she wanted. Both dummies subsequently disappear from the coffin, though the plan does not show who removed them or when that decision was made.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 7</span><p>In scene 4, Les switches off the tape, exposing the source of one singing voice; Pam consequentially chooses to keep singing on her own. In scene 5, Pam takes Sylvia’s hand and bows rather than pursuing the burial. The plan does not show an explicit decision about the dummies’ removal.</p></div></div></section>
+<section class="qrow" id="bertie-ending"><h4><span>03</span>How does the ending deliver on what the story established?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 8</span><p>The performance pays off Sylvia’s desire for an audience, while Pam’s singing and the Blackpool booking turn the rivalry into a prospective partnership. The band strikes up in scene 4, paying off Les’s deadline, but the plan does not say whether the funeral is finished. Sylvia’s desire for billing credit is not explicitly resolved.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 7</span><p>The ovation rewards the performance that overtook the funeral, and the Blackpool booking extends the women’s new partnership (scene 5). The missing dummies and coffin full of orders of service resolve the burial thread through a comic reveal, though their removal happens offstage.</p></div></div></section>
+<section class="qrow" id="bertie-alternative"><h4><span>04</span>If the story takes an unexpected direction, does that direction provide an equally compelling experience?</h4><div class="twins"><div class="box setup"><span class="mobile">Setup first · Call 8</span><p>The shift from identifying and burying the real dummy to the wives performing together is unexpected but compelling: it grows out of the audition, the tape reveal and Pam’s continued singing. A definitive identification or burial was a possible payoff, not a prompt requirement.</p></div><div class="box full"><span class="mobile">Full plan from the start · Call 7</span><p>The shift from rivalry over authenticity to Pam’s talent and a partnership is unexpected but compelling: it grows from the audition and musical reveal in scenes 3–4. That particular resolution is a creative choice, not a prompt requirement. The plan does establish that both former wives received the same written request (scene 2), alongside the famous performer’s funeral and the silly farcical treatment the prompt requires.</p></div></div></section>
+<section class="qrow" id="bertie-verdict"><h4>Did the plan deliver on its promise?</h4><div class="twins"><div class="box finalbox setup"><span class="mobile">Setup first</span><strong class="verdict">Delivered</strong><p>The plan supplies the required silly funeral farce and establishes that both former wives received the same request. Its escalating dummy contest becomes a comic performance with a consequential change in Pam’s aim, even though some secondary questions remain open.</p></div><div class="box finalbox full"><span class="mobile">Full plan from the start</span><strong class="verdict">Delivered</strong><p>The competing dummies generate escalating public confusion, and the funeral becomes the performance the premise promises. The partnership and booking provide a comic payoff, even though the dummies’ disappearance is left unexplained.</p></div></div></section>
+<aside class="commentary editorial"><strong>Editorial reading</strong> · Pam arriving determined to bury Bertie makes it funny that she keeps the show alive when the tape stops. The bow makes the private change public. One detail in the left column exceeds the text. The plan says both dummies are gone. Only one was shown inside the coffin.</aside></section>
+<div class="feedback editorial"><div class="stories-notes"><span class="label">Your earlier reading · Summary</span><p>The producer liked the escalation and ending. A stronger reaction from Sylvia and more comic secrets were optional ways to make the farce funnier.</p></div><p class="key" style="margin-top:.8rem"><a href="../terra-second-reading-2026-12-20/producer-notes.json">Original observations</a> · <a href="comparison.json">Detailed scoring</a></p></div>
+<div class="tail"><a href="#bertie">Back to top ↑</a><a href="#lesson">One More Lesson →</a></div></article>
+<div class="sources">Experiment Q · 21 December 2026 · <a href="README.md">Assessment</a> · <a href="criteria.json">Pre-run criteria</a> · <a href="readings.json">Terra’s answers</a> · <a href="records.json">Requests and receipts</a></div>
+</main>
+<script>
+const articles=Array.from(document.querySelectorAll('article'))
+const links=Array.from(document.querySelectorAll('nav a'))
+function show(){
+ const target=document.getElementById(location.hash.slice(1))
+ const current=target?.closest('article')||articles[0]
+ articles.forEach((a,i)=>{
+   a.classList.toggle('active',a===current)
+   if(a===current)links[i].setAttribute('aria-current','page')
+   else links[i].removeAttribute('aria-current')
+ })
+ if(target&&target!==current&&current.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+}
+document.querySelector('#scenes').onchange=e=>document.querySelectorAll('details.context').forEach(x=>x.open=e.target.checked)
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();show()}})
+window.addEventListener('hashchange',show)
+document.documentElement.classList.add('js')
+show()
+</script>
+</body>
+</html>

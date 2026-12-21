@@ -74,6 +74,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment P · Reconsidering saved findings · COMPLETE · 2026-12-21.** Verified eight exact replays and eight independent final checks with two questions added. Recovered Val’s continuation of the quiz, missed Wade’s control at the landing and reopened the literal audition objection on one list. Mixed result. [Reader](../docs/handoffs/terra-final-review-2026-12-21/reader.html) · [Assessment and proposed Experiment Q](../docs/handoffs/terra-final-review-2026-12-21/README.md) · [Verification](../docs/handoffs/terra-final-review-2026-12-21/verification.json).
 
+**Experiment Q · Dramatic promise · COMPLETE · 2026-12-21.** Two fresh expectation readings per saved plan, followed by four independent assessments. Both methods accepted the family drama’s quieter payoff and recognized the farce. Neither identified the missing escalation in *One More Lesson*. No advantage for withholding scenes on this test. [Reader](../docs/handoffs/terra-dramatic-promise-2026-12-21/reader.html) · [Assessment and proposed Experiment R](../docs/handoffs/terra-dramatic-promise-2026-12-21/README.md) · [Verification](../docs/handoffs/terra-dramatic-promise-2026-12-21/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
