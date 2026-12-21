@@ -1,0 +1,63 @@
+{
+  "study": "Experiment O · Before the first reading",
+  "date": "2026-12-20",
+  "version": 1,
+  "method": [
+    "Producer impressions are the primary reference. These author observations are independent hypotheses, never instructions or model material. Freeze before the calls. Do not reveal any model findings or these hypotheses before the producer’s reading.",
+    "Record the producer’s exact observations before unsealing. Separate major credibility objections from possibilities, taste and acceptable exaggeration. A blank or a missed point is not endorsement. A producer may accept either reading of a choice.",
+    "On each plan match concerns by the actor, moment and missing link, regardless of words or scene number. Score direct, partial and absent separately. No credit for a different question about the same person. Count a recurring concern once per arm. Identify findings first raised only by the second reader. An inherited shared finding repeated by a second reader is not new.",
+    "For both combined reviews compare final retained direct matches, newly covered concerns, questions lost to duplicate handling or dismissal or ranking, unsupported demands to explain plausible choices, and unanticipated useful observations. Trace surviving duplicates to their representatives. Assess each substantive claim, including any unsupported assumption within a mixed finding. Keep the exact output unchanged and flag classification errors.",
+    "Call an objection unsupported only on specific counterevidence, mistaken facts or explicit reader acceptance with plausible support. Leave aesthetic disagreements and uncertain motives visible. An unusual action may follow from history, staging, or genre. Do not require backstory to be stated twice. A neighboring real gap gets separate credit.",
+    "Prefer the focused arm only if it retains more distinct useful additional direct matches to the producer’s concerns, preserves at least as many direct matches overall and retains no more unsupported objections than the ordinary arm. Otherwise keep the ordinary baseline or call the evidence inconclusive. Discuss all four cases and do not generalize from four authored plans. Report author checks separately regardless of agreement."
+  ],
+  "checks": [
+    {
+      "slug": "lesson",
+      "open": [
+        "What brings Terry to a pickup Jo tried to keep private?",
+        "What leads Denise to admit a second instructor to a deliberately independent lesson, and does Jo consent?"
+      ],
+      "counter": [
+        "Terry talking keeps Jo steady. The interruption at the roundabout and later success without him can convey dependence or pressure. The empty cups and the new drawing can convey what the flat will cost them without a speech."
+      ],
+      "watch": "Whether Jo’s wish for distance, need for his help and reluctance to say who can move in feel compatible."
+    },
+    {
+      "slug": "ferry",
+      "open": [
+        "Why would Effie agree to carry both men together after the threat, and why would Clint take this route to the waiting ranch hands?",
+        "After an earlier hanging attempt witnessed by the men, what stops them when ordered and how does Clint count on that when relinquishing the rifle?"
+      ],
+      "counter": [
+        "Effie’s experience, Clint’s knowledge of the ferry and their old command support timing the turn in the flood.",
+        "The insistence on saving Wade can carry the possibility of public obligation and reversal, though a reader may want stronger evidence."
+      ],
+      "watch": "Could the rescue work with a taut rope? What does the final gesture of the youngest hand establish?"
+    },
+    {
+      "slug": "bertie",
+      "open": [
+        "What leads Pam to sing against her own stated wish to bury the act? Consider whether her rivalry and later pleasure suffice.",
+        "What enables Sylvia to arrange the recording in advance and keep it in step with Pam? Separate the logistics from the comic reveal."
+      ],
+      "counter": [
+        "Do not require a supernatural explanation for a dummy popping up or accept the boy’s adult bite as forensic evidence. Characters can embrace a ludicrous contest under the conventions of this farce.",
+        "Pam’s private singing and additional verse can set up her taking the stage."
+      ],
+      "watch": "Whether the two wives bowing and absconding with both sailors has earned its change of allegiance."
+    },
+    {
+      "slug": "relay",
+      "open": [
+        "Why advertise the address on a live quiz before going to the flat, and how does the caller get there in time?",
+        "Would the original caller really abandon the door to claim a quiz prize he knows he did not win?",
+        "Why keep broadcasting the address after recognizing a dangerous caller?"
+      ],
+      "counter": [
+        "Paul abandons the phone but needs his hands to move a chair and reach the chain. The callback to the chair and his holding his aunt’s fingers can explain restraint under fear without an explicit account.",
+        "The broadcast reaches the attacker through the radio, which Val has some reason to infer."
+      ],
+      "watch": "How far did the flat’s occupants or the studio crew understand what was happening? The aunt’s injury and the keys need a possible chain of events, with room for inference."
+    }
+  ]
+}

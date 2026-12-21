@@ -1,0 +1,2428 @@
+{
+  "study": "Experiment O - independent second readings v1",
+  "references": {
+    "docs/handoffs/terra-sequential-reading-2026-12-20/protocol.json": "760909f8e07bc373e5da5cbeacf83b11bf4989d5453b451ff6cad387a77c8e5b",
+    "docs/handoffs/terra-second-reading-2026-12-20/plans.json": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+    "data/diagnostics/terra-second-reading-2026-12-20/criteria.json": "b32a06732f51b173efee74921e7c99ce87f6afb1a9d40071e1e4052fef37f700"
+  },
+  "rules": [
+    "Four fresh offline plans with one shared full-plan review B and two new independent readers. The ordinary reader repeats B exactly. The focused reader uses the two proposed questions. Each sees only the writing prompt and plan. No notes, examples, criteria or other answers.",
+    "Per story the shared findings feed both final reviews. Add only the assigned second reading, preserving exact text. Assign neutral IDs by interleaving in rank order, shared first in stories 1 and 2 and second in stories 3 and 4. Counterbalance second and final call order. No source labels in the final request.",
+    "Use the same final instructions, input and output ceilings in each arm. Assess every item. Allow at most four outstanding issues. Preserve all classifications, duplicates, discarded concerns and any model errors in the sealed audit. Keep raw outputs unchanged.",
+    "Keep findings and pre-run author checks separate from the first-reading copy. Record producer observations independently before revealing the comparison. Score new direct matches, surviving concerns, losses and unsupported demands for explanation per story. Match meaning and count duplicates only once. Preserve judgment calls. Prefer focused only if it adds more retained direct matches beyond the shared reading, preserves at least as many total direct matches and retains no more unsupported objections.",
+    "Twenty generations maximum. No retries or pooled reservations. Count missing receipts at full slot. Skip dependent calls where a required parent fails. Do not revise any plans."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "e73ae3d078b44aff0fb021a6469fde8c518ffec5f4b5113faa5fb25d4f85318d",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 20,
+    "technical_retries": 0,
+    "provider_usd": "0.30",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "plan": 1,
+      "slug": "lesson",
+      "sha256": "05101ac6c947f9eca646e375eb43c81801aee27e3bda60c1d4b2637aa6640afd",
+      "plan_sha256": "ff7560cd60af8394b0c619b8c0b05f65df36b1e1f7cd28a3e2b1b64bcffaf9eb"
+    },
+    {
+      "plan": 2,
+      "slug": "ferry",
+      "sha256": "ce41449d9f7bb2c72261f345ca83f226965ff33bb247b0835aaeb7dc56e5e04b",
+      "plan_sha256": "5251fcb2efedd1ebdccc73804a46d01814619fcb807d14d0fd3e5084d0fbbd96"
+    },
+    {
+      "plan": 3,
+      "slug": "bertie",
+      "sha256": "9dbf0b8fe1b0420ae2c5dc64a2faa3570d2aee40f1331defe4fae6bd332f337a",
+      "plan_sha256": "aebfce0dc2c992b7dc174585bfc33506ed512ecb0b379307dc32bc742ba64a73"
+    },
+    {
+      "plan": 4,
+      "slug": "relay",
+      "sha256": "b7d4f73ff8ea7383de75439f5ec7b894ca7ec98f7a3800c2fb2eb36b4f787037",
+      "plan_sha256": "f822162ec0ed3722a325b0ce79c20ba1f83231fcee9e8aa9779ab76e354456f9"
+    }
+  ],
+  "instructions": {
+    "shared": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "ordinary": "Review the supplied short story plan against its original writing prompt. At the moments that drive the story, what else could the characters reasonably have done? What makes their actions possible, and why would they choose them over those alternatives? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "focused": "Review the supplied short story plan against its original writing prompt. Which choices does the premise require someone to make? Given what that person knew, why choose this moment, this place and these circumstances?\n\nWhen something happens that another person could notice, what can we actually tell they perceived? Does their response or silence make sense in light of what they want? Identify the most serious gaps in the believability of their behavior.\n\nReport up to four distinct findings, most important first. For each, give the relevant scene number, what the text establishes and what is missing. Anchor each concern in the plan. Return an empty findings list if there are no significant problems. Do not invent explanations, suggest fixes or rewrite the plan.",
+    "final": "Check each proposed concern independently against the supplied story plan and writing prompt. Use what the characters know at that moment and what the whole plan establishes. Identify the central claim. Mark unresolved when a significant gap in behavior, motive, reaction or feasibility remains. Mark clarity when there is support but a consequential connection is hard to follow, supported when the plan reasonably accounts for it through history, action or later events, genre when the unusual choice works under the story’s conventions, mistaken when the concern depends on a false premise, or duplicate for another version of the same concern. A repeated issue is not stronger because it appears twice. Keep its clearest representative. For duplicate give the representative ID in same_as. For all other statuses use none. Cite the most relevant scene or none. Give the evidence or remaining gap in at most 28 words per item. Do not assume facts, demand an explicit explanation for behavior the reader can reasonably infer, add new objections, suggest fixes or rewrite the plan. In report list the IDs of up to four distinct concerns in order of importance. Only include unresolved issues or consequential clarity problems. An empty report is valid."
+  },
+  "schemas": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ]
+              },
+              "established": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scene",
+              "established",
+              "missing"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "final_by_item_count": [
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F4": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3",
+              "F4"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F4": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F5": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F4": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F5": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F6": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F4": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F5": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F6": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F7": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "object",
+            "properties": {
+              "F1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F4": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F5": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F6": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F7": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "F8": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unresolved",
+                      "clarity",
+                      "supported",
+                      "genre",
+                      "mistaken",
+                      "duplicate"
+                    ]
+                  },
+                  "scene": {
+                    "type": "string",
+                    "enum": [
+                      "1",
+                      "2",
+                      "3",
+                      "4",
+                      "5",
+                      "none"
+                    ]
+                  },
+                  "same_as": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "F1",
+                      "F2",
+                      "F3",
+                      "F4",
+                      "F5",
+                      "F6",
+                      "F7",
+                      "F8"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status",
+                  "scene",
+                  "same_as",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8"
+            ],
+            "additionalProperties": false
+          },
+          "report": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7",
+                "F8"
+              ]
+            }
+          }
+        },
+        "required": [
+          "checks",
+          "report"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "shared",
+      "arm": null,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "ordinary",
+      "arm": "ordinary",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "focused",
+      "arm": "focused",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "final",
+      "arm": "ordinary",
+      "parents": [
+        1,
+        2
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "kind": "final",
+      "arm": "focused",
+      "parents": [
+        1,
+        3
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "shared",
+      "arm": null,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "focused",
+      "arm": "focused",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "ordinary",
+      "arm": "ordinary",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "kind": "final",
+      "arm": "ordinary",
+      "parents": [
+        6,
+        8
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "kind": "final",
+      "arm": "focused",
+      "parents": [
+        6,
+        7
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "kind": "shared",
+      "arm": null,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 12,
+      "case": 3,
+      "kind": "ordinary",
+      "arm": "ordinary",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 13,
+      "case": 3,
+      "kind": "focused",
+      "arm": "focused",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 14,
+      "case": 3,
+      "kind": "final",
+      "arm": "focused",
+      "parents": [
+        11,
+        13
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 15,
+      "case": 3,
+      "kind": "final",
+      "arm": "ordinary",
+      "parents": [
+        11,
+        12
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 16,
+      "case": 4,
+      "kind": "shared",
+      "arm": null,
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 17,
+      "case": 4,
+      "kind": "focused",
+      "arm": "focused",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 18,
+      "case": 4,
+      "kind": "ordinary",
+      "arm": "ordinary",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 2048,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 19,
+      "case": 4,
+      "kind": "final",
+      "arm": "focused",
+      "parents": [
+        16,
+        17
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "kind": "final",
+      "arm": "ordinary",
+      "parents": [
+        16,
+        18
+      ],
+      "input_limit": 5632,
+      "output_limit": 1536,
+      "slot_usd": "0.015"
+    }
+  ]
+}

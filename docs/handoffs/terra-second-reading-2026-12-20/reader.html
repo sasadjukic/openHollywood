@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment O · First reading · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:805px){nav{grid-template-columns:1fr 1fr}}
+.intro{margin-bottom:1.45rem}
+.seed{max-width:61rem;margin:0 auto 1.6rem;border-block:1px solid #d8d8c9;padding:.25rem 0}
+.seed>div{display:grid;grid-template-columns:minmax(7rem,1fr) 5fr;gap:.65rem;align-items:baseline;padding:.65rem .35rem}
+.seed>div+div{border-top:1px solid #e7e5d9}
+.seed p{font-size:1.05rem}
+.seed .tag{letter-spacing:.075em}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads{position:sticky;top:0;z-index:2;color:var(--paper);background:var(--forest);border-radius:.28rem;box-shadow:0 3px 9px #20372b10;font:600 .9rem/1.25 var(--ui);letter-spacing:.03em;text-align:center}
+.heads>div{padding:.82rem}
+.heads>div+div{border-left:1px solid #739889}
+.copy{padding:.5rem 1.55rem .25rem 1.2rem;overflow-wrap:anywhere}
+.copy+.copy{border-left:1px solid var(--line);padding-left:1.65rem}
+.copy b{font-weight:600;color:var(--pine)}
+.copy h3{display:none}
+.copy p+p{margin-top:.6rem}
+.group{padding:1.35rem 0;scroll-margin-top:3rem}
+.group h2{margin:0 0 .34rem .1rem}
+.group h2:after{display:none}
+.group h2:before{content:'';height:1px;background:var(--line);flex:0 0 1rem}
+.group:nth-of-type(odd){background:#f6f5ec70}
+.view{font:600 .84rem/1.38 var(--ui);color:var(--soft);margin-bottom:.62rem}
+.mode{font:600 .88rem/1.35 var(--ui);color:var(--pine);display:flex;align-items:center;gap:.36rem;cursor:pointer}
+.mode input{accent-color:var(--pine);width:1rem;height:1rem}
+article:has(.mode input:checked) :is(.cast,.view,.summary){display:none}
+article:has(.mode input:checked) .turn{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 .65rem;flex-wrap:wrap;gap:.5rem}
+.toolbar .jump{font-size:.81rem;display:flex}
+.rank{display:flex;gap:.42rem;flex-wrap:wrap;margin:.65rem 0;align-items:center}
+.rank b{color:var(--forest);min-width:7rem;font-size:.88rem}
+.rank .none{padding:.42rem .6rem}
+.entry textarea{margin-top:.35rem}
+.entryhead{margin-bottom:.4rem}
+.dialogtop,.dialogfoot{z-index:1}
+.entryhead .result{font-size:.77rem}
+.jump a{min-width:1.85rem}
+@media(max-width:820px){.copy,.copy+.copy{padding:.3rem .8rem}.toolbar .jump{display:none}.group{padding:.96rem 0}.seed p{font-size:1rem}}
+@media(max-width:650px){.seed>div{display:block}.seed .tag{display:block;margin:.2rem 0}.heads{display:none}.twins{grid-template-columns:minmax(0,1fr);gap:.5rem}.copy,.copy+.copy{background:#fffef8;padding:.8rem .83rem .95rem;border:1px solid var(--line);border-radius:.3rem}.copy h3{display:block;margin-bottom:.45rem}.group h2{margin:0 0 .45rem}.toolbar{margin-bottom:.25rem}.rank b{min-width:100%}.rank .none{font-size:.77rem;padding:.34rem .4rem}.rank{gap:.3rem}.entryhead{flex-direction:column;align-items:flex-start;gap:.25rem}.entry textarea{min-height:4.5rem}.dialogfoot .line{gap:.35rem}.intro{margin:1.5rem auto 1rem}.seed{margin-bottom:1.1rem}nav a{font-size:.81rem}.brand{font-size:.66rem}h1{font-size:2.25rem}}
+@media print{.toolbar,.mode,.guide,.heads{display:none}.group,.intro,.seed{padding:.4rem 0;margin:0 auto}.seed p{font-size:9pt}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.copy,.copy+.copy{padding:.26rem .65rem}.copy p+p{margin-top:.25rem}.copy h3{display:block;margin-bottom:.22rem}.cast,.view,.summary{display:block!important}.view{font-size:8pt}}
+main{max-width:1260px}
+header{gap:.5rem}
+nav a{font-size:.95rem}
+.intro{max-width:48rem}
+.intro .guide{margin:1.1rem 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(17rem,1fr);gap:clamp(1.2rem,3vw,2.75rem);align-items:start}
+.readrow{border-top:1px solid var(--line);padding:1.45rem 0}
+.readrow h2{margin:.1rem 0 .8rem}
+.text p+p{margin-top:.62rem}.text b{color:var(--pine)}
+.notefield{font:500 .86rem/1.45 var(--ui);color:var(--soft);display:block}
+.notefield textarea{margin-top:.65rem;min-height:7rem;font:400 .98rem/1.52 var(--ui);border-color:#ced5c9;background:#fffefc}
+.notefield textarea:not(:placeholder-shown){border-left:3px solid var(--pine);background:#f5f8ef}
+input[type=checkbox]{accent-color:var(--pine);height:1rem;width:1rem}
+.check{display:flex;align-items:center;gap:.45rem;font:520 .9rem/1.4 var(--ui);color:var(--pine);margin-top:.75rem}
+.overall{background:#f1f3e9;padding:1rem 1.25rem;border-radius:.4rem;align-items:center}
+.overall p{font-size:1.05rem}.overall .notefield textarea{min-height:6rem}
+.notesbar{border-block:1px solid var(--line);position:sticky;top:0;z-index:3;background:var(--paper);padding:.64rem 0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;font:600 .87rem/1.45 var(--ui);color:var(--pine)}
+.notesbar .jump{display:flex;flex-wrap:wrap}
+.notesbar .jump a{font-size:.84rem;padding:.34rem .6rem}
+.readrow,.overall{scroll-margin-top:5rem}
+.readrow:target h2,.overall:target h2{color:var(--pine)}
+#export{font:400 .97rem/1.5 var(--ui);border:none;background:#fffef8;min-height:40vh;border-radius:0;padding:1.15rem 1.5rem}
+.tail a:last-child{margin-left:auto}
+.stamp{font:500 .82rem/1.5 var(--ui);padding:.8rem 0;color:var(--soft)}
+.js .counter{padding-inline:.48rem}
+@media(max-width:760px){.workspace{grid-template-columns:1fr;gap:.92rem}.notefield textarea,.overall .notefield textarea{min-height:4.7rem;margin-top:.34rem;font-size:1rem}.brand .series{display:none}.notesbar .jump{gap:.24rem}.notesbar .jump a{padding:.33rem .42rem}.notesbar .btn{font-size:.78rem;padding:.42rem .52rem}.readrow{padding:1.25rem 0}.overall{padding:.85rem}.intro .guide{font-size:.88rem}.notesbar .long{display:none}.tail{font-size:.84rem}.stamp{font-size:.79rem}}
+@media(max-width:400px){.notesbar .jump a{padding:.28rem .36rem}.notesbar{gap:.35rem}.notesbar .btn{font-size:.76rem}nav a{font-size:.86rem}}
+@media print{.notesbar,.notefield,.overall,.stamp,.help{display:none}.workspace{display:block}.readrow{break-inside:avoid;padding:.5rem 0}.text p+p{margin-top:.25rem}.intro{margin-bottom:.65rem}article{break-before:page}article:first-of-type{break-before:auto}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Experiment O</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+
+<nav aria-label="Fresh story plans">
+<a href="#lesson"><span>01</span>One More Lesson</a>
+<a href="#ferry"><span>02</span>The East Bank</a>
+<a href="#bertie"><span>03</span>Bertie’s Last Request</a>
+<a href="#relay"><span>04</span>The Consolation Prize</a>
+</nav>
+<article id="lesson" aria-labelledby="lesson-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Family drama</p>
+<h1 id="lesson-title">One More Lesson</h1>
+<p class="prompt">Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.</p>
+<p class="guide">As you read, note any action or reaction that feels hard to believe. You can also mark a plan as having no significant concerns.</p></div>
+<div class="notesbar"><div class="jump"><a href="#lesson-cast">Cast</a><a href="#lesson-1" aria-label="Scene 1">1</a><a href="#lesson-2" aria-label="Scene 2">2</a><a href="#lesson-3" aria-label="Scene 3">3</a><a href="#lesson-4" aria-label="Scene 4">4</a><a href="#lesson-5" aria-label="Scene 5">5</a><a href="#lesson-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="lesson-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Jo Price</b> <span>Pass on Friday and take the delivery round that comes with a flat above the shop.</span></p>
+<p><b>Terry Price</b> <span>Get Jo through the test while he can still teach her something.</span></p>
+<p><b>Denise Holt</b> <span>Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="One More Lesson · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lesson-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Jo Price</h2><div class="text"><p class="summary">Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.</p><p><b>Turn</b> <span>He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.</span></p><p><b>Outcome</b> <span>Jo looks at Denise. Denise unlocks the rear door.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="One More Lesson · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lesson-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Denise Holt</h2><div class="text"><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b> <span>At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b> <span>Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="One More Lesson · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lesson-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Jo Price</h2><div class="text"><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b> <span>Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.</span></p><p><b>Outcome</b> <span>Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="One More Lesson · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lesson-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Terry Price</h2><div class="text"><p class="summary">As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b> <span>Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b> <span>He hands the drawing to Denise through the window and walks back to the bakery.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="One More Lesson · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="lesson-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Jo Price</h2><div class="text"><p class="summary">On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.</p><p><b>Turn</b> <span>He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.</span></p><p><b>Outcome</b> <span>Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="One More Lesson · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="lesson-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="One More Lesson · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#lesson">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#ferry">The East Bank →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="ferry" aria-labelledby="ferry-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Western · 1888</p>
+<h1 id="ferry-title">The East Bank</h1>
+<p class="prompt">Write a Western set in 1888. A woman who runs a river ferry takes a horse thief and the man who has come to hang him across on the same trip.</p>
+<p class="guide">As you read, note any action or reaction that feels hard to believe. You can also mark a plan as having no significant concerns.</p></div>
+<div class="notesbar"><div class="jump"><a href="#ferry-cast">Cast</a><a href="#ferry-1" aria-label="Scene 1">1</a><a href="#ferry-2" aria-label="Scene 2">2</a><a href="#ferry-3" aria-label="Scene 3">3</a><a href="#ferry-4" aria-label="Scene 4">4</a><a href="#ferry-5" aria-label="Scene 5">5</a><a href="#ferry-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="ferry-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Effie Bell</b> <span>Get her ferry and her passengers through the spring flood so she can keep the crossing.</span></p>
+<p><b>Clint Dove</b> <span>Reach the east bank alive with the mare he stole.</span></p>
+<p><b>Wade Lusk</b> <span>Hang Clint where the hands at his ranch can see what happens to a thief.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The East Bank · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="ferry-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Effie Bell</h2><div class="text"><p class="summary">Effie has just got the grey mare aboard when Wade rides down the cut with a loop tied in a new rope. Clint is already on the ferry. His coat is soaked through and there’s a hole in the crown of his hat.</p><p><b>Turn</b> <span>Wade points his rifle at Clint and tells Effie to hold the boat. Across the water a dozen ranch hands stand on the bluff above Wade’s corrals.</span></p><p><b>Outcome</b> <span>Effie takes Wade’s fare. He leads his gelding aboard. Effie pushes off.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The East Bank · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="ferry-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Clint Dove</h2><div class="text"><p class="summary">Clint helped Effie build the ferry. He knows it takes both hands to work the travelling block when the river runs this high. He has been watching for the moment Wade will have to lay the rifle down and help.</p><p><b>Turn</b> <span>Instead Wade tells him to do the work. When Clint takes the line Wade slips the loop over his head.</span></p><p><b>Outcome</b> <span>The first men on the bluff come down the path towards the landing.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The East Bank · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="ferry-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Effie Bell</h2><div class="text"><p class="summary">A cottonwood torn out by the flood comes down on them roots first. Effie has worked the crossing for fourteen springs. She can turn the ferry edge on to the current if she gets the stern line shortened in time.</p><p><b>Turn</b> <span>She calls out the same two words she used when she and Clint worked the crossing together. He throws his weight on the line before Wade can stop him.</span></p><p><b>Outcome</b> <span>The roots rake the deck. Wade loses his footing and goes over the low rail with the free end of the rope wound round his wrist.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The East Bank · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="ferry-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Clint Dove</h2><div class="text"><p class="summary">The rope snaps tight. Clint goes down on his knees against the rail. Effie has a knife out. She can just reach the rope between Clint and the rail.</p><p><b>Turn</b> <span>Clint gets a boot against her wrist. Clint slips his arm through the loop at his neck, hooks the rope over the iron cleat and heaves until Effie can catch Wade by his belt.</span></p><p><b>Outcome</b> <span>By the time the ranch hands catch the bow, all three are on the deck. Clint has the rifle.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The East Bank · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="ferry-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Effie Bell</h2><div class="text"><p class="summary">Wade orders his men to string Clint up. Clint gets the loop off his neck. The marks under it are old and black below the fresh burn. The men at the rail were there the first time Wade strung him up.</p><p><b>Turn</b> <span>Clint hands the rifle to Effie. In front of the hands he asks Wade what he’ll give him for saving his life.</span></p><p><b>Outcome</b> <span>Wade looks up the bluff at his house. Then he takes the mare by the bridle and leads her ashore for Clint. The youngest hand holds the stirrup while Clint mounts.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The East Bank · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="ferry-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="The East Bank · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#ferry">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#bertie">Bertie’s Last Request →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="bertie" aria-labelledby="bertie-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Farce</p>
+<h1 id="bertie-title">Bertie’s Last Request</h1>
+<p class="prompt">Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.</p>
+<p class="guide">As you read, note any action or reaction that feels hard to believe. You can also mark a plan as having no significant concerns.</p></div>
+<div class="notesbar"><div class="jump"><a href="#bertie-cast">Cast</a><a href="#bertie-1" aria-label="Scene 1">1</a><a href="#bertie-2" aria-label="Scene 2">2</a><a href="#bertie-3" aria-label="Scene 3">3</a><a href="#bertie-4" aria-label="Scene 4">4</a><a href="#bertie-5" aria-label="Scene 5">5</a><a href="#bertie-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="bertie-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Sylvia March</b> <span>Give the act one last good house and get her name back on the bill.</span></p>
+<p><b>Pam March</b> <span>Bury the little brute that had the best room in her house for nineteen years.</span></p>
+<p><b>Les March</b> <span>Get his father’s funeral finished before the brass band booked for the next service starts up outside.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="bertie-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Les March</h2><div class="text"><p class="summary">Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.</p><p><b>Turn</b> <span>Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.</span></p><p><b>Outcome</b> <span>Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="bertie-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Pam March</h2><div class="text"><p class="summary">Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> <span>Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.</span></p><p><b>Outcome</b> <span>Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="bertie-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Sylvia March</h2><div class="text"><p class="summary">Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.</p><p><b>Turn</b> <span>Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.</span></p><p><b>Outcome</b> <span>Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="bertie-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Les March</h2><div class="text"><p class="summary">Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> <span>He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.</span></p><p><b>Outcome</b> <span>Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="bertie-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Pam March</h2><div class="text"><p class="summary">The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.</p><p><b>Turn</b> <span>At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.</span></p><p><b>Outcome</b> <span>On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="Bertie’s Last Request · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="bertie-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="Bertie’s Last Request · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#bertie">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#relay">The Consolation Prize →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="relay" aria-labelledby="relay-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Suspense · 1978</p>
+<h1 id="relay-title">The Consolation Prize</h1>
+<p class="prompt">Write a suspense story set in 1978. During a live radio quiz a contestant gives the address of the presenter’s house as the answer to three successive questions.</p>
+<p class="guide">As you read, note any action or reaction that feels hard to believe. You can also mark a plan as having no significant concerns.</p></div>
+<div class="notesbar"><div class="jump"><a href="#relay-cast">Cast</a><a href="#relay-1" aria-label="Scene 1">1</a><a href="#relay-2" aria-label="Scene 2">2</a><a href="#relay-3" aria-label="Scene 3">3</a><a href="#relay-4" aria-label="Scene 4">4</a><a href="#relay-5" aria-label="Scene 5">5</a><a href="#relay-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="relay-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Val Finch</b> <span>Keep her ten-year-old son out of the hands of the man who has been following him home from school.</span></p>
+<p><b>Rob Dean</b> <span>Get Val and her son through the night without another visit from the police to his studio.</span></p>
+<p><b>Paul Finch</b> <span>Keep his mother on the phone until it’s safe to open the door.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The Consolation Prize · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="relay-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Val Finch</h2><div class="text"><p class="summary">Val has moved twice since her former husband got out of prison. As on every Thursday night, her sister has Paul at the new flat. Only three people at the station know where she lives.</p><p><b>Turn</b> <span>A man calling himself Mr Green gives Val’s new address when she asks for the title of a popular song. She knows that soft voice. It used to wake her before the first blow.</span></p><p><b>Outcome</b> <span>She asks for a river in Egypt. He gives the address again. She asks for a flightless bird. Same answer.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The Consolation Prize · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="relay-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Rob Dean</h2><div class="text"><p class="summary">Through the glass Rob sees Val write a name on a record sleeve. Last time that man came to the station, Rob needed eleven stitches. Val puts a long record on. Rob tries the flat. The line is busy.</p><p><b>Turn</b> <span>The switchboard girl puts a small boy through to the studio. He says his aunt has gone downstairs to put a coin in the meter and a man is trying keys in the front door.</span></p><p><b>Outcome</b> <span>Rob gives Val the line and runs to the switchboard to have the girl call the police.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The Consolation Prize · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="relay-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Paul Finch</h2><div class="text"><p class="summary">Paul is in the hall in his socks, with the cord stretched across the floor. His father tells him through the letter box that he can’t get the key to turn. Will Paul be a good chap and lift the door a bit from inside?</p><p><b>Turn</b> <span>Paul tells his mother the man has the keys with the red wool on them. Val tied the wool on her sister’s ring herself.</span></p><p><b>Outcome</b> <span>She tells Paul to take the phone as far as it will go into the kitchen. He leaves it on the hall carpet.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The Consolation Prize · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="relay-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Val Finch</h2><div class="text"><p class="summary">Val can hear the key scraping. She can also hear her own record coming up the stairwell through the letter box. Her former husband always carried a transistor to the football. He used to ring the show to tell her what she’d got wrong.</p><p><b>Turn</b> <span>Val cuts the record short. Over the air she announces that Mr Green has just won a hundred pounds. He has sixty seconds to claim it from the phone box outside the flats.</span></p><p><b>Outcome</b> <span>There is a long pause. She hears a man running down the concrete stairs.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The Consolation Prize · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="relay-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Paul Finch</h2><div class="text"><p class="summary">From the kitchen window Paul watches his father run into the red phone box. A police car pulls in behind him. His mother is back in the receiver on the hall carpet, telling him to keep the door shut.</p><p><b>Turn</b> <span>Paul has been pushing a kitchen chair along the hall. He climbs on it and slips the chain into place. A moment later a key turns in the lock.</span></p><p><b>Outcome</b> <span>His aunt’s face appears in the gap. There’s blood on her collar. She gets two fingers through and Paul hangs on to them until the police come up.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The Consolation Prize · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="overall workspace" id="relay-overall"><div><h2 class="tag">Overall</h2><p>Record any concerns that span scenes. A plan can also work for you as written.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · Notes<textarea rows="3" aria-label="The Consolation Prize · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#relay">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#lesson">One More Lesson →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+</main>
+<dialog aria-labelledby="title-notes">
+<div class="dialogtop"><div class="line"><h2 id="title-notes">Reading notes</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<p class="help">Copy your notes into chat to share them. Nothing is sent automatically. Return to a plan to edit your notes.</p></div>
+<textarea readonly id="export" aria-label="Notes for all plans" placeholder="Your observations will appear here."></textarea>
+<div class="dialogfoot"><p class="feedback" role="status"></p><div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div></div>
+</dialog>
+<script>
+(()=>{
+const $=(q,x=document)=>x.querySelector(q)
+const all=(q,x=document)=>Array.from(x.querySelectorAll(q))
+const stories=all('article'),links=all('nav a'),dialog=$('dialog'),feedback=$('.feedback'),output=$('#export')
+function note(story){
+ const lines=all('[data-topic]',story).filter(x=>x.value.trim()).map(x=>x.dataset.topic+' — '+x.value.trim())
+ if($('.check input',story).checked)lines.push('No significant concerns')
+ return lines.length?[$('h1',story).textContent,...lines].join('\n'):''
+}
+function update(){
+ const notes=stories.map(note).filter(Boolean)
+ $('#count').textContent=notes.length+' / 4'
+ output.value=notes.length?'Experiment O · First reading\n\n'+notes.join('\n\n'):''
+ feedback.textContent=''
+}
+function show(){
+ const id=location.hash.slice(1),current=stories.find(x=>x.id===id.split('-')[0])||stories[0]
+ stories.forEach((s,i)=>{
+   s.classList.toggle('current',s===current)
+   if(s===current)links[i].setAttribute('aria-current','page')
+   else links[i].removeAttribute('aria-current')
+ })
+ const target=document.getElementById(id)
+ if(target&&target!==current&&current.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+ update()
+}
+for(const a of all('a[href^="#"]'))a.onclick=ev=>{if(location.hash===a.hash){ev.preventDefault();show()}}
+addEventListener('hashchange',show)
+for(const btn of all('[data-notes]'))btn.onclick=()=>{update();dialog.showModal();output.scrollTop=0}
+$('main').addEventListener('input',update)
+$('.close').onclick=()=>dialog.close()
+function ready(){if(!output.value)feedback.textContent='Add a note or mark a plan as having no significant concerns.';return !!output.value}
+$('#copy').onclick=async()=>{
+ if(!ready())return
+ try{await navigator.clipboard.writeText(output.value);feedback.textContent='Copied. Paste your notes into chat.'}
+ catch{output.focus();output.select();feedback.textContent='Copy the selected text and paste it into chat.'}
+}
+$('#download').onclick=()=>{
+ if(!ready())return
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([output.value+'\n'],{type:'text/plain;charset=utf-8'}))
+ a.download='Open-Hollywood-Experiment-O-notes.txt';a.href=url;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+ feedback.textContent='Check your downloads for the text file.'
+}
+document.documentElement.classList.add('js')
+show()
+})()
+</script>
+</body>
+</html>

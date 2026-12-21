@@ -1,0 +1,75 @@
+{
+  "study": "Experiment O · Review comparison",
+  "date": "2026-12-21",
+  "original_signatures_verified": true,
+  "seals": {
+    "criteria.json": "b32a06732f51b173efee74921e7c99ce87f6afb1a9d40071e1e4052fef37f700",
+    "records.json": "320429249726f30a5435834e34fecd618c84930fd51719f84fe4804bbf1f2f61",
+    "readings.json": "be45a467069266837d24d6d3cfd95fe5b8a056c84f87c9ef9c032a98387e2aa7"
+  },
+  "original_inputs_unchanged": [
+    "reader.html",
+    "plans.json",
+    "protocol.json"
+  ],
+  "prior_calls_rechecked": 20,
+  "additional_live_calls": 0,
+  "producer_fields": 27,
+  "initial_findings": 44,
+  "assessments": 58,
+  "retained": 15,
+  "editorial_totals": {
+    "ordinary": {
+      "shared_direct": 2,
+      "combined_direct": 3,
+      "new_direct": 1,
+      "retained_direct": 1,
+      "retained_new_direct": 0,
+      "retained_partial": 1,
+      "retained_unsupported": 1,
+      "final_count": 6
+    },
+    "focused": {
+      "shared_direct": 2,
+      "combined_direct": 2,
+      "new_direct": 0,
+      "retained_direct": 1,
+      "retained_new_direct": 0,
+      "retained_partial": 2,
+      "retained_unsupported": 2,
+      "final_count": 9
+    }
+  },
+  "scope": "Editorial matches are human-readable judgments. Automated checks covered issue IDs, source calls, classifications, ranks, duplicates, totals and retained evidence.",
+  "browser": {
+    "tool": "Chrome via Playwright, offline",
+    "widths": [
+      1440,
+      1000,
+      390,
+      320
+    ],
+    "checks": [
+      "all four tabs and all 20 scenes",
+      "27 first reading fields preserved verbatim after chat formatting removed",
+      "58 exact findings and explanations",
+      "15 final priorities in saved order",
+      "filters, links, disclosure panels, print, no network requests"
+    ]
+  },
+  "sha256": {
+    "comparison.html": "96d6643e9260626d92951253363f630343a2a8f41d1fe16d9741793834fae9be",
+    "comparison.json": "87df216b3caaec7ef62fd17ab3485171f21fcfb5bde28b101e7545d73e6b2d78",
+    "criteria.json": "b32a06732f51b173efee74921e7c99ce87f6afb1a9d40071e1e4052fef37f700",
+    "plans.json": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+    "producer-notes.json": "1d945a7be7cbe6f8ea3777052b8401afeec101860458a8f19a7fe947d45df0dd",
+    "producer-review.md": "dd84ee53ce859d77a960d789978c9b921197340654bcd6c7aa28a0ae0a6780cd",
+    "protocol.json": "47ff26995876dc679eba5562b5a68602ca64e4b306bb38230eb52f1b6429e891",
+    "reader-concerns.json": "1c9973b45cade6ca34065ca97c46a0858b7b9b2ec7d4f40e71e5af3ea0b94b79",
+    "reader.html": "872ed840961fdac63d842bb0ce6772b77ad303bb5b61071126453eca42d70109",
+    "readings.json": "be45a467069266837d24d6d3cfd95fe5b8a056c84f87c9ef9c032a98387e2aa7",
+    "README.md": "d1f55830b94ee946ef7152940f101b08895f6c8fb153029c485049ca7d929fcd",
+    "records.json": "320429249726f30a5435834e34fecd618c84930fd51719f84fe4804bbf1f2f61",
+    "verification.json": "934b5956ca63e8a1ae80768526fec59b1fedc7d06a1707d42ac899307189f70c"
+  }
+}

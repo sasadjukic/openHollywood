@@ -1,0 +1,63 @@
+{
+  "study": "Experiment O - independent second readings v1",
+  "date": "2026-12-20",
+  "stage": "Terra reviews complete. First reading pending.",
+  "protocol_sha256": "47ff26995876dc679eba5562b5a68602ca64e4b306bb38230eb52f1b6429e891",
+  "reading_sha256": "872ed840961fdac63d842bb0ce6772b77ad303bb5b61071126453eca42d70109",
+  "plans_sha256": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+  "sealed_sha256": {
+    "criteria.json": "b32a06732f51b173efee74921e7c99ce87f6afb1a9d40071e1e4052fef37f700",
+    "records.json": "320429249726f30a5435834e34fecd618c84930fd51719f84fe4804bbf1f2f61",
+    "readings.json": "be45a467069266837d24d6d3cfd95fe5b8a056c84f87c9ef9c032a98387e2aa7"
+  },
+  "verified_generations": 20,
+  "receipts": 20,
+  "missing": 0,
+  "retries": 0,
+  "usage": {
+    "calls": 20,
+    "input": 32893,
+    "output": 6490,
+    "cached": 5309,
+    "reasoning": 0,
+    "estimated_usd": "0.06719545"
+  },
+  "max_usd": "0.30",
+  "checks": {
+    "unchanged_plans": 4,
+    "independent_reviews": 12,
+    "exact_B_replays": 4,
+    "focused_readings": 4,
+    "shared_first_reviews": 4,
+    "final_reviews": 8,
+    "final_schema_rehearsal": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_concerns_linked_to_original_ids": true,
+    "raw_model_output_preserved": true,
+    "reviewer_roles_hidden_from_final": true
+  },
+  "reader": {
+    "browser": "Chrome via Playwright, offline",
+    "widths": [
+      1440,
+      1000,
+      390,
+      320
+    ],
+    "verified": [
+      "all 4 prompts, 12 motivations and 20 scenes against inputs",
+      "no reviewer content in the reading copy",
+      "28 note fields, navigation, selection and tab persistence",
+      "combined note export, mocked clipboard, text download, offline mode and print"
+    ]
+  }
+}

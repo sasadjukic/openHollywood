@@ -1,0 +1,389 @@
+{
+  "study": "Experiment O · Review comparison",
+  "date": "2026-12-21",
+  "basis": "Frozen protocol and author checks dated 20 December. First reading and issue grouping recorded on 21 December before the reveal. Judgments below were made after the reveal. Keys refer to story, path and local ID. Distinguish a model's exact concern from facts it merely repeats.",
+  "legend": "The two sets of findings are combined with the same first reading. A direct match identifies the decision and its missing reason. A partial match touches only part of the gap. A question that merely concerns the same scene is absent. Alternative readings and additional useful observations are separate from matches.",
+  "method": "An initial reference gives call.finding. A final reference gives the ID within that story and path, after following any duplicate. Count matches once per concern per path. Each report item is judged by its central claim. A partially supported mixed objection is explained separately.",
+  "stories": [
+    {
+      "slug": "lesson",
+      "heading": "The argument the plan never stages",
+      "summary": "Both paths find trouble connecting the driving failures to the lesson. Neither asks where the promised drama went. The plan skips Friday’s test and leaves the instructors with almost nothing to dispute.",
+      "notes": {
+        "1": "Terry’s old driving school, the extra mirror and his commentary make him a plausible former teacher. The plan leaves that inference available. Denise admitting him is only the beginning of the conflict the reader expected.",
+        "2": "Terra splits on whether a sudden silence explains Jo freezing. The ordinary path retains that single beat. The focused path accepts the inference of dependence. Neither asks what the two instructors do when their methods collide.",
+        "3": "The strongest extra observation from both paths. Terry stood outside during the six failures. He is outside again when she drives well. The boy might tell us that, for once, Terry isn’t watching her. The plan never establishes whether Jo sees that difference in time for it to matter.",
+        "4": "The flat is in Jo’s motivation from the start. Terry lives with her and learns there is no room for him. The drawing can be his way of trying to stay useful. The scene ends before either has to risk saying what the move costs them.",
+        "5": "Two cups recall the tea Terry used to bring to his pupils. Now Jo has passed and neither drinks. That echo was meant to carry some of their loss. It did not land for the reader, and neither method examined it."
+      },
+      "issues": [
+        {
+          "id": "family",
+          "scene": 3,
+          "label": "Missing family confrontation",
+          "scope": "Dramatic promise",
+          "definition": "Where is the expected clash over control of the lesson or actual test, especially between the instructors? Treat it as one concern. Finding a flaw with Terry arriving or Denise admitting him alone is insufficient.",
+          "refs": {
+            "shared": [],
+            "ordinary": [],
+            "focused": [],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "The difficulties they see in Jo’s driving stop short of the absence of a confrontation."
+        },
+        {
+          "id": "scooter",
+          "scene": 3,
+          "label": "The boy on the scooter",
+          "scope": "Purpose",
+          "definition": "Why use the boy for this beat instead of bringing Terry's pressure to bear on Jo?",
+          "refs": {
+            "shared": [],
+            "ordinary": [],
+            "focused": [],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "Neither examines the function of the boy."
+        },
+        {
+          "id": "cups",
+          "scene": 5,
+          "label": "The two cups",
+          "scope": "Clarity",
+          "definition": "The emotional significance of the two cups failed to come through. A general objection to Friday’s result does not cover this.",
+          "refs": {
+            "shared": [],
+            "ordinary": [],
+            "focused": [],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "The shelf drawing gets attention. The two empty cups do not."
+        }
+      ],
+      "final": {
+        "ordinary": {
+          "F4": {
+            "category": "Extra",
+            "note": "How can a practice drive with Terry outside succeed after six failed tests with him at the gate?"
+          },
+          "F1": {
+            "category": "Debatable",
+            "note": "Stopping at his silence can signal dependence. The unexplained abruptness of stopping in traffic is open to judgment."
+          }
+        },
+        "focused": {
+          "F2": {
+            "category": "Extra",
+            "note": "Probes the same mismatch between the gate and the wall. It could make the boy’s role clearer."
+          }
+        }
+      },
+      "author_check": "The focused reader raised Terry’s arrival and both paths examined Denise’s consent. Neither kept those concerns. Both ultimately found the link between the six failures and the successful drive harder to infer than the author anticipated."
+    },
+    {
+      "slug": "ferry",
+      "heading": "Knowing the destination leaves the first move open",
+      "summary": "Both paths inherit a direct objection about the landing. Both let it go. The ranch hands across the river explain why Wade wants Clint over there. Wade’s advantage on this bank still needs attention.",
+      "notes": {
+        "1": "Wade’s desire for a public hanging gives him a reason to keep Clint alive. He could still make Clint step ashore or secure him before boarding. Neither reviewer questions the payment itself, even when describing it.",
+        "2": "Wade never actually helps. Clint counts on him needing to, then Wade orders Clint to work. The focused reading catches the weakness in Clint’s expectation and its final check folds it into a different question about compliance.",
+        "3": "The producer conditionally accepted the flood sequence. Their old command and Effie’s experience make a quick response credible here.",
+        "4": "The ordinary path infers that the rescue gives Clint leverage. The focused path asks why he blocks the knife. This is an additional question. The producer found the rescue workable if the opening was repaired.",
+        "5": "The focused path keeps Wade’s reversal. It asks what changed his mind in front of the men. The objection to rewarding Clint with the stolen mare goes further. The plan supplies no story behind the theft that would change how we judge it."
+      },
+      "issues": [
+        {
+          "id": "fare",
+          "scene": 1,
+          "label": "Paying the fare under arms",
+          "scope": "Credibility",
+          "definition": "Why does Wade pay an ordinary fare now? Questioning only why Effie accepts him does not count.",
+          "refs": {
+            "shared": [],
+            "ordinary": [],
+            "focused": [],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "Terra mentions paying in the evidence but never asks why Wade would pay."
+        },
+        {
+          "id": "control",
+          "scene": 1,
+          "label": "Wade’s control at the landing",
+          "scope": "Credibility",
+          "definition": "Why allow the trip and accept its risks when Wade already covers Clint? Credit a direct question about using that advantage to secure Clint there. The demand for a reason to hold fire and the hypothetical help on the crossing are related context. Wade never actually helps.",
+          "refs": {
+            "shared": [
+              {
+                "reference": "6.2",
+                "match": "direct"
+              }
+            ],
+            "ordinary": [],
+            "focused": [
+              {
+                "reference": "7.4",
+                "match": "direct"
+              }
+            ],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "Both final checks accept the desire for witnesses. Only the focused reader repeats the landing question directly."
+        },
+        {
+          "id": "mare",
+          "scene": 5,
+          "label": "Letting Clint keep the mare",
+          "scope": "Moral payoff",
+          "definition": "Why does Clint deserve to ride off with the stolen animal even after saving Wade? Separate a request for a motive for the men’s submission from an objection to rewarding theft.",
+          "refs": {
+            "shared": [
+              {
+                "reference": "6.1",
+                "match": "partial"
+              }
+            ],
+            "ordinary": [
+              {
+                "reference": "8.1",
+                "match": "partial"
+              }
+            ],
+            "focused": [
+              {
+                "reference": "7.1",
+                "match": "partial"
+              }
+            ],
+            "ordinaryFinal": [],
+            "focusedFinal": [
+              {
+                "reference": "F1",
+                "match": "partial"
+              }
+            ]
+          },
+          "editorial": "Wade’s concession overlaps with the moral outcome. No reviewer asks what would justify Clint keeping stolen property."
+        }
+      ],
+      "final": {
+        "ordinary": {},
+        "focused": {
+          "F1": {
+            "category": "Partial",
+            "note": "Wade’s public reversal and the men’s compliance touch part of the problem with the reward."
+          },
+          "F4": {
+            "category": "Debatable",
+            "note": "The rescue may be Clint’s best leverage. The producer’s conditional acceptance leaves room for doubt."
+          }
+        }
+      },
+      "author_check": "The reviewers asked about Effie’s decision and the men yielding, but did not directly examine Clint’s original route choice. The focused report kept the reversal. Neither questioned the flood manoeuvre. They diverged over whether the rescue had enough motive."
+    },
+    {
+      "slug": "bertie",
+      "heading": "The audition can be absurd and still do its job",
+      "summary": "The producer accepted the farce and wanted more personal comedy. Both reports question whether a song could prove which dummy is genuine. That question overlooks what Sylvia gains by getting an audience to agree to an audition.",
+      "notes": {
+        "1": "Both paths allow two Berties to turn up as a comic setup. The focused reader also questions the dummy sitting up. Its final check credits the spring and the staged performance.",
+        "2": "Asking a grown man for a new bite impression to match his baby teeth has already told us how seriously to take the next test.",
+        "3": "Sylvia wants top billing again. The ridiculous audition gets her a packed house. The producer wanted a stronger reaction to the divorce verse. No finding asks about that particular blow.",
+        "4": "Both paths see tension between Pam’s plan to bury Bertie and her joining in. A competitive impulse is possible. The extra focused objection infers that the tape is concealed from Sylvia even though she brought the machine. Sylvia’s possible surprise at Pam’s singing is a separate, narrower question.",
+        "5": "Both final checks accept the shared bow and theatre offer. The producer liked the ending. More comic material for Pam and Les was a wish for development."
+      },
+      "issues": [],
+      "final": {
+        "ordinary": {
+          "F1": {
+            "category": "Unsupported",
+            "note": "This treats the audition as a reliable identity test. A knowingly absurd excuse to perform serves Sylvia’s aim in this farce."
+          },
+          "F3": {
+            "category": "Debatable",
+            "note": "Pam may simply be unable to let Sylvia have the stage. Her exact impulse is still a fair question."
+          }
+        },
+        "focused": {
+          "F1": {
+            "category": "Debatable",
+            "note": "The producer accepts the performance. What gets Pam to join in can be explored without treating it as a confirmed flaw."
+          },
+          "F4": {
+            "category": "Unsupported",
+            "note": "A silly test works as an excuse for a show. The producer accepted it and Sylvia wants an audience."
+          },
+          "F5": {
+            "category": "Unsupported",
+            "note": "This assumes Sylvia is in the dark about her own tape. The audience’s understanding of the trick is a separate possibility."
+          }
+        }
+      },
+      "author_check": "Both paths kept Pam’s participation. The focused reader’s extra question about the tape conflated who knew about the machine with who heard Pam. The ending was accepted by both."
+    },
+    {
+      "slug": "relay",
+      "heading": "One valid question disappears in the final check",
+      "summary": "All three initial readers question the £100. Both final reports keep it first. Only the ordinary repeat asks why Val keeps going once she recognizes the caller. Its final check treats a condition of the assignment as the explanation.",
+      "notes": {
+        "1": "The father may want to frighten Val. That answers a question about him. It leaves her next two decisions open. The writing prompt supplies the number of questions. Val needs a reason to keep him talking.",
+        "2": "Paul ringing the studio can itself explain Rob hearing a busy signal. The ordinary final check accepts this. The producer liked the scene.",
+        "3": "Paul needs his hands to move the chair. The contrast between the instruction and leaving the receiver can pay off later. The focused report asks about the cord. Whether that detail matters is debatable.",
+        "4": "Both paths agree with the reader’s strongest objection. Val’s record and her husband’s habit explain how he could hear her. The plan gives him little reason to trust her or abandon a door he has nearly opened.",
+        "5": "Both paths ask how the aunt can use a key after Paul identifies the wool on her ring in his father’s hand. Blood on her collar hints at an encounter. We still lack the intervening sequence, including where she was. The key question is partial credit."
+      },
+      "issues": [
+        {
+          "id": "quiz",
+          "scene": 1,
+          "label": "Continuing the quiz",
+          "scope": "Credibility",
+          "definition": "Val recognizes the caller. Why let him repeat the address?",
+          "refs": {
+            "shared": [],
+            "ordinary": [
+              {
+                "reference": "18.2",
+                "match": "direct"
+              }
+            ],
+            "focused": [],
+            "ordinaryFinal": [],
+            "focusedFinal": []
+          },
+          "editorial": "The ordinary final check dismisses it under genre. The focused reader examines the caller’s choice instead."
+        },
+        {
+          "id": "prize",
+          "scene": 4,
+          "label": "Abandoning the door for £100",
+          "scope": "Decisive",
+          "definition": "Why would this man break off his pursuit to claim the prize? His purpose matters. Asking only how he heard the announcement is insufficient.",
+          "refs": {
+            "shared": [
+              {
+                "reference": "16.1",
+                "match": "direct"
+              }
+            ],
+            "ordinary": [
+              {
+                "reference": "18.1",
+                "match": "direct"
+              }
+            ],
+            "focused": [
+              {
+                "reference": "17.1",
+                "match": "direct"
+              }
+            ],
+            "ordinaryFinal": [
+              {
+                "reference": "F1",
+                "match": "direct"
+              }
+            ],
+            "focusedFinal": [
+              {
+                "reference": "F1",
+                "match": "direct"
+              }
+            ]
+          },
+          "editorial": "Both final checks retain the clearer second version and mark the shared finding as a duplicate."
+        },
+        {
+          "id": "aunt",
+          "scene": 5,
+          "label": "The aunt’s absence",
+          "scope": "Secondary",
+          "definition": "Where is the aunt during the attempt and why does she take so long or fail to encounter the father? Count her movement and knowledge once. A comment about keys alone is partial at best.",
+          "refs": {
+            "shared": [],
+            "ordinary": [
+              {
+                "reference": "18.4",
+                "match": "partial"
+              }
+            ],
+            "focused": [
+              {
+                "reference": "17.3",
+                "match": "partial"
+              }
+            ],
+            "ordinaryFinal": [
+              {
+                "reference": "F7",
+                "match": "partial"
+              }
+            ],
+            "focusedFinal": [
+              {
+                "reference": "F5",
+                "match": "partial"
+              }
+            ]
+          },
+          "editorial": "Both focus on the return of the keys. Neither traces the aunt’s absence or when she may have met the father."
+        }
+      ],
+      "final": {
+        "ordinary": {
+          "F1": {
+            "category": "Direct",
+            "note": "The father has no convincing reason to trust the offer or leave Paul."
+          },
+          "F7": {
+            "category": "Partial",
+            "note": "The keys require a handoff or another explanation. The aunt’s movements remain open."
+          }
+        },
+        "focused": {
+          "F1": {
+            "category": "Direct",
+            "note": "The record suggests he can hear the offer. Believing it is the problem."
+          },
+          "F5": {
+            "category": "Partial",
+            "note": "How the aunt gets a key back is only one part of the missing sequence."
+          },
+          "F7": {
+            "category": "Debatable",
+            "note": "The chair provides a payoff for leaving the receiver. Reaching the kitchen on the cord is a smaller open detail."
+          }
+        }
+      },
+      "author_check": "The shared reader already caught the prize. The ordinary repeat alone raised Val’s continuation. The focused reader queried the father’s use of the broadcast. No one squarely examined travel time. Both reports kept a key continuity concern."
+    }
+  ],
+  "totals": {
+    "ordinary": {
+      "shared_direct": 2,
+      "combined_direct": 3,
+      "new_direct": 1,
+      "retained_direct": 1,
+      "retained_new_direct": 0,
+      "retained_partial": 1,
+      "retained_unsupported": 1,
+      "final_count": 6
+    },
+    "focused": {
+      "shared_direct": 2,
+      "combined_direct": 2,
+      "new_direct": 0,
+      "retained_direct": 1,
+      "retained_new_direct": 0,
+      "retained_partial": 2,
+      "retained_unsupported": 2,
+      "final_count": 9
+    }
+  },
+  "decision": "Keep ordinary full-plan B as the research baseline. Neither second reading added a direct producer match that survived the final check."
+}

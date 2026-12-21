@@ -70,6 +70,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment N · First impressions and later answers · COMPLETE · 2026-12-20.** Terra asked 13 questions and kept six after reviewing the full plans. The scene reader reconsidered Dan’s invitation successfully and missed all three tracked concerns. Full-plan B caught June’s timing this time and missed Vic’s choice of a crowded cinema. Keep B as the baseline. [Comparison reader](../docs/handoffs/terra-sequential-reading-2026-12-20/reader.html) · [Assessment and proposed Experiment O](../docs/handoffs/terra-sequential-reading-2026-12-20/README.md) · [Verification](../docs/handoffs/terra-sequential-reading-2026-12-20/verification.json).
 
+**Experiment O · Independent second readings · COMPLETE · 2026-12-21.** Recorded the independent first reading, verified the three seals and traced 44 findings through 58 assessments to 15 retained items. The focused review did not earn adoption. Both paths kept the prize objection and lost the landing question. [Comparison](../docs/handoffs/terra-second-reading-2026-12-20/comparison.html) · [Decision and proposed Experiment P](../docs/handoffs/terra-second-reading-2026-12-20/producer-review.md) · [Verification](../docs/handoffs/terra-second-reading-2026-12-20/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
