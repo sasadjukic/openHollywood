@@ -96,7 +96,9 @@
 
 **Experiment T · 21 December 2026 · COMPLETE.** The producer rated all four plans sound. Terra’s Plan One for *One More Lesson* earned a preference with a new exchange in Scene 3. Scene 4 mostly adjusted the location. The farce tied after Terra added six words of motivation to Plan Two without changing any action. Two receipts, estimated $0.0069975 of $0.03. [Comparison](terra-autonomous-middle-2026-12-21/comparison.html) · [Assessment](terra-autonomous-middle-2026-12-21/producer-review.md).
 
-**Next check under step 3.** [Proposed Experiment U](terra-autonomous-middle-2026-12-21/producer-review.md) would compare two independent second attempts from each T revision, with only one asking how removing the change would affect the next action. No further calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment U · 21 December 2026 · COMPLETE.** All six plans rated sound. The producer preferred B’s Plan Two in *One More Lesson* and tied the farce. All three driving lessons fell below Experiment R’s Plan One. B changed the first circuit but all three Scene 4 plans were identical. Four receipts, estimated $0.0143775 of $0.06. [Results](terra-follow-through-2026-12-21/comparison.html) · [Assessment](terra-follow-through-2026-12-21/producer-review.md).
+
+**Next check under step 3.** [Proposed Experiment V](terra-follow-through-2026-12-21/producer-review.md) would start from U’s Plan Two in the driving lesson and test a question about a later choice against U’s Method B. Keep R and the separate editorial example out of both requests. No new calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

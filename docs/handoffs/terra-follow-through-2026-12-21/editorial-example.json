@@ -1,0 +1,24 @@
+{
+  "status": "Editorial illustration written after the reveal. Outside Experiment U. No scores or model calls.",
+  "title": "One More Lesson",
+  "scope": "Only Scenes 3 and 4. The cast, prompt, Scenes 1, 2 and 5 are shared by R and U.",
+  "sources": [
+    "Experiment R · Plan One",
+    "Experiment U · Plan Two"
+  ],
+  "scenes": {
+    "scene_3": {
+      "viewpoint": "Jo Price",
+      "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+      "turn": "Jo asks Terry to get out. He unclips his mirror. If she’s finished with his lessons she can find somebody else’s car for Friday. Before he can shut the door, Jo asks Denise what she charges for hers. “Let’s get round once first,” Denise says.",
+      "outcome": "Terry crosses the road and stops to watch. Jo spots him and misses a turn. She glances at Denise. Denise waits. Jo finds her own way back. On the second circuit her father is gone, but she still looks for him at the gate."
+    },
+    "scene_4": {
+      "viewpoint": "Terry Price",
+      "summary": "Back at the bakery, Terry has his drawing of the shelves for the van ready to show Jo. Through the open window he hears her ask Denise if she can still have the car after missing that turn. “Did I have to tell you how to get back?” Denise asks.",
+      "turn": "Terry gets as far as “Which turn?” before Denise names her price. He offers Jo his keys. They’ll need that money for the deposit on their flat.",
+      "outcome": "Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits."
+    }
+  },
+  "link": "The new connection is Denise’s decision to let Jo hire her car. Finding the way back makes Jo’s alternative real. Terry’s offer then gives Jo a choice about whether to use it."
+}

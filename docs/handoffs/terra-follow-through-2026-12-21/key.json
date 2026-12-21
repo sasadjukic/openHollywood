@@ -1,0 +1,70 @@
+{
+  "study": "Experiment U - a second attempt and a follow-up question v1",
+  "stories": [
+    {
+      "slug": "lesson",
+      "by_source": {
+        "start": "plan_one",
+        "B": "plan_two",
+        "A": "plan_three"
+      },
+      "evidence": {
+        "A": {
+          "n": 1,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3"
+            ],
+            "scenes_sha256": "f8e98eedfbead88d9fef1153990cea5778c7139caca240e61df35860a46d1541"
+          },
+          "observation": "Terry’s response to being asked to leave can make Jo’s independence more active and give his later gesture a sharper cost."
+        },
+        "B": {
+          "n": 2,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3"
+            ],
+            "scenes_sha256": "9e047ea59be5ee84d2d109003fec09afbb0e3bd9a40ed62608f289054db115be"
+          },
+          "observation": "Terry’s response to being sent away can make his later discovery of the flat more pointed: instead of going straight back to the bakery, he tries to help from a distance. Without that choice, Jo would not have to pass him again on the practice route."
+        }
+      }
+    },
+    {
+      "slug": "bertie",
+      "by_source": {
+        "B": "plan_one",
+        "A": "plan_two",
+        "start": "plan_three"
+      },
+      "evidence": {
+        "B": {
+          "n": 3,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3",
+              "scene_4"
+            ],
+            "scenes_sha256": "39ba9c57036f9c90600cb8dc1df77fab8bf14344a2c28b655553a146c8bec978"
+          },
+          "observation": "Pam’s response to Sylvia’s decision to stage an audition can make their eventual partnership more active: instead of simply fetching water, she spots a chance to steal the act."
+        },
+        "A": {
+          "n": 4,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_4"
+            ],
+            "scenes_sha256": "d1e9e033e909819fe213cb620eced204db3a6d8a8b50fc47e7b1dd0097ca092f"
+          },
+          "observation": "Pam’s decision to keep singing can do more to earn the final partnership if Sylvia actively chooses to join her."
+        }
+      }
+    }
+  ]
+}

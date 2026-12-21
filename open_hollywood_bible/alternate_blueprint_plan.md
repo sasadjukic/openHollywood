@@ -82,6 +82,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment T · Independent development of the middle · COMPLETE · 2026-12-21.** The producer rated all four plans sound, preferred Terra’s revision of the family drama and called the farce a tie. Jo looks for Terry after asking him to leave, but the later exchange about the flat is intact. The farce adds a motive without a new action. Proposed Experiment U would test whether a follow-up question helps carry a response into a later decision. [Comparison](../docs/handoffs/terra-autonomous-middle-2026-12-21/comparison.html) · [Assessment](../docs/handoffs/terra-autonomous-middle-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-autonomous-middle-2026-12-21/reveal-verification.json).
 
+**Experiment U · Following a response into the next action · COMPLETE · 2026-12-21.** All six plans rated sound. Method B’s driving lesson won the blind comparison but did not match R’s Plan One. Both methods changed the farce without breaking its three-way tie. The after-reading illustration combining R and U is outside the test. [Results](../docs/handoffs/terra-follow-through-2026-12-21/comparison.html) · [Assessment and proposed V](../docs/handoffs/terra-follow-through-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-follow-through-2026-12-21/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

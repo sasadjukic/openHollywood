@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment U · What happened next? · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+body:not(:has(#raw:checked)) .exact,body:not(:has(#editor:checked)) .note{display:none}
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+
+.overline{text-align:center}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin:.8rem auto}
+nav a{font:630 .9rem var(--sans);border:1px solid #c9d2c6;padding:.65rem 1rem;text-decoration:none;border-radius:2rem}
+nav a:hover{background:#f1eada}
+.story{border-top:1px solid var(--line);padding-top:1.8rem;margin:1.55rem auto}
+.story h2{font-size:clamp(2rem,4vw,3.05rem);margin:.55rem auto .7rem}
+.deck{max-width:45rem;margin:.65rem auto 1.15rem;text-align:center}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:.5rem 0}
+.heads{position:sticky;top:0;padding:.5rem 0;background:var(--light);z-index:1}
+.heads div{background:#395560;color:white;font:570 .86rem/1.4 var(--sans);border-radius:.4rem;text-align:center;padding:.7rem}
+.heads .start{background:#5c6159}.heads .B{background:var(--green)}
+.heads b{display:block;font-size:1rem}
+.fragment{break-inside:avoid}
+.fragment>h3,.divider{font:680 .8rem/1.5 var(--sans);color:var(--rust);text-transform:uppercase;letter-spacing:.07em;text-align:center;margin:1.15rem 0 .4rem}
+.cell{padding:1rem 1.15rem}
+.cell small{display:none;color:var(--sub);font:650 .78rem/1.4 var(--sans);margin-bottom:.5rem}
+mark{background:#eeead4;color:inherit}.B mark{background:#dcebdd}
+body:not(:has(#diff:checked)) mark{background:transparent}
+.note{margin:.75rem 0}
+.remarks{margin:.9rem 0}
+.remarks .cell{display:flex;flex-direction:column}
+blockquote{margin:.5rem 0;white-space:pre-line}
+.remarks .note{margin-top:auto;margin-bottom:0}
+details{border:1px solid var(--line);border-radius:.4rem;padding:0 .9rem;margin:.85rem 0}
+.full{white-space:pre-line;margin:.5rem auto 1.1rem;max-width:47rem}
+.example{border:1px solid #c4cfc3;border-radius:.6rem;background:#eff1e6;padding:1.3rem clamp(.65rem,2.5vw,2rem)}
+.example .cell p{margin-top:.85rem}.example .cell b{display:block;font:650 .81rem/1.4 var(--sans);color:var(--green);margin-bottom:.16rem}
+.example .deck{max-width:47rem}
+.story{scroll-margin-top:.5rem}
+@media(max-width:840px){.strip,.duo{grid-template-columns:1fr;gap:.55rem}.heads{display:none}.cell small{display:block}.cell{font-size:1.01rem}.fragment{margin-bottom:1.4rem}.story h2{font-size:2.15rem}.deck{font-size:1rem}.remarks .cell{display:block}.note{font-size:.83rem}}
+@media print{nav,details,.options,header,footer{display:none}.story,section{break-inside:auto}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.heads{display:none}.cell small{display:block}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.cell,.note{font-size:9pt;padding:.6rem}.story h2{font-size:20pt}.fragment,.remarks{break-inside:avoid}mark{font-weight:700}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand">Open Hollywood <span>/ Terra · Experiment U</span></div><a href="reader.html">Blind reader ↗</a></header>
+<div class="intro"><div class="overline">Experiment U &nbsp; / &nbsp; Results</div><h1>What happened next?</h1>
+<p>The added question produced the preferred driving lesson and a new piece of stage business in the farce. The farce tied. Experiment R still sets the standard for the family drama.</p></div>
+<nav aria-label="Results"><a href="#lesson">One More Lesson</a><a href="#bertie">Bertie’s Last Request</a><a href="#example">Try the two scenes together</a></nav>
+<p class="sub">A repeated the instruction from T. B added one question. The plan numbers match your blind reader. Each comparison shows every field that changed, alongside the same passage in the other versions.</p>
+<p class="question">“If you took your proposed change out, what would someone do differently next, and where could a reader see it?”</p>
+<div class="options"><label><input id="diff" type="checkbox" checked>Highlight changes from T</label><label><input id="editor" type="checkbox" checked>Editorial notes</label></div>
+<section class="story" id="lesson">
+<div class="overline">01 &nbsp; / &nbsp; Family drama</div><h2>One More Lesson</h2>
+<p class="deck">All three plans rated sound. You chose Plan Two. All three fell below Experiment R, with Plan Two closest. <a href="reader.html#lesson-3">Full plans</a></p>
+<div class="strip heads"><div class="start"><b>Plan One</b>Starting plan from T</div><div class="B"><b>Plan Two</b>B · Added question</div><div class="A"><b>Plan Three</b>A · Repeated question</div></div>
+<div class="fragment" id="lesson-scene_3-turn"><h3>Scene 3 · turn</h3><div class="strip"><div class="cell start plan_one"><small>Plan One · Starting plan from T</small><p class="passage">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no.</p></div><div class="cell B plan_two"><small>Plan Two · B · Added question</small><p class="passage">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says <mark>no. He walks away, then stops across the road where he can watch without standing at the gate.</mark></p></div><div class="cell A plan_three"><small>Plan Three · A · Repeated question</small><p class="passage">Jo asks him to get out. Terry takes down his mirror <mark>but says he’ll wait at the gate, as he always has.</mark></p></div></div></div>
+<div class="fragment" id="lesson-scene_3-outcome"><h3>Scene 3 · outcome</h3><div class="strip"><div class="cell start plan_one"><small>Plan One · Starting plan from T</small><p class="passage">He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate.</p></div><div class="cell B plan_two"><small>Plan Two · B · Added question</small><p class="passage"><mark>On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still</mark> catches herself looking for him at the gate.</p></div><div class="cell A plan_three"><small>Plan Three · A · Repeated question</small><p class="passage"><mark>Jo tells him she needs him to go home. He</mark> walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate.</p></div></div></div>
+<aside class="note"><b>What stayed the same</b> · Only the turn and outcome of Scene 3 differ. All three share the setup at the test centre with R. At the bakery they all return to the same question about bedrooms, the single bed and the drawing handed to Denise.</aside>
+<h3 class="divider">Terra’s own observations</h3>
+<div class="duo remarks"><div class="cell" id="lesson-A"><h3>Plan Three · A · Repeated question · Call 1</h3><blockquote>Terry’s response to being asked to leave can make Jo’s independence more active and give his later gesture a sharper cost.</blockquote><aside class="note"><b>A firmer boundary</b> · Terry says he will wait at the gate. Jo now has to tell him to go home. The shift from declining an offer to overruling him gives Jo a more active line. She still drives faultlessly, looks for him and has the same conversation at the bakery. The later gesture carries no new visible cost.</aside></div><div class="cell" id="lesson-B"><h3>Plan Two · B · Added question · Call 2</h3><blockquote>Terry’s response to being sent away can make his later discovery of the flat more pointed: instead of going straight back to the bakery, he tries to help from a distance. Without that choice, Jo would not have to pass him again on the practice route.</blockquote><aside class="note"><b>A mistake and a recovery</b> · Terry walks away but stops across the road. Jo sees him, misses a turn and finds her own way back because Denise gives her room to do it. When Terry really is gone on the next circuit, Jo still looks for him. The plan shows Terry watching. It leaves the idea of helping from a distance to inference. The flat and drawing play out exactly as before.</aside></div></div>
+<details><summary>Your blind reading · Plan Two</summary><p class="full">I believe Plan 2 has the deepest conflict in scene 3. If I'm not mistaken, scene 3 is the only scene where these three plans are different. Plans 1 and 3 are essentially the same. We just have a slightly different variation of Jo telling Terry she doesn't want him to wait.
+
+What I liked about Plan 2 is that after Terry leaves, Jo makes a mistake the first time. His presence still lingers although he is not in the car anymore. This is very common with humans. When you're stressed and nervous these feelings often don't just disappear. It is common for them to linger a bit before they fade out and before you slowly gain confidence.</p><h3 class="divider">All three below R</h3><p class="full">Plan Two is close to match the one from Experiment R, but scene 4 (especially the turn of scene 4) from Experiment R is a really good closure for the conflict that was raised in scene 3 of the same plan. What made Experiment R, Plan One good are the scene turns. For example, I'd rate scene 3 description from Experiment U, Plan Two above the one from Experiment R, but scene 4 turn from Experiment R pulls it out.</p></details>
+</section>
+<section class="story" id="bertie">
+<div class="overline">02 &nbsp; / &nbsp; Farce</div><h2>Bertie’s Last Request</h2>
+<p class="deck">All three plans rated sound. Your preference was a tie. Each version ends with the same bow and offer of a booking. <a href="reader.html#bertie-3">Full plans</a></p>
+<div class="strip heads"><div class="B"><b>Plan One</b>B · Added question</div><div class="A"><b>Plan Two</b>A · Repeated question</div><div class="start"><b>Plan Three</b>Starting plan from T</div></div>
+<div class="fragment" id="bertie-scene_3-outcome"><h3>Scene 3 · outcome</h3><div class="strip"><div class="cell B plan_one"><small>Plan One · B · Added question</small><p class="passage">Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of <mark>water. Pam spots the tape machine behind the pulpit and, instead of leaving, offers to hold the glass.</mark></p></div><div class="cell A plan_two"><small>Plan Two · A · Repeated question</small><p class="passage">Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div><div class="cell start plan_three"><small>Plan Three · Starting plan from T</small><p class="passage">Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div></div></div>
+<div class="fragment" id="bertie-scene_4-summary"><h3>Scene 4 · summary</h3><div class="strip"><div class="cell B plan_one"><small>Plan One · B · Added question</small><p class="passage">Sylvia drinks. Both sailors go on singing, in harmony. <mark>Pam holds the glass beside her and keeps her mouth discreetly behind it. Les</mark> recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p></div><div class="cell A plan_two"><small>Plan Two · A · Repeated question</small><p class="passage">Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p></div><div class="cell start plan_three"><small>Plan Three · Starting plan from T</small><p class="passage">Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p></div></div></div>
+<div class="fragment" id="bertie-scene_4-outcome"><h3>Scene 4 · outcome</h3><div class="strip"><div class="cell B plan_one"><small>Plan One · B · Added question</small><p class="passage">Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</p></div><div class="cell A plan_two"><small>Plan Two · A · Repeated question</small><p class="passage">Les switches off the tape. Pam carries on into a third verse about her own divorce. <mark>Sylvia picks up the harmony, and outside</mark> the band strikes up.</p></div><div class="cell start plan_three"><small>Plan Three · Starting plan from T</small><p class="passage">Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</p></div></div></div>
+<aside class="note"><b>What stayed the same</b> · Every version already has Pam sing with the tape, keep going after Les switches it off and take a bow with Sylvia. The new choices alter how the act looks and sounds.</aside>
+<h3 class="divider">Terra’s own observations</h3>
+<div class="duo remarks"><div class="cell" id="bertie-A"><h3>Plan Two · A · Repeated question · Call 4</h3><blockquote>Pam’s decision to keep singing can do more to earn the final partnership if Sylvia actively chooses to join her.</blockquote><aside class="note"><b>Sylvia joins Pam</b> · After Les cuts the tape, Pam keeps singing. Sylvia now picks up the harmony. The women perform together by choice before the shared bow. A small, playable response. Nobody has to change a later decision. The booking and applause are untouched.</aside></div><div class="cell" id="bertie-B"><h3>Plan One · B · Added question · Call 3</h3><blockquote>Pam’s response to Sylvia’s decision to stage an audition can make their eventual partnership more active: instead of simply fetching water, she spots a chance to steal the act.</blockquote><aside class="note"><b>Pam sees how the trick works</b> · Pam spots the machine, offers to hold the glass and hides her mouth behind it. The discovery in Scene 3 leads to a visible action in Scene 4. It gives a performer something specific to do. Stealing the act remains an interpretation. The earlier sight of the machine trades some of Les’s surprise for the audience’s anticipation. The staging leaves open who brings the water.</aside></div></div>
+<details><summary>Your blind reading · Tie</summary><p class="full">I'd consider Plans 2 and 3 the same. I see there are a few sentences that are a bit different, but essentially these plans are the same.
+
+Plan 1 seems more verbose in giving us a bit more details, and a few different character choices but I don't think that's enough to say that it is better than the other two plans.</p></details>
+</section>
+<section class="story example" id="example"><div class="overline">Editorial example &nbsp; / &nbsp; Outside the test</div><h2>What if the wrong turn earns Jo the car?</h2>
+<p class="deck">My proposed combination of <a href="#lesson">U’s Plan Two</a> with <a href="../terra-conflict-comparison-2026-12-21/reader.html#lesson-3">R’s Plan One</a>. Written after your reading. The prompt, cast, first two scenes and ending stay the same.</p>
+<div class="duo"><div class="cell"><h3>Scene 3 · Jo Price</h3><p><b>Summary</b><span>They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</span></p><p><b>Turn</b><span>Jo asks Terry to get out. He unclips his mirror. If she’s finished with his lessons she can find somebody else’s car for Friday. Before he can shut the door, Jo asks Denise what she charges for hers. “Let’s get round once first,” Denise says.</span></p><p><b>Outcome</b><span>Terry crosses the road and stops to watch. Jo spots him and misses a turn. She glances at Denise. Denise waits. Jo finds her own way back. On the second circuit her father is gone, but she still looks for him at the gate.</span></p></div><div class="cell"><h3>Scene 4 · Terry Price</h3><p><b>Summary</b><span>Back at the bakery, Terry has his drawing of the shelves for the van ready to show Jo. Through the open window he hears her ask Denise if she can still have the car after missing that turn. “Did I have to tell you how to get back?” Denise asks.</span></p><p><b>Turn</b><span>Terry gets as far as “Which turn?” before Denise names her price. He offers Jo his keys. They’ll need that money for the deposit on their flat.</span></p><p><b>Outcome</b><span>Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.</span></p></div></div>
+<p class="deck">The new connection is Denise’s decision to let Jo hire her car. Finding the way back makes Jo’s alternative real. Terry’s offer then gives Jo a choice about whether to use it.</p>
+<details><summary>Read the unchanged final scene</summary><p class="full">On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.</p><p class="full">He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.</p><p class="full">Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.</p></details></section>
+<footer><a href="#top">Back to top ↑</a><a href="producer-notes.json">Reading notes</a><a href="comparison.json">Exact changes</a><a href="protocol.json">Protocol</a></footer></main>
+</body>
+</html>

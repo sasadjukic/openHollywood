@@ -1,0 +1,244 @@
+{
+  "study": "Experiment U - a second attempt and a follow-up question v1",
+  "date": "2026-12-21",
+  "references": {
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/reveal-verification.json": "6165cc82f54e3c00f6d8b5b909df5e178b7cce224ce6e976f9cff46e0376506c",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/reveal-verification.json": "e25ffbc5c606450b64dc11f027b6edb1b1de0ee3e6057afc84cecc328f8eefdb",
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/key.json": "eec9b548618c5fb3a9adf4e3e196dc363325a4274e13ca63055d4b42f42cdbf9",
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/pairs.json": "1467fdb835afdeaac9c94b6232119dcf223a51a601aa3f43aac8d7e5966b6ca3",
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/records.json": "bb28f68dd64da858ce2dc6b70a8f023c08ac37e3028652cfc0f5c41599ea24b4",
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/protocol.json": "5bcff797ee46e5ea0dc6e680efed3547116d574ac4f4e329e43ddc15fcebf29b",
+    "docs/handoffs/terra-autonomous-middle-2026-12-21/producer-review.md": "196dbf98427d8ff625e13c28067b17999013fccb2f129a2d9f613b51b1b7d321",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca"
+  },
+  "rules": [
+    "For each story use the exact saved Terra revision from T as the common starting plan. A repeats the T instruction. B adds one question, with all other prompt text, settings, output schema and caps identical. Reverse method order for the other story.",
+    "Four independent contexts. Exclude critique, source labels, producer suggestions, earlier commentary, earlier alternative plans and other generations. No automatic selection or editing. The cast, opening and ending stay fixed. Terra may keep the plan.",
+    "Independently randomize the display order per story before any calls. Show each distinct full plan once, collapsing exact duplicates only. Keep mappings, editorial observations, receipts and assessment criteria outside the reading materials pending the producer review.",
+    "Record fundamentals and creative preferences separately. Offer the saved Experiment R Plan One as a separate comparison for One More Lesson after the blind choices. Evaluate whether a version matches or beats that benchmark independently of which U plan wins. Never send the benchmark to Terra.",
+    "Four total generations maximum. No retries or tie breakers. Charge missing receipts in full and mark unreturned outputs missing."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "8679a8e2e860fc01bf3bdaf20ff911cb4c470c8f32e3f608a55817d283ceca7c",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 4,
+    "technical_retries": 0,
+    "provider_usd": "0.06",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "lesson",
+      "sha256": "4ce72b0be4cd225d9c2acb8c4445c9f8665cbec42583400aeb1a20d8fab002e5",
+      "scenes_sha256": "80d7023e20a13341615e5f8ffa462948625ad9eefbe5e381b2c39580add48261"
+    },
+    {
+      "slug": "bertie",
+      "sha256": "96feebb6261a7b16d958b982bf9c31bdf37dfce9fbe597e3e61e70e35ddee284",
+      "scenes_sha256": "bed6a0e77f256baaf1e038e1cc2cc012bce4c78c84eaacae93cf9a8237df5096"
+    }
+  ],
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "question": "Where could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?",
+  "extra_question": "If you took your proposed change out, what would someone do differently next, and where could a reader see it?",
+  "instructions": {
+    "A": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan.",
+    "B": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nIf you took your proposed change out, what would someone do differently next, and where could a reader see it?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "observation": {
+        "type": "string"
+      },
+      "middle": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "scene_2": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_3": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              },
+              "scene_4": {
+                "type": "object",
+                "properties": {
+                  "viewpoint": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "turn": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "viewpoint",
+                  "summary",
+                  "turn",
+                  "outcome"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scene_2",
+              "scene_3",
+              "scene_4"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "observation",
+      "middle"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "method": "A",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "method": "B",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 2,
+      "method": "B",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "method": "A",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ],
+  "preregistered_sha256": {
+    "design.json": "68e9dd81a7a2a7f343ec89642146b58b5369de7629c7d285b239d0778d803519",
+    "criteria.json": "6ccda0c11d8fb13ecb4158d9d0ee32591a814723589e7dc31f598eec846069f1"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "study": "Experiment U - a second attempt and a follow-up question v1",
+  "date": "2026-12-21",
+  "stage": "Blind reading pending. All four attempts, their two starting plans and the separate benchmark verified.",
+  "protocol_sha256": "0e5c34da905be4943bc7dc7f7ebe9903df0f074a2202c5b7943e35685a607ee1",
+  "reading_sha256": "202a01a6003d9489e4759bc685f54d9bfa9010af928054f814b34917a1a7a675",
+  "plans_sha256": "99b1f9c143ed1f0665792ef986270c0645d4374710690f27f0c90775846894db",
+  "sealed_sha256": {
+    "design.json": "68e9dd81a7a2a7f343ec89642146b58b5369de7629c7d285b239d0778d803519",
+    "criteria.json": "6ccda0c11d8fb13ecb4158d9d0ee32591a814723589e7dc31f598eec846069f1",
+    "records.json": "ffccda70f6c93dac3be3d1a9a58f8c8933347cb4c8f281b42a54663205cad29b",
+    "key.json": "55a42cecd237bcf411e7f8afdb46b980975b8f08d71c61dc883992921b31032e"
+  },
+  "scope": "Verified T sources, same story and budget within each pair, exact one-question difference, fixed scenes, response schema, request hashes, orders, labels, duplicate handling and R reference. Reference excluded from generation.",
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "display_counts": [
+    3,
+    3
+  ],
+  "verified_receipts": 4,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.06",
+  "usage": {
+    "calls": 4,
+    "input": 4646,
+    "output": 1714,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.01437750"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All six full plans and shared casts, thirty scene copies including shared scenes",
+      "Both stories, scene links, three-column reading and three single-plan views",
+      "Each blind U middle beside the exact Experiment R Plan One middle, three independent benchmark ratings",
+      "Per-plan fundamentals, preferences, clearing, tab persistence, notes, mock clipboard, downloaded file, offline use and print"
+    ]
+  }
+}

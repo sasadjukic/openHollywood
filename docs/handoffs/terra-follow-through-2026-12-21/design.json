@@ -1,0 +1,15 @@
+{
+  "order": {
+    "lesson": [
+      "start",
+      "B",
+      "A"
+    ],
+    "bertie": [
+      "B",
+      "A",
+      "start"
+    ]
+  },
+  "nonce": "75f08996d901169dfbc382d817f09dcb"
+}

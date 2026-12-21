@@ -1,0 +1,36 @@
+{
+  "study": "Experiment U · Blind reading",
+  "date": "2026-12-21",
+  "stage": "Producer reading recorded before opening sealed results. Formatting and trailing spaces removed.",
+  "introduction": "Plan Two from \"One More Lesson\" came close to matching Plan One from Experiment R. Actually I believe description of scene 3 in Plan Two is better than the one from Experiment R, but Experiment R has those scene turns (from scenes 3 and 4) that are very good. A mix of these two plans could come really close to what I see this story could be. Below are my full notes:",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "preference": "Plan Two",
+      "worth_keeping": "I believe Plan 2 has the deepest conflict in scene 3. If I'm not mistaken, scene 3 is the only scene where these three plans are different. Plans 1 and 3 are essentially the same. We just have a slightly different variation of Jo telling Terry she doesn't want him to wait.\n\nWhat I liked about Plan 2 is that after Terry leaves, Jo makes a mistake the first time. His presence still lingers although he is not in the car anymore. This is very common with humans. When you're stressed and nervous these feelings often don't just disappear. It is common for them to linger a bit before they fade out and before you slowly gain confidence.",
+      "vs_R": {
+        "plan_one": "Below",
+        "plan_two": "Below",
+        "plan_three": "Below"
+      },
+      "benchmark_notes": "Plan Two is close to match the one from Experiment R, but scene 4 (especially the turn of scene 4) from Experiment R is a really good closure for the conflict that was raised in scene 3 of the same plan. What made Experiment R, Plan One good are the scene turns. For example, I'd rate scene 3 description from Experiment U, Plan Two above the one from Experiment R, but scene 4 turn from Experiment R pulls it out."
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "preference": "Tie",
+      "worth_keeping": "I'd consider Plans 2 and 3 the same. I see there are a few sentences that are a bit different, but essentially these plans are the same.\n\nPlan 1 seems more verbose in giving us a bit more details, and a few different character choices but I don't think that's enough to say that it is better than the other two plans."
+    }
+  ]
+}

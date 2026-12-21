@@ -1,0 +1,59 @@
+{
+  "study": "Experiment U - a second attempt and a follow-up question v1",
+  "date": "2026-12-21",
+  "stage": "Complete",
+  "sealed_sha256": {
+    "design.json": "68e9dd81a7a2a7f343ec89642146b58b5369de7629c7d285b239d0778d803519",
+    "criteria.json": "6ccda0c11d8fb13ecb4158d9d0ee32591a814723589e7dc31f598eec846069f1",
+    "records.json": "ffccda70f6c93dac3be3d1a9a58f8c8933347cb4c8f281b42a54663205cad29b",
+    "key.json": "55a42cecd237bcf411e7f8afdb46b980975b8f08d71c61dc883992921b31032e"
+  },
+  "sha256": {
+    "comparison.html": "10ab42c762f3f45cb01a662a1366dc76304aa18c6cc59eef656cdbf5c570bcb7",
+    "comparison.json": "99cb37f1e47ec9a762ed93735a59697f54bcef369429b8fe51d2e7a26116dea1",
+    "criteria.json": "6ccda0c11d8fb13ecb4158d9d0ee32591a814723589e7dc31f598eec846069f1",
+    "design.json": "68e9dd81a7a2a7f343ec89642146b58b5369de7629c7d285b239d0778d803519",
+    "editorial-example.json": "26b9075c90d22574cd4453f8e1458144086b17efd906ad5d245d665b341665d9",
+    "key.json": "55a42cecd237bcf411e7f8afdb46b980975b8f08d71c61dc883992921b31032e",
+    "plans.json": "99b1f9c143ed1f0665792ef986270c0645d4374710690f27f0c90775846894db",
+    "producer-notes.json": "b8dab2f2f4f5f2630ecf566434e3a9dda5c8e4ddd6f9379957722f0cfa66d498",
+    "producer-review.md": "5d577cb1d3025480dd495021feee6d20d5ef9a129d957092117c296589192729",
+    "protocol.json": "0e5c34da905be4943bc7dc7f7ebe9903df0f074a2202c5b7943e35685a607ee1",
+    "reader.html": "202a01a6003d9489e4759bc685f54d9bfa9010af928054f814b34917a1a7a675",
+    "README.md": "ec6ee4101a3268f5248b3d436e52a82ed251ee38690269a68440bb0b0be6355a",
+    "records.json": "ffccda70f6c93dac3be3d1a9a58f8c8933347cb4c8f281b42a54663205cad29b",
+    "verification.json": "f95ab7a2da5dde6d84acb5ec25694e9106e45bbcd33ac291638b775e9021799d"
+  },
+  "scope": "Verified all four blind seals, paired requests and caps, three plans per story, mappings, observations, six fundamental judgments, two preferences and three benchmark ratings. Recomputed every changed field from each common start. Editorial example separate and unscored.",
+  "usage": {
+    "calls": 4,
+    "input": 4646,
+    "output": 1714,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.01437750"
+  },
+  "additional_calls": 0,
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All 15 passages and labels, four editorial observations from Terra",
+      "Both producer notes, separate two-scene example and exact shared ending",
+      "Navigation, highlighting, editorial notes, offline, print and responsive layout"
+    ]
+  }
+}

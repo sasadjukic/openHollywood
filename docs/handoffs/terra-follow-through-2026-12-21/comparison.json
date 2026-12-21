@@ -1,0 +1,131 @@
+{
+  "study": "Experiment U · Results after the blind reading",
+  "date": "2026-12-21",
+  "stories": [
+    {
+      "title": "One More Lesson",
+      "slug": "lesson",
+      "start": "plan_one",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "preference": "Plan Two",
+      "preference_source": "B",
+      "benchmark": {
+        "plan_one": "Below",
+        "plan_two": "Below",
+        "plan_three": "Below"
+      },
+      "methods": {
+        "A": {
+          "plan": "plan_three",
+          "call": 1,
+          "observation": "Terry’s response to being asked to leave can make Jo’s independence more active and give his later gesture a sharper cost.",
+          "changes": [
+            {
+              "scene": "scene_3",
+              "field": "turn",
+              "before": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no.",
+              "after": "Jo asks him to get out. Terry takes down his mirror but says he’ll wait at the gate, as he always has."
+            },
+            {
+              "scene": "scene_3",
+              "field": "outcome",
+              "before": "He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate.",
+              "after": "Jo tells him she needs him to go home. He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate."
+            }
+          ],
+          "assessment": {
+            "effect": "A firmer boundary",
+            "review": "Terry says he will wait at the gate. Jo now has to tell him to go home. The shift from declining an offer to overruling him gives Jo a more active line. She still drives faultlessly, looks for him and has the same conversation at the bakery.",
+            "limit": "The later gesture carries no new visible cost."
+          }
+        },
+        "B": {
+          "plan": "plan_two",
+          "call": 2,
+          "observation": "Terry’s response to being sent away can make his later discovery of the flat more pointed: instead of going straight back to the bakery, he tries to help from a distance. Without that choice, Jo would not have to pass him again on the practice route.",
+          "changes": [
+            {
+              "scene": "scene_3",
+              "field": "turn",
+              "before": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no.",
+              "after": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate."
+            },
+            {
+              "scene": "scene_3",
+              "field": "outcome",
+              "before": "He walks away toward the bakery. Jo drives the test route without a fault; on the second circuit, she catches herself looking for him at the gate.",
+              "after": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate."
+            }
+          ],
+          "assessment": {
+            "effect": "A mistake and a recovery",
+            "review": "Terry walks away but stops across the road. Jo sees him, misses a turn and finds her own way back because Denise gives her room to do it. When Terry really is gone on the next circuit, Jo still looks for him.",
+            "limit": "The plan shows Terry watching. It leaves the idea of helping from a distance to inference. The flat and drawing play out exactly as before."
+          }
+        }
+      }
+    },
+    {
+      "title": "Bertie’s Last Request",
+      "slug": "bertie",
+      "start": "plan_three",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "preference": "Tie",
+      "preference_source": "tie",
+      "benchmark": null,
+      "methods": {
+        "A": {
+          "plan": "plan_two",
+          "call": 4,
+          "observation": "Pam’s decision to keep singing can do more to earn the final partnership if Sylvia actively chooses to join her.",
+          "changes": [
+            {
+              "scene": "scene_4",
+              "field": "outcome",
+              "before": "Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.",
+              "after": "Les switches off the tape. Pam carries on into a third verse about her own divorce. Sylvia picks up the harmony, and outside the band strikes up."
+            }
+          ],
+          "assessment": {
+            "effect": "Sylvia joins Pam",
+            "review": "After Les cuts the tape, Pam keeps singing. Sylvia now picks up the harmony. The women perform together by choice before the shared bow.",
+            "limit": "A small, playable response. Nobody has to change a later decision. The booking and applause are untouched."
+          }
+        },
+        "B": {
+          "plan": "plan_one",
+          "call": 3,
+          "observation": "Pam’s response to Sylvia’s decision to stage an audition can make their eventual partnership more active: instead of simply fetching water, she spots a chance to steal the act.",
+          "changes": [
+            {
+              "scene": "scene_3",
+              "field": "outcome",
+              "before": "Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.",
+              "after": "Determined to get her own laugh, Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water. Pam spots the tape machine behind the pulpit and, instead of leaving, offers to hold the glass."
+            },
+            {
+              "scene": "scene_4",
+              "field": "summary",
+              "before": "Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.",
+              "after": "Sylvia drinks. Both sailors go on singing, in harmony. Pam holds the glass beside her and keeps her mouth discreetly behind it. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink."
+            }
+          ],
+          "assessment": {
+            "effect": "Pam sees how the trick works",
+            "review": "Pam spots the machine, offers to hold the glass and hides her mouth behind it. The discovery in Scene 3 leads to a visible action in Scene 4. It gives a performer something specific to do.",
+            "limit": "Stealing the act remains an interpretation. The earlier sight of the machine trades some of Les’s surprise for the audience’s anticipation. The staging leaves open who brings the water."
+          }
+        }
+      }
+    }
+  ],
+  "finding": "The producer preferred B on the family drama and tied all three versions of the farce. All three family plans fell below R. Both B revisions changed an immediate action. Neither delivered a new resolution to a consequential choice. This is one attempt per method per story."
+}
