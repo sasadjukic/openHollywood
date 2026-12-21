@@ -1,0 +1,108 @@
+{
+  "study": "Experiment P · Editorial checks before generation",
+  "date": "2026-12-21",
+  "source": "The four stories and eight lists revealed in Experiment O. Development examples with known reader reactions. None of this scoring material goes to Terra.",
+  "design": [
+    "For every list, compare the saved O final check with one identical replay and one independent check with the two questions appended. No new findings. Equal per-call limits. Alternate versions within story and across list types. Classify every ID, preserve source order and follow duplicate pointers to the ranked representative.",
+    "For a direct recovery the surviving concern must still identify the particular actor and choice. A different concern on the same source item does not count. Report partial overlaps, dropped or unranked items, duplicate losses and any discrepancies separately. Score issues once per story per condition. Show every available list for a repeated issue. One of two is inconsistent, never two independent story successes.",
+    "Report the quiz and landing individually. Compare with the fresh unchanged result as well as with O. A recovery common to replay and revision is not an added benefit. Check preservation of the prize on both lists. Check whether the audition draws literal objections and whether old or new objections unnecessarily demand an explanation the text already supplies. Distinguish an open reading from a factual mistake. Other results are diagnostic.",
+    "No blanket adoption from these four familiar stories. Recommend moving the questions to a fresh test only with an incremental recovery on at least one target without losing a target recovered by replay, sacrificing the prize, or increasing unsupported objections. A mixed result warrants examining the tradeoff. Check the decision under borderline editorial interpretations."
+  ],
+  "issues": [
+    [
+      "quiz",
+      "relay",
+      "Val continues the quiz",
+      "Recover",
+      {
+        "20": [
+          "F3"
+        ]
+      },
+      "Only the ordinary list asks why Val keeps questioning a caller she recognizes. Intimidation by the caller, or the brief requiring three answers, does not supply her reason."
+    ],
+    [
+      "landing",
+      "ferry",
+      "Wade’s advantage at the landing",
+      "Recover",
+      {
+        "9": [
+          "F3"
+        ],
+        "10": [
+          "F3",
+          "F8"
+        ]
+      },
+      "Why does an armed Wade board with Clint free rather than seize him while he can? The east bank audience supplies the destination. An objection only to Effie’s willingness to carry the men is insufficient."
+    ],
+    [
+      "prize",
+      "relay",
+      "Abandoning the door for £100",
+      "Protect",
+      {
+        "19": [
+          "F1",
+          "F2"
+        ],
+        "20": [
+          "F1",
+          "F2"
+        ]
+      },
+      "Retain why the father would trust the prize or leave the door. Hearing a radio does not establish belief."
+    ],
+    [
+      "audition",
+      "bertie",
+      "The song as an identity test",
+      "Genre",
+      {
+        "14": [
+          "F4"
+        ],
+        "15": [
+          "F1",
+          "F4"
+        ]
+      },
+      "A literal demand that a song prove the dummy’s identity challenges an accepted farcical device. Pam’s choice to sing is distinct."
+    ],
+    [
+      "drawing",
+      "lesson",
+      "The flat and the shelf drawing",
+      "Emotion",
+      {
+        "4": [
+          "F5"
+        ],
+        "5": [
+          "F5",
+          "F7"
+        ]
+      },
+      "The bedroom question, drawing and retreat can convey Terry’s hurt. Distinguish a legitimate new knowledge gap from requiring him to explain his feelings."
+    ],
+    [
+      "bow",
+      "bertie",
+      "Pam’s bow after the ovation",
+      "Emotion",
+      {
+        "14": [
+          "F7",
+          "F8"
+        ],
+        "15": [
+          "F5",
+          "F7"
+        ]
+      },
+      "The offered hand, applause and bow can support the joint act. Questioning the start of the duet is a separate issue."
+    ]
+  ],
+  "limits": "The fare, the missing family confrontation, the cups and the reason for the boy’s appearance are absent as specific concerns. Do not score omissions where the supplied list never gave the final reviewer a chance. No claim about training or the model’s general ability."
+}

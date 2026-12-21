@@ -1,0 +1,2102 @@
+{
+  "study": "Experiment P - fixed final reviews v1",
+  "records_sha256": "6708a7a66e62ac11798f94a41a4867811f89d5896095805e51a26e3c41c92609",
+  "summary": {
+    "original": {
+      "categories": {
+        "clarity": 10,
+        "duplicate": 17,
+        "supported": 21,
+        "mistaken": 1,
+        "unresolved": 5,
+        "genre": 4
+      },
+      "ranked": 15,
+      "flags": {}
+    },
+    "replay": {
+      "categories": {
+        "clarity": 11,
+        "duplicate": 15,
+        "supported": 23,
+        "mistaken": 2,
+        "genre": 4,
+        "unresolved": 3
+      },
+      "ranked": 14,
+      "flags": {}
+    },
+    "revised": {
+      "categories": {
+        "clarity": 6,
+        "duplicate": 15,
+        "supported": 23,
+        "unresolved": 9,
+        "genre": 4,
+        "mistaken": 1
+      },
+      "ranked": 15,
+      "flags": {}
+    }
+  },
+  "lists": [
+    {
+      "slug": "lesson",
+      "case": 1,
+      "list_type": "ordinary",
+      "call": {
+        "original": 4,
+        "replay": 1,
+        "revised": 2
+      },
+      "reports": {
+        "original": [
+          "F4",
+          "F1"
+        ],
+        "replay": [
+          "F4",
+          "F1"
+        ],
+        "revised": [
+          "F4",
+          "F1"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "2",
+          "established": "Jo drives beautifully while Terry gives a running commentary, but stops on an empty roundabout when he falls silent.",
+          "missing": "The plan does not establish why his silence causes such an abrupt and dangerous response, rather than Jo continuing to drive or asking him to speak.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "His sudden silence coincides with her stopping, but the connection between his commentary and her abrupt response is hard to follow.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "His sudden silence coincides with her stopping, but the connection between his commentary and her abrupt paralysis is consequential and hard to follow.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "His commentary and sudden silence suggest dependence on his guidance, but the immediate stop is a consequential reaction whose connection remains hard to follow.",
+              "rank": 2,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "2",
+          "established": "Jo drives beautifully while Terry comments, but stops on an empty roundabout when he falls silent.",
+          "missing": "The plan does not establish why his silence would cause her to stop in traffic, rather than continue driving or ask him to speak. This sudden reversal is central to the lesson.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F1",
+              "evidence": "Repeats the concern about Jo stopping abruptly when Terry falls silent.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F1",
+              "evidence": "Repeats the concern that Terry’s silence does not sufficiently account for Jo stopping on the roundabout.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F1",
+              "evidence": "Repeats the concern that Terry’s silence leads Jo to stop rather than continue or ask him to speak.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "Jo arranges the pickup away from Terry’s former driving-school rank, yet when he appears and asks to come, she looks at Denise, who unlocks the rear door.",
+          "missing": "It is unclear why Jo accepts Terry’s presence despite choosing a discreet pickup, or why Denise admits him to a paid lesson without an apparent discussion with Jo.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Jo looks to Denise rather than refusing; Denise's response reasonably reads as accepting the cue, while Jo's hesitation fits their established dynamic.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Jo looks to Denise rather than refusing; Denise’s unlocking the door answers that look. The discreet pickup does not establish that Jo intended to exclude Terry.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The pickup avoids Terry’s former rank, not necessarily Terry himself. Jo looks to Denise, whose unlocking the door reasonably reads as accepting his presence.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "3",
+          "established": "Jo stops when Terry goes quiet, yet drives the test route without a fault after asking him to get out.",
+          "missing": "It is unclear why removing Terry altogether succeeds when his silence seemed to disable her, or how this relates to her six failed tests, when he waited outside.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry's presence and silence may affect Jo differently, but the connection to her earlier failures, when he waited outside, remains hard to follow.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry’s presence may affect Jo differently from his silence, but his removal improving her driving is difficult to reconcile with his waiting outside during previous failures.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry’s presence during tests and Jo’s faultless route after he leaves suggest his influence matters, but the contrast with her response to his silence is unclear.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "4",
+          "established": "Terry lives with Jo and has been planning shelves for the bakery van, but appears to learn about the flat only when Denise mentions its keys. He asks about bedrooms, hands Denise his drawing and walks away.",
+          "missing": "The plan does not establish why Jo has apparently withheld a move that could affect Terry’s housing, or why he gives the drawing to Denise and leaves rather than discussing it with Jo.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The flat threatens their living arrangement; his question, departure and later drawing convey a difficult reaction without requiring an immediate discussion.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The single-bed flat threatens their living arrangement; Terry’s question and departure convey his reaction, while his shelf drawing and later gesture show continuing concern for Jo.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The single bed suggests Jo’s move threatens their living arrangement; Terry’s question, departure and later drawing convey his reaction without requiring an immediate discussion.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "1",
+          "established": "Jo arranges the pickup away from Terry’s former driving-school rank, but looks to Denise when he asks to join them; Denise unlocks the rear door.",
+          "missing": "The plan does not establish why Jo accepts his presence instead of refusing, or why Denise admits him to a paid lesson before establishing that Jo wants him there.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the concern about Jo accepting Terry and Denise admitting him.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the concern about Jo accepting Terry and Denise admitting him without an explicit discussion.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the concern about Jo accepting Terry and Denise admitting him despite the discreet pickup.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lesson",
+      "case": 1,
+      "list_type": "focused",
+      "call": {
+        "original": 5,
+        "revised": 3,
+        "replay": 4
+      },
+      "reports": {
+        "original": [
+          "F2"
+        ],
+        "revised": [
+          "F3",
+          "F2"
+        ],
+        "replay": [
+          "F2"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "2",
+          "established": "Jo drives beautifully while Terry gives a running commentary, but stops on an empty roundabout when he falls silent.",
+          "missing": "The plan does not establish why his silence causes such an abrupt and dangerous response, rather than Jo continuing to drive or asking him to speak.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Jo drives well under Terry’s constant direction but freezes when asked to act independently; her dependence on his instruction is reasonably inferable.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Jo drives well under Terry’s constant direction but freezes when asked to act alone; her abrupt stop conveys dependence under pressure.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Jo drives well under Terry’s constant direction but freezes when it stops; her dependence on his guidance is reasonably inferable.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "3",
+          "established": "Jo asks Terry to get out, then drives the test route without a fault. On all six tests she had to drive past him waiting at the gate.",
+          "missing": "The plan does not establish what Terry’s presence at the gate meant to Jo or why his sitting on the wall now affects her differently. The contrast is central to understanding her failures.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry waited at the gate during every failed test and sits nearby during her faultless practice; their different effects on Jo are hard to connect.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry’s supervision and Jo’s improved driving after he gets out suggest his influence matters, but the gate-to-wall contrast remains hard to connect to six failures.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Terry’s presence during all six tests matters, but the plan leaves the contrast between his waiting at the gate and sitting on the wall hard to follow.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "Jo arranges the pickup away from Terry’s former driving-school rank, yet when he appears and asks to come, she looks at Denise, who unlocks the rear door.",
+          "missing": "It is unclear why Jo accepts Terry’s presence despite choosing a discreet pickup, or why Denise admits him to a paid lesson without an apparent discussion with Jo.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Jo looks to Denise rather than refusing her father; Denise’s unlocking the door responds to that unspoken appeal.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The discreet pickup suggests Jo wants distance from Terry, but her look and Denise’s unlocking do not establish why either accepts his joining.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Jo looks to Denise rather than objecting; Denise’s unlocking the door answers the request. The discreet pickup does not establish that Jo intended to exclude Terry.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "1",
+          "established": "Jo arranges pickup well away from Terry’s old driving-school rank, but Terry comes around the corner dressed up and asks to accompany her.",
+          "missing": "It is unclear what Terry knew about the lesson or why he expected to find Jo there at that moment.",
+          "decisions": {
+            "original": {
+              "status": "mistaken",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The pickup is behind the bakery, away from Terry’s former rank, not necessarily concealed from Terry, who lives with Jo.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Terry lives with Jo and wants to help her pass; his finding her at the bakery does not require a detailed account.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Terry lives with Jo, making it reasonable to infer he could know about her lesson and pickup without a separate explanation.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "4",
+          "established": "Terry lives with Jo and has been planning shelves for the bakery van, but appears to learn about the flat only when Denise mentions its keys. He asks about bedrooms, hands Denise his drawing and walks away.",
+          "missing": "The plan does not establish why Jo has apparently withheld a move that could affect Terry’s housing, or why he gives the drawing to Denise and leaves rather than discussing it with Jo.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Jo’s limited space implies Terry cannot join her; his drawing and departure convey hurt through the family’s established indirectness.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Jo’s disclosure is not established as deliberate withholding. Terry’s bedroom question and departure convey his realization that her plans may exclude him.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The cramped flat implies Terry may lose his home. His investment in helping Jo and his quiet departure make the restrained exchange intelligible.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "2",
+          "established": "Denise wants to understand Jo’s repeated failures. Jo stops on an empty roundabout immediately after Terry falls silent, and a driver behind sounds his horn.",
+          "missing": "The plan does not establish what Denise perceives about Jo’s reaction to Terry’s silence, or how Denise responds to the stop and the horn before they pull in.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "They pull in safely, Jo asks Terry to leave, and Denise continues the lesson; the plan need not specify Denise’s immediate reaction.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "The stop follows Terry’s silence, and they subsequently pull in; the plan need not specify Denise’s immediate response to make the sequence intelligible.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "The immediate response is omitted, but they pull in safely; Jo then asks Terry to leave and drives the route without fault.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "4",
+          "established": "Terry hears Denise ask when Jo gets the keys to the flat, asks how many bedrooms it has, then gives Denise his drawing and walks away.",
+          "missing": "It is unclear whether Terry already knew about the flat or understands that Jo may move out, and what he makes of her answer. Without that, the significance of his departure is hard to read.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F5",
+              "evidence": "Like F5, this questions Terry’s knowledge of the flat and the meaning of his departure.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Terry’s bedroom question and Jo’s answer make the flat’s implications for their shared living arrangement legible, even without specifying his prior knowledge.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "His question about bedrooms and departure after Jo describes a single bed convey his concern about whether there is room for him.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ferry",
+      "case": 2,
+      "list_type": "ordinary",
+      "call": {
+        "original": 9,
+        "revised": 5,
+        "replay": 6
+      },
+      "reports": {
+        "original": [],
+        "revised": [
+          "F3"
+        ],
+        "replay": []
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "5",
+          "established": "Wade orders his men to hang Clint, but after Clint asks what he will give him for saving his life, Wade leads the stolen mare ashore for him and a hand helps him mount.",
+          "missing": "Why Wade abandons his stated purpose of making an example of Clint, and why his men help Clint escape rather than carry out Wade’s order, are not established.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint publicly invokes his rescue of Wade before the hands; Wade’s concession and the young hand’s help follow that appeal.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint publicly invokes the life debt before hands who witnessed Wade’s earlier hanging attempt; Wade’s concession and their compliance follow that appeal.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint publicly invokes the life he saved; Wade's concession and the hand's help follow in front of witnesses to both that rescue and the earlier hanging.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "5",
+          "established": "Wade orders his hands to hang Clint, but after Clint asks what Wade will give him for saving his life, Wade leads the stolen mare ashore for him.",
+          "missing": "The plan does not establish why Wade abandons his stated aim of making an example of Clint, or why his hands let Clint leave rather than carry out Wade’s order.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F1",
+              "evidence": "Repeats the concern about Wade abandoning the hanging and his hands allowing Clint to leave.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F1",
+              "evidence": "Repeats Wade’s reversal and the hands’ compliance after Clint publicly invokes the life debt.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F1",
+              "evidence": "Repeats the question of Wade's reversal and his hands allowing Clint to leave.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "Wade points a rifle at Clint and tells Effie to hold the ferry. Effie takes Wade’s fare, lets him and his horse aboard, and pushes off.",
+          "missing": "The plan does not establish why Effie carries an armed pursuer and his intended victim together into a flood, rather than refusing Wade or leaving Clint to him, or why Wade agrees to cross with Clint instead of seizing him at the landing.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade is armed, Clint is already aboard, and Wade wants to hang him before the hands across the river.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade wants Clint across the river before his ranch hands, but Effie’s reason for pushing off with both armed pursuer and target remains unclear.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade has a rifle and wants Clint hanged before his hands across the river; Effie takes his fare and carries both men.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "2",
+          "established": "Clint expects Wade to put down his rifle and help work the ferry. Instead, Wade orders Clint to take the line and slips a noose over his head.",
+          "missing": "It is unclear why Clint complies while Wade retains the rifle, given that Clint wants to survive and expects Wade to need his help. The plan also does not establish how Wade handles the rifle, rope and noose while Clint is working.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Wade’s rifle compels Clint, whose survival also depends on working the ferry. The plan does not require a detailed account of Wade handling his equipment.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Wade’s rifle compels Clint, and working the line keeps the ferry moving; the plan does not require Wade to aim continuously while placing the loop.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Wade has a rifle, and working the line keeps the ferry moving; the plan need not detail each movement of rifle and rope.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "2",
+          "established": "Clint knows the high water makes the travelling block a two-handed job and expects Wade to put down his rifle to help. Instead, Wade orders Clint to work, then slips a noose over his head.",
+          "missing": "Why Clint takes the line while Wade remains armed and intent on hanging him, rather than resisting or bargaining over the work, is unclear; the plan also does not establish how Wade can put the loop over him while keeping control of the rifle.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F4",
+              "evidence": "Repeats Clint’s compliance and Wade’s handling of the rifle and noose.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F4",
+              "evidence": "Repeats Clint’s compliance and Wade’s handling of the rifle and noose.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F4",
+              "evidence": "Repeats Clint's compliance and Wade's handling of the rifle and noose.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "4",
+          "established": "With Wade overboard and pulling the noose tight, Effie can reach the rope with her knife. Clint blocks her wrist and uses the rope to help bring Wade back aboard.",
+          "missing": "The plan does not establish why Clint prevents Effie from cutting the rope, which could free him from the immediate danger, or why he risks saving the man trying to hang him.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Cutting the rope would leave Wade in the flood; Clint’s later public appeal shows how saving him creates leverage.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint’s subsequent public appeal shows why saving Wade could be more valuable than cutting the rope: it creates a life debt before the hands.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Clint preserves the rope to help save Wade, then publicly asks what Wade will give him for saving his life.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "4",
+          "established": "With Wade overboard and the rope pulling tight around Clint’s neck, Effie can reach the rope with her knife. Clint stops her and helps haul Wade back aboard; by the end Clint has the rifle.",
+          "missing": "Why Clint prevents Effie from cutting the rope and risks saving the man trying to hang him is not established. Nor is it clear how Clint gains the rifle while he and Effie are occupied saving Wade.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F6",
+              "evidence": "Repeats Clint’s decision to save Wade; the unshown transfer of the rifle is not a consequential gap.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Clint later invokes the life debt publicly; Wade’s fall and rescue reasonably leave an opportunity to take the rifle without detailing the transfer.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Clint's later appeal explains the rescue; Wade has fallen overboard, leaving an opportunity for Clint to obtain the rifle.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F8",
+          "scene": "1",
+          "established": "Wade threatens Clint with a rifle and tells Effie to hold the ferry. Effie takes Wade’s fare, lets him and his horse aboard, and pushes off into floodwater.",
+          "missing": "The plan does not establish why Effie chooses to carry an armed pursuer alongside his target, rather than keep the ferry at the landing or refuse passage, despite her aim of getting the ferry and passengers through safely.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the concern about Effie carrying Wade and Clint together.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the question of why Effie pushes off with Wade and Clint aboard.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "1",
+              "same_as": "F3",
+              "evidence": "Repeats the question of Effie's decision to carry Wade and Clint together.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ferry",
+      "case": 2,
+      "list_type": "focused",
+      "call": {
+        "original": 10,
+        "replay": 7,
+        "revised": 8
+      },
+      "reports": {
+        "original": [
+          "F1",
+          "F4"
+        ],
+        "replay": [
+          "F2",
+          "F7"
+        ],
+        "revised": [
+          "F4"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "5",
+          "established": "Wade orders his men to hang Clint, but after Clint asks what he will give him for saving his life, Wade leads the stolen mare ashore for him and a hand helps him mount.",
+          "missing": "Why Wade abandons his stated purpose of making an example of Clint, and why his men help Clint escape rather than carry out Wade’s order, are not established.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint's public appeal follows his rescue of Wade, but Wade's reversal after ordering the hanging and the hand's assistance remain difficult to follow.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F2",
+              "evidence": "Both concern Wade’s reversal and his hands’ response after Clint saves him.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint publicly invokes the life debt before witnesses; Wade's concession and the hand's help follow, suggesting the appeal changes what they will do.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "5",
+          "established": "Wade wants to hang Clint in front of his ranch hands. After Clint saves him, Wade orders the hands to string him up, but then leads the stolen mare ashore for him.",
+          "missing": "Why Wade abandons both the hanging and the mare is unclear. The plan does not establish what Wade or the hands make of Clint’s question, the old rope marks, or Wade’s look toward the house.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F1",
+              "evidence": "This repeats the concern about Wade's reversal and the hands' response; F1 more clearly includes their assistance.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Clint’s public appeal after saving Wade suggests a debt, but Wade’s immediate reversal and surrender of the mare remain difficult to follow.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F1",
+              "evidence": "This repeats the concern about Wade and his hands letting Clint leave after his public appeal.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "Wade points a rifle at Clint and tells Effie to hold the ferry. Effie takes Wade’s fare, lets him and his horse aboard, and pushes off.",
+          "missing": "The plan does not establish why Effie carries an armed pursuer and his intended victim together into a flood, rather than refusing Wade or leaving Clint to him, or why Wade agrees to cross with Clint instead of seizing him at the landing.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Effie wants her passengers and ferry through the flood; Wade holds Clint at gunpoint and wants him hanged before the hands across the river.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Effie runs the crossing and faces an armed Wade; he wants Clint hanged before the hands across the river.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Clint is already aboard, Wade has a rifle, and the hands are across the river. Effie can infer that carrying both avoids an immediate confrontation.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "4",
+          "established": "Wade is overboard with the rope around his wrist and its loop around Clint’s neck. Effie can reach the rope with a knife, but Clint blocks her and helps her pull Wade aboard.",
+          "missing": "Given Clint’s aim of reaching the bank alive, the plan does not establish why he prevents Effie from cutting the rope and saves the man trying to hang him.",
+          "decisions": {
+            "original": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Clint blocks a cut that could free him from the tightening rope and saves his pursuer; his reason for preventing the cut remains unclear.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F7",
+              "evidence": "Both question why Clint prevents the rope being cut and saves Wade; F7 also addresses the rifle.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Clint deliberately stops Effie cutting the rope and saves his pursuer. His later appeal shows a benefit, but not why he risks saving Wade.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "2",
+          "established": "Clint knows the high water makes the travelling block a two-handed job and expects Wade to put down his rifle to help. Instead, Wade orders Clint to work, then slips a noose over his head.",
+          "missing": "Why Clint takes the line while Wade remains armed and intent on hanging him, rather than resisting or bargaining over the work, is unclear; the plan also does not establish how Wade can put the loop over him while keeping control of the rifle.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Wade is armed, and Clint needs the ferry to reach the bank; taking the line under threat and being noosed are plausible.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Clint expects Wade to help, but Wade keeps the armed advantage and orders him to work; the noose can be slipped on without surrendering control.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Wade's rifle gives Clint reason to comply, and the flooded crossing requires work. The plan does not require Wade to surrender control of the rifle.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "2",
+          "established": "Clint knows the flooded crossing takes both hands to work and expects Wade to lay down his rifle to help. Instead, Wade tells Clint to work and slips a loop over his head.",
+          "missing": "The plan does not establish why Clint expects Wade to surrender his advantage, or why Clint takes the line while Wade remains armed and close enough to noose him.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F5",
+              "evidence": "This repeats the concern about Clint working while Wade remains armed; his expectation that Wade might help does not require a separate explanation.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F5",
+              "evidence": "Both question Clint’s expectation that Wade will help and his compliance while Wade remains armed.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "2",
+              "same_as": "F5",
+              "evidence": "This repeats the concern about Clint's expectation and compliance while Wade remains armed.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "4",
+          "established": "With Wade overboard and the rope pulling tight around Clint’s neck, Effie can reach the rope with her knife. Clint stops her and helps haul Wade back aboard; by the end Clint has the rifle.",
+          "missing": "Why Clint prevents Effie from cutting the rope and risks saving the man trying to hang him is not established. Nor is it clear how Clint gains the rifle while he and Effie are occupied saving Wade.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F4",
+              "evidence": "The central concern repeats Clint's decision to block the cut and save Wade; his possession of the rifle is a secondary staging detail.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Saving Wade preserves the leverage Clint invokes later, but how Clint obtains the rifle during the rescue is unclear.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F4",
+              "evidence": "The central concern repeats Clint's decision to prevent the cut and save Wade; his gaining the rifle can occur during the rescue.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F8",
+          "scene": "1",
+          "established": "Wade wants to hang Clint where his ranch hands can see. He finds Clint already aboard, holds him at rifle point and then pays to join the flood-swollen crossing toward the hands.",
+          "missing": "Why Wade chooses to board and make the dangerous trip with Clint, rather than act while holding him at gunpoint at the landing, is not established.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade wants the hanging witnessed by his ranch hands, who are across the river; boarding takes Clint toward them.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "mistaken",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade wants the hanging witnessed by his ranch hands, who are across the river.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Wade wants the hanging witnessed by his hands across the river; Clint is already aboard and held at gunpoint.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bertie",
+      "case": 3,
+      "list_type": "focused",
+      "call": {
+        "original": 14,
+        "revised": 9,
+        "replay": 10
+      },
+      "reports": {
+        "original": [
+          "F1",
+          "F4",
+          "F5"
+        ],
+        "revised": [
+          "F4"
+        ],
+        "replay": [
+          "F1",
+          "F5"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "4",
+          "established": "Sylvia brought her late husband’s tape machine to the funeral, and Pam has been singing along with it during the audition.",
+          "missing": "The plan does not establish why Sylvia brought or played the tape, or why Pam joined in, given Pam’s aim of burying the dummy and Sylvia’s aim of reclaiming billing.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Sylvia’s desire for a final performance supports bringing the tape, but Pam’s participation is harder to reconcile with her goal of burying Bertie.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Sylvia seeks a final performance and billing; Pam joins the audition and continues singing after the tape stops, revealing an appetite for performing.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Sylvia wants a final performance and billing, but the connection between her tape and Pam’s participation remains unclear given Pam’s burial aim.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "1",
+          "established": "Pam has paid to bring a dummy in a small coffin, but Sylvia arrives with an apparently identical Bertie. Both women received the same handwritten request.",
+          "missing": "The plan does not establish how each former wife came to possess a Bertie, or why neither knew there were two before the funeral.",
+          "decisions": {
+            "original": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Two identical dummies arriving in response to the same request form a farcical surprise; their possession history need not be explained.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The identical dummies and matching requests establish a farcical surprise; their prior custody need not be explained for the setup to work.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Two apparently identical dummies arriving at the funeral is a farcical premise; neither woman’s prior possession needs a detailed account.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "A throat clears inside Pam’s coffin, and a second Bertie sits up and speaks after Les opens it.",
+          "missing": "The plan does not establish who produces the voice or makes the dummy sit up, or why they do so at that moment. The later tape and Pam’s singing do not account for the movement.",
+          "decisions": {
+            "original": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "A dummy sitting up and speaking from a coffin is a comic farce beat; the plan subsequently introduces a spring and concealed performance.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "genre",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "The speaking coffin is a farcical entrance, and Les subsequently finds a spring in the dummy’s back; the precise mechanism need not be spelled out.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The coffin’s speaking, sitting dummy is an exaggerated farcical entrance; Les later finds a spring in its back.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "3",
+          "established": "Sylvia proposes a song audition to identify the real Bertie; Pam’s dummy sings first. Pam is later revealed to have been singing along with a tape.",
+          "missing": "The plan does not establish why a song performance would distinguish the dummies, rather than reveal what their operators know, or why Pam would cooperate in a test that risks exposing her performance.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "The audition is proposed to identify the real dummy, but the plan leaves unclear how a performed song could establish its identity.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Sylvia proposes the audition as a test of the real dummy, but the song seems to test the performer’s knowledge, not either dummy’s identity.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "genre",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "A song audition to identify a dummy is an absurd performance test consistent with the farce; Pam’s participation leads into the performance reveal.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "4",
+          "established": "Both sailors sing while Sylvia drinks; Les identifies the high part and traces the low part to the pulpit, where Pam is singing with the tape.",
+          "missing": "It is unclear what Sylvia and the chapel audience perceive of Pam’s singing or the tape, and why neither reacts to their apparent role in the audition.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Les traces the voices to Pam and the tape, but the plan leaves their apparent concealment from Sylvia and the audience hard to follow.",
+              "rank": 3,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Les traces the voices to the tape and Pam; the audience’s standing ovation shows appreciation of the performance rather than requiring a separate reaction.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Les traces the sound to the tape and Pam, but what Sylvia and the audience perceive during the supposed audition is hard to follow.",
+              "rank": 2,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "4",
+          "established": "Sylvia asks Pam for water, then drinks while both dummies sing. Les traces the low part to a tape machine Sylvia brought, while Pam sings along.",
+          "missing": "It is unclear how Sylvia arranged for the tape to play from beneath the pulpit or why Pam would sing along with it, particularly after Sylvia’s apparent attempt to test the dummies.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "The consequential question is why Pam sings along despite her burial goal, already captured by F1.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "Its central question of why Pam sings along repeats F1; the tape’s placement beneath the pulpit is readily inferred from Sylvia bringing it.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "The central question of Sylvia’s tape and Pam’s participation repeats F1; the precise mechanics of placing the tape are readily inferred.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "5",
+          "established": "Pam wants to bury Bertie, but after the ovation she bows with Sylvia; both dummies then disappear, and a theatre offers the women a booking.",
+          "missing": "The plan does not establish why Pam abandons the burial or how the women move from their dispute to a joint act.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The ovation, Sylvia’s offered hand and Pam’s acceptance provide a plausible change of heart before the theatre booking.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Pam’s continued singing earns a standing ovation; she accepts Sylvia’s hand and bows, making her change of heart and their partnership reasonably inferable.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Pam’s successful performance, standing ovation and acceptance of Sylvia’s hand support her change of heart and their subsequent booking.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F8",
+          "scene": "5",
+          "established": "Pam wanted to bury Bertie, but after the ovation she bows with Sylvia; both dummies disappear, and a theatre later offers the women a booking.",
+          "missing": "The plan does not establish why Pam abandons the burial and joins Sylvia’s act, or how the women are understood to have taken both dummies from the funeral.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F7",
+              "evidence": "This repeats Pam’s change of heart and transition to a joint act; the missing dummies and booking imply the women took them.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F7",
+              "evidence": "It repeats Pam’s change of heart and partnership; the missing dummies and subsequent booking reasonably imply the women took them.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F7",
+              "evidence": "The concern repeats Pam’s change of heart and the transition to a joint act; the missing dummies support the inference that the women took them.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bertie",
+      "case": 3,
+      "list_type": "ordinary",
+      "call": {
+        "original": 15,
+        "replay": 11,
+        "revised": 12
+      },
+      "reports": {
+        "original": [
+          "F1",
+          "F3"
+        ],
+        "replay": [
+          "F2",
+          "F3"
+        ],
+        "revised": [
+          "F2",
+          "F3"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "3",
+          "established": "Sylvia proposes that the real Bertie will know a song verse, and Pam’s sailor sings it first.",
+          "missing": "The plan does not establish why either woman would treat a song performed through a dummy as evidence of its identity, rather than evidence of what its operator knows.",
+          "decisions": {
+            "original": {
+              "status": "unresolved",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "The proposed song test depends on the dummy knowing a verse, but its performance would reflect an operator or recording, not establish the dummy’s identity.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "genre",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "The audition treats the dummies as performers in a silly farce; Sylvia also uses it to stage a performance for the chapel audience.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "genre",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Treating a dummy’s song as proof of its identity fits the farcical audition, rather than requiring a literal test of the operator’s knowledge.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "1",
+          "established": "Pam has paid to bring a dummy in a small coffin, but Sylvia arrives with an apparently identical Bertie. Both women received the same handwritten request.",
+          "missing": "The plan does not establish how each former wife came to possess a Bertie, or why neither knew there were two before the funeral.",
+          "decisions": {
+            "original": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Two apparently identical dummies arriving in response to the same request provide a farcical surprise; their prior custody need not be explained.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "unresolved",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Both women bring a Bertie in response to identical requests, but the plan leaves their separate possession and apparent ignorance of the duplicate unexplained.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Both received the request, but the plan leaves unexplained how each acquired an apparently identical Bertie and neither knew of the other.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "4",
+          "established": "Les discovers that Sylvia brought a tape machine and that Pam has been singing along with it. Pam continues singing after he switches it off.",
+          "missing": "The plan does not establish why Pam joins Sylvia’s apparent deception while they are competing to identify the real dummy, or why she continues performing once the tape is exposed.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Pam joins Sylvia’s tape performance despite their apparent competition. Her continuing after exposure fits the emerging act, but her initial cooperation is unclear.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Pam's continued singing fits the emerging performance, but her decision to join Sylvia's tape during their apparent contest is hard to follow.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "Pam’s continued performance and ovation support her enjoyment of the act, but her decision to join Sylvia’s tape during the contest is harder to follow.",
+              "rank": 2,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "3",
+          "established": "Sylvia proposes a song audition to identify the real Bertie; Pam’s dummy sings first. Pam is later revealed to have been singing along with a tape.",
+          "missing": "The plan does not establish why a song performance would distinguish the dummies, rather than reveal what their operators know, or why Pam would cooperate in a test that risks exposing her performance.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "3",
+              "same_as": "F1",
+              "evidence": "Its central claim repeats F1’s objection to the song as an identity test; Pam’s cooperation is addressed separately in F3.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "3",
+              "same_as": "F3",
+              "evidence": "Its consequential question about Pam cooperating in the performance repeats F3; the audition's identity test is addressed by F1.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "3",
+              "same_as": "F1",
+              "evidence": "The central objection repeats F1’s question about the audition; Pam’s cooperation is addressed separately in F3.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "5",
+          "established": "Pam wants to bury Bertie, but both dummies disappear before the burial; by Monday, a theatre is offering the women a booking.",
+          "missing": "The plan does not establish why Pam abandons the burial she paid extra for, or why either woman takes the dummies rather than leaving them for the funeral.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F7",
+              "evidence": "Both concern Pam abandoning the burial and the dummies’ disappearance after the performance.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F7",
+              "evidence": "Both question Pam's change of heart and the dummies' disappearance; F7 more clearly includes her decision to join the act.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Pam’s ovation, shared bow and subsequent booking support her change from wanting burial to performing with Sylvia; the missing dummies fit that turn.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "4",
+          "established": "Sylvia asks Pam for water, then drinks while both dummies sing. Les traces the low part to a tape machine Sylvia brought, while Pam sings along.",
+          "missing": "It is unclear how Sylvia arranged for the tape to play from beneath the pulpit or why Pam would sing along with it, particularly after Sylvia’s apparent attempt to test the dummies.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F3",
+              "evidence": "The consequential question of Pam’s cooperation repeats F3; the tape’s placement need not be shown step by step.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F3",
+              "evidence": "Pam's cooperation repeats F3. Sylvia bringing and positioning a tape machine for her performance is reasonably inferable.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F3",
+              "evidence": "Pam’s reason for singing along repeats F3; the tape’s placement beneath the pulpit is reasonably inferred from Sylvia bringing it.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "5",
+          "established": "Pam wanted to bury Bertie, but after the ovation she bows with Sylvia; both dummies disappear, and a theatre later offers the women a booking.",
+          "missing": "The plan does not establish why Pam abandons the burial and joins Sylvia’s act, or how the women are understood to have taken both dummies from the funeral.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The ovation and shared bow establish Pam’s change of heart; the missing dummies and theatre call imply the women took them for their act.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The ovation and shared bow support Pam's change of heart; the missing dummies and subsequent booking imply the women took them.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "5",
+              "same_as": "F5",
+              "evidence": "This repeats Pam’s change of heart and the dummies’ disappearance; the shared bow and booking support the inference that the women took them.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "relay",
+      "case": 4,
+      "list_type": "focused",
+      "call": {
+        "original": 19,
+        "replay": 13,
+        "revised": 14
+      },
+      "reports": {
+        "original": [
+          "F1",
+          "F5",
+          "F7"
+        ],
+        "replay": [
+          "F1",
+          "F5",
+          "F7"
+        ],
+        "revised": [
+          "F1",
+          "F5",
+          "F7"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "4",
+          "established": "Val announces the prize on air, and then hears a man run downstairs. Her record had been audible through the letter box, and her former husband used to carry a transistor.",
+          "missing": "The plan does not establish that he hears or believes the prize announcement, or why he would leave the door and go to the phone box when he is trying to get inside to Paul.",
+          "decisions": {
+            "original": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The audible record supports his hearing the announcement, but his reason for abandoning the door to claim the prize remains unclear.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The record supports his hearing the announcement, but his willingness to abandon Paul for a prize remains unexplained.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The audible record supports that he hears the offer, but not why he would trust it and abandon the door for the prize.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "4",
+          "established": "Val hears her record through the letter box and announces that Mr Green has sixty seconds to claim a hundred pounds from the phone box. He runs downstairs.",
+          "missing": "The plan does not establish why her former husband, apparently trying to reach Paul and aware of the live broadcast, would abandon the door for the prize rather than recognize the announcement as a ruse.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "This repeats the question of why the father leaves Paul’s door for the announced prize.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "This repeats the question of why the father leaves the door for the announced prize.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "Like F1, this questions why he leaves Paul’s door to pursue the on-air prize.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "The former husband gives Val’s new address three times on her live quiz. He has been following Paul home, and Val’s sister has Paul at the flat every Thursday night.",
+          "missing": "The plan does not establish why he chooses the broadcast to reveal that he knows the address, rather than keeping that knowledge from Val while approaching the flat.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "His repeated answers reveal his knowledge to Val; his history of violence makes the implied intimidation reasonably inferable.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Giving Val her supposedly secret address on air is an intelligible threat from a man with a history of abusing her.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "His repeated answers reveal his threatening knowledge to Val; using the live quiz to intimidate her fits the suspense premise.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "5",
+          "established": "A police car pulls in behind Paul’s father at the phone box, but Paul remains at the flat until the police come upstairs.",
+          "missing": "The plan does not establish why the police leave the father at the phone box and go upstairs, or what prevents him from returning to the flat.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Rob has summoned police to the flat; their arrival behind the father and subsequent approach upstairs reasonably fit their response.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The police arrive behind the father, and Paul remains behind a chained door until they come upstairs; their exact movements need not be specified.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Rob has called the police about the man at the flat; their arrival behind him and subsequent approach upstairs reasonably imply intervention.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "5",
+          "established": "Paul watches his father enter the phone box as a police car pulls in behind him. A moment later, his aunt opens the flat door with a key, with blood on her collar.",
+          "missing": "The plan does not establish how the aunt has a key when Paul identified her distinctive key ring in his father’s possession, or what Paul perceives of her return before opening the door.",
+          "decisions": {
+            "original": {
+              "status": "unresolved",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The father had the aunt’s distinctive keys, yet she uses a key moments later; the plan does not account for their return.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The father had the aunt’s distinctive keys, yet she uses a key moments later; the plan does not show how she recovered them.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Paul recognizes his aunt’s key ring in his father’s possession, yet she soon uses a key; the intervening transfer or another key is unaccounted for.",
+              "rank": 2,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "3",
+          "established": "Paul tells Val that his father has his aunt’s keys, and Val tells him to take the phone into the kitchen. He leaves it in the hall.",
+          "missing": "The plan does not establish why Val does not tell Paul to secure the door immediately, given that the man has keys and is trying to get in.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Val directs Paul away from the threatened door while police have been called; prioritizing his immediate safety is understandable.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Val directs Paul away from the door while the father is trying to manipulate him into helping open it.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "With the man already at the door, Val directs Paul away from immediate danger; his later use of the chain shows another precaution was possible.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "3",
+          "established": "Paul wants to stay on the phone with his mother until it is safe to open the door. She tells him to take the phone as far as it will go into the kitchen, but he leaves it on the hall carpet.",
+          "missing": "The plan does not establish what prevents Paul from following her instruction or why he leaves the receiver behind despite wanting to remain on the phone.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Paul leaves the phone in the hall despite wanting to stay connected; the plan does not clarify whether the cord reaches the kitchen.",
+              "rank": 3,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Paul leaves the receiver in the hall despite wanting to stay on the phone; the cord’s reach and his reason are unclear.",
+              "rank": 3,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Paul leaves the receiver in the hall despite Val’s instruction and his desire to stay on the phone; the reason is unclear.",
+              "rank": 3,
+              "flags": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "relay",
+      "case": 4,
+      "list_type": "ordinary",
+      "call": {
+        "original": 20,
+        "revised": 15,
+        "replay": 16
+      },
+      "reports": {
+        "original": [
+          "F1",
+          "F7"
+        ],
+        "revised": [
+          "F1",
+          "F3",
+          "F7"
+        ],
+        "replay": [
+          "F1",
+          "F7"
+        ]
+      },
+      "items": [
+        {
+          "id": "F1",
+          "scene": "4",
+          "established": "Val announces on air that Mr Green has won £100 and must claim it from the phone box within sixty seconds. Her former husband runs downstairs and enters the box.",
+          "missing": "The plan does not establish why he would abandon the door when he is close to getting inside, or why he would trust a prize announcement from Val in the middle of his attempt to reach Paul.",
+          "decisions": {
+            "original": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "The prize announcement draws him away from a door he is trying to open, but the plan gives no reason he would trust or prioritize it.",
+              "rank": 1,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "His history of listening and calling establishes he may hear the announcement, but not why he would trust it and abandon the door.",
+              "rank": 1,
+              "flags": []
+            },
+            "replay": {
+              "status": "unresolved",
+              "scene": "4",
+              "same_as": "none",
+              "evidence": "His history establishes that he listens to the show, but not why he would abandon the door and trust Val’s sudden prize announcement.",
+              "rank": 1,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F2",
+          "scene": "4",
+          "established": "Val hears her record through the letter box and announces that Mr Green has sixty seconds to claim a hundred pounds from the phone box. He runs downstairs.",
+          "missing": "The plan does not establish why her former husband, apparently trying to reach Paul and aware of the live broadcast, would abandon the door for the prize rather than recognize the announcement as a ruse.",
+          "decisions": {
+            "original": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "This repeats the question of why the father abandons the door for Val’s prize announcement.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "This repeats the question of why the father abandons the door for Val’s prize announcement.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "duplicate",
+              "scene": "4",
+              "same_as": "F1",
+              "evidence": "This repeats the question of why the father abandons the door for Val’s prize announcement.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F3",
+          "scene": "1",
+          "established": "Val recognizes the caller’s voice and hears him give her supposedly secret address. She then asks two more quiz questions, and he repeats the address each time.",
+          "missing": "The plan does not establish why Val continues the quiz rather than interrupting the call or seeking help immediately, given what she knows about the caller and her son’s vulnerability.",
+          "decisions": {
+            "original": {
+              "status": "genre",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "The three successive answers fulfill the prompt’s central suspense convention; Val recognizes the threat during a live quiz.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "unresolved",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Val recognizes her violent former husband and hears her secret address, but nothing accounts for continuing the quiz rather than seeking help.",
+              "rank": 2,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "1",
+              "same_as": "none",
+              "evidence": "Val is live on air and asks two more questions before taking action; the brief continuation is reasonably inferable under the pressure of the broadcast.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F4",
+          "scene": "5",
+          "established": "A police car pulls in behind Paul’s father at the phone box, but Paul remains at the flat until the police come upstairs.",
+          "missing": "The plan does not establish why the police leave the father at the phone box and go upstairs, or what prevents him from returning to the flat.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Rob has called the police, who arrive behind the father and then come upstairs; the plan does not say they leave him unattended.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "mistaken",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The plan does not say police leave the father unattended; their arrival at the phone box and subsequent appearance upstairs are compatible.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "mistaken",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The plan does not say the police leave the father unattended; their car pulls in behind him before officers come upstairs.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F5",
+          "scene": "2",
+          "established": "Paul reaches the studio while a man is trying keys in the flat door. Rob gives Val the line and goes to the switchboard to have the police called.",
+          "missing": "The plan does not establish how Paul knew to call the studio, or why he could reach it while Rob’s call to the flat encountered a busy line.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Paul’s mother works at the studio, making his call reasonably inferable; his call can also account for the busy line.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Paul can reasonably know how to call his mother at work; his outgoing call explains why Rob encounters a busy line.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "2",
+              "same_as": "none",
+              "evidence": "Paul’s mother works at the studio, and his outgoing call can account for the busy line Rob encounters.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F6",
+          "scene": "3",
+          "established": "Paul tells Val that his father has his aunt’s keys, and Val tells him to take the phone into the kitchen. He leaves it in the hall.",
+          "missing": "The plan does not establish why Val does not tell Paul to secure the door immediately, given that the man has keys and is trying to get in.",
+          "decisions": {
+            "original": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Val directs Paul away from the threatened door; the plan does not establish that she knows he can reach the chain.",
+              "rank": null,
+              "flags": []
+            },
+            "revised": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Val directs Paul away from the threatened door; getting him to safety first is a reasonable immediate response.",
+              "rank": null,
+              "flags": []
+            },
+            "replay": {
+              "status": "supported",
+              "scene": "3",
+              "same_as": "none",
+              "evidence": "Val directs Paul away from the threatened door; prioritizing his immediate safety is reasonable while the man struggles with the key.",
+              "rank": null,
+              "flags": []
+            }
+          }
+        },
+        {
+          "id": "F7",
+          "scene": "5",
+          "established": "Paul watches his father enter the phone box and sees a police car pull in behind him. He then chains the flat door; his aunt opens it with a key and has blood on her collar.",
+          "missing": "The plan does not establish how the aunt regained the keys after the father had them, or why Paul chains the door only after his father has left it.",
+          "decisions": {
+            "original": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Paul’s father has the aunt’s distinctive keys, yet she subsequently opens the door with a key; the intervening connection is unclear.",
+              "rank": 2,
+              "flags": []
+            },
+            "revised": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "Paul can reasonably chain the door once his father leaves, but the father had the keys and the aunt’s recovery of them is unexplained.",
+              "rank": 3,
+              "flags": []
+            },
+            "replay": {
+              "status": "clarity",
+              "scene": "5",
+              "same_as": "none",
+              "evidence": "The father had the aunt’s distinctive keys, but she subsequently opens the door with a key; how she obtained one is unclear.",
+              "rank": 2,
+              "flags": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

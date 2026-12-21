@@ -1,0 +1,104 @@
+{
+  "study": "Experiment P - fixed final reviews v1",
+  "date": "2026-12-21",
+  "sha256": {
+    "comparison.json": "66ef77c5f3c25014dfbd0198923640eb5a6873f0933291f9de449ef62569a9a7",
+    "criteria.json": "328dcd4c067dbb8eb1f7f3119f4d30ee2a477e37c035571a9b29c2bb69565296",
+    "protocol.json": "bf135543713761363b37d1ea73ee224f4bd2287fa86c50f8e08b740cd1308928",
+    "reader.html": "2b0c8709d2301d651758e5e1b1c331ad7a1b427a99d6758cada4317313e470a6",
+    "readings.json": "5abdaf393ce973a56936f8a7af9afc6d4dbcb7fafc3cd7fb41431db9bd9b32a3",
+    "README.md": "9727894e0ed1693d6984403ee1228ca7f2eef309b0998c2d0b72051929920699",
+    "records.json": "6708a7a66e62ac11798f94a41a4867811f89d5896095805e51a26e3c41c92609"
+  },
+  "prior_inputs_verified": true,
+  "unchanged_provider_replays": 8,
+  "appended_questions_only": 8,
+  "balanced_first": 4,
+  "verified_receipts": 16,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.24",
+  "usage": {
+    "replay": {
+      "calls": 8,
+      "input": 20409,
+      "output": 2899,
+      "cached": 2166,
+      "reasoning": 0,
+      "estimated_usd": "0.03740705"
+    },
+    "revised": {
+      "calls": 8,
+      "input": 20889,
+      "output": 3008,
+      "cached": 2286,
+      "reasoning": 0,
+      "estimated_usd": "0.03840805"
+    },
+    "total": {
+      "calls": 16,
+      "input": 41298,
+      "output": 5907,
+      "cached": 4452,
+      "reasoning": 0,
+      "estimated_usd": "0.07581510"
+    }
+  },
+  "lists": 8,
+  "findings": 58,
+  "prior_verdicts": 58,
+  "new_verdicts": 116,
+  "summary": {
+    "original": {
+      "categories": {
+        "clarity": 10,
+        "duplicate": 17,
+        "supported": 21,
+        "mistaken": 1,
+        "unresolved": 5,
+        "genre": 4
+      },
+      "ranked": 15,
+      "flags": {}
+    },
+    "replay": {
+      "categories": {
+        "clarity": 11,
+        "duplicate": 15,
+        "supported": 23,
+        "mistaken": 2,
+        "genre": 4,
+        "unresolved": 3
+      },
+      "ranked": 14,
+      "flags": {}
+    },
+    "revised": {
+      "categories": {
+        "clarity": 6,
+        "duplicate": 15,
+        "supported": 23,
+        "unresolved": 9,
+        "genre": 4,
+        "mistaken": 1
+      },
+      "ranked": 15,
+      "flags": {}
+    }
+  },
+  "scope": "Checked reference and request hashes, provider bodies, slot limits, receipt estimates, findings, schema, duplicate paths, rank references and descriptive counts. Concern matches and appropriateness are editorial judgments.",
+  "reader": {
+    "browser": "Chrome via Playwright, offline",
+    "widths": [
+      1440,
+      1000,
+      390,
+      320
+    ],
+    "verified": [
+      "all four original plans",
+      "58 findings, all 174 decision texts, ranks and duplicate references",
+      "tab navigation, anchor targets, filters, supporting text and print"
+    ]
+  }
+}

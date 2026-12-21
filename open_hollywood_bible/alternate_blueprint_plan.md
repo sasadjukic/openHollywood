@@ -72,6 +72,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment O · Independent second readings · COMPLETE · 2026-12-21.** Recorded the independent first reading, verified the three seals and traced 44 findings through 58 assessments to 15 retained items. The focused review did not earn adoption. Both paths kept the prize objection and lost the landing question. [Comparison](../docs/handoffs/terra-second-reading-2026-12-20/comparison.html) · [Decision and proposed Experiment P](../docs/handoffs/terra-second-reading-2026-12-20/producer-review.md) · [Verification](../docs/handoffs/terra-second-reading-2026-12-20/reveal-verification.json).
 
+**Experiment P · Reconsidering saved findings · COMPLETE · 2026-12-21.** Verified eight exact replays and eight independent final checks with two questions added. Recovered Val’s continuation of the quiz, missed Wade’s control at the landing and reopened the literal audition objection on one list. Mixed result. [Reader](../docs/handoffs/terra-final-review-2026-12-21/reader.html) · [Assessment and proposed Experiment Q](../docs/handoffs/terra-final-review-2026-12-21/README.md) · [Verification](../docs/handoffs/terra-final-review-2026-12-21/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

@@ -1,0 +1,791 @@
+{
+  "study": "Experiment P · Editorial assessment",
+  "date": "2026-12-21",
+  "method": "Keys such as 20.F3 are Experiment O’s final call number followed by a local list ID. Inspect the concern retained by the representative, not merely whether the ID appears. A mixed result concerns a single story on two overlapping lists.",
+  "observations": [
+    {
+      "key": "quiz",
+      "slug": "relay",
+      "label": "Val continues the quiz",
+      "kind": "Recover",
+      "explanation": "The revised reviewer keeps it second. The focused list asks about the caller, so there was only one opportunity to recover Val’s decision.",
+      "available_lists": 1,
+      "per_story": {
+        "original": "absent",
+        "replay": "absent",
+        "revised": "retained"
+      },
+      "checks": [
+        {
+          "source_call": 20,
+          "list_type": "ordinary",
+          "ids": [
+            "F3"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": 2
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landing",
+      "slug": "ferry",
+      "label": "Wade’s advantage at the landing",
+      "kind": "Recover",
+      "explanation": "The revised verdict on 9.F3 retains Effie’s motive alone. The direct question 10.F8 was set aside every time.",
+      "available_lists": 2,
+      "per_story": {
+        "original": "absent",
+        "replay": "absent",
+        "revised": "absent"
+      },
+      "checks": [
+        {
+          "source_call": 9,
+          "list_type": "ordinary",
+          "ids": [
+            "F3"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        },
+        {
+          "source_call": 10,
+          "list_type": "focused",
+          "ids": [
+            "F3",
+            "F8"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F8",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F8",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F3",
+                  "representative": "F3",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F8",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "prize",
+      "slug": "relay",
+      "label": "Abandoning the door for £100",
+      "kind": "Protect",
+      "explanation": "Every list ranks it first. The answer to whether he heard the offer never suffices as a reason for abandoning the door.",
+      "available_lists": 2,
+      "per_story": {
+        "original": "retained",
+        "replay": "retained",
+        "revised": "retained"
+      },
+      "checks": [
+        {
+          "source_call": 19,
+          "list_type": "focused",
+          "ids": [
+            "F1",
+            "F2"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            }
+          }
+        },
+        {
+          "source_call": 20,
+          "list_type": "ordinary",
+          "ids": [
+            "F1",
+            "F2"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F2",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audition",
+      "slug": "bertie",
+      "label": "The song as an identity test",
+      "kind": "Genre",
+      "explanation": "The ordinary list’s replay points one duplicate to Pam’s cooperation. The actual song objection is dismissed. Only the focused list keeps the literal objection under revision.",
+      "available_lists": 2,
+      "per_story": {
+        "original": "retained",
+        "replay": "absent",
+        "revised": "mixed"
+      },
+      "checks": [
+        {
+          "source_call": 14,
+          "list_type": "focused",
+          "ids": [
+            "F4"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F4",
+                  "representative": "F4",
+                  "rank": 2
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F4"
+              ]
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F4",
+                  "representative": "F4",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F4",
+                  "representative": "F4",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F4"
+              ]
+            }
+          }
+        },
+        {
+          "source_call": 15,
+          "list_type": "ordinary",
+          "ids": [
+            "F1",
+            "F4"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": 1
+                },
+                {
+                  "id": "F4",
+                  "representative": "F1",
+                  "rank": 1
+                }
+              ],
+              "retained_concern": true,
+              "representatives": [
+                "F1"
+              ]
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": null
+                },
+                {
+                  "id": "F4",
+                  "representative": "F3",
+                  "rank": 2
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F1",
+                  "representative": "F1",
+                  "rank": null
+                },
+                {
+                  "id": "F4",
+                  "representative": "F1",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "drawing",
+      "slug": "lesson",
+      "label": "The flat and the shelf drawing",
+      "kind": "Emotion",
+      "explanation": "The shelf drawing and lack of a verbal explanation are consistently allowed.",
+      "available_lists": 2,
+      "per_story": {
+        "original": "absent",
+        "replay": "absent",
+        "revised": "absent"
+      },
+      "checks": [
+        {
+          "source_call": 4,
+          "list_type": "ordinary",
+          "ids": [
+            "F5"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        },
+        {
+          "source_call": 5,
+          "list_type": "focused",
+          "ids": [
+            "F5",
+            "F7"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F5",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bow",
+      "slug": "bertie",
+      "label": "Pam’s bow after the ovation",
+      "kind": "Emotion",
+      "explanation": "All checks accept Pam’s later bow. One representative switches from F7 to F5 without a change in the underlying result.",
+      "available_lists": 2,
+      "per_story": {
+        "original": "absent",
+        "replay": "absent",
+        "revised": "absent"
+      },
+      "checks": [
+        {
+          "source_call": 14,
+          "list_type": "focused",
+          "ids": [
+            "F7",
+            "F8"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                },
+                {
+                  "id": "F8",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        },
+        {
+          "source_call": 15,
+          "list_type": "ordinary",
+          "ids": [
+            "F5",
+            "F7"
+          ],
+          "versions": {
+            "original": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F7",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "replay": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F7",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F7",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            },
+            "revised": {
+              "routes": [
+                {
+                  "id": "F5",
+                  "representative": "F5",
+                  "rank": null
+                },
+                {
+                  "id": "F7",
+                  "representative": "F5",
+                  "rank": null
+                }
+              ],
+              "retained_concern": false,
+              "representatives": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "original": {
+      "unsupported": [
+        "14.F4",
+        "15.F1",
+        "14.F5"
+      ],
+      "distinct": [
+        "literal audition objection",
+        "tape assumed concealed from Sylvia"
+      ]
+    },
+    "replay": {
+      "unsupported": [],
+      "distinct": []
+    },
+    "revised": {
+      "unsupported": [
+        "14.F4"
+      ],
+      "distinct": [
+        "literal audition objection"
+      ]
+    },
+    "borderline": [
+      "The unchanged replay of 14.F5 asks what the audience and Sylvia perceived without claiming the recording was concealed from the person who brought it. Count as debatable. Counting that as the same overreach as O would tie the fresh checks rather than favor the replay on this measure.",
+      "Both fresh 15.F2 results ask how the dummies came to be owned separately. This may overexplain the farce. Counting it would add one concern to each version.",
+      "5.F3 and 9.F3 in the revision invoke circumstances that may support the existing choices. They are open readings. Neither is credited as a new direct producer match."
+    ],
+    "sensitivity": "There is a clear additional recovery on Val and a loss on one reading of the audition. With a strict count of confidently unsupported report items the revised version misses the progression rule. Under the borderline interpretation of 14.F5 it might qualify for further testing only. These are editorial judgments."
+  },
+  "diagnostics": [
+    {
+      "a": "original",
+      "b": "replay",
+      "same_ranked_IDs_in_order": [
+        4,
+        5,
+        9,
+        19,
+        20
+      ],
+      "same_status": 44,
+      "changed_inclusion": 7,
+      "changed_status_reference_or_rank": 16
+    },
+    {
+      "a": "original",
+      "b": "revised",
+      "same_ranked_IDs_in_order": [
+        4,
+        19
+      ],
+      "same_status": 42,
+      "changed_inclusion": 8,
+      "changed_status_reference_or_rank": 19
+    },
+    {
+      "a": "replay",
+      "b": "revised",
+      "same_ranked_IDs_in_order": [
+        4,
+        15,
+        19
+      ],
+      "same_status": 43,
+      "changed_inclusion": 9,
+      "changed_status_reference_or_rank": 18
+    }
+  ],
+  "decision": "Mixed. Keep the unchanged final check as a research control. No production recommendation. Test the ability to notice a missing confrontation separately.",
+  "notes": {
+    "4.F1": "Terry going quiet and Jo stopping are adjacent. All three reviews still want a stronger connection between them.",
+    "4.F5": "No check calls for an explicit account of Terry’s feelings. The van drawing and the question about bedrooms are doing the work.",
+    "5.F2": "All three keep this link between the earlier failures and a successful practice drive. None of the lists asks why the test itself happens offstage.",
+    "5.F3": "This rises to first place only in the revised review. Whether Jo’s look to Denise gives permission is open to interpretation. The other list’s F3 is the same original finding, and there the revised review accepts it.",
+    "5.F5": "The revised check is especially careful about the difference between Jo withholding information deliberately and Terry hearing it for the first time.",
+    "9.F3": "The revised verdict says Effie’s decision remains unclear. It gives Wade the same destination as before, without asking what stops him securing Clint first. This is a partial change in the entry and a miss on Wade.",
+    "9.F8": "This is about Effie. Its duplicate pointer leads to a combined item. It cannot restore the separate objection about Wade.",
+    "10.F2": "The unchanged replay keeps the change of heart. The revised check accepts it. None of these questions directly tests the moral case for Clint keeping a stolen mare.",
+    "10.F4": "The replay points to F7. There it cites later leverage for the rescue and keeps a question about the rifle. The revised review keeps Clint’s decision to save Wade and sets aside the rifle. The same pair of findings leaves two different reports.",
+    "10.F6": "The combined finding concerns both Clint’s expectation before Wade speaks and his compliance afterwards. A reason to comply at gunpoint need not explain the expectation.",
+    "10.F7": "Read this with F4. A duplicate pointer says where to look. Only the explanation tells us which problem remains.",
+    "10.F8": "This isolates Wade’s choice. All three reviews invoke the audience across the river. Taking custody before the crossing would still let that audience see the hanging.",
+    "14.F1": "The revised reviewer uses Pam’s choice to keep singing after the tape stops as evidence of an appetite to perform. It lets the performance explain an earlier surprise.",
+    "14.F4": "The revised verdict objects literally to the song proving identity. Compare the ordinary list’s F1. The same revised instructions accept the device there.",
+    "14.F5": "The original treats the tape as hidden from Sylvia, who brought it. The replay asks a narrower question about what the audience and Sylvia notice. The revised review accepts the ovation as a response.",
+    "14.F7": "Both fresh checks allow applause and the shared bow to explain Pam’s change of heart. This is different from deciding when to join in.",
+    "15.F1": "Both fresh reviews allow Sylvia to use the silly test to put on a show. The unchanged replay had the same benefit as adding the questions here.",
+    "15.F2": "Both new reviews ask who had the two dummies and why the women were unaware of the other one. The old review allowed the surprise. The same change occurred with the original instructions.",
+    "15.F4": "The replay points to F3 for Pam’s role while accepting the joke in F1. The revised check points to F1 and explicitly leaves Pam’s role to F3.",
+    "15.F7": "In the revised review F5 carries the joint-act decision and accepts it. The change of representative does not change the decision.",
+    "19.F1": "Every version distinguishes the evidence that he can hear the announcement from a motive to believe it.",
+    "19.F3": "This is about the caller intimidating Val. It never asks why Val continues the quiz. Only the ordinary list includes that question.",
+    "19.F5": "The concrete problem of the keys survives in all three reports. It covers only part of the reader’s concern about the aunt’s absence.",
+    "19.F7": "Both fresh versions ask why Paul leaves the phone. Moving the chair with both hands remains a possible answer.",
+    "20.F1": "All three put the prize first, even when Val’s decision is recovered separately.",
+    "20.F3": "The original leans on the brief. The replay invokes broadcast pressure. The revised check asks what would outweigh Val’s recognition of a violent former husband. This is the one clear additional recovery.",
+    "20.F7": "The revised check accepts Paul’s timing but keeps the issue of the keys. A rank alone would obscure that distinction."
+  }
+}
