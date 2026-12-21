@@ -1,0 +1,88 @@
+{
+  "study": "Experiment R - comparison of matched middles v1",
+  "date": "2026-12-21",
+  "stage": "Complete",
+  "sealed_sha256": {
+    "variations.json": "0f35902c5c16cbe0ba60873c96337fdf757fe71cdfb5f9fcc0a2a30e5284b743",
+    "key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "criteria.json": "e4417497f900d06f9e5c90c3d532c2719d6035f469f775402fee830cf78ca40a",
+    "records.json": "1f519caee00f313d23565531a47126c4d6c0b8a44d17d434bc211aafaf0199fd",
+    "readings.json": "218b8978d371987e31d57c6746e0da40e0bb84a3fd36e1a05faab12cff8fd561"
+  },
+  "sha256": {
+    "comparison.html": "f5458eedee041b00202598a208b182ab447152bf7863fda50c5b6070dcc12681",
+    "comparison.json": "4b68c2dbed3000efaf88b2807a117247bfd0e5c17f7a06094e9cefaec0a3a0d5",
+    "criteria.json": "e4417497f900d06f9e5c90c3d532c2719d6035f469f775402fee830cf78ca40a",
+    "key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca",
+    "producer-notes.json": "8a1fdc621d0390db661bdf754aff7589ceb59fab7c57a12e0417b96ecb659536",
+    "producer-review.md": "27e281ba7288167f14ca1ee5141cf7b815fc20a62abbc19efbf7680230f16b25",
+    "protocol.json": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+    "reader.html": "b8b1ef6e40bf782996d18bb90d63f1a2ebc5764abbea0d7e33e620d11ead8ebb",
+    "readings.json": "218b8978d371987e31d57c6746e0da40e0bb84a3fd36e1a05faab12cff8fd561",
+    "README.md": "d319dd1253d2657b40dc6ed382c4c2c0df5a0d97035dd16ce6734441c6358905",
+    "records.json": "1f519caee00f313d23565531a47126c4d6c0b8a44d17d434bc211aafaf0199fd",
+    "variations.json": "0f35902c5c16cbe0ba60873c96337fdf757fe71cdfb5f9fcc0a2a30e5284b743",
+    "verification.json": "4466a4247b62e55b5b02c4fe5ecf82e37da22d1ae6bdebc81324bc47137efa5f"
+  },
+  "inputs": "Verified the five blind seals and original reader, pairs, protocol, reference files and runner. Checked four producer quotations against scene turns.",
+  "model": "Rechecked eight saved requests against both reader plans, all eight responses against the records, translated reasons and choices, method agreement, four order reversals and eight receipts.",
+  "stable_agreements": {
+    "A": [
+      "lesson"
+    ],
+    "B": [
+      "lesson"
+    ]
+  },
+  "switches": {
+    "A": [
+      "bertie"
+    ],
+    "B": [
+      "bertie"
+    ]
+  },
+  "usage": {
+    "A": {
+      "calls": 4,
+      "input": 6392,
+      "output": 406,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.010020"
+    },
+    "B": {
+      "calls": 4,
+      "input": 6908,
+      "output": 1174,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01450500"
+    },
+    "total": {
+      "calls": 8,
+      "input": 13300,
+      "output": 1580,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02452500"
+    }
+  },
+  "additional_calls": 0,
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "8 original reasons and choices, 8 mapped reasons and choices, 32 decision answers",
+      "2 producer notes, 12 middle scene texts, local links and labels",
+      "navigation, editorial notes, original wording, decision answers, no horizontal overflow, both stories visible in print"
+    ]
+  }
+}

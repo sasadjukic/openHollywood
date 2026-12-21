@@ -1,0 +1,15 @@
+{
+  "study": "Experiment R · Offline design and scoring",
+  "date": "2026-12-21",
+  "intent": {
+    "lesson": "Keep Jo’s lesson and pass, the flat, the drawing and the cups. Change the response after Jo asks Terry to get out. The working hypothesis is that the alternative middle creates stronger pressure and a meaningful choice. A rating either way is valid.",
+    "bertie": "Keep the funeral, two dummies, bite marks, audition, divorce verses, glass trick, tape, family memory, band, applause and booking. Adjust how willingly the three cooperate. The hypothesis favors the original for stronger back-and-forth. The new version should remain a plausible, funny alternative."
+  },
+  "rules": [
+    "Obtain producer preferences, reasons and optional scene notes without releasing either the source map or model preferences. Do not force a choice. Keep the producer’s judgment distinct from the two editorial hypotheses. Keep ambiguous comments unscored.",
+    "Map choices back to text before judging stability. For each story and method report both orders. Call a preference stable only for the same text twice. Record stable ties and stable rejections separately. A switch between a preference and a tie or neither is unstable. A repeated slot after reversal is a change of text. A duplicate agreement on one pair counts once.",
+    "For each reason identify the scene, the decision, what the other person does about it and how the next decision or consequence changes. Mark specific comparative evidence, incomplete or generic reasoning, and material factual mistakes separately. Do not award credit for preference alone or for citing a shared endpoint as a difference. Do not require section labels from the ordinary method.",
+    "Prioritize supported agreement with the producer across both orders, then compare robustness and evidence between methods. Advance the tracing questions to fresh examples only with additional stable, supported agreement and no regression or material invented events. If both methods succeed, the more elaborate method has not earned a preference. Do not infer reliable standalone detection or drafting skill from two related, familiar examples."
+  ],
+  "limits": "Equal word counts do not make the choices identical in every respect. Ordinary and tracing prompts require different amounts of analysis. The reader may recognize a familiar plan. Two orderings do not constitute independent stories."
+}

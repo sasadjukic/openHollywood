@@ -1,0 +1,51 @@
+{
+  "study": "Experiment R - comparison of matched middles v1",
+  "date": "2026-12-21",
+  "stage": "Blind readings pending. Model comparisons complete.",
+  "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+  "reading_sha256": "b8b1ef6e40bf782996d18bb90d63f1a2ebc5764abbea0d7e33e620d11ead8ebb",
+  "pairs_sha256": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca",
+  "sealed_sha256": {
+    "variations.json": "0f35902c5c16cbe0ba60873c96337fdf757fe71cdfb5f9fcc0a2a30e5284b743",
+    "key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "criteria.json": "e4417497f900d06f9e5c90c3d532c2719d6035f469f775402fee830cf78ca40a",
+    "records.json": "1f519caee00f313d23565531a47126c4d6c0b8a44d17d434bc211aafaf0199fd",
+    "readings.json": "218b8978d371987e31d57c6746e0da40e0bb84a3fd36e1a05faab12cff8fd561"
+  },
+  "scope": "Verified input versions, equal combined middle word counts, shared scenes, exact reversed pairs, schemas, request hashes, orders, decoded mappings and receipts. No preferences disclosed.",
+  "middle_each": [
+    227,
+    252
+  ],
+  "exact_order_reversals": 4,
+  "matched_method_inputs": 4,
+  "reader_labels_checked": 8,
+  "verified_receipts": 8,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.12",
+  "usage": {
+    "calls": 8,
+    "input": 13300,
+    "output": 1580,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.02452500"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "all four plan texts and 20 scenes including shared ones",
+      "navigation, both plan views, comparison mode and anchors",
+      "4 choices per story, clearing and navigation persistence",
+      "mock clipboard, text download, offline and print"
+    ]
+  }
+}

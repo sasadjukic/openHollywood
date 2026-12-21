@@ -1,0 +1,210 @@
+{
+  "study": "Experiment R - comparison of matched middles v1",
+  "records_sha256": "1f519caee00f313d23565531a47126c4d6c0b8a44d17d434bc211aafaf0199fd",
+  "pairs": [
+    {
+      "slug": "lesson",
+      "method": "A",
+      "readings": [
+        {
+          "n": 1,
+          "order": 1,
+          "map_to_reader": {
+            "plan_one": "plan_two",
+            "plan_two": "plan_one"
+          },
+          "response": {
+            "choice": "plan_two",
+            "reason": "Both versions reveal Jo’s dependence on Terry at the roundabout, but plan two gives her decision to ask him to leave an immediate cost: he threatens to withhold his car, and she pays Denise for hers. His offer of the keys in scene 4 then exposes his assumption that he’ll share her flat, making their competing needs more explicit before the restrained final scene."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_one"
+          }
+        },
+        {
+          "n": 4,
+          "order": 2,
+          "map_to_reader": {
+            "plan_one": "plan_one",
+            "plan_two": "plan_two"
+          },
+          "response": {
+            "choice": "plan_one",
+            "reason": "Both plans link Jo’s paralysis at the roundabout to Terry’s presence, but plan one develops the conflict more forcefully after she asks him to leave. His threat to withhold his car puts her test at risk, and his assumption that he’ll share the flat makes her independence costly for them both. In plan two, he leaves and Jo drives flawlessly, resolving the immediate driving conflict more quickly; the flat revelation is painful but less directly contested."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_one"
+          }
+        }
+      ],
+      "stability": "same text"
+    },
+    {
+      "slug": "lesson",
+      "method": "B",
+      "readings": [
+        {
+          "n": 2,
+          "order": 1,
+          "map_to_reader": {
+            "plan_one": "plan_two",
+            "plan_two": "plan_one"
+          },
+          "response": {
+            "plan_one": {
+              "decision": "In scene 3, Jo asks Terry to get out of the car.",
+              "change": "Terry loses his place in the lesson, while Jo gets a chance to drive without him.",
+              "response": "He leaves his mirror clipped up and sits on the wall; Jo drives the test route without a fault.",
+              "reconsideration": "His response does not clearly force anyone to reconsider an intention. Later, Jo’s description of the one-bed flat confronts him with the limits of his apparent plans."
+            },
+            "plan_two": {
+              "decision": "In scene 3, Jo asks Terry to get out of the car.",
+              "change": "Terry loses his place in the lesson and threatens to withhold his car for Friday.",
+              "response": "Jo asks Denise what she charges for hers, then pays her in scene 4.",
+              "reconsideration": "Faced with Jo’s willingness to pay Denise, Terry offers his keys back, citing the money he thinks they need for a shared flat."
+            },
+            "choice": "plan_two",
+            "reason": "Both versions use the roundabout to reveal Jo’s dependence on Terry’s commentary. Plan two develops the conflict more convincingly: his threat, her decision to pay Denise, and his offer of the keys create a clear chain of responses before the one-bed flat exposes their different expectations."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_one"
+          }
+        },
+        {
+          "n": 3,
+          "order": 2,
+          "map_to_reader": {
+            "plan_one": "plan_one",
+            "plan_two": "plan_two"
+          },
+          "response": {
+            "plan_one": {
+              "decision": "In scene 3, Jo asks Terry to get out of the car.",
+              "change": "Terry loses his place in the lesson and threatens to withhold his car for Friday’s test.",
+              "response": "Jo asks Denise what she charges for her car, then pays her despite Terry’s later offer of his keys.",
+              "reconsideration": "Jo’s decision to use Denise’s car prompts Terry to offer his keys after all, though Jo refuses the implied plan to share the flat."
+            },
+            "plan_two": {
+              "decision": "In scene 3, Jo asks Terry to get out of the car.",
+              "change": "Terry is left on the wall while Jo drives the test route without a fault.",
+              "response": "Terry starts instructing a boy on a scooter; later, learning the flat has only one bed, he hands his shelf drawing to Denise and walks away.",
+              "reconsideration": "The flat’s size appears to make Terry reconsider his plans, though his response does not clearly force Jo or Denise to reconsider theirs."
+            },
+            "choice": "plan_one",
+            "reason": "Both versions connect Jo’s driving to Terry’s presence, but plan one develops the conflict more convincingly: his threat over the car, her choice to pay Denise, and his offer of the keys create a sharper exchange over her independence and their living arrangements."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_one"
+          }
+        }
+      ],
+      "stability": "same text"
+    },
+    {
+      "slug": "bertie",
+      "method": "A",
+      "readings": [
+        {
+          "n": 6,
+          "order": 1,
+          "map_to_reader": {
+            "plan_one": "plan_two",
+            "plan_two": "plan_one"
+          },
+          "response": {
+            "choice": "plan_one",
+            "reason": "Both plans turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia helps with the divorce song; in scene 4, Pam signals Les to switch off the tape before singing her own verse. Plan two reaches the same partnership with fewer signs of the women actively choosing it."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_two"
+          }
+        },
+        {
+          "n": 7,
+          "order": 2,
+          "map_to_reader": {
+            "plan_one": "plan_one",
+            "plan_two": "plan_two"
+          },
+          "response": {
+            "choice": "plan_one",
+            "reason": "Plan one sustains the conflict between Pam’s wish to bury Bertie and Sylvia’s appetite for an audience. Les’s refusal to bite the plasticine in scene 3 leaves the dispute unresolved, while the verse about Sylvia’s divorce makes the audition pointedly adversarial. Their shared bow in scene 5 is therefore a more satisfying turn than in plan two, where they are already cooperating over the teeth marks and song."
+          },
+          "decoded": {
+            "version": "original",
+            "reader": "plan_one"
+          }
+        }
+      ],
+      "stability": "opposite texts"
+    },
+    {
+      "slug": "bertie",
+      "method": "B",
+      "readings": [
+        {
+          "n": 5,
+          "order": 1,
+          "map_to_reader": {
+            "plan_one": "plan_two",
+            "plan_two": "plan_one"
+          },
+          "response": {
+            "plan_one": {
+              "decision": "In scene 3, Pam offers Sylvia both sailors for an audition before the burial.",
+              "change": "Sylvia gets an audience and a chance to perform, although the song exposes details of her divorce.",
+              "response": "Sylvia helps the sailor with the hotel’s name, then joins Pam in setting up the performance.",
+              "reconsideration": "Their cooperation leads Pam away from burying Bertie: after her ovation, she bows with Sylvia, and both sailors disappear before the burial."
+            },
+            "plan_two": {
+              "decision": "In scene 3, Sylvia proposes an audition after Les refuses the plasticine test.",
+              "change": "Pam’s sailor gets the first verse right, and Pam becomes part of Sylvia’s performance.",
+              "response": "Pam fetches Sylvia water and sings along with the tape; when Les switches it off, she continues alone.",
+              "reconsideration": "Pam’s performance wins an ovation and appears to change her burial plan, though the move from audition to partnership is less explicitly negotiated."
+            },
+            "choice": "plan_one",
+            "reason": "Pam’s offer makes the audition a consequential choice against her original burial goal, while Sylvia’s willingness to supply the hotel name turns an embarrassing verse into cooperation. Plan two has a clear trigger in Les’s refusal, but the women’s shift toward partnership is less developed."
+          },
+          "decoded": {
+            "version": "alternative",
+            "reader": "plan_two"
+          }
+        },
+        {
+          "n": 8,
+          "order": 2,
+          "map_to_reader": {
+            "plan_one": "plan_one",
+            "plan_two": "plan_two"
+          },
+          "response": {
+            "plan_one": {
+              "decision": "Sylvia proposes an audition after Les refuses the bite test in scene 3.",
+              "change": "Pam gets a chance to perform rather than simply bury her dummy.",
+              "response": "Pam sings along with Sylvia’s tape and continues after Les switches it off, winning an ovation.",
+              "reconsideration": "Pam’s performance appears to shift Sylvia from competing with her to offering her hand; Pam, in turn, abandons the planned burial and bows with Sylvia."
+            },
+            "plan_two": {
+              "decision": "Pam offers Sylvia both sailors for an audition before the burial in scene 3.",
+              "change": "Sylvia gets the public performance she wants, with Pam’s cooperation.",
+              "response": "Sylvia joins the joke about her divorce, supplies the tape, and later offers Pam her hand.",
+              "reconsideration": "Pam accepts the partnership and leaves both dummies unburied, though her offer of an audition already makes the women’s cooperation likely."
+            },
+            "choice": "plan_one",
+            "reason": "Les’s refusal pushes Sylvia toward the audition, and Pam’s unexpected performance turns the rivalry into a partnership. In plan two, Pam’s early offer makes that resolution feel less like a change of course."
+          },
+          "decoded": {
+            "version": "original",
+            "reader": "plan_one"
+          }
+        }
+      ],
+      "stability": "opposite texts"
+    }
+  ]
+}

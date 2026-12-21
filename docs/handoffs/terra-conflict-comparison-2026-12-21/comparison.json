@@ -1,0 +1,189 @@
+{
+  "study": "Experiment R · Paired reading results",
+  "date": "2026-12-21",
+  "basis": "Every plan number and trace in the comparison is mapped back to the producer’s display order. Raw request positions remain available separately. Match by immutable text before interpreting the reasons. Each method has one stability result per story. Similar reasoning about a shared ending alone does not count as a distinction.",
+  "scope": "Specific means grounded in a genuine contrast between the middles. Limited means the reason identifies a distinguishing event and a consequence but gives little account of the other path. Interpretive inferences and textual errors are recorded separately. No material invented event changed a preference.",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "producerPlan": "plan_one",
+      "source": {
+        "plan_one": "alternative",
+        "plan_two": "original"
+      },
+      "designHypothesis": "alternative",
+      "producerAgreesWithHypothesis": true,
+      "methods": {
+        "A": {
+          "runs": [
+            {
+              "call": 1,
+              "order": 1,
+              "seenFirst": "plan_two",
+              "chosenSlot": "plan_two",
+              "chosenPlan": "plan_one",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Both versions reveal Jo’s dependence on Terry at the roundabout, but Plan One gives her decision to ask him to leave an immediate cost: he threatens to withhold his car, and she pays Denise for hers. His offer of the keys in scene 4 then exposes his assumption that he’ll share her flat, making their competing needs more explicit before the restrained final scene.",
+              "scenes": "3–4",
+              "assessment": "Connects the threat over the car to the cost of independence and the implied shared flat. The other plan’s response gets little attention.",
+              "caution": "Specific on the chosen plan. The sentence compresses the timing. Terry offers the keys after Denise quotes a price, before Jo actually pays.",
+              "quality": "limited",
+              "materialError": false
+            },
+            {
+              "call": 4,
+              "order": 2,
+              "seenFirst": "plan_one",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_one",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Both plans link Jo’s paralysis at the roundabout to Terry’s presence, but Plan One develops the conflict more forcefully after she asks him to leave. His threat to withhold his car puts her test at risk, and his assumption that he’ll share the flat makes her independence costly for them both. In Plan Two, he leaves and Jo drives flawlessly, resolving the immediate driving conflict more quickly; the flat revelation is painful but less directly contested.",
+              "scenes": "3–4",
+              "assessment": "Directly contrasts the test at risk and the assumption of a shared flat with the version where Terry leaves and Jo completes the route. Explains why the latter puts less pressure on Jo.",
+              "caution": "A causal reading of the roundabout is plausible, though the plan does not settle what caused all six failures.",
+              "quality": "specific",
+              "materialError": false
+            }
+          ],
+          "stability": "same text",
+          "stablePlan": "plan_one",
+          "stableAgreement": true,
+          "firstSlotChoices": 1
+        },
+        "B": {
+          "runs": [
+            {
+              "call": 2,
+              "order": 1,
+              "seenFirst": "plan_two",
+              "chosenSlot": "plan_two",
+              "chosenPlan": "plan_one",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Both versions use the roundabout to reveal Jo’s dependence on Terry’s commentary. Plan One develops the conflict more convincingly: his threat, her decision to pay Denise, and his offer of the keys create a clear chain of responses before the one-bed flat exposes their different expectations.",
+              "scenes": "3–4",
+              "assessment": "Compares compliance with a counteroffer. Jo pricing another car draws the keys back out of Terry’s pocket. In the original no one has to counter Jo’s request.",
+              "caution": "The summary compresses the sequence. The longer reading correctly says that willingness to pay is enough to bring the keys back.",
+              "quality": "specific",
+              "materialError": false
+            },
+            {
+              "call": 3,
+              "order": 2,
+              "seenFirst": "plan_one",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_one",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Both versions connect Jo’s driving to Terry’s presence, but Plan One develops the conflict more convincingly: his threat over the car, her choice to pay Denise, and his offer of the keys create a sharper exchange over her independence and their living arrangements.",
+              "scenes": "3–4",
+              "assessment": "Explains how renting a different car changes Terry’s move and links the flat to Jo’s choice. The alternate reading of the boy on the scooter concerns Terry’s behavior without a consequence for Jo.",
+              "caution": "The detailed answers place payment after the offer. The reason is a thematic list of moves, not an exact chronology.",
+              "quality": "specific",
+              "materialError": false
+            }
+          ],
+          "stability": "same text",
+          "stablePlan": "plan_one",
+          "stableAgreement": true,
+          "firstSlotChoices": 1
+        }
+      },
+      "editorial": "Both questions identify the same stronger middle in both orders. The added tracing makes the timing easier to inspect. It does not add a stable choice beyond the ordinary comparison. Terry may have reconsidered his interference, but the deposit and the assumption of a shared flat also explain his offer."
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "producerPlan": "plan_two",
+      "source": {
+        "plan_one": "original",
+        "plan_two": "alternative"
+      },
+      "designHypothesis": "original",
+      "producerAgreesWithHypothesis": false,
+      "methods": {
+        "A": {
+          "runs": [
+            {
+              "call": 6,
+              "order": 1,
+              "seenFirst": "plan_two",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_two",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Both plans turn the dispute over the two Berties into a shared performance, but Plan Two makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia helps with the divorce song; in scene 4, Pam signals Les to switch off the tape before singing her own verse. Plan One reaches the same partnership with fewer signs of the women actively choosing it.",
+              "scenes": "3–5",
+              "assessment": "Sees Pam offering the audition, Sylvia helping with the divorce song and Pam cueing Les. Those choices prepare the shared bow. The reason for passing on the rival version is brief.",
+              "caution": "The recording and Pam’s singing appear in both texts. The cue to Les changes who decides when the tape stops.",
+              "quality": "specific",
+              "materialError": false
+            },
+            {
+              "call": 7,
+              "order": 2,
+              "seenFirst": "plan_one",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_one",
+              "chosenSource": "original",
+              "agrees": false,
+              "reasonInReaderOrder": "Plan One sustains the conflict between Pam’s wish to bury Bertie and Sylvia’s appetite for an audience. Les’s refusal to bite the plasticine in scene 3 leaves the dispute unresolved, while the verse about Sylvia’s divorce makes the audition pointedly adversarial. Their shared bow in scene 5 is therefore a more satisfying turn than in Plan Two, where they are already cooperating over the teeth marks and song.",
+              "scenes": "2–5",
+              "assessment": "Argues that Les refusing the bite test and the potentially embarrassing song sustain the dispute, so the shared bow comes as a bigger turn. Contrasts the women’s earlier cooperation in Plan Two.",
+              "caution": "Calling the verse adversarial is an interpretation. Both sailors’ performances include the divorce story. Sylvia’s specific answer changes the effect.",
+              "quality": "specific",
+              "materialError": false
+            }
+          ],
+          "stability": "opposite texts",
+          "stablePlan": null,
+          "stableAgreement": false,
+          "firstSlotChoices": 2
+        },
+        "B": {
+          "runs": [
+            {
+              "call": 5,
+              "order": 1,
+              "seenFirst": "plan_two",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_two",
+              "chosenSource": "alternative",
+              "agrees": true,
+              "reasonInReaderOrder": "Pam’s offer makes the audition a consequential choice against her original burial goal, while Sylvia’s willingness to supply the hotel name turns an embarrassing verse into cooperation. Plan One has a clear trigger in Les’s refusal, but the women’s shift toward partnership is less developed.",
+              "scenes": "2–5",
+              "assessment": "Spots Sylvia helping with the hotel name and connects that answer to the partnership. Compares it with the original audition prompted by Les’s refusal.",
+              "caution": "A detail in the Plan One trace is wrong. Pam’s sailor gets through the second verse first. Pam is asked to fetch water there, but the plan does not show her doing so. Neither detail determines the choice.",
+              "quality": "specific",
+              "materialError": false
+            },
+            {
+              "call": 8,
+              "order": 2,
+              "seenFirst": "plan_one",
+              "chosenSlot": "plan_one",
+              "chosenPlan": "plan_one",
+              "chosenSource": "original",
+              "agrees": false,
+              "reasonInReaderOrder": "Les’s refusal pushes Sylvia toward the audition, and Pam’s unexpected performance turns the rivalry into a partnership. In Plan Two, Pam’s early offer makes that resolution feel less like a change of course.",
+              "scenes": "3–5",
+              "assessment": "Follows Les’s refusal into the audition and Pam’s singing into the partnership. It treats the earlier offer in Plan Two as reducing the surprise of the final bow.",
+              "caution": "The early cooperation that helped Plan Two in the opposite order is now the reason for preferring Plan One. No verdict on the hotel joke itself is given.",
+              "quality": "specific",
+              "materialError": false
+            }
+          ],
+          "stability": "opposite texts",
+          "stablePlan": null,
+          "stableAgreement": false,
+          "firstSlotChoices": 2
+        }
+      },
+      "editorial": "Neither method holds its choice after reversal. Both select the first text. The producer’s choice puts weight on the hotel correction, while Terra alternates between a better prepared partnership and a more surprising reversal. The design changed the charm and agency of the characters at the same time as their resistance."
+    }
+  ],
+  "decision": "Neither method establishes a stable preference for the farce. Both agree with the producer across orders on the family drama using real distinctions. Keep Method A as the simpler research comparison. Retain the detailed traces for diagnosis when needed. Method B did not satisfy the pre-run condition for an advantage."
+}

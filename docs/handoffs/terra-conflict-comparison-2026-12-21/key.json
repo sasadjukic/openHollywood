@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "lesson",
+    "reader": [
+      "alternative",
+      "original"
+    ],
+    "model_first": [
+      "original",
+      "alternative"
+    ]
+  },
+  {
+    "slug": "bertie",
+    "reader": [
+      "original",
+      "alternative"
+    ],
+    "model_first": [
+      "alternative",
+      "original"
+    ]
+  }
+]

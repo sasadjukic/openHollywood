@@ -1,0 +1,282 @@
+{
+  "study": "Experiment R - comparison of matched middles v1",
+  "date": "2026-12-21",
+  "references": {
+    "docs/handoffs/terra-second-reading-2026-12-20/plans.json": "2b42c31a9de805bc2c085ae5cd83cb9d8e004672115ffa8099aa5da52097ca89",
+    "docs/handoffs/terra-dramatic-promise-2026-12-21/verification.json": "eccfd9fd3b1474135c3b26b7a01cf9de85b72a889a045df1133275d31bee7555",
+    "data/diagnostics/terra-conflict-comparison-2026-12-21/variations.json": "0f35902c5c16cbe0ba60873c96337fdf757fe71cdfb5f9fcc0a2a30e5284b743",
+    "data/diagnostics/terra-conflict-comparison-2026-12-21/criteria.json": "e4417497f900d06f9e5c90c3d532c2719d6035f469f775402fee830cf78ca40a",
+    "data/diagnostics/terra-conflict-comparison-2026-12-21/key.json": "0129e575c47eaca58159af909ba7eb09e022915b31064089b79351f5d6d9f844",
+    "docs/handoffs/terra-conflict-comparison-2026-12-21/pairs.json": "46e8f2126822d617047feab27520aa5c2cdc73abff1e60c8551039e725c612ca",
+    "docs/handoffs/terra-dramatic-promise-2026-12-21/protocol.json": "13e9bf8c2f3bac180f405ea6dd56fcf76e6ebe47eaad12786be17f5104a51950",
+    "docs/handoffs/terra-dramatic-promise-2026-12-21/README.md": "7e252774e55ced154af7f2b1050b658be60ad3e8906eb688375aeefda4f94e10"
+  },
+  "rules": [
+    "Two story pairs. Original prompt, cast, viewpoints, opening and ending fixed within each pair. Alternative middles authored offline. Match total words in Scenes 2 to 4, excluding viewpoint labels.",
+    "Independent random participant order for each story and independent starting order for Terra. Present the exact reverse as the second order. Use both methods in each order. Counterbalance method order. No generated suggestions, conversation state, source labels, criteria or earlier observations in the inputs.",
+    "Report the preferred text for each reading order separately. Distinguish stable preferences from ties, rejections and unstable outcomes. Check reasons for concrete differences and compare to the independent producer reading before drawing conclusions.",
+    "Keep responses and the version mapping separate from the reading copy until producer preferences have been recorded. Eight generations maximum. No retries. Count missing receipts at the full reservation. No changes to the product."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "f3923993afa58d95cde31f87a48ee9b379cd6d0697e4930c5f300b6b3fbf3fd9",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.12",
+    "per_call_usd": "0.015",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "lesson",
+      "sha256": "964270f19ae9993dd66585d3f7d76e6e077ffafdaca1c089b4fc10632c5df8b3",
+      "middle_each": 227
+    },
+    {
+      "slug": "bertie",
+      "sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "middle_each": 252
+    }
+  ],
+  "questions": {
+    "A": [
+      "Which version develops its central conflict more convincingly, and why?"
+    ],
+    "B": [
+      "Which character makes a consequential decision?",
+      "What does that decision change for another character?",
+      "How does that character respond?",
+      "Does their response force somebody to reconsider what they intended to do?",
+      "Which version develops its conflict more convincingly?"
+    ]
+  },
+  "instructions": {
+    "A": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice.",
+    "B": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\nConsider the first four questions for each plan before comparing them.\n1. Which character makes a consequential decision?\n2. What does that decision change for another character?\n3. How does that character respond?\n4. Does their response force somebody to reconsider what they intended to do?\n5. Which version develops its conflict more convincingly?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+  },
+  "schemas": {
+    "A": {
+      "type": "object",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "plan_one",
+            "plan_two",
+            "tie",
+            "neither"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "B": {
+      "type": "object",
+      "properties": {
+        "plan_one": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "change": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            },
+            "reconsideration": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "change",
+            "response",
+            "reconsideration"
+          ],
+          "additionalProperties": false
+        },
+        "plan_two": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "change": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            },
+            "reconsideration": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "change",
+            "response",
+            "reconsideration"
+          ],
+          "additionalProperties": false
+        },
+        "choice": {
+          "type": "string",
+          "enum": [
+            "plan_one",
+            "plan_two",
+            "tie",
+            "neither"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_one",
+        "plan_two",
+        "choice",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "comparison",
+      "method": "B",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "comparison",
+      "method": "B",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "comparison",
+      "method": "B",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "comparison",
+      "method": "B",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015"
+    }
+  ]
+}

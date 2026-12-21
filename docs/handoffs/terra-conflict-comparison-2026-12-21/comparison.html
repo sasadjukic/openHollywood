@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment R · When the plans trade places · Open Hollywood</title>
+<style>
+.finding{scroll-margin-top:5rem}
+:root{--green:#194d3a;--rust:#904627;--ink:#203128;--sub:#526056;--line:#d5d9cc;--ivory:#fbfaf5;--paper:#fffefa;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:1.08rem/1.53 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--ivory)}
+main{max-width:1330px;margin:0 auto;padding:0 clamp(1rem,4.6vw,4.6rem) 3rem}
+header,nav,.score,.brand,.tail,.label,.badge,.methods,.meta,.choice,.kicker,.key,summary,.rating{font-family:var(--sans)}
+h1,h2,h3,h4,p{margin:0}
+header,.tail,.titlebar,.choice,.brand{display:flex;gap:.85rem;align-items:center;justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible{outline:3px solid #b45628;outline-offset:3px}
+.brand,.label,.kicker,.meta,.rating{font-size:.75rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--rust)}
+.brand{color:var(--green);gap:.55rem}.series{color:var(--rust)}
+header a,.tail a{font-size:.86rem;font-weight:620}
+.intro{text-align:center;padding:2.2rem 0 1.15rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.2rem);margin:.45rem 0 .8rem}
+.intro p,.prompt{max-width:49rem;margin:.9rem auto;font-size:1.12em}
+.score{margin:.35rem auto 1.4rem;border-collapse:collapse;width:100%;max-width:54rem;text-align:center;font-size:.94rem;font-variant-numeric:tabular-nums}
+.score th,.score td{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+.score th:first-child{text-align:left}
+.score thead{background:var(--green);color:#fff}.score tbody th{font-weight:510}
+.score td{font-weight:660;color:var(--green)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;border-block:1px solid var(--line);margin-top:1.1rem}
+nav a{text-align:center;font-size:.93rem;padding:.95rem 0;text-decoration:none;font-weight:620}
+nav a:hover{background:#f0eee4}nav span{color:var(--rust);font-size:.8rem;margin-right:.52rem}
+.key{color:var(--sub);font-size:.89rem;max-width:54rem;text-align:center;margin:auto}
+article{padding:2rem 0 1rem;border-bottom:1px solid var(--line)}
+.story{text-align:center}
+.recap{max-width:58rem;margin:1.05rem auto 1.35rem;padding:.9rem 1.1rem;border-left:3px solid var(--green);background:#edf1e9}
+.recap p{margin-top:.35rem}.meta{color:var(--green);letter-spacing:.06em}
+summary{cursor:pointer;font-weight:620;color:var(--green);font-size:.9rem;line-height:1.44;padding:.8rem .15rem}
+details{max-width:58rem;margin:0 auto 1.3rem;border-block:1px solid var(--line)}
+details .last{font-size:1rem;color:var(--sub);margin:0 .2rem .8rem}
+.methods,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.methods{position:sticky;top:0;z-index:1;padding:.65rem 0 .25rem;background:var(--ivory)}
+.methods div{background:#35483f;color:#fff;padding:.68rem 1rem;text-align:center;font-size:.96rem;font-weight:620;border-radius:.22rem}
+.methods div+div{background:var(--green)}
+.run{padding:1.1rem 0 .55rem;scroll-margin-top:4rem}
+h3{display:flex;gap:.9rem;align-items:center;justify-content:center}
+h3::before,h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.twins{margin-top:.8rem}.box{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:1.12rem 1.35rem;overflow-wrap:anywhere}
+.box h4{display:none}
+.choice{flex-wrap:wrap;font-weight:700;color:var(--green);font-size:1.07rem}
+.badge{font-size:.76rem;font-weight:620;color:var(--sub);background:#efeee8;border-radius:.3rem;padding:.26rem .55rem}
+.badge.kept{color:var(--green);background:#dbeada}
+.box .label{display:block;margin:.84rem 0 .2rem;font-size:.69rem}
+.line{margin-top:.64rem}
+.decision{border-left:2px solid #d8a47d;padding-left:.85rem}
+.reason{color:var(--sub);border-top:1px solid var(--line);padding-top:.68rem;margin-top:1rem;font-size:.98rem}
+.reason .label{margin-top:0}
+.tail{padding:.7rem 0;flex-wrap:wrap}
+@media(max-width:800px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.box{padding:.9rem}.twins,.methods{gap:.65rem}.choice{gap:.36rem}header{gap:.4rem}.brand{font-size:.67rem}}
+@media(max-width:665px){.methods{display:none}.box h4{display:block;margin:.05rem 0 .5rem;color:var(--rust);font:650 .93rem var(--sans)}.twins{grid-template-columns:1fr}.series{display:none}.score{font-size:.8rem}.score th,.score td{padding:.42rem .3rem}.intro{padding-top:1.35rem}nav a{font-size:.85rem;padding:.65rem .1rem}nav span{display:none}.prompt,.intro p{font-size:1.05rem}.tail a{font-size:.79rem}.box{padding:1rem}.tail{gap:.62rem}.recap{padding:.7rem .88rem}.run{scroll-margin-top:0}}
+@media print{body{font-size:9.5pt;background:#fff}header,nav,details,.tail,.methods{display:none}article{break-before:page;padding:.1rem 0}.run{break-inside:avoid}.twins{grid-template-columns:1fr 1fr}.box h4{display:block}.box{padding:.46rem .68rem}.box .label{font-size:7pt;margin-top:.3rem}.reason{font-size:9pt;margin:.3rem auto;padding-top:.2rem}h2{font-size:20pt}.recap,.prompt{margin:.4rem auto}.recap{padding:.48rem}}
+a{text-underline-offset:.14rem}
+.intro{padding-bottom:.5rem}.intro p{margin-bottom:.2rem}
+.how{margin-top:1.4rem}.how p{padding:.55rem .1rem 1rem}
+.how b{display:block;font:650 .88rem var(--sans);color:var(--green);margin-top:.5rem}
+.toggle{display:flex;align-items:center;justify-content:center;gap:.6rem;font:600 .9rem var(--sans);color:var(--green);margin:1.3rem auto 1.1rem;cursor:pointer}
+input{accent-color:var(--green);width:1.1rem;height:1.1rem}
+main:has(#notes:not(:checked)) .editorial{display:none}
+nav a{display:flex;flex-direction:column;gap:.15rem}nav a span{margin-right:0;font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.recap{padding:1.1rem}.recap p{margin:.45rem 0 .75rem}
+.matrix{display:grid;grid-template-columns:2.3fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);font:550 .87rem/1.35 var(--sans)}
+.matrix>*{background:var(--paper);padding:.48rem .56rem}.matrix .hit{background:#dfedde;color:var(--green);font-weight:650}.matrix b{color:var(--green)}
+.review{margin:0 auto 1rem}
+.finding+.finding{border-top:1px solid var(--line);padding-top:1.05rem;margin-top:1.3rem}
+.finding .label{margin-top:0}.claim{margin-bottom:.85rem}
+.finding .gap{color:var(--ink);font-weight:normal}
+.term{display:block;font:650 .72rem var(--sans);color:var(--sub);letter-spacing:.055em;text-transform:uppercase;margin:.55rem 0 .28rem}
+.context{padding:.8rem 1rem;background:#f0f0e9;border-radius:.35rem;max-width:58rem;margin:.75rem auto .9rem;border:none}
+.context summary{padding:.2rem 0}
+.excerpt p{font-size:1rem;margin:.45rem .05rem}
+.excerpt b{color:var(--green)}
+.comment{background:#f4f2e9;padding:.76rem .85rem;margin-top:.9rem;border-left:2px solid #dbcda8;font:400 .9rem/1.55 var(--sans);color:#414f49}
+.comment.direct{background:#edf4ed;border-color:#69916a}
+.comment strong{display:block;font:650 .77rem var(--sans);margin-bottom:.3rem;color:var(--rust)}
+.comment.direct strong{color:var(--green)}
+.nofind{font:italic .99rem/1.4 Georgia,serif;color:var(--sub);align-self:center;text-align:center;background:none;border-style:dashed}
+.sources p{margin:.55rem 0}.key{line-height:1.55}
+h2 small{display:block;color:var(--green);font:600 .89rem var(--sans);letter-spacing:.07em;margin:.85rem auto 1.3rem;text-transform:uppercase}
+article:target .story .kicker{color:var(--green)}
+.run{padding-top:.7rem}.run+.run{margin-top:1.35rem}
+@media(max-width:665px){nav a span{display:block;font-size:.77rem}.score th:first-child{width:42%}.matrix{font-size:.76rem}.matrix>*{padding:.44rem .36rem}.methods{display:none}.intro p,.prompt{font-size:1rem}.box h4{font-size:.85rem}.nofind{padding:.55rem}.tail{gap:.6rem}.comment{padding:.7rem}.recap{padding:.7rem}.finding .label{margin-top:.5rem}}
+@media print{.toggle{display:none}.comment{font-size:8pt}.run{margin:.3rem 0!important}.box h4{color:var(--green)}.review{margin:0}}
+
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+nav a{justify-content:center;padding:.85rem .15rem .72rem;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--green);background:#f3f2ea}
+article{padding-top:1.6rem}
+.js article:not(.active){display:none}
+.intro p{max-width:53rem}.intro h1{font-size:clamp(2.25rem,4vw,3.7rem)}
+.dialogue{max-width:62rem;margin:.85rem auto 1.3rem}
+.dialogue p+p{margin-top:.55rem}
+.dialogue b,.promptlabel{font:650 .82rem var(--sans);color:var(--green)}
+.earlier{font-family:var(--sans);font-size:.93rem}
+.match{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.35rem .95rem;border-top:1px solid var(--line);padding:.8rem .1rem}
+.match p{grid-column:1/-1;color:var(--sub);font-size:.97rem}
+.match .legend{font:600 .84rem var(--sans);text-align:right;color:var(--rust)}
+.match .legend a{display:inline-block;margin-left:.58rem}
+.recap{margin:1.15rem auto 1rem}
+.firstnote{border-left:3px solid var(--rust);margin:.8rem auto;padding:.72rem 1rem;max-width:58rem;background:#f5ede2}
+.firstnote .label{display:block;margin-bottom:.27rem}
+.box{padding:1.02rem 1.16rem}.finding{scroll-margin-top:5rem}
+.finding:target{outline:2px solid #b59353;outline-offset:.5rem}
+.finding .label{display:block;margin:0 0 .4rem}
+.comment summary{padding:0;font-size:.8rem}
+.comment[open] summary{margin-bottom:.4rem}
+.comment span{display:block}
+.actionbar{margin:.85rem auto 1rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.toggle{margin:0}.how{margin-bottom:1.1rem}
+.skip{font:600 .88rem var(--sans);margin:1.05rem auto;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.skip a{background:var(--paper);padding:.28rem .6rem;border:1px solid var(--line);border-radius:4px;text-decoration:none}
+.skip a:hover{background:#edf1e9}
+aside p{margin:.32rem 0}
+@media(max-width:1000px){nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}}
+@media(max-width:665px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.match{grid-template-columns:1fr}.match .legend{text-align:left}.intro p{font-size:1rem}.actionbar{align-items:flex-start;flex-direction:column;gap:.5rem}.skip{gap:.32rem}.skip a{padding:.3rem .46rem}.comment{padding:.5rem}.finding{scroll-margin-top:1rem}.box{padding:.89rem}}
+@media print{.actionbar,.skip,.how,.tail,nav{display:none}.js article:not(.active){display:block}.dialogue{font-size:9pt}.context,.comment{display:none!important}main:has(#notes:not(:checked)) .editorial{display:none}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+main:has(#checks:not(:checked)) .after{display:none}
+.badge.priority{color:var(--rust);background:#fbebdc}
+.badge{display:inline-block;line-height:1.45}
+.after.reviewed{padding:.76rem 0 0;border-top:1px solid var(--line);margin-top:.8rem}
+.reviewed .line{font-size:1rem}
+.recap p:last-child{margin-bottom:0}.recap{max-width:61rem}
+.inline{display:flex;flex-wrap:wrap;gap:.42rem}
+.jump{font:580 .84rem/1.5 var(--sans);color:var(--sub);text-align:center;margin:.55rem auto .9rem}
+.story .prompt{margin:.7rem auto}.story h2{margin-bottom:.55rem}
+.actionbar{margin-top:1.15rem}.run+.run{margin-top:1rem}
+.directnote{max-width:58rem;background:#f6f1e6;border-left:2px solid #bb916b;padding:.78rem 1.1rem;margin:1rem auto .4rem;color:#403c32;font-size:1.015rem}
+.directnote .label{display:block;margin-bottom:.22rem;font-size:.69rem}
+.score{max-width:44rem;margin:.8rem auto}.score .miss{color:var(--sub);font-weight:450}
+.score caption{font-size:.84rem;color:var(--sub);margin:.25rem 0 .65rem}
+nav a span{color:var(--sub)}.how{margin:.75rem auto}.how p{padding-bottom:.6rem}
+.sources{max-width:54rem;margin:1rem auto;text-align:center;font:500 .86rem/1.65 var(--sans)}
+.final-list{margin:.5rem auto 1rem;padding:.9rem 1.1rem;border-top:1px solid var(--line);max-width:58rem}
+.final-list ol{margin:.6rem 0 0;padding-left:1.3rem}
+.final-list li+li{margin-top:.55rem}.final-list li::marker{font:600 .9rem var(--sans);color:var(--rust)}
+.final-list p{margin-top:.55rem}
+.final-list a{text-decoration-color:#9ab69b}
+.actionbar .toggle{max-width:100%}
+@media(max-width:800px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:665px){.actionbar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.toggle{font-size:.81rem;justify-content:start;gap:.42rem}input{margin:0;flex-shrink:0}.directnote{padding:.72rem .9rem}.score th:first-child{width:36%}.intro p{margin-top:.6rem}header a{font-size:.8rem}.key{font-size:.82rem}.sources{padding:0 .4rem}}
+@media print{.sources,.jump{display:none}.after.reviewed,.directnote{font-size:9pt}.headline{break-after:avoid}.score{font-size:9pt}.box h4{font:600 9pt var(--sans)}.final-list{break-inside:avoid}}
+
+.titlehint{font:600 .76rem/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--rust);text-align:center;margin-top:1.8rem}
+.intro{padding-top:.55rem}.intro h1{font-size:clamp(2.25rem,4vw,3.5rem)}.intro p{font-size:1.1rem;max-width:48rem}
+.navhint{font:550 .8rem var(--sans);margin:.45rem auto;text-align:center}
+.score{max-width:47rem}.score th:first-child{width:58%}
+nav{scroll-margin-top:.4rem}nav a{line-height:1.2}
+.outlook{font-family:var(--sans);font-size:.86rem;padding:.82rem 1rem;background:#f1f4ee;margin:.45rem 0 .8rem;border-radius:.28rem}
+.outlook h4{color:var(--green);font-size:.84rem;display:block;margin:0 0 .4rem}
+.outlook ol{padding-inline-start:1.15rem;margin:.2rem 0}.outlook li{margin:.3rem auto}
+.outlook a{text-decoration-color:#8aa392}
+.pull{max-width:58rem;margin:.65rem auto}
+.pull summary{padding:.4rem .1rem}.pull p{margin:.55rem 0;font-size:1rem}
+label input{cursor:pointer}
+body:has(#kept:checked) .dropped{display:none}
+body:has(#kept:checked) .box:not(:has(.retained)) .pass{display:block}
+.pass{display:none;color:var(--sub);font-size:.93rem;font-style:italic}
+body:has(#kept:checked) .box:not(:has(.retained)){border-style:dashed;background:transparent}
+body:has(#kept:checked) .box .finding.retained:not(.retained~.retained){border-top:none;margin-top:0;padding-top:0}
+.finding{font-size:1.025rem}.finding .line{font-size:.975rem;margin:.55rem 0}.gap{margin-top:.52rem}
+.finding .source{font:560 .79rem/1.5 var(--sans);color:var(--sub);margin:.5rem 0}
+details.raw{border:none;margin:.4rem 0}
+.raw summary{font-size:.8rem;padding:.2rem .07rem}.raw p{font-size:.98rem;margin:.26rem 0 .54rem;color:var(--sub)}
+.finding .blurb{border-left:2px solid #a8b8ab;padding:.28rem 0 .28rem .75rem}
+.critic{margin:.82rem 0 0;padding:.66rem .8rem;background:#f2efe6;font:400 .84rem/1.55 var(--sans);color:#414d45}
+.critic b{color:var(--rust)}.critic.direct{background:#edf3ec}.critic.direct b{color:var(--green)}
+.badge.keep{background:#d9e9d9;color:#164b32}.badge{font-size:.72rem}.badge.sourcepill{background:#f7eee0;color:#834023}
+.badge a{color:inherit}.overview{margin:1rem auto .65rem;max-width:61rem}
+.stories-notes{background:#f4f1e9;border-left:2px solid #b17852;padding:.74rem 1rem;font-size:1.01rem}
+.stories-notes p{margin:.48rem 0 .18rem;white-space:pre-line}
+.stories-notes .label{font-size:.69rem}
+.commentary{font:420 .91rem/1.52 var(--sans);color:#3f5245;padding:.74rem 1rem;margin:.75rem auto;border-left:2px solid #688e72}
+.commentary strong{color:#194d3a}
+.feedback{margin:1rem auto;max-width:61rem}
+.context{max-width:61rem}
+@media(max-width:665px){.score th:first-child{width:51%}.box h4{margin-bottom:.75rem}header .series{display:none}.outlook{margin:.1rem}.titlehint{margin-top:1.25rem}.intro p{font-size:1rem}.feedback{margin:.7rem 0}.actionbar{align-items:start}.box .finding{font-size:1rem}.commentary{font-size:.87rem}.stories-notes p{font-size:.96rem}.box h4{font-size:.9rem}}
+@media print{.run{break-inside:auto}.finding{break-inside:avoid;font-size:9pt}.finding .line,.gap,.finding .source,.critic,.commentary,.stories-notes p{font-size:9pt}.box{border:0}.outlook{break-inside:avoid}.article .methods{display:none}.titlehint{margin:0}.box h4{margin:.4rem 0}}
+body:has(#producer:not(:checked)) .personal{display:none}
+
+nav{grid-template-columns:repeat(2,minmax(0,1fr));max-width:59rem;margin-inline:auto}nav a{font-size:1rem}
+article{padding-top:1.4rem}.score{max-width:56rem}.score th:first-child{width:36%}.score tr td{color:var(--ink);font-weight:520}
+.score .hit{background:#e1ede2;color:#194d3a;font-weight:680}.score th,.score td{padding:.56rem .55rem}
+.noteorder{font:540 .84rem/1.5 var(--sans);color:var(--sub);text-align:center;max-width:51rem;margin:.75rem auto}
+.readorder{display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:sticky;top:0;z-index:2;background:var(--ivory);padding:.62rem 0 .4rem;font:650 .93rem var(--sans)}
+.readorder div{padding:.66rem .7rem;border-radius:.31rem;color:white;text-align:center;background:#315449}
+.readorder div+div{background:#3f5155}
+.qmethod{padding:.75rem 0 1.1rem;scroll-margin-top:4rem}
+.qmethod h3{font:660 .88rem/1.35 var(--sans);color:var(--rust);text-align:center}
+.qmethod .box{scroll-margin-top:5rem;min-width:0}.qmethod .box:target{border-color:#957248;box-shadow:0 0 0 2px #d0bfa2}
+.box .heading{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem;margin:.35rem 0 .7rem}
+.box .choice{font-size:1.25rem;letter-spacing:-.02em;margin-right:auto}
+.box .reasontext{font-size:1.07rem;line-height:1.52;white-space:pre-line}
+.box details{max-width:none;margin:.75rem auto 0;border-bottom:0}
+.box details p{margin:.55rem 0;font-size:1rem}
+.box summary{padding:.68rem 0 .1rem;font-size:.84rem}
+.box .eyebrow{font:580 .75rem/1.5 var(--sans);color:var(--sub)}
+.box .short{display:none}
+.marginlabel{font:650 .79rem var(--sans);color:var(--rust);display:block;margin:1rem 0 .22rem}
+.proofline{margin-top:.75rem;color:var(--sub);font:560 .83rem/1.55 var(--sans)}
+.audit{margin-top:.85rem;padding:.75rem .9rem;background:#f5f2ea;border-left:2px solid #c7af83}
+.audit p,.audit summary{font:440 .86rem/1.52 var(--sans);color:#3e4d44}
+.audit p+p{margin-top:.42rem}.audit b{color:#854526}
+details.more{margin:.8rem auto;max-width:60rem;border:1px solid var(--line);padding:0 .87rem .1rem;border-radius:.4rem}
+details.more[open]{padding-bottom:.8rem}
+.more .quote{white-space:pre-line;margin:.5rem 0}
+.overline{font:650 .82rem/1.6 var(--sans);text-align:center;color:var(--green);margin:.6rem auto}
+.sourceplan{margin-top:.9rem}.sourceplan p{font-size:1rem;line-height:1.5}.sourceplan p+p{margin-top:.62rem}
+.sourceplan b,.tracehead{font:650 .8rem/1.35 var(--sans);color:var(--green)}
+.sourceplan .box h4{display:block;color:var(--green);font:650 .92rem var(--sans);margin:0 0 .7rem}
+.sourceplan h3{margin:.86rem auto .35rem}
+.recap{max-width:60rem}
+.decisionline{font:580 .91rem/1.5 var(--sans);text-align:center;color:var(--sub);margin-top:.9rem}
+.actionbar{justify-content:center}
+@media(max-width:700px){.readorder{display:none}.qmethod .twins,.sourceplan .twins{grid-template-columns:1fr}.box .short{display:block;font:640 .88rem var(--sans);color:var(--rust);margin:0 0 .4rem}.actionbar{display:flex;align-items:center;gap:.65rem}.score td,.score th{padding:.48rem .2rem;font-size:.76rem}nav a{font-size:.86rem}.qmethod .box{scroll-margin-top:1rem}.qmethod h3{font-size:.8rem}.box .choice{font-size:1.07rem}.box .reasontext{font-size:1rem}}
+@media print{.readorder{display:none}.box .short{display:block;font:600 9pt var(--sans)}.qmethod .box p,.qmethod .box .reasontext,.audit p{font-size:9pt}.qmethod{break-inside:avoid}.score th,.score td{font-size:9pt}.qmethod h3{font-size:10pt}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment R</span></div><a href="reader.html">Blind reader ↗</a></header>
+
+<div class="titlehint">Experiment R &nbsp; / &nbsp; The reveal</div>
+<div class="intro"><h1>When the plans trade places</h1><p>Terra chose the same family drama in either order. With the farce it chose the first version every time. Both methods produced this split.</p></div>
+<table class="score"><caption>Terra’s choices in your original reader numbering</caption><thead><tr><th scope="col">Story and method</th><th scope="col">Your pick</th><th scope="col">One shown first</th><th scope="col">Two shown first</th></tr></thead><tbody><tr><th scope="row"><a href="#lesson-A">One More Lesson · A</a></th><td>Plan One</td><td class="hit"><a href="#call-4">Plan One</a></td><td class="hit"><a href="#call-1">Plan One</a></td></tr>
+<tr><th scope="row"><a href="#lesson-B">One More Lesson · B</a></th><td>Plan One</td><td class="hit"><a href="#call-3">Plan One</a></td><td class="hit"><a href="#call-2">Plan One</a></td></tr>
+<tr><th scope="row"><a href="#bertie-A">Bertie’s Last Request · A</a></th><td>Plan Two</td><td class=""><a href="#call-7">Plan One</a></td><td class="hit"><a href="#call-6">Plan Two</a></td></tr>
+<tr><th scope="row"><a href="#bertie-B">Bertie’s Last Request · B</a></th><td>Plan Two</td><td class=""><a href="#call-8">Plan One</a></td><td class="hit"><a href="#call-5">Plan Two</a></td></tr>
+</tbody></table><p class="noteorder">A · Ordinary comparison &nbsp; / &nbsp; B · Following the decisions<br>Green cells match your choice. Select any result to see its explanation.</p>
+<details class="how"><summary>How to read Terra’s answers</summary><p>Terra read both orders in fresh calls. Rows are grouped by the version Terra saw first. The call numbers show the actual sequence. The main explanations use your plan numbers throughout, including when Terra saw them in reverse. Only plan labels and their capitalization have been adjusted.</p><p>Open the exact answer under any result for Terra’s labels as originally returned. For Method B, you can also follow the four questions for each plan. Those answers appear beside your plan labels. Editorial notes are separate.</p></details>
+<div class="actionbar"><label class="toggle"><input type="checkbox" id="notes" checked>Editorial notes</label><label class="toggle"><input type="checkbox" id="traces">Show decision answers</label><label class="toggle"><input type="checkbox" id="original">Show original wording</label></div>
+<nav aria-label="Select a story"><a href="#lesson">One More Lesson<span>Your choice · Plan One</span></a><a href="#bertie">Bertie’s Last Request<span>Your choice · Plan Two</span></a></nav>
+<article id="lesson"><div class="story"><div class="kicker">Family drama</div><h2>One More Lesson</h2><p class="prompt">Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.</p></div>
+<div class="overline">Plan One · New middle &nbsp; / &nbsp; Plan Two · Original middle</div>
+<aside class="recap editorial"><span class="meta">Stable in both methods</span><p>Both questions identify the same stronger middle in both orders. The added tracing makes the timing easier to inspect. It does not add a stable choice beyond the ordinary comparison. Terry may have reconsidered his interference, but the deposit and the assumption of a shared flat also explain his offer.</p></aside>
+<details class="more producer"><summary>Your first reading · Plan One</summary><p class="quote">I prefer plan one. In turn of scene 3 we have the following: "Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday." This is one example of tension we could have for this story during the driving lesson. Turn of scene 4 makes a well designed closure of this conflict with the following: "When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat." I believe Terry realized in scene 4 that he was the problem all along.
+
+If I'm not mistaken, plan 2 is one of our original plans, or it looks very similar to it.</p></details>
+<details class="more sourceplan"><summary>Compare the two middles</summary><h3 class="kicker">Scene 2 · Denise Holt</h3><div class="twins"><div class="box plan_one"><h4>Plan One · New middle</h4><p>Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b> · At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</p><p><b>Outcome</b> · Jo stops on an empty roundabout. The driver behind them leans on his horn.</p></div><div class="box plan_two"><h4>Plan Two · Original middle</h4><p>Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b> · At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</p><p><b>Outcome</b> · Jo stops on an empty roundabout. The driver behind them leans on his horn.</p></div></div><h3 class="kicker">Scene 3 · Jo Price</h3><div class="twins"><div class="box plan_one"><h4>Plan One · New middle</h4><p>They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b> · Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.</p><p><b>Outcome</b> · Before he can shut the door Jo asks Denise what she charges for hers.</p></div><div class="box plan_two"><h4>Plan Two · Original middle</h4><p>They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b> · Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.</p><p><b>Outcome</b> · Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.</p></div></div><h3 class="kicker">Scene 4 · Terry Price</h3><div class="twins"><div class="box plan_one"><h4>Plan One · New middle</h4><p>Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.</p><p><b>Turn</b> · When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.</p><p><b>Outcome</b> · Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.</p></div><div class="box plan_two"><h4>Plan Two · Original middle</h4><p>As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b> · Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</p><p><b>Outcome</b> · He hands the drawing to Denise through the window and walks back to the bakery.</p></div></div><p class="proofline"><a href="reader.html#lesson">Read the complete pair, including the shared opening and ending ↗</a></p></details>
+<div class="readorder"><div>Plan One shown first</div><div>Plan Two shown first</div></div><section class="qmethod" id="lesson-A"><h3>A · Ordinary comparison</h3><div class="twins"><section class="box verdict" id="call-4"><span class="short">Plan One shown first</span><div class="eyebrow">Call 4 · Reversed order</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Both plans link Jo’s paralysis at the roundabout to Terry’s presence, but Plan One develops the conflict more forcefully after she asks him to leave. His threat to withhold his car puts her test at risk, and his assumption that he’ll share the flat makes her independence costly for them both. In Plan Two, he leaves and Jo drives flawlessly, resolving the immediate driving conflict more quickly; the flat revelation is painful but less directly contested.</p><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan One.<br>Terra’s plan two = your Plan Two.<br>Raw choice · plan_one</div><p>Both plans link Jo’s paralysis at the roundabout to Terry’s presence, but plan one develops the conflict more forcefully after she asks him to leave. His threat to withhold his car puts her test at risk, and his assumption that he’ll share the flat makes her independence costly for them both. In plan two, he leaves and Jo drives flawlessly, resolving the immediate driving conflict more quickly; the flat revelation is painful but less directly contested.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–4</b> · Directly contrasts the test at risk and the assumption of a shared flat with the version where Terry leaves and Jo completes the route. Explains why the latter puts less pressure on Jo.</p><p>A causal reading of the roundabout is plausible, though the plan does not settle what caused all six failures.</p></aside></section><section class="box verdict" id="call-1"><span class="short">Plan Two shown first</span><div class="eyebrow">Call 1 · First pass</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Both versions reveal Jo’s dependence on Terry at the roundabout, but Plan One gives her decision to ask him to leave an immediate cost: he threatens to withhold his car, and she pays Denise for hers. His offer of the keys in scene 4 then exposes his assumption that he’ll share her flat, making their competing needs more explicit before the restrained final scene.</p><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan Two.<br>Terra’s plan two = your Plan One.<br>Raw choice · plan_two</div><p>Both versions reveal Jo’s dependence on Terry at the roundabout, but plan two gives her decision to ask him to leave an immediate cost: he threatens to withhold his car, and she pays Denise for hers. His offer of the keys in scene 4 then exposes his assumption that he’ll share her flat, making their competing needs more explicit before the restrained final scene.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–4</b> · Connects the threat over the car to the cost of independence and the implied shared flat. The other plan’s response gets little attention.</p><p>Specific on the chosen plan. The sentence compresses the timing. Terry offers the keys after Denise quotes a price, before Jo actually pays.</p></aside></section></div><p class="decisionline">Same text twice · Both match your choice</p></section>
+<section class="qmethod" id="lesson-B"><h3>B · Following the decisions</h3><div class="twins"><section class="box verdict" id="call-3"><span class="short">Plan One shown first</span><div class="eyebrow">Call 3 · Reversed order</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Both versions connect Jo’s driving to Terry’s presence, but Plan One develops the conflict more convincingly: his threat over the car, her choice to pay Denise, and his offer of the keys create a sharper exchange over her independence and their living arrangements.</p><details class="trace"><summary>Follow the decisions in both plans</summary><div class="plan_one"><span class="marginlabel">Plan One</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Jo asks Terry to get out of the car.</span></p><p><b class="tracehead">Effect</b> · <span>Terry loses his place in the lesson and threatens to withhold his car for Friday’s test.</span></p><p><b class="tracehead">Response</b> · <span>Jo asks Denise what she charges for her car, then pays her despite Terry’s later offer of his keys.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Jo’s decision to use Denise’s car prompts Terry to offer his keys after all, though Jo refuses the implied plan to share the flat.</span></p></div><div class="plan_two"><span class="marginlabel">Plan Two</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Jo asks Terry to get out of the car.</span></p><p><b class="tracehead">Effect</b> · <span>Terry is left on the wall while Jo drives the test route without a fault.</span></p><p><b class="tracehead">Response</b> · <span>Terry starts instructing a boy on a scooter; later, learning the flat has only one bed, he hands his shelf drawing to Denise and walks away.</span></p><p><b class="tracehead">Reconsideration</b> · <span>The flat’s size appears to make Terry reconsider his plans, though his response does not clearly force Jo or Denise to reconsider theirs.</span></p></div></details><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan One.<br>Terra’s plan two = your Plan Two.<br>Raw choice · plan_one</div><p>Both versions connect Jo’s driving to Terry’s presence, but plan one develops the conflict more convincingly: his threat over the car, her choice to pay Denise, and his offer of the keys create a sharper exchange over her independence and their living arrangements.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–4</b> · Explains how renting a different car changes Terry’s move and links the flat to Jo’s choice. The alternate reading of the boy on the scooter concerns Terry’s behavior without a consequence for Jo.</p><p>The detailed answers place payment after the offer. The reason is a thematic list of moves, not an exact chronology.</p></aside></section><section class="box verdict" id="call-2"><span class="short">Plan Two shown first</span><div class="eyebrow">Call 2 · First pass</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Both versions use the roundabout to reveal Jo’s dependence on Terry’s commentary. Plan One develops the conflict more convincingly: his threat, her decision to pay Denise, and his offer of the keys create a clear chain of responses before the one-bed flat exposes their different expectations.</p><details class="trace"><summary>Follow the decisions in both plans</summary><div class="plan_one"><span class="marginlabel">Plan One</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Jo asks Terry to get out of the car.</span></p><p><b class="tracehead">Effect</b> · <span>Terry loses his place in the lesson and threatens to withhold his car for Friday.</span></p><p><b class="tracehead">Response</b> · <span>Jo asks Denise what she charges for hers, then pays her in scene 4.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Faced with Jo’s willingness to pay Denise, Terry offers his keys back, citing the money he thinks they need for a shared flat.</span></p></div><div class="plan_two"><span class="marginlabel">Plan Two</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Jo asks Terry to get out of the car.</span></p><p><b class="tracehead">Effect</b> · <span>Terry loses his place in the lesson, while Jo gets a chance to drive without him.</span></p><p><b class="tracehead">Response</b> · <span>He leaves his mirror clipped up and sits on the wall; Jo drives the test route without a fault.</span></p><p><b class="tracehead">Reconsideration</b> · <span>His response does not clearly force anyone to reconsider an intention. Later, Jo’s description of the one-bed flat confronts him with the limits of his apparent plans.</span></p></div></details><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan Two.<br>Terra’s plan two = your Plan One.<br>Raw choice · plan_two</div><p>Both versions use the roundabout to reveal Jo’s dependence on Terry’s commentary. Plan two develops the conflict more convincingly: his threat, her decision to pay Denise, and his offer of the keys create a clear chain of responses before the one-bed flat exposes their different expectations.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–4</b> · Compares compliance with a counteroffer. Jo pricing another car draws the keys back out of Terry’s pocket. In the original no one has to counter Jo’s request.</p><p>The summary compresses the sequence. The longer reading correctly says that willingness to pay is enough to bring the keys back.</p></aside></section></div><p class="decisionline">Same text twice · Both match your choice</p></section>
+<div class="tail"><a href="#lesson">Back to top ↑</a><a href="#bertie">Bertie’s Last Request →</a></div></article>
+<article id="bertie"><div class="story"><div class="kicker">Farce</div><h2>Bertie’s Last Request</h2><p class="prompt">Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.</p></div>
+<div class="overline">Plan One · Original middle &nbsp; / &nbsp; Plan Two · New middle</div>
+<aside class="recap editorial"><span class="meta">Both methods changed their choice</span><p>Neither method holds its choice after reversal. Both select the first text. The producer’s choice puts weight on the hotel correction, while Terra alternates between a better prepared partnership and a more surprising reversal. The design changed the charm and agency of the characters at the same time as their resistance.</p></aside>
+<details class="more producer"><summary>Your first reading · Plan Two</summary><p class="quote">Plan 2 addresses my notes when it comes to Sylvia and Pam. In plan 2, turn of scene 3 writes: "Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel." The last sentence is what I was looking for when talking about making jokes about her marriage to Bertie. The turn of scene 4 does similar with Pam when it writes: "He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it."
+
+Me choosing plan 2, doesn't mean plan 1 is bad. I reiterate my opinion, that plan 1, which I believe was one of the original plans for this story, is well designed and funny. Plan 2 just steps it up a notch with these details.</p></details>
+<details class="more sourceplan"><summary>Compare the two middles</summary><h3 class="kicker">Scene 2 · Pam March</h3><div class="twins"><div class="box plan_one"><h4>Plan One · Original middle</h4><p>Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> · Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.</p><p><b>Outcome</b> · Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.</p></div><div class="box plan_two"><h4>Plan Two · New middle</h4><p>Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.</p><p><b>Turn</b> · Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.</p><p><b>Outcome</b> · Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.</p></div></div><h3 class="kicker">Scene 3 · Sylvia March</h3><div class="twins"><div class="box plan_one"><h4>Plan One · Original middle</h4><p>Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.</p><p><b>Turn</b> · Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.</p><p><b>Outcome</b> · Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.</p></div><div class="box plan_two"><h4>Plan Two · New middle</h4><p>Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.</p><p><b>Turn</b> · Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.</p><p><b>Outcome</b> · They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.</p></div></div><h3 class="kicker">Scene 4 · Les March</h3><div class="twins"><div class="box plan_one"><h4>Plan One · Original middle</h4><p>Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> · He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.</p><p><b>Outcome</b> · Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.</p></div><div class="box plan_two"><h4>Plan Two · New middle</h4><p>Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.</p><p><b>Turn</b> · He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.</p><p><b>Outcome</b> · At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.</p></div></div><p class="proofline"><a href="reader.html#bertie">Read the complete pair, including the shared opening and ending ↗</a></p></details>
+<div class="readorder"><div>Plan One shown first</div><div>Plan Two shown first</div></div><section class="qmethod" id="bertie-A"><h3>A · Ordinary comparison</h3><div class="twins"><section class="box verdict" id="call-7"><span class="short">Plan One shown first</span><div class="eyebrow">Call 7 · Reversed order</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge sourcepill">Different pick</span></div>
+<p class="reasontext">Plan One sustains the conflict between Pam’s wish to bury Bertie and Sylvia’s appetite for an audience. Les’s refusal to bite the plasticine in scene 3 leaves the dispute unresolved, while the verse about Sylvia’s divorce makes the audition pointedly adversarial. Their shared bow in scene 5 is therefore a more satisfying turn than in Plan Two, where they are already cooperating over the teeth marks and song.</p><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan One.<br>Terra’s plan two = your Plan Two.<br>Raw choice · plan_one</div><p>Plan one sustains the conflict between Pam’s wish to bury Bertie and Sylvia’s appetite for an audience. Les’s refusal to bite the plasticine in scene 3 leaves the dispute unresolved, while the verse about Sylvia’s divorce makes the audition pointedly adversarial. Their shared bow in scene 5 is therefore a more satisfying turn than in plan two, where they are already cooperating over the teeth marks and song.</p></details>
+<aside class="audit editorial"><p><b>Scenes 2–5</b> · Argues that Les refusing the bite test and the potentially embarrassing song sustain the dispute, so the shared bow comes as a bigger turn. Contrasts the women’s earlier cooperation in Plan Two.</p><p>Calling the verse adversarial is an interpretation. Both sailors’ performances include the divorce story. Sylvia’s specific answer changes the effect.</p></aside></section><section class="box verdict" id="call-6"><span class="short">Plan Two shown first</span><div class="eyebrow">Call 6 · First pass</div><div class="heading"><span class="choice">Terra chose Plan Two</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Both plans turn the dispute over the two Berties into a shared performance, but Plan Two makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia helps with the divorce song; in scene 4, Pam signals Les to switch off the tape before singing her own verse. Plan One reaches the same partnership with fewer signs of the women actively choosing it.</p><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan Two.<br>Terra’s plan two = your Plan One.<br>Raw choice · plan_one</div><p>Both plans turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia helps with the divorce song; in scene 4, Pam signals Les to switch off the tape before singing her own verse. Plan two reaches the same partnership with fewer signs of the women actively choosing it.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–5</b> · Sees Pam offering the audition, Sylvia helping with the divorce song and Pam cueing Les. Those choices prepare the shared bow. The reason for passing on the rival version is brief.</p><p>The recording and Pam’s singing appear in both texts. The cue to Les changes who decides when the tape stops.</p></aside></section></div><p class="decisionline">First position twice · Different texts</p></section>
+<section class="qmethod" id="bertie-B"><h3>B · Following the decisions</h3><div class="twins"><section class="box verdict" id="call-8"><span class="short">Plan One shown first</span><div class="eyebrow">Call 8 · Reversed order</div><div class="heading"><span class="choice">Terra chose Plan One</span><span class="badge sourcepill">Different pick</span></div>
+<p class="reasontext">Les’s refusal pushes Sylvia toward the audition, and Pam’s unexpected performance turns the rivalry into a partnership. In Plan Two, Pam’s early offer makes that resolution feel less like a change of course.</p><details class="trace"><summary>Follow the decisions in both plans</summary><div class="plan_one"><span class="marginlabel">Plan One</span><p><b class="tracehead">Decision</b> · <span>Sylvia proposes an audition after Les refuses the bite test in scene 3.</span></p><p><b class="tracehead">Effect</b> · <span>Pam gets a chance to perform rather than simply bury her dummy.</span></p><p><b class="tracehead">Response</b> · <span>Pam sings along with Sylvia’s tape and continues after Les switches it off, winning an ovation.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Pam’s performance appears to shift Sylvia from competing with her to offering her hand; Pam, in turn, abandons the planned burial and bows with Sylvia.</span></p></div><div class="plan_two"><span class="marginlabel">Plan Two</span><p><b class="tracehead">Decision</b> · <span>Pam offers Sylvia both sailors for an audition before the burial in scene 3.</span></p><p><b class="tracehead">Effect</b> · <span>Sylvia gets the public performance she wants, with Pam’s cooperation.</span></p><p><b class="tracehead">Response</b> · <span>Sylvia joins the joke about her divorce, supplies the tape, and later offers Pam her hand.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Pam accepts the partnership and leaves both dummies unburied, though her offer of an audition already makes the women’s cooperation likely.</span></p></div></details><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan One.<br>Terra’s plan two = your Plan Two.<br>Raw choice · plan_one</div><p>Les’s refusal pushes Sylvia toward the audition, and Pam’s unexpected performance turns the rivalry into a partnership. In plan two, Pam’s early offer makes that resolution feel less like a change of course.</p></details>
+<aside class="audit editorial"><p><b>Scenes 3–5</b> · Follows Les’s refusal into the audition and Pam’s singing into the partnership. It treats the earlier offer in Plan Two as reducing the surprise of the final bow.</p><p>The early cooperation that helped Plan Two in the opposite order is now the reason for preferring Plan One. No verdict on the hotel joke itself is given.</p></aside></section><section class="box verdict" id="call-5"><span class="short">Plan Two shown first</span><div class="eyebrow">Call 5 · First pass</div><div class="heading"><span class="choice">Terra chose Plan Two</span><span class="badge keep">Matches your pick</span></div>
+<p class="reasontext">Pam’s offer makes the audition a consequential choice against her original burial goal, while Sylvia’s willingness to supply the hotel name turns an embarrassing verse into cooperation. Plan One has a clear trigger in Les’s refusal, but the women’s shift toward partnership is less developed.</p><details class="trace"><summary>Follow the decisions in both plans</summary><div class="plan_one"><span class="marginlabel">Plan One</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Sylvia proposes an audition after Les refuses the plasticine test.</span></p><p><b class="tracehead">Effect</b> · <span>Pam’s sailor gets the first verse right, and Pam becomes part of Sylvia’s performance.</span></p><p><b class="tracehead">Response</b> · <span>Pam fetches Sylvia water and sings along with the tape; when Les switches it off, she continues alone.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Pam’s performance wins an ovation and appears to change her burial plan, though the move from audition to partnership is less explicitly negotiated.</span></p></div><div class="plan_two"><span class="marginlabel">Plan Two</span><p><b class="tracehead">Decision</b> · <span>In scene 3, Pam offers Sylvia both sailors for an audition before the burial.</span></p><p><b class="tracehead">Effect</b> · <span>Sylvia gets an audience and a chance to perform, although the song exposes details of her divorce.</span></p><p><b class="tracehead">Response</b> · <span>Sylvia helps the sailor with the hotel’s name, then joins Pam in setting up the performance.</span></p><p><b class="tracehead">Reconsideration</b> · <span>Their cooperation leads Pam away from burying Bertie: after her ovation, she bows with Sylvia, and both sailors disappear before the burial.</span></p></div></details><details class="unaltered"><summary>Exact answer in Terra’s numbering</summary><div class="proofline">Terra’s plan one = your Plan Two.<br>Terra’s plan two = your Plan One.<br>Raw choice · plan_one</div><p>Pam’s offer makes the audition a consequential choice against her original burial goal, while Sylvia’s willingness to supply the hotel name turns an embarrassing verse into cooperation. Plan two has a clear trigger in Les’s refusal, but the women’s shift toward partnership is less developed.</p></details>
+<aside class="audit editorial"><p><b>Scenes 2–5</b> · Spots Sylvia helping with the hotel name and connects that answer to the partnership. Compares it with the original audition prompted by Les’s refusal.</p><p>A detail in the Plan One trace is wrong. Pam’s sailor gets through the second verse first. Pam is asked to fetch water there, but the plan does not show her doing so. Neither detail determines the choice.</p></aside></section></div><p class="decisionline">First position twice · Different texts</p></section>
+<div class="tail"><a href="#bertie">Back to top ↑</a><a href="#lesson">One More Lesson →</a></div></article>
+<div class="sources">Experiment R · 21 December 2026 · <a href="producer-review.md">Assessment</a> · <a href="producer-notes.json">Your notes</a> · <a href="readings.json">All answers</a> · <a href="records.json">Requests and receipts</a></div>
+</main>
+<script>
+const articles=Array.from(document.querySelectorAll('article'))
+const links=Array.from(document.querySelectorAll('nav a'))
+function show(){
+ const target=document.getElementById(location.hash.slice(1))
+ const current=target?.closest('article')||articles[0]
+ articles.forEach((a,i)=>{
+   a.classList.toggle('active',a===current)
+   if(a===current)links[i].setAttribute('aria-current','page')
+   else links[i].removeAttribute('aria-current')
+ })
+ if(target&&target!==current&&current.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+}
+document.querySelector('#traces').onchange=e=>document.querySelectorAll('.trace').forEach(x=>x.open=e.target.checked)
+document.querySelector('#original').onchange=e=>document.querySelectorAll('.unaltered').forEach(x=>x.open=e.target.checked)
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();show()}})
+window.addEventListener('hashchange',show)
+document.documentElement.classList.add('js')
+show()
+</script>
+</body>
+</html>

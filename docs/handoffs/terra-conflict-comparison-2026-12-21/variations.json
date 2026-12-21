@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "authorship": "Offline alternatives by the assistant. Scene text only. Unchanged scenes come from Experiment O.",
+  "stories": [
+    {
+      "slug": "lesson",
+      "scenes": {
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.",
+          "outcome": "Before he can shut the door Jo asks Denise what she charges for hers."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.",
+          "turn": "When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.",
+          "outcome": "Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits."
+        }
+      }
+    },
+    {
+      "slug": "bertie",
+      "scenes": {
+        "scene_2": {
+          "viewpoint": "Pam March",
+          "summary": "Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.",
+          "turn": "Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.",
+          "outcome": "Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework."
+        },
+        "scene_3": {
+          "viewpoint": "Sylvia March",
+          "summary": "Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.",
+          "turn": "Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.",
+          "outcome": "They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water."
+        },
+        "scene_4": {
+          "viewpoint": "Les March",
+          "summary": "Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.",
+          "turn": "He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.",
+          "outcome": "At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up."
+        }
+      }
+    }
+  ]
+}

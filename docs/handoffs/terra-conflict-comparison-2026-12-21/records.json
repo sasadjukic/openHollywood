@@ -1,0 +1,994 @@
+{
+  "study": "Experiment R - comparison of matched middles v1",
+  "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+  "usage": {
+    "A": {
+      "calls": 4,
+      "input": 6392,
+      "output": 406,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.010020"
+    },
+    "B": {
+      "calls": 4,
+      "input": 6908,
+      "output": 1174,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.01450500"
+    },
+    "total": {
+      "calls": 8,
+      "input": 13300,
+      "output": 1580,
+      "cached": 0,
+      "reasoning": 0,
+      "estimated_usd": "0.02452500"
+    }
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "964270f19ae9993dd66585d3f7d76e6e077ffafdaca1c089b4fc10632c5df8b3",
+      "parent_sha256": [
+        "d1e00313ddc37a8415d321cf4d063da8bf440f6a978fd573015c7ff99769d3ec",
+        "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a"
+      ],
+      "request_sha256": "15406d1dedae24871009b37e05fbc464d5991fecebb102527a9006e03bc7ad83",
+      "terra_sha256": "f875b2a7b9252b0d34e2207cb3b2e19976dbf90ee66da5a42e8bbf79e272025c",
+      "input_versions": [
+        "eb0cc7e8-e59d-5aa6-9f71-1009c753626e",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "5002861a-01aa-56b0-9b26-d01753266023",
+        "2bd8866a-b977-55da-ac94-3a3e2a1f120b",
+        "c428e455-9eea-56ee-bc2e-1d4ee62831cc"
+      ],
+      "time": "2026-12-21T19:46:00.059613+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1540,
+      "finished": "2026-12-21T19:46:04.579071+00:00",
+      "state": "valid",
+      "counted_usd": "0.0024",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f875b2a7b9252b0d34e2207cb3b2e19976dbf90ee66da5a42e8bbf79e272025c",
+        "input": 1540,
+        "output": 95,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1540,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:00+00:00",
+        "total_ms": 5831,
+        "estimated_usd": "0.0024"
+      },
+      "response": {
+        "choice": "plan_two",
+        "reason": "Both versions reveal Jo’s dependence on Terry at the roundabout, but plan two gives her decision to ask him to leave an immediate cost: he threatens to withhold his car, and she pays Denise for hers. His offer of the keys in scene 4 then exposes his assumption that he’ll share her flat, making their competing needs more explicit before the restrained final scene."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Jo Price\",\n      \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n    },\n    \"person_2\": {\n      \"name\": \"Terry Price\",\n      \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n    },\n    \"person_3\": {\n      \"name\": \"Denise Holt\",\n      \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n      \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n      \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n      \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.\",\n      \"outcome\": \"Before he can shut the door Jo asks Denise what she charges for hers.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.\",\n      \"turn\": \"When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.\",\n      \"outcome\": \"Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "kind": "comparison",
+      "method": "B",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "964270f19ae9993dd66585d3f7d76e6e077ffafdaca1c089b4fc10632c5df8b3",
+      "parent_sha256": [
+        "d1e00313ddc37a8415d321cf4d063da8bf440f6a978fd573015c7ff99769d3ec",
+        "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a"
+      ],
+      "request_sha256": "407a667ce848533f7e5fe6a0fafbfde8a724d2bd500ae15e10b49296de91e86d",
+      "terra_sha256": "f7c8311fbc76342063fb3f5e9dc1bd6997af3c97eff93c37e2d64e1efa9cf1bf",
+      "input_versions": [
+        "eb0cc7e8-e59d-5aa6-9f71-1009c753626e",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "2ebe9fad-7383-522b-ad4a-8baad94615ef",
+        "2bd8866a-b977-55da-ac94-3a3e2a1f120b",
+        "c428e455-9eea-56ee-bc2e-1d4ee62831cc"
+      ],
+      "time": "2026-12-21T19:46:05.415332+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1669,
+      "finished": "2026-12-21T19:46:14.290011+00:00",
+      "state": "valid",
+      "counted_usd": "0.00343625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f7c8311fbc76342063fb3f5e9dc1bd6997af3c97eff93c37e2d64e1efa9cf1bf",
+        "input": 1669,
+        "output": 270,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1669,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:05+00:00",
+        "total_ms": 9470,
+        "estimated_usd": "0.00343625"
+      },
+      "response": {
+        "plan_one": {
+          "decision": "In scene 3, Jo asks Terry to get out of the car.",
+          "change": "Terry loses his place in the lesson, while Jo gets a chance to drive without him.",
+          "response": "He leaves his mirror clipped up and sits on the wall; Jo drives the test route without a fault.",
+          "reconsideration": "His response does not clearly force anyone to reconsider an intention. Later, Jo’s description of the one-bed flat confronts him with the limits of his apparent plans."
+        },
+        "plan_two": {
+          "decision": "In scene 3, Jo asks Terry to get out of the car.",
+          "change": "Terry loses his place in the lesson and threatens to withhold his car for Friday.",
+          "response": "Jo asks Denise what she charges for hers, then pays her in scene 4.",
+          "reconsideration": "Faced with Jo’s willingness to pay Denise, Terry offers his keys back, citing the money he thinks they need for a shared flat."
+        },
+        "choice": "plan_two",
+        "reason": "Both versions use the roundabout to reveal Jo’s dependence on Terry’s commentary. Plan two develops the conflict more convincingly: his threat, her decision to pay Denise, and his offer of the keys create a clear chain of responses before the one-bed flat exposes their different expectations."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\nConsider the first four questions for each plan before comparing them.\n1. Which character makes a consequential decision?\n2. What does that decision change for another character?\n3. How does that character respond?\n4. Does their response force somebody to reconsider what they intended to do?\n5. Which version develops its conflict more convincingly?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Jo Price\",\n      \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n    },\n    \"person_2\": {\n      \"name\": \"Terry Price\",\n      \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n    },\n    \"person_3\": {\n      \"name\": \"Denise Holt\",\n      \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n      \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n      \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n      \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.\",\n      \"outcome\": \"Before he can shut the door Jo asks Denise what she charges for hers.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.\",\n      \"turn\": \"When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.\",\n      \"outcome\": \"Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "plan_one": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "plan_two": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan_one",
+            "plan_two",
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "kind": "comparison",
+      "method": "B",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "964270f19ae9993dd66585d3f7d76e6e077ffafdaca1c089b4fc10632c5df8b3",
+      "parent_sha256": [
+        "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+        "d1e00313ddc37a8415d321cf4d063da8bf440f6a978fd573015c7ff99769d3ec"
+      ],
+      "request_sha256": "50de8aee7d41a061cfcb9667e885acc08b20753a60e589419a01f81d18d3e7fd",
+      "terra_sha256": "7cc835ad1fa0678d018b5e09d457a1a4889e458ac54eb5d28c573696835cb96e",
+      "input_versions": [
+        "eb0cc7e8-e59d-5aa6-9f71-1009c753626e",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "c1bee494-62f2-5cc4-beb1-25f2a9a8ee9d",
+        "c428e455-9eea-56ee-bc2e-1d4ee62831cc",
+        "2bd8866a-b977-55da-ac94-3a3e2a1f120b"
+      ],
+      "time": "2026-12-21T19:46:16.054377+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1669,
+      "finished": "2026-12-21T19:46:24.953725+00:00",
+      "state": "valid",
+      "counted_usd": "0.00364625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "7cc835ad1fa0678d018b5e09d457a1a4889e458ac54eb5d28c573696835cb96e",
+        "input": 1669,
+        "output": 312,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1669,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:15+00:00",
+        "total_ms": 10386,
+        "estimated_usd": "0.00364625"
+      },
+      "response": {
+        "plan_one": {
+          "decision": "In scene 3, Jo asks Terry to get out of the car.",
+          "change": "Terry loses his place in the lesson and threatens to withhold his car for Friday’s test.",
+          "response": "Jo asks Denise what she charges for her car, then pays her despite Terry’s later offer of his keys.",
+          "reconsideration": "Jo’s decision to use Denise’s car prompts Terry to offer his keys after all, though Jo refuses the implied plan to share the flat."
+        },
+        "plan_two": {
+          "decision": "In scene 3, Jo asks Terry to get out of the car.",
+          "change": "Terry is left on the wall while Jo drives the test route without a fault.",
+          "response": "Terry starts instructing a boy on a scooter; later, learning the flat has only one bed, he hands his shelf drawing to Denise and walks away.",
+          "reconsideration": "The flat’s size appears to make Terry reconsider his plans, though his response does not clearly force Jo or Denise to reconsider theirs."
+        },
+        "choice": "plan_one",
+        "reason": "Both versions connect Jo’s driving to Terry’s presence, but plan one develops the conflict more convincingly: his threat over the car, her choice to pay Denise, and his offer of the keys create a sharper exchange over her independence and their living arrangements."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\nConsider the first four questions for each plan before comparing them.\n1. Which character makes a consequential decision?\n2. What does that decision change for another character?\n3. How does that character respond?\n4. Does their response force somebody to reconsider what they intended to do?\n5. Which version develops its conflict more convincingly?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Jo Price\",\n      \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n    },\n    \"person_2\": {\n      \"name\": \"Terry Price\",\n      \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n    },\n    \"person_3\": {\n      \"name\": \"Denise Holt\",\n      \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.\",\n      \"outcome\": \"Before he can shut the door Jo asks Denise what she charges for hers.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.\",\n      \"turn\": \"When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.\",\n      \"outcome\": \"Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n      \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n      \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n      \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "plan_one": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "plan_two": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan_one",
+            "plan_two",
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 4,
+      "case": 1,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "964270f19ae9993dd66585d3f7d76e6e077ffafdaca1c089b4fc10632c5df8b3",
+      "parent_sha256": [
+        "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+        "d1e00313ddc37a8415d321cf4d063da8bf440f6a978fd573015c7ff99769d3ec"
+      ],
+      "request_sha256": "82e23c35a923fbd66e93ff583ff4af6dfb72a3848e6691d2b56d1e4c9019819e",
+      "terra_sha256": "00c0550ef8d8d92ec67b02e9fdab5bf487639585c8093f41a5bacd27b2879f68",
+      "input_versions": [
+        "eb0cc7e8-e59d-5aa6-9f71-1009c753626e",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "30116a9c-3cb8-5e19-aee6-0ba77fd7e2c2",
+        "c428e455-9eea-56ee-bc2e-1d4ee62831cc",
+        "2bd8866a-b977-55da-ac94-3a3e2a1f120b"
+      ],
+      "time": "2026-12-21T19:46:25.744967+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1540,
+      "finished": "2026-12-21T19:46:32.667295+00:00",
+      "state": "valid",
+      "counted_usd": "0.002475",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "00c0550ef8d8d92ec67b02e9fdab5bf487639585c8093f41a5bacd27b2879f68",
+        "input": 1540,
+        "output": 110,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1540,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:25+00:00",
+        "total_ms": 7424,
+        "estimated_usd": "0.002475"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Both plans link Jo’s paralysis at the roundabout to Terry’s presence, but plan one develops the conflict more forcefully after she asks him to leave. His threat to withhold his car puts her test at risk, and his assumption that he’ll share the flat makes her independence costly for them both. In plan two, he leaves and Jo drives flawlessly, resolving the immediate driving conflict more quickly; the flat revelation is painful but less directly contested."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Jo Price\",\n      \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n    },\n    \"person_2\": {\n      \"name\": \"Terry Price\",\n      \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n    },\n    \"person_3\": {\n      \"name\": \"Denise Holt\",\n      \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.\",\n      \"outcome\": \"Before he can shut the door Jo asks Denise what she charges for hers.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.\",\n      \"turn\": \"When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.\",\n      \"outcome\": \"Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n      \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n      \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Denise Holt\",\n      \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n      \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n      \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n      \"turn\": \"Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.\",\n      \"outcome\": \"Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Terry Price\",\n      \"summary\": \"As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n      \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n      \"outcome\": \"He hands the drawing to Denise through the window and walks back to the bakery.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Jo Price\",\n      \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n      \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n      \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "kind": "comparison",
+      "method": "B",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f",
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b"
+      ],
+      "request_sha256": "64e03ce60bc24c700244df6b2747fb37ba5bc945152ce1b2d8b328a655bef029",
+      "terra_sha256": "80b344db7a0fc13a745ae406f23c7fb960c8a79eb7b7ccee3f1a438aa7a2931c",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "a16e55cc-e543-58d6-a6d4-31393ba43acf",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c"
+      ],
+      "time": "2026-12-21T19:46:33.378510+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1785,
+      "finished": "2026-12-21T19:46:42.610656+00:00",
+      "state": "valid",
+      "counted_usd": "0.00377625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "80b344db7a0fc13a745ae406f23c7fb960c8a79eb7b7ccee3f1a438aa7a2931c",
+        "input": 1785,
+        "output": 309,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1785,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:33+00:00",
+        "total_ms": 9720,
+        "estimated_usd": "0.00377625"
+      },
+      "response": {
+        "plan_one": {
+          "decision": "In scene 3, Pam offers Sylvia both sailors for an audition before the burial.",
+          "change": "Sylvia gets an audience and a chance to perform, although the song exposes details of her divorce.",
+          "response": "Sylvia helps the sailor with the hotel’s name, then joins Pam in setting up the performance.",
+          "reconsideration": "Their cooperation leads Pam away from burying Bertie: after her ovation, she bows with Sylvia, and both sailors disappear before the burial."
+        },
+        "plan_two": {
+          "decision": "In scene 3, Sylvia proposes an audition after Les refuses the plasticine test.",
+          "change": "Pam’s sailor gets the first verse right, and Pam becomes part of Sylvia’s performance.",
+          "response": "Pam fetches Sylvia water and sings along with the tape; when Les switches it off, she continues alone.",
+          "reconsideration": "Pam’s performance wins an ovation and appears to change her burial plan, though the move from audition to partnership is less explicitly negotiated."
+        },
+        "choice": "plan_one",
+        "reason": "Pam’s offer makes the audition a consequential choice against her original burial goal, while Sylvia’s willingness to supply the hotel name turns an embarrassing verse into cooperation. Plan two has a clear trigger in Les’s refusal, but the women’s shift toward partnership is less developed."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_two"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\nConsider the first four questions for each plan before comparing them.\n1. Which character makes a consequential decision?\n2. What does that decision change for another character?\n3. How does that character respond?\n4. Does their response force somebody to reconsider what they intended to do?\n5. Which version develops its conflict more convincingly?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "plan_one": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "plan_two": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan_one",
+            "plan_two",
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 6,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 1,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f",
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b"
+      ],
+      "request_sha256": "bf912c175c69d9d5dac3ddcf7be66a1d016853f487c437f67621f70f76f3a666",
+      "terra_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "23d00ffc-7527-5572-bb8f-1dfe8d7ba8c2",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c"
+      ],
+      "time": "2026-12-21T19:46:43.367779+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T19:46:47.595443+00:00",
+      "state": "valid",
+      "counted_usd": "0.002555",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "acc363a5dcae14e30f4e09d89bcd3dce2b5404b15ced01a81e1f18264a5ad58f",
+        "input": 1656,
+        "output": 97,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:43+00:00",
+        "total_ms": 4718,
+        "estimated_usd": "0.002555"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Both plans turn the dispute over the two Berties into a shared performance, but plan one makes that shift more convincing. In scene 3, Pam offers Sylvia an audition and Sylvia helps with the divorce song; in scene 4, Pam signals Les to switch off the tape before singing her own verse. Plan two reaches the same partnership with fewer signs of the women actively choosing it."
+      },
+      "decoded": {
+        "version": "alternative",
+        "reader": "plan_two"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "kind": "comparison",
+      "method": "A",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b",
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f"
+      ],
+      "request_sha256": "d3dcc63220907e7013471c3e2db65fc794ff0a9d3ce44b8703412b468144142d",
+      "terra_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "b740335d-79a4-55a4-be39-0ed0d9e86a14",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4"
+      ],
+      "time": "2026-12-21T19:46:48.342506+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1656,
+      "finished": "2026-12-21T19:46:53.278006+00:00",
+      "state": "valid",
+      "counted_usd": "0.00259",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e423c42892310a3ef9a8d1a028c7275fcbe3a14bc0788158d1c3023805afec7d",
+        "input": 1656,
+        "output": 104,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1656,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:48+00:00",
+        "total_ms": 5448,
+        "estimated_usd": "0.00259"
+      },
+      "response": {
+        "choice": "plan_one",
+        "reason": "Plan one sustains the conflict between Pam’s wish to bury Bertie and Sylvia’s appetite for an audience. Les’s refusal to bite the plasticine in scene 3 leaves the dispute unresolved, while the verse about Sylvia’s divorce makes the audition pointedly adversarial. Their shared bow in scene 5 is therefore a more satisfying turn than in plan two, where they are already cooperating over the teeth marks and song."
+      },
+      "decoded": {
+        "version": "original",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\n1. Which version develops its central conflict more convincingly, and why?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 8,
+      "case": 2,
+      "kind": "comparison",
+      "method": "B",
+      "order": 2,
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "9913b33c2cfab815b085f0168dfba9138ae44e53fcfca80de5d4d5e240e62b0c",
+      "parent_sha256": [
+        "8b540978bd16ea34be1b95343b9c10ffa23ae99c41f3489c9f75da0df26caa2b",
+        "12afbf19d9fd2b030a13fe7235fc35cdb982a17db5ba305afe25a1b6fa6b324f"
+      ],
+      "request_sha256": "db39efdb0f9548ff559f8ecc4d8c83e9a6e097734b6576bffaa6bbb50dfde3f6",
+      "terra_sha256": "42a0ab43d4268cf74bb442b7609ada269c220ef6ec8c57a34ffbee2b51769e14",
+      "input_versions": [
+        "6e51d5de-bdd8-5a71-a8e8-790a1827175a",
+        "ac166120-7d5b-5d6b-bcc3-356e9ab76853",
+        "3890d114-ea77-52de-91e9-f5aa1bfaa5aa",
+        "d397e01d-66ca-55f7-90b7-90a1f319b23c",
+        "5158ca1c-3139-54d3-8574-8c39b4a4a5c4"
+      ],
+      "time": "2026-12-21T19:46:54.127944+00:00",
+      "protocol_sha256": "a74cc7b125ffabe7a4a8682cc8ae5d5f5c3bcf62a6fdbf167814ab8892fb6ebb",
+      "reserved_usd": "0.015",
+      "counted_input": 1785,
+      "finished": "2026-12-21T19:47:02.811566+00:00",
+      "state": "valid",
+      "counted_usd": "0.00364625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "42a0ab43d4268cf74bb442b7609ada269c220ef6ec8c57a34ffbee2b51769e14",
+        "input": 1785,
+        "output": 283,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1785,
+        "status": "completed",
+        "created_at": "2026-12-21T19:46:53+00:00",
+        "total_ms": 9214,
+        "estimated_usd": "0.00364625"
+      },
+      "response": {
+        "plan_one": {
+          "decision": "Sylvia proposes an audition after Les refuses the bite test in scene 3.",
+          "change": "Pam gets a chance to perform rather than simply bury her dummy.",
+          "response": "Pam sings along with Sylvia’s tape and continues after Les switches it off, winning an ovation.",
+          "reconsideration": "Pam’s performance appears to shift Sylvia from competing with her to offering her hand; Pam, in turn, abandons the planned burial and bows with Sylvia."
+        },
+        "plan_two": {
+          "decision": "Pam offers Sylvia both sailors for an audition before the burial in scene 3.",
+          "change": "Sylvia gets the public performance she wants, with Pam’s cooperation.",
+          "response": "Sylvia joins the joke about her divorce, supplies the tape, and later offers Pam her hand.",
+          "reconsideration": "Pam accepts the partnership and leaves both dummies unburied, though her offer of an audition already makes the women’s cooperation likely."
+        },
+        "choice": "plan_one",
+        "reason": "Les’s refusal pushes Sylvia toward the audition, and Pam’s unexpected performance turns the rivalry into a partnership. In plan two, Pam’s early offer makes that resolution feel less like a change of course."
+      },
+      "decoded": {
+        "version": "original",
+        "reader": "plan_one"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reading two short story plans for the same writing prompt. Both have the same cast. Read both plans in full and compare them on their own merits. Ground your answers in specific moments in both plans. Identify the scenes when useful. Do not invent events or suggest revisions.\n\nConsider the first four questions for each plan before comparing them.\n1. Which character makes a consequential decision?\n2. What does that decision change for another character?\n3. How does that character respond?\n4. Does their response force somebody to reconsider what they intended to do?\n5. Which version develops its conflict more convincingly?\n\nChoose plan_one or plan_two if you prefer one. Choose tie if both work equally well or neither if neither works. Give a concise comparative reason for the choice."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.\",\n  \"cast\": {\n    \"person_1\": {\n      \"name\": \"Sylvia March\",\n      \"motivation\": \"Give the act one last good house and get her name back on the bill.\"\n    },\n    \"person_2\": {\n      \"name\": \"Pam March\",\n      \"motivation\": \"Bury the little brute that had the best room in her house for nineteen years.\"\n    },\n    \"person_3\": {\n      \"name\": \"Les March\",\n      \"motivation\": \"Get his father’s funeral finished before the brass band booked for the next service starts up outside.\"\n    }\n  },\n  \"plan_one\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.\",\n      \"outcome\": \"Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.\",\n      \"outcome\": \"Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.\",\n      \"outcome\": \"Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  },\n  \"plan_two\": {\n    \"scene_1\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.\",\n      \"turn\": \"Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.\",\n      \"outcome\": \"Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead.\"\n    },\n    \"scene_2\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.\",\n      \"turn\": \"Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.\",\n      \"outcome\": \"Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework.\"\n    },\n    \"scene_3\": {\n      \"viewpoint\": \"Sylvia March\",\n      \"summary\": \"Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.\",\n      \"turn\": \"Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.\",\n      \"outcome\": \"They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water.\"\n    },\n    \"scene_4\": {\n      \"viewpoint\": \"Les March\",\n      \"summary\": \"Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.\",\n      \"turn\": \"He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.\",\n      \"outcome\": \"At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up.\"\n    },\n    \"scene_5\": {\n      \"viewpoint\": \"Pam March\",\n      \"summary\": \"The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.\",\n      \"turn\": \"At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.\",\n      \"outcome\": \"On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue.\"\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "plan_one": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "plan_two": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "response": {
+                  "type": "string"
+                },
+                "reconsideration": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "decision",
+                "change",
+                "response",
+                "reconsideration"
+              ],
+              "additionalProperties": false
+            },
+            "choice": {
+              "type": "string",
+              "enum": [
+                "plan_one",
+                "plan_two",
+                "tie",
+                "neither"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan_one",
+            "plan_two",
+            "choice",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

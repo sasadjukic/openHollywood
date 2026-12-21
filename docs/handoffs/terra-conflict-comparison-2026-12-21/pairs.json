@@ -1,0 +1,173 @@
+{
+  "study": "Experiment R · Blind reading",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "genre": "Family drama",
+      "writing_prompt": "Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.",
+      "cast": {
+        "person_1": {
+          "name": "Jo Price",
+          "motivation": "Pass on Friday and take the delivery round that comes with a flat above the shop."
+        },
+        "person_2": {
+          "name": "Terry Price",
+          "motivation": "Get Jo through the test while he can still teach her something."
+        },
+        "person_3": {
+          "name": "Denise Holt",
+          "motivation": "Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car."
+        }
+      },
+      "plan_one": {
+        "scene_1": {
+          "viewpoint": "Jo Price",
+          "summary": "Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.",
+          "turn": "He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.",
+          "outcome": "Jo looks at Denise. Denise unlocks the rear door."
+        },
+        "scene_2": {
+          "viewpoint": "Denise Holt",
+          "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+          "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+          "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+        },
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.",
+          "outcome": "Before he can shut the door Jo asks Denise what she charges for hers."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.",
+          "turn": "When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.",
+          "outcome": "Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits."
+        },
+        "scene_5": {
+          "viewpoint": "Jo Price",
+          "summary": "On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.",
+          "turn": "He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.",
+          "outcome": "Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty."
+        }
+      },
+      "plan_two": {
+        "scene_1": {
+          "viewpoint": "Jo Price",
+          "summary": "Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.",
+          "turn": "He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.",
+          "outcome": "Jo looks at Denise. Denise unlocks the rear door."
+        },
+        "scene_2": {
+          "viewpoint": "Denise Holt",
+          "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+          "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+          "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+        },
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. He leaves his mirror clipped up and takes a seat on the wall.",
+          "outcome": "Jo drives the test route without a fault. On the second circuit Terry is telling a boy on a scooter how to take a corner."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "As they draw up Terry hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+          "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+          "outcome": "He hands the drawing to Denise through the window and walks back to the bakery."
+        },
+        "scene_5": {
+          "viewpoint": "Jo Price",
+          "summary": "On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.",
+          "turn": "He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.",
+          "outcome": "Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty."
+        }
+      }
+    },
+    {
+      "slug": "bertie",
+      "title": "Bertie’s Last Request",
+      "genre": "Farce",
+      "writing_prompt": "Write a silly farce about a famous ventriloquist’s funeral. His two former wives have each been asked to bring his dummy.",
+      "cast": {
+        "person_1": {
+          "name": "Sylvia March",
+          "motivation": "Give the act one last good house and get her name back on the bill."
+        },
+        "person_2": {
+          "name": "Pam March",
+          "motivation": "Bury the little brute that had the best room in her house for nineteen years."
+        },
+        "person_3": {
+          "name": "Les March",
+          "motivation": "Get his father’s funeral finished before the brass band booked for the next service starts up outside."
+        }
+      },
+      "plan_one": {
+        "scene_1": {
+          "viewpoint": "Les March",
+          "summary": "Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.",
+          "turn": "Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.",
+          "outcome": "Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead."
+        },
+        "scene_2": {
+          "viewpoint": "Pam March",
+          "summary": "Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.",
+          "turn": "Pam pulls up the trouser leg of her sailor. She stitched six teeth marks in that wooden shin after Les tried to eat him as a baby.",
+          "outcome": "Sylvia rolls up the other sailor’s trousers. His teeth marks are on the opposite leg. Les is asked to bite a piece of plasticine."
+        },
+        "scene_3": {
+          "viewpoint": "Sylvia March",
+          "summary": "Les refuses. Sylvia suggests an audition for the now substantial audience in the chapel. The real Bertie will know the second verse of the song the BBC cut from the Christmas special.",
+          "turn": "Pam’s sailor gets through the verse first. It contains a very accurate account of the circumstances of Sylvia’s divorce.",
+          "outcome": "Sylvia sits both sailors on the edge of the pulpit and asks Pam to fetch her a glass of water."
+        },
+        "scene_4": {
+          "viewpoint": "Les March",
+          "summary": "Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.",
+          "turn": "He follows the low part to the bottom of the pulpit. Sylvia has taken her late husband’s old tape machine to the funeral. Pam has been singing along with it.",
+          "outcome": "Les switches off the tape. Pam carries on into a third verse about her own divorce. Outside, the band strikes up."
+        },
+        "scene_5": {
+          "viewpoint": "Pam March",
+          "summary": "The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.",
+          "turn": "At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.",
+          "outcome": "On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue."
+        }
+      },
+      "plan_two": {
+        "scene_1": {
+          "viewpoint": "Les March",
+          "summary": "Pam has bought a child’s coffin for Bertie, a small wooden sailor with a squint. She has paid extra for it to ride beside her husband’s. Les has got the undertaker down to one hearse.",
+          "turn": "Sylvia steps out of a taxi with Bertie under her arm. From inside the little coffin comes the sound of a man clearing his throat.",
+          "outcome": "Pam orders Les to open it. A second Bertie sits up and asks which of the two old girls is dead."
+        },
+        "scene_2": {
+          "viewpoint": "Pam March",
+          "summary": "Les finds the spring in the small of the dummy’s back. The undertaker has been trying to close the lid on it. Sylvia is signing the order of service for a queue of elderly fans. Both women have the same last request in their ex-husband’s hand.",
+          "turn": "Pam rolls up her sailor’s trousers to show Sylvia the six teeth marks Les left in his shin as a baby. Together they find a matching set on the opposite leg of Sylvia’s sailor.",
+          "outcome": "Les bites into a piece of yellow plasticine for them. Neither set allows for his new bridgework."
+        },
+        "scene_3": {
+          "viewpoint": "Sylvia March",
+          "summary": "Pam offers Sylvia both sailors for an audition before the burial. The congregation can pick the real Bertie by a show of hands. Sylvia suggests the song the BBC cut from the Christmas special.",
+          "turn": "Pam’s sailor sings the second verse, a very accurate account of Sylvia’s divorce. Sylvia helps him out with the name of the hotel.",
+          "outcome": "They sit the sailors on the edge of the pulpit. Pam fetches Sylvia a glass of water."
+        },
+        "scene_4": {
+          "viewpoint": "Les March",
+          "summary": "Sylvia drinks. Both sailors go on singing, in harmony. Les recognizes the high part. It used to come through the bathroom door every Sunday while his father did his hair in the sink.",
+          "turn": "He follows the low part to the bottom of the pulpit. Sylvia has brought her late husband’s old tape machine. Pam is singing along with it.",
+          "outcome": "At Pam’s nod Les switches off the tape. She sings the third verse about her own divorce. Outside, the band strikes up."
+        },
+        "scene_5": {
+          "viewpoint": "Pam March",
+          "summary": "The chapel gives Pam a standing ovation. Sylvia holds out a hand to her. Pam looks at the two sailors, takes Sylvia’s hand and bows with her.",
+          "turn": "At the graveside Les discovers that both dummies have gone. The little coffin has been filled with orders of service.",
+          "outcome": "On Monday he gets a call from a theatre in Blackpool. They can give the ladies a fortnight in August if he can tell them which one is willing to work blue."
+        }
+      }
+    }
+  ]
+}

@@ -76,6 +76,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment Q · Dramatic promise · COMPLETE · 2026-12-21.** Two fresh expectation readings per saved plan, followed by four independent assessments. Both methods accepted the family drama’s quieter payoff and recognized the farce. Neither identified the missing escalation in *One More Lesson*. No advantage for withholding scenes on this test. [Reader](../docs/handoffs/terra-dramatic-promise-2026-12-21/reader.html) · [Assessment and proposed Experiment R](../docs/handoffs/terra-dramatic-promise-2026-12-21/README.md) · [Verification](../docs/handoffs/terra-dramatic-promise-2026-12-21/verification.json).
 
+**Experiment R · Conflict development in matched story middles · COMPLETE · 2026-12-21.** The producer recognized the originals and preferred the two offline revisions. Both methods agreed across orders on *One More Lesson* and switched with the order on *Bertie’s Last Request*. Keep the ordinary comparison for research and use decision questions for diagnosis. Proposed Experiment S would check repeatability on the same farce. [Results](../docs/handoffs/terra-conflict-comparison-2026-12-21/comparison.html) · [Assessment](../docs/handoffs/terra-conflict-comparison-2026-12-21/producer-review.md) · [Verification](../docs/handoffs/terra-conflict-comparison-2026-12-21/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
