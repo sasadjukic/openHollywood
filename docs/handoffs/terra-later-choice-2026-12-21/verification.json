@@ -1,0 +1,53 @@
+{
+  "study": "Experiment V - a later choice in One More Lesson v1",
+  "date": "2026-12-21",
+  "stage": "Blind reading pending. Two attempts, exact U Plan Two input and independent R benchmark verified.",
+  "protocol_sha256": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+  "reading_sha256": "8e5c74e820f4c678a5a2b81b1ad9c396ed775acf2fbf5a93dfc309f83e274ff3",
+  "plans_sha256": "7e9c1683b7777e43a37c605965b10762cadaf7c1194778da5cf40a774a0388ee",
+  "sealed_sha256": {
+    "design.json": "ec71afb72f3ddbfefa5a1b080b4a8604c242887edfffbf1380a2dc91a18ee52f",
+    "criteria.json": "1acf7dd8c2299da13babc0b7e54c38c412e38863f30d6c0cf9fb1497b76f67aa",
+    "records.json": "3b3114c16ece0fb48572139103998bc3264a445a4dd02fd2b087cc5b28aac656",
+    "key.json": "2c589ad9f13f53e5e2974ac442af76ebfc03059edbeda954c3fdc34272ec0fe4"
+  },
+  "scope": "Verified U Plan Two, matched story inputs, settings, schema and budget, unchanged B instruction, single follow-up substitution in C, fixed scenes, validated responses, hashes, presentation order, labels and duplicate handling. Benchmark excluded from both calls.",
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "display_counts": [
+    3
+  ],
+  "verified_receipts": 2,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.03",
+  "usage": {
+    "calls": 2,
+    "input": 2356,
+    "output": 898,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.00743500"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Three full plans, cast, fifteen scenes counting the shared scenes once per plan",
+      "Scene links, three-column reading and three single-plan views",
+      "Each middle beside Experiment R Plan One, separate ratings and independent preference",
+      "Fundamentals, creative preferences, later choice notes, clearing, navigation, mock clipboard, text download, offline use and print"
+    ]
+  }
+}

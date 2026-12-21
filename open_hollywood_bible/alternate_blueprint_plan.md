@@ -84,6 +84,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment U · Following a response into the next action · COMPLETE · 2026-12-21.** All six plans rated sound. Method B’s driving lesson won the blind comparison but did not match R’s Plan One. Both methods changed the farce without breaking its three-way tie. The after-reading illustration combining R and U is outside the test. [Results](../docs/handoffs/terra-follow-through-2026-12-21/comparison.html) · [Assessment and proposed V](../docs/handoffs/terra-follow-through-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-follow-through-2026-12-21/reveal-verification.json).
 
+**Experiment V · A later choice in One More Lesson · COMPLETE · 2026-12-22.** The producer rated all three plans sound and tied them below R. Both methods changed who decides when Terry leaves in Scene 3. Neither changed the bakery conversation in Scene 4. [Results](../docs/handoffs/terra-later-choice-2026-12-21/comparison.html) · [Assessment and proposed W](../docs/handoffs/terra-later-choice-2026-12-21/producer-review.md) · [Checks](../docs/handoffs/terra-later-choice-2026-12-21/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

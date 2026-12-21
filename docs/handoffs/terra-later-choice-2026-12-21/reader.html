@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment V · One More Lesson · Open Hollywood</title>
+<style>
+.finding{scroll-margin-top:5rem}
+:root{--green:#194d3a;--rust:#904627;--ink:#203128;--sub:#526056;--line:#d5d9cc;--ivory:#fbfaf5;--paper:#fffefa;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:1.08rem/1.53 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--ivory)}
+main{max-width:1330px;margin:0 auto;padding:0 clamp(1rem,4.6vw,4.6rem) 3rem}
+header,nav,.score,.brand,.tail,.label,.badge,.methods,.meta,.choice,.kicker,.key,summary,.rating{font-family:var(--sans)}
+h1,h2,h3,h4,p{margin:0}
+header,.tail,.titlebar,.choice,.brand{display:flex;gap:.85rem;align-items:center;justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible{outline:3px solid #b45628;outline-offset:3px}
+.brand,.label,.kicker,.meta,.rating{font-size:.75rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:var(--rust)}
+.brand{color:var(--green);gap:.55rem}.series{color:var(--rust)}
+header a,.tail a{font-size:.86rem;font-weight:620}
+.intro{text-align:center;padding:2.2rem 0 1.15rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(2.35rem,4.5vw,4rem)}
+h2{font-size:clamp(2.1rem,3.6vw,3.2rem);margin:.45rem 0 .8rem}
+.intro p,.prompt{max-width:49rem;margin:.9rem auto;font-size:1.12em}
+
+body{font-size:1.1rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,label.pick{cursor:pointer}
+button,a,textarea,label.pick{touch-action:manipulation}
+:focus-visible,.pick:has(input:focus-visible){outline:3px solid #b45628;outline-offset:3px}
+button,.howread,.switch,.guide,.tools,.sub,.hint,dialog,.scene-head,.readcard h4,.switch button,.cast h4,summary,.tinynote{font-family:var(--sans)}
+button{background:var(--paper);border:1px solid #b5c6b7;border-radius:.38rem;padding:.55rem .9rem;color:var(--green);font-size:.9rem;font-weight:620;line-height:1.3}
+button:hover{background:#eaf0e9}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#103927}
+.count{font-weight:500;opacity:.85;padding-left:.38rem}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 0 .7rem}
+nav a{font-weight:630;text-align:center;text-decoration:none;font-size:1rem;padding:1rem .3rem .9rem;border-bottom:3px solid transparent}
+nav a[aria-current]{background:#eef1e8;border-color:var(--green)}nav a:hover{background:#f1efe6}
+nav a span{font-weight:580;color:var(--rust);font-size:.78rem;margin-right:.55rem}
+.intro{padding:1.35rem 0 .2rem}.intro h1{margin:.4rem auto .62rem;font-size:clamp(2.5rem,4.5vw,3.9rem)}
+.prompt{max-width:49rem;margin:.65rem auto;font:1.13rem/1.5 Georgia,serif}
+.guide{font-size:.9rem;color:var(--sub);margin:.55rem auto;max-width:49rem}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:1.25rem 0 0;padding:1.15rem 1.4rem;background:#f1f1e7;border-radius:.45rem}
+.cast h4{font-size:.91rem;font-weight:650;color:var(--green);margin-bottom:.25rem}
+.cast p{font-size:1rem}
+.tools{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;gap:1rem;border-bottom:1px solid var(--line);background:var(--ivory);position:sticky;top:0;z-index:3}
+.tools .jumps{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.tools a,.switch button{font-size:.84rem;font-weight:600;line-height:1.3;text-decoration:none}
+.tools a{padding:.44rem .6rem;border-radius:.32rem}
+.tools a:hover{background:#ebefe6}.jumps span{font-size:.85rem;color:var(--sub)}
+.switch{background:#edeee7;display:inline-flex;border-radius:.43rem;padding:.22rem;gap:.08rem}
+.switch button{background:transparent;border:0;padding:.48rem .78rem;border-radius:.3rem}
+.switch button[aria-pressed=true]{background:var(--green);color:white}
+.run,.preference{scroll-margin-top:5rem}
+.run{padding:1.5rem 0 .25rem}
+.scene-head{display:flex;gap:.8rem;align-items:center;justify-content:center;margin:0 auto .88rem;font-size:.78rem;font-weight:680;letter-spacing:.09em;text-transform:uppercase;color:var(--rust);text-align:center}
+.scene-head::before,.scene-head::after{content:'';height:1px;flex:1;background:var(--line)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.readcard{background:var(--paper);border:1px solid var(--line);border-radius:.55rem;padding:1.05rem 1.45rem 1.32rem;overflow-wrap:anywhere}
+.shared .readcard{max-width:53rem;margin:auto}
+.readcard h4{margin-bottom:.78rem;padding-bottom:.55rem;border-bottom:1px solid var(--line);color:var(--green);font-size:.9rem;font-weight:670}
+.shared .readcard h4{font-size:.8rem;color:var(--sub);font-weight:620}
+.readcard p+p{margin-top:.8rem}.readcard b{font-size:.7rem;color:var(--rust);font-family:var(--sans);letter-spacing:.085em;text-transform:uppercase;margin-right:.52rem}
+body[data-view="plan_one"] .twins,body[data-view="plan_two"] .twins{grid-template-columns:1fr;max-width:53rem;margin:auto}
+body[data-view="plan_one"] .plan_two,body[data-view="plan_two"] .plan_one{display:none}
+details{max-width:53rem;margin:.52rem auto .05rem}
+summary{color:var(--green);font-weight:640;font-size:.84rem;padding:.42rem 0;width:fit-content}
+details:has(textarea:not(:placeholder-shown)) summary::after{content:' •';color:var(--rust)}
+textarea{display:block;border:1px solid #aebbaa;border-radius:.34rem;padding:.8rem .9rem;width:100%;resize:vertical;line-height:1.5;background:#fffffb;font-size:1.02rem;font-family:Georgia,serif}
+textarea::placeholder{color:#68746c}
+.preference{max-width:53rem;margin:1.4rem auto;padding:1.35rem 1.55rem;border:1px solid #cbd7c7;background:#ecf1e9;border-radius:.54rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font:1.6rem/1.25 Georgia,serif;letter-spacing:-.02em}
+.hint{font-size:.83rem;color:var(--sub);margin:.55rem 0}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:.66rem;margin:1rem 0 .85rem}
+.pick{display:flex;align-items:center;justify-content:center;gap:.45rem;color:var(--green);background:var(--paper);border:1px solid #bac9b8;border-radius:.4rem;padding:.73rem .12rem;font:620 .95rem var(--sans)}
+.pick:hover{border-color:var(--green)}.pick:has(input:checked){background:var(--green);color:white;border-color:var(--green)}
+input{margin:0;accent-color:var(--green)}.pick:has(input:checked) input{accent-color:white}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.row label{font:600 .9rem var(--sans)}.row+textarea{margin-top:.4rem}
+.clear{border:0;background:none;text-decoration:underline;padding:.3rem .15rem;font-size:.8rem}
+.actions{margin-top:.95rem}.tail{max-width:53rem;margin:1rem auto}
+.tinynote{text-align:center;font-size:.8rem;margin:1rem auto;color:var(--sub)}
+dialog{padding:1.3rem 1.5rem;width:min(92vw,48rem);max-height:90vh;overflow:auto;border-radius:.65rem;background:var(--ivory);color:var(--ink);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(18,34,29,.45)}
+dialog h2{font-size:1.65rem;font-family:Georgia,serif}.close{font-size:1.35rem;padding:.15rem .66rem}
+dialog textarea{font-size:.95rem;height:42vh}dialog .hint{margin:.6rem auto .9rem}.feedback{font-size:.84rem;color:var(--green);min-height:1.5rem;margin:.65rem 0}
+.js article:not(.active){display:none}
+@media(max-width:880px){main{padding-inline:1.2rem}.cast{padding:.9rem;gap:1rem}.tools{gap:.24rem}.tools .jumps{gap:.14rem}.tools a{padding:.39rem .48rem}.switch button{padding:.48rem .5rem}.twins{gap:.65rem}.readcard{padding:.9rem 1rem 1.1rem}}
+@media(max-width:705px){.twins,.cast{grid-template-columns:1fr}.intro{padding-top:.96rem}.tools{flex-direction:column;padding:.45rem 0}.tools .jumps{gap:.17rem}.cast h4{margin:0 0 .12rem}.cast{gap:.65rem}.run,.preference{scroll-margin-top:6.5rem}.readcard p{font-size:1.02rem}.preference{padding:1rem}.picks{grid-template-columns:1fr 1fr}.intro h1{font-size:2.45rem}.guide{font-size:.82rem}.prompt{font-size:1.04rem}.brand{font-size:.63rem;letter-spacing:.04em;gap:.25rem}.series,nav a span{display:none}main{padding-inline:.85rem}header{padding:.8rem 0;gap:.35rem}header button,button{font-size:.81rem;padding:.55rem .66rem}.brand svg{width:23px}nav a{font-size:.84rem;padding:.8rem .15rem}dialog{padding:1rem}.tools a{font-size:.82rem}.switch button{font-size:.82rem}.scene-head{font-size:.69rem;gap:.38rem}.tail{flex-wrap:wrap}.tail a{font-size:.82rem}.hint{font-size:.81rem}.count{padding-left:.15rem}}
+@media(max-width:365px){.brand svg,.count,.jumps span{display:none}.intro h1{font-size:2.1rem}.switch button{padding-inline:.5rem}.preference{padding:.72rem}}
+@media print{body{background:white;font-size:10pt}main{padding:0}header,nav,.tools,.tail,details,.tinynote,.preference,dialog,.guide{display:none!important}.js article:not(.active){display:block}article+article{break-before:page}.twins,body[data-view] .twins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:none}body[data-view] .twins .readcard{display:block}.cast{grid-template-columns:repeat(3,1fr);margin-top:.7rem}.cast p,.readcard p,.prompt{font-size:10pt}.intro h1{font-size:24pt}.run{break-inside:avoid;padding:.7rem 0}.readcard{padding:.5rem .7rem}.readcard p+p{margin-top:.35rem}.scene-head{margin-bottom:.5rem}.intro{padding-top:0}}
+.preference h2{font:400 1.62rem/1.22 Georgia,serif;letter-spacing:-.025em;margin:0}
+.preference legend{font:640 .93rem/1.35 var(--sans);letter-spacing:0;color:var(--green)}
+.foundation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;margin:1.15rem 0 .22rem}
+.preference .picks{margin:.55rem 0 1rem;gap:.36rem}
+.foundation .picks{grid-template-columns:1fr 1.65fr 1fr}
+.pick{font-size:.84rem;gap:.34rem;text-align:center}
+.pick input{flex-shrink:0;margin:0}
+.preference h2.creative{margin:1rem 0 .85rem;border-top:1px solid #bdcbbb;padding-top:1.25rem}
+.choice .picks{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:850px){.foundation{grid-template-columns:1fr;gap:.1rem}.choice .picks{grid-template-columns:1fr 1fr}.choice label:last-child{grid-column:span 2}.pick{font-size:.8rem}}
+@media(max-width:390px){.foundation .picks{grid-template-columns:1fr}.pick{padding:.65rem}}
+main{max-width:1510px;padding-inline:clamp(1rem,3.5vw,3.8rem)}
+.twins{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+body[data-view="plan_three"] .twins{grid-template-columns:1fr;max-width:53rem;margin:auto}
+body[data-view="plan_three"] .twins :is(.plan_one,.plan_two),body[data-view="plan_one"] .twins .plan_three,body[data-view="plan_two"] .twins .plan_three{display:none}
+.preference{max-width:60rem}
+.foundation{grid-template-columns:1fr;gap:0;margin-bottom:.8rem}
+.foundation fieldset,.benchmarks fieldset{position:relative;margin-bottom:.45rem}
+.foundation legend,.benchmarks legend{position:absolute;top:50%;transform:translateY(-50%);padding:0}
+.foundation fieldset .picks,.benchmarks fieldset .picks{margin:.1rem 0 .1rem 8.7rem}
+.foundation fieldset .picks{grid-template-columns:1fr 1.26fr 1fr}
+.choice .picks{grid-template-columns:repeat(3,minmax(0,1fr))}.choice label:last-child{grid-column:auto}
+.pick{font-size:.88rem}.pick:has(input:checked){background:#e0eade;color:#12392b}
+.benchmark{margin:1.3rem auto 1.1rem;padding:.25rem 1rem;border:1px solid #c3ccbe;background:#fbfaf5;border-radius:.5rem;max-width:none}
+.benchmark summary{font-weight:650;padding:.77rem 0;font-size:.97rem}
+.benchmark[open]{padding-bottom:1rem}
+.b-switch{display:flex;flex-wrap:wrap;gap:.3rem;margin:1rem 0;position:sticky;top:4.6rem;z-index:2;padding:.45rem 0;background:#fbfaf5}
+.b-switch button{font:620 .84rem var(--sans);flex:1;padding:.55rem .35rem}
+.b-switch button[aria-pressed="true"]{background:var(--green);color:white}
+.ref-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ref-scene{margin-block:1.4rem}
+.ref-card{border-radius:.42rem;border:1px solid var(--line);padding:.9rem 1rem;background:white;overflow-wrap:anywhere}
+.ref-card h4{font:660 .85rem var(--sans);color:var(--green);margin:0 0 .6rem}
+.ref-card.baseline{background:#f5f1e7}.ref-card.baseline h4{color:#794022}
+.ref-card p{font-size:1rem;line-height:1.55}.ref-card b{display:block;color:var(--sub);font:650 .76rem/1.5 var(--sans);margin-bottom:.12rem}.ref-card p+p{margin-top:.6rem}
+.benchmark[data-compare=plan_one] :is(.compare-plan_two,.compare-plan_three),.benchmark[data-compare=plan_two] :is(.compare-plan_one,.compare-plan_three),.benchmark[data-compare=plan_three] :is(.compare-plan_one,.compare-plan_two){display:none}
+.benchmark>h3{font:400 1.3rem/1.3 Georgia,serif;margin:1rem 0}
+.benchmarks{margin-bottom:1rem}
+@media(max-width:980px){.tools{flex-direction:column;gap:.3rem;padding:.42rem 0}.b-switch{top:6.4rem}.run,.preference{scroll-margin-top:6.6rem}.twins{gap:.65rem}.readcard{padding:.83rem .86rem}.readcard p{font-size:1rem}}
+@media(max-width:800px){.twins{grid-template-columns:1fr}.switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:100%}.switch button{padding:.52rem .38rem}.foundation fieldset legend,.benchmarks fieldset legend{transform:none;position:static;margin:.4rem 0 .25rem}.foundation fieldset .picks,.benchmarks fieldset .picks{margin:0 0 .4rem}.pick{font-size:.81rem}}
+@media(max-width:620px){main{padding-inline:.76rem}.choice .picks,.benchmarks fieldset .picks{grid-template-columns:1fr 1fr}.ref-pair{grid-template-columns:1fr}.benchmark{padding:.25rem .58rem}.b-switch{top:6.75rem}.b-switch button{font-size:.76rem}.benchmark summary{font-size:.86rem}.switch button{font-size:.76rem;padding:.4rem .22rem}.foundation fieldset .picks{grid-template-columns:1fr 1.55fr 1fr}}
+@media(max-width:410px){.switch{width:100%}.switch button{font-size:.72rem}.pick{font-size:.76rem}.b-switch{position:static}.foundation fieldset .picks{grid-template-columns:1fr}.preference{padding:.78rem}}
+@media print{.twins,body[data-view] .twins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}body[data-view] .twins .readcard{display:block!important}.readcard p{font-size:9pt}.run{break-inside:avoid}}
+.afterthought{margin-top:1rem}
+.count:empty{padding-left:0}
+.benchmark{scroll-margin-top:7.5rem}
+@media(min-width:981px){.preference:has(.benchmark[open]){max-width:70rem}.benchmark[open]{max-width:68rem}.ref-card p{font-size:1.065rem}}
+</style>
+</head>
+<body data-view="both"><main>
+<header><div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment V</span></div><button class="primary" data-notes>Reading notes <span class="count"></span></button></header>
+<article id="lesson" aria-labelledby="lesson-title"><div class="intro"><div class="kicker">Blind reading &nbsp; / &nbsp; Family drama</div><h1 id="lesson-title">One More Lesson</h1><p class="prompt">Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.</p><p class="guide">The three plans share an opening and ending. Record your first impressions before opening the comparison with Experiment R.</p></div>
+<section class="cast" aria-label="Shared characters"><div><h4>Jo Price</h4><p>Pass on Friday and take the delivery round that comes with a flat above the shop.</p></div><div><h4>Terry Price</h4><p>Get Jo through the test while he can still teach her something.</p></div><div><h4>Denise Holt</h4><p>Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.</p></div></section>
+<div class="tools"><div class="switch" role="group" aria-label="Reading view"><button type="button" data-mode="both" aria-pressed="true">All three</button><button type="button" data-mode="plan_one" aria-pressed="false">Plan One</button><button type="button" data-mode="plan_two" aria-pressed="false">Plan Two</button><button type="button" data-mode="plan_three" aria-pressed="false">Plan Three</button></div>
+<div class="jumps"><span>Scene</span><a href="#lesson-1" aria-label="Scene 1">1</a><a href="#lesson-2" aria-label="Scene 2">2</a><a href="#lesson-3" aria-label="Scene 3">3</a><a href="#lesson-4" aria-label="Scene 4">4</a><a href="#lesson-5" aria-label="Scene 5">5</a><a href="#lesson-choice">Your reading</a></div></div>
+<section class="run shared" id="lesson-1"><h3 class="scene-head">Scene 1 &nbsp; / &nbsp; Jo Price</h3><div class="readcard common"><h4>Shared opening</h4><p class="summary">Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.</p><p><b>Turn</b><span class="turn">He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.</span></p><p><b>Outcome</b><span class="outcome">Jo looks at Denise. Denise unlocks the rear door.</span></p></div>
+<details><summary>Scene 1 notes</summary><textarea aria-label="One More Lesson · Scene 1 notes" data-topic="Scene 1" placeholder="Optional" rows="3"></textarea></details></section>
+<section class="run paired" id="lesson-2"><h3 class="scene-head">Scene 2 &nbsp; / &nbsp; Denise Holt</h3><div class="twins"><div class="readcard plan_one"><h4>Plan One</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div><div class="readcard plan_two"><h4>Plan Two</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div><div class="readcard plan_three"><h4>Plan Three</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div></div>
+<details><summary>Scene 2 notes</summary><textarea aria-label="One More Lesson · Scene 2 notes" data-topic="Scene 2" placeholder="Optional" rows="3"></textarea></details></section>
+<section class="run paired" id="lesson-3"><h3 class="scene-head">Scene 3 &nbsp; / &nbsp; Jo Price</h3><div class="twins"><div class="readcard plan_one"><h4>Plan One</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.</span></p></div><div class="readcard plan_two"><h4>Plan Two</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. As they approach again, Terry sees Jo looking for him and walks away before she reaches the gate. Jo still catches herself checking for him.</span></p></div><div class="readcard plan_three"><h4>Plan Three</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. She pulls over and calls him, asking him to go back to the bakery. On the second circuit the gate is empty; she catches herself looking for him but makes the turn.</span></p></div></div>
+<details><summary>Scene 3 notes</summary><textarea aria-label="One More Lesson · Scene 3 notes" data-topic="Scene 3" placeholder="Optional" rows="3"></textarea></details></section>
+<section class="run paired" id="lesson-4"><h3 class="scene-head">Scene 4 &nbsp; / &nbsp; Terry Price</h3><div class="twins"><div class="readcard plan_one"><h4>Plan One</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div><div class="readcard plan_two"><h4>Plan Two</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div><div class="readcard plan_three"><h4>Plan Three</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div></div>
+<details><summary>Scene 4 notes</summary><textarea aria-label="One More Lesson · Scene 4 notes" data-topic="Scene 4" placeholder="Optional" rows="3"></textarea></details></section>
+<section class="run shared" id="lesson-5"><h3 class="scene-head">Scene 5 &nbsp; / &nbsp; Jo Price</h3><div class="readcard common"><h4>Shared ending</h4><p class="summary">On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.</p><p><b>Turn</b><span class="turn">He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.</span></p><p><b>Outcome</b><span class="outcome">Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.</span></p></div>
+<details><summary>Scene 5 notes</summary><textarea aria-label="One More Lesson · Scene 5 notes" data-topic="Scene 5" placeholder="Optional" rows="3"></textarea></details></section>
+<section class="preference" id="lesson-choice">
+<div class="row"><h2>Story fundamentals</h2><button class="clear" type="button">Clear choices</button></div>
+<p class="hint">Does each plan deliver on its premise? Flag a major concern if a decision or consequence breaks the story for you. All three can work.</p>
+<div class="foundation"><fieldset class="plan_one-rating"><legend>Plan One</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_one-rating" data-topic="Plan One fundamentals" value="Sound">Sound</label><label class="pick"><input type="radio" name="lesson-plan_one-rating" data-topic="Plan One fundamentals" value="Major concern">Major concern</label><label class="pick"><input type="radio" name="lesson-plan_one-rating" data-topic="Plan One fundamentals" value="Unsure">Unsure</label></div></fieldset>
+<fieldset class="plan_two-rating"><legend>Plan Two</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_two-rating" data-topic="Plan Two fundamentals" value="Sound">Sound</label><label class="pick"><input type="radio" name="lesson-plan_two-rating" data-topic="Plan Two fundamentals" value="Major concern">Major concern</label><label class="pick"><input type="radio" name="lesson-plan_two-rating" data-topic="Plan Two fundamentals" value="Unsure">Unsure</label></div></fieldset>
+<fieldset class="plan_three-rating"><legend>Plan Three</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_three-rating" data-topic="Plan Three fundamentals" value="Sound">Sound</label><label class="pick"><input type="radio" name="lesson-plan_three-rating" data-topic="Plan Three fundamentals" value="Major concern">Major concern</label><label class="pick"><input type="radio" name="lesson-plan_three-rating" data-topic="Plan Three fundamentals" value="Unsure">Unsure</label></div></fieldset></div>
+<div class="row"><label for="lesson-why">Any concerns about the plans?</label></div>
+<textarea id="lesson-why" data-topic="Fundamentals" rows="3" placeholder="Optional. Mention the plan and scene if useful."></textarea>
+<h2 class="creative">Creative preference</h2>
+<fieldset class="choice"><legend>Which version would you develop?</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="Plan One">Plan One</label><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="Plan Two">Plan Two</label><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="Plan Three">Plan Three</label><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="Tie">Tie</label><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="Blend">Blend</label><label class="pick"><input type="radio" name="lesson-choice" data-topic="Creative preference" value="None">None</label></div></fieldset>
+<div class="row"><label for="lesson-ideas">What would you keep from any of these plans, and why?</label></div>
+<textarea id="lesson-ideas" data-topic="Worth keeping" rows="4" placeholder="Optional. A detail, an exchange or a choice you’d build on."></textarea>
+<div class="row afterthought"><label for="lesson-later">What, if anything, changes a later choice?</label></div>
+<textarea id="lesson-later" data-topic="Later choices" rows="3" placeholder="Optional. Note the moment you found most convincing, or where the story lost you."></textarea>
+<details id="benchmark" class="benchmark" data-compare="plan_one">
+<summary>After your blind reading · Compare with Experiment R</summary>
+<p class="hint">Experiment R’s Plan One is the benchmark. Your creative preference above stays separate. Choose a version from V to read beside R, then rate each version you want to assess.</p>
+<div class="b-switch" role="group" aria-label="Compare a plan against Experiment R"><button type="button" data-ref="plan_one" aria-pressed="true">V · Plan One</button><button type="button" data-ref="plan_two" aria-pressed="false">V · Plan Two</button><button type="button" data-ref="plan_three" aria-pressed="false">V · Plan Three</button></div>
+<div class="ref-scene" id="reference-2"><h3 class="scene-head">Scene 2 &nbsp; / &nbsp; Denise Holt</h3><div class="ref-pair"><div class="ref-card baseline"><h4>R · Plan One</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div><div class="ref-card compare-plan_one"><h4>V · Plan One</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div><div class="ref-card compare-plan_two"><h4>V · Plan Two</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div><div class="ref-card compare-plan_three"><h4>V · Plan Three</h4><p class="summary">Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.</p><p><b>Turn</b><span class="turn">At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.</span></p><p><b>Outcome</b><span class="outcome">Jo stops on an empty roundabout. The driver behind them leans on his horn.</span></p></div></div></div>
+<div class="ref-scene" id="reference-3"><h3 class="scene-head">Scene 3 &nbsp; / &nbsp; Jo Price</h3><div class="ref-pair"><div class="ref-card baseline"><h4>R · Plan One</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry unclips his mirror and puts it in his pocket. If she’s finished with his lessons she can find somebody else’s car for Friday.</span></p><p><b>Outcome</b><span class="outcome">Before he can shut the door Jo asks Denise what she charges for hers.</span></p></div><div class="ref-card compare-plan_one"><h4>V · Plan One</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.</span></p></div><div class="ref-card compare-plan_two"><h4>V · Plan Two</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. As they approach again, Terry sees Jo looking for him and walks away before she reaches the gate. Jo still catches herself checking for him.</span></p></div><div class="ref-card compare-plan_three"><h4>V · Plan Three</h4><p class="summary">They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.</p><p><b>Turn</b><span class="turn">Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.</span></p><p><b>Outcome</b><span class="outcome">On the first circuit Jo spots him and misses a turn. She pulls over and calls him, asking him to go back to the bakery. On the second circuit the gate is empty; she catches herself looking for him but makes the turn.</span></p></div></div></div>
+<div class="ref-scene" id="reference-4"><h3 class="scene-head">Scene 4 &nbsp; / &nbsp; Terry Price</h3><div class="ref-pair"><div class="ref-card baseline"><h4>R · Plan One</h4><p class="summary">Denise wants to see Jo take that roundabout again. Terry waits on the wall with his drawing of the shelves he plans for the bakery van. Jo takes the exit without hesitation.</p><p><b>Turn</b><span class="turn">When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.</span></p><p><b>Outcome</b><span class="outcome">Jo says there’s one bed behind a curtain. She pays Denise. Terry folds his drawing until the paper splits.</span></p></div><div class="ref-card compare-plan_one"><h4>V · Plan One</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div><div class="ref-card compare-plan_two"><h4>V · Plan Two</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div><div class="ref-card compare-plan_three"><h4>V · Plan Three</h4><p class="summary">Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.</p><p><b>Turn</b><span class="turn">Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.</span></p><p><b>Outcome</b><span class="outcome">He hands the drawing to Denise through the window and goes back inside.</span></p></div></div></div>
+<h3>How does each V plan compare with R?</h3>
+<div class="benchmarks"><fieldset class="plan_one-bench"><legend>V · Plan One</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_one-bench" data-topic="Plan One vs R" value="Below">Below</label><label class="pick"><input type="radio" name="lesson-plan_one-bench" data-topic="Plan One vs R" value="Matches">Matches</label><label class="pick"><input type="radio" name="lesson-plan_one-bench" data-topic="Plan One vs R" value="Beats">Beats</label><label class="pick"><input type="radio" name="lesson-plan_one-bench" data-topic="Plan One vs R" value="Unsure">Unsure</label></div></fieldset><fieldset class="plan_two-bench"><legend>V · Plan Two</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_two-bench" data-topic="Plan Two vs R" value="Below">Below</label><label class="pick"><input type="radio" name="lesson-plan_two-bench" data-topic="Plan Two vs R" value="Matches">Matches</label><label class="pick"><input type="radio" name="lesson-plan_two-bench" data-topic="Plan Two vs R" value="Beats">Beats</label><label class="pick"><input type="radio" name="lesson-plan_two-bench" data-topic="Plan Two vs R" value="Unsure">Unsure</label></div></fieldset><fieldset class="plan_three-bench"><legend>V · Plan Three</legend><div class="picks"><label class="pick"><input type="radio" name="lesson-plan_three-bench" data-topic="Plan Three vs R" value="Below">Below</label><label class="pick"><input type="radio" name="lesson-plan_three-bench" data-topic="Plan Three vs R" value="Matches">Matches</label><label class="pick"><input type="radio" name="lesson-plan_three-bench" data-topic="Plan Three vs R" value="Beats">Beats</label><label class="pick"><input type="radio" name="lesson-plan_three-bench" data-topic="Plan Three vs R" value="Unsure">Unsure</label></div></fieldset></div>
+<div class="row"><label for="benchmark-why">Where does the comparison turn for you?</label></div>
+<textarea id="benchmark-why" data-topic="Benchmark notes" rows="3" placeholder="Optional"></textarea>
+</details>
+<div class="row actions"><a href="#lesson">Back to top ↑</a><button type="button" class="primary" data-notes>Reading notes</button></div>
+</section>
+<p class="tinynote">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+</main>
+<dialog aria-labelledby="note-title">
+<div class="row"><h2 id="note-title">Reading notes</h2><button class="close" aria-label="Close reading notes">×</button></div>
+<p class="hint">Copy your choices and notes into chat when you’re ready. Nothing is sent automatically.</p>
+<textarea readonly id="export" aria-label="All reading notes" placeholder="Choose an option or write a note to start."></textarea>
+<div class="feedback" role="status"></div><div class="row"><button id="save">Save text file</button><button class="primary" id="copy">Copy all notes</button></div></dialog>
+<script>
+(()=>{
+const $=(sel,node=document)=>node.querySelector(sel)
+const all=(sel,node=document)=>[...node.querySelectorAll(sel)]
+const stories=all('article'),modal=$('dialog'),output=$('#export'),feedback=$('.feedback')
+function format(story){
+ const lines=[]
+ for(const t of all('input:checked,textarea',story)) if(t.value.trim())lines.push(t.dataset.topic+' — '+t.value.trim())
+ return lines.length?[$('h1',story).textContent,...lines].join('\n'):''
+}
+function update(){
+ const parts=stories.map(format).filter(Boolean)
+ output.value=parts.length?'Experiment V · Blind reading\n\n'+parts.join('\n\n'):''
+ $('.count').textContent=parts.length?'•':''
+ for(const s of stories)$('.clear',s).disabled=!$('input:checked',s)
+ feedback.textContent=''
+}
+for(const btn of all('[data-ref]'))btn.onclick=()=>{
+ $('#benchmark').dataset.compare=btn.dataset.ref
+ for(const option of all('[data-ref]'))option.setAttribute('aria-pressed',String(option===btn))
+}
+function switchView(name){
+ document.body.dataset.view=name
+ for(const btn of all('[data-mode]'))btn.setAttribute('aria-pressed',String(btn.dataset.mode===name))
+}
+function show(){
+ const target=document.getElementById(location.hash.slice(1))
+ const selected=target?.closest('article')||stories[0]
+ if(!selected.classList.contains('active'))switchView('both')
+ stories.forEach(s=>{
+  s.classList.toggle('active',s===selected)
+
+ })
+ if(target&&target!==selected&&selected.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+ update()
+}
+for(const b of all('[data-mode]'))b.onclick=()=>{
+ const y=b.closest('.tools').getBoundingClientRect().bottom+1
+ const at=all('article.active .run,article.active .preference').find(x=>x.getBoundingClientRect().bottom>y)
+ const prev=at?.getBoundingClientRect().top
+ switchView(b.dataset.mode)
+ if(at&&prev<=y)window.scrollBy(0,at.getBoundingClientRect().top-prev)
+}
+for(const a of all('a[href^="#"]'))a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();show()}}
+for(const btn of all('[data-notes]'))btn.onclick=()=>{update();modal.showModal();output.scrollTop=0}
+for(const btn of all('.clear'))btn.onclick=()=>{
+ const s=btn.closest('article')
+ for(const r of all('input[type=radio]',s))r.checked=false
+ update()
+}
+$('main').addEventListener('input',update)
+$('.close').onclick=()=>modal.close()
+function ready(){if(!output.value)feedback.textContent='Choose an option or add a note first.';return !!output.value}
+$('#copy').onclick=async()=>{
+ if(!ready())return
+ try{await navigator.clipboard.writeText(output.value);feedback.textContent='Copied. Paste the notes into chat.'}
+ catch{output.focus();output.select();feedback.textContent='Use Ctrl+C to copy the selected notes.'}
+}
+$('#save').onclick=()=>{
+ if(!ready())return
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([output.value+'\n'],{type:'text/plain;charset=utf-8'}))
+ a.download='Open-Hollywood-Experiment-V-notes.txt';a.href=url;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+ feedback.textContent='Check your downloads for the text file.'
+}
+window.addEventListener('hashchange',show)
+document.documentElement.classList.add('js')
+show()
+})()
+</script>
+</body>
+</html>

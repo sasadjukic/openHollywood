@@ -1,0 +1,58 @@
+{
+  "study": "Experiment V - a later choice in One More Lesson v1",
+  "date": "2026-12-22",
+  "stage": "Complete",
+  "sealed_sha256": {
+    "design.json": "ec71afb72f3ddbfefa5a1b080b4a8604c242887edfffbf1380a2dc91a18ee52f",
+    "criteria.json": "1acf7dd8c2299da13babc0b7e54c38c412e38863f30d6c0cf9fb1497b76f67aa",
+    "records.json": "3b3114c16ece0fb48572139103998bc3264a445a4dd02fd2b087cc5b28aac656",
+    "key.json": "2c589ad9f13f53e5e2974ac442af76ebfc03059edbeda954c3fdc34272ec0fe4"
+  },
+  "sha256": {
+    "comparison.html": "9b2717f98ac188a26475843260b462c0cc8fd384811b7970e83db58192879b8f",
+    "comparison.json": "6dc1bb6bccfe02911513f72b977b9fb10d0f410cdae9d438089757592eff1c01",
+    "criteria.json": "1acf7dd8c2299da13babc0b7e54c38c412e38863f30d6c0cf9fb1497b76f67aa",
+    "design.json": "ec71afb72f3ddbfefa5a1b080b4a8604c242887edfffbf1380a2dc91a18ee52f",
+    "key.json": "2c589ad9f13f53e5e2974ac442af76ebfc03059edbeda954c3fdc34272ec0fe4",
+    "plans.json": "7e9c1683b7777e43a37c605965b10762cadaf7c1194778da5cf40a774a0388ee",
+    "producer-notes.json": "7812eb2dc34e6e0dd4f2305c03315a7ec7a4be1c5478335cb520aa9b0ed2d505",
+    "producer-review.md": "08ad59345c465c3b3e443a78fe8be24624fd868db43b4eb9194c49b57072200d",
+    "protocol.json": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+    "reader.html": "8e5c74e820f4c678a5a2b81b1ad9c396ed775acf2fbf5a93dfc309f83e274ff3",
+    "README.md": "0dbde144d045bc825d2b5abb508883884445cf82345433e55074d07162292f18",
+    "records.json": "3b3114c16ece0fb48572139103998bc3264a445a4dd02fd2b087cc5b28aac656",
+    "verification.json": "4a70fc856e52ee5cf85ee716f9c08d2e40111621fe899db1cb06f13537222fe3"
+  },
+  "scope": "Verified original seals, matched inputs, methods, two model observations, producer ratings, exact field differences, R quotations, and identical bakery scenes across all U and V versions.",
+  "usage": {
+    "calls": 2,
+    "input": 2356,
+    "output": 898,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.00743500"
+  },
+  "additional_calls": 0,
+  "benchmark": {
+    "study": "R",
+    "slug": "lesson",
+    "plan": "Plan One",
+    "scenes_sha256": "809f8f53a1297215222572907b2efa85a2df67ee4cc4ff78d63a31cffd2cda6a",
+    "scope": "Producer assessment only"
+  },
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All three outcomes, switching each beside R with exact Scene 4 for both columns",
+      "Terra observations, producer notes and shared last scene",
+      "Highlights, notes, local links, layout and print"
+    ]
+  }
+}

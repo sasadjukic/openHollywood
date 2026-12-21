@@ -1,0 +1,398 @@
+{
+  "study": "Experiment V - a later choice in One More Lesson v1",
+  "protocol_sha256": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+  "usage": {
+    "calls": 2,
+    "input": 2356,
+    "output": 898,
+    "cached": 0,
+    "reasoning": 0,
+    "estimated_usd": "0.00743500"
+  },
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "trials": [
+    {
+      "n": 1,
+      "case": 1,
+      "method": "B",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "7eaaf574d035e83cff87396d9c306556fe891602d342575562e330ad7be430f9",
+      "parent_sha256": [
+        "8c0ed2eba3f8f837c78c37ba7df6902509b9fd658474b6249dde702c898a4d38",
+        "4a38b811de171983197b8a1f776e31ca586d06f715555437b239395cb44db31f"
+      ],
+      "request_sha256": "1ffbaf6b6775f3de0f8ece85fc4536e69d445bb2fcdc2af87e1f36c9ee189aec",
+      "terra_sha256": "d888cd790e3d258e3419184bb522a9d24ae761065d98a53c51698cde342978fb",
+      "input_versions": [
+        "5991e93a-de3a-5483-bd9d-6a39b58d7b3b",
+        "98dc522f-c2c9-5bc8-92c5-3ce8d58b05dc",
+        "1068eb5c-c554-53fa-8f4d-143027076193",
+        "729e7cb4-4ab4-5baf-91c4-609162bbb10e",
+        "72bbaeb6-dd18-5148-9721-5ebd4e0cca16"
+      ],
+      "time": "2026-12-21T22:30:14.630736+00:00",
+      "protocol_sha256": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+      "reserved_usd": "0.015",
+      "counted_input": 1177,
+      "finished": "2026-12-21T22:30:21.379996+00:00",
+      "state": "valid",
+      "counted_usd": "0.00386625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "d888cd790e3d258e3419184bb522a9d24ae761065d98a53c51698cde342978fb",
+        "input": 1177,
+        "output": 479,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1177,
+        "status": "completed",
+        "created_at": "2026-12-21T22:30:15+00:00",
+        "total_ms": 8175,
+        "estimated_usd": "0.00386625"
+      },
+      "response": {
+        "observation": "Terry’s decision to keep watching can prompt Jo to set a clearer boundary. Without it, he would leave on his own and she would still look for him; here, her choice changes the second circuit.",
+        "middle": {
+          "scene_2": {
+            "viewpoint": "Denise Holt",
+            "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+            "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+            "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+          },
+          "scene_3": {
+            "viewpoint": "Jo Price",
+            "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+            "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+            "outcome": "On the first circuit Jo spots him and misses a turn. She pulls over and calls him, asking him to go back to the bakery. On the second circuit the gate is empty; she catches herself looking for him but makes the turn."
+          },
+          "scene_4": {
+            "viewpoint": "Terry Price",
+            "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+            "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+            "outcome": "He hands the drawing to Denise through the window and goes back inside."
+          }
+        }
+      },
+      "decoded": {
+        "decision": "revise",
+        "changed": [
+          "scene_3"
+        ],
+        "scenes_sha256": "6301681f577fe929ad067f56637cc1aec038a332af84403ca596a2bad7c1b51b"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nIf you took your proposed change out, what would someone do differently next, and where could a reader see it?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.\",\n        \"outcome\": \"On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and goes back inside.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "observation": {
+              "type": "string"
+            },
+            "middle": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene_2": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_3": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_4": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "scene_2",
+                    "scene_3",
+                    "scene_4"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observation",
+            "middle"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "n": 2,
+      "case": 1,
+      "method": "C",
+      "kind": "revision",
+      "parents": [],
+      "input_limit": 4096,
+      "output_limit": 1792,
+      "slot_usd": "0.015",
+      "source_sha256": "7eaaf574d035e83cff87396d9c306556fe891602d342575562e330ad7be430f9",
+      "parent_sha256": [
+        "8c0ed2eba3f8f837c78c37ba7df6902509b9fd658474b6249dde702c898a4d38",
+        "4a38b811de171983197b8a1f776e31ca586d06f715555437b239395cb44db31f"
+      ],
+      "request_sha256": "8d9577ffacaa7f4d9225c9063f33875e57dc3189a24d940e927fe0881e3d8631",
+      "terra_sha256": "f396a2d29a7e22f7e4784ac2dcb46cd450be45772245fb94c457aa7c34927abb",
+      "input_versions": [
+        "5991e93a-de3a-5483-bd9d-6a39b58d7b3b",
+        "98dc522f-c2c9-5bc8-92c5-3ce8d58b05dc",
+        "c13de4e8-0ed5-52e5-8846-754c5c36fba0",
+        "729e7cb4-4ab4-5baf-91c4-609162bbb10e",
+        "72bbaeb6-dd18-5148-9721-5ebd4e0cca16"
+      ],
+      "time": "2026-12-21T22:30:22.156007+00:00",
+      "protocol_sha256": "3a2419fbd0a4582f97f3ea54e189a1ef9dc6de35292bf0d4e77a4b55d0d9149a",
+      "reserved_usd": "0.015",
+      "counted_input": 1179,
+      "finished": "2026-12-21T22:30:29.257504+00:00",
+      "state": "valid",
+      "counted_usd": "0.00356875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "f396a2d29a7e22f7e4784ac2dcb46cd450be45772245fb94c457aa7c34927abb",
+        "input": 1179,
+        "output": 419,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1179,
+        "status": "completed",
+        "created_at": "2026-12-21T22:30:23+00:00",
+        "total_ms": 7623,
+        "estimated_usd": "0.00356875"
+      },
+      "response": {
+        "observation": "Terry’s response to being asked to leave can make his later choice to offer practical help more costly: he must give up watching Jo before he knows whether she can succeed without him.",
+        "middle": {
+          "scene_2": {
+            "viewpoint": "Denise Holt",
+            "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+            "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+            "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+          },
+          "scene_3": {
+            "viewpoint": "Jo Price",
+            "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+            "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+            "outcome": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. As they approach again, Terry sees Jo looking for him and walks away before she reaches the gate. Jo still catches herself checking for him."
+          },
+          "scene_4": {
+            "viewpoint": "Terry Price",
+            "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+            "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+            "outcome": "He hands the drawing to Denise through the window and goes back inside."
+          }
+        }
+      },
+      "decoded": {
+        "decision": "revise",
+        "changed": [
+          "scene_3"
+        ],
+        "scenes_sha256": "c4c0e919672da1d1ad54ac16bc758ea0c35ac4138770f0c3627905868d006870"
+      },
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read the writing prompt and the complete five-scene plan.\n\nWhere could one character's response to another character's decision change what happens next, in a way that makes this particular story more compelling?\n\nWhich later choice becomes possible, harder or more costly because of this moment? Where would a reader see someone make that choice?\n\nChoose at most one opportunity. If it would improve this story, develop it in the plan. You may reconsider Scenes 2, 3 and 4. Keep the writing prompt, cast, opening scene and final scene fixed. Keep the plan at a comparable level of detail. If you see no worthwhile change, keep the plan as it is.\n\nGive a brief editorial observation in the separate observation field. For a revision return the complete middle, including any unchanged scenes within it. To keep the plan return null for the middle. Use the same scene format as the supplied plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Jo Price\",\n        \"motivation\": \"Pass on Friday and take the delivery round that comes with a flat above the shop.\"\n      },\n      \"person_2\": {\n        \"name\": \"Terry Price\",\n        \"motivation\": \"Get Jo through the test while he can still teach her something.\"\n      },\n      \"person_3\": {\n        \"name\": \"Denise Holt\",\n        \"motivation\": \"Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.\",\n        \"turn\": \"He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.\",\n        \"outcome\": \"Jo looks at Denise. Denise unlocks the rear door.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Denise Holt\",\n        \"summary\": \"Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.\",\n        \"turn\": \"At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.\",\n        \"outcome\": \"Jo stops on an empty roundabout. The driver behind them leans on his horn.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.\",\n        \"turn\": \"Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.\",\n        \"outcome\": \"On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Terry Price\",\n        \"summary\": \"Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.\",\n        \"turn\": \"Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.\",\n        \"outcome\": \"He hands the drawing to Denise through the window and goes back inside.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Jo Price\",\n        \"summary\": \"On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.\",\n        \"turn\": \"He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.\",\n        \"outcome\": \"Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "observation": {
+              "type": "string"
+            },
+            "middle": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene_2": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_3": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scene_4": {
+                      "type": "object",
+                      "properties": {
+                        "viewpoint": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "turn": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "viewpoint",
+                        "summary",
+                        "turn",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "scene_2",
+                    "scene_3",
+                    "scene_4"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observation",
+            "middle"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

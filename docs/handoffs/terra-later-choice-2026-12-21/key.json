@@ -1,0 +1,37 @@
+{
+  "study": "Experiment V - a later choice in One More Lesson v1",
+  "stories": [
+    {
+      "slug": "lesson",
+      "by_source": {
+        "start": "plan_one",
+        "C": "plan_two",
+        "B": "plan_three"
+      },
+      "evidence": {
+        "B": {
+          "n": 1,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3"
+            ],
+            "scenes_sha256": "6301681f577fe929ad067f56637cc1aec038a332af84403ca596a2bad7c1b51b"
+          },
+          "observation": "Terry’s decision to keep watching can prompt Jo to set a clearer boundary. Without it, he would leave on his own and she would still look for him; here, her choice changes the second circuit."
+        },
+        "C": {
+          "n": 2,
+          "decision": {
+            "decision": "revise",
+            "changed": [
+              "scene_3"
+            ],
+            "scenes_sha256": "c4c0e919672da1d1ad54ac16bc758ea0c35ac4138770f0c3627905868d006870"
+          },
+          "observation": "Terry’s response to being asked to leave can make his later choice to offer practical help more costly: he must give up watching Jo before he knows whether she can succeed without him."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "study": "Experiment V",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "genre": "Family drama",
+      "writing_prompt": "Write a contemporary family drama. A woman who has failed her driving test six times books a lesson with a new instructor. Her father wants to sit in the back.",
+      "cast": {
+        "person_1": {
+          "name": "Jo Price",
+          "motivation": "Pass on Friday and take the delivery round that comes with a flat above the shop."
+        },
+        "person_2": {
+          "name": "Terry Price",
+          "motivation": "Get Jo through the test while he can still teach her something."
+        },
+        "person_3": {
+          "name": "Denise Holt",
+          "motivation": "Find out why a woman who can reverse a bakery van into an alley keeps failing in a small car."
+        }
+      },
+      "plan_one": {
+        "scene_1": {
+          "viewpoint": "Jo Price",
+          "summary": "Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.",
+          "turn": "He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.",
+          "outcome": "Jo looks at Denise. Denise unlocks the rear door."
+        },
+        "scene_2": {
+          "viewpoint": "Denise Holt",
+          "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+          "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+          "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+        },
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+          "outcome": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+          "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+          "outcome": "He hands the drawing to Denise through the window and goes back inside."
+        },
+        "scene_5": {
+          "viewpoint": "Jo Price",
+          "summary": "On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.",
+          "turn": "He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.",
+          "outcome": "Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty."
+        }
+      },
+      "plan_two": {
+        "scene_1": {
+          "viewpoint": "Jo Price",
+          "summary": "Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.",
+          "turn": "He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.",
+          "outcome": "Jo looks at Denise. Denise unlocks the rear door."
+        },
+        "scene_2": {
+          "viewpoint": "Denise Holt",
+          "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+          "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+          "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+        },
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+          "outcome": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. As they approach again, Terry sees Jo looking for him and walks away before she reaches the gate. Jo still catches herself checking for him."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+          "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+          "outcome": "He hands the drawing to Denise through the window and goes back inside."
+        },
+        "scene_5": {
+          "viewpoint": "Jo Price",
+          "summary": "On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.",
+          "turn": "He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.",
+          "outcome": "Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty."
+        }
+      },
+      "plan_three": {
+        "scene_1": {
+          "viewpoint": "Jo Price",
+          "summary": "Jo pays for an hour in cash. Denise has agreed to pick her up behind the bakery, well away from the rank where Terry used to keep his driving school cars. Terry has been living with Jo since the school folded.",
+          "turn": "He comes round the corner in his good jacket with his old instructor’s mirror in his pocket. He asks to come along.",
+          "outcome": "Jo looks at Denise. Denise unlocks the rear door."
+        },
+        "scene_2": {
+          "viewpoint": "Denise Holt",
+          "summary": "Terry clips the little mirror above Jo’s head so he can watch her eyes from the back. He has a running commentary for everything from her seat position to the state of the council’s hedges. Jo drives beautifully.",
+          "turn": "At a roundabout Denise asks Terry to let Jo take the next exit on her own. For the first time in twenty minutes he goes quiet.",
+          "outcome": "Jo stops on an empty roundabout. The driver behind them leans on his horn."
+        },
+        "scene_3": {
+          "viewpoint": "Jo Price",
+          "summary": "They pull in by the old test centre. Terry used to wait here for his pupils with two cups of tea. On all six tests Jo had to drive past him at the gate.",
+          "turn": "Jo asks him to get out. Terry takes down his mirror and asks whether she wants him to wait. She says no. He walks away, then stops across the road where he can watch without standing at the gate.",
+          "outcome": "On the first circuit Jo spots him and misses a turn. She pulls over and calls him, asking him to go back to the bakery. On the second circuit the gate is empty; she catches herself looking for him but makes the turn."
+        },
+        "scene_4": {
+          "viewpoint": "Terry Price",
+          "summary": "Terry is back at the bakery when Jo and Denise return. He hears Denise ask Jo when she gets the keys to the flat. He had been measuring the bakery van for shelves. He has packed a tape measure and a little drawing of how to fit the bread trays.",
+          "turn": "Terry asks how many bedrooms. Jo says there’s a bed behind a curtain.",
+          "outcome": "He hands the drawing to Denise through the window and goes back inside."
+        },
+        "scene_5": {
+          "viewpoint": "Jo Price",
+          "summary": "On Friday Jo passes. She finds Terry at the kitchen table, his best jacket on the back of the chair. He has put two cups out. She lays the pass certificate between them.",
+          "turn": "He turns it over and uses the back to draw the arrangement of shelves again, this time to scale.",
+          "outcome": "Jo holds the paper still for him. When he has finished she takes it with her. The two cups are still empty."
+        }
+      }
+    }
+  ]
+}

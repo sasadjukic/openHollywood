@@ -98,7 +98,9 @@
 
 **Experiment U · 21 December 2026 · COMPLETE.** All six plans rated sound. The producer preferred B’s Plan Two in *One More Lesson* and tied the farce. All three driving lessons fell below Experiment R’s Plan One. B changed the first circuit but all three Scene 4 plans were identical. Four receipts, estimated $0.0143775 of $0.06. [Results](terra-follow-through-2026-12-21/comparison.html) · [Assessment](terra-follow-through-2026-12-21/producer-review.md).
 
-**Next check under step 3.** [Proposed Experiment V](terra-follow-through-2026-12-21/producer-review.md) would start from U’s Plan Two in the driving lesson and test a question about a later choice against U’s Method B. Keep R and the separate editorial example out of both requests. No new calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment V · 22 December 2026 · COMPLETE.** All three plans sound, a creative tie and all below R. Both revisions changed only the outcome of Scene 3. Scene 4 stayed identical across U and V. Two receipts, estimated $0.007435 of $0.03. [Results](terra-later-choice-2026-12-21/comparison.html) · [Assessment](terra-later-choice-2026-12-21/producer-review.md).
+
+**Next check under step 3.** [Proposed Experiment W](terra-later-choice-2026-12-21/producer-review.md) would test whether specifying a choice in Scene 4 that depends on Scene 3 helps, compared with C’s general later-choice question. Start from U Plan Two and keep reviews, R and all illustrations outside the inputs. No new calls approved or run. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

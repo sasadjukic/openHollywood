@@ -1,0 +1,26 @@
+{
+  "study": "Experiment V · Blind reading",
+  "date": "2026-12-22",
+  "stage": "Producer reading recorded before opening sealed results. Chat formatting and trailing spaces removed.",
+  "introduction": "I wanted to say a lot of things in my notes. My biggest concern is what appears a slight disconnection that we keep seeing between scenes 3 and 4 in our plans for this story. I compared that to the \"movie cuts\" and there's nothing wrong with the \"movie cuts\" as long as we don't notice them. Generally speaking, Plans 2 and 3 have strong scene 3, but in my opinion scene 4 just stays the same no matter what. Bellow are my notes:",
+  "stories": [
+    {
+      "slug": "lesson",
+      "title": "One More Lesson",
+      "fundamentals": {
+        "plan_one": "Sound",
+        "plan_two": "Sound",
+        "plan_three": "Sound"
+      },
+      "concerns": "We have plans 2 and 3 introducing well designed, but different scenes 3. However, regardless of their differences, scene 4 appears the same. Can that happen in theory? Yes. Would I've liked to see different scenes 4? Yes.\n\nSometimes, scene 4 appears to me slightly disconnected from scene 3, as if it was a cut from a movie (a \"movie cut\" can change locations, mood, characters, etc...) There's nothing wrong with \"movie cuts\" in short stories. But if you take a closer look what connects scenes 3 and 4 from our Experiment R plan, you can see that the outcome of scene 3 writes: \"Before he can shut the door Jo asks Denise what she charges for hers.\" Then, turn from scene 4 writes the following: \"When Denise names her price Terry offers Jo his keys. They’ll need that money for the deposit on their flat.\" So, although we did have a \"movie cut\" we connected two scenes with something familiar and also something that drives the story forward. This small detail work wonders for the plan from Experiment R.\n\nIn contrast to that if you take scenes 3 and 4 from Plans Two and Three in our latest test you see that they have that \"movie cut\" but scene 3 was about driving, and scene 4 is about the apartment with no interesting details that connect them.",
+      "preference": "Tie",
+      "worth_keeping": "Plan 2 and 3 have really good scene 3, and choosing one is a matter of creative choices. Both could work well. But I have failed to see any differences in other scenes, especially in scene 4. Scene 4 appears the same in all three plans.",
+      "vs_R": {
+        "plan_one": "Below",
+        "plan_two": "Below",
+        "plan_three": "Below"
+      },
+      "benchmark_notes": "Although scene descriptions for scene 3 in both Plan Two and Three are better than in Experiment R, I'd rate the subtle connections and conflict resolution from Experiment R higher  on priority."
+    }
+  ]
+}

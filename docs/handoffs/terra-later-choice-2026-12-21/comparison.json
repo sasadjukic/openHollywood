@@ -1,0 +1,54 @@
+{
+  "study": "Experiment V · One More Lesson",
+  "date": "2026-12-22",
+  "start": "plan_one",
+  "fundamentals": {
+    "plan_one": "Sound",
+    "plan_two": "Sound",
+    "plan_three": "Sound"
+  },
+  "preference": "Tie",
+  "vs_R": {
+    "plan_one": "Below",
+    "plan_two": "Below",
+    "plan_three": "Below"
+  },
+  "benchmark": "Experiment R, Plan One",
+  "methods": {
+    "B": {
+      "plan": "plan_three",
+      "call": 1,
+      "observation": "Terry’s decision to keep watching can prompt Jo to set a clearer boundary. Without it, he would leave on his own and she would still look for him; here, her choice changes the second circuit.",
+      "changes": [
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "before": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.",
+          "after": "On the first circuit Jo spots him and misses a turn. She pulls over and calls him, asking him to go back to the bakery. On the second circuit the gate is empty; she catches herself looking for him but makes the turn."
+        }
+      ],
+      "assessment": {
+        "gain": "Jo pulls over and calls Terry. His return to the bakery now follows her direct request. She looks for him anyway and makes the turn. That gives her both a difficult action and a small success.",
+        "limit": "The revision drops the explicit moment when Denise lets Jo find her way back. The call explains why Terry is at the bakery. It leaves his options about the flat and the drawing unchanged."
+      }
+    },
+    "C": {
+      "plan": "plan_two",
+      "call": 2,
+      "observation": "Terry’s response to being asked to leave can make his later choice to offer practical help more costly: he must give up watching Jo before he knows whether she can succeed without him.",
+      "changes": [
+        {
+          "scene": "scene_3",
+          "field": "outcome",
+          "before": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. On the second circuit Terry is gone, but Jo still catches herself looking for him at the gate.",
+          "after": "On the first circuit Jo spots him and misses a turn. Denise lets her find her own way back. As they approach again, Terry sees Jo looking for him and walks away before she reaches the gate. Jo still catches herself checking for him."
+        }
+      ],
+      "assessment": {
+        "gain": "Terry sees Jo looking for him and chooses to leave. His absence on the second circuit now has a cause. Jo still misses the turn, finds her own way back with Denise holding off and checks for him again.",
+        "limit": "The cost we can see is Terry giving up his chance to watch. The plan never shows why that makes it harder for him to offer the drawing later. He can still hand it to Denise under any of the three outcomes."
+      }
+    }
+  },
+  "finding": "Both revisions make a later action in Scene 3 more specific. Neither makes a new decision in Scene 4 depend on the preceding outcome. The producer called a tie and rated every plan below R."
+}
