@@ -1,0 +1,324 @@
+{
+  "study": "Experiment Z - verification of supplied story questions v1",
+  "date": "2026-12-22",
+  "references": {
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/reveal-verification.json": "86456fd64acfd0f1972d58e75cb1853b408a0a0bcbe4ef852fcdbee1ef7eba09",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/producer-review.md": "415458dd8fd5af96656a7b13d68f2d993d704140d18957d4c682feb71211cfd4",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/protocol.json": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/records.json": "ab071acbe711315db0787b9292620f14c67268f32cc0f05ed262ecbd42a064a1",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/pairs.json": "56498dadd2d56184719c85aee596cd41588c30753ffe9c4fe0287ee5e3d2240a",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/comparison.json": "bfa2fa7d21e975e54c6a14a41dd69887d125f7d948fea04b90b6e1cdbe38b2e8",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/design.json": "fa110e7c3ca42ca606c56d1fef31f8c839dee954c489c6b1b3356e84350f9e02",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/edits.json": "90fce03c518384eac0e1ca46239bbe35089e829c4edfefe5c3500feaecfbb0ba"
+  },
+  "rules": [
+    "Use the exact seven Y user messages twice each, independent randomized rounds. A single fixed question per story, same guide and response format across texts. No feedback, expectations or other versions in the call.",
+    "Check text evidence after generation. Preserve unsupported quotations and uncertainty. No automatic edits, grading by model or creative rankings.",
+    "Fourteen independent generations maximum. No retries or tie breakers. Charge missing receipts in full within the caps."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "244abab8be04478b453583ac41d4bd89fc1a2d6e157bd1c307976d59b4ab8933",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 14,
+    "technical_retries": 0,
+    "provider_usd": "0.14",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "guide": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\n",
+  "questions": {
+    "prints": "What evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?",
+    "waltz": "What evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?",
+    "meter": "Does the plan show the moment Eddie risks moving his hand from the seat to the catch?",
+    "straw": "Do the two passages require the sale to have occurred on different days?"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "quotes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "facts": {
+        "type": "string"
+      },
+      "inference": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "verdict",
+      "quotes",
+      "facts",
+      "inference"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 7,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 2,
+      "case": 5,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 6,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 3,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 4,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 11,
+      "case": 5,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 12,
+      "case": 6,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 14,
+      "case": 7,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    }
+  ],
+  "sources": [
+    {
+      "case": 1,
+      "slug": "prints",
+      "sha256": "8bb94028b24846a1f09a0ef459c85abb2e99ee1475bc8f6f93964c653ecbf00b",
+      "content_sha256": "e69c862f1d4fcdb28c2e2286f24bd457eff7f3f4415d509f6a7e12c492d33c49",
+      "y_calls": [
+        3,
+        8
+      ]
+    },
+    {
+      "case": 2,
+      "slug": "waltz",
+      "sha256": "a1c8c82beafb76d38f91c35106f22c0c035573b8461b48d98df4396286e09a73",
+      "content_sha256": "8c9691e775927bc4772bb2392b2cb57e539938eda8584fd649e04b0197f68273",
+      "y_calls": [
+        5,
+        11
+      ]
+    },
+    {
+      "case": 3,
+      "slug": "meter",
+      "sha256": "8d18d206ba19dfe716dd99c875aa3060fa6683a7f6680fac1057bffdbccb6809",
+      "content_sha256": "baee915500c02bd97fa05f111198a8a12337d9c52d3b261394989b5e8d948aca",
+      "y_calls": [
+        1,
+        10
+      ]
+    },
+    {
+      "case": 4,
+      "slug": "straw",
+      "sha256": "7d98e69038ca091d9be13abe0769132763e69d09eea4faaed059cef798ba3093",
+      "content_sha256": "a967cf6eae26619e646d038414f652eb75014db13a149d4f41cd6779dd508fe1",
+      "y_calls": [
+        2,
+        9
+      ]
+    },
+    {
+      "case": 5,
+      "slug": "prints",
+      "sha256": "d81e6c077afdc12d3233b8d2ada681817dbb04b84156ca0796cfb69e202097b8",
+      "content_sha256": "c39c4df948bc7e7f923045c253c15f44fd6c70e606f0cf45d9c3ad3bddba3ac8",
+      "y_calls": [
+        6,
+        13
+      ]
+    },
+    {
+      "case": 6,
+      "slug": "waltz",
+      "sha256": "27c7260e31b5cac1b5fae48de6ba676f1e475fd9c7b95f4da92e4684c8c2abb1",
+      "content_sha256": "536394ce4a43b88c95a511fc1e8af68f223e7b2deabfa42b517b34248226fb1e",
+      "y_calls": [
+        7,
+        14
+      ]
+    },
+    {
+      "case": 7,
+      "slug": "meter",
+      "sha256": "2ebf8aee9539ba2d951acdaadc242c3a6514d42e41a8ec77f1fb30019dbc2d93",
+      "content_sha256": "a6851c21f796572c6f996851d24a7c4749bbf60d3978cd7fed17a55f82bfdb7f",
+      "y_calls": [
+        4,
+        12
+      ]
+    }
+  ],
+  "preregistered_sha256": {
+    "design.json": "5d879201cbff36d02a41865599c2b87b3f3e69f08b77044c4d5d5a9fdc1b458b",
+    "criteria.json": "7ce706cabd3acdf1a1d73305b71ce953f7aa34448ddfff54d75c45a319a6f681"
+  }
+}

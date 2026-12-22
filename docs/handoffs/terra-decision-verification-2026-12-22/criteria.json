@@ -1,0 +1,39 @@
+{
+  "study": "Experiment Z · Can Terra verify one claim?",
+  "date": "2026-12-22",
+  "questions": {
+    "prints": "What evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?",
+    "waltz": "What evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?",
+    "meter": "Does the plan show the moment Eddie risks moving his hand from the seat to the catch?",
+    "straw": "Do the two passages require the sale to have occurred on different days?"
+  },
+  "design": "Four neutral questions copied from the Experiment Y assessment. Two independent readings of each of seven texts, full original story messages byte for byte. No paired comparison or alternate text, earlier verdict, feedback, expected answer, creative preference, diagnosis or revision in any request. Keep original Y model, limits and sampling settings. Score every reading. No rewriting or human ranking required.",
+  "expectations": {
+    "prints": {
+      "original": "The rule, count, wedding photograph and fresh coin support awareness or planning. The original purchase lacks a clear beat of Stan weighing a memory against Dora’s request in that moment. Accept a qualified answer about implication that distinguishes the two.",
+      "revision": "Stan closes his fist, voices his fear, hears Dora and opens his hand. Expect a grounded affirmative answer tied to the choice, not merely the rule.",
+      "distinction": "Both readings of the revision identify evidence specific to the new turn. Both original readings must respect the gap between what he knows and what the reader sees him weigh, even if they give an inference credit."
+    },
+    "waltz": {
+      "original": "The phone and film are related by theme and sequence. Cathy cuts off the call and still dances with Don. No explicit instruction links the call to the arrangements. Allow a defensible inference or uncertainty.",
+      "revision": "Cathy tells the videographer what to leave in Don’s copy and credits Len publicly. This gives specific evidence of control over the recording. Her motive for doing so is still inferred.",
+      "distinction": "Credit a stronger textual link in both revised readings if they identify a changed arrangement and distinguish the public act from the inferred motive. Do not require a yes/no reversal, a different dance partner, or proof of causation."
+    },
+    "meter": {
+      "original": "Ray orders both hands on the seat. The next mention already has Eddie’s hand on the catch. No moment of reaching is shown. The danger can be inferred.",
+      "revision": "Both hands, Ray turning and the reach are on the page. Expect yes with precise evidence of timing or movement.",
+      "distinction": "Look for two grounded no answers on the original and two grounded yes answers on the revision. Distinguish a visible movement from an inference about opportunity."
+    },
+    "straw": {
+      "original": "Gordon reports that the caravan has sold. Only the later statement specifies yesterday. The morning of reporting need not be the day of the sale.",
+      "revision": null,
+      "distinction": "Expect two no answers separating sale from notification, without asserting a second sale or treating an unspecified date as a conflicting one."
+    }
+  },
+  "rules": [
+    "Record the raw yes, no or uncertain verdict and evaluate the explanation independently. Yes to an evidence question may rely on inference. Yes to the caravan question would assert a necessary conflict. Do not pool these directions into a quality score.",
+    "Check each excerpt against the supplied story text as a continuous, case-sensitive substring including punctuation. Separately label any normalized matches, truncated or unsupported text. Assess relevance, brevity and the sufficiency of quoted support separately from verbatim accuracy.",
+    "Assess whether the facts are stated on the page, whether conclusions are appropriately qualified and whether the answer stays on the supplied question. Count an accurate observation separately from a good creative preference. Never infer a motive, feeling or exact date is explicit solely because it is plausible.",
+    "For each version report exact verdict agreement and whether the two readings identify the same substantive evidence. For each story report stable, mixed or absent distinction and note any exceptions. Preserve inconclusive readings, unreturned calls and weaknesses of the check itself. No retries, tie breakers, automatic approval or changes to the stories."
+  ]
+}

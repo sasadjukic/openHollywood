@@ -1,0 +1,49 @@
+{
+  "study": "Experiment Z - verification of supplied story questions v1",
+  "date": "2026-12-22",
+  "stage": "Complete",
+  "sha256": {
+    "comparison.html": "8498bed3374e3046b71322719f57c8c6687c8a73180bdb2efba5bccf13c3f572",
+    "comparison.json": "fa443e2f491290d94135f6a178a5d5bcacf14b0978598ade8abcb9f7e652cfe7",
+    "criteria.json": "7ce706cabd3acdf1a1d73305b71ce953f7aa34448ddfff54d75c45a319a6f681",
+    "design.json": "5d879201cbff36d02a41865599c2b87b3f3e69f08b77044c4d5d5a9fdc1b458b",
+    "evidence.json": "b5822c1b61b5692220fdd70ed215898d4041d8aec9e8b3dad9d0ab0d6acdd56a",
+    "protocol.json": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+    "README.md": "e3159e942930c4bd40db4c3e0fcf0c6d53149785c1368c02f26cf5139347f65b",
+    "records.json": "45b1d29fcf72e845b3956fa9f9cf26b2b0b05ea7b698773cc5da127702eba748"
+  },
+  "scope": "Original Y message bytes, four supplied questions, seven pairs of matching provider requests, 14 separate receipts, settings, limits and prices, exact excerpts within individual fields, reply labels and reported totals verified. Assessments of relevance and interpretation are editorial.",
+  "usage": {
+    "input": 15866,
+    "output": 1732,
+    "cached": 7912,
+    "reasoning": 0,
+    "calls": 14,
+    "estimated_usd": "0.0189981"
+  },
+  "retries": 0,
+  "unreceipted": 0,
+  "quote_summary": {
+    "excerpts": 36,
+    "exact": 36,
+    "typography": 0,
+    "unmatched": 0,
+    "no_quotes": 0
+  },
+  "verdicts_agreeing": 6,
+  "checks_on_questions_written_by_terra": 0,
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All seven texts represented, all fourteen verdicts, 36 exact quotes and source locations, facts, inferences, editorial notes and questions",
+      "Original and altered field labels, full source links, four story anchors, editorial and quote toggles, offline use, five widths and print"
+    ]
+  }
+}

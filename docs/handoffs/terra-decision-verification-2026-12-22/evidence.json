@@ -1,0 +1,405 @@
+{
+  "study": "Experiment Z - verification of supplied story questions v1",
+  "match_rule": "Case-sensitive contiguous match inside one scene field. Typography normalizes curly quotation marks and whitespace only. A matching excerpt still needs independent review for relevance and meaning.",
+  "summary": {
+    "excerpts": 36,
+    "exact": 36,
+    "typography": 0,
+    "unmatched": 0,
+    "no_quotes": 0
+  },
+  "readings": [
+    {
+      "n": 1,
+      "case": 7,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Eddie moves one hand from the seat to the door catch while Ray is distracted, and his palm makes a noise.",
+      "inference": "The noise creates a risk that Ray will notice, though Ray continues watching the car."
+    },
+    {
+      "n": 2,
+      "case": 5,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan closes his fist round a shilling. “What if I forget her?”",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "“I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Stan has been warned that the booth will take memories after the photographs are gone. He voices his fear of forgetting Jean, then pays after Dora says she cannot remember her mother.",
+      "inference": "His hesitation and question show him weighing that risk against Dora’s wish for time with her mother."
+    },
+    {
+      "n": 3,
+      "case": 6,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "“When you make Dad’s copy, leave this bit in.”",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        },
+        {
+          "text": "“Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.”",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        }
+      ],
+      "facts": "Cathy hears Don describe the dance to his wife. Later, she asks the videographer to leave in her public credit to Len.",
+      "inference": "The sequence suggests Cathy’s instruction and announcement may respond to Don’s account, but the plan does not explicitly establish that the call caused them."
+    },
+    {
+      "n": 4,
+      "case": 3,
+      "round": 1,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He has his hand on the door catch.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Ray orders Eddie to put both hands on the seat; later, Eddie has a hand on the door catch.",
+      "inference": "The movement must have happened between those moments, but the plan does not show it."
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "round": 1,
+      "verdict": "uncertain",
+      "quotes": [
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        },
+        {
+          "text": "By the time the videographer comes to film his reaction he is out in the car park",
+          "match": "exact",
+          "locations": [
+            "scene_5.outcome"
+          ]
+        }
+      ],
+      "facts": "After Don’s call, Cathy goes to the bandleader, who announces Don for the dance. Len leaves before the videographer can film his reaction.",
+      "inference": "The sequence places Cathy’s arrangement after the call, but the plan does not say that the call caused her decision or that she arranged the recording in response to it."
+    },
+    {
+      "n": 6,
+      "case": 4,
+      "round": 1,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "Gordon calls to say the caravan has sold.",
+          "match": "exact",
+          "locations": [
+            "scene_1.turn"
+          ]
+        },
+        {
+          "text": "Gordon tells her he sold it yesterday.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Gordon reports the caravan sold in scene 1 and says in scene 5 that he sold it yesterday.",
+      "inference": "The first passage does not say the sale happened on the day of the call, so both statements can refer to the same sale."
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "round": 1,
+      "verdict": "uncertain",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "It takes seven strips to get a picture in which both of them are smiling at the camera.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        },
+        {
+          "text": "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Stan is warned that the booth takes memories after the photographs are gone. Seven photographs are identified, and seven strips are taken before he pays for Dora’s extra sitting.",
+      "inference": "The sequence suggests Stan had reason to know a memory was at risk, but the plan does not show him explicitly weighing that risk before paying."
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "Gordon calls to say the caravan has sold.",
+          "match": "exact",
+          "locations": [
+            "scene_1.turn"
+          ]
+        },
+        {
+          "text": "Gordon tells her he sold it yesterday.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Gordon announces the sale in scene 1 and says in scene 5 that he sold the caravan yesterday.",
+      "inference": "The announcement need not have happened on the day of the sale, so the passages do not require different sale dates."
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        },
+        {
+          "text": "By the time the videographer comes to film his reaction he is out in the car park",
+          "match": "exact",
+          "locations": [
+            "scene_5.outcome"
+          ]
+        }
+      ],
+      "facts": "After the call, Cathy goes to the bandleader, who announces Don for the dance. The videographer later seeks Len’s reaction.",
+      "inference": "The sequence places the dance after the call, but the plan does not establish that the call caused Cathy’s arrangement or affected the recording."
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He has his hand on the door catch.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Ray orders Eddie to put both hands on the front seat. Later, Eddie has a hand on the door catch.",
+      "inference": "The move to the catch happens between the stated moments; the plan does not show it."
+    },
+    {
+      "n": 11,
+      "case": 5,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan closes his fist round a shilling. “What if I forget her?”",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "He opens his hand, feeds the shilling in",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Miss Venn warns that the booth takes memories after the photographs are gone. Stan voices his fear of forgetting Jean before paying for Dora’s extra sitting.",
+      "inference": "His question and hesitation show him weighing that risk, though the plan does not spell out his full reasoning."
+    },
+    {
+      "n": 12,
+      "case": 6,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "“When you make Dad’s copy, leave this bit in.”",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        },
+        {
+          "text": "“Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.”",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        }
+      ],
+      "facts": "Cathy hears Don describe the dance to his wife, then ends the call. In the next scene, she asks the videographer to include her public credit to Len in Don’s copy.",
+      "inference": "The sequence suggests her instruction and announcement may respond to Don’s account, but the plan does not explicitly state that the call caused them."
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "round": 2,
+      "verdict": "uncertain",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Seven of them have her mother in them",
+          "match": "exact",
+          "locations": [
+            "scene_3.summary"
+          ]
+        },
+        {
+          "text": "It takes seven strips to get a picture in which both of them are smiling at the camera.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        },
+        {
+          "text": "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Stan is warned that the booth takes memories after the last old photograph is gone. He counts seven photographs, uses seven strips, then pays for Dora’s extra sitting.",
+      "inference": "The sequence suggests he may know a memory is at risk, but the plan does not explicitly show him weighing that risk when he pays."
+    },
+    {
+      "n": 14,
+      "case": 7,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Eddie moves one hand from the seat to the door catch while Ray is distracted; his palm squeaks, but Ray keeps watching the car.",
+      "inference": "The movement risks attracting Ray’s attention, though Ray does not notice it in this moment."
+    }
+  ]
+}

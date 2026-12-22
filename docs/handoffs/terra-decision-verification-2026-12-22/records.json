@@ -1,0 +1,1602 @@
+{
+  "study": "Experiment Z - verification of supplied story questions v1",
+  "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+  "trials": [
+    {
+      "n": 1,
+      "case": 7,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "2ebf8aee9539ba2d951acdaadc242c3a6514d42e41a8ec77f1fb30019dbc2d93",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "da16b8b2224b1d90caa5df9b1046885009c9d305c44ee108ecc9c6113f4f9bde"
+      ],
+      "request_sha256": "91bb7a4c43c7c5e841974cdf0e1c4706671476dcab18c55901498bddd03c0a0d",
+      "terra_sha256": "58da37fe1012150d2333d65dd65492278b973b07c967d2e43724091c3760f8b9",
+      "input_versions": [
+        "35538d4d-e0f4-569b-b1cf-89c4c8391148",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "f2fa085d-462d-59af-8d86-deafec0c85bd",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "b34fb7f0-0099-5a40-8208-a8ce8b8e1ad3"
+      ],
+      "time": "2026-12-22T21:29:58.130060+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1245,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDoes the plan show the moment Eddie risks moving his hand from the seat to the catch?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:00.796143+00:00",
+      "state": "valid",
+      "counted_usd": "0.00207625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "58da37fe1012150d2333d65dd65492278b973b07c967d2e43724091c3760f8b9",
+        "input": 1245,
+        "output": 104,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1245,
+        "status": "completed",
+        "created_at": "2026-12-22T22:29:57+00:00",
+        "total_ms": 3996,
+        "estimated_usd": "0.00207625"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car."
+        ],
+        "facts": "Eddie moves one hand from the seat to the door catch while Ray is distracted, and his palm makes a noise.",
+        "inference": "The noise creates a risk that Ray will notice, though Ray continues watching the car."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_4.summary"
+          ]
+        ],
+        "reading_sha256": "5ab2ab7828214dcbbdc77628ca757ad06678d94c037dd58d020796b981589a2a"
+      }
+    },
+    {
+      "n": 2,
+      "case": 5,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "d81e6c077afdc12d3233b8d2ada681817dbb04b84156ca0796cfb69e202097b8",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "50b038b21478f0df575982be61a0a83ac98d0f4f0018b5bd4a88dbb38650e5ec"
+      ],
+      "request_sha256": "ac14ca38e4db2314ad6bf72bea483bb4a4c2bfa7be758d1ff4d60ae15246a8fa",
+      "terra_sha256": "63c834c86e56a36a76bbcf82d7a2a3b5f6700e7fb331034c1bae088be4b13679",
+      "input_versions": [
+        "9c5e10f4-0508-5284-ae4e-3b4a40078860",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "09fe2562-6fa8-5a5b-8da4-a135f632ad5a",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "a37fc366-abf4-55e7-8025-99fc1d1475ed"
+      ],
+      "time": "2026-12-22T21:30:01.964222+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1130,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:05.397444+00:00",
+      "state": "valid",
+      "counted_usd": "0.0020775",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "63c834c86e56a36a76bbcf82d7a2a3b5f6700e7fb331034c1bae088be4b13679",
+        "input": 1130,
+        "output": 133,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1130,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:01+00:00",
+        "total_ms": 4372,
+        "estimated_usd": "0.0020775"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "When the last one is gone it starts on what you can remember.",
+          "Stan closes his fist round a shilling. “What if I forget her?”",
+          "“I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in"
+        ],
+        "facts": "Stan has been warned that the booth will take memories after the photographs are gone. He voices his fear of forgetting Jean, then pays after Dora says she cannot remember her mother.",
+        "inference": "His hesitation and question show him weighing that risk against Dora’s wish for time with her mother."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_2.turn"
+          ],
+          [
+            "scene_4.turn"
+          ],
+          [
+            "scene_4.turn"
+          ]
+        ],
+        "reading_sha256": "285a79b420d1698740c87426e52a4946a282f2e057dcf0cd13bc5897c2a7c388"
+      }
+    },
+    {
+      "n": 3,
+      "case": 6,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "27c7260e31b5cac1b5fae48de6ba676f1e475fd9c7b95f4da92e4684c8c2abb1",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "e02373a9cdf9b8a36114cec0e9a418f043e1d8029f999065daa2718d538aaf17"
+      ],
+      "request_sha256": "1d56ddc478adfd6e13cb6f57755fe63575c8997ee4ca06022fee2760e6cfc719",
+      "terra_sha256": "cca66bd10c2942dab97487ede4500ef56c59b6581861ea584c026a77340c970b",
+      "input_versions": [
+        "779d1573-d7ea-5bc2-9d6f-9215180c09f8",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "e52cbf82-574d-59e5-8384-4250646157fd",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "bbbe57d7-56f9-518c-a37d-6f7e2469fcba"
+      ],
+      "time": "2026-12-22T21:30:05.891531+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1128,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:08.663073+00:00",
+      "state": "valid",
+      "counted_usd": "0.00217",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "cca66bd10c2942dab97487ede4500ef56c59b6581861ea584c026a77340c970b",
+        "input": 1128,
+        "output": 152,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1128,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:05+00:00",
+        "total_ms": 3033,
+        "estimated_usd": "0.00217"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "“When you make Dad’s copy, leave this bit in.”",
+          "“Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.”"
+        ],
+        "facts": "Cathy hears Don describe the dance to his wife. Later, she asks the videographer to leave in her public credit to Len.",
+        "inference": "The sequence suggests Cathy’s instruction and announcement may respond to Don’s account, but the plan does not explicitly establish that the call caused them."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_4.turn"
+          ],
+          [
+            "scene_5.summary"
+          ],
+          [
+            "scene_5.summary"
+          ]
+        ],
+        "reading_sha256": "9902b83aebf5609ceb423f28059698b3c501690b6c5f78c722024a108b68457b"
+      }
+    },
+    {
+      "n": 4,
+      "case": 3,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8d18d206ba19dfe716dd99c875aa3060fa6683a7f6680fac1057bffdbccb6809",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "a45aa79fa0098fa7b91e500ce2ace2d34b68d90db000eb46fdf58c68f7b84c10"
+      ],
+      "request_sha256": "76bd047467f443d59b8461583a0e7cb4a26ca6509a3b9780c3d628474250351b",
+      "terra_sha256": "b3587d20b79f3563ea109468df26bf833ba89f1669be8daf7310956225260379",
+      "input_versions": [
+        "5031cade-8d8f-5762-a1ba-8657088923cf",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "061ffa06-083c-53ed-97c2-a1d9f0d93f5f",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "132e46ff-6c98-52aa-af52-bc610130cef6"
+      ],
+      "time": "2026-12-22T21:30:09.120794+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1204,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDoes the plan show the moment Eddie risks moving his hand from the seat to the catch?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:11.005966+00:00",
+      "state": "valid",
+      "counted_usd": "0.001975",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b3587d20b79f3563ea109468df26bf833ba89f1669be8daf7310956225260379",
+        "input": 1204,
+        "output": 94,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1204,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:08+00:00",
+        "total_ms": 2100,
+        "estimated_usd": "0.001975"
+      },
+      "response": {
+        "verdict": "no",
+        "quotes": [
+          "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "He has his hand on the door catch."
+        ],
+        "facts": "Ray orders Eddie to put both hands on the seat; later, Eddie has a hand on the door catch.",
+        "inference": "The movement must have happened between those moments, but the plan does not show it."
+      },
+      "decoded": {
+        "verdict": "no",
+        "exact_locations": [
+          [
+            "scene_3.outcome"
+          ],
+          [
+            "scene_4.summary"
+          ]
+        ],
+        "reading_sha256": "e867eb2dde75bbbc8ecb59ae63da18282d9b9f3374cc7f1027a8090514772fc0"
+      }
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "a1c8c82beafb76d38f91c35106f22c0c035573b8461b48d98df4396286e09a73",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "8c94c352bd6948614edbb0259c41def92ccc7d28d4fb6616d93e08abb895bf13"
+      ],
+      "request_sha256": "866e7a13408590dd1a9741206576ce4f373bd5c433c687c93169f507e96cb664",
+      "terra_sha256": "1c349fb619e6c6e66d8b714282343363261272c0c877d57562469984dccde4a2",
+      "input_versions": [
+        "3afa0939-2b4e-5e85-9841-90bffdd4f63b",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "577b829b-a5d4-5270-bdfb-556fba845e0b",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "94a23e7b-14f2-58b2-9d1f-bc1198f2b159"
+      ],
+      "time": "2026-12-22T21:30:11.444924+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1085,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:13.668848+00:00",
+      "state": "valid",
+      "counted_usd": "0.00206125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1c349fb619e6c6e66d8b714282343363261272c0c877d57562469984dccde4a2",
+        "input": 1085,
+        "output": 141,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1085,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:10+00:00",
+        "total_ms": 2438,
+        "estimated_usd": "0.00206125"
+      },
+      "response": {
+        "verdict": "uncertain",
+        "quotes": [
+          "Cathy says he’s busy and ends the call.",
+          "Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+          "By the time the videographer comes to film his reaction he is out in the car park"
+        ],
+        "facts": "After Don’s call, Cathy goes to the bandleader, who announces Don for the dance. Len leaves before the videographer can film his reaction.",
+        "inference": "The sequence places Cathy’s arrangement after the call, but the plan does not say that the call caused her decision or that she arranged the recording in response to it."
+      },
+      "decoded": {
+        "verdict": "uncertain",
+        "exact_locations": [
+          [
+            "scene_4.outcome"
+          ],
+          [
+            "scene_5.summary"
+          ],
+          [
+            "scene_5.outcome"
+          ]
+        ],
+        "reading_sha256": "6dc0e4caba43015c051538f2a05f9bb3ac98cfc4479e2d8fc5b2d73ef89db7d2"
+      }
+    },
+    {
+      "n": 6,
+      "case": 4,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "7d98e69038ca091d9be13abe0769132763e69d09eea4faaed059cef798ba3093",
+      "parent_sha256": [
+        "ed84fa61e0ea3572f07de14f3aabd9ad8bc28e667dd12181db816bf478fbfff6",
+        "25e2f29fab979699f1bc4735c1a16ae377ef8fc94e03492858a8155bde9946d6"
+      ],
+      "request_sha256": "2b49c4ee7e1f95f31e20bb98c324e2c4143a3fc9294dfa472cc5721b7e37143b",
+      "terra_sha256": "b481681369e391319ea3f137cc13e0907b14a21e790d3f491f09381349932d1b",
+      "input_versions": [
+        "a0d85461-118a-5645-9e96-fe1ac0dbd4f6",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "63e457bc-3570-5c85-95d1-b1c33b228433",
+        "9270ff7a-9625-57ab-8106-e6f4481cc548",
+        "426f2bb2-b5f9-59e7-a46d-ab5446afc157"
+      ],
+      "time": "2026-12-22T21:30:14.377661+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1040,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDo the two passages require the sale to have occurred on different days?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a village farce. On the morning of the annual scarecrow competition the defending champion finds her entry in pieces. Her brother owes her a very large favour.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Dulcie Frost\",\n        \"motivation\": \"Win for a third time and keep the silver spade outright.\"\n      },\n      \"person_2\": {\n        \"name\": \"Gordon Frost\",\n        \"motivation\": \"Pay Dulcie back for hiding his caravan from his wife until he could sell it.\"\n      },\n      \"person_3\": {\n        \"name\": \"Beryl Chubb\",\n        \"motivation\": \"Beat Dulcie with a full-size recreation of the Last Supper made out of old tights.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"A flock of sheep has eaten the insides of Dulcie’s entry, a country doctor attending a confinement. The patient is intact. The judging party is already at the bottom of the lane.\",\n        \"turn\": \"Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.\",\n        \"outcome\": \"By the time the sheep are back behind the wire Gordon is kneeling between two enormous gingham knees with straw sticking out of his cuffs.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"Gordon can see under the brim of the doctor’s hat. Across the lane Beryl is pinning a beard back on Judas with the assistance of Gordon’s wife, Jean.\",\n        \"turn\": \"Beryl asks Jean about the caravan she saw Gordon towing on Tuesday. Jean says her husband was having a colonoscopy on Tuesday.\",\n        \"outcome\": \"Beryl spots the doctor’s black bag. She brings Jean over to see if it’s the one Jean gave Gordon for Christmas.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Beryl Chubb\",\n        \"summary\": \"Dulcie steps in front of the bag. Beryl complains to the judges that the doctor has put out a hand to steady his hat. The chairman invites her to prove it.\",\n        \"turn\": \"Beryl produces a feather from an apostle and tickles the soles of the doctor’s shoes. Nothing. She tries an ear.\",\n        \"outcome\": \"Gordon gives an almighty sneeze. Dulcie whips a damp handkerchief from inside the patient’s sleeve and apologises on her behalf.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"Beryl demands a second sneeze from the mother. Dulcie points out that the woman has been in labour since half past six. The chairman bends down to see how far things have got.\",\n        \"turn\": \"Gordon’s knees give way. He falls head first into the patient and comes up with the little straw baby clutched to his chest.\",\n        \"outcome\": \"Beryl bellows that the doctor is alive. Dulcie claims the baby kicked him. The chairman disqualifies the entire family.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"From inside the hedge Gordon watches Beryl collect the silver spade. Jean comes looking for him with his black bag.\",\n        \"turn\": \"She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.\",\n        \"outcome\": \"Jean gives him till Monday to get it back. Beryl leans over the hedge. Her husband has just bought a very nice one she’d be prepared to let go at a profit.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:35.219011+00:00",
+      "state": "valid",
+      "counted_usd": "0.001765",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b481681369e391319ea3f137cc13e0907b14a21e790d3f491f09381349932d1b",
+        "input": 1040,
+        "output": 93,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1040,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:13+00:00",
+        "total_ms": 21308,
+        "estimated_usd": "0.001765"
+      },
+      "response": {
+        "verdict": "no",
+        "quotes": [
+          "Gordon calls to say the caravan has sold.",
+          "Gordon tells her he sold it yesterday."
+        ],
+        "facts": "Gordon reports the caravan sold in scene 1 and says in scene 5 that he sold it yesterday.",
+        "inference": "The first passage does not say the sale happened on the day of the call, so both statements can refer to the same sale."
+      },
+      "decoded": {
+        "verdict": "no",
+        "exact_locations": [
+          [
+            "scene_1.turn"
+          ],
+          [
+            "scene_5.turn"
+          ]
+        ],
+        "reading_sha256": "11159b1f29ccf6b1eb1cb1d867ac9463ed979ba50428a3642d902bea0d81deb3"
+      }
+    },
+    {
+      "n": 7,
+      "case": 1,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8bb94028b24846a1f09a0ef459c85abb2e99ee1475bc8f6f93964c653ecbf00b",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "b2675bc871e21e5d1c497b169f3064db07a6a4d94b5a4c64c3c595ad4312bfaf"
+      ],
+      "request_sha256": "e52c1d5500b142e59da99f2583b18f769713c39b414d61e4aa11978cef0d1b24",
+      "terra_sha256": "8d5a9211cc41b630e8bbd0634240309f1c070c26181b07ab416ba32e265e52b8",
+      "input_versions": [
+        "d8d47900-9051-5b76-9011-e8225607302c",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "c14fc1e2-706d-501b-80f8-a77825ae9954",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "4d59b6f6-44fd-5aff-a1df-ae6735d0e6b5"
+      ],
+      "time": "2026-12-22T21:30:35.848637+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1101,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:30:38.733763+00:00",
+      "state": "valid",
+      "counted_usd": "0.00209625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8d5a9211cc41b630e8bbd0634240309f1c070c26181b07ab416ba32e265e52b8",
+        "input": 1101,
+        "output": 144,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1101,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:34+00:00",
+        "total_ms": 3151,
+        "estimated_usd": "0.00209625"
+      },
+      "response": {
+        "verdict": "uncertain",
+        "quotes": [
+          "When the last one is gone it starts on what you can remember.",
+          "It takes seven strips to get a picture in which both of them are smiling at the camera.",
+          "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside."
+        ],
+        "facts": "Stan is warned that the booth takes memories after the photographs are gone. Seven photographs are identified, and seven strips are taken before he pays for Dora’s extra sitting.",
+        "inference": "The sequence suggests Stan had reason to know a memory was at risk, but the plan does not show him explicitly weighing that risk before paying."
+      },
+      "decoded": {
+        "verdict": "uncertain",
+        "exact_locations": [
+          [
+            "scene_2.turn"
+          ],
+          [
+            "scene_4.summary"
+          ],
+          [
+            "scene_4.turn"
+          ]
+        ],
+        "reading_sha256": "1eabe0484b038a36177595584b14f8288ea7cd0a43262a9dd596903cd21cbe89"
+      }
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "7d98e69038ca091d9be13abe0769132763e69d09eea4faaed059cef798ba3093",
+      "parent_sha256": [
+        "ed84fa61e0ea3572f07de14f3aabd9ad8bc28e667dd12181db816bf478fbfff6",
+        "25e2f29fab979699f1bc4735c1a16ae377ef8fc94e03492858a8155bde9946d6"
+      ],
+      "request_sha256": "2b49c4ee7e1f95f31e20bb98c324e2c4143a3fc9294dfa472cc5721b7e37143b",
+      "terra_sha256": "b481681369e391319ea3f137cc13e0907b14a21e790d3f491f09381349932d1b",
+      "input_versions": [
+        "a0d85461-118a-5645-9e96-fe1ac0dbd4f6",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "63e457bc-3570-5c85-95d1-b1c33b228433",
+        "9270ff7a-9625-57ab-8106-e6f4481cc548",
+        "426f2bb2-b5f9-59e7-a46d-ab5446afc157"
+      ],
+      "time": "2026-12-22T21:30:39.150913+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1040,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDo the two passages require the sale to have occurred on different days?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a village farce. On the morning of the annual scarecrow competition the defending champion finds her entry in pieces. Her brother owes her a very large favour.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Dulcie Frost\",\n        \"motivation\": \"Win for a third time and keep the silver spade outright.\"\n      },\n      \"person_2\": {\n        \"name\": \"Gordon Frost\",\n        \"motivation\": \"Pay Dulcie back for hiding his caravan from his wife until he could sell it.\"\n      },\n      \"person_3\": {\n        \"name\": \"Beryl Chubb\",\n        \"motivation\": \"Beat Dulcie with a full-size recreation of the Last Supper made out of old tights.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"A flock of sheep has eaten the insides of Dulcie’s entry, a country doctor attending a confinement. The patient is intact. The judging party is already at the bottom of the lane.\",\n        \"turn\": \"Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.\",\n        \"outcome\": \"By the time the sheep are back behind the wire Gordon is kneeling between two enormous gingham knees with straw sticking out of his cuffs.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"Gordon can see under the brim of the doctor’s hat. Across the lane Beryl is pinning a beard back on Judas with the assistance of Gordon’s wife, Jean.\",\n        \"turn\": \"Beryl asks Jean about the caravan she saw Gordon towing on Tuesday. Jean says her husband was having a colonoscopy on Tuesday.\",\n        \"outcome\": \"Beryl spots the doctor’s black bag. She brings Jean over to see if it’s the one Jean gave Gordon for Christmas.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Beryl Chubb\",\n        \"summary\": \"Dulcie steps in front of the bag. Beryl complains to the judges that the doctor has put out a hand to steady his hat. The chairman invites her to prove it.\",\n        \"turn\": \"Beryl produces a feather from an apostle and tickles the soles of the doctor’s shoes. Nothing. She tries an ear.\",\n        \"outcome\": \"Gordon gives an almighty sneeze. Dulcie whips a damp handkerchief from inside the patient’s sleeve and apologises on her behalf.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"Beryl demands a second sneeze from the mother. Dulcie points out that the woman has been in labour since half past six. The chairman bends down to see how far things have got.\",\n        \"turn\": \"Gordon’s knees give way. He falls head first into the patient and comes up with the little straw baby clutched to his chest.\",\n        \"outcome\": \"Beryl bellows that the doctor is alive. Dulcie claims the baby kicked him. The chairman disqualifies the entire family.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"From inside the hedge Gordon watches Beryl collect the silver spade. Jean comes looking for him with his black bag.\",\n        \"turn\": \"She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.\",\n        \"outcome\": \"Jean gives him till Monday to get it back. Beryl leans over the hedge. Her husband has just bought a very nice one she’d be prepared to let go at a profit.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:03.924972+00:00",
+      "state": "valid",
+      "counted_usd": "0.0005056",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b481681369e391319ea3f137cc13e0907b14a21e790d3f491f09381349932d1b",
+        "input": 1040,
+        "output": 90,
+        "cached": 1037,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1040,
+        "status": "completed",
+        "created_at": "2026-12-22T22:30:38+00:00",
+        "total_ms": 24980,
+        "estimated_usd": "0.0005056"
+      },
+      "response": {
+        "verdict": "no",
+        "quotes": [
+          "Gordon calls to say the caravan has sold.",
+          "Gordon tells her he sold it yesterday."
+        ],
+        "facts": "Gordon announces the sale in scene 1 and says in scene 5 that he sold the caravan yesterday.",
+        "inference": "The announcement need not have happened on the day of the sale, so the passages do not require different sale dates."
+      },
+      "decoded": {
+        "verdict": "no",
+        "exact_locations": [
+          [
+            "scene_1.turn"
+          ],
+          [
+            "scene_5.turn"
+          ]
+        ],
+        "reading_sha256": "f366e0d060c541bff5caa2c72959499fadc87a8ed82088b57e3655d305718ebf"
+      }
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "a1c8c82beafb76d38f91c35106f22c0c035573b8461b48d98df4396286e09a73",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "8c94c352bd6948614edbb0259c41def92ccc7d28d4fb6616d93e08abb895bf13"
+      ],
+      "request_sha256": "866e7a13408590dd1a9741206576ce4f373bd5c433c687c93169f507e96cb664",
+      "terra_sha256": "1c349fb619e6c6e66d8b714282343363261272c0c877d57562469984dccde4a2",
+      "input_versions": [
+        "3afa0939-2b4e-5e85-9841-90bffdd4f63b",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "577b829b-a5d4-5270-bdfb-556fba845e0b",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "94a23e7b-14f2-58b2-9d1f-bc1198f2b159"
+      ],
+      "time": "2026-12-22T21:31:04.472744+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1085,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:06.594004+00:00",
+      "state": "valid",
+      "counted_usd": "0.00071285",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "1c349fb619e6c6e66d8b714282343363261272c0c877d57562469984dccde4a2",
+        "input": 1085,
+        "output": 131,
+        "cached": 1082,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1085,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:03+00:00",
+        "total_ms": 2385,
+        "estimated_usd": "0.00071285"
+      },
+      "response": {
+        "verdict": "no",
+        "quotes": [
+          "Cathy says he’s busy and ends the call.",
+          "Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+          "By the time the videographer comes to film his reaction he is out in the car park"
+        ],
+        "facts": "After the call, Cathy goes to the bandleader, who announces Don for the dance. The videographer later seeks Len’s reaction.",
+        "inference": "The sequence places the dance after the call, but the plan does not establish that the call caused Cathy’s arrangement or affected the recording."
+      },
+      "decoded": {
+        "verdict": "no",
+        "exact_locations": [
+          [
+            "scene_4.outcome"
+          ],
+          [
+            "scene_5.summary"
+          ],
+          [
+            "scene_5.outcome"
+          ]
+        ],
+        "reading_sha256": "40c50ae402f0ceaa7a92189016487f5c7ee2cf0f329edaec88a8daec1bf16c6b"
+      }
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8d18d206ba19dfe716dd99c875aa3060fa6683a7f6680fac1057bffdbccb6809",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "a45aa79fa0098fa7b91e500ce2ace2d34b68d90db000eb46fdf58c68f7b84c10"
+      ],
+      "request_sha256": "76bd047467f443d59b8461583a0e7cb4a26ca6509a3b9780c3d628474250351b",
+      "terra_sha256": "b3587d20b79f3563ea109468df26bf833ba89f1669be8daf7310956225260379",
+      "input_versions": [
+        "5031cade-8d8f-5762-a1ba-8657088923cf",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "061ffa06-083c-53ed-97c2-a1d9f0d93f5f",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "132e46ff-6c98-52aa-af52-bc610130cef6"
+      ],
+      "time": "2026-12-22T21:31:07.088759+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1204,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDoes the plan show the moment Eddie risks moving his hand from the seat to the catch?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:09.261634+00:00",
+      "state": "valid",
+      "counted_usd": "0.0005438",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b3587d20b79f3563ea109468df26bf833ba89f1669be8daf7310956225260379",
+        "input": 1204,
+        "output": 96,
+        "cached": 1201,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1204,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:06+00:00",
+        "total_ms": 2421,
+        "estimated_usd": "0.0005438"
+      },
+      "response": {
+        "verdict": "no",
+        "quotes": [
+          "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "He has his hand on the door catch."
+        ],
+        "facts": "Ray orders Eddie to put both hands on the front seat. Later, Eddie has a hand on the door catch.",
+        "inference": "The move to the catch happens between the stated moments; the plan does not show it."
+      },
+      "decoded": {
+        "verdict": "no",
+        "exact_locations": [
+          [
+            "scene_3.outcome"
+          ],
+          [
+            "scene_4.summary"
+          ]
+        ],
+        "reading_sha256": "b7af3e4134329a580ed39f1ccb8bf52aed00cd4f515ca3cdbe515cc2fcae642e"
+      }
+    },
+    {
+      "n": 11,
+      "case": 5,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "d81e6c077afdc12d3233b8d2ada681817dbb04b84156ca0796cfb69e202097b8",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "50b038b21478f0df575982be61a0a83ac98d0f4f0018b5bd4a88dbb38650e5ec"
+      ],
+      "request_sha256": "ac14ca38e4db2314ad6bf72bea483bb4a4c2bfa7be758d1ff4d60ae15246a8fa",
+      "terra_sha256": "63c834c86e56a36a76bbcf82d7a2a3b5f6700e7fb331034c1bae088be4b13679",
+      "input_versions": [
+        "9c5e10f4-0508-5284-ae4e-3b4a40078860",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "09fe2562-6fa8-5a5b-8da4-a135f632ad5a",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "a37fc366-abf4-55e7-8025-99fc1d1475ed"
+      ],
+      "time": "2026-12-22T21:31:09.930226+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1130,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:12.157226+00:00",
+      "state": "valid",
+      "counted_usd": "0.0006551",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "63c834c86e56a36a76bbcf82d7a2a3b5f6700e7fb331034c1bae088be4b13679",
+        "input": 1130,
+        "output": 119,
+        "cached": 1127,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1130,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:09+00:00",
+        "total_ms": 2655,
+        "estimated_usd": "0.0006551"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "When the last one is gone it starts on what you can remember.",
+          "Stan closes his fist round a shilling. “What if I forget her?”",
+          "He opens his hand, feeds the shilling in"
+        ],
+        "facts": "Miss Venn warns that the booth takes memories after the photographs are gone. Stan voices his fear of forgetting Jean before paying for Dora’s extra sitting.",
+        "inference": "His question and hesitation show him weighing that risk, though the plan does not spell out his full reasoning."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_2.turn"
+          ],
+          [
+            "scene_4.turn"
+          ],
+          [
+            "scene_4.turn"
+          ]
+        ],
+        "reading_sha256": "637128752a87f5f0650225ba14dad3547564878f273f72a996b5bca0de9fde1c"
+      }
+    },
+    {
+      "n": 12,
+      "case": 6,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "27c7260e31b5cac1b5fae48de6ba676f1e475fd9c7b95f4da92e4684c8c2abb1",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "e02373a9cdf9b8a36114cec0e9a418f043e1d8029f999065daa2718d538aaf17"
+      ],
+      "request_sha256": "1d56ddc478adfd6e13cb6f57755fe63575c8997ee4ca06022fee2760e6cfc719",
+      "terra_sha256": "cca66bd10c2942dab97487ede4500ef56c59b6581861ea584c026a77340c970b",
+      "input_versions": [
+        "779d1573-d7ea-5bc2-9d6f-9215180c09f8",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "e52cbf82-574d-59e5-8384-4250646157fd",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "bbbe57d7-56f9-518c-a37d-6f7e2469fcba"
+      ],
+      "time": "2026-12-22T21:31:12.639355+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1128,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:15.261951+00:00",
+      "state": "valid",
+      "counted_usd": "0.000925",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "cca66bd10c2942dab97487ede4500ef56c59b6581861ea584c026a77340c970b",
+        "input": 1128,
+        "output": 173,
+        "cached": 1125,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1128,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:11+00:00",
+        "total_ms": 2885,
+        "estimated_usd": "0.000925"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "Cathy says he’s busy and ends the call.",
+          "“When you make Dad’s copy, leave this bit in.”",
+          "“Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.”"
+        ],
+        "facts": "Cathy hears Don describe the dance to his wife, then ends the call. In the next scene, she asks the videographer to include her public credit to Len in Don’s copy.",
+        "inference": "The sequence suggests her instruction and announcement may respond to Don’s account, but the plan does not explicitly state that the call caused them."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_4.turn"
+          ],
+          [
+            "scene_4.outcome"
+          ],
+          [
+            "scene_5.summary"
+          ],
+          [
+            "scene_5.summary"
+          ]
+        ],
+        "reading_sha256": "a052cd5d7bd9726131a5dc72aa4bbfeed29decdb54cd6c6827b1bed8a26280aa"
+      }
+    },
+    {
+      "n": 13,
+      "case": 1,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8bb94028b24846a1f09a0ef459c85abb2e99ee1475bc8f6f93964c653ecbf00b",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "b2675bc871e21e5d1c497b169f3064db07a6a4d94b5a4c64c3c595ad4312bfaf"
+      ],
+      "request_sha256": "e52c1d5500b142e59da99f2583b18f769713c39b414d61e4aa11978cef0d1b24",
+      "terra_sha256": "8d5a9211cc41b630e8bbd0634240309f1c070c26181b07ab416ba32e265e52b8",
+      "input_versions": [
+        "d8d47900-9051-5b76-9011-e8225607302c",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "c14fc1e2-706d-501b-80f8-a77825ae9954",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "4d59b6f6-44fd-5aff-a1df-ae6735d0e6b5"
+      ],
+      "time": "2026-12-22T21:31:15.762497+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1101,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nWhat evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:18.314551+00:00",
+      "state": "valid",
+      "counted_usd": "0.00081865",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "8d5a9211cc41b630e8bbd0634240309f1c070c26181b07ab416ba32e265e52b8",
+        "input": 1101,
+        "output": 152,
+        "cached": 1098,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1101,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:14+00:00",
+        "total_ms": 2823,
+        "estimated_usd": "0.00081865"
+      },
+      "response": {
+        "verdict": "uncertain",
+        "quotes": [
+          "When the last one is gone it starts on what you can remember.",
+          "Seven of them have her mother in them",
+          "It takes seven strips to get a picture in which both of them are smiling at the camera.",
+          "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside."
+        ],
+        "facts": "Stan is warned that the booth takes memories after the last old photograph is gone. He counts seven photographs, uses seven strips, then pays for Dora’s extra sitting.",
+        "inference": "The sequence suggests he may know a memory is at risk, but the plan does not explicitly show him weighing that risk when he pays."
+      },
+      "decoded": {
+        "verdict": "uncertain",
+        "exact_locations": [
+          [
+            "scene_2.turn"
+          ],
+          [
+            "scene_3.summary"
+          ],
+          [
+            "scene_4.summary"
+          ],
+          [
+            "scene_4.turn"
+          ]
+        ],
+        "reading_sha256": "2f2fa7ca34e78a5ded74c2cea879a418d22df560c18ac0b73431b48f2ded70fc"
+      }
+    },
+    {
+      "n": 14,
+      "case": 7,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "2ebf8aee9539ba2d951acdaadc242c3a6514d42e41a8ec77f1fb30019dbc2d93",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "da16b8b2224b1d90caa5df9b1046885009c9d305c44ee108ecc9c6113f4f9bde"
+      ],
+      "request_sha256": "91bb7a4c43c7c5e841974cdf0e1c4706671476dcab18c55901498bddd03c0a0d",
+      "terra_sha256": "58da37fe1012150d2333d65dd65492278b973b07c967d2e43724091c3760f8b9",
+      "input_versions": [
+        "35538d4d-e0f4-569b-b1cf-89c4c8391148",
+        "33fed1fb-c08d-5917-a826-d992048f6133",
+        "f2fa085d-462d-59af-8d86-deafec0c85bd",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "b34fb7f0-0099-5a40-8208-a8ce8b8e1ad3"
+      ],
+      "time": "2026-12-22T21:31:18.781215+00:00",
+      "protocol_sha256": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+      "reserved_usd": "0.01",
+      "counted_input": 1245,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\nDoes the plan show the moment Eddie risks moving his hand from the seat to the catch?"
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "uncertain"
+              ]
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "facts": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "quotes",
+            "facts",
+            "inference"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:31:21.022205+00:00",
+      "state": "valid",
+      "counted_usd": "0.00061585",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "58da37fe1012150d2333d65dd65492278b973b07c967d2e43724091c3760f8b9",
+        "input": 1245,
+        "output": 110,
+        "cached": 1242,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1245,
+        "status": "completed",
+        "created_at": "2026-12-22T22:31:17+00:00",
+        "total_ms": 2472,
+        "estimated_usd": "0.00061585"
+      },
+      "response": {
+        "verdict": "yes",
+        "quotes": [
+          "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car."
+        ],
+        "facts": "Eddie moves one hand from the seat to the door catch while Ray is distracted; his palm squeaks, but Ray keeps watching the car.",
+        "inference": "The movement risks attracting Ray’s attention, though Ray does not notice it in this moment."
+      },
+      "decoded": {
+        "verdict": "yes",
+        "exact_locations": [
+          [
+            "scene_4.summary"
+          ]
+        ],
+        "reading_sha256": "716f7aba2445c7529390af2045ae9b1a57465816ebfa73b9e3a5da6c78e1ee64"
+      }
+    }
+  ],
+  "usage": {
+    "input": 15866,
+    "output": 1732,
+    "cached": 7912,
+    "reasoning": 0,
+    "calls": 14,
+    "estimated_usd": "0.0189981"
+  },
+  "technical_retries": 0,
+  "unreceipted": 0
+}

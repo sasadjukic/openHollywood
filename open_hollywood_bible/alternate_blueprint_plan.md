@@ -92,6 +92,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment Y · Does Terra recognize a resolved concern? · COMPLETE · 2026-12-22.** Six workable decisions. Revisions preferred for Stan and Eddie, tie for Cathy. All fourteen readings chose reconsider. A reply can explain why a choice works while retaining that label. The unchanged cab readings did not reproduce the hand objection. [Results](../docs/handoffs/terra-resolved-decisions-2026-12-22/comparison.html) · [Assessment and proposed Experiment Z](../docs/handoffs/terra-resolved-decisions-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-resolved-decisions-2026-12-22/reveal-verification.json).
 
+**Experiment Z · Verification of supplied questions · COMPLETE · 2026-12-22.** Reused the seven Y messages unchanged. Terra identified all three revisions’ targeted evidence twice and twice rejected the false sale-date conflict. Six of seven verdict pairs agreed. Two readings of the original waltz differed in label while citing the same words. All 36 excerpts matched. Autonomous question design remains untested. [Results](../docs/handoffs/terra-decision-verification-2026-12-22/comparison.html) · [Findings and proposed Experiment AA](../docs/handoffs/terra-decision-verification-2026-12-22/README.md) · [Checks](../docs/handoffs/terra-decision-verification-2026-12-22/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

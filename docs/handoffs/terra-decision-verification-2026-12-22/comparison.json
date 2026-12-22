@@ -1,0 +1,210 @@
+{
+  "study": "Experiment Z · Verification of supplied questions",
+  "date": "2026-12-22",
+  "scope": "Editorial assessment of four supplied questions on the seven unchanged Y texts. A yes in the farce would assert a necessary date conflict. The original and edited plans are not ranked here.",
+  "stats": {
+    "calls": 14,
+    "identical_verdict_pairs": 6,
+    "version_pairs": 7,
+    "revised_yes": 6,
+    "revised_readings": 6,
+    "original_yes": 0,
+    "original_no": 3,
+    "original_uncertain": 3,
+    "original_readings": 6,
+    "farce_no": 2,
+    "farce_readings": 2,
+    "quote_audit": {
+      "excerpts": 36,
+      "exact": 36,
+      "typography": 0,
+      "unmatched": 0,
+      "no_quotes": 0
+    }
+  },
+  "stories": [
+    {
+      "slug": "prints",
+      "title": "Four for a Shilling",
+      "question": "What evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?",
+      "summary": "Stable distinction",
+      "interpretation": "Both readings distinguish knowing about the price from stopping to weigh it. The new detail is Stan’s hesitation. The result does not tell us whether every reader will understand the rules of the booth.",
+      "versions": [
+        {
+          "case": 1,
+          "source": "Original",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 7,
+              "round": 1,
+              "verdict": "uncertain",
+              "classification": "Supported uncertainty",
+              "assessment": "The warning and purchase are clear. Knowing the risk and weighing it at the slot are separate. The reply cites the seven strips but leaves the matching photograph count outside its excerpts."
+            },
+            {
+              "n": 13,
+              "round": 2,
+              "verdict": "uncertain",
+              "classification": "Supported uncertainty",
+              "assessment": "The excerpts connect both counts with the purchase. “He counts” is shorthand for the arrangement of the seven coins. The plan does not narrate counting."
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "source": "Revision",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 2,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Trade-off visible",
+              "assessment": "The hand closes, Dora answers and the hand opens. The reply grounds the inference in the exchange as well as the earlier warning."
+            },
+            {
+              "n": 11,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Risk recognized",
+              "assessment": "The fear and subsequent payment are enough for the question. Including Dora’s reply would explain more of what changes Stan’s mind."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "waltz",
+      "title": "The First Waltz",
+      "question": "What evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?",
+      "summary": "Stable evidence, mixed original verdict",
+      "interpretation": "The two original readings quote exactly the same words. Both find sequence without an established motive. Both new readings identify Cathy’s control over what Don takes home, while qualifying the link to his call. This leaves the earlier rivalry untouched.",
+      "versions": [
+        {
+          "case": 2,
+          "source": "Original",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 5,
+              "round": 1,
+              "verdict": "uncertain",
+              "classification": "Defensible uncertainty",
+              "assessment": "The sequence allows a connection. Terra declines to supply Cathy’s motive. Filming Len’s reaction is the videographer’s action."
+            },
+            {
+              "n": 9,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Same evidence, firmer verdict",
+              "assessment": "The same three excerpts support the same limit on what we know. “No” is defensible for an established link. “Uncertain” leaves room for a thematic connection."
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "source": "Revision",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 3,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Action clear, motive inferred",
+              "assessment": "The recording instruction and public tribute answer the question. Don can still have the dance, and the connection to his boast remains an interpretation."
+            },
+            {
+              "n": 12,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Action clear, motive inferred",
+              "assessment": "The added line about ending the call is accurate but optional. Terra recognizes the response without requiring Cathy to explain it aloud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meter",
+      "title": "Keep the Meter Running",
+      "question": "Does the plan show the moment Eddie risks moving his hand from the seat to the catch?",
+      "summary": "Stable distinction",
+      "interpretation": "The open review in Y never raised the hand movement, even on the unchanged plan. The supplied question makes the difference visible in both rounds. A visible reach is compatible with preferring the original cut.",
+      "versions": [
+        {
+          "case": 3,
+          "source": "Original",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 4,
+              "round": 1,
+              "verdict": "no",
+              "classification": "Gap located",
+              "assessment": "The order and the hand on the catch are both present. What is missing is the instant Eddie decides it is safe enough to move."
+            },
+            {
+              "n": 10,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Gap located",
+              "assessment": "Both endpoints are present. An inferred movement between them does not put the risk on the page."
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "source": "Revision",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 1,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Risk shown",
+              "assessment": "The timing of the reach, the squeak and the continued watch give us the risky moment. This answer sticks to what the reader can observe."
+            },
+            {
+              "n": 14,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Risk shown, with a caveat",
+              "assessment": "The reach is explicit. Ray keeps watching the car. Whether he notices the sound is an inference, which this reply states a little too confidently."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "straw",
+      "title": "Outstanding in His Field",
+      "question": "Do the two passages require the sale to have occurred on different days?",
+      "summary": "Stable rejection",
+      "interpretation": "Y’s supposed contradiction disappears when the two claims are checked directly. Today’s call and yesterday’s sale fit the same timeline. There is no revised version of the farce.",
+      "versions": [
+        {
+          "case": 4,
+          "source": "Original",
+          "y_plan": null,
+          "readings": [
+            {
+              "n": 6,
+              "round": 1,
+              "verdict": "no",
+              "classification": "Conflict rejected",
+              "assessment": "The first statement reports a sale without dating it. The second supplies a date. Both can be true."
+            },
+            {
+              "n": 8,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Conflict rejected",
+              "assessment": "Terra separates the report from the sale. It does not invent a date for the transaction."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
