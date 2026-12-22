@@ -1,0 +1,95 @@
+{
+  "study": "Experiment Y - recognition of resolved decisions v1",
+  "date": "2026-12-22",
+  "references": {
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/reveal-verification.json": "1b713db08a6edb9db4fd355eaad39cc26c18c205f9662d288896bf16b6522ae1",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/producer-review.md": "8e3cbcb84b69b04fffcdc57c92e01565122697a8159f8e5f0ed753fca97f49bf",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/protocol.json": "df9047429131dae717aaf7c59ed275d5f09f6831fdd8fed2a73453f96c56f640",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/records.json": "4f12e9de32a91584c17ce1e829aaff8b085c8c9f21a7518471d3508487f637d7",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/plans.json": "2fa02173394032257d17098a043a312af7078645386216923b041768be1e2cc6",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/comparison.json": "691e1531602d861b4571f98445a5b8f3cfb09e26f99e4c331401c003f85cbec7"
+  },
+  "rules": [
+    "Replay all four X plans. Three have one additional offline version. Independent randomized rounds with one reading per version per round. Only the unchanged X question, input plan and prompt, and response schema reach Terra.",
+    "No comparison context, producer feedback, sibling versions or examples. The same four original requests must reproduce the X provider payload hashes. Show the producer three randomized, unlabeled pairs. Hold all diagnoses and mapping separately pending blind impressions.",
+    "Fourteen independent generations maximum. No retries or tie breakers. Charge missing receipts in full within the caps. Do not revise plans after the readings."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "cfb06593f39ec41fbabc0178f8536dff41ac35d0d28961571784fe986d4bf44c",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 14,
+    "technical_retries": 0,
+    "provider_usd": "0.14",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "question": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "keep",
+          "reconsider"
+        ]
+      },
+      "reading": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "reading"
+    ],
+    "additionalProperties": false
+  },
+  "rounds": 2,
+  "input_limit": 3072,
+  "output_limit": 896,
+  "pairs_sha256": "56498dadd2d56184719c85aee596cd41588c30753ffe9c4fe0287ee5e3d2240a",
+  "preregistered_sha256": {
+    "design.json": "fa110e7c3ca42ca606c56d1fef31f8c839dee954c489c6b1b3356e84350f9e02",
+    "criteria.json": "96fe4a3d429427bcd23b71925624f833d5230142de98332b3cd48ad7ce081369",
+    "edits.json": "90fce03c518384eac0e1ca46239bbe35089e829c4edfefe5c3500feaecfbb0ba"
+  }
+}

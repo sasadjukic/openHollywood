@@ -1,0 +1,41 @@
+{
+  "study": "Experiment Y - recognition of resolved decisions v1",
+  "date": "2026-12-22",
+  "stage": "Fourteen independent readings completed. Producer blind review pending.",
+  "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+  "pairs_sha256": "56498dadd2d56184719c85aee596cd41588c30753ffe9c4fe0287ee5e3d2240a",
+  "reading_sha256": "1fc5f2f7b3da58dac8e202eee59411a13b67d19cd169680f12047d0d5ad1cc67",
+  "sealed_sha256": {
+    "design.json": "fa110e7c3ca42ca606c56d1fef31f8c839dee954c489c6b1b3356e84350f9e02",
+    "criteria.json": "96fe4a3d429427bcd23b71925624f833d5230142de98332b3cd48ad7ce081369",
+    "edits.json": "90fce03c518384eac0e1ca46239bbe35089e829c4edfefe5c3500feaecfbb0ba",
+    "records.json": "ab071acbe711315db0787b9292620f14c67268f32cc0f05ed262ecbd42a064a1"
+  },
+  "verified_receipts": 14,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.14",
+  "usage": {
+    "input": 14342,
+    "output": 1450,
+    "cached": 2231,
+    "reasoning": 0,
+    "calls": 14,
+    "estimated_usd": "0.0225003"
+  },
+  "scope": "Seven distinct provider payloads, each read twice independently with matching input and schema. Four matched to X exactly. Three one-field changes created before the first reading. No reviews, targets, expectations, variants of the same story or prior responses in a single request. Checked the blind mapping, capped receipts, settings, usage and turn isolation. No automatic scoring.",
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Three pairs, six exact full plans, single and side-by-side reading, cast and navigation",
+      "Twenty-one notes fields, independent decision ratings and creative preference, clear choices, mock clipboard, text download, local links, five sizes and print"
+    ]
+  }
+}

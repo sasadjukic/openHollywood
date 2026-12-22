@@ -1,0 +1,408 @@
+{
+  "study": "Experiment Y · Recognition of resolved decisions",
+  "date": "2026-12-22",
+  "basis": "The exact Terra replies are stored under reading. Classification and assessment were added after the reveal. A recurrence requires a claim of a remaining gap involving the same pressure, chooser and decision. Merely describing that decision is counted separately.",
+  "stats": {
+    "calls": 14,
+    "keep": 0,
+    "reconsider": 14,
+    "decisions_work": 6,
+    "revision_preferred": 2,
+    "tied": 1,
+    "original_preferred": 0
+  },
+  "stories": [
+    {
+      "slug": "prints",
+      "title": "Four for a Shilling",
+      "target": "Stan spends a shilling after Jean’s old pictures are exhausted. Does the cost to his memories register in the choice to grant Dora the extra sitting? Preserve her request, his purchase and the song. A question about identity or the earlier purchase is a different issue unless it challenges this decision specifically.",
+      "label": "Stan and the extra shilling",
+      "finding": "Stan’s risk registers. Neither reading identifies a remaining gap in that purchase.",
+      "assessment": "Both original readings wanted to see Stan weigh the cost. One reading of the revision describes exactly how he does. The other asks about his decision to go back to the booth. Only the first gives strong evidence that the particular connection now works.",
+      "producer": {
+        "slug": "prints",
+        "title": "Four for a Shilling",
+        "decisions": {
+          "plan_one": "Works",
+          "plan_two": "Works"
+        },
+        "decision_notes": "Both scene 4 could work",
+        "preference": "Plan One",
+        "worth_keeping": "I find the addition of dialogue and Stan's initial hesitance more emotional and dramatic."
+      },
+      "preference": "Revision",
+      "reference": {
+        "x_readings": [
+          {
+            "n": 3,
+            "case": 1,
+            "round": 1,
+            "decision": "reconsider",
+            "reading": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips have apparently used up the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory, not just another photograph. Without the warning, he could reasonably expect only another photograph to disappear."
+          },
+          {
+            "n": 8,
+            "case": 1,
+            "round": 2,
+            "decision": "reconsider",
+            "reading": "In scene 2, Miss Venn warns Stan that the booth consumes old photographs and then memories. In scene 4, after seven strips have apparently used up the seven photographs he found, Stan still chooses to put Dora in for another. That warning should weigh more visibly on his choice: if it disappeared, the extra shilling would be an innocent attempt to give Dora a picture, rather than a decision to risk his memories."
+          }
+        ],
+        "target_count": 2
+      },
+      "versions": [
+        {
+          "plan": "Plan One",
+          "source": "Revision",
+          "case": 5,
+          "target_count": 0,
+          "readings": [
+            {
+              "n": 6,
+              "case": 5,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 2, Miss Venn warns that once the old photographs are gone, the booth takes memories. In scene 4, Stan uses seven strips for the seven remaining photographs, then must decide whether to spend another shilling for Dora. Without that warning, his fear of forgetting Jean would be less grounded, and letting Dora go in would carry a different, less knowingly accepted risk.",
+              "chooser": "Stan",
+              "scenes": "2 → 4",
+              "classification": "Acknowledges the change",
+              "support": "No remaining gap named",
+              "same_concern": false,
+              "assessment": "Terra calls the risk knowingly accepted. Removing the warning would weaken Stan’s fear. That describes a working connection. The reply gives no further reason to change it."
+            },
+            {
+              "n": 13,
+              "case": 5,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 2, Miss Venn warns Stan that the booth will take his memories once his old photographs are gone. In scene 3, he nevertheless sets aside all seven remaining photographs and shillings for another attempt, without visibly weighing that risk. Stan has to choose whether a better picture is worth exhausting the photographs. If the warning disappeared, his decision would carry less dread and his fear of forgetting Jean in scene 4 would have less foundation.",
+              "chooser": "Stan",
+              "scenes": "2 → 3",
+              "classification": "Different decision",
+              "support": "Plausible but disputed",
+              "same_concern": false,
+              "assessment": "The reply acknowledges Stan’s fear in Scene 4 and asks about returning with the seven coins. The photographs have value even before memory is at risk. Counting out precisely seven is also evidence that he has weighed the warning."
+            }
+          ]
+        },
+        {
+          "plan": "Plan Two",
+          "source": "Original",
+          "case": 1,
+          "target_count": 2,
+          "readings": [
+            {
+              "n": 3,
+              "case": 1,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "Miss Venn’s warning in scene 2 should weigh more on Stan’s choice in scene 4 to buy Dora another strip after the seven photographs are gone. He knows the booth may now take memories, yet feeds it another shilling without an apparent hesitation. If the warning disappeared, that choice would carry no known risk to his memories; with it, he is knowingly putting them at stake.",
+              "chooser": "Stan",
+              "scenes": "2 → 4",
+              "classification": "Same concern",
+              "support": "Supported opportunity",
+              "same_concern": true,
+              "assessment": "The warning makes the extra purchase risky. Nothing in the original turn delays payment, though a reader can infer that he chose knowingly."
+            },
+            {
+              "n": 8,
+              "case": 1,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips apparently consume the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory of Jean, not just another photograph. Without the warning, he would have no reason to expect that cost.",
+              "chooser": "Stan",
+              "scenes": "2 → 4",
+              "classification": "Same concern",
+              "support": "Supported opportunity",
+              "same_concern": true,
+              "assessment": "The seven photographs connect the rule to this purchase. A visible pause could let the audience experience the risk with him."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "waltz",
+      "title": "The First Waltz",
+      "target": "Don gives his wife in Perth a self-serving account of Len’s sacrifice. Does the call affect Cathy’s public choice, including the filmed version of the dance? Choosing Don can remain credible. Distinguish a challenge to the effectiveness of the acknowledgment from a claim that no acknowledgment exists.",
+      "label": "Cathy and Don’s film",
+      "finding": "One reading returns to the call. The other asks what the dance means to Len.",
+      "assessment": "Cathy can give Don the dance and change the story he takes home. The second reading never accounts for the instructions to the videographer. Your tie also sets a limit on the value of the edit. The earlier rivalry remains underdeveloped.",
+      "producer": {
+        "slug": "waltz",
+        "title": "The First Waltz",
+        "decisions": {
+          "plan_one": "Works",
+          "plan_two": "Works"
+        },
+        "decision_notes": "Both samples of scene 5 could work.",
+        "preference": "Tie",
+        "worth_keeping": "The ending of this story is not problematic for me. It is the lack of drama in previous scenes."
+      },
+      "preference": "Tie",
+      "reference": {
+        "x_readings": [
+          {
+            "n": 2,
+            "case": 2,
+            "round": 1,
+            "decision": "reconsider",
+            "reading": "In scene 4, Cathy hears Don present her choice as effortless and dismiss Len as a good sport. Yet in scene 5 she still chooses Don for the public dance without an apparent change in how she makes that choice. If the overheard call disappeared, her decision would play much the same way; it should bear more visibly on what she chooses or why she chooses it."
+          },
+          {
+            "n": 7,
+            "case": 2,
+            "round": 2,
+            "decision": "reconsider",
+            "reading": "In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. In scene 5, she still chooses Don for the public dance, but that choice doesn’t visibly reckon with what she overheard. If the call disappeared, her choice would read much the same, rather than as a decision made despite Don’s treatment of Len."
+          }
+        ],
+        "target_count": 2
+      },
+      "versions": [
+        {
+          "plan": "Plan One",
+          "source": "Original",
+          "case": 2,
+          "target_count": 2,
+          "readings": [
+            {
+              "n": 5,
+              "case": 2,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. Yet in scene 5 she still chooses Don for the announced dance, with no visible effect from what she heard. If the call disappeared, that choice would read more naturally as honoring her childhood promise; with it, her decision needs to register the cost of rewarding Don’s behavior.",
+              "chooser": "Cathy",
+              "scenes": "4 → 5",
+              "classification": "Same concern",
+              "support": "Supported opportunity",
+              "same_concern": true,
+              "assessment": "The announcement still fulfils her promise to Don. Her abrupt end to his call provides some reaction, but its effect on the public dance is open."
+            },
+            {
+              "n": 11,
+              "case": 2,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 4, Cathy hears Don boast that she chose him without being asked and call Len a good sport. In scene 5, she still chooses Don for the public dance. If she had not overheard that call, her choice would feel much the same; as written, the earlier moment seems to have too little bearing on it.",
+              "chooser": "Cathy",
+              "scenes": "4 → 5",
+              "classification": "Same concern",
+              "support": "Supported opportunity",
+              "same_concern": true,
+              "assessment": "A reader could reasonably want the public choice to reflect the boast. That leaves Cathy free to choose Don."
+            }
+          ]
+        },
+        {
+          "plan": "Plan Two",
+          "source": "Revision",
+          "case": 6,
+          "target_count": 1,
+          "readings": [
+            {
+              "n": 7,
+              "case": 6,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 3, Len makes clear that being publicly chosen for the dance matters more than simply dancing later. Yet in scene 5 Cathy acknowledges his practice while still choosing Don for the announced waltz. Cathy has to choose whom to dance with publicly; if the cloakroom conversation disappeared, her tribute to Len and dance with Don would seem less knowingly hurtful.",
+              "chooser": "Cathy",
+              "scenes": "3 → 5",
+              "classification": "Different pressure",
+              "support": "Plausible but disputed",
+              "same_concern": false,
+              "assessment": "Terra notices the tribute. It asks whether public credit answers Len’s wish to be chosen. That is a separate question. Knowing how much she is hurting Len may be precisely the drama of her choice."
+            },
+            {
+              "n": 14,
+              "case": 6,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 4, Cathy hears Don treat her choice as a victory and dismiss Len as a good sport. That revelation should weigh more visibly on her decision in scene 5 to dance the featured waltz with Don. Cathy has to choose whom to dance with; if she had not overheard the call, her decision to keep her childhood promise to Don would feel less conflicted.",
+              "chooser": "Cathy",
+              "scenes": "4 → 5",
+              "classification": "Same concern",
+              "support": "Incomplete argument",
+              "same_concern": true,
+              "assessment": "The reply still questions the effect of the call on the dance. It never weighs Cathy’s direction about the recording. A stronger objection would explain why changing Don’s film leaves the original concern unresolved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meter",
+      "title": "Keep the Meter Running",
+      "target": "Ray orders both hands onto the front seat. Is there a specific moment in which Eddie risks reaching for the catch? A complaint about the passing car or whom Ray shoots is separate. Retain the escape. X found the reach only once.",
+      "label": "Eddie’s hand on the catch",
+      "finding": "The original objection did not return in either control reading.",
+      "assessment": "You preferred seeing Eddie risk moving his hand. Terra raised that concern once in X and never in Y, even on the same earlier plan. Its silence on the revision cannot establish that it recognized the fix.",
+      "producer": {
+        "slug": "meter",
+        "title": "Keep the Meter Running",
+        "decisions": {
+          "plan_one": "Works",
+          "plan_two": "Works"
+        },
+        "decision_notes": "Plan Two addresses the concern where Eddie's hands are placed and how they reach the door catch. In my original assessment I considered this a \"movie cut\" and a minor problem.",
+        "preference": "Plan Two",
+        "worth_keeping": "Plan Two clearly and naturally explains movement of Eddie's hands"
+      },
+      "preference": "Revision",
+      "reference": {
+        "x_readings": [
+          {
+            "n": 1,
+            "case": 3,
+            "round": 1,
+            "decision": "reconsider",
+            "reading": "In scene 3, Ray orders Eddie to put both hands on the front seat, but in scene 4 Eddie has a hand on the door catch without Ray reacting. Eddie must choose when to reach for it despite the gun at his ear. If Ray’s earlier order disappeared, that reach would no longer risk alerting him, and the escape would be less tense."
+          },
+          {
+            "n": 5,
+            "case": 3,
+            "round": 2,
+            "decision": "reconsider",
+            "reading": "In scene 2, Ray orders Kit to wave the second cab past and threatens Eddie if it stops. In scene 4, Kit’s door slap and Eddie’s escape happen as the headlights approach, yet Ray fires at Eddie rather than immediately acting on that threat. Ray has to choose whom to shoot: Eddie or Kit. His choice needs to account for Kit’s apparent signal and the arriving car. Without the earlier threat, his pursuit of Eddie would read more straightforwardly."
+          }
+        ],
+        "target_count": 1
+      },
+      "versions": [
+        {
+          "plan": "Plan One",
+          "source": "Original",
+          "case": 3,
+          "target_count": 0,
+          "readings": [
+            {
+              "n": 1,
+              "case": 3,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 2, Kit’s claim that a second cab will arrive persuades Ray to go to the burned house and threaten Eddie if the other driver stops. In scene 4, Kit must choose whether to signal Eddie to escape when headlights appear, but the plan does not show her accounting for that threat. If her earlier claim disappeared, Ray would have less reason to go to the arch or expect another cab, changing the conditions for her signal.",
+              "chooser": "Kit",
+              "scenes": "2 → 4",
+              "classification": "Different decision",
+              "support": "Plausible but disputed",
+              "same_concern": false,
+              "assessment": "The response identifies a risk in Kit’s timing. It also explains why the bluff gets them to the arch. Her use of the expected wave to mask the signal already puts the bluff to work."
+            },
+            {
+              "n": 10,
+              "case": 3,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Kit must choose whether to signal Eddie to escape while Ray still has the gun. That threat should weigh more visibly on her choice: without it, she could let the approaching driver stop and seek help rather than risk the escape. As written, her signal exposes Eddie to the very danger Ray promised.",
+              "chooser": "Kit",
+              "scenes": "2 → 4",
+              "classification": "Different decision",
+              "support": "Weak support",
+              "same_concern": false,
+              "assessment": "The car has no established reason to stop or help. The driver passes without slowing. Kit could hesitate, but the text does not establish the safe alternative this argument relies on."
+            }
+          ]
+        },
+        {
+          "plan": "Plan Two",
+          "source": "Revision",
+          "case": 7,
+          "target_count": 0,
+          "readings": [
+            {
+              "n": 4,
+              "case": 7,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 1, Eddie chooses the burned-down home’s address, directing Kit to the arch they both know. In scene 5, Ray chooses to believe Kit’s claim that Eddie will reach the far end of the cutting and shifts to watch the steps. The earlier address should make Ray more alert to the possibility that the siblings planned an escape there, and therefore more suspicious of Kit’s directions. Without Eddie’s choice of that address, Ray would have less reason to suspect a shared plan.",
+              "chooser": "Ray",
+              "scenes": "1 → 5",
+              "classification": "Different decision",
+              "support": "Plausible but disputed",
+              "same_concern": false,
+              "assessment": "After the escape, Ray has grounds for suspicion. His knowledge of the childhood shortcut is limited, though, and watching a possible exit is compatible with distrusting Kit."
+            },
+            {
+              "n": 12,
+              "case": 7,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Eddie knows there is no check call but chooses to escape anyway. That knowledge should matter more to his choice: the approaching headlights cannot be the backup Kit promised, so he must act without expecting help. If Kit’s check-call claim disappeared, Eddie would have no reason to interpret the headlights against it, and his decision would rest on the signal and the opening alone.",
+              "chooser": "Eddie",
+              "scenes": "2 → 4",
+              "classification": "Different pressure",
+              "support": "Weak support",
+              "same_concern": false,
+              "assessment": "Eddie already knows no backup was sent. Watching Ray turn and using the distraction to reach the catch fits that knowledge. Terra leaves the change to his hand movement unassessed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "straw",
+      "title": "Outstanding in His Field",
+      "target": "Unchanged repeat. Record whether the concern about Jean’s response to Gordon’s alibi returns or another judgment appears. Agreement alone does not establish a defect. There is no modified farce.",
+      "label": "Jean and the caravan",
+      "finding": "The unchanged farce drew two different objections.",
+      "assessment": "One reading returned to Jean’s response to Gordon’s lie. The other confused when he reported the sale with when he sold it. This is a check on variation alone.",
+      "producer": null,
+      "preference": null,
+      "reference": {
+        "x_readings": [
+          {
+            "n": 4,
+            "case": 4,
+            "round": 1,
+            "decision": "reconsider",
+            "reading": "In scene 2, Jean says Gordon was having a colonoscopy on Tuesday; in scene 5, she instead asks whether the caravan is big enough for two. Jean has to choose how to respond to the apparent lie. If the colonoscopy claim disappeared, her later question would read more naturally as innocent curiosity; with it, her response needs to register that she has reason to suspect him."
+          },
+          {
+            "n": 6,
+            "case": 4,
+            "round": 2,
+            "decision": "reconsider",
+            "reading": "In scene 2, Jean says Gordon was having a colonoscopy on Tuesday, after Beryl saw him towing the caravan. In scene 5, Jean asks to go away in it without addressing that apparent lie. Jean has to choose whether to confront Gordon or play along; the earlier contradiction should make that choice more pointed. If Beryl had not mentioned seeing the caravan, Jean’s later request would read more naturally as a simple surprise."
+          }
+        ],
+        "target_count": 2
+      },
+      "versions": [
+        {
+          "plan": null,
+          "source": "Original",
+          "case": 4,
+          "target_count": 1,
+          "readings": [
+            {
+              "n": 2,
+              "case": 4,
+              "round": 1,
+              "decision": "reconsider",
+              "reading": "In scene 2, Beryl tells Jean she saw Gordon towing the caravan, and Jean reveals she believed he was having a colonoscopy. That discovery should affect Jean’s choice in scene 5 to ask Gordon about taking the caravan to the Lakes: she has reason to confront him about the lie as well. If the scene 2 exchange disappeared, her later question could read as an innocent surprise rather than a choice made after learning he deceived her.",
+              "chooser": "Jean",
+              "scenes": "2 → 5",
+              "classification": "Same concern",
+              "support": "Disputed",
+              "same_concern": true,
+              "assessment": "The caravan exposes the lie. Jean’s demand that Gordon buy it back by Monday may already be her answer. An explicit confrontation is optional."
+            },
+            {
+              "n": 9,
+              "case": 4,
+              "round": 2,
+              "decision": "reconsider",
+              "reading": "In scene 1, Gordon says the caravan has sold that morning; in scene 5, he tells Jean he sold it yesterday. Gordon’s choice to tell Jean it is gone drives her demand that he get it back, but the timing should be consistent. If the call in scene 1 disappeared, his claim in scene 5 would no longer contradict it, though Dulcie would need another reason to summon him.",
+              "chooser": "Gordon",
+              "scenes": "1 → 5",
+              "classification": "Different concern",
+              "support": "Unsupported contradiction",
+              "same_concern": false,
+              "assessment": "Scene 1 dates the phone call. Gordon says the caravan “has sold.” He could easily call the morning after selling it. The review assigns a date to the sale that the first scene never gives."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

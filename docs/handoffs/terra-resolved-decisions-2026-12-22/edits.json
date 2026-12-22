@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-22",
+  "author": "Offline editorial variants for Experiment Y",
+  "changes": {
+    "prints": {
+      "scene": "scene_4",
+      "field": "turn",
+      "text": "Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside."
+    },
+    "waltz": {
+      "scene": "scene_5",
+      "field": "summary",
+      "text": "Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale."
+    },
+    "meter": {
+      "scene": "scene_4",
+      "field": "summary",
+      "text": "Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram."
+    }
+  }
+}

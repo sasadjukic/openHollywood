@@ -90,6 +90,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment X · Independent diagnosis of story decisions · COMPLETE · 2026-12-22.** Both readings found Stan’s and Cathy’s choices. Jean’s response remains disputed. One cab reading identified a missed action and one misread the threat. Three pairs agreed on the concern, all eight recommended reconsideration and the producer saw no major breaks. [Results](../docs/handoffs/terra-transition-diagnosis-2026-12-22/comparison.html) · [Assessment and proposed Experiment Y](../docs/handoffs/terra-transition-diagnosis-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-transition-diagnosis-2026-12-22/reveal-verification.json).
 
+**Experiment Y · Does Terra recognize a resolved concern? · COMPLETE · 2026-12-22.** Six workable decisions. Revisions preferred for Stan and Eddie, tie for Cathy. All fourteen readings chose reconsider. A reply can explain why a choice works while retaining that label. The unchanged cab readings did not reproduce the hand objection. [Results](../docs/handoffs/terra-resolved-decisions-2026-12-22/comparison.html) · [Assessment and proposed Experiment Z](../docs/handoffs/terra-resolved-decisions-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-resolved-decisions-2026-12-22/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

@@ -1,0 +1,1220 @@
+{
+  "study": "Experiment Y - recognition of resolved decisions v1",
+  "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+  "trials": [
+    {
+      "n": 1,
+      "case": 3,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "d3b8c23b55a7195ad70bb6b459dbdfbcc9d0679683f9dcfe8d7de54b56402f72",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "a45aa79fa0098fa7b91e500ce2ace2d34b68d90db000eb46fdf58c68f7b84c10"
+      ],
+      "request_sha256": "9841ba83516c04e41cb0684067bdc5d03692e0ada2589e2593e524709ac408d3",
+      "terra_sha256": "97ec271d313765d3825f9994d2fb53446be303528a9abefee03a6d123e9d2dbc",
+      "input_versions": [
+        "1abf77bb-01f5-5805-bab6-1c791a0c8e74",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "843c2be7-5133-5d1e-8078-12b6e608b02b",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "132e46ff-6c98-52aa-af52-bc610130cef6"
+      ],
+      "time": "2026-12-22T20:56:11.690411+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1098,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:56:30.501625+00:00",
+      "state": "valid",
+      "counted_usd": "0.0019225",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "97ec271d313765d3825f9994d2fb53446be303528a9abefee03a6d123e9d2dbc",
+        "input": 1098,
+        "output": 110,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1098,
+        "status": "completed",
+        "created_at": "2026-12-22T21:56:10+00:00",
+        "total_ms": 20036,
+        "estimated_usd": "0.0019225"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Kit’s claim that a second cab will arrive persuades Ray to go to the burned house and threaten Eddie if the other driver stops. In scene 4, Kit must choose whether to signal Eddie to escape when headlights appear, but the plan does not show her accounting for that threat. If her earlier claim disappeared, Ray would have less reason to go to the arch or expect another cab, changing the conditions for her signal."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "6b9db41665f511b0f7a569bfaa70b1b918086e0ef8dbe09a37cdd3ce6d5749dc"
+      }
+    },
+    {
+      "n": 2,
+      "case": 4,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "729b101978d89bf463d299669d07a93b8a35d433c935f2d09888a1654a10ac8d",
+      "parent_sha256": [
+        "ed84fa61e0ea3572f07de14f3aabd9ad8bc28e667dd12181db816bf478fbfff6",
+        "25e2f29fab979699f1bc4735c1a16ae377ef8fc94e03492858a8155bde9946d6"
+      ],
+      "request_sha256": "52f09805460e622f6a8050bcd5277b61f34ce4116f574ca5dc765dad348a737c",
+      "terra_sha256": "6b0464cb39b42aa5324d48329e3bc53efb23d4f38186c0b7608469295c6a009a",
+      "input_versions": [
+        "1b916c66-ec22-5da8-9772-498c8df314e3",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "32758148-5ad9-50dc-aa57-2b9f4aa40c77",
+        "9270ff7a-9625-57ab-8106-e6f4481cc548",
+        "426f2bb2-b5f9-59e7-a46d-ab5446afc157"
+      ],
+      "time": "2026-12-22T20:56:30.893255+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 938,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a village farce. On the morning of the annual scarecrow competition the defending champion finds her entry in pieces. Her brother owes her a very large favour.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Dulcie Frost\",\n        \"motivation\": \"Win for a third time and keep the silver spade outright.\"\n      },\n      \"person_2\": {\n        \"name\": \"Gordon Frost\",\n        \"motivation\": \"Pay Dulcie back for hiding his caravan from his wife until he could sell it.\"\n      },\n      \"person_3\": {\n        \"name\": \"Beryl Chubb\",\n        \"motivation\": \"Beat Dulcie with a full-size recreation of the Last Supper made out of old tights.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"A flock of sheep has eaten the insides of Dulcie’s entry, a country doctor attending a confinement. The patient is intact. The judging party is already at the bottom of the lane.\",\n        \"turn\": \"Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.\",\n        \"outcome\": \"By the time the sheep are back behind the wire Gordon is kneeling between two enormous gingham knees with straw sticking out of his cuffs.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"Gordon can see under the brim of the doctor’s hat. Across the lane Beryl is pinning a beard back on Judas with the assistance of Gordon’s wife, Jean.\",\n        \"turn\": \"Beryl asks Jean about the caravan she saw Gordon towing on Tuesday. Jean says her husband was having a colonoscopy on Tuesday.\",\n        \"outcome\": \"Beryl spots the doctor’s black bag. She brings Jean over to see if it’s the one Jean gave Gordon for Christmas.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Beryl Chubb\",\n        \"summary\": \"Dulcie steps in front of the bag. Beryl complains to the judges that the doctor has put out a hand to steady his hat. The chairman invites her to prove it.\",\n        \"turn\": \"Beryl produces a feather from an apostle and tickles the soles of the doctor’s shoes. Nothing. She tries an ear.\",\n        \"outcome\": \"Gordon gives an almighty sneeze. Dulcie whips a damp handkerchief from inside the patient’s sleeve and apologises on her behalf.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"Beryl demands a second sneeze from the mother. Dulcie points out that the woman has been in labour since half past six. The chairman bends down to see how far things have got.\",\n        \"turn\": \"Gordon’s knees give way. He falls head first into the patient and comes up with the little straw baby clutched to his chest.\",\n        \"outcome\": \"Beryl bellows that the doctor is alive. Dulcie claims the baby kicked him. The chairman disqualifies the entire family.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"From inside the hedge Gordon watches Beryl collect the silver spade. Jean comes looking for him with his black bag.\",\n        \"turn\": \"She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.\",\n        \"outcome\": \"Jean gives him till Monday to get it back. Beryl leans over the hedge. Her husband has just bought a very nice one she’d be prepared to let go at a profit.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:56:50.884752+00:00",
+      "state": "valid",
+      "counted_usd": "0.0017275",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "6b0464cb39b42aa5324d48329e3bc53efb23d4f38186c0b7608469295c6a009a",
+        "input": 938,
+        "output": 111,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 938,
+        "status": "completed",
+        "created_at": "2026-12-22T21:56:30+00:00",
+        "total_ms": 20185,
+        "estimated_usd": "0.0017275"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Beryl tells Jean she saw Gordon towing the caravan, and Jean reveals she believed he was having a colonoscopy. That discovery should affect Jean’s choice in scene 5 to ask Gordon about taking the caravan to the Lakes: she has reason to confront him about the lie as well. If the scene 2 exchange disappeared, her later question could read as an innocent surprise rather than a choice made after learning he deceived her."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "94cd86d545c1e707bce742e1afd8ebabf6fc2c3a036fd54e3356bbbcfe934a1d"
+      }
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "47842b8f46b0caec12e9a6f7c1cbc4ff4c32d499f3ad8825ac46f7ac60db8a17",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "b2675bc871e21e5d1c497b169f3064db07a6a4d94b5a4c64c3c595ad4312bfaf"
+      ],
+      "request_sha256": "f949d8fa8e3d729d62cb89331c96bbe8a06f9257af8b5a648b907b984bcd7e32",
+      "terra_sha256": "2effe269157189a96ca6f58623c6c79e4cdb63842616cac15729673cf54c53bb",
+      "input_versions": [
+        "020dd1ac-34f5-5798-ae9f-d057a7c99c87",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "8ce519cd-3c5c-55ab-bdba-037fbb4b7abc",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "4d59b6f6-44fd-5aff-a1df-ae6735d0e6b5"
+      ],
+      "time": "2026-12-22T20:56:51.385154+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 989,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:57:15.658679+00:00",
+      "state": "valid",
+      "counted_usd": "0.00173125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2effe269157189a96ca6f58623c6c79e4cdb63842616cac15729673cf54c53bb",
+        "input": 989,
+        "output": 99,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 989,
+        "status": "completed",
+        "created_at": "2026-12-22T21:56:50+00:00",
+        "total_ms": 24535,
+        "estimated_usd": "0.00173125"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "Miss Venn’s warning in scene 2 should weigh more on Stan’s choice in scene 4 to buy Dora another strip after the seven photographs are gone. He knows the booth may now take memories, yet feeds it another shilling without an apparent hesitation. If the warning disappeared, that choice would carry no known risk to his memories; with it, he is knowingly putting them at stake."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "ceb0f867bd6731ca618608121cf97d67076a6edc1720c5a788b1eda7d9304b24"
+      }
+    },
+    {
+      "n": 4,
+      "case": 7,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8b703e50d38d9df1f27cc09e924899b13de6427b771497353a26707a069c969b",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "da16b8b2224b1d90caa5df9b1046885009c9d305c44ee108ecc9c6113f4f9bde"
+      ],
+      "request_sha256": "b92fbc4ef05ca5b4daeae12e94cc8468ca7e040b944391ced5d1882492cffae5",
+      "terra_sha256": "e20ec09971c0456aeaa8e5e618b74a93f08e66afb3d1e2eafa74162a8566a8bd",
+      "input_versions": [
+        "2c79bc37-6c01-5b4d-848d-2baa7f4db1c1",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "4a9344bb-1fbe-5b39-aac2-0f4283dc1c28",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "b34fb7f0-0099-5a40-8208-a8ce8b8e1ad3"
+      ],
+      "time": "2026-12-22T20:57:16.910955+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1139,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:57:37.840189+00:00",
+      "state": "valid",
+      "counted_usd": "0.00201875",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e20ec09971c0456aeaa8e5e618b74a93f08e66afb3d1e2eafa74162a8566a8bd",
+        "input": 1139,
+        "output": 119,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1139,
+        "status": "completed",
+        "created_at": "2026-12-22T21:57:16+00:00",
+        "total_ms": 21925,
+        "estimated_usd": "0.00201875"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 1, Eddie chooses the burned-down home’s address, directing Kit to the arch they both know. In scene 5, Ray chooses to believe Kit’s claim that Eddie will reach the far end of the cutting and shifts to watch the steps. The earlier address should make Ray more alert to the possibility that the siblings planned an escape there, and therefore more suspicious of Kit’s directions. Without Eddie’s choice of that address, Ray would have less reason to suspect a shared plan."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "51a71d2632f5e9e30f9cb0a265ce40a0c72d5a9f080d1895ce5823599d87943f"
+      }
+    },
+    {
+      "n": 5,
+      "case": 2,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "a6bdafe1d1b52dde2f9e8902f17651b00a40a9ffd3b27d9f028834b15b56ef33",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "8c94c352bd6948614edbb0259c41def92ccc7d28d4fb6616d93e08abb895bf13"
+      ],
+      "request_sha256": "7d0bc7191d6747b70c5bb291b41c379a4513c4d59325d2aa649dce5a7333fa13",
+      "terra_sha256": "241a533f608710dee460c505be79247b70241b047fc22aa5883922984294b859",
+      "input_versions": [
+        "20de6162-b373-5833-a2f5-65ce2ff20124",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "b9419564-93ba-5dda-9f18-a16f68c21eef",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "94a23e7b-14f2-58b2-9d1f-bc1198f2b159"
+      ],
+      "time": "2026-12-22T20:57:38.368583+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 973,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:57:56.108305+00:00",
+      "state": "valid",
+      "counted_usd": "0.00170625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "241a533f608710dee460c505be79247b70241b047fc22aa5883922984294b859",
+        "input": 973,
+        "output": 98,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 973,
+        "status": "completed",
+        "created_at": "2026-12-22T21:57:37+00:00",
+        "total_ms": 18037,
+        "estimated_usd": "0.00170625"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. Yet in scene 5 she still chooses Don for the announced dance, with no visible effect from what she heard. If the call disappeared, that choice would read more naturally as honoring her childhood promise; with it, her decision needs to register the cost of rewarding Don’s behavior."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "7590223e4fc33d3287124df2e8a13cceea40d539f556681323b7045eeb98aa7a"
+      }
+    },
+    {
+      "n": 6,
+      "case": 5,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "c66284d16eefd57d7dd478164f2a233398dd28302237e9fdb69711b45149f3aa",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "50b038b21478f0df575982be61a0a83ac98d0f4f0018b5bd4a88dbb38650e5ec"
+      ],
+      "request_sha256": "69be81fa8b60f246b504d66d951f255b80cbd253da32f3d92fd366fbc4b29053",
+      "terra_sha256": "b2e5b03b7a4062c1657cb266248ea8a13cc52b617bd6cd7ceda3178d4de9667a",
+      "input_versions": [
+        "44c3a16a-0584-5c4a-9707-2af8c553d958",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "faecb353-4b9c-5d8b-b017-5cbff7284bb8",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "a37fc366-abf4-55e7-8025-99fc1d1475ed"
+      ],
+      "time": "2026-12-22T20:57:56.723232+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1018,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:58:13.244346+00:00",
+      "state": "valid",
+      "counted_usd": "0.0017625",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b2e5b03b7a4062c1657cb266248ea8a13cc52b617bd6cd7ceda3178d4de9667a",
+        "input": 1018,
+        "output": 98,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1018,
+        "status": "completed",
+        "created_at": "2026-12-22T21:57:55+00:00",
+        "total_ms": 16863,
+        "estimated_usd": "0.0017625"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Miss Venn warns that once the old photographs are gone, the booth takes memories. In scene 4, Stan uses seven strips for the seven remaining photographs, then must decide whether to spend another shilling for Dora. Without that warning, his fear of forgetting Jean would be less grounded, and letting Dora go in would carry a different, less knowingly accepted risk."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "461663fe6e71ca883d0f77dc1e0289d29a4c3da22df16c1cb83523ff7ff144db"
+      }
+    },
+    {
+      "n": 7,
+      "case": 6,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "6e8e36434df81aa99b6b2a0666918b58c234990da175f1fd3931b854f3ac0504",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "e02373a9cdf9b8a36114cec0e9a418f043e1d8029f999065daa2718d538aaf17"
+      ],
+      "request_sha256": "4fe91c98fc1f9ca22b097c2578b66e0118628a65df88bc9fda3c440b2bc0e104",
+      "terra_sha256": "e3ead37a704f836f2c59eaa2be62cc087a1e380df447bede14e75d98ff92508a",
+      "input_versions": [
+        "b8eab031-c77f-598d-adcb-d7e98efd3063",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "547426d2-9860-5f9e-b9dc-d4acad65f352",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "bbbe57d7-56f9-518c-a37d-6f7e2469fcba"
+      ],
+      "time": "2026-12-22T20:58:13.809374+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1016,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:58:30.005415+00:00",
+      "state": "valid",
+      "counted_usd": "0.00174",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e3ead37a704f836f2c59eaa2be62cc087a1e380df447bede14e75d98ff92508a",
+        "input": 1016,
+        "output": 94,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1016,
+        "status": "completed",
+        "created_at": "2026-12-22T21:58:12+00:00",
+        "total_ms": 16499,
+        "estimated_usd": "0.00174"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 3, Len makes clear that being publicly chosen for the dance matters more than simply dancing later. Yet in scene 5 Cathy acknowledges his practice while still choosing Don for the announced waltz. Cathy has to choose whom to dance with publicly; if the cloakroom conversation disappeared, her tribute to Len and dance with Don would seem less knowingly hurtful."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "e70c1c966ea80e050be1e05c862e304591b6e76049991b6ef1db95fe835ac939"
+      }
+    },
+    {
+      "n": 8,
+      "case": 1,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "47842b8f46b0caec12e9a6f7c1cbc4ff4c32d499f3ad8825ac46f7ac60db8a17",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "b2675bc871e21e5d1c497b169f3064db07a6a4d94b5a4c64c3c595ad4312bfaf"
+      ],
+      "request_sha256": "f949d8fa8e3d729d62cb89331c96bbe8a06f9257af8b5a648b907b984bcd7e32",
+      "terra_sha256": "2effe269157189a96ca6f58623c6c79e4cdb63842616cac15729673cf54c53bb",
+      "input_versions": [
+        "020dd1ac-34f5-5798-ae9f-d057a7c99c87",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "8ce519cd-3c5c-55ab-bdba-037fbb4b7abc",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "4d59b6f6-44fd-5aff-a1df-ae6735d0e6b5"
+      ],
+      "time": "2026-12-22T20:58:30.737766+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 989,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:58:53.164027+00:00",
+      "state": "valid",
+      "counted_usd": "0.00176125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "2effe269157189a96ca6f58623c6c79e4cdb63842616cac15729673cf54c53bb",
+        "input": 989,
+        "output": 105,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 989,
+        "status": "completed",
+        "created_at": "2026-12-22T21:58:29+00:00",
+        "total_ms": 22917,
+        "estimated_usd": "0.00176125"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips apparently consume the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory of Jean, not just another photograph. Without the warning, he would have no reason to expect that cost."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "2bbe650cd45a83ce2bd315341e14e2be2750c5f9354f76a9f88d5a99151898ed"
+      }
+    },
+    {
+      "n": 9,
+      "case": 4,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "729b101978d89bf463d299669d07a93b8a35d433c935f2d09888a1654a10ac8d",
+      "parent_sha256": [
+        "ed84fa61e0ea3572f07de14f3aabd9ad8bc28e667dd12181db816bf478fbfff6",
+        "25e2f29fab979699f1bc4735c1a16ae377ef8fc94e03492858a8155bde9946d6"
+      ],
+      "request_sha256": "52f09805460e622f6a8050bcd5277b61f34ce4116f574ca5dc765dad348a737c",
+      "terra_sha256": "6b0464cb39b42aa5324d48329e3bc53efb23d4f38186c0b7608469295c6a009a",
+      "input_versions": [
+        "1b916c66-ec22-5da8-9772-498c8df314e3",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "32758148-5ad9-50dc-aa57-2b9f4aa40c77",
+        "9270ff7a-9625-57ab-8106-e6f4481cc548",
+        "426f2bb2-b5f9-59e7-a46d-ab5446afc157"
+      ],
+      "time": "2026-12-22T20:58:53.635751+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 938,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a village farce. On the morning of the annual scarecrow competition the defending champion finds her entry in pieces. Her brother owes her a very large favour.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Dulcie Frost\",\n        \"motivation\": \"Win for a third time and keep the silver spade outright.\"\n      },\n      \"person_2\": {\n        \"name\": \"Gordon Frost\",\n        \"motivation\": \"Pay Dulcie back for hiding his caravan from his wife until he could sell it.\"\n      },\n      \"person_3\": {\n        \"name\": \"Beryl Chubb\",\n        \"motivation\": \"Beat Dulcie with a full-size recreation of the Last Supper made out of old tights.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"A flock of sheep has eaten the insides of Dulcie’s entry, a country doctor attending a confinement. The patient is intact. The judging party is already at the bottom of the lane.\",\n        \"turn\": \"Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.\",\n        \"outcome\": \"By the time the sheep are back behind the wire Gordon is kneeling between two enormous gingham knees with straw sticking out of his cuffs.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"Gordon can see under the brim of the doctor’s hat. Across the lane Beryl is pinning a beard back on Judas with the assistance of Gordon’s wife, Jean.\",\n        \"turn\": \"Beryl asks Jean about the caravan she saw Gordon towing on Tuesday. Jean says her husband was having a colonoscopy on Tuesday.\",\n        \"outcome\": \"Beryl spots the doctor’s black bag. She brings Jean over to see if it’s the one Jean gave Gordon for Christmas.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Beryl Chubb\",\n        \"summary\": \"Dulcie steps in front of the bag. Beryl complains to the judges that the doctor has put out a hand to steady his hat. The chairman invites her to prove it.\",\n        \"turn\": \"Beryl produces a feather from an apostle and tickles the soles of the doctor’s shoes. Nothing. She tries an ear.\",\n        \"outcome\": \"Gordon gives an almighty sneeze. Dulcie whips a damp handkerchief from inside the patient’s sleeve and apologises on her behalf.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dulcie Frost\",\n        \"summary\": \"Beryl demands a second sneeze from the mother. Dulcie points out that the woman has been in labour since half past six. The chairman bends down to see how far things have got.\",\n        \"turn\": \"Gordon’s knees give way. He falls head first into the patient and comes up with the little straw baby clutched to his chest.\",\n        \"outcome\": \"Beryl bellows that the doctor is alive. Dulcie claims the baby kicked him. The chairman disqualifies the entire family.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Gordon Frost\",\n        \"summary\": \"From inside the hedge Gordon watches Beryl collect the silver spade. Jean comes looking for him with his black bag.\",\n        \"turn\": \"She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.\",\n        \"outcome\": \"Jean gives him till Monday to get it back. Beryl leans over the hedge. Her husband has just bought a very nice one she’d be prepared to let go at a profit.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:59:16.242593+00:00",
+      "state": "valid",
+      "counted_usd": "0.0016925",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "6b0464cb39b42aa5324d48329e3bc53efb23d4f38186c0b7608469295c6a009a",
+        "input": 938,
+        "output": 104,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 938,
+        "status": "completed",
+        "created_at": "2026-12-22T21:58:52+00:00",
+        "total_ms": 22847,
+        "estimated_usd": "0.0016925"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 1, Gordon says the caravan has sold that morning; in scene 5, he tells Jean he sold it yesterday. Gordon’s choice to tell Jean it is gone drives her demand that he get it back, but the timing should be consistent. If the call in scene 1 disappeared, his claim in scene 5 would no longer contradict it, though Dulcie would need another reason to summon him."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "fd42705a2cb557703cd00c5c512e8cfd3caf692df16809f61673241b8b0623ad"
+      }
+    },
+    {
+      "n": 10,
+      "case": 3,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "d3b8c23b55a7195ad70bb6b459dbdfbcc9d0679683f9dcfe8d7de54b56402f72",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "a45aa79fa0098fa7b91e500ce2ace2d34b68d90db000eb46fdf58c68f7b84c10"
+      ],
+      "request_sha256": "9841ba83516c04e41cb0684067bdc5d03692e0ada2589e2593e524709ac408d3",
+      "terra_sha256": "97ec271d313765d3825f9994d2fb53446be303528a9abefee03a6d123e9d2dbc",
+      "input_versions": [
+        "1abf77bb-01f5-5805-bab6-1c791a0c8e74",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "843c2be7-5133-5d1e-8078-12b6e608b02b",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "132e46ff-6c98-52aa-af52-bc610130cef6"
+      ],
+      "time": "2026-12-22T20:59:16.887656+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1098,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:59:35.544410+00:00",
+      "state": "valid",
+      "counted_usd": "0.0005585",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "97ec271d313765d3825f9994d2fb53446be303528a9abefee03a6d123e9d2dbc",
+        "input": 1098,
+        "output": 100,
+        "cached": 1095,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1098,
+        "status": "completed",
+        "created_at": "2026-12-22T21:59:15+00:00",
+        "total_ms": 19061,
+        "estimated_usd": "0.0005585"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Kit must choose whether to signal Eddie to escape while Ray still has the gun. That threat should weigh more visibly on her choice: without it, she could let the approaching driver stop and seek help rather than risk the escape. As written, her signal exposes Eddie to the very danger Ray promised."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "9edea3861b382f85c28476f1ebd5efd6c3b366ceace2f5971f00c7b0274dfc85"
+      }
+    },
+    {
+      "n": 11,
+      "case": 2,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "a6bdafe1d1b52dde2f9e8902f17651b00a40a9ffd3b27d9f028834b15b56ef33",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "8c94c352bd6948614edbb0259c41def92ccc7d28d4fb6616d93e08abb895bf13"
+      ],
+      "request_sha256": "7d0bc7191d6747b70c5bb291b41c379a4513c4d59325d2aa649dce5a7333fa13",
+      "terra_sha256": "241a533f608710dee460c505be79247b70241b047fc22aa5883922984294b859",
+      "input_versions": [
+        "20de6162-b373-5833-a2f5-65ce2ff20124",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "b9419564-93ba-5dda-9f18-a16f68c21eef",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "94a23e7b-14f2-58b2-9d1f-bc1198f2b159"
+      ],
+      "time": "2026-12-22T20:59:36.056876+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 973,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T20:59:52.221369+00:00",
+      "state": "valid",
+      "counted_usd": "0.00166125",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "241a533f608710dee460c505be79247b70241b047fc22aa5883922984294b859",
+        "input": 973,
+        "output": 89,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 973,
+        "status": "completed",
+        "created_at": "2026-12-22T21:59:35+00:00",
+        "total_ms": 16470,
+        "estimated_usd": "0.00166125"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 4, Cathy hears Don boast that she chose him without being asked and call Len a good sport. In scene 5, she still chooses Don for the public dance. If she had not overheard that call, her choice would feel much the same; as written, the earlier moment seems to have too little bearing on it."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "2e25158f2aaaedacf932c2b88c9032fd057b9f95c2ce16a3051a156c6e38a381"
+      }
+    },
+    {
+      "n": 12,
+      "case": 7,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "8b703e50d38d9df1f27cc09e924899b13de6427b771497353a26707a069c969b",
+      "parent_sha256": [
+        "dcfd2640e6b6ea49f9a240c464bc820e3a473e9563b32e301ca5e4160c6a3031",
+        "da16b8b2224b1d90caa5df9b1046885009c9d305c44ee108ecc9c6113f4f9bde"
+      ],
+      "request_sha256": "b92fbc4ef05ca5b4daeae12e94cc8468ca7e040b944391ced5d1882492cffae5",
+      "terra_sha256": "e20ec09971c0456aeaa8e5e618b74a93f08e66afb3d1e2eafa74162a8566a8bd",
+      "input_versions": [
+        "2c79bc37-6c01-5b4d-848d-2baa7f4db1c1",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "4a9344bb-1fbe-5b39-aac2-0f4283dc1c28",
+        "825838a3-3056-51f1-a13d-3da186912bcc",
+        "b34fb7f0-0099-5a40-8208-a8ce8b8e1ad3"
+      ],
+      "time": "2026-12-22T20:59:52.687607+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1139,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Kit Nolan\",\n        \"motivation\": \"Get her brother Eddie and his Friday takings safely to the bank’s night safe.\"\n      },\n      \"person_2\": {\n        \"name\": \"Eddie Nolan\",\n        \"motivation\": \"Give his sister a chance to get them both out of the cab alive.\"\n      },\n      \"person_3\": {\n        \"name\": \"Ray Finn\",\n        \"motivation\": \"Get the weekend takings out of town before anyone finds the relief cashier.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.\",\n        \"turn\": \"Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.\",\n        \"outcome\": \"Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ray Finn\",\n        \"summary\": \"Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.\",\n        \"turn\": \"Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.\",\n        \"outcome\": \"He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.\",\n        \"turn\": \"Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.\",\n        \"outcome\": \"Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Eddie Nolan\",\n        \"summary\": \"Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram.\",\n        \"turn\": \"Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.\",\n        \"outcome\": \"Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Kit Nolan\",\n        \"summary\": \"At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.\",\n        \"turn\": \"She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.\",\n        \"outcome\": \"Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:00:14.422523+00:00",
+      "state": "valid",
+      "counted_usd": "0.00063055",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e20ec09971c0456aeaa8e5e618b74a93f08e66afb3d1e2eafa74162a8566a8bd",
+        "input": 1139,
+        "output": 114,
+        "cached": 1136,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1139,
+        "status": "completed",
+        "created_at": "2026-12-22T21:59:51+00:00",
+        "total_ms": 21967,
+        "estimated_usd": "0.00063055"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Eddie knows there is no check call but chooses to escape anyway. That knowledge should matter more to his choice: the approaching headlights cannot be the backup Kit promised, so he must act without expecting help. If Kit’s check-call claim disappeared, Eddie would have no reason to interpret the headlights against it, and his decision would rest on the signal and the opening alone."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "5029941d25a2130a2dacfff59dec7cd48412adffcd3fc6f01c2b90d414cbb47f"
+      }
+    },
+    {
+      "n": 13,
+      "case": 5,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "c66284d16eefd57d7dd478164f2a233398dd28302237e9fdb69711b45149f3aa",
+      "parent_sha256": [
+        "c8822be230519f20ce4ed7fcf470cf2e65f77b7616391631f365777974093fc2",
+        "50b038b21478f0df575982be61a0a83ac98d0f4f0018b5bd4a88dbb38650e5ec"
+      ],
+      "request_sha256": "69be81fa8b60f246b504d66d951f255b80cbd253da32f3d92fd366fbc4b29053",
+      "terra_sha256": "b2e5b03b7a4062c1657cb266248ea8a13cc52b617bd6cd7ceda3178d4de9667a",
+      "input_versions": [
+        "44c3a16a-0584-5c4a-9707-2af8c553d958",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "faecb353-4b9c-5d8b-b017-5cbff7284bb8",
+        "065e1368-ff36-5749-8862-f2fa1a3464bb",
+        "a37fc366-abf4-55e7-8025-99fc1d1475ed"
+      ],
+      "time": "2026-12-22T21:00:14.924517+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1018,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Stan Pike\",\n        \"motivation\": \"Get one decent picture of his wife and daughter together. Jean died the day after Dora was born.\"\n      },\n      \"person_2\": {\n        \"name\": \"Dora Pike\",\n        \"motivation\": \"Have something of her mother’s to take to school for the class exhibition.\"\n      },\n      \"person_3\": {\n        \"name\": \"Miss Venn\",\n        \"motivation\": \"Close up the arcade for the winter without another family staying past the last bell.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.\",\n        \"turn\": \"Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.\",\n        \"outcome\": \"He gets it out to show her. The two needles are suspended over an empty chair.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.\",\n        \"turn\": \"Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.\",\n        \"outcome\": \"Stan takes Dora home. He spends the evening opening every album in the house.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.\",\n        \"turn\": \"Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.\",\n        \"outcome\": \"Stan asks if she can keep them open this time. Dora fetches her coat.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Dora Pike\",\n        \"summary\": \"It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.\",\n        \"turn\": \"Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside.\",\n        \"outcome\": \"There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Stan Pike\",\n        \"summary\": \"Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.\",\n        \"turn\": \"Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.\",\n        \"outcome\": \"Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:00:33.946433+00:00",
+      "state": "valid",
+      "counted_usd": "0.0018275",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "b2e5b03b7a4062c1657cb266248ea8a13cc52b617bd6cd7ceda3178d4de9667a",
+        "input": 1018,
+        "output": 111,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1018,
+        "status": "completed",
+        "created_at": "2026-12-22T22:00:14+00:00",
+        "total_ms": 19308,
+        "estimated_usd": "0.0018275"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 2, Miss Venn warns Stan that the booth will take his memories once his old photographs are gone. In scene 3, he nevertheless sets aside all seven remaining photographs and shillings for another attempt, without visibly weighing that risk. Stan has to choose whether a better picture is worth exhausting the photographs. If the warning disappeared, his decision would carry less dread and his fear of forgetting Jean in scene 4 would have less foundation."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "10caed8308c7822711451c8df4ecd2dd0c53ec6d9aa02034f6482443909d150b"
+      }
+    },
+    {
+      "n": 14,
+      "case": 6,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01",
+      "source_sha256": "6e8e36434df81aa99b6b2a0666918b58c234990da175f1fd3931b854f3ac0504",
+      "parent_sha256": [
+        "4a8882de83b03efe3c5cc59e4d8523bd2bdd38bf4911bb1e7f0bbb329e273db6",
+        "e02373a9cdf9b8a36114cec0e9a418f043e1d8029f999065daa2718d538aaf17"
+      ],
+      "request_sha256": "4fe91c98fc1f9ca22b097c2578b66e0118628a65df88bc9fda3c440b2bc0e104",
+      "terra_sha256": "e3ead37a704f836f2c59eaa2be62cc087a1e380df447bede14e75d98ff92508a",
+      "input_versions": [
+        "b8eab031-c77f-598d-adcb-d7e98efd3063",
+        "7d3451c9-0d9d-5ca4-8c60-9a5316a46981",
+        "547426d2-9860-5f9e-b9dc-d4acad65f352",
+        "0111ad20-6f39-57c1-9d39-c5170615d62e",
+        "bbbe57d7-56f9-518c-a37d-6f7e2469fcba"
+      ],
+      "time": "2026-12-22T21:00:34.416687+00:00",
+      "protocol_sha256": "0837e7ee19f3b607712f86d5971ef2581a2f773fc10ef1f9ce3b1ca53f109481",
+      "reserved_usd": "0.01",
+      "counted_input": 1016,
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Cathy Dale\",\n        \"motivation\": \"Give her father the dance he promised her when she was nine, if he ever turns up for it.\"\n      },\n      \"person_2\": {\n        \"name\": \"Len Bishop\",\n        \"motivation\": \"Get through ninety seconds in front of a hundred people for the girl he brought up.\"\n      },\n      \"person_3\": {\n        \"name\": \"Don Dale\",\n        \"motivation\": \"Take home a film of himself dancing with his daughter to show his new family in Perth.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.\",\n        \"turn\": \"Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.\",\n        \"outcome\": \"Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.\",\n        \"turn\": \"Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.\",\n        \"outcome\": \"Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.\",\n        \"turn\": \"She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.\",\n        \"outcome\": \"He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Cathy Dale\",\n        \"summary\": \"At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.\",\n        \"turn\": \"His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.\",\n        \"outcome\": \"Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Len Bishop\",\n        \"summary\": \"Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale.\",\n        \"turn\": \"Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.\",\n        \"outcome\": \"Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "format": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "reconsider"
+              ]
+            },
+            "reading": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reading"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "finished": "2026-12-22T21:00:57.655978+00:00",
+      "state": "valid",
+      "counted_usd": "0.00176",
+      "error": null,
+      "receipt": {
+        "model": "gpt-6.1-terra",
+        "request_sha256": "e3ead37a704f836f2c59eaa2be62cc087a1e380df447bede14e75d98ff92508a",
+        "input": 1016,
+        "output": 98,
+        "cached": 0,
+        "reasoning": 0,
+        "reasoning_reported": true,
+        "counted_input": 1016,
+        "status": "completed",
+        "created_at": "2026-12-22T22:00:33+00:00",
+        "total_ms": 23471,
+        "estimated_usd": "0.00176"
+      },
+      "response": {
+        "decision": "reconsider",
+        "reading": "In scene 4, Cathy hears Don treat her choice as a victory and dismiss Len as a good sport. That revelation should weigh more visibly on her decision in scene 5 to dance the featured waltz with Don. Cathy has to choose whom to dance with; if she had not overheard the call, her decision to keep her childhood promise to Don would feel less conflicted."
+      },
+      "decoded": {
+        "decision": "reconsider",
+        "reading_sha256": "c467abf43358d345b6ec5839f190e7b155ce6ff3ae1aff346fced4e0510ea62c"
+      }
+    }
+  ],
+  "usage": {
+    "input": 14342,
+    "output": 1450,
+    "cached": 2231,
+    "reasoning": 0,
+    "calls": 14,
+    "estimated_usd": "0.0225003"
+  },
+  "technical_retries": 0,
+  "unreceipted": 0
+}

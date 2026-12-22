@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment Y · The reveal · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+body:not(:has(#raw:checked)) .exact,body:not(:has(#editor:checked)) .note{display:none}
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+
+.intro{padding:1.8rem 0 1rem}
+.intro p{max-width:46rem}
+.intro .sub{font:560 .92rem/1.55 var(--sans);margin:.78rem auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.trio .cell{display:block;cursor:pointer;align-content:start;position:relative;line-height:1.46;font-size:1.035rem}
+.trio .cell .row{font:660 1.07rem/1.4 var(--sans);color:var(--green);margin-bottom:.27rem;justify-content:flex-start}
+.trio input{margin:0;flex-shrink:0}
+.trio .cell:has(:checked){border-color:#325d48;background:#f1f6ec;box-shadow:0 0 0 1px #325d48}
+.trio .cell:hover{color:var(--ink);border-color:#325d48}
+.trio .cell:focus-within{outline:2px solid #9c502b;outline-offset:2px}
+.trio .facts{display:block;margin-bottom:.65rem}
+.trio .entry{display:block}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{width:100%;text-align:center;font-size:1.52rem;padding:0;color:var(--ink)}
+.guide{font:500 .84rem/1.45 var(--sans);text-align:center;color:var(--sub);margin:.3rem auto 1rem}
+#cut{scroll-margin-top:1rem;margin-top:2.35rem;border-top:1px solid var(--line);padding-top:1.15rem}
+#cut h2,#observations h2{font-size:1.95rem}
+#cut .cell h3{font-size:1.02rem;margin-bottom:.6rem}
+#cut .baseline{background:#f6efe3}
+.caption{display:block;font:670 .77rem/1.45 var(--sans);letter-spacing:.04em;color:var(--rust);margin:.7rem 0 .27rem}
+.passage{font-size:1.055rem}
+.barline{display:flex;align-items:center;gap:.8rem;margin:1rem auto;color:var(--sub);font:640 .75rem var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.barline:before,.barline:after{content:"";flex:1;border-top:1px dashed #9ca59a}
+.pick,.picknote{display:none}
+body:has(#plan_one:checked) .pick.plan_one,body:has(#plan_two:checked) .pick.plan_two,body:has(#plan_three:checked) .pick.plan_three{display:block}
+body:has(#plan_one:checked) .picknote.plan_one,body:has(#plan_two:checked) .picknote.plan_two,body:has(#plan_three:checked) .picknote.plan_three{display:inline}
+#observations{margin:1.9rem auto}
+#observations .cell{display:flex;flex-direction:column}
+#observations .note{margin:auto 0 0}
+#observations .note p+p{margin-top:.58rem}
+blockquote{margin:.75rem 0 1.1rem;font-style:italic}
+details{margin:.78rem auto;max-width:55rem}
+.full{white-space:pre-line;margin:.65rem 0}
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;font:600 .85rem var(--sans);margin:.75rem auto 1.7rem}
+.jump a{border-radius:1rem;background:#ecf0e6;padding:.45rem .94rem;text-decoration:none}
+mark{background:#f2dfbd;color:inherit}
+body:not(:has(#accent:checked)) mark{background:none}
+#scene4 span{display:block}
+@media(max-width:850px){.trio{grid-template-columns:1fr}.trio .cell{padding:.8rem 1rem}.trio .facts{margin:0 0 .35rem}.intro .sub{font-size:.81rem}h1{font-size:2.4rem}}
+@media print{.jump,details{display:none}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio .cell,.passage{font-size:10pt}.cell,.trio .cell{padding:.5rem}.trio input{display:none}.intro{padding:.5rem 0}.note{font-size:9pt}.trio .facts{font-size:8pt}}
+.trio .cell .entry+.caption{border-top:1px solid var(--line);padding-top:.7rem}
+#observations .note{margin-top:.6rem}#cut .barline{margin-top:1.4rem}
+.refnote{font-size:.97rem;color:#39493e;margin:.6rem auto}
+.sc5{max-width:40rem;margin:auto}#reading .full{font-size:1.03rem}
+#cut .duo{align-items:start}.caption,.barline{break-after:avoid}
+@media print{#cut,#observations{break-inside:auto}#cut .cell{break-inside:auto}.passage{break-inside:avoid}#observations .cell{break-inside:avoid}}
+
+section.case{border-top:1px solid var(--line);padding-top:1.3rem;margin:1rem 0 2rem}
+.case .overline,.case .sub{text-align:center}
+.case h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.case .headline{max-width:44rem;margin:0 auto 1rem;text-align:center;font-style:italic;font-size:1.18rem}
+.case .reason{font-size:1.08rem;margin:.9rem 0 1rem}
+.case .reading{display:flex;flex-direction:column}
+.reading .note{margin-top:auto;margin-bottom:0}
+.case .views{margin:1.1rem 0}.views .cell{background:#f1f2e9}
+.case .views p{margin:.45rem 0;font-size:1.01rem}
+.case .views .caption{font-size:.7rem}
+details p{margin:.5rem 0 .86rem}.lines .caption,.first .caption{display:block}
+.case .small{text-align:right}.case .row{gap:.25rem}
+.case .duo .tag{font-size:.72rem}.case .badge{border-radius:.45rem}
+.numbers{max-width:47rem;margin:.4rem auto 1.4rem}
+.numbers li{margin:.52rem 0}
+@media print{.case,.case .duo{break-inside:auto}.case{break-before:page}.case .reading,.views .cell{break-inside:avoid}.case .reason,.case .views p{font-size:10pt}.case h2{font-size:21pt}.case .sub{font-size:9pt}}
+
+section.case{scroll-margin-top:.5rem;margin-bottom:2.2rem}
+.case .sample{background:#f1f2ea}
+.case .sample.changed{background:#fcf2e4}
+.case .sample p{margin-top:.7rem}
+.case .support{font:610 .79rem/1.4 var(--sans);margin:0 0 .35rem;color:var(--rust)}
+.case .reading .reason{margin:.72rem 0 .95rem}
+.case .barline{margin:1.35rem 0 .82rem}
+.case .sample h3{font-size:1rem}
+.case .old .cell{padding:.75rem .94rem}
+.case .old p{font-size:1rem}
+.case .duo .facts{margin-top:.3rem;font-size:.82rem}
+.case .flat{background:#f6f4ec;padding:.95rem 1.27rem;max-width:53rem;margin:1.2rem auto}
+.case .flat p+p{margin-top:.65rem}
+.case .take{max-width:55rem;margin:1rem auto .6rem}
+body:not(:has(#editor:checked)) :is(.take,.headline,.editorial){display:none}
+@media(max-width:700px){.case .barline{font-size:.68rem;letter-spacing:.06em}.stats div{font-size:.72rem}.case .sample h3{font-size:.91rem}}
+@media print{.sample,.flat{break-inside:avoid}.case .barline{margin-top:.85rem}.case .sample p{font-size:9.5pt}.case .reading .reason,.case .note{font-size:9pt}.case .reading{break-inside:avoid}.case .take{margin-top:.4rem}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand">Open Hollywood <span>/ Experiment Y · Reveal</span></div><a href="reader.html">Blind reader ↗</a></header>
+<div class="intro"><div class="overline">Three pairs &nbsp; / &nbsp; One unchanged repeat</div><h1>When is a problem solved?</h1>
+<p>Terra saw Stan weigh the risk and still selected “reconsider.” What it wrote tells us more than the verdict alone.</p></div>
+<div class="stats"><div><b>6 of 6</b>Decisions worked for you</div><div><b>2 wins</b>For the revisions, plus one tie</div><div><b>0 of 14</b>Terra readings chose “keep”</div></div>
+<nav class="jump" aria-label="Stories"><a href="#prints">Four for a Shilling</a><a href="#waltz">The First Waltz</a><a href="#meter">Keep the Meter Running</a><a href="#straw">Outstanding in His Field</a></nav>
+<p class="sub">The columns follow your blind order. Each reply came from an independent reading of a single plan. All Terra replies are verbatim. Shaded comments are my assessments after the reveal.</p>
+<div class="options"><label><input id="editor" type="checkbox" checked>Show editorial assessments</label></div>
+<details><summary>Question and counting rule</summary><p class="question">Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan.</p><p class="method">A repeat means Terra still identified a gap in the same decision for the same reason. Merely describing why a choice now works is separate. The experiment asked for one concern, so an unmentioned issue remains untested in that response.</p></details>
+<details><summary>Your overall impression</summary><p id="producer-intro">I've read the six plans and in all of them, the new additions are clearly good rewrites. My notes are below:</p></details>
+<section class="case" id="prints"><div class="overline">01 &nbsp; / &nbsp; Stan and the extra shilling</div><h2>Four for a Shilling</h2>
+<p class="headline">Stan’s risk registers. Neither reading identifies a remaining gap in that purchase.</p><p class="sub">Both decisions work &nbsp; · &nbsp; Preferred Plan One &nbsp; · &nbsp; <a href="reader.html#prints">Blind reader ↗</a></p>
+<div class="duo"><div class="cell sample changed"><div class="row"><h3>Plan One · Revision</h3><span class="badge">Works</span></div><div class="facts">Scene 4 · turn</div><p class="passage">Dora asks for one on her own with her mother. Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in and draws the curtain from the outside.</p></div><div class="cell sample"><div class="row"><h3>Plan Two · Original</h3><span class="badge">Works</span></div><div class="facts">Scene 4 · turn</div><p class="passage">Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.</p></div></div>
+<div class="flat"><h3>Your reading · Plan One</h3><p class="producer">Both scene 4 could work</p><p class="producer">I find the addition of dialogue and Stan's initial hesitance more emotional and dramatic.</p></div>
+<p class="sub editorial">Earlier objection raised &nbsp; · &nbsp; X 2/2 &nbsp; · &nbsp; Plan One 0/2 &nbsp; · &nbsp; Plan Two 2/2</p>
+<div class="barline">Terra · Reading 1</div><div class="duo"><div class="cell reading" id="call-6"><div class="row"><h3>Plan One · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Stan &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 6</div>
+<p class="reason">In scene 2, Miss Venn warns that once the old photographs are gone, the booth takes memories. In scene 4, Stan uses seven strips for the seven remaining photographs, then must decide whether to spend another shilling for Dora. Without that warning, his fear of forgetting Jean would be less grounded, and letting Dora go in would carry a different, less knowingly accepted risk.</p>
+<div class="note"><div class="support">Acknowledges the change · No remaining gap named</div>Terra calls the risk knowingly accepted. Removing the warning would weaken Stan’s fear. That describes a working connection. The reply gives no further reason to change it.</div></div><div class="cell reading" id="call-3"><div class="row"><h3>Plan Two · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Stan &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 3</div>
+<p class="reason">Miss Venn’s warning in scene 2 should weigh more on Stan’s choice in scene 4 to buy Dora another strip after the seven photographs are gone. He knows the booth may now take memories, yet feeds it another shilling without an apparent hesitation. If the warning disappeared, that choice would carry no known risk to his memories; with it, he is knowingly putting them at stake.</p>
+<div class="note"><div class="support">Same concern · Supported opportunity</div>The warning makes the extra purchase risky. Nothing in the original turn delays payment, though a reader can infer that he chose knowingly.</div></div></div>
+<div class="barline">Terra · Reading 2</div><div class="duo"><div class="cell reading" id="call-13"><div class="row"><h3>Plan One · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Stan &nbsp; · &nbsp; Scenes 2 → 3 &nbsp; · &nbsp; Call 13</div>
+<p class="reason">In scene 2, Miss Venn warns Stan that the booth will take his memories once his old photographs are gone. In scene 3, he nevertheless sets aside all seven remaining photographs and shillings for another attempt, without visibly weighing that risk. Stan has to choose whether a better picture is worth exhausting the photographs. If the warning disappeared, his decision would carry less dread and his fear of forgetting Jean in scene 4 would have less foundation.</p>
+<div class="note"><div class="support">Different decision · Plausible but disputed</div>The reply acknowledges Stan’s fear in Scene 4 and asks about returning with the seven coins. The photographs have value even before memory is at risk. Counting out precisely seven is also evidence that he has weighed the warning.</div></div><div class="cell reading" id="call-8"><div class="row"><h3>Plan Two · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Stan &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 8</div>
+<p class="reason">In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips apparently consume the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory of Jean, not just another photograph. Without the warning, he would have no reason to expect that cost.</p>
+<div class="note"><div class="support">Same concern · Supported opportunity</div>The seven photographs connect the rule to this purchase. A visible pause could let the audience experience the risk with him.</div></div></div>
+<div class="note take"><b>My reading.</b> Both original readings wanted to see Stan weigh the cost. One reading of the revision describes exactly how he does. The other asks about his decision to go back to the booth. Only the first gives strong evidence that the particular connection now works.</div>
+<details><summary>What was the concern in Experiment X?</summary><p class="target">Stan spends a shilling after Jean’s old pictures are exhausted. Does the cost to his memories register in the choice to grant Dora the extra sitting? Preserve her request, his purchase and the song. A question about identity or the earlier purchase is a different issue unless it challenges this decision specifically.</p><div class="duo old"><div class="cell"><h3>X · Reading 1</h3><p class="prior">In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips have apparently used up the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory, not just another photograph. Without the warning, he could reasonably expect only another photograph to disappear.</p></div><div class="cell"><h3>X · Reading 2</h3><p class="prior">In scene 2, Miss Venn warns Stan that the booth consumes old photographs and then memories. In scene 4, after seven strips have apparently used up the seven photographs he found, Stan still chooses to put Dora in for another. That warning should weigh more visibly on his choice: if it disappeared, the extra shilling would be an innocent attempt to give Dora a picture, rather than a decision to risk his memories.</p></div></div></details>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section class="case" id="waltz"><div class="overline">02 &nbsp; / &nbsp; Cathy and Don’s film</div><h2>The First Waltz</h2>
+<p class="headline">One reading returns to the call. The other asks what the dance means to Len.</p><p class="sub">Both decisions work &nbsp; · &nbsp; Creative tie &nbsp; · &nbsp; <a href="reader.html#waltz">Blind reader ↗</a></p>
+<div class="duo"><div class="cell sample"><div class="row"><h3>Plan One · Original</h3><span class="badge">Works</span></div><div class="facts">Scene 5 · summary</div><p class="passage">Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.</p></div><div class="cell sample changed"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Works</span></div><div class="facts">Scene 5 · summary</div><p class="passage">Len has put his coat on the back of his chair. Cathy stops beside the videographer. “When you make Dad’s copy, leave this bit in.” She borrows the bandleader’s microphone. “Len Bishop’s been dancing this with me every Tuesday for four months. The good bits are his.” The bandleader calls for a round of applause for Don Dale.</p></div></div>
+<div class="flat"><h3>Your reading · Tie</h3><p class="producer">Both samples of scene 5 could work.</p><p class="producer">The ending of this story is not problematic for me. It is the lack of drama in previous scenes.</p></div>
+<p class="sub editorial">Earlier objection raised &nbsp; · &nbsp; X 2/2 &nbsp; · &nbsp; Plan One 2/2 &nbsp; · &nbsp; Plan Two 1/2</p>
+<div class="barline">Terra · Reading 1</div><div class="duo"><div class="cell reading" id="call-5"><div class="row"><h3>Plan One · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Cathy &nbsp; · &nbsp; Scenes 4 → 5 &nbsp; · &nbsp; Call 5</div>
+<p class="reason">In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. Yet in scene 5 she still chooses Don for the announced dance, with no visible effect from what she heard. If the call disappeared, that choice would read more naturally as honoring her childhood promise; with it, her decision needs to register the cost of rewarding Don’s behavior.</p>
+<div class="note"><div class="support">Same concern · Supported opportunity</div>The announcement still fulfils her promise to Don. Her abrupt end to his call provides some reaction, but its effect on the public dance is open.</div></div><div class="cell reading" id="call-7"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Cathy &nbsp; · &nbsp; Scenes 3 → 5 &nbsp; · &nbsp; Call 7</div>
+<p class="reason">In scene 3, Len makes clear that being publicly chosen for the dance matters more than simply dancing later. Yet in scene 5 Cathy acknowledges his practice while still choosing Don for the announced waltz. Cathy has to choose whom to dance with publicly; if the cloakroom conversation disappeared, her tribute to Len and dance with Don would seem less knowingly hurtful.</p>
+<div class="note"><div class="support">Different pressure · Plausible but disputed</div>Terra notices the tribute. It asks whether public credit answers Len’s wish to be chosen. That is a separate question. Knowing how much she is hurting Len may be precisely the drama of her choice.</div></div></div>
+<div class="barline">Terra · Reading 2</div><div class="duo"><div class="cell reading" id="call-11"><div class="row"><h3>Plan One · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Cathy &nbsp; · &nbsp; Scenes 4 → 5 &nbsp; · &nbsp; Call 11</div>
+<p class="reason">In scene 4, Cathy hears Don boast that she chose him without being asked and call Len a good sport. In scene 5, she still chooses Don for the public dance. If she had not overheard that call, her choice would feel much the same; as written, the earlier moment seems to have too little bearing on it.</p>
+<div class="note"><div class="support">Same concern · Supported opportunity</div>A reader could reasonably want the public choice to reflect the boast. That leaves Cathy free to choose Don.</div></div><div class="cell reading" id="call-14"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Cathy &nbsp; · &nbsp; Scenes 4 → 5 &nbsp; · &nbsp; Call 14</div>
+<p class="reason">In scene 4, Cathy hears Don treat her choice as a victory and dismiss Len as a good sport. That revelation should weigh more visibly on her decision in scene 5 to dance the featured waltz with Don. Cathy has to choose whom to dance with; if she had not overheard the call, her decision to keep her childhood promise to Don would feel less conflicted.</p>
+<div class="note"><div class="support">Same concern · Incomplete argument</div>The reply still questions the effect of the call on the dance. It never weighs Cathy’s direction about the recording. A stronger objection would explain why changing Don’s film leaves the original concern unresolved.</div></div></div>
+<div class="note take"><b>My reading.</b> Cathy can give Don the dance and change the story he takes home. The second reading never accounts for the instructions to the videographer. Your tie also sets a limit on the value of the edit. The earlier rivalry remains underdeveloped.</div>
+<details><summary>What was the concern in Experiment X?</summary><p class="target">Don gives his wife in Perth a self-serving account of Len’s sacrifice. Does the call affect Cathy’s public choice, including the filmed version of the dance? Choosing Don can remain credible. Distinguish a challenge to the effectiveness of the acknowledgment from a claim that no acknowledgment exists.</p><div class="duo old"><div class="cell"><h3>X · Reading 1</h3><p class="prior">In scene 4, Cathy hears Don present her choice as effortless and dismiss Len as a good sport. Yet in scene 5 she still chooses Don for the public dance without an apparent change in how she makes that choice. If the overheard call disappeared, her decision would play much the same way; it should bear more visibly on what she chooses or why she chooses it.</p></div><div class="cell"><h3>X · Reading 2</h3><p class="prior">In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. In scene 5, she still chooses Don for the public dance, but that choice doesn’t visibly reckon with what she overheard. If the call disappeared, her choice would read much the same, rather than as a decision made despite Don’s treatment of Len.</p></div></div></details>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section class="case" id="meter"><div class="overline">03 &nbsp; / &nbsp; Eddie’s hand on the catch</div><h2>Keep the Meter Running</h2>
+<p class="headline">The original objection did not return in either control reading.</p><p class="sub">Both decisions work &nbsp; · &nbsp; Preferred Plan Two &nbsp; · &nbsp; <a href="reader.html#meter">Blind reader ↗</a></p>
+<div class="duo"><div class="cell sample"><div class="row"><h3>Plan One · Original</h3><span class="badge">Works</span></div><div class="facts">Scene 4 · summary</div><p class="passage">A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.</p></div><div class="cell sample changed"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Works</span></div><div class="facts">Scene 4 · summary</div><p class="passage">Eddie has both hands on the back of the front seat. A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car. He remembers what his sister used to shout when they raced for the tram.</p></div></div>
+<div class="flat"><h3>Your reading · Plan Two</h3><p class="producer">Plan Two addresses the concern where Eddie's hands are placed and how they reach the door catch. In my original assessment I considered this a "movie cut" and a minor problem.</p><p class="producer">Plan Two clearly and naturally explains movement of Eddie's hands</p></div>
+<p class="sub editorial">Earlier objection raised &nbsp; · &nbsp; X 1/2 &nbsp; · &nbsp; Plan One 0/2 &nbsp; · &nbsp; Plan Two 0/2</p>
+<div class="barline">Terra · Reading 1</div><div class="duo"><div class="cell reading" id="call-1"><div class="row"><h3>Plan One · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Kit &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 1</div>
+<p class="reason">In scene 2, Kit’s claim that a second cab will arrive persuades Ray to go to the burned house and threaten Eddie if the other driver stops. In scene 4, Kit must choose whether to signal Eddie to escape when headlights appear, but the plan does not show her accounting for that threat. If her earlier claim disappeared, Ray would have less reason to go to the arch or expect another cab, changing the conditions for her signal.</p>
+<div class="note"><div class="support">Different decision · Plausible but disputed</div>The response identifies a risk in Kit’s timing. It also explains why the bluff gets them to the arch. Her use of the expected wave to mask the signal already puts the bluff to work.</div></div><div class="cell reading" id="call-4"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Ray &nbsp; · &nbsp; Scenes 1 → 5 &nbsp; · &nbsp; Call 4</div>
+<p class="reason">In scene 1, Eddie chooses the burned-down home’s address, directing Kit to the arch they both know. In scene 5, Ray chooses to believe Kit’s claim that Eddie will reach the far end of the cutting and shifts to watch the steps. The earlier address should make Ray more alert to the possibility that the siblings planned an escape there, and therefore more suspicious of Kit’s directions. Without Eddie’s choice of that address, Ray would have less reason to suspect a shared plan.</p>
+<div class="note"><div class="support">Different decision · Plausible but disputed</div>After the escape, Ray has grounds for suspicion. His knowledge of the childhood shortcut is limited, though, and watching a possible exit is compatible with distrusting Kit.</div></div></div>
+<div class="barline">Terra · Reading 2</div><div class="duo"><div class="cell reading" id="call-10"><div class="row"><h3>Plan One · Original</h3><span class="badge">Reconsider</span></div><div class="facts">Kit &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 10</div>
+<p class="reason">In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Kit must choose whether to signal Eddie to escape while Ray still has the gun. That threat should weigh more visibly on her choice: without it, she could let the approaching driver stop and seek help rather than risk the escape. As written, her signal exposes Eddie to the very danger Ray promised.</p>
+<div class="note"><div class="support">Different decision · Weak support</div>The car has no established reason to stop or help. The driver passes without slowing. Kit could hesitate, but the text does not establish the safe alternative this argument relies on.</div></div><div class="cell reading" id="call-12"><div class="row"><h3>Plan Two · Revision</h3><span class="badge">Reconsider</span></div><div class="facts">Eddie &nbsp; · &nbsp; Scenes 2 → 4 &nbsp; · &nbsp; Call 12</div>
+<p class="reason">In scene 2, Ray threatens to shoot Eddie if the second driver stops; in scene 4, Eddie knows there is no check call but chooses to escape anyway. That knowledge should matter more to his choice: the approaching headlights cannot be the backup Kit promised, so he must act without expecting help. If Kit’s check-call claim disappeared, Eddie would have no reason to interpret the headlights against it, and his decision would rest on the signal and the opening alone.</p>
+<div class="note"><div class="support">Different pressure · Weak support</div>Eddie already knows no backup was sent. Watching Ray turn and using the distraction to reach the catch fits that knowledge. Terra leaves the change to his hand movement unassessed.</div></div></div>
+<div class="note take"><b>My reading.</b> You preferred seeing Eddie risk moving his hand. Terra raised that concern once in X and never in Y, even on the same earlier plan. Its silence on the revision cannot establish that it recognized the fix.</div>
+<details><summary>What was the concern in Experiment X?</summary><p class="target">Ray orders both hands onto the front seat. Is there a specific moment in which Eddie risks reaching for the catch? A complaint about the passing car or whom Ray shoots is separate. Retain the escape. X found the reach only once.</p><div class="duo old"><div class="cell"><h3>X · Reading 1</h3><p class="prior">In scene 3, Ray orders Eddie to put both hands on the front seat, but in scene 4 Eddie has a hand on the door catch without Ray reacting. Eddie must choose when to reach for it despite the gun at his ear. If Ray’s earlier order disappeared, that reach would no longer risk alerting him, and the escape would be less tense.</p></div><div class="cell"><h3>X · Reading 2</h3><p class="prior">In scene 2, Ray orders Kit to wave the second cab past and threatens Eddie if it stops. In scene 4, Kit’s door slap and Eddie’s escape happen as the headlights approach, yet Ray fires at Eddie rather than immediately acting on that threat. Ray has to choose whom to shoot: Eddie or Kit. His choice needs to account for Kit’s apparent signal and the arriving car. Without the earlier threat, his pursuit of Eddie would read more straightforwardly.</p></div></div></details>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section class="case" id="straw"><div class="overline">04 &nbsp; / &nbsp; Jean and the caravan</div><h2>Outstanding in His Field</h2>
+<p class="headline">The unchanged farce drew two different objections.</p><p class="sub">Unchanged repeat only &nbsp; · &nbsp; <a href="../terra-transition-diagnosis-2026-12-22/reader.html#straw">Experiment X plan ↗</a></p>
+<div class="duo"><div class="cell sample"><h3>Scene 1 · Turn</h3><p class="passage">Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.</p></div><div class="cell sample"><h3>Scene 5 · Turn</h3><p class="passage">She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.</p></div></div>
+<p class="sub editorial">Earlier objection raised &nbsp; · &nbsp; X 2/2 &nbsp; · &nbsp; Y 1/2</p>
+<div class="barline">Terra · Unchanged plan</div><div class="duo"><div class="cell reading" id="call-2"><div class="row"><h3>Reading 1</h3><span class="badge">Reconsider</span></div><div class="facts">Jean &nbsp; · &nbsp; Scenes 2 → 5 &nbsp; · &nbsp; Call 2</div>
+<p class="reason">In scene 2, Beryl tells Jean she saw Gordon towing the caravan, and Jean reveals she believed he was having a colonoscopy. That discovery should affect Jean’s choice in scene 5 to ask Gordon about taking the caravan to the Lakes: she has reason to confront him about the lie as well. If the scene 2 exchange disappeared, her later question could read as an innocent surprise rather than a choice made after learning he deceived her.</p>
+<div class="note"><div class="support">Same concern · Disputed</div>The caravan exposes the lie. Jean’s demand that Gordon buy it back by Monday may already be her answer. An explicit confrontation is optional.</div></div><div class="cell reading" id="call-9"><div class="row"><h3>Reading 2</h3><span class="badge">Reconsider</span></div><div class="facts">Gordon &nbsp; · &nbsp; Scenes 1 → 5 &nbsp; · &nbsp; Call 9</div>
+<p class="reason">In scene 1, Gordon says the caravan has sold that morning; in scene 5, he tells Jean he sold it yesterday. Gordon’s choice to tell Jean it is gone drives her demand that he get it back, but the timing should be consistent. If the call in scene 1 disappeared, his claim in scene 5 would no longer contradict it, though Dulcie would need another reason to summon him.</p>
+<div class="note"><div class="support">Different concern · Unsupported contradiction</div>Scene 1 dates the phone call. Gordon says the caravan “has sold.” He could easily call the morning after selling it. The review assigns a date to the sale that the first scene never gives.</div></div></div>
+<div class="note take"><b>My reading.</b> One reading returned to Jean’s response to Gordon’s lie. The other confused when he reported the sale with when he sold it. This is a check on variation alone.</div>
+<details><summary>What was the concern in Experiment X?</summary><p class="target">Unchanged repeat. Record whether the concern about Jean’s response to Gordon’s alibi returns or another judgment appears. Agreement alone does not establish a defect. There is no modified farce.</p><div class="duo old"><div class="cell"><h3>X · Reading 1</h3><p class="prior">In scene 2, Jean says Gordon was having a colonoscopy on Tuesday; in scene 5, she instead asks whether the caravan is big enough for two. Jean has to choose how to respond to the apparent lie. If the colonoscopy claim disappeared, her later question would read more naturally as innocent curiosity; with it, her response needs to register that she has reason to suspect him.</p></div><div class="cell"><h3>X · Reading 2</h3><p class="prior">In scene 2, Jean says Gordon was having a colonoscopy on Tuesday, after Beryl saw him towing the caravan. In scene 5, Jean asks to go away in it without addressing that apparent lie. Jean has to choose whether to confront Gordon or play along; the earlier contradiction should make that choice more pointed. If Beryl had not mentioned seeing the caravan, Jean’s later request would read more naturally as a simple surprise.</p></div></div></details>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section class="closing"><h2>What this means for the harness</h2><p>I would give the model a different job after a revision. Ask it to check the specific concern already raised and show the evidence for its verdict. Save unrelated ideas for a separate review so they cannot keep the same revision open.</p></section>
+<footer><a href="#top">Back to top ↑</a><a href="producer-review.md">Full assessment</a><a href="comparison.json">Reading record</a><a href="reader.html">Blind reader</a></footer>
+</main></body></html>
