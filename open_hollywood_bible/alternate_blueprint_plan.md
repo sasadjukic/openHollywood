@@ -94,6 +94,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment Z · Verification of supplied questions · COMPLETE · 2026-12-22.** Reused the seven Y messages unchanged. Terra identified all three revisions’ targeted evidence twice and twice rejected the false sale-date conflict. Six of seven verdict pairs agreed. Two readings of the original waltz differed in label while citing the same words. All 36 excerpts matched. Autonomous question design remains untested. [Results](../docs/handoffs/terra-decision-verification-2026-12-22/comparison.html) · [Findings and proposed Experiment AA](../docs/handoffs/terra-decision-verification-2026-12-22/README.md) · [Checks](../docs/handoffs/terra-decision-verification-2026-12-22/verification.json).
 
+**Experiment AA · Terra writes the questions · COMPLETE · 2026-12-22.** Four selected observations yielded four questions before Terra saw any revision. All seven verdict pairs agreed. Terra recognized two of three changes twice and rejected the unsupported date conflict twice. The question about Cathy’s reasons missed the public consequence of her decision. A repeated verdict alone cannot justify another rewrite. [Results](../docs/handoffs/terra-question-design-2026-12-22/comparison.html) · [Findings and proposed Experiment AB](../docs/handoffs/terra-question-design-2026-12-22/README.md) · [Checks](../docs/handoffs/terra-question-design-2026-12-22/verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

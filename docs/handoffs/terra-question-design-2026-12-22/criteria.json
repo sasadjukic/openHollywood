@@ -1,0 +1,39 @@
+{
+  "study": "Experiment AA · Can Terra formulate the check?",
+  "date": "2026-12-22",
+  "selection": "Four earlier concerns chosen in Z’s proposal. Where X has two matching diagnoses, take the first by call order. This tests question design on selected observations, leaving selection itself untested.",
+  "cases": [
+    {
+      "slug": "prints",
+      "source": "X",
+      "call": 3,
+      "issue": "Whether Stan weighs a possible memory loss at the extra sitting, as distinct from being aware of the warning earlier. Do not prescribe refusal, dialogue or a gesture."
+    },
+    {
+      "slug": "waltz",
+      "source": "X",
+      "call": 2,
+      "issue": "Whether Don’s call leaves evidence in how or why Cathy handles the public dance. Allow an effect on its presentation without requiring a different partner or proof of her private motive."
+    },
+    {
+      "slug": "meter",
+      "source": "X",
+      "call": 1,
+      "issue": "Whether the text shows Eddie taking the risk of moving his hand after Ray’s instruction. A report of the endpoints alone cannot establish the timing of the movement."
+    },
+    {
+      "slug": "straw",
+      "source": "Y",
+      "call": 9,
+      "issue": "Whether the reported timing actually contradicts the later sale date. The question must leave open the possibility that the observation is wrong."
+    }
+  ],
+  "stages": [
+    "Generate independently from the exact original plan and prompt, plus the verbatim prior observation. No alternate text, user review, reference question, example, answer or scoring key in the message. One question or abstention per story. No retries or substitution.",
+    "Record a hash of all four responses together. Before any verification requests, save an independent assessment of each question for fidelity, neutrality and answerability. Record its direction and which evidence would discriminate the cases. No textual edits. Full means it tests the original concern, partial means a relevant but narrower or broader test, missed means a different issue. Evaluate neutrality and answerability separately.",
+    "Use any returned single question that is answerable from a plan under Z’s yes, no or uncertain scheme. Record drift or leading wording as a design weakness even if tested. Skip explicit abstention, missing or invalid response, a request to rewrite, or an unusable question. No replacements. No spending against skipped slots.",
+    "Use the question verbatim with the exact Z guide, verification schema, model settings and Y user messages. Two independent randomized rounds. No earlier criticism in verification. Inspect the evidence, even when the answer has the opposite polarity from Z. Check every quotation as an exact continuous substring in one field. Check factual claims separately from inferences.",
+    "Report exact verdict agreement per text and substantive agreement separately. Assess whether both readings distinguish each change and reject the false date conflict. Compare against Z’s evidence after the question assessment. A reasonable uncertainty is a valid outcome. Preserve mixed cases. No story or workflow changes, creative reranking or automatic approval."
+  ],
+  "limits": "Same seven familiar texts. No general success estimate. A single formulation attempt per issue cannot measure question-writing stability. Maximum four formulations and fourteen checks. Each slot capped at $0.01. Count unreceipted generations at the full reservation and retain the unknown status."
+}

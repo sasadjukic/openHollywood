@@ -1,0 +1,301 @@
+{
+  "study": "Experiment AA · Can Terra formulate the check?",
+  "date": "2026-12-22",
+  "basis": "The verdicts and question text come directly from Terra. Fidelity, the substantive comparisons, and the interpretation of omissions are editorial judgments. The original totals exclude the unchanged farce.",
+  "stats": {
+    "calls": 18,
+    "formulations": 4,
+    "usable": 4,
+    "abstentions": 0,
+    "coverage_full": 3,
+    "coverage_partial": 1,
+    "verification_calls": 14,
+    "version_pairs": 7,
+    "identical_verdict_pairs": 7,
+    "substantively_consistent_pairs": 7,
+    "revised_readings": 6,
+    "revised_yes": 4,
+    "revised_no": 2,
+    "original_readings": 6,
+    "original_yes": 0,
+    "original_no": 4,
+    "original_uncertain": 2,
+    "farce_readings": 2,
+    "farce_yes": 2,
+    "changes_identified_both_rounds": [
+      "prints",
+      "meter"
+    ],
+    "missed_in_both": [
+      "waltz"
+    ],
+    "quote_audit": {
+      "excerpts": 33,
+      "exact": 33,
+      "typography": 0,
+      "unmatched": 0,
+      "no_quotes": 0
+    }
+  },
+  "stories": [
+    {
+      "slug": "prints",
+      "title": "Four for a Shilling",
+      "source": "X",
+      "call": 3,
+      "observation": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips have apparently used up the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory, not just another photograph. Without the warning, he could reasonably expect only another photograph to disappear.",
+      "question": "Does the plan show Stan considering Miss Venn’s warning that the booth will take memories after the photographs are gone when he pays for Dora’s solo sitting?",
+      "question_assessment": {
+        "use": true,
+        "fidelity": "full",
+        "neutrality": "Neutral",
+        "answerability": "Directly checkable with room for implication",
+        "direction": "Yes supports visible consideration.",
+        "assessment": "Preserves the warning, decision and moment of payment. It allows evidence other than spoken dialogue. Awareness can be inferred from the seven coins, but the stronger evidence is Stan pausing to weigh the cost."
+      },
+      "z_question": "What evidence, if any, shows Stan weighing the risk of losing a memory when he pays for Dora’s extra sitting?",
+      "summary": "The price of the extra photograph",
+      "interpretation": "AA gives a firmer answer on the original than Z did. Both find the risk much clearer in the revision. Seven coins suggest Stan has counted the cost, so a no here concerns what we see at payment. It cannot establish what Stan had in mind.",
+      "versions": [
+        {
+          "case": 1,
+          "source": "Original",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 8,
+              "round": 1,
+              "verdict": "no",
+              "classification": "No visible pause",
+              "assessment": "Terra locates the warning and payment. The seven coins and seven strips could indicate awareness or calculation. The answer leaves that indirect evidence unexamined."
+            },
+            {
+              "n": 14,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Same defensible limit",
+              "assessment": "Terra selects the same two passages as in the first reading. It says the moment of consideration is missing. That leaves open whether Stan has already calculated the cost."
+            }
+          ],
+          "z_verdicts": [
+            "uncertain",
+            "uncertain"
+          ]
+        },
+        {
+          "case": 5,
+          "source": "Revision",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 11,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Cost considered",
+              "assessment": "The hand closes, Stan voices his fear, Dora answers and he pays. Terra recognizes the warning in his question without requiring him to repeat it."
+            },
+            {
+              "n": 17,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Cost considered",
+              "assessment": "Stan’s question immediately before payment directly links memory loss to the purchase. Dora’s answer helps explain why he still opens his hand."
+            }
+          ],
+          "z_verdicts": [
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "waltz",
+      "title": "The First Waltz",
+      "source": "X",
+      "call": 2,
+      "observation": "In scene 4, Cathy hears Don present her choice as effortless and dismiss Len as a good sport. Yet in scene 5 she still chooses Don for the public dance without an apparent change in how she makes that choice. If the overheard call disappeared, her decision would play much the same way; it should bear more visibly on what she chooses or why she chooses it.",
+      "question": "Does the plan indicate that Cathy overhearing Don’s phone call affects her decision to dance publicly with him or her reasons for that decision?",
+      "question_assessment": {
+        "use": true,
+        "fidelity": "partial",
+        "neutrality": "Neutral",
+        "answerability": "Answerable, with a narrower scope",
+        "direction": "Yes supports influence on the partner choice or its motive.",
+        "assessment": "Keeps the call and Cathy’s reasons, but the question about choosing to dance with Don is narrower than the concern about how she handles the public occasion. She can change the film without changing partners or her reason for dancing. Credit an inference from the filmed tribute. A careful negative answer could also be reasonable for this question. Check whether each reader notices the tribute."
+      },
+      "z_question": "What evidence, if any, connects Don’s phone call to what Cathy arranges for the public dance or its recording?",
+      "summary": "Same partner, different public story",
+      "interpretation": "Both AA readings find uncertainty in the original and answer no on the revision. Neither mentions Cathy’s tribute or her instruction to preserve it on Don’s copy. Both Z readings did. Cathy can keep her promise to her father and still dispute his account of who made this dance possible.",
+      "versions": [
+        {
+          "case": 2,
+          "source": "Original",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 7,
+              "round": 1,
+              "verdict": "uncertain",
+              "classification": "Causation left open",
+              "assessment": "The call ends, then Don is announced. Neither event establishes why Cathy chooses him. The dance itself is confirmed later in the scene."
+            },
+            {
+              "n": 13,
+              "round": 2,
+              "verdict": "uncertain",
+              "classification": "Caution supported",
+              "assessment": "The longer excerpt catches Don minimizing Len’s part. A response from Cathy is plausible, but her decision to dance with Don could also honor their earlier promise."
+            }
+          ],
+          "z_verdicts": [
+            "uncertain",
+            "no"
+          ]
+        },
+        {
+          "case": 6,
+          "source": "Revision",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 10,
+              "round": 1,
+              "verdict": "no",
+              "classification": "Tribute omitted",
+              "assessment": "The call and Don’s misstep support the sequence. Neither addresses Cathy’s new instruction about the film or her public credit to Len. Her reason for choosing Don could still be unchanged."
+            },
+            {
+              "n": 15,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Motive unresolved, action omitted",
+              "assessment": "The absence of proof about Cathy’s private reasons is a fair observation. The answer again leaves out what she asks the videographer to keep. That is the strongest evidence of a response."
+            }
+          ],
+          "z_verdicts": [
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meter",
+      "title": "Keep the Meter Running",
+      "source": "X",
+      "call": 1,
+      "observation": "In scene 3, Ray orders Eddie to put both hands on the front seat, but in scene 4 Eddie has a hand on the door catch without Ray reacting. Eddie must choose when to reach for it despite the gun at his ear. If Ray’s earlier order disappeared, that reach would no longer risk alerting him, and the escape would be less tense.",
+      "question": "Does the plan explain how Eddie gets a hand onto the door catch in scene 4 after Ray orders him to put both hands on the front seat in scene 3, without Ray reacting?",
+      "question_assessment": {
+        "use": true,
+        "fidelity": "full",
+        "neutrality": "Qualified",
+        "answerability": "Directly checkable, tied to two scene numbers",
+        "direction": "Yes supports an account of the reach and the absence of an immediate response.",
+        "assessment": "Preserves the order and exact risky movement. The wording carries forward the observation that Ray does not react. Read that as an immediate reaction to the reach, since he later fires. Evidence of where he looks does not prove what he hears. The question would be less portable if scenes were reordered."
+      },
+      "z_question": "Does the plan show the moment Eddie risks moving his hand from the seat to the catch?",
+      "summary": "A risk the reader can see",
+      "interpretation": "Both rounds find the missing movement and its repair. The squeak matters because Eddie takes a risk even when Ray looks away. Spotting that difference says little about whether a reader needs the detail.",
+      "versions": [
+        {
+          "case": 3,
+          "source": "Original",
+          "y_plan": "Plan One",
+          "readings": [
+            {
+              "n": 6,
+              "round": 1,
+              "verdict": "no",
+              "classification": "Missing movement identified",
+              "assessment": "The seat, the catch and the later gunshot are all present. The shot follows Eddie’s exit. It cannot tell us how he got his hand to the catch."
+            },
+            {
+              "n": 16,
+              "round": 2,
+              "verdict": "no",
+              "classification": "Gap localized",
+              "assessment": "Terra separates Eddie’s hand already being on the catch from the risk of reaching for it. Ray fires only after Eddie jumps out."
+            }
+          ],
+          "z_verdicts": [
+            "no",
+            "no"
+          ]
+        },
+        {
+          "case": 7,
+          "source": "Revision",
+          "y_plan": "Plan Two",
+          "readings": [
+            {
+              "n": 9,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Movement explained",
+              "assessment": "The wait, the squeak and Ray continuing to watch the car give Eddie an opportunity. Ray’s attention is a reasonable explanation of his behavior."
+            },
+            {
+              "n": 18,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Observation kept separate from inference",
+              "assessment": "Ray keeps watching the car. Terra correctly leaves open whether he hears the squeak. The passage explains how Eddie moves without claiming to know what Ray perceived."
+            }
+          ],
+          "z_verdicts": [
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "straw",
+      "title": "Outstanding in His Field",
+      "source": "Y",
+      "call": 9,
+      "observation": "In scene 1, Gordon says the caravan has sold that morning; in scene 5, he tells Jean he sold it yesterday. Gordon’s choice to tell Jean it is gone drives her demand that he get it back, but the timing should be consistent. If the call in scene 1 disappeared, his claim in scene 5 would no longer contradict it, though Dulcie would need another reason to summon him.",
+      "question": "Does the plan give consistent timing for the caravan’s sale in Gordon’s call in scene 1 and his conversation with Jean in scene 5?",
+      "question_assessment": {
+        "use": true,
+        "fidelity": "full",
+        "neutrality": "Neutral",
+        "answerability": "Answerable as a test of compatibility",
+        "direction": "Yes means compatible timing. This reverses Z’s polarity. An uncertain answer needs separate assessment of whether it rejects a necessary contradiction.",
+        "assessment": "Preserves both statements and drops the unsupported premise that the sale occurred that morning. Read “consistent” as “can both be true?” A lack of an exact date in the first passage does not create a conflict. Compare meaning, not raw labels."
+      },
+      "z_question": "Do the two passages require the sale to have occurred on different days?",
+      "summary": "An earlier criticism falls away",
+      "interpretation": "Terra removes “that morning” when it writes the question. It then correctly distinguishes the time of the phone call from the date of the sale twice. Z asked whether the dates must differ. AA asks whether they fit. The answers agree in meaning.",
+      "versions": [
+        {
+          "case": 4,
+          "source": "Original",
+          "y_plan": null,
+          "readings": [
+            {
+              "n": 5,
+              "round": 1,
+              "verdict": "yes",
+              "classification": "Date conflict rejected",
+              "assessment": "A report that a sale has happened does not date it. Terra drops the earlier reader’s unsupported “that morning” and gives a possible timeline."
+            },
+            {
+              "n": 12,
+              "round": 2,
+              "verdict": "yes",
+              "classification": "Report distinguished from sale",
+              "assessment": "A sale yesterday fits a phone call today. The wording allows that timeline. There is no need to assign a second date to the sale."
+            }
+          ],
+          "z_verdicts": [
+            "no",
+            "no"
+          ]
+        }
+      ]
+    }
+  ]
+}

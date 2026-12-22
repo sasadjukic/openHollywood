@@ -1,0 +1,384 @@
+{
+  "study": "Experiment AA - formulation and verification v1",
+  "match_rule": "Case-sensitive contiguous match inside one scene field. Typography normalizes curly quotation marks and whitespace only. A matching excerpt still needs independent review for relevance and meaning.",
+  "summary": {
+    "excerpts": 33,
+    "exact": 33,
+    "typography": 0,
+    "unmatched": 0,
+    "no_quotes": 0
+  },
+  "readings": [
+    {
+      "n": 5,
+      "case": 4,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "Gordon calls to say the caravan has sold.",
+          "match": "exact",
+          "locations": [
+            "scene_1.turn"
+          ]
+        },
+        {
+          "text": "Gordon tells her he sold it yesterday.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Gordon reports in scene 1 that the caravan has sold, then says in scene 5 that he sold it yesterday.",
+      "inference": "The timings are consistent: he can report a completed sale the day after it happened."
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "round": 1,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He has his hand on the door catch.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        },
+        {
+          "text": "Ray fires through the open door.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        }
+      ],
+      "facts": "Ray orders Eddie to put both hands on the front seat. In the next scene, Eddie has a hand on the door catch; Ray fires after Eddie escapes.",
+      "inference": "The plan does not explain when or how Eddie moves his hand to the catch without Ray reacting."
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "round": 1,
+      "verdict": "uncertain",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "He calls for a round of applause for Don Dale.",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        }
+      ],
+      "facts": "Cathy overhears Don’s call, ends it, and later dances publicly with him.",
+      "inference": "The sequence may invite an inference that the call affects her decision or reasons, but the plan does not state a connection."
+    },
+    {
+      "n": 8,
+      "case": 1,
+      "round": 1,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Miss Venn warns Stan that the booth will take memories after the last photograph is gone. Stan later pays for Dora’s solo sitting.",
+      "inference": "The plan does not show Stan considering the warning when he pays."
+    },
+    {
+      "n": 9,
+      "case": 7,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Eddie waits for Ray to turn toward the approaching car before moving one hand to the catch. Ray keeps watching the car despite the squeak.",
+      "inference": "Ray’s attention is elsewhere, explaining why he does not react to Eddie’s movement."
+    },
+    {
+      "n": 10,
+      "case": 6,
+      "round": 1,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "Halfway through the waltz Don treads on the hem.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Cathy overhears Don’s call, ends it, and later dances publicly with him.",
+      "inference": "The plan does not indicate that overhearing the call affects her decision to dance with Don or her reasons for doing so."
+    },
+    {
+      "n": 11,
+      "case": 5,
+      "round": 1,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Miss Venn warns that the booth will take memories after the photographs are gone. Stan asks whether he might forget Jean immediately before paying for Dora’s solo sitting.",
+      "inference": "His question indicates that he is considering the warned-of loss of memory, though he does not explicitly mention Miss Venn’s warning."
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "Gordon calls to say the caravan has sold.",
+          "match": "exact",
+          "locations": [
+            "scene_1.turn"
+          ]
+        },
+        {
+          "text": "Gordon tells her he sold it yesterday.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Gordon reports in scene 1 that the caravan has sold, and in scene 5 says he sold it yesterday.",
+      "inference": "The statements are consistent: a sale yesterday could be reported as completed today."
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "round": 2,
+      "verdict": "uncertain",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "Cathy says he’s busy and ends the call.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        },
+        {
+          "text": "Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+          "match": "exact",
+          "locations": [
+            "scene_5.summary"
+          ]
+        }
+      ],
+      "facts": "Cathy hears Don’s account of the situation, ends the call, and later dances publicly with him.",
+      "inference": "The call precedes the dance, but the plan does not say whether it affects her decision or her reasons."
+    },
+    {
+      "n": 14,
+      "case": 1,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Miss Venn warns Stan that the booth will take memories after the photographs are gone. Later, Stan pays for Dora’s solo sitting.",
+      "inference": "The plan does not show Stan considering the warning when he pays."
+    },
+    {
+      "n": 15,
+      "case": 6,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        },
+        {
+          "text": "Halfway through the waltz Don treads on the hem.",
+          "match": "exact",
+          "locations": [
+            "scene_5.turn"
+          ]
+        }
+      ],
+      "facts": "Cathy overhears Don’s call and later dances publicly with him. The plan does not state that the call affects her decision or her reasons.",
+      "inference": "The sequence could suggest a connection, but it does not establish one."
+    },
+    {
+      "n": 16,
+      "case": 3,
+      "round": 2,
+      "verdict": "no",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He has his hand on the door catch.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        },
+        {
+          "text": "Ray fires through the open door.",
+          "match": "exact",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        }
+      ],
+      "facts": "Ray orders Eddie to put both hands on the front seat. Eddie later has a hand on the door catch, and Ray fires after Eddie escapes.",
+      "inference": "The plan does not explain how Eddie moves his hand to the catch or why Ray does not react to that movement."
+    },
+    {
+      "n": 17,
+      "case": 5,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "When the last one is gone it starts on what you can remember.",
+          "match": "exact",
+          "locations": [
+            "scene_2.turn"
+          ]
+        },
+        {
+          "text": "Stan closes his fist round a shilling. “What if I forget her?” Dora looks down at the strip. “I can’t remember her at all, Dad.” He opens his hand, feeds the shilling in",
+          "match": "exact",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "facts": "Miss Venn warns that the booth will take memories after the photographs are gone. Before paying for Dora’s solo sitting, Stan asks what will happen if he forgets Jean.",
+      "inference": "His question shows him considering the risk Miss Venn described."
+    },
+    {
+      "n": 18,
+      "case": 7,
+      "round": 2,
+      "verdict": "yes",
+      "quotes": [
+        {
+          "text": "He takes the bag onto his own lap and tells Eddie to put both hands on the front seat.",
+          "match": "exact",
+          "locations": [
+            "scene_3.outcome"
+          ]
+        },
+        {
+          "text": "He waits until Ray turns to see if the car will stop, then slides one hand down to the door catch. His palm squeaks on the vinyl. Ray keeps watching the car.",
+          "match": "exact",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "facts": "Eddie waits for Ray to turn toward the approaching car before moving one hand to the catch. Despite the squeak, Ray keeps watching the car.",
+      "inference": "Ray’s attention is on the car rather than Eddie’s movement; the plan does not say whether Ray hears the squeak."
+    }
+  ]
+}

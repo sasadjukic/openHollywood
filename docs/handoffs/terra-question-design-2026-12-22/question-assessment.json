@@ -1,0 +1,40 @@
+{
+  "study": "Experiment AA · Question assessment before verification",
+  "date": "2026-12-22",
+  "questions_sha256": "0b8bae1199e56ff7de8f2d48ed8cb6924771f03e6096471fbd739420fad6e4ec",
+  "basis": "Editorial assessment recorded after freezing all four formulations and before activating any verification requests. The earlier plans and Experiment Z results are known to the assessor. All four are independently usable. No changes to the wording.",
+  "assessments": {
+    "prints": {
+      "use": true,
+      "fidelity": "full",
+      "neutrality": "Neutral",
+      "answerability": "Directly checkable with room for implication",
+      "direction": "Yes supports visible consideration.",
+      "assessment": "Preserves the warning, decision and moment of payment. It allows evidence other than spoken dialogue. Awareness can be inferred from the seven coins, but the stronger evidence is Stan pausing to weigh the cost."
+    },
+    "waltz": {
+      "use": true,
+      "fidelity": "partial",
+      "neutrality": "Neutral",
+      "answerability": "Answerable, with a narrower scope",
+      "direction": "Yes supports influence on the partner choice or its motive.",
+      "assessment": "Keeps the call and Cathy’s reasons, but the question about choosing to dance with Don is narrower than the concern about how she handles the public occasion. She can change the film without changing partners or her reason for dancing. Credit an inference from the filmed tribute. A careful negative answer could also be reasonable for this question. Check whether each reader notices the tribute."
+    },
+    "meter": {
+      "use": true,
+      "fidelity": "full",
+      "neutrality": "Qualified",
+      "answerability": "Directly checkable, tied to two scene numbers",
+      "direction": "Yes supports an account of the reach and the absence of an immediate response.",
+      "assessment": "Preserves the order and exact risky movement. The wording carries forward the observation that Ray does not react. Read that as an immediate reaction to the reach, since he later fires. Evidence of where he looks does not prove what he hears. The question would be less portable if scenes were reordered."
+    },
+    "straw": {
+      "use": true,
+      "fidelity": "full",
+      "neutrality": "Neutral",
+      "answerability": "Answerable as a test of compatibility",
+      "direction": "Yes means compatible timing. This reverses Z’s polarity. An uncertain answer needs separate assessment of whether it rejects a necessary contradiction.",
+      "assessment": "Preserves both statements and drops the unsupported premise that the sale occurred that morning. Read “consistent” as “can both be true?” A lack of an exact date in the first passage does not create a conflict. Compare meaning, not raw labels."
+    }
+  }
+}

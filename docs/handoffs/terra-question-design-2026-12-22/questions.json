@@ -1,0 +1,57 @@
+{
+  "protocol_sha256": "09621c28186c7c35f54b1e0a29516ffd7c55a6963681c50cd3b01b7bfacae1f4",
+  "formulations": [
+    {
+      "slug": "prints",
+      "n": 1,
+      "source": "X",
+      "call": 3,
+      "observation": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips have apparently used up the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory, not just another photograph. Without the warning, he could reasonably expect only another photograph to disappear.",
+      "state": "valid",
+      "response": {
+        "decision": "question",
+        "text": "Does the plan show Stan considering Miss Venn’s warning that the booth will take memories after the photographs are gone when he pays for Dora’s solo sitting?"
+      },
+      "outcome_sha256": "f7d44b4c97eaba665d8dc588d96083ad7db1137a4c265e23b1f291b87deeaa6b"
+    },
+    {
+      "slug": "waltz",
+      "n": 2,
+      "source": "X",
+      "call": 2,
+      "observation": "In scene 4, Cathy hears Don present her choice as effortless and dismiss Len as a good sport. Yet in scene 5 she still chooses Don for the public dance without an apparent change in how she makes that choice. If the overheard call disappeared, her decision would play much the same way; it should bear more visibly on what she chooses or why she chooses it.",
+      "state": "valid",
+      "response": {
+        "decision": "question",
+        "text": "Does the plan indicate that Cathy overhearing Don’s phone call affects her decision to dance publicly with him or her reasons for that decision?"
+      },
+      "outcome_sha256": "1ba75dc4fa36fd063d0daa885f6219de5739f73466e4c67e33cb571a13219fca"
+    },
+    {
+      "slug": "meter",
+      "n": 3,
+      "source": "X",
+      "call": 1,
+      "observation": "In scene 3, Ray orders Eddie to put both hands on the front seat, but in scene 4 Eddie has a hand on the door catch without Ray reacting. Eddie must choose when to reach for it despite the gun at his ear. If Ray’s earlier order disappeared, that reach would no longer risk alerting him, and the escape would be less tense.",
+      "state": "valid",
+      "response": {
+        "decision": "question",
+        "text": "Does the plan explain how Eddie gets a hand onto the door catch in scene 4 after Ray orders him to put both hands on the front seat in scene 3, without Ray reacting?"
+      },
+      "outcome_sha256": "49b6ba2663a4f551b91c757f96254cd4154b5580c5f5eaf9f9cf82126a0a19ca"
+    },
+    {
+      "slug": "straw",
+      "n": 4,
+      "source": "Y",
+      "call": 9,
+      "observation": "In scene 1, Gordon says the caravan has sold that morning; in scene 5, he tells Jean he sold it yesterday. Gordon’s choice to tell Jean it is gone drives her demand that he get it back, but the timing should be consistent. If the call in scene 1 disappeared, his claim in scene 5 would no longer contradict it, though Dulcie would need another reason to summon him.",
+      "state": "valid",
+      "response": {
+        "decision": "question",
+        "text": "Does the plan give consistent timing for the caravan’s sale in Gordon’s call in scene 1 and his conversation with Jean in scene 5?"
+      },
+      "outcome_sha256": "3ccac15b25c17bc307fdc6db2496c714a9c717d4522945da18c315ec44fca845"
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "study": "Experiment AA - formulation and verification v1",
+  "date": "2026-12-22",
+  "references": {
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/reveal-verification.json": "1b713db08a6edb9db4fd355eaad39cc26c18c205f9662d288896bf16b6522ae1",
+    "docs/handoffs/terra-transition-diagnosis-2026-12-22/records.json": "4f12e9de32a91584c17ce1e829aaff8b085c8c9f21a7518471d3508487f637d7",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/reveal-verification.json": "86456fd64acfd0f1972d58e75cb1853b408a0a0bcbe4ef852fcdbee1ef7eba09",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/records.json": "ab071acbe711315db0787b9292620f14c67268f32cc0f05ed262ecbd42a064a1",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/design.json": "fa110e7c3ca42ca606c56d1fef31f8c839dee954c489c6b1b3356e84350f9e02",
+    "docs/handoffs/terra-resolved-decisions-2026-12-22/pairs.json": "56498dadd2d56184719c85aee596cd41588c30753ffe9c4fe0287ee5e3d2240a",
+    "docs/handoffs/terra-decision-verification-2026-12-22/verification.json": "eb57340f8aa364231052baac6c00b03a421f63bd457044d44598a0d6281edb3d",
+    "docs/handoffs/terra-decision-verification-2026-12-22/README.md": "e3159e942930c4bd40db4c3e0fcf0c6d53149785c1368c02f26cf5139347f65b",
+    "docs/handoffs/terra-decision-verification-2026-12-22/protocol.json": "3f0ccfdd69b793d189225f160391f54e0c64128a7d55812318b9f4a93240885f",
+    "docs/handoffs/terra-decision-verification-2026-12-22/records.json": "45b1d29fcf72e845b3956fa9f9cf26b2b0b05ea7b698773cc5da127702eba748",
+    "docs/handoffs/terra-decision-verification-2026-12-22/comparison.json": "fa443e2f491290d94135f6a178a5d5bcacf14b0978598ade8abcb9f7e652cfe7",
+    "docs/handoffs/terra-decision-verification-2026-12-22/evidence.json": "b5822c1b61b5692220fdd70ed215898d4041d8aec9e8b3dad9d0ab0d6acdd56a"
+  },
+  "rules": [
+    "Generate independently from the exact original plan and prompt, plus the verbatim prior observation. No alternate text, user review, reference question, example, answer or scoring key in the message. One question or abstention per story. No retries or substitution.",
+    "Record a hash of all four responses together. Before any verification requests, save an independent assessment of each question for fidelity, neutrality and answerability. Record its direction and which evidence would discriminate the cases. No textual edits. Full means it tests the original concern, partial means a relevant but narrower or broader test, missed means a different issue. Evaluate neutrality and answerability separately.",
+    "Use any returned single question that is answerable from a plan under Z’s yes, no or uncertain scheme. Record drift or leading wording as a design weakness even if tested. Skip explicit abstention, missing or invalid response, a request to rewrite, or an unusable question. No replacements. No spending against skipped slots.",
+    "Use the question verbatim with the exact Z guide, verification schema, model settings and Y user messages. Two independent randomized rounds. No earlier criticism in verification. Inspect the evidence, even when the answer has the opposite polarity from Z. Check every quotation as an exact continuous substring in one field. Check factual claims separately from inferences.",
+    "Report exact verdict agreement per text and substantive agreement separately. Assess whether both readings distinguish each change and reject the false date conflict. Compare against Z’s evidence after the question assessment. A reasonable uncertainty is a valid outcome. Preserve mixed cases. No story or workflow changes, creative reranking or automatic approval."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "d86b89c14b4c1981b54405033558bbb8f02d5e4e1a3a05152e7d38afc5af1c84",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 18,
+    "technical_retries": 0,
+    "provider_usd": "0.18",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "author_instructions": "You are given a story plan and one earlier reader observation. Turn the concern into one neutral, self-contained question another reader can answer from the text of a plan alone with yes, no or uncertain and brief supporting quotations. The observation may be mistaken. Preserve the specific issue while leaving the answer open. Do not prescribe a fix, assume the criticism is true, refer to another version, ask for a rewrite or answer the question yourself. If the concern is too subjective to check from the text, abstain and give a brief reason. Supply only the question when proceeding, or only the reason when abstaining.",
+  "author_schema": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "question",
+          "abstain"
+        ]
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "guide": "Verify just the question below against the supplied story plan. Give a verdict of yes, no or uncertain. For a question asking what evidence exists, yes means there is supporting evidence, no means none is shown. Use uncertain for a genuinely inconclusive answer. In quotes, copy the shortest relevant continuous excerpt or excerpts exactly as written in the story. Use one string per excerpt with no added quotation marks, ellipses or labels. For a gap, quote the nearest relevant wording. In facts, state briefly what the text establishes. In inference, distinguish any interpretation or uncertainty from those facts. Do not suggest edits or discuss other concerns.\n\n",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ]
+      },
+      "quotes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "facts": {
+        "type": "string"
+      },
+      "inference": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "verdict",
+      "quotes",
+      "facts",
+      "inference"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "reading": 0,
+      "kind": "formulate",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "reading": 0,
+      "kind": "formulate",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "reading": 0,
+      "kind": "formulate",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "reading": 0,
+      "kind": "formulate",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 4,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        4
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        3
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        2
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 1,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        1
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 9,
+      "case": 7,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        3
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 10,
+      "case": 6,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        2
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 11,
+      "case": 5,
+      "reading": 1,
+      "kind": "verification",
+      "parents": [
+        1
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        4
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        2
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 14,
+      "case": 1,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        1
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 15,
+      "case": 6,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        2
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 16,
+      "case": 3,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        3
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 17,
+      "case": 5,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        1
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 18,
+      "case": 7,
+      "reading": 2,
+      "kind": "verification",
+      "parents": [
+        3
+      ],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    }
+  ],
+  "sources": [
+    {
+      "case": 1,
+      "slug": "prints",
+      "sha256": "8bb94028b24846a1f09a0ef459c85abb2e99ee1475bc8f6f93964c653ecbf00b",
+      "y_calls": [
+        3,
+        8
+      ]
+    },
+    {
+      "case": 2,
+      "slug": "waltz",
+      "sha256": "a1c8c82beafb76d38f91c35106f22c0c035573b8461b48d98df4396286e09a73",
+      "y_calls": [
+        5,
+        11
+      ]
+    },
+    {
+      "case": 3,
+      "slug": "meter",
+      "sha256": "8d18d206ba19dfe716dd99c875aa3060fa6683a7f6680fac1057bffdbccb6809",
+      "y_calls": [
+        1,
+        10
+      ]
+    },
+    {
+      "case": 4,
+      "slug": "straw",
+      "sha256": "7d98e69038ca091d9be13abe0769132763e69d09eea4faaed059cef798ba3093",
+      "y_calls": [
+        2,
+        9
+      ]
+    },
+    {
+      "case": 5,
+      "slug": "prints",
+      "sha256": "d81e6c077afdc12d3233b8d2ada681817dbb04b84156ca0796cfb69e202097b8",
+      "y_calls": [
+        6,
+        13
+      ]
+    },
+    {
+      "case": 6,
+      "slug": "waltz",
+      "sha256": "27c7260e31b5cac1b5fae48de6ba676f1e475fd9c7b95f4da92e4684c8c2abb1",
+      "y_calls": [
+        7,
+        14
+      ]
+    },
+    {
+      "case": 7,
+      "slug": "meter",
+      "sha256": "2ebf8aee9539ba2d951acdaadc242c3a6514d42e41a8ec77f1fb30019dbc2d93",
+      "y_calls": [
+        4,
+        12
+      ]
+    }
+  ],
+  "observation_sources": [
+    {
+      "slug": "prints",
+      "experiment": "X",
+      "call": 3,
+      "sha256": "b28999de0c63295f48de36e94af19b118db1c410b53f2c4e96f4c6d4cdeaab2e"
+    },
+    {
+      "slug": "waltz",
+      "experiment": "X",
+      "call": 2,
+      "sha256": "ad5cb3226c20f9d708870d93cbd67aef60d048308ad24a509814c2cd9e9467dc"
+    },
+    {
+      "slug": "meter",
+      "experiment": "X",
+      "call": 1,
+      "sha256": "1ada1a55228f67b8be33105f6cb130c4e341e85392551ca9f62fd1a45bcabb3c"
+    },
+    {
+      "slug": "straw",
+      "experiment": "Y",
+      "call": 9,
+      "sha256": "a07caa6f0b27c7f3564fdd88cbe2bb4e8b82c8e38f0c4b62b3a94301ef3fcd38"
+    }
+  ],
+  "preregistered_sha256": {
+    "design.json": "bf6ef3b0034789ee85c9e0c8158bfdd23e68622a64d0b5ac50c28c2c66f44acb",
+    "criteria.json": "00643273e90cbe91bf4981aebd881db898ea013cfe9fe06326c413bdb9297655"
+  }
+}

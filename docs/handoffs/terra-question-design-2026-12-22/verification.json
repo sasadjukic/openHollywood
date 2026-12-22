@@ -1,0 +1,53 @@
+{
+  "study": "Experiment AA - formulation and verification v1",
+  "date": "2026-12-22",
+  "stage": "Complete",
+  "sha256": {
+    "comparison.html": "13105ae11b466759dac9e179488bcd8ba3e6ba7fbc883be99edc84a8897bf390",
+    "comparison.json": "0e1b99ab232a0229055848087606e599c9c0ace5bbabb72c16d16bfdc621646a",
+    "criteria.json": "00643273e90cbe91bf4981aebd881db898ea013cfe9fe06326c413bdb9297655",
+    "design.json": "bf6ef3b0034789ee85c9e0c8158bfdd23e68622a64d0b5ac50c28c2c66f44acb",
+    "evidence.json": "f59503c0c8d74ed4329f81c5234b7654b67a90a754accdfffbcf2e277b3dc9e2",
+    "protocol.json": "09621c28186c7c35f54b1e0a29516ffd7c55a6963681c50cd3b01b7bfacae1f4",
+    "question-assessment.json": "661d70959b82aea3d1acdafd1eccc99320847f7fe6f34bf5adcf873d8e3e138f",
+    "questions.json": "0b8bae1199e56ff7de8f2d48ed8cb6924771f03e6096471fbd739420fad6e4ec",
+    "README.md": "e4c6099338ac84cba7fd6ea275df6413b0c8d18dbad8ae8e11c5a92fab62d557",
+    "records.json": "09b747d215c522ceb0acfbeb40ae9cf49c5a106bd4b140bf6c01a2264ff211a7",
+    "verification-inputs.json": "b859878fcf8f66737342aed2ffcfd1ca71ddd3cc587e5d13943c42cc18060978"
+  },
+  "scope": "Original plan and observation provenance, separate frozen question and assessment records, seven matching pairs of requests, Z settings and guide with only the questions changed, 18 receipts, cost, exact quoted text and comparison with Z. Assessments of scope, relevance and interpretation are editorial.",
+  "usage": {
+    "input": 20597,
+    "output": 1841,
+    "cached": 7987,
+    "reasoning": 0,
+    "calls": 18,
+    "estimated_usd": "0.02536685"
+  },
+  "retries": 0,
+  "unreceipted": 0,
+  "quote_summary": {
+    "excerpts": 33,
+    "exact": 33,
+    "typography": 0,
+    "unmatched": 0,
+    "no_quotes": 0
+  },
+  "verdicts_agreeing": 7,
+  "questions_by_terra": 4,
+  "verification_calls": 14,
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All questions, observations, prior assessments, comparisons to Z, fourteen replies including facts, inferences, 33 exact quotations and locations",
+      "Source fields, version labels, four story anchors, editorial and quote toggles, offline use, five widths and print"
+    ]
+  }
+}

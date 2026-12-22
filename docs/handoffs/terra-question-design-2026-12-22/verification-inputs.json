@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "09621c28186c7c35f54b1e0a29516ffd7c55a6963681c50cd3b01b7bfacae1f4",
+  "questions_sha256": "0b8bae1199e56ff7de8f2d48ed8cb6924771f03e6096471fbd739420fad6e4ec",
+  "assessment_sha256": "661d70959b82aea3d1acdafd1eccc99320847f7fe6f34bf5adcf873d8e3e138f",
+  "active": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "questions": {
+    "prints": "Does the plan show Stan considering Miss Venn’s warning that the booth will take memories after the photographs are gone when he pays for Dora’s solo sitting?",
+    "waltz": "Does the plan indicate that Cathy overhearing Don’s phone call affects her decision to dance publicly with him or her reasons for that decision?",
+    "meter": "Does the plan explain how Eddie gets a hand onto the door catch in scene 4 after Ray orders him to put both hands on the front seat in scene 3, without Ray reacting?",
+    "straw": "Does the plan give consistent timing for the caravan’s sale in Gordon’s call in scene 1 and his conversation with Jean in scene 5?"
+  }
+}
