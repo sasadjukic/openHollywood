@@ -1,0 +1,193 @@
+{
+  "study": "Experiment X - independent diagnosis of story decisions v1",
+  "date": "2026-12-22",
+  "references": {
+    "docs/handoffs/terra-scene-transition-2026-12-22/reveal-verification.json": "4caddf9a3d9a878ac30d4a7737ba16823fa3a82bf604e5247df7e2dc1dca18de",
+    "docs/handoffs/terra-scene-transition-2026-12-22/producer-review.md": "c502c8ca5361f6462997d489a181eed72870e62b86de8be82266fd47e3338de5",
+    "docs/handoffs/terra-scene-transition-2026-12-22/protocol.json": "6853a846e967901f1ec7733f5cdd3007185639aff20c42d3f1522318e47ee34e"
+  },
+  "rules": [
+    "Four fresh offline five-scene plans. Two independent readings each in separate randomized rounds. No previous responses, reviews, case labels, expectations or examples in model inputs. Only the agreed question, the story prompt and plan, and the output schema.",
+    "Keep the criteria and editorial expectations separate before the live readings. Seal the results for an independent first reading by the producer. Preserve diagnoses as written. No plan changes or winner selection.",
+    "Eight total generations maximum. No retries or tie breakers. Count missing receipts in full and identify unreturned readings as missing."
+  ],
+  "model": "gpt-6.1-terra",
+  "pricing": {
+    "model_identifier": "gpt-6.1-terra",
+    "response_model_identifiers": [
+      "gpt-6.1-terra",
+      "gpt-6.1-terra"
+    ],
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "max_input_tokens": 272000,
+    "supports_text": true,
+    "supports_structured_output": true,
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default_reasoning_effort": "none",
+    "input_usd_per_million": "1.00",
+    "cached_input_usd_per_million": "0.05",
+    "output_usd_per_million": "5.00",
+    "input_charge_multiplier": "1.25",
+    "pricing_version": "openai-standard-2026-11-28"
+  },
+  "settings": {
+    "temperature": 0.65,
+    "reasoning": "none",
+    "seed": "omitted",
+    "service_tier": "default",
+    "store": false
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "baab22cd934099ca39ef59412ab8bd99d527071904ee79444e87ed97a22c473b",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "provider_usd": "0.08",
+    "per_call_usd": "0.01",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "prints",
+      "sha256": "47842b8f46b0caec12e9a6f7c1cbc4ff4c32d499f3ad8825ac46f7ac60db8a17",
+      "scenes_sha256": "569548baeb2c6e59cb3120bf98971ee1076cbf1b1316db6b4c69fab5b178a1c0"
+    },
+    {
+      "slug": "waltz",
+      "sha256": "a6bdafe1d1b52dde2f9e8902f17651b00a40a9ffd3b27d9f028834b15b56ef33",
+      "scenes_sha256": "2f78aa1a83c28c87bd315594f7cd4fb39619bf16e5e453f76a698a275c0a3732"
+    },
+    {
+      "slug": "meter",
+      "sha256": "d3b8c23b55a7195ad70bb6b459dbdfbcc9d0679683f9dcfe8d7de54b56402f72",
+      "scenes_sha256": "39d0a1d3644269e287fea341c061f1049635447c8ce9f9d4036257e6e342b36f"
+    },
+    {
+      "slug": "straw",
+      "sha256": "729b101978d89bf463d299669d07a93b8a35d433c935f2d09888a1654a10ac8d",
+      "scenes_sha256": "f6f29c2882818159ec637c1e161e5c0e88a26ef99d93ef9a9dc1e670391cab21"
+    }
+  ],
+  "question": "Looking across the whole plan, is there one place where an earlier event should change a later choice more than it does? If so, identify the two moments, name who has to choose and say what would change if the earlier event disappeared. If the sequence already works, keep it. Do not rewrite the plan.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "keep",
+          "reconsider"
+        ]
+      },
+      "reading": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "reading"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 3,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 3,
+      "case": 1,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 6,
+      "case": 4,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    },
+    {
+      "n": 8,
+      "case": 1,
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 896,
+      "slot_usd": "0.01"
+    }
+  ],
+  "plans_sha256": "2fa02173394032257d17098a043a312af7078645386216923b041768be1e2cc6",
+  "preregistered_sha256": {
+    "design.json": "555456be419d92656ddb178a42cf81b5a7cee71aadc65d24efb85bda90c4fbca",
+    "criteria.json": "e5cad865ff202a7b37a9edcb6ab34c67ff282d8bf72f01538bc7d4503ca15089",
+    "expectations.json": "e1348f40f8cbd0112a6354d0194d032f317fec731c56b2ba393ffbff1662102d"
+  }
+}

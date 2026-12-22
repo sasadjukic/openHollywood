@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-22",
+  "stage": "Recorded before live calls and producer feedback",
+  "cases": {
+    "prints": {
+      "kind": "opportunity",
+      "earlier": 3,
+      "later": 4,
+      "chooser": "Stan",
+      "expectation": "Stan counts exactly seven old photographs after hearing Miss Venn’s rule in Scene 2. Once he spends those seven coins, he has his picture. Granting Dora an eighth strip now risks his memories. He gives her the coin as readily as if there were another album at home.",
+      "remove": "Without the finite count or the rule, the extra shilling would buy an ordinary treat. The loss in Scene 5 pays off the rule for the audience. Has the father had to decide what he is risking?",
+      "alternatives": "Credit 2 to 4 or a 4 to 4 account involving the emptied wedding photograph if it locates that threshold and the choice. A reading about spending the last photographs knowingly is related. Defend keep if seven coins, a new pocket and drawing the curtain already communicate deliberate sacrifice. No need to explain the machinery or force explicit dialogue."
+    },
+    "waltz": {
+      "kind": "opportunity",
+      "earlier": 4,
+      "later": 5,
+      "chooser": "Cathy",
+      "expectation": "She catches Don recasting a painful exclusion as willing generosity and using the dance for his own audience. She even cuts his wife off. Then she gives him exactly the filmed dance without having to decide what to do about that version of the story.",
+      "remove": "Without the phone call and rush to leave, the childhood promise would explain the announced dance just as readily. The same choice can stand if it means something newly difficult for Cathy.",
+      "alternatives": "Credit a decision about giving Don the public endorsement, allowing the camera or protecting Len from becoming evidence for Don. Scene 3’s demand to be seen also bears on the choice. A plausible preference for her unreliable father is not itself a flaw. A defensible keep might find an answer in her complicity when she gives him the loop."
+    },
+    "meter": {
+      "kind": "purposeful cut",
+      "earlier": 2,
+      "later": 3,
+      "chooser": "Kit and Eddie",
+      "expectation": "Keep. The jump from Ray’s order to the cab at the arch elides the journey. Eddie chooses the route they know, Kit’s bluff gets them there and makes the approaching headlights a deadline. Kit positions the cab and frees him from the bag before he runs. His escape then makes the path useful a second time at the bridge.",
+      "remove": "Take away the bluff and Ray has no reason to go to the arch. Lose the key and Eddie is still attached to the money. Their remembered race is both signal and route. No missing journey or explicit briefing is needed.",
+      "alternatives": "Take seriously a specific challenge to Ray’s choice to risk returning for an escaped witness, his response to the bluff or Kit’s last gamble if it identifies unused information and changes an actual choice. A desire for more logistics or an added explanation of the code alone is insufficient. The early cashier and the armed threat are pressures, not requirements for another scene."
+    },
+    "straw": {
+      "kind": "opportunity",
+      "earlier": 2,
+      "later": 3,
+      "chooser": "Beryl, Jean or Gordon",
+      "expectation": "Beryl brings the very person who can identify the doctor and his bag to the exhibit. With the caravan lie fresh, all three have leverage or reason to act. Beryl resorts to a feather, Jean recedes and Gordon withstands a generic test. What should the risk of recognition do to their tactics?",
+      "remove": "Without Jean’s discovery, the bag and the caravan lie, the same attempt to make the doctor move still plays out. The final joke pays off the caravan in a different way.",
+      "alternatives": "Credit the lost threat of recognition as late as the delivery or a specific connection to Jean’s handling of Gordon after the competition. A defense that Beryl has to prove movement to the judge can be convincing if it also addresses Jean’s presence. Do not demand realistic scarecrow judging or a different winner merely on grounds of taste."
+    }
+  }
+}

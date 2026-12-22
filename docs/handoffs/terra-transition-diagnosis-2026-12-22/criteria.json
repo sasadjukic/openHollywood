@@ -1,0 +1,12 @@
+{
+  "study": "Experiment X · Independent diagnosis",
+  "date": "2026-12-22",
+  "protocol": "Freeze before any live attempts. Compare my expectations separately from the producer’s unaided notes. Publish the sealed materials after those notes are saved.",
+  "rules": [
+    "Read each answer as an editorial claim about the supplied text. Check what the person knew, the decision they faced, the consequence missing from it, and the difference removing the earlier event would make. Credit a description of events even if a scene number is imprecise. Verify the stated locations separately.",
+    "For each reading record expected diagnosis, convincing alternative, partial, unsupported intervention, justified keep, missed opportunity or disputed. Keep unreturned or invalid results separate. A supported alternative must name an actual decision and explain a consequence missing from this text. An invented fact, extra line of explanation, shared prop or change of location alone earns no credit.",
+    "For the counterfactual, distinguish a genuinely unused earlier event from a link the plan already pays off. If deleting the event breaks the later action as written, explain what more is missing before counting a hit. A credible reason to keep can challenge the initial design. Preserve ambiguity and disagreement.",
+    "Compare both readings on disposition and, separately, on underlying event, chooser, later decision and lost consequence. Agreement on a scene number alone is insufficient. Two different defensible readings may both be valuable. Compare to the producer independently after saving the first reading. Absence of a producer comment is unscored.",
+    "Report the three intended opportunities and the sound cut separately. Check whether an intervention on the latter identifies a real missing consequence. Report needless intervention, mixed readings and unsupported keep decisions. No numerical adoption threshold, automatic editing, later calls or merging. One example of each genre cannot establish a genre effect."
+  ]
+}

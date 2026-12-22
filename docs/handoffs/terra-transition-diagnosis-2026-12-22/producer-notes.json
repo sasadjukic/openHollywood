@@ -1,0 +1,52 @@
+{
+  "study": "Experiment X · First reading",
+  "date": "2026-12-22",
+  "stage": "Producer’s notes recorded before opening the sealed results. Chat formatting and trailing spaces removed. Unmentioned items are unscored.",
+  "introduction": "I've read all the plans. I'm eager to see thinking behind the first story \"Four for a Schilling,\" because this story made me guess quite a few times. I do believe \"The First Waltz\" could've used more conflict and more drama. I do think that \"Keep the Meter Running\" could've used more history between major characters. But overall, I didn't notice any major concerns in character actions, scene transitions, etc... Below are my full notes:",
+  "stories": [
+    {
+      "slug": "prints",
+      "title": "Four for a Shilling",
+      "notes": {
+        "Characters": "Premise is good and characters are fine.",
+        "Scene 1": "My disagreement here is that I believe Stan should pay for the booth picture, instead of Dora. Also, if Dora knows how here mother looked like, then she should've recognized her on the picture, if indeed her mom is the third person in the final photo. I'd also expect a bit more surprise from both of them in seeing Jean in the picture. Dead people don't naturally appear on photos, so I'd be shocked if I was taking a picture with somebody to see another, dead, person with us. But this all could be a set up with a pay off in the latter scenes.",
+        "Scene 2": "Interesting scene. We get explanation of how how photos are created in this booth.",
+        "Scene 3": "I hope we're gonna get some hint or explanation of why the shillings are placed underneath the photos.",
+        "Scene 4": "My guess here is that a picture from Miss Venn's booth costs one shilling. So, there's a chance that at least some of the pictures from scene 3 were taken in Miss Venn's booth. If all are created there, maybe the lady in the picture in scene 1 is not Dora's mother, because Dora should know how her mother looked like. In scene 1, Stan didn't want Dora to take his wedding album, which could possibly mean that the woman from the wedding album, and the woman from the photo in scene 1 are not the same.",
+        "Scene 5": "Here Stan asks Dora what her mother's voice sounded like. So, he's either hiding something or maybe he's losing memory.",
+        "Overall": "This outline is intriguing, with a lot of clues, almost like a puzzle. The ending is giving me an indication that the writer would want us to connect the dots instead of offering us the resolution. This is a valid strategy for some stories. I do believe a bit more emotions from the characters would be of great benefit. Dora is not shocked when sees the third person which is unlikely for a human being. If Stan knows about the booth and what kind of photos it produces, then I'm not surprised that he is not shocked."
+      }
+    },
+    {
+      "slug": "waltz",
+      "title": "The First Waltz",
+      "notes": {
+        "Characters": "Decent premise and characters",
+        "Overall": "This is a decent story from a decent premise. Perhaps, I would've liked to see more conflict between Len and Don. The premise asked for drama and we do get a hint of drama, but this could've been much deeper. It could go from Len and Don disagreeing on dance moves that boils to parenting and more serious things. But we never get that."
+      }
+    },
+    {
+      "slug": "meter",
+      "title": "Keep the Meter Running",
+      "notes": {
+        "Characters": "Good premise and characters",
+        "Scene 1": "Good start",
+        "Scene 2": "Good scene",
+        "Overall": "This is a decent plan. It is not exactly what I expected from the given premise. I'd call this an action/heist story. What I did want to see, is more history between these characters. Surely, scene 1 writes: \"The last time she saw Ray Finn he was getting the sack for dipping into the tills,\" which indicates Kit and Ray know each other, or at least that Kit knows who Ray is. But we never get any deeper than that. I think shared history between these characters would work wonders for this story."
+      }
+    },
+    {
+      "slug": "straw",
+      "title": "Outstanding in His Field",
+      "notes": {
+        "Characters": "Decent premise and characters",
+        "Scene 1": "Good start",
+        "Scene 2": "Good set up for conflict. Jean knows nothing about the caravan and fins it out from Beryl.",
+        "Scene 3": "Good scene",
+        "Scene 4": "good scene",
+        "Scene 5": "My read is that Beryl's husband bought the caravan from Gordon. If that is correct this is a really good ending to a story like this.",
+        "Overall": "If the ending is what I believe it is, this is a very well designed plan."
+      }
+    }
+  ]
+}

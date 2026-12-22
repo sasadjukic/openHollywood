@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-22",
+  "author": "Original offline plans prepared by the assistant for Experiment X",
+  "stories": [
+    {
+      "slug": "prints",
+      "title": "Four for a Shilling",
+      "genre": "Supernatural fiction",
+      "prompt": "Write a supernatural story set at an English seaside resort in the 1960s. A widower takes his young daughter into a photograph booth on the pier. When the strip comes out, there are three people in the pictures.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Stan Pike",
+            "motivation": "Get one decent picture of his wife and daughter together. Jean died the day after Dora was born."
+          },
+          "person_2": {
+            "name": "Dora Pike",
+            "motivation": "Have something of her mother’s to take to school for the class exhibition."
+          },
+          "person_3": {
+            "name": "Miss Venn",
+            "motivation": "Close up the arcade for the winter without another family staying past the last bell."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Stan Pike",
+            "summary": "Dora spends her exhibition money on the booth after Stan refuses to let her take his wedding album to school. In the first frame there is a hand on his shoulder. By the fourth Jean is sitting beside him, looking down at the top of Dora’s head.",
+            "turn": "Dora wants to know how the lady came by a cardigan exactly like hers. Stan has a photograph in his wallet of Jean in the adult version, knitting the little one just before Dora was born.",
+            "outcome": "He gets it out to show her. The two needles are suspended over an empty chair."
+          },
+          "scene_2": {
+            "viewpoint": "Stan Pike",
+            "summary": "Miss Venn sees Stan holding the little photograph against the light. She opens a drawer full of portraits left behind in the arcade. Couples with an arm round empty air. Babies lying a foot above the floor.",
+            "turn": "Miss Venn says the booth takes one old photograph for every strip. When the last one is gone it starts on what you can remember.",
+            "outcome": "Stan takes Dora home. He spends the evening opening every album in the house."
+          },
+          "scene_3": {
+            "viewpoint": "Dora Pike",
+            "summary": "The next afternoon Dora comes home from school to find the dining table covered in photographs. Seven of them have her mother in them, including the one of the newlyweds on the church steps. Her father has arranged a shilling under each.",
+            "turn": "Dora puts the strip from the pier beside them. In every frame where Jean’s face shows, Dora has her eyes squeezed shut against the flash.",
+            "outcome": "Stan asks if she can keep them open this time. Dora fetches her coat."
+          },
+          "scene_4": {
+            "viewpoint": "Dora Pike",
+            "summary": "It takes seven strips to get a picture in which both of them are smiling at the camera. On the bench beside the booth the wedding picture now shows Stan on the steps by himself. Dora is looking at the frame just before the good one. Jean has bent down to tell her something.",
+            "turn": "Dora asks for one on her own with her mother. Stan gets a shilling out of his trouser pocket, feeds it in and draws the curtain from the outside.",
+            "outcome": "There is no flash. Through the curtain he hears Jean teaching Dora the first line of a song he used to play for her on the piano."
+          },
+          "scene_5": {
+            "viewpoint": "Stan Pike",
+            "summary": "Miss Venn rings the closing bell. Stan pulls the curtain aside. Dora is alone, singing the second line. A strip of four portraits of Dora drops into the tray.",
+            "turn": "Dora has her eyes shut in all four. She says she wants to take the song to school instead. She asks him to play it when they get home.",
+            "outcome": "Stan can still pick out the tune on the piano. He has to ask Dora what her mother’s voice sounded like."
+          }
+        }
+      }
+    },
+    {
+      "slug": "waltz",
+      "title": "The First Waltz",
+      "genre": "Family drama",
+      "prompt": "Write a contemporary family drama. The bride has been practising a waltz with her stepfather for months. Just before the reception her father arrives from overseas with his dancing shoes in a carrier bag.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Cathy Dale",
+            "motivation": "Give her father the dance he promised her when she was nine, if he ever turns up for it."
+          },
+          "person_2": {
+            "name": "Len Bishop",
+            "motivation": "Get through ninety seconds in front of a hundred people for the girl he brought up."
+          },
+          "person_3": {
+            "name": "Don Dale",
+            "motivation": "Take home a film of himself dancing with his daughter to show his new family in Perth."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Cathy Dale",
+            "summary": "In the hotel laundry Len and Cathy try the difficult turn between two trolleys of wet sheets. At home they have worn a fan in the kitchen lino. Cathy has sewn a loop inside her skirt so Len can hold the train clear of his feet.",
+            "turn": "Don appears at the laundry door in his socks. He has flown halfway round the world and his ankles have swollen up.",
+            "outcome": "Cathy goes down on her knees to ease his old patent shoes over his heels. Len takes the train."
+          },
+          "scene_2": {
+            "viewpoint": "Len Bishop",
+            "summary": "Don asks which side of the floor the videographer will be on. Len thought he was coming to watch. Cathy says she used to stand on Don’s shoes while he danced her round the house.",
+            "turn": "Don knew about the promise. He played a recording of nine-year-old Cathy asking for this dance at his own wedding in Perth.",
+            "outcome": "Cathy asks Len if they could do their turn later in the evening. He gives her the loop and goes to get changed."
+          },
+          "scene_3": {
+            "viewpoint": "Cathy Dale",
+            "summary": "Cathy follows him to the cloakroom. Len has brought a shirt to go home in. The only reason he agreed to lessons was that she said this was the one bit of the wedding she wanted everybody to see.",
+            "turn": "She offers to have the band play the waltz twice. Len asks her which time she expects the guests to stand up and make a circle.",
+            "outcome": "He stays for the meal. She tells the bandleader to hold off announcing a name until she comes to him."
+          },
+          "scene_4": {
+            "viewpoint": "Cathy Dale",
+            "summary": "At the top table Cathy asks Don to stay for breakfast. She has a list of things she wants to ask him about her mother. He has a car booked for shortly after the dance.",
+            "turn": "His wife rings from Perth. Cathy hears Don assure her that the bride came straight to him and he never had to ask. Then he tells her what a good sport Len is about the whole thing.",
+            "outcome": "Don passes Cathy the phone. His wife wants to thank Len personally. Cathy says he’s busy and ends the call."
+          },
+          "scene_5": {
+            "viewpoint": "Len Bishop",
+            "summary": "Len has put his coat on the back of his chair. Cathy crosses the floor to the bandleader. He calls for a round of applause for Don Dale.",
+            "turn": "Halfway through the waltz Don treads on the hem. Cathy slips the loop over his finger and they get round the difficult turn.",
+            "outcome": "Len collects his other shirt. By the time the videographer comes to film his reaction he is out in the car park, leaving a message for the dance teacher. Does the Tuesday class take people on their own?"
+          }
+        }
+      }
+    },
+    {
+      "slug": "meter",
+      "title": "Keep the Meter Running",
+      "genre": "Suspense",
+      "prompt": "Write a suspense story set in a small city in 1978. A cab driver picking up her regular fare at closing time hears him give the address of a house that burned down years ago.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Kit Nolan",
+            "motivation": "Get her brother Eddie and his Friday takings safely to the bank’s night safe."
+          },
+          "person_2": {
+            "name": "Eddie Nolan",
+            "motivation": "Give his sister a chance to get them both out of the cab alive."
+          },
+          "person_3": {
+            "name": "Ray Finn",
+            "motivation": "Get the weekend takings out of town before anyone finds the relief cashier."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Kit Nolan",
+            "summary": "Eddie comes out of the club with the blue canvas bag chained to his wrist. A man in a dinner jacket gets in behind him. In the mirror Kit sees a pistol lying along the seam of the man’s trousers. The last time she saw Ray Finn he was getting the sack for dipping into the tills.",
+            "turn": "Eddie gives her the address of the house they grew up in. A fire took the whole terrace. All that’s left is the brick arch they used to run through to catch the last tram together.",
+            "outcome": "Kit repeats the address into the cab radio as she does with every fare. The man takes the microphone out of her hand and cuts the cord."
+          },
+          "scene_2": {
+            "viewpoint": "Ray Finn",
+            "summary": "Ray tells her to get on the ring road instead. He needs a car nobody’s looking for. The relief cashier is locked in the cellar and already working on the door. A smear of her blood has dried on his white cuff.",
+            "turn": "Kit says the dispatcher will send a second cab if she misses the check call at the address she gave. Ray asks how long they have. She tells him three minutes.",
+            "outcome": "He orders her to drive to the address and wave the second car past. He puts the muzzle under Eddie’s ear. If the other driver stops, Eddie goes first."
+          },
+          "scene_3": {
+            "viewpoint": "Kit Nolan",
+            "summary": "At the arch Kit angles the cab so the rear door on Eddie’s side opens straight onto the pavement. In the mirror he looks down at the chain. She used to beat him through that gap even with a school satchel. He won’t get through it dragging the bag.",
+            "turn": "Ray has been trying to prise the cuff apart with the tip of a pocketknife. Kit says she can open it. The club gave both drivers on the bank run a key.",
+            "outcome": "Ray makes her pass the key back. He takes the bag onto his own lap and tells Eddie to put both hands on the front seat. Kit winds her window down to wave."
+          },
+          "scene_4": {
+            "viewpoint": "Eddie Nolan",
+            "summary": "A pair of headlights comes round the corner. Eddie knows there’s no check call on a Friday bank run. He has his hand on the door catch. He remembers what his sister used to shout when they raced for the tram.",
+            "turn": "Kit puts her hand out of the window and brings it down hard on the outside of the door. “Last one pays.” Eddie throws himself out on the pavement side and dives through the arch.",
+            "outcome": "Ray fires through the open door. Kit drives off with him still in the back. The headlights pass without slowing."
+          },
+          "scene_5": {
+            "viewpoint": "Kit Nolan",
+            "summary": "At the top of the tram cutting Kit has the gun against the back of her seat. Ray wants her to turn round and take him back to finish Eddie. Ahead of them the ring road runs under a bridge. Kit knows where the path from the arch comes out.",
+            "turn": "She tells Ray her brother will be at the far end before they can get back. Ray shifts across to the passenger side to watch the steps out of the cutting. Kit rams that side of the cab into the concrete foot of the bridge.",
+            "outcome": "Eddie reaches her through the driver’s window. Ray is pinned behind the front passenger seat, still trying to get his fingers round the pistol. Kit makes Eddie pull her clear before he goes for the gun."
+          }
+        }
+      }
+    },
+    {
+      "slug": "straw",
+      "title": "Outstanding in His Field",
+      "genre": "Farce",
+      "prompt": "Write a village farce. On the morning of the annual scarecrow competition the defending champion finds her entry in pieces. Her brother owes her a very large favour.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Dulcie Frost",
+            "motivation": "Win for a third time and keep the silver spade outright."
+          },
+          "person_2": {
+            "name": "Gordon Frost",
+            "motivation": "Pay Dulcie back for hiding his caravan from his wife until he could sell it."
+          },
+          "person_3": {
+            "name": "Beryl Chubb",
+            "motivation": "Beat Dulcie with a full-size recreation of the Last Supper made out of old tights."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Dulcie Frost",
+            "summary": "A flock of sheep has eaten the insides of Dulcie’s entry, a country doctor attending a confinement. The patient is intact. The judging party is already at the bottom of the lane.",
+            "turn": "Gordon calls to say the caravan has sold. Dulcie tells him to come straight round in his good trousers and bring his black bag.",
+            "outcome": "By the time the sheep are back behind the wire Gordon is kneeling between two enormous gingham knees with straw sticking out of his cuffs."
+          },
+          "scene_2": {
+            "viewpoint": "Gordon Frost",
+            "summary": "Gordon can see under the brim of the doctor’s hat. Across the lane Beryl is pinning a beard back on Judas with the assistance of Gordon’s wife, Jean.",
+            "turn": "Beryl asks Jean about the caravan she saw Gordon towing on Tuesday. Jean says her husband was having a colonoscopy on Tuesday.",
+            "outcome": "Beryl spots the doctor’s black bag. She brings Jean over to see if it’s the one Jean gave Gordon for Christmas."
+          },
+          "scene_3": {
+            "viewpoint": "Beryl Chubb",
+            "summary": "Dulcie steps in front of the bag. Beryl complains to the judges that the doctor has put out a hand to steady his hat. The chairman invites her to prove it.",
+            "turn": "Beryl produces a feather from an apostle and tickles the soles of the doctor’s shoes. Nothing. She tries an ear.",
+            "outcome": "Gordon gives an almighty sneeze. Dulcie whips a damp handkerchief from inside the patient’s sleeve and apologises on her behalf."
+          },
+          "scene_4": {
+            "viewpoint": "Dulcie Frost",
+            "summary": "Beryl demands a second sneeze from the mother. Dulcie points out that the woman has been in labour since half past six. The chairman bends down to see how far things have got.",
+            "turn": "Gordon’s knees give way. He falls head first into the patient and comes up with the little straw baby clutched to his chest.",
+            "outcome": "Beryl bellows that the doctor is alive. Dulcie claims the baby kicked him. The chairman disqualifies the entire family."
+          },
+          "scene_5": {
+            "viewpoint": "Gordon Frost",
+            "summary": "From inside the hedge Gordon watches Beryl collect the silver spade. Jean comes looking for him with his black bag.",
+            "turn": "She asks if the caravan is big enough for two. She’s always fancied the Lakes. Gordon tells her he sold it yesterday.",
+            "outcome": "Jean gives him till Monday to get it back. Beryl leans over the hedge. Her husband has just bought a very nice one she’d be prepared to let go at a profit."
+          }
+        }
+      }
+    }
+  ]
+}

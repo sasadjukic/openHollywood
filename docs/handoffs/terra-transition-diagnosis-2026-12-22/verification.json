@@ -1,0 +1,41 @@
+{
+  "study": "Experiment X - independent diagnosis of story decisions v1",
+  "date": "2026-12-22",
+  "stage": "Eight independent diagnoses complete. Awaiting producer first reading before reveal.",
+  "protocol_sha256": "df9047429131dae717aaf7c59ed275d5f09f6831fdd8fed2a73453f96c56f640",
+  "plans_sha256": "2fa02173394032257d17098a043a312af7078645386216923b041768be1e2cc6",
+  "reading_sha256": "775fa64565fab6ad863c4e17d9eed0e26e1d71f5961194042b58cb5d6281ec4f",
+  "sealed_sha256": {
+    "design.json": "555456be419d92656ddb178a42cf81b5a7cee71aadc65d24efb85bda90c4fbca",
+    "criteria.json": "e5cad865ff202a7b37a9edcb6ab34c67ff282d8bf72f01538bc7d4503ca15089",
+    "expectations.json": "e1348f40f8cbd0112a6354d0194d032f317fec731c56b2ba393ffbff1662102d",
+    "records.json": "4f12e9de32a91584c17ce1e829aaff8b085c8c9f21a7518471d3508487f637d7"
+  },
+  "verified_receipts": 8,
+  "retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.08",
+  "usage": {
+    "input": 7996,
+    "output": 818,
+    "cached": 1095,
+    "reasoning": 0,
+    "calls": 8,
+    "estimated_usd": "0.012771"
+  },
+  "scope": "Fresh offline inputs, unchanged agreed question, adapter and settings, strict schema, full requests, input versions and receipts. Four pairs of identical provider payloads with separate timestamps. All diagnoses held back. No rewriting or automated scoring.",
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Four original prompts, all twelve characters, twenty scenes, first reading and navigation",
+      "Twenty-eight note fields, no-concerns option, mock clipboard, save text, local links and print"
+    ]
+  }
+}

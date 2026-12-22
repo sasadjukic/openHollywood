@@ -102,7 +102,9 @@
 
 **Experiment W · 22 December 2026 · COMPLETE.** The producer found all three plans sound, preferred Plan One (D) and judged it a match for R on fundamentals. D named Scenes 3 and 4. Jo confronts Terry about watching and he stops himself offering more help. The sighting already existed in Plan Two (U’s starting version). Plan Three (C) revised only Scene 3. Two receipts, estimated $0.00754625 of $0.03. [Results](terra-scene-transition-2026-12-22/comparison.html) · [Assessment](terra-scene-transition-2026-12-22/producer-review.md).
 
-**Next check under step 3.** [Proposed Experiment X](terra-scene-transition-2026-12-22/producer-review.md) would test whether Terra can independently locate a missed consequence or leave a sound cut alone. Use independent readings of fresh plans before asking for revisions. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
+**Experiment X · 22 December 2026 · COMPLETE.** The producer found no major breaks. Terra chose reconsider eight times and agreed on a specific concern for three of four stories. Both readings found two of three intended opportunities. The cab readings split between an overlooked risk and an unsupported objection. The farce remains disputed. Eight receipts, estimated $0.012771 of $0.08. [Results](terra-transition-diagnosis-2026-12-22/comparison.html) · [Assessment](terra-transition-diagnosis-2026-12-22/producer-review.md).
+
+**Next check under step 3.** [Proposed Experiment Y](terra-transition-diagnosis-2026-12-22/producer-review.md) would compare three small repairs with unchanged controls and repeat the farce. Track whether a supported concern disappears and whether new complaints have evidence before considering autonomous edits. Preserve *Slow Lane* and *Two Beginners* for dialogue and *Night Crossing* for behavior under personal stakes. Keep SammyAI examples and *Before Dusk* Three from Experiment B outside baseline inputs.
 
 ## Evidence at the checkpoint
 

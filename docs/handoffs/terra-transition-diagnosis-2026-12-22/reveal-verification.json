@@ -1,0 +1,50 @@
+{
+  "study": "Experiment X - independent diagnosis of story decisions v1",
+  "date": "2026-12-22",
+  "stage": "Complete",
+  "sealed_sha256": {
+    "design.json": "555456be419d92656ddb178a42cf81b5a7cee71aadc65d24efb85bda90c4fbca",
+    "criteria.json": "e5cad865ff202a7b37a9edcb6ab34c67ff282d8bf72f01538bc7d4503ca15089",
+    "expectations.json": "e1348f40f8cbd0112a6354d0194d032f317fec731c56b2ba393ffbff1662102d",
+    "records.json": "4f12e9de32a91584c17ce1e829aaff8b085c8c9f21a7518471d3508487f637d7"
+  },
+  "sha256": {
+    "comparison.html": "8a733e8745dadc041a24257169feb0d8e6780e8d4bf3dad0402363e1a48007b7",
+    "comparison.json": "691e1531602d861b4571f98445a5b8f3cfb09e26f99e4c331401c003f85cbec7",
+    "criteria.json": "e5cad865ff202a7b37a9edcb6ab34c67ff282d8bf72f01538bc7d4503ca15089",
+    "design.json": "555456be419d92656ddb178a42cf81b5a7cee71aadc65d24efb85bda90c4fbca",
+    "expectations.json": "e1348f40f8cbd0112a6354d0194d032f317fec731c56b2ba393ffbff1662102d",
+    "plans.json": "2fa02173394032257d17098a043a312af7078645386216923b041768be1e2cc6",
+    "producer-notes.json": "152af2de77982a43c36d958a6b06362543210145695c90e68dd2fac5515a4668",
+    "producer-review.md": "8e3cbcb84b69b04fffcdc57c92e01565122697a8159f8e5f0ed753fca97f49bf",
+    "protocol.json": "df9047429131dae717aaf7c59ed275d5f09f6831fdd8fed2a73453f96c56f640",
+    "reader.html": "775fa64565fab6ad863c4e17d9eed0e26e1d71f5961194042b58cb5d6281ec4f",
+    "README.md": "9f429502ac7a28763c41cc155f93b014b07f221fdaa446344964d64715a1f00a",
+    "records.json": "4f12e9de32a91584c17ce1e829aaff8b085c8c9f21a7518471d3508487f637d7",
+    "verification.json": "c391ff77ebf112517ab22b31079246b2ef7fd67ba38baa02d0f78092883dca54"
+  },
+  "scope": "Four source seals, independent identical inputs within each pair, original protocol, blind reader and story hashes, producer notes, exact responses, assessment totals, receipts and cost verified. Classifications are editorial judgments.",
+  "usage": {
+    "input": 7996,
+    "output": 818,
+    "cached": 1095,
+    "reasoning": 0,
+    "calls": 8,
+    "estimated_usd": "0.012771"
+  },
+  "additional_calls": 0,
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All eight reading texts and labels, producer notes, story excerpts, question and pre-run expectations",
+      "Story navigation, editorial toggle, local links, offline use, five responsive widths and print"
+    ]
+  }
+}

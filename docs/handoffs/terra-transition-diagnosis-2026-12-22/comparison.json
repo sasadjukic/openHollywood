@@ -1,0 +1,179 @@
+{
+  "study": "Experiment X · Independent diagnosis",
+  "date": "2026-12-22",
+  "basis": "The readings below are verbatim. Judgments are editorial assessments made after the producer’s first reading. The earlier expectations and producer’s words are separate records.",
+  "totals": {
+    "readings": 8,
+    "reconsider": 8,
+    "keep": 0,
+    "same_substantive_diagnosis_pairs": 3,
+    "expected_diagnoses": 4,
+    "convincing_alternatives": 1,
+    "disputed": 2,
+    "unsupported": 1
+  },
+  "stories": [
+    {
+      "slug": "prints",
+      "same_diagnosis": true,
+      "headline": "What does the next shilling buy?",
+      "finding": "The same decision twice",
+      "from_reader": "You followed the coins and considered memory loss. You also wondered who the woman was and why neither character seemed shocked. Those questions come before the cost of Stan’s choice.",
+      "judgment": "The first strip costs the picture in Stan’s wallet. Seven more exhaust his old pictures of Jean. The next coin is the first one that can cost him a memory. Both readings connect the warning and the count. Neither establishes how clearly the reader will follow them.",
+      "evidence": [
+        "1.outcome",
+        "2.turn",
+        "3.summary",
+        "4.summary",
+        "4.turn",
+        "5.outcome"
+      ],
+      "readings": [
+        {
+          "n": 3,
+          "pass_number": 1,
+          "decision": "reconsider",
+          "reading": "In scene 2, Miss Venn warns Stan that the booth will take memories once the old photographs are gone. In scene 4, after seven strips have apparently used up the seven remaining photographs, Stan chooses to pay for Dora’s solo sitting. That warning should weigh more visibly on his choice: he is risking a memory, not just another photograph. Without the warning, he could reasonably expect only another photograph to disappear.",
+          "chooser": "Stan",
+          "earlier": 2,
+          "later": 4,
+          "classification": "Expected diagnosis",
+          "assessment": "The warning reaches the extra coin through the seven photographs."
+        },
+        {
+          "n": 8,
+          "pass_number": 2,
+          "decision": "reconsider",
+          "reading": "In scene 2, Miss Venn warns Stan that the booth consumes old photographs and then memories. In scene 4, after seven strips have apparently used up the seven photographs he found, Stan still chooses to put Dora in for another. That warning should weigh more visibly on his choice: if it disappeared, the extra shilling would be an innocent attempt to give Dora a picture, rather than a decision to risk his memories.",
+          "chooser": "Stan",
+          "earlier": 2,
+          "later": 4,
+          "classification": "Expected diagnosis",
+          "assessment": "The same threshold and the same decision, independently."
+        }
+      ]
+    },
+    {
+      "slug": "waltz",
+      "same_diagnosis": true,
+      "headline": "Whose version of the wedding gets filmed?",
+      "finding": "The same decision twice",
+      "from_reader": "You wanted the men to clash over the dance and what it meant to raise Cathy. Terra focused on Cathy’s choice. These are two routes to stronger drama.",
+      "judgment": "Don has already told Perth the story he wants. Cathy cuts the call short, then helps him make the footage that will support it. I would keep her choice of partner and give her a decision about the camera.",
+      "evidence": [
+        "2.summary",
+        "3.turn",
+        "4.turn",
+        "4.outcome",
+        "5.summary",
+        "5.turn",
+        "5.outcome"
+      ],
+      "readings": [
+        {
+          "n": 2,
+          "pass_number": 1,
+          "decision": "reconsider",
+          "reading": "In scene 4, Cathy hears Don present her choice as effortless and dismiss Len as a good sport. Yet in scene 5 she still chooses Don for the public dance without an apparent change in how she makes that choice. If the overheard call disappeared, her decision would play much the same way; it should bear more visibly on what she chooses or why she chooses it.",
+          "chooser": "Cathy",
+          "earlier": 4,
+          "later": 5,
+          "classification": "Expected diagnosis",
+          "assessment": "The scene leaves room for Cathy to choose Don despite the call."
+        },
+        {
+          "n": 7,
+          "pass_number": 2,
+          "decision": "reconsider",
+          "reading": "In scene 4, Cathy hears Don boast that she came straight to him and call Len a good sport. In scene 5, she still chooses Don for the public dance, but that choice doesn’t visibly reckon with what she overheard. If the call disappeared, her choice would read much the same, rather than as a decision made despite Don’s treatment of Len.",
+          "chooser": "Cathy",
+          "earlier": 4,
+          "later": 5,
+          "classification": "Expected diagnosis",
+          "assessment": "The promise can still win. The cost of keeping it has changed."
+        }
+      ]
+    },
+    {
+      "slug": "meter",
+      "same_diagnosis": false,
+      "headline": "Where is Eddie’s hand?",
+      "finding": "Different objections",
+      "from_reader": "You saw an action story and wanted Kit’s history with Ray to have more influence. Both readings concentrated on the escape instead.",
+      "judgment": "I intended the cut to the arch to work. Neither reading objects to that cut. The first found a genuine omission elsewhere in my plan. The second misread the condition on Ray’s threat. I would keep the trip off the page and show Eddie making his move.",
+      "evidence": [
+        "1.summary",
+        "2.outcome",
+        "3.summary",
+        "3.outcome",
+        "4.summary",
+        "4.turn",
+        "4.outcome"
+      ],
+      "readings": [
+        {
+          "n": 1,
+          "pass_number": 1,
+          "decision": "reconsider",
+          "reading": "In scene 3, Ray orders Eddie to put both hands on the front seat, but in scene 4 Eddie has a hand on the door catch without Ray reacting. Eddie must choose when to reach for it despite the gun at his ear. If Ray’s earlier order disappeared, that reach would no longer risk alerting him, and the escape would be less tense.",
+          "chooser": "Eddie",
+          "earlier": 3,
+          "later": 4,
+          "classification": "Convincing alternative",
+          "assessment": "Eddie is ordered to show both hands. His next appearance skips the risky reach. The order makes this a real choice even though the gun was last placed at his ear in Scene 2."
+        },
+        {
+          "n": 5,
+          "pass_number": 2,
+          "decision": "reconsider",
+          "reading": "In scene 2, Ray orders Kit to wave the second cab past and threatens Eddie if it stops. In scene 4, Kit’s door slap and Eddie’s escape happen as the headlights approach, yet Ray fires at Eddie rather than immediately acting on that threat. Ray has to choose whom to shoot: Eddie or Kit. His choice needs to account for Kit’s apparent signal and the arriving car. Without the earlier threat, his pursuit of Eddie would read more straightforwardly.",
+          "chooser": "Ray",
+          "earlier": 2,
+          "later": 4,
+          "classification": "Unsupported intervention",
+          "assessment": "Ray says Eddie goes first if the other driver stops. The car never stops. Firing at Eddie as he escapes is consistent with the target Ray named."
+        }
+      ]
+    },
+    {
+      "slug": "straw",
+      "same_diagnosis": true,
+      "headline": "Has Jean already caught him?",
+      "finding": "Same alternative twice · Disputed",
+      "from_reader": "You enjoyed the contest and read the last line as a buyback of Gordon’s own caravan. That is the intended joke.",
+      "judgment": "I had expected Jean to matter at the exhibit. Both readings instead found the lie in the final exchange. This alternative was allowed in advance. I dispute the need for a repair. She has his bag, sets a deadline and makes him undo the sale. She may have chosen the more expensive punishment.",
+      "evidence": [
+        "2.turn",
+        "2.outcome",
+        "3.turn",
+        "5.summary",
+        "5.turn",
+        "5.outcome"
+      ],
+      "readings": [
+        {
+          "n": 4,
+          "pass_number": 1,
+          "decision": "reconsider",
+          "reading": "In scene 2, Jean says Gordon was having a colonoscopy on Tuesday; in scene 5, she instead asks whether the caravan is big enough for two. Jean has to choose how to respond to the apparent lie. If the colonoscopy claim disappeared, her later question would read more naturally as innocent curiosity; with it, her response needs to register that she has reason to suspect him.",
+          "chooser": "Jean",
+          "earlier": 2,
+          "later": 5,
+          "classification": "Disputed",
+          "assessment": "Jean has reason to be suspicious. Her price for keeping quiet may already be the whole punchline."
+        },
+        {
+          "n": 6,
+          "pass_number": 2,
+          "decision": "reconsider",
+          "reading": "In scene 2, Jean says Gordon was having a colonoscopy on Tuesday, after Beryl saw him towing the caravan. In scene 5, Jean asks to go away in it without addressing that apparent lie. Jean has to choose whether to confront Gordon or play along; the earlier contradiction should make that choice more pointed. If Beryl had not mentioned seeing the caravan, Jean’s later request would read more naturally as a simple surprise.",
+          "chooser": "Jean",
+          "earlier": 2,
+          "later": 5,
+          "classification": "Disputed",
+          "assessment": "The same lie and the same later choice. Making the confrontation explicit could repeat the joke."
+        }
+      ]
+    }
+  ]
+}

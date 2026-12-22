@@ -88,6 +88,8 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment W · Scene 3 into Scene 4 in One More Lesson · COMPLETE · 2026-12-22.** All three sound. The producer preferred Plan One (D) and judged it a match for R on fundamentals. D named the scenes and changed Terry’s response at the bakery. C used V’s exact request and changed the drive alone. Both received U Plan Two. Finding the weak transition independently remains open. [Results](../docs/handoffs/terra-scene-transition-2026-12-22/comparison.html) · [Assessment and proposed Experiment X](../docs/handoffs/terra-scene-transition-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-scene-transition-2026-12-22/reveal-verification.json).
 
+**Experiment X · Independent diagnosis of story decisions · COMPLETE · 2026-12-22.** Both readings found Stan’s and Cathy’s choices. Jean’s response remains disputed. One cab reading identified a missed action and one misread the threat. Three pairs agreed on the concern, all eight recommended reconsideration and the producer saw no major breaks. [Results](../docs/handoffs/terra-transition-diagnosis-2026-12-22/comparison.html) · [Assessment and proposed Experiment Y](../docs/handoffs/terra-transition-diagnosis-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-transition-diagnosis-2026-12-22/reveal-verification.json).
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |
