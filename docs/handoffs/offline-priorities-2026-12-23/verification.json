@@ -1,0 +1,38 @@
+{
+  "study": "Experiment AC - offline issue selection",
+  "date": "2026-12-23",
+  "stage": "Offline rehearsal complete",
+  "sha256": {
+    "assessment.json": "c78b059aea00406ec96d0823282edeccbea9995a668159d1d24df74fa2ea3fc9",
+    "comparison.html": "264605a642382999f4ac2fc4263d8813dc90a862761b8420ba132f4587668c11",
+    "editorial.json": "cd92848124696a114e69071a00c8bfc64da16f7f23db46ce72e3644f5714a190",
+    "producer-context.json": "1ed216ece81d9da76e571aef6cea7df6ec71e7fa107d63543f530c253e1b128b",
+    "protocol.json": "22c38358d8fb8f6a19b599863d24150144a44c5f8fc771885ba6564e902cd72c",
+    "README.md": "a88ef8610d4bc641f7d0b40728c3ac6daa167bbe2134c2afa1f8472563cf784f",
+    "records.json": "07f9276124c297fbbf2d59a674a539e110f3e9d94f04f1f718086f94655fbd1e"
+  },
+  "originals_sha256": [
+    "9af289ec3bcf26071a7e999a732939ebc16a06b15f1c47af96d6fee01e41572e",
+    "fe9a8b1142691bb829da9c42e76d81cef600fc34d2d7b2c5e72cfdcf18addf78",
+    "824052272e75cd10010f1564165185e8fa3ea0b506b8a78f644e03157aa20653"
+  ],
+  "stats": {
+    "readings": 3,
+    "retries": 0,
+    "prompt_tokens": 3435,
+    "generated_tokens": 1164,
+    "verbatim": 6,
+    "quotations": 6,
+    "editorial_verbatim": 6,
+    "provider_usd": 0
+  },
+  "actual_ollama": "0.40.25",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "paid_calls": 0,
+  "checks": [
+    "All AB reveal hashes preserved. Each user message matches four recorded AB verification inputs for that original. Only prompt, cast and scenes in each story message.",
+    "Three isolated local calls with model identity, settings, input versions, generation limits, stop reasons, structured outputs, source locations and pre-run editorial digest checked.",
+    "Three original plans, all six selections, twelve evidence fields, feedback, clarification, two controls, navigation, print and five widths in Chrome offline via Playwright. Local links and tracker entries checked."
+  ],
+  "limits": "Three familiar originals. Only Gemma saw isolated story inputs. Agreement with the editorial reader was not required. No inference about Terra or production readiness."
+}

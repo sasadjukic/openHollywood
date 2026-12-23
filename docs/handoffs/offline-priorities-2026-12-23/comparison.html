@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Experiment AC · The first issue · Open Hollywood</title>
+<style>
+:root{--ink:#203128;--green:#194d3a;--rust:#904627;--light:#f9f8f1;--line:#d4d9cd;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:1.08rem/1.52 Georgia,"Times New Roman",serif}
+main{max-width:79rem;padding:0 clamp(1rem,4vw,3.6rem) 2.6rem;margin:auto}
+header,footer,.row,.options,.brand{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer{padding:1.15rem 0;font:610 .88rem/1.4 var(--sans)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:1.9rem}
+a{color:var(--green);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover,summary:hover,label:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a6542a;outline-offset:3px}
+.brand,.tag,.overline{font:700 .76rem/1.42 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--rust)}
+.brand{color:var(--green)}.brand span{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+.intro{text-align:center;padding:2.2rem 0 1.4rem}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.07}
+h1{font-size:clamp(2.2rem,5.2vw,4.25rem);margin:.48rem 0 .85rem}
+.intro p{max-width:41rem;margin:auto;font-size:1.15em}
+.stats,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:52rem;margin:0 auto 1rem;gap:0;border-block:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;align-items:center;padding:.86rem .4rem;text-align:center;font:610 .82rem/1.4 var(--sans)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font:400 2rem/1.15 Georgia,serif;color:var(--green)}
+.sub,.options,.small,.bar,.note,.badge,summary,h3,.source b,.cell .facts{font:540 .88rem/1.52 var(--sans)}
+.sub{max-width:48rem;text-align:center;margin:.7rem auto 1.2rem;color:#45554c}
+.options{justify-content:center;color:var(--green);column-gap:1.3rem;margin:1.2rem auto .85rem}
+label,summary,input{cursor:pointer}label{display:flex;align-items:center;gap:.4rem}
+input{accent-color:var(--green);width:1rem;height:1rem}
+summary{font-weight:640;color:var(--green);padding:.85rem 0}
+details{border-block:1px solid var(--line);padding:0 .4rem}
+details[open]{padding-bottom:1rem}
+.question{font-style:italic;text-align:center;margin:.4rem 0 .65rem;font-size:1.08rem}
+.source .duo{margin-top:1rem}.source summary{text-align:center}
+.source p{margin:.4rem 0}.source .cell{font-size:1rem}.source b{font-weight:670;color:var(--green)}
+h3{color:var(--green);font-weight:710}
+.bar{position:sticky;top:0;background:var(--light);padding:.55rem 0;z-index:1;color:#fff;text-align:center;font-weight:680}
+.bar div{background:#275344;padding:.75rem;border-radius:.35rem}
+.bar div+div{background:#405362}
+section{margin:1.05rem 0 1.35rem}
+section h2{text-align:center;font-size:1.45rem;margin:.6rem 0 .8rem}
+.cell{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:.45rem;padding:1.1rem 1.25rem}
+.cell:target{outline:2px solid #ab6c42;outline-offset:2px}
+.cell{scroll-margin-top:5rem}
+.cell .facts,.small{font-size:.79rem;color:#515e54}
+.badge{background:#edf0e8;color:var(--green);font-weight:660;font-size:.75rem;padding:.22rem .68rem;border-radius:1.2rem}
+.cell .choice{font:650 1.13rem/1.3 var(--sans);color:var(--green);margin:.55rem 0 .65rem}
+.cell+.cell .choice{color:#354e60}
+.reason,.exact p{white-space:pre-line}
+.exact{margin-top:.85rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.exact p{font-size:1rem;margin-top:.55rem}
+.note{background:#f2ede2;border-left:2px solid #a96b44;padding:.77rem 1rem;color:#404d44;margin:.7rem 0}
+.note b{color:#844424}
+/* Both readings are always visible. */
+.closing{max-width:47rem;margin:2.4rem auto 0}
+.closing h2{font-size:1.8rem;margin-bottom:.7rem}.closing p+p{margin-top:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:1fr;gap:.66rem}.bar{display:none}.intro{padding:1.5rem 0 1rem}.intro p{font-size:1.02em}.cell{padding:.95rem 1rem}.stats div{font-size:.73rem}.stats b{font-size:1.65rem}.options{font-size:.81rem;gap:.65rem}.brand span{display:none}.source .cell{font-size:1rem}.row{gap:.35rem}section h2{margin-top:1.6rem}.cell .facts{font-size:.74rem}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:10pt}header,footer,.bar,.options,.source{display:none}.duo{grid-template-columns:1fr 1fr;gap:1rem}.cell{padding:.6rem}.intro{padding:.6rem 0}.intro h1{font-size:25pt}.sub,.note,.badge,.cell .facts,.cell .choice{font-size:9pt}.stats b{font-size:14pt}section,.closing{break-inside:avoid}.closing{margin:1rem auto}}
+
+.intro{padding:1.8rem 0 1rem}
+.intro p{max-width:46rem}
+.intro .sub{font:560 .92rem/1.55 var(--sans);margin:.78rem auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.trio .cell{display:block;cursor:pointer;align-content:start;position:relative;line-height:1.46;font-size:1.035rem}
+.trio .cell .row{font:660 1.07rem/1.4 var(--sans);color:var(--green);margin-bottom:.27rem;justify-content:flex-start}
+.trio input{margin:0;flex-shrink:0}
+.trio .cell:has(:checked){border-color:#325d48;background:#f1f6ec;box-shadow:0 0 0 1px #325d48}
+.trio .cell:hover{color:var(--ink);border-color:#325d48}
+.trio .cell:focus-within{outline:2px solid #9c502b;outline-offset:2px}
+.trio .facts{display:block;margin-bottom:.65rem}
+.trio .entry{display:block}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{width:100%;text-align:center;font-size:1.52rem;padding:0;color:var(--ink)}
+.guide{font:500 .84rem/1.45 var(--sans);text-align:center;color:var(--sub);margin:.3rem auto 1rem}
+#cut{scroll-margin-top:1rem;margin-top:2.35rem;border-top:1px solid var(--line);padding-top:1.15rem}
+#cut h2,#observations h2{font-size:1.95rem}
+#cut .cell h3{font-size:1.02rem;margin-bottom:.6rem}
+#cut .baseline{background:#f6efe3}
+.caption{display:block;font:670 .77rem/1.45 var(--sans);letter-spacing:.04em;color:var(--rust);margin:.7rem 0 .27rem}
+.passage{font-size:1.055rem}
+.barline{display:flex;align-items:center;gap:.8rem;margin:1rem auto;color:var(--sub);font:640 .75rem var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.barline:before,.barline:after{content:"";flex:1;border-top:1px dashed #9ca59a}
+.pick,.picknote{display:none}
+body:has(#plan_one:checked) .pick.plan_one,body:has(#plan_two:checked) .pick.plan_two,body:has(#plan_three:checked) .pick.plan_three{display:block}
+body:has(#plan_one:checked) .picknote.plan_one,body:has(#plan_two:checked) .picknote.plan_two,body:has(#plan_three:checked) .picknote.plan_three{display:inline}
+#observations{margin:1.9rem auto}
+#observations .cell{display:flex;flex-direction:column}
+#observations .note{margin:auto 0 0}
+#observations .note p+p{margin-top:.58rem}
+blockquote{margin:.75rem 0 1.1rem;font-style:italic}
+details{margin:.78rem auto;max-width:55rem}
+.full{white-space:pre-line;margin:.65rem 0}
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;font:600 .85rem var(--sans);margin:.75rem auto 1.7rem}
+.jump a{border-radius:1rem;background:#ecf0e6;padding:.45rem .94rem;text-decoration:none}
+mark{background:#f2dfbd;color:inherit}
+body:not(:has(#accent:checked)) mark{background:none}
+#scene4 span{display:block}
+@media(max-width:850px){.trio{grid-template-columns:1fr}.trio .cell{padding:.8rem 1rem}.trio .facts{margin:0 0 .35rem}.intro .sub{font-size:.81rem}h1{font-size:2.4rem}}
+@media print{.jump,details{display:none}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio .cell,.passage{font-size:10pt}.cell,.trio .cell{padding:.5rem}.trio input{display:none}.intro{padding:.5rem 0}.note{font-size:9pt}.trio .facts{font-size:8pt}}
+.trio .cell .entry+.caption{border-top:1px solid var(--line);padding-top:.7rem}
+#observations .note{margin-top:.6rem}#cut .barline{margin-top:1.4rem}
+.refnote{font-size:.97rem;color:#39493e;margin:.6rem auto}
+.sc5{max-width:40rem;margin:auto}#reading .full{font-size:1.03rem}
+#cut .duo{align-items:start}.caption,.barline{break-after:avoid}
+@media print{#cut,#observations{break-inside:auto}#cut .cell{break-inside:auto}.passage{break-inside:avoid}#observations .cell{break-inside:avoid}}
+
+section.case{border-top:1px solid var(--line);padding-top:1.3rem;margin:1rem 0 2rem}
+.case .overline,.case .sub{text-align:center}
+.case h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.case .headline{max-width:44rem;margin:0 auto 1rem;text-align:center;font-style:italic;font-size:1.18rem}
+.case .reason{font-size:1.08rem;margin:.9rem 0 1rem}
+.case .reading{display:flex;flex-direction:column}
+.reading .note{margin-top:auto;margin-bottom:0}
+.case .views{margin:1.1rem 0}.views .cell{background:#f1f2e9}
+.case .views p{margin:.45rem 0;font-size:1.01rem}
+.case .views .caption{font-size:.7rem}
+details p{margin:.5rem 0 .86rem}.lines .caption,.first .caption{display:block}
+.case .small{text-align:right}.case .row{gap:.25rem}
+.case .duo .tag{font-size:.72rem}.case .badge{border-radius:.45rem}
+.numbers{max-width:47rem;margin:.4rem auto 1.4rem}
+.numbers li{margin:.52rem 0}
+@media print{.case,.case .duo{break-inside:auto}.case{break-before:page}.case .reading,.views .cell{break-inside:avoid}.case .reason,.case .views p{font-size:10pt}.case h2{font-size:21pt}.case .sub{font-size:9pt}}
+
+section.case{scroll-margin-top:.5rem;margin-bottom:2.2rem}
+.case .sample{background:#f1f2ea}
+.case .sample.changed{background:#fcf2e4}
+.case .sample p{margin-top:.7rem}
+.case .support{font:610 .79rem/1.4 var(--sans);margin:0 0 .35rem;color:var(--rust)}
+.case .reading .reason{margin:.72rem 0 .95rem}
+.case .barline{margin:1.35rem 0 .82rem}
+.case .sample h3{font-size:1rem}
+.case .old .cell{padding:.75rem .94rem}
+.case .old p{font-size:1rem}
+.case .duo .facts{margin-top:.3rem;font-size:.82rem}
+.case .flat{background:#f6f4ec;padding:.95rem 1.27rem;max-width:53rem;margin:1.2rem auto}
+.case .flat p+p{margin-top:.65rem}
+.case .take{max-width:55rem;margin:1rem auto .6rem}
+/* Both readings are always visible. */
+@media(max-width:700px){.case .barline{font-size:.68rem;letter-spacing:.06em}.stats div{font-size:.72rem}.case .sample h3{font-size:.91rem}}
+@media print{.sample,.flat{break-inside:avoid}.case .barline{margin-top:.85rem}.case .sample p{font-size:9.5pt}.case .reading .reason,.case .note{font-size:9pt}.case .reading{break-inside:avoid}.case .take{margin-top:.4rem}}
+
+.case .check{max-width:46rem;margin:.35rem auto 1.2rem;font-size:1.2rem;font-style:italic;text-align:center}
+.verdict{background:#edf0e8;color:#255743;padding:.27rem .8rem;border-radius:1.1rem;font:670 .84rem/1.36 var(--sans)}
+.verdict.no{background:#eef1f3;color:#324858}.verdict.uncertain{background:#f9e7d5;color:#833f23}
+.case .quotes{border-top:1px solid var(--line);margin:.8rem 0 .3rem}
+.case .quotes p{border-left:2px solid #a1b4a1;padding-left:.8rem;font-style:italic;font-size:1.04rem;line-height:1.37;margin:.36rem 0 .62rem}
+.case .quotes .loc{font:590 .75rem/1.4 var(--sans);color:var(--green);margin-top:.7rem;display:block}.case .quotes .off{color:#8e4026}
+.case .reading .response{margin-bottom:.85rem}.response p{font-size:1rem;line-height:1.43}
+.case .label{margin:.65rem 0 .24rem;font:690 .72rem/1.45 var(--sans);letter-spacing:.08em;color:var(--rust);text-transform:uppercase}
+.case .reading .note{line-height:1.45}.case .outline{max-width:55rem;margin:1.2rem auto;text-align:center}
+.note p+p{margin-top:.35rem}
+body:not(:has(#text:checked)) .quotes{display:none}
+.case .sourcefield{font-size:1.04rem}.case .barline{font-size:.78rem}
+.case .reading{scroll-margin-top:1.4rem}
+.legend{margin:.75rem auto 1rem;font:500 .86rem/1.55 var(--sans);color:var(--sub);max-width:49rem;text-align:center}
+@media print{.case .reading .quotes p,.case .reading .response p,.case .reading .note{font-size:9pt;margin-bottom:.26rem}.case .sample p{font-size:9pt}.case .reading .label,.case .quotes .loc{margin-top:.35rem;font-size:7.8pt}.case .check{font-size:11pt;margin-bottom:.5rem}.case .reading{break-inside:avoid}.case .duo{grid-template-columns:repeat(2,minmax(0,1fr))}.case .barline{margin:.4rem 0}}
+.case .origin{margin:.8rem auto 1rem;max-width:52rem}.case .origin summary{text-align:center}
+.origin p{font-size:1.04rem;line-height:1.48;margin:.2rem 0 .6rem}
+.case .prior{margin:0 auto 1.05rem;text-align:center;font:570 .89rem/1.55 var(--sans);color:var(--green)}
+.prior span{display:block}.case .origin .note{font-size:.89rem}
+.case .mainq{text-align:center;margin:1.1rem 0 .3rem}
+@media print{details.origin{display:block}details.origin summary{display:none}details.origin::details-content{content-visibility:visible}}
+.original{max-width:50rem;margin:.6rem auto 1.6rem}.original summary{text-align:center}
+.original h3{margin-top:1.1rem}.original p,.context p{margin:.47rem 0;line-height:1.48;font-size:1.03rem}
+.case .context{margin:1.2rem auto .1rem;max-width:56rem}.case .context .small{text-align:left;font-size:.85rem}
+.case .note{margin:.8rem auto;max-width:56rem}.case .reading .choice{margin:.35rem 0;font:400 1.28rem/1.27 Georgia,serif}
+.case .reading h3{font-size:.88rem;color:var(--rust);margin-top:.65rem}.case .reading .response{margin-bottom:0}
+.reading .response p,.reading .quotes p,.reading .choice{overflow-wrap:anywhere}
+.instruction p{white-space:pre-line;font-size:1rem}.case .reading .response p{font-size:1.02rem}
+body:not(:has(#producer:checked)) .context,body:not(:has(#producer:checked)) .note{display:none}
+@media print{.context,.note{break-inside:avoid}.case .reading .response p,.case .reading .choice,.context p{font-size:9pt}.original[open]{display:block}.original p{font-size:9pt}}
+</style></head><body><main id="top"><header><div class="brand">Open Hollywood <span>/ Experiment AC · Offline</span></div><a href="README.md">Research notes ↗</a></header>
+<div class="intro"><div class="overline">Three original plans &nbsp; / &nbsp; Four questions</div><h1>What deserves attention first?</h1><p>One reader saw only the story. The editorial reader knew the earlier discussion. Each could select one priority or leave the plan alone.</p></div>
+<nav class="jump" aria-label="Stories"><a href="#matinee">The Saturday Bus</a><a href="#clock">The Clock Room</a><a href="#limbs">Best Foot Forward</a></nav>
+<details class="original instruction"><summary>Read the instructions given to Gemma</summary><p>Review the supplied writing prompt, cast and five-scene story plan as a first reader. Use the genre and the evidence in this text. Answer these four questions briefly in ordinary English.
+
+1. What does each character want, and why?
+2. Which event should materially influence a subsequent decision?
+3. Which character’s behavior or decision is hardest to understand?
+4. If only one story problem could be addressed, which would make the greatest difference to the reader?
+
+Choose at most one priority. If the important choices already make sense, select “nothing material” and name the sequence worth keeping. A surprising choice can have enough support. Distinguish what is shown from what is inferred. Copy two short, exact, continuous passages from the plan, one for the setup and one for what follows. Give each passage by itself without a label or extra quotation marks. Explain why your selection matters more than a smaller omission or a difference in taste. Do not invent missing events, propose a fix or rewrite the plan.</p></details>
+<p class="legend">Gemma’s replies are reproduced verbatim. The editorial choices were saved before the local run. Source labels show where each excerpt appears in the original text. The producer’s notes are summarized below each comparison.</p>
+<div class="options"><label><input type="checkbox" id="text" checked> Show evidence</label><label><input type="checkbox" id="producer" checked> Show feedback and assessment</label></div>
+<section id="matinee" class="case">
+<div class="overline">01 &nbsp; / &nbsp; Family drama</div><h2>The Saturday Bus</h2><p class="sub">Experiment AB · Plan Two · Original</p>
+<details class="original"><summary>Read the exact original prompt, cast and five scenes</summary><p class="textline">Write a family drama set in a Lancashire mill town in 1976. On the morning of her first outing with the local theatre club, a widow finds her daughter on the step with a small boy and a bag of toys. The coach leaves in twenty minutes.</p><p><b>Gwen Holt</b> · <span class="textline">Get back to the cheap seats in Manchester. The last time she saw a play her husband was still well enough to complain about it on the way home.</span></p><p><b>Janice Webb</b> · <span class="textline">Keep the Saturday job she has just landed at the indoor market. Her first rent payment since the separation is due on Monday.</span></p><p><b>Billy Webb</b> · <span class="textline">Find out how they make it rain on a stage without getting the people in the front row wet.</span></p><h3>Scene 1 · Gwen Holt</h3><p class="textline">Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.</p><p><b>Turn</b> · <span class="textline">She catches sight of herself in the glass, puts the second one back in and goes down to the door with her handbag.</span></p><p><b>Outcome</b> · <span class="textline">Janice asks her to take Billy till six. Just this once. The girl who was going to have him has let her down.</span></p><h3>Scene 2 · Janice Webb</h3><p class="textline">Gwen walks them as far as the coach stop. Janice offers to pay for a seat for Billy out of her first wages. The club secretary counts heads. There is a waiting list even for the single seat beside the lavatory.</p><p><b>Turn</b> · <span class="textline">Gwen asks what became of Billy’s father’s Saturdays. Janice says he still takes the dog.</span></p><p><b>Outcome</b> · <span class="textline">A woman in the queue laughs. Janice gets up on her bicycle and tells Billy to get back on the bar. She’ll chance taking him to the stall.</span></p><h3>Scene 3 · Gwen Holt</h3><p class="textline">Billy starts to cry. The last time he went to the market he tipped a rack of watch straps down a grating. Gwen takes him aside to blow his nose.</p><p><b>Turn</b> · <span class="textline">He asks whether he can leave his racing cars at her house between Saturdays. Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.</span></p><p><b>Outcome</b> · <span class="textline">Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”</span></p><h3>Scene 4 · Gwen Holt</h3><p class="textline">The secretary shuts her book. The woman waiting for a cancellation is getting a lift home and her husband has just started the car.</p><p><b>Turn</b> · <span class="textline">Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.</span></p><p><b>Outcome</b> · <span class="textline">As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope.</span></p><h3>Scene 5 · Billy Webb</h3><p class="textline">At home Gwen stretches a sheet across the kitchen doorway. Billy stands behind it with the watering can while she makes thunder with a baking tray.</p><p><b>Turn</b> · <span class="textline">When Janice comes in at ten to six Billy shows her to the best seat in the house. She is still wearing her market apron.</span></p><p><b>Outcome</b> · <span class="textline">Before Gwen can give the cue, Janice takes the tray out of her hands. “Go on, Mam. You sit down and watch one.”</span></p></details>
+<div class="duo"><div class="cell reading gemma"><div class="facts">Gemma 4 E4B · Isolated reading</div>
+<h3>Nothing material</h3><p class="choice">The interaction in Scene 4: Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six. As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope.</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Gwen wants to escape the perceived constraints of her life, specifically the emotional baggage of her past relationships, by attending the theatre. Janice wants financial stability to keep her new job and pay rent. Billy wants to understand the mechanics of stage effects, particularly rain.</p><div class="label">The event and choice</div><p class="event">Scene 3, where Billy asks if he can leave his racing cars at Gwen's house between Saturdays, should materially influence a subsequent decision. This shows a commitment to a pattern that transcends the immediate crisis of the outing.</p><div class="label">Hardest action to explain</div><p class="hard">Gwen Holt’s decision in Scene 4 to give the theatre ticket to the woman leaving and then to take Billy’s bag off the handlebars and tell Janice to come for him at six seems the hardest to understand, as it seems to abandon her initial goal of getting to the theatre.</p></div>
+<div class="quotes"><span class="loc">Scene 1 · summary</span><p class="quoted">Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.</p><span class="loc">Scene 4 · outcome</span><p class="quoted">She gets her to write the name of the play on the back of an envelope.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">The selection highlights the shift in Gwen's focus from simply *attending* the event (Scene 1) to actively *preserving* the memory or promise of the event. The early passage establishes her preoccupation with her appearance and the initial momentum of the family unit. The later passage shows her agency taking over—she manipulates the system (the secretary) to ensure the *idea* of the outing, rather than just the attendance, survives, making the final act more loaded with unspoken meaning than simply getting a seat.</p></div></div><div class="cell reading editorial"><div class="facts">Editorial reading · Prior context known</div>
+<h3>Missed opportunity</h3><p class="choice">What, if anything, changes between Gwen and Janice when Gwen takes the bag?</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Gwen wants her first trip out with the club after losing her husband. Janice needs Saturday wages for Monday’s rent. Billy wants to see stage rain and has reason to dread returning to the market.</p><div class="label">The event and choice</div><p class="event">Billy’s marked leaflet turns a request for today into a question about all the other Saturdays. It suggests an expectation. It cannot prove that Janice lied about her sitter.</p><div class="label">Hardest action to explain</div><p class="hard">Gwen’s decision to take Billy for the day is easy to believe. What does Gwen let Janice understand she has agreed to after seeing the leaflet?</p></div>
+<div class="quotes"><span class="loc">Scene 3 · turn</span><p class="quoted">Mum’s marked every theatre trip in the club leaflet with a big B for Billy.</p><span class="loc">Scene 4 · turn</span><p class="quoted">She takes Billy’s bag off the handlebars and tells Janice to come for him at six.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">The six o’clock pickup settles today. Neither woman has to confront what the other expects next week. Without the discovery, the same handover and the same kindness in the kitchen would still fit. The stall reference is brief but supported by the preceding line and Billy’s memory. The relationship is the greater opportunity.</p></div></div></div>
+<div class="context"><h3>Producer’s reading</h3><p>The producer marked all three decisions unsure and chose none on the first reading. The market reference, ticket handover and purpose of the ending were unclear. The producer wanted more drama between Gwen and Janice.</p><p><b>Later clarification.</b> The producer later recognized that the stall is Janice’s workplace, found Billy’s distress warranted, understood the Scene 4 decision in Plan Three and reconsidered the initial impression of the story’s weakness. No replacement ranking was given.</p><p class="small">AC uses Plan Two. Plan Three’s advance payment never appears in its input.</p></div>
+<div class="note"><b>A credible choice with an open family question.</b> Gemma noticed what the racing cars imply about future visits. Its final evidence moves elsewhere, from Gwen’s earrings to the envelope. Getting the play’s name could be poignant. It tells us little about what Janice believes she can count on next week. The text supplies no basis for Gemma’s claim about baggage from past relationships. The market incident, in contrast, follows directly from Janice’s offer to take Billy to her stall.</div>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section id="clock" class="case">
+<div class="overline">02 &nbsp; / &nbsp; Suspense</div><h2>The Clock Room</h2><p class="sub">Experiment AB · Plan Two · Original</p>
+<details class="original"><summary>Read the exact original prompt, cast and five scenes</summary><p class="textline">Write a short suspense story set in a railway station in 1958. A clock repairer above the booking hall sees a man she knows being marched towards the night train. His face is on the front of every paper in town.</p><p><b>Ivy Penn</b> · <span class="textline">Get her apprentice Peter Loach to surrender before anyone else gets hurt. She took him on at fourteen and taught him to set every clock on the line.</span></p><p><b>Frank Loach</b> · <span class="textline">Get his younger brother onto the boat train before the police find either of them.</span></p><p><b>Peter Loach</b> · <span class="textline">Get to the police station with the cash. The night watchman recognised him, and Peter only learnt this morning that the old man died.</span></p><h3>Scene 1 · Ivy Penn</h3><p class="textline">Ivy is setting the minute hand above the booking hall when a folded newspaper drops from the top of her ladder through the open inspection panel. She looks down to see who caught it.</p><p><b>Turn</b> · <span class="textline">Peter Loach is looking straight up at her. There is a police photograph of him on the page at his feet. His brother Frank has a hand inside Peter’s coat, hard against his ribs.</span></p><p><b>Outcome</b> · <span class="textline">Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang. Frank looks up.</span></p><h3>Scene 2 · Ivy Penn</h3><p class="textline">Ivy scrambles down the ladder to the staff landing. Frank is coming up the stairs. He used to fetch Peter from work on paydays and knows the way up. Through the banisters she sees Peter bent over on the bottom step, nursing his stomach.</p><p><b>Turn</b> · <span class="textline">Frank takes the brass winding crank out of Ivy’s hand and drives her back into the clock room at gunpoint. He flings the crank onto the landing and turns the key on her.</span></p><p><b>Outcome</b> · <span class="textline">His boots go down the iron stairs. The guard below calls for passengers to take their seats.</span></p><h3>Scene 3 · Ivy Penn</h3><p class="textline">Ivy shouts through the reopened panel. The station loudspeaker swallows every word. She can see the stationmaster in the hall, consulting his watch under the clock.</p><p><b>Turn</b> · <span class="textline">She looks at the long square spindle on the back of the dial. The little grub screw that holds it to the drive is still loose from her adjustment.</span></p><p><b>Outcome</b> · <span class="textline">Once she backs the screw out, the spindle turns freely. There is barely enough of it projecting for her fingers to get a purchase.</span></p><h3>Scene 4 · Ivy Penn</h3><p class="textline">Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.</p><p><b>Turn</b> · <span class="textline">The stationmaster glances up. Ivy winds the clock backwards a full hour in less than five seconds. He takes his cap off, puts it back on and breaks into a run.</span></p><p><b>Outcome</b> · <span class="textline">As he comes up the staff stairs, Ivy calls through the door. This time somebody hears her.</span></p><h3>Scene 5 · Peter Loach</h3><p class="textline">The departure whistle blows. Frank pushes Peter aboard and puts a foot on the running board. Peter sees the stationmaster racing along the platform with a constable.</p><p><b>Turn</b> · <span class="textline">The train begins to move. Peter lets Frank get both feet up before he pulls the communication cord. The jerk knocks them both down. Peter has the gun hand pinned under his knee when the carriage door opens.</span></p><p><b>Outcome</b> · <span class="textline">Up in the clock room Ivy puts the hands back to the proper time. For the first time in thirty years she has made the boat train late.</span></p></details>
+<div class="duo"><div class="cell reading gemma"><div class="facts">Gemma 4 E4B · Isolated reading</div>
+<h3>Nothing material</h3><p class="choice">The selection of the sequence is worth keeping because the escalating tension relies on the physical confrontation and the increasing desperation of the characters, which flows logically from Scene 1 to Scene 5.</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Ivy wants to get her apprentice Peter to surrender before anyone else gets hurt. Frank wants to get his younger brother, Peter, onto the boat train before the police find them. Peter wants to get to the police station with the cash.</p><div class="label">The event and choice</div><p class="event">In Scene 2, Frank taking the brass winding crank from Ivy and using it at gunpoint influences her later action in Scene 3, where she needs a tool (the crank/socket) to manipulate the clock mechanism.</p><div class="label">Hardest action to explain</div><p class="hard">Peter's motivation is the hardest to understand; it is vague that he is trying to reach the police station with cash, especially given the high stakes of the other characters' desperate flight.</p></div>
+<div class="quotes"><span class="loc">Scene 1 · outcome</span><p class="quoted">Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang.</p><span class="loc">Scene 4 · summary</span><p class="quoted">Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">These two passages show the direct physical escalation of the conflict. The first passage establishes the immediate threat and the secret signaled by the word 'gun', setting the suspense. The second passage shows Ivy weaponizing her environment (the clock) using a tool taken from her, which is the central action that drives the climax and changes the entire trajectory of the escape.</p></div></div><div class="cell reading editorial"><div class="facts">Editorial reading · Prior context known</div>
+<h3>Broken sequence</h3><p class="choice">Can Ivy use the one tool that Frank removed?</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Ivy wants her apprentice to surrender before anyone else is hurt. Peter wants to take the cash to the police after learning the watchman died. Frank wants to get them both away before the police find them.</p><div class="label">The event and choice</div><p class="event">Frank strands the crank on the landing when he locks Ivy in. Her voice cannot carry and her fingers have too little purchase on the spindle.</p><div class="label">Hardest action to explain</div><p class="hard">I understand why Ivy chooses the clock as her signal. I cannot follow how she can carry out that choice from inside the locked room.</p></div>
+<div class="quotes"><span class="loc">Scene 2 · turn</span><p class="quoted">He flings the crank onto the landing and turns the key on her.</p><span class="loc">Scene 4 · summary</span><p class="quoted">Ivy fits the square socket of the brass crank over the spindle.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">The alarm brings the stationmaster, whose arrival with a constable precedes Peter’s move. Remove the unexplained access and that chain loses its stated cause. Peter’s silence on the stairs also deserves scrutiny, but his doubled-over posture, the gun and the absence of visible help give me some basis for accepting a brief delay. I cannot infer the route of the tool as readily.</p></div></div></div>
+<div class="context"><h3>Producer’s reading</h3><p>The producer accepted both decisions, preferred Plan One for its urgency and wanted a clearer reason why Peter stays quiet on the stairs when Frank leaves him. Reopening the inspection panel was a minor concern.</p><p class="small">AC uses Plan Two. Plan One contains the umbrella retrieval.</p></div>
+<div class="note"><b>The missing action is inside the explanation.</b> Gemma praised the clock signal and explicitly called the crank a tool taken from Ivy. Its excerpts omit the moment Frank throws it outside and locks her in. No return is shown. Peter’s motivation for wanting the police is stated in the cast. The producer’s more precise question is why he stays silent on the stairs. His posture allows for pain and the gun gives him reason to be cautious. Neither tells us how long he had to act.</div>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<section id="limbs" class="case">
+<div class="overline">03 &nbsp; / &nbsp; Farce</div><h2>Best Foot Forward</h2><p class="sub">Experiment AB · Only plan · Original</p>
+<details class="original"><summary>Read the exact original prompt, cast and five scenes</summary><p class="textline">Write a farce set at a seaside boarding house on the morning of a charity fun run. A chiropodist has promised the local paper a photograph of himself crossing the finish line dressed as a giant foot. The costume has gone missing.</p><p><b>Howard Pye</b> · <span class="textline">Get a picture for the window of his new practice opposite the much better established Mr Poole.</span></p><p><b>Olive Pye</b> · <span class="textline">Get her brother out of her boarding house before the inspector arrives to reconsider her application for a third star.</span></p><p><b>Gus Poole</b> · <span class="textline">Get his engagement ring back. He hid it in the toe of the costume last night, thinking it belonged to Olive.</span></p><h3>Scene 1 · Olive Pye</h3><p class="textline">Olive has seated the inspector in the bay window with a view of the sea between the buses. Her brother comes down in his running shorts to ask where she’s put the foot.</p><p><b>Turn</b> · <span class="textline">He says it will be easy to spot. It’s six feet long and the little toe has a corn the size of a bread roll. Olive had tried it on after supper last night and got a round of applause from the residents.</span></p><p><b>Outcome</b> · <span class="textline">Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier.</span></p><h3>Scene 2 · Gus Poole</h3><p class="textline">At the pier Gus has got the costume off the back of his delivery tricycle. Through the ankle he can see the jeweller’s box caught in the stuffing.</p><p><b>Turn</b> · <span class="textline">He has just wriggled inside when the race marshal blows a whistle and twenty people dressed as parts of the body set off round the sea front.</span></p><p><b>Outcome</b> · <span class="textline">Somebody gives the foot a sporting push. Gus can either run with it or go face down in the municipal flower bed.</span></p><h3>Scene 3 · Howard Pye</h3><p class="textline">Howard catches up with his own foot on the second lap. A liver and a pair of kidneys are making steady gains on the inside.</p><p><b>Turn</b> · <span class="textline">The foot calls him by the pet name only Olive uses for him. Howard recognises the voice of the man across the street.</span></p><p><b>Outcome</b> · <span class="textline">He steers Gus into a bathing hut. Gus produces a flattened velvet box. There’s a neat little hole in the bottom. Howard sends a small boy to fetch his sister.</span></p><h3>Scene 4 · Olive Pye</h3><p class="textline">Olive arrives at the hut with a safety pin and her good nail scissors. The inspector has followed her all the way along the beach in his carpet slippers.</p><p><b>Turn</b> · <span class="textline">She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.</span></p><p><b>Outcome</b> · <span class="textline">The inspector asks Gus what he usually charges for the removal of a fully grown man from an ingrowing toenail.</span></p><h3>Scene 5 · Howard Pye</h3><p class="textline">Howard comes in just ahead of the kidneys. As the photographer kneels to get the name of the practice in the picture, a diamond ring rolls out from under the big toe.</p><p><b>Turn</b> · <span class="textline">Gus drops to one knee to retrieve it. Olive sees the ring, the man on his knee and the photographer. She says yes.</span></p><p><b>Outcome</b> · <span class="textline">The third star comes through in the post. The photograph in the paper shows an ecstatic couple embracing under the headline “Local Man Finds Happiness at the Foot of the Pier”. Of Howard, only the corn is in shot.</span></p></details>
+<div class="duo"><div class="cell reading gemma"><div class="facts">Gemma 4 E4B · Isolated reading</div>
+<h3>Nothing material</h3><p class="choice">The sequence is worth keeping.</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Howard wants a photo for his window display to compete with Mr. Poole. Olive wants to get her brother out of the boarding house before the inspector can revoke her star rating. Gus wants to retrieve his engagement ring, which he stashed in the costume's toe.</p><div class="label">The event and choice</div><p class="event">Scene 3: The foot calling Howard by the pet name only Olive uses for him. This recognition causes Howard to steer Gus into a bathing hut, directly leading to the retrieval attempt in Scene 4.</p><div class="label">Hardest action to explain</div><p class="hard">Olive's decision to pin the ankle shut behind Howard's head in Scene 4, which seems overly aggressive given the farce setting, though it serves the plot momentum.</p></div>
+<div class="quotes"><span class="loc">Scene 1 · outcome</span><p class="quoted">Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier.</p><span class="loc">Scene 4 · turn</span><p class="quoted">Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">These two passages establish the mystery (the missing foot) and then show the escalation of the physical comedy and entanglement. The initial mystery propels the action, and the subsequent forced physical interaction is the core action of the farce genre, suggesting the plan's structure is sound.</p></div></div><div class="cell reading editorial"><div class="facts">Editorial reading · Prior context known</div>
+<h3>Nothing material</h3><p class="choice">Keep the misunderstanding at the finish line.</p>
+<div class="response"><div class="label">What they want</div><p class="wants">Howard wants publicity to compete with Poole. Olive wants a third star without her brother embarrassing her. Gus wants back the ring he hid in what he thought was Olive’s costume.</p><div class="label">The event and choice</div><p class="event">The ring goes missing from its box, then rolls out in front of Olive and the press photographer. Gus kneels for it.</p><div class="label">Hardest action to explain</div><p class="hard">Olive accepts a proposal nobody has voiced. The choice is a comic leap, and the private pet name Gus used earlier suggests some familiarity between them.</p></div>
+<div class="quotes"><span class="loc">Scene 3 · outcome</span><p class="quoted">Gus produces a flattened velvet box. There’s a neat little hole in the bottom.</p><span class="loc">Scene 5 · turn</span><p class="quoted">Gus drops to one knee to retrieve it. Olive sees the ring, the man on his knee and the photographer. She says yes.</p></div>
+<div class="response"><div class="label">Why this takes priority</div><p class="why">Gus is retrieving the ring. Olive can read the same action as a proposal, and the photographer gives her an audience. That double meaning costs Howard his publicity. Redundant exposition about the costume is a smaller matter. The chain of actions supports the farce.</p></div></div></div>
+<div class="context"><h3>Producer’s reading</h3><p>The producer accepted the sequence and questioned why Howard describes the foot to Olive when she already knows it.</p><p class="small">Only one version existed.</p></div>
+<div class="note"><b>A reasonable decision to leave the farce alone.</b> Howard needs a photograph. The ring and the race put somebody else in the spotlight. That reversal works. Calling Olive’s pinning the costume aggressive is a matter of taste. Gemma also invented a risk of losing a star. The inspector is considering an application for a third one. That misreading does not invalidate the costume change.</div>
+<p class="small"><a href="#top">Back to top ↑</a></p></section>
+<footer><a href="#top">Back to top ↑</a><a href="records.json">Requests and replies</a><a href="protocol.json">Protocol</a><a href="verification.json">Verification</a></footer></main></body></html>

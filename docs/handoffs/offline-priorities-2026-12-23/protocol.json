@@ -1,0 +1,115 @@
+{
+  "study": "Experiment AC - offline issue selection",
+  "frozen_utc": "2026-12-23T20:14:14.298808+00:00",
+  "model": "gemma4:e4b",
+  "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "ollama": "0.40.22",
+  "settings": {
+    "think": false,
+    "options": {
+      "seed": 3715,
+      "temperature": 0.65,
+      "num_ctx": 6144,
+      "num_predict": 1300
+    },
+    "stream": false,
+    "keep_alive": "3m"
+  },
+  "cap": {
+    "generations": 3,
+    "generated_tokens": 3900,
+    "context_per_request": 6144,
+    "seconds_per_call": 240,
+    "retries": 0,
+    "provider_usd": 0
+  },
+  "sources": {
+    "docs/handoffs/terra-indirect-consequences-2026-12-22/reveal-verification.json": "8ccf9b7c28fdc3b07d32cd18a33d369e7cf601927b93165a0e533a5c7fdcfe4c",
+    "docs/handoffs/terra-indirect-consequences-2026-12-22/plans.json": "ac2f5bfb41fd7d20ca6d76673a6955a0b7c25dc8037d05d62425e450131e58fa",
+    "data/diagnostics/terra-indirect-consequences-2026-12-22/protocol.json": "b7792716173071752ae513aa7e6443ed92960848658daad3a52549a84546dd88",
+    "data/diagnostics/terra-indirect-consequences-2026-12-22/design.json": "ed5489c5dd8755a907a35f485198cc6c2dc823da32a82c1d344b1d99abe6663e"
+  },
+  "editorial_sha256": "cd92848124696a114e69071a00c8bfc64da16f7f23db46ce72e3644f5714a190",
+  "file_sha256": "588edc739ff7b004d6119f9f762f9c77cbe6156b73da8ccd371ac08996442a50",
+  "criteria": [
+    "Use only original prompts, cast and scenes. One isolated local request per story. No external service, previous criticism, prior review, selection, variant, hint or solution. No generation retries.",
+    "Save one priority or nothing material, two verbatim passages and a reason to prefer that focus. A preference alone need not trigger intervention. Freeze choices before discussing solutions.",
+    "Check every quotation verbatim inside one field, then judge whether the passages support the claim. Separate a broken sequence from a missed dramatic opportunity and from taste. Retain unsupported or incomplete answers without correction.",
+    "Compare with the earlier independent producer reading, the later clarification and the pre-run editorial reading separately. A defensible different choice is allowed. No agreement rate or claim about Terra from these familiar texts."
+  ],
+  "instruction": "Review the supplied writing prompt, cast and five-scene story plan as a first reader. Use the genre and the evidence in this text. Answer these four questions briefly in ordinary English.\n\n1. What does each character want, and why?\n2. Which event should materially influence a subsequent decision?\n3. Which character’s behavior or decision is hardest to understand?\n4. If only one story problem could be addressed, which would make the greatest difference to the reader?\n\nChoose at most one priority. If the important choices already make sense, select “nothing material” and name the sequence worth keeping. A surprising choice can have enough support. Distinguish what is shown from what is inferred. Copy two short, exact, continuous passages from the plan, one for the setup and one for what follows. Give each passage by itself without a label or extra quotation marks. Explain why your selection matters more than a smaller omission or a difference in taste. Do not invent missing events, propose a fix or rewrite the plan.",
+  "format": {
+    "type": "object",
+    "properties": {
+      "character_wants": {
+        "type": "string"
+      },
+      "event_and_later_choice": {
+        "type": "string"
+      },
+      "hardest_action": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "broken sequence",
+          "missed opportunity",
+          "nothing material"
+        ]
+      },
+      "main_point": {
+        "type": "string"
+      },
+      "earlier_passage": {
+        "type": "string"
+      },
+      "later_passage": {
+        "type": "string"
+      },
+      "why_this_matters_more": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "character_wants",
+      "event_and_later_choice",
+      "hardest_action",
+      "priority",
+      "main_point",
+      "earlier_passage",
+      "later_passage",
+      "why_this_matters_more"
+    ],
+    "additionalProperties": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "slug": "matinee",
+      "title": "The Saturday Bus",
+      "case": 1,
+      "blind_label": "Plan Two",
+      "user_sha256": "9af289ec3bcf26071a7e999a732939ebc16a06b15f1c47af96d6fee01e41572e",
+      "request_sha256": "ff490b5e6e788012c6de3bec4bac6f1ddad3ad371c9f6166a7c96c30164d78c9"
+    },
+    {
+      "n": 2,
+      "slug": "clock",
+      "title": "The Clock Room",
+      "case": 7,
+      "blind_label": "Plan Two",
+      "user_sha256": "fe9a8b1142691bb829da9c42e76d81cef600fc34d2d7b2c5e72cfdcf18addf78",
+      "request_sha256": "4bc4b1a526161a4d5d3b8138ea65af5e1c8bc7c4ddaa72f1636d8b9007e74b32"
+    },
+    {
+      "n": 3,
+      "slug": "limbs",
+      "title": "Best Foot Forward",
+      "case": 9,
+      "blind_label": "Plan",
+      "user_sha256": "824052272e75cd10010f1564165185e8fa3ea0b506b8a78f644e03157aa20653",
+      "request_sha256": "443005e0b2202da4d6d4b37e5141f21e16a77fb25fed2deb31127ab4c29ced0e"
+    }
+  ]
+}

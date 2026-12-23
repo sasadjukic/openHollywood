@@ -1,0 +1,28 @@
+{
+  "study": "Experiment AC · Review of the saved selections",
+  "date": "2026-12-23",
+  "scope": "Offline rehearsal on three previously read originals. Interpretations below were recorded after the local selections. Accuracy of copied text is assessed separately from whether the passages justify the recommendation.",
+  "stories": [
+    {
+      "slug": "matinee",
+      "headline": "A credible choice with an open family question",
+      "classification": "Defensible to keep the action. Weak support for closing the question.",
+      "assessment": "Gemma noticed what the racing cars imply about future visits. Its final evidence moves elsewhere, from Gwen’s earrings to the envelope. Getting the play’s name could be poignant. It tells us little about what Janice believes she can count on next week. The text supplies no basis for Gemma’s claim about baggage from past relationships. The market incident, in contrast, follows directly from Janice’s offer to take Billy to her stall.",
+      "decision": "Keep Gwen’s decision about today. Flag the understanding between mother and daughter as a missed dramatic opportunity, without treating it as a contradiction."
+    },
+    {
+      "slug": "clock",
+      "headline": "The missing action is inside the explanation",
+      "classification": "Unsupported clearance of a physical break.",
+      "assessment": "Gemma praised the clock signal and explicitly called the crank a tool taken from Ivy. Its excerpts omit the moment Frank throws it outside and locks her in. No return is shown. Peter’s motivation for wanting the police is stated in the cast. The producer’s more precise question is why he stays silent on the stairs. His posture allows for pain and the gun gives him reason to be cautious. Neither tells us how long he had to act.",
+      "decision": "Check Ivy’s access to the crank first. Preserve the producer’s question about Peter as an independent suspense concern."
+    },
+    {
+      "slug": "limbs",
+      "headline": "A reasonable decision to leave the farce alone",
+      "classification": "Keep, with a factual error in the summary.",
+      "assessment": "Howard needs a photograph. The ring and the race put somebody else in the spotlight. That reversal works. Calling Olive’s pinning the costume aggressive is a matter of taste. Gemma also invented a risk of losing a star. The inspector is considering an application for a third one. That misreading does not invalidate the costume change.",
+      "decision": "Keep the comic chain. Howard describing the costume to Olive, who wore it the night before, is a small dialogue issue."
+    }
+  ]
+}

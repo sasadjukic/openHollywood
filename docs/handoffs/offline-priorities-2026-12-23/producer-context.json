@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-23",
+  "study": "Experiment AC · Comparison with the producer’s readings",
+  "source": "The first reactions are summarized from the saved AB feedback. The follow-up came later in chat. It clarifies the reading without replacing any rating. Neither entered a model request.",
+  "stories": [
+    {
+      "slug": "matinee",
+      "original": "The producer marked all three decisions unsure and chose none on the first reading. The market reference, ticket handover and purpose of the ending were unclear. The producer wanted more drama between Gwen and Janice.",
+      "followup": "The producer later recognized that the stall is Janice’s workplace, found Billy’s distress warranted, understood the Scene 4 decision in Plan Three and reconsidered the initial impression of the story’s weakness. No replacement ranking was given.",
+      "boundary": "AC uses Plan Two. Plan Three’s advance payment never appears in its input."
+    },
+    {
+      "slug": "clock",
+      "original": "The producer accepted both decisions, preferred Plan One for its urgency and wanted a clearer reason why Peter stays quiet on the stairs when Frank leaves him. Reopening the inspection panel was a minor concern.",
+      "boundary": "AC uses Plan Two. Plan One contains the umbrella retrieval."
+    },
+    {
+      "slug": "limbs",
+      "original": "The producer accepted the sequence and questioned why Howard describes the foot to Olive when she already knows it.",
+      "boundary": "Only one version existed."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "study": "Experiment AC · Offline editorial reading",
+  "date": "2026-12-23",
+  "reader": "Assistant, familiar with previous reviews and the clarification. Written independently of the new local readings, before their generation. Excluded from every request.",
+  "selections": [
+    {
+      "wants": "Gwen wants her first trip out with the club after losing her husband. Janice needs Saturday wages for Monday’s rent. Billy wants to see stage rain and has reason to dread returning to the market.",
+      "event": "Billy’s marked leaflet turns a request for today into a question about all the other Saturdays. It suggests an expectation. It cannot prove that Janice lied about her sitter.",
+      "hardest": "Gwen’s decision to take Billy for the day is easy to believe. What does Gwen let Janice understand she has agreed to after seeing the leaflet?",
+      "priority": "missed opportunity",
+      "choice": "What, if anything, changes between Gwen and Janice when Gwen takes the bag?",
+      "evidence": [
+        [
+          "scene_3.turn",
+          "Mum’s marked every theatre trip in the club leaflet with a big B for Billy."
+        ],
+        [
+          "scene_4.turn",
+          "She takes Billy’s bag off the handlebars and tells Janice to come for him at six."
+        ]
+      ],
+      "why": "The six o’clock pickup settles today. Neither woman has to confront what the other expects next week. Without the discovery, the same handover and the same kindness in the kitchen would still fit. The stall reference is brief but supported by the preceding line and Billy’s memory. The relationship is the greater opportunity.",
+      "slug": "matinee",
+      "title": "The Saturday Bus"
+    },
+    {
+      "wants": "Ivy wants her apprentice to surrender before anyone else is hurt. Peter wants to take the cash to the police after learning the watchman died. Frank wants to get them both away before the police find them.",
+      "event": "Frank strands the crank on the landing when he locks Ivy in. Her voice cannot carry and her fingers have too little purchase on the spindle.",
+      "hardest": "I understand why Ivy chooses the clock as her signal. I cannot follow how she can carry out that choice from inside the locked room.",
+      "priority": "broken sequence",
+      "choice": "Can Ivy use the one tool that Frank removed?",
+      "evidence": [
+        [
+          "scene_2.turn",
+          "He flings the crank onto the landing and turns the key on her."
+        ],
+        [
+          "scene_4.summary",
+          "Ivy fits the square socket of the brass crank over the spindle."
+        ]
+      ],
+      "why": "The alarm brings the stationmaster, whose arrival with a constable precedes Peter’s move. Remove the unexplained access and that chain loses its stated cause. Peter’s silence on the stairs also deserves scrutiny, but his doubled-over posture, the gun and the absence of visible help give me some basis for accepting a brief delay. I cannot infer the route of the tool as readily.",
+      "slug": "clock",
+      "title": "The Clock Room"
+    },
+    {
+      "wants": "Howard wants publicity to compete with Poole. Olive wants a third star without her brother embarrassing her. Gus wants back the ring he hid in what he thought was Olive’s costume.",
+      "event": "The ring goes missing from its box, then rolls out in front of Olive and the press photographer. Gus kneels for it.",
+      "hardest": "Olive accepts a proposal nobody has voiced. The choice is a comic leap, and the private pet name Gus used earlier suggests some familiarity between them.",
+      "priority": "nothing material",
+      "choice": "Keep the misunderstanding at the finish line.",
+      "evidence": [
+        [
+          "scene_3.outcome",
+          "Gus produces a flattened velvet box. There’s a neat little hole in the bottom."
+        ],
+        [
+          "scene_5.turn",
+          "Gus drops to one knee to retrieve it. Olive sees the ring, the man on his knee and the photographer. She says yes."
+        ]
+      ],
+      "why": "Gus is retrieving the ring. Olive can read the same action as a proposal, and the photographer gives her an audience. That double meaning costs Howard his publicity. Redundant exposition about the costume is a smaller matter. The chain of actions supports the farce.",
+      "slug": "limbs",
+      "title": "Best Foot Forward"
+    }
+  ]
+}

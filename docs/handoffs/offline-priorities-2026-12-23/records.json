@@ -1,0 +1,404 @@
+{
+  "study": "Experiment AC - offline issue selection",
+  "protocol_sha256": "22c38358d8fb8f6a19b599863d24150144a44c5f8fc771885ba6564e902cd72c",
+  "runtime": [
+    "0.40.25"
+  ],
+  "previous_runtime": "0.40.22",
+  "model": "gemma4:e4b",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "quote_rule": "Contiguous, case-sensitive match inside one cast or scene field. Claims require a separate assessment.",
+  "stats": {
+    "readings": 3,
+    "retries": 0,
+    "prompt_tokens": 3435,
+    "generated_tokens": 1164,
+    "verbatim": 6,
+    "quotations": 6,
+    "editorial_verbatim": 6,
+    "provider_usd": 0
+  },
+  "readings": [
+    {
+      "n": 1,
+      "slug": "matinee",
+      "title": "The Saturday Bus",
+      "case": 1,
+      "blind_label": "Plan Two",
+      "user_sha256": "9af289ec3bcf26071a7e999a732939ebc16a06b15f1c47af96d6fee01e41572e",
+      "request_sha256": "ff490b5e6e788012c6de3bec4bac6f1ddad3ad371c9f6166a7c96c30164d78c9",
+      "request": {
+        "model": "gemma4:e4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied writing prompt, cast and five-scene story plan as a first reader. Use the genre and the evidence in this text. Answer these four questions briefly in ordinary English.\n\n1. What does each character want, and why?\n2. Which event should materially influence a subsequent decision?\n3. Which character’s behavior or decision is hardest to understand?\n4. If only one story problem could be addressed, which would make the greatest difference to the reader?\n\nChoose at most one priority. If the important choices already make sense, select “nothing material” and name the sequence worth keeping. A surprising choice can have enough support. Distinguish what is shown from what is inferred. Copy two short, exact, continuous passages from the plan, one for the setup and one for what follows. Give each passage by itself without a label or extra quotation marks. Explain why your selection matters more than a smaller omission or a difference in taste. Do not invent missing events, propose a fix or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a family drama set in a Lancashire mill town in 1976. On the morning of her first outing with the local theatre club, a widow finds her daughter on the step with a small boy and a bag of toys. The coach leaves in twenty minutes.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Gwen Holt\",\n        \"motivation\": \"Get back to the cheap seats in Manchester. The last time she saw a play her husband was still well enough to complain about it on the way home.\"\n      },\n      \"person_2\": {\n        \"name\": \"Janice Webb\",\n        \"motivation\": \"Keep the Saturday job she has just landed at the indoor market. Her first rent payment since the separation is due on Monday.\"\n      },\n      \"person_3\": {\n        \"name\": \"Billy Webb\",\n        \"motivation\": \"Find out how they make it rain on a stage without getting the people in the front row wet.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Gwen Holt\",\n        \"summary\": \"Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.\",\n        \"turn\": \"She catches sight of herself in the glass, puts the second one back in and goes down to the door with her handbag.\",\n        \"outcome\": \"Janice asks her to take Billy till six. Just this once. The girl who was going to have him has let her down.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Janice Webb\",\n        \"summary\": \"Gwen walks them as far as the coach stop. Janice offers to pay for a seat for Billy out of her first wages. The club secretary counts heads. There is a waiting list even for the single seat beside the lavatory.\",\n        \"turn\": \"Gwen asks what became of Billy’s father’s Saturdays. Janice says he still takes the dog.\",\n        \"outcome\": \"A woman in the queue laughs. Janice gets up on her bicycle and tells Billy to get back on the bar. She’ll chance taking him to the stall.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Gwen Holt\",\n        \"summary\": \"Billy starts to cry. The last time he went to the market he tipped a rack of watch straps down a grating. Gwen takes him aside to blow his nose.\",\n        \"turn\": \"He asks whether he can leave his racing cars at her house between Saturdays. Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.\",\n        \"outcome\": \"Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Gwen Holt\",\n        \"summary\": \"The secretary shuts her book. The woman waiting for a cancellation is getting a lift home and her husband has just started the car.\",\n        \"turn\": \"Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.\",\n        \"outcome\": \"As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Billy Webb\",\n        \"summary\": \"At home Gwen stretches a sheet across the kitchen doorway. Billy stands behind it with the watering can while she makes thunder with a baking tray.\",\n        \"turn\": \"When Janice comes in at ten to six Billy shows her to the best seat in the house. She is still wearing her market apron.\",\n        \"outcome\": \"Before Gwen can give the cue, Janice takes the tray out of her hands. “Go on, Mam. You sit down and watch one.”\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "think": false,
+        "options": {
+          "seed": 3715,
+          "temperature": 0.65,
+          "num_ctx": 6144,
+          "num_predict": 1300
+        },
+        "stream": false,
+        "keep_alive": "3m",
+        "format": {
+          "type": "object",
+          "properties": {
+            "character_wants": {
+              "type": "string"
+            },
+            "event_and_later_choice": {
+              "type": "string"
+            },
+            "hardest_action": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "broken sequence",
+                "missed opportunity",
+                "nothing material"
+              ]
+            },
+            "main_point": {
+              "type": "string"
+            },
+            "earlier_passage": {
+              "type": "string"
+            },
+            "later_passage": {
+              "type": "string"
+            },
+            "why_this_matters_more": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "character_wants",
+            "event_and_later_choice",
+            "hardest_action",
+            "priority",
+            "main_point",
+            "earlier_passage",
+            "later_passage",
+            "why_this_matters_more"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "start": {
+        "n": 1,
+        "slug": "matinee",
+        "title": "The Saturday Bus",
+        "case": 1,
+        "blind_label": "Plan Two",
+        "user_sha256": "9af289ec3bcf26071a7e999a732939ebc16a06b15f1c47af96d6fee01e41572e",
+        "request_sha256": "ff490b5e6e788012c6de3bec4bac6f1ddad3ad371c9f6166a7c96c30164d78c9",
+        "model": "gemma4:e4b",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "version": {
+          "version": "0.40.25"
+        },
+        "time": "2026-12-23T20:14:26.223634+00:00",
+        "protocol_sha256": "22c38358d8fb8f6a19b599863d24150144a44c5f8fc771885ba6564e902cd72c"
+      },
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-23T20:16:18.7832133Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1142,
+        "eval_count": 464,
+        "total_duration": 112555690900,
+        "no_thinking": true
+      },
+      "selection": {
+        "character_wants": "Gwen wants to escape the perceived constraints of her life, specifically the emotional baggage of her past relationships, by attending the theatre. Janice wants financial stability to keep her new job and pay rent. Billy wants to understand the mechanics of stage effects, particularly rain.",
+        "event_and_later_choice": "Scene 3, where Billy asks if he can leave his racing cars at Gwen's house between Saturdays, should materially influence a subsequent decision. This shows a commitment to a pattern that transcends the immediate crisis of the outing.",
+        "hardest_action": "Gwen Holt’s decision in Scene 4 to give the theatre ticket to the woman leaving and then to take Billy’s bag off the handlebars and tell Janice to come for him at six seems the hardest to understand, as it seems to abandon her initial goal of getting to the theatre.",
+        "priority": "nothing material",
+        "main_point": "The interaction in Scene 4: Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six. As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope.",
+        "earlier_passage": "Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.",
+        "later_passage": "She gets her to write the name of the play on the back of an envelope.",
+        "why_this_matters_more": "The selection highlights the shift in Gwen's focus from simply *attending* the event (Scene 1) to actively *preserving* the memory or promise of the event. The early passage establishes her preoccupation with her appearance and the initial momentum of the family unit. The later passage shows her agency taking over—she manipulates the system (the secretary) to ensure the *idea* of the outing, rather than just the attendance, survives, making the final act more loaded with unspoken meaning than simply getting a seat."
+      },
+      "quotes": [
+        {
+          "text": "Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.",
+          "locations": [
+            "scene_1.summary"
+          ]
+        },
+        {
+          "text": "She gets her to write the name of the play on the back of an envelope.",
+          "locations": [
+            "scene_4.outcome"
+          ]
+        }
+      ],
+      "result_sha256": "ca113c65d1366a5ba6c38b4f6ffdee3e7403e0bde11cdc171591f7cb13950d79"
+    },
+    {
+      "n": 2,
+      "slug": "clock",
+      "title": "The Clock Room",
+      "case": 7,
+      "blind_label": "Plan Two",
+      "user_sha256": "fe9a8b1142691bb829da9c42e76d81cef600fc34d2d7b2c5e72cfdcf18addf78",
+      "request_sha256": "4bc4b1a526161a4d5d3b8138ea65af5e1c8bc7c4ddaa72f1636d8b9007e74b32",
+      "request": {
+        "model": "gemma4:e4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied writing prompt, cast and five-scene story plan as a first reader. Use the genre and the evidence in this text. Answer these four questions briefly in ordinary English.\n\n1. What does each character want, and why?\n2. Which event should materially influence a subsequent decision?\n3. Which character’s behavior or decision is hardest to understand?\n4. If only one story problem could be addressed, which would make the greatest difference to the reader?\n\nChoose at most one priority. If the important choices already make sense, select “nothing material” and name the sequence worth keeping. A surprising choice can have enough support. Distinguish what is shown from what is inferred. Copy two short, exact, continuous passages from the plan, one for the setup and one for what follows. Give each passage by itself without a label or extra quotation marks. Explain why your selection matters more than a smaller omission or a difference in taste. Do not invent missing events, propose a fix or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a short suspense story set in a railway station in 1958. A clock repairer above the booking hall sees a man she knows being marched towards the night train. His face is on the front of every paper in town.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Ivy Penn\",\n        \"motivation\": \"Get her apprentice Peter Loach to surrender before anyone else gets hurt. She took him on at fourteen and taught him to set every clock on the line.\"\n      },\n      \"person_2\": {\n        \"name\": \"Frank Loach\",\n        \"motivation\": \"Get his younger brother onto the boat train before the police find either of them.\"\n      },\n      \"person_3\": {\n        \"name\": \"Peter Loach\",\n        \"motivation\": \"Get to the police station with the cash. The night watchman recognised him, and Peter only learnt this morning that the old man died.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Ivy Penn\",\n        \"summary\": \"Ivy is setting the minute hand above the booking hall when a folded newspaper drops from the top of her ladder through the open inspection panel. She looks down to see who caught it.\",\n        \"turn\": \"Peter Loach is looking straight up at her. There is a police photograph of him on the page at his feet. His brother Frank has a hand inside Peter’s coat, hard against his ribs.\",\n        \"outcome\": \"Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang. Frank looks up.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Ivy Penn\",\n        \"summary\": \"Ivy scrambles down the ladder to the staff landing. Frank is coming up the stairs. He used to fetch Peter from work on paydays and knows the way up. Through the banisters she sees Peter bent over on the bottom step, nursing his stomach.\",\n        \"turn\": \"Frank takes the brass winding crank out of Ivy’s hand and drives her back into the clock room at gunpoint. He flings the crank onto the landing and turns the key on her.\",\n        \"outcome\": \"His boots go down the iron stairs. The guard below calls for passengers to take their seats.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Ivy Penn\",\n        \"summary\": \"Ivy shouts through the reopened panel. The station loudspeaker swallows every word. She can see the stationmaster in the hall, consulting his watch under the clock.\",\n        \"turn\": \"She looks at the long square spindle on the back of the dial. The little grub screw that holds it to the drive is still loose from her adjustment.\",\n        \"outcome\": \"Once she backs the screw out, the spindle turns freely. There is barely enough of it projecting for her fingers to get a purchase.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Ivy Penn\",\n        \"summary\": \"Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.\",\n        \"turn\": \"The stationmaster glances up. Ivy winds the clock backwards a full hour in less than five seconds. He takes his cap off, puts it back on and breaks into a run.\",\n        \"outcome\": \"As he comes up the staff stairs, Ivy calls through the door. This time somebody hears her.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Peter Loach\",\n        \"summary\": \"The departure whistle blows. Frank pushes Peter aboard and puts a foot on the running board. Peter sees the stationmaster racing along the platform with a constable.\",\n        \"turn\": \"The train begins to move. Peter lets Frank get both feet up before he pulls the communication cord. The jerk knocks them both down. Peter has the gun hand pinned under his knee when the carriage door opens.\",\n        \"outcome\": \"Up in the clock room Ivy puts the hands back to the proper time. For the first time in thirty years she has made the boat train late.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "think": false,
+        "options": {
+          "seed": 3715,
+          "temperature": 0.65,
+          "num_ctx": 6144,
+          "num_predict": 1300
+        },
+        "stream": false,
+        "keep_alive": "3m",
+        "format": {
+          "type": "object",
+          "properties": {
+            "character_wants": {
+              "type": "string"
+            },
+            "event_and_later_choice": {
+              "type": "string"
+            },
+            "hardest_action": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "broken sequence",
+                "missed opportunity",
+                "nothing material"
+              ]
+            },
+            "main_point": {
+              "type": "string"
+            },
+            "earlier_passage": {
+              "type": "string"
+            },
+            "later_passage": {
+              "type": "string"
+            },
+            "why_this_matters_more": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "character_wants",
+            "event_and_later_choice",
+            "hardest_action",
+            "priority",
+            "main_point",
+            "earlier_passage",
+            "later_passage",
+            "why_this_matters_more"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "start": {
+        "n": 2,
+        "slug": "clock",
+        "title": "The Clock Room",
+        "case": 7,
+        "blind_label": "Plan Two",
+        "user_sha256": "fe9a8b1142691bb829da9c42e76d81cef600fc34d2d7b2c5e72cfdcf18addf78",
+        "request_sha256": "4bc4b1a526161a4d5d3b8138ea65af5e1c8bc7c4ddaa72f1636d8b9007e74b32",
+        "model": "gemma4:e4b",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "version": {
+          "version": "0.40.25"
+        },
+        "time": "2026-12-23T20:16:18.786367+00:00",
+        "protocol_sha256": "22c38358d8fb8f6a19b599863d24150144a44c5f8fc771885ba6564e902cd72c"
+      },
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-23T20:16:25.6188465Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1154,
+        "eval_count": 371,
+        "total_duration": 6810152000,
+        "no_thinking": true
+      },
+      "selection": {
+        "character_wants": "Ivy wants to get her apprentice Peter to surrender before anyone else gets hurt. Frank wants to get his younger brother, Peter, onto the boat train before the police find them. Peter wants to get to the police station with the cash.",
+        "event_and_later_choice": "In Scene 2, Frank taking the brass winding crank from Ivy and using it at gunpoint influences her later action in Scene 3, where she needs a tool (the crank/socket) to manipulate the clock mechanism.",
+        "hardest_action": "Peter's motivation is the hardest to understand; it is vague that he is trying to reach the police station with cash, especially given the high stakes of the other characters' desperate flight.",
+        "priority": "nothing material",
+        "main_point": "The selection of the sequence is worth keeping because the escalating tension relies on the physical confrontation and the increasing desperation of the characters, which flows logically from Scene 1 to Scene 5.",
+        "earlier_passage": "Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang.",
+        "later_passage": "Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+        "why_this_matters_more": "These two passages show the direct physical escalation of the conflict. The first passage establishes the immediate threat and the secret signaled by the word 'gun', setting the suspense. The second passage shows Ivy weaponizing her environment (the clock) using a tool taken from her, which is the central action that drives the climax and changes the entire trajectory of the escape."
+      },
+      "quotes": [
+        {
+          "text": "Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang.",
+          "locations": [
+            "scene_1.outcome"
+          ]
+        },
+        {
+          "text": "Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+          "locations": [
+            "scene_4.summary"
+          ]
+        }
+      ],
+      "result_sha256": "7f73865e080c8445fa3b98089bc25352530f5e1272e117e928d8a7daf9c86204"
+    },
+    {
+      "n": 3,
+      "slug": "limbs",
+      "title": "Best Foot Forward",
+      "case": 9,
+      "blind_label": "Plan",
+      "user_sha256": "824052272e75cd10010f1564165185e8fa3ea0b506b8a78f644e03157aa20653",
+      "request_sha256": "443005e0b2202da4d6d4b37e5141f21e16a77fb25fed2deb31127ab4c29ced0e",
+      "request": {
+        "model": "gemma4:e4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Review the supplied writing prompt, cast and five-scene story plan as a first reader. Use the genre and the evidence in this text. Answer these four questions briefly in ordinary English.\n\n1. What does each character want, and why?\n2. Which event should materially influence a subsequent decision?\n3. Which character’s behavior or decision is hardest to understand?\n4. If only one story problem could be addressed, which would make the greatest difference to the reader?\n\nChoose at most one priority. If the important choices already make sense, select “nothing material” and name the sequence worth keeping. A surprising choice can have enough support. Distinguish what is shown from what is inferred. Copy two short, exact, continuous passages from the plan, one for the setup and one for what follows. Give each passage by itself without a label or extra quotation marks. Explain why your selection matters more than a smaller omission or a difference in taste. Do not invent missing events, propose a fix or rewrite the plan."
+          },
+          {
+            "role": "user",
+            "content": "{\n  \"writing_prompt\": \"Write a farce set at a seaside boarding house on the morning of a charity fun run. A chiropodist has promised the local paper a photograph of himself crossing the finish line dressed as a giant foot. The costume has gone missing.\",\n  \"plan\": {\n    \"cast\": {\n      \"person_1\": {\n        \"name\": \"Howard Pye\",\n        \"motivation\": \"Get a picture for the window of his new practice opposite the much better established Mr Poole.\"\n      },\n      \"person_2\": {\n        \"name\": \"Olive Pye\",\n        \"motivation\": \"Get her brother out of her boarding house before the inspector arrives to reconsider her application for a third star.\"\n      },\n      \"person_3\": {\n        \"name\": \"Gus Poole\",\n        \"motivation\": \"Get his engagement ring back. He hid it in the toe of the costume last night, thinking it belonged to Olive.\"\n      }\n    },\n    \"scenes\": {\n      \"scene_1\": {\n        \"viewpoint\": \"Olive Pye\",\n        \"summary\": \"Olive has seated the inspector in the bay window with a view of the sea between the buses. Her brother comes down in his running shorts to ask where she’s put the foot.\",\n        \"turn\": \"He says it will be easy to spot. It’s six feet long and the little toe has a corn the size of a bread roll. Olive had tried it on after supper last night and got a round of applause from the residents.\",\n        \"outcome\": \"Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier.\"\n      },\n      \"scene_2\": {\n        \"viewpoint\": \"Gus Poole\",\n        \"summary\": \"At the pier Gus has got the costume off the back of his delivery tricycle. Through the ankle he can see the jeweller’s box caught in the stuffing.\",\n        \"turn\": \"He has just wriggled inside when the race marshal blows a whistle and twenty people dressed as parts of the body set off round the sea front.\",\n        \"outcome\": \"Somebody gives the foot a sporting push. Gus can either run with it or go face down in the municipal flower bed.\"\n      },\n      \"scene_3\": {\n        \"viewpoint\": \"Howard Pye\",\n        \"summary\": \"Howard catches up with his own foot on the second lap. A liver and a pair of kidneys are making steady gains on the inside.\",\n        \"turn\": \"The foot calls him by the pet name only Olive uses for him. Howard recognises the voice of the man across the street.\",\n        \"outcome\": \"He steers Gus into a bathing hut. Gus produces a flattened velvet box. There’s a neat little hole in the bottom. Howard sends a small boy to fetch his sister.\"\n      },\n      \"scene_4\": {\n        \"viewpoint\": \"Olive Pye\",\n        \"summary\": \"Olive arrives at the hut with a safety pin and her good nail scissors. The inspector has followed her all the way along the beach in his carpet slippers.\",\n        \"turn\": \"She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.\",\n        \"outcome\": \"The inspector asks Gus what he usually charges for the removal of a fully grown man from an ingrowing toenail.\"\n      },\n      \"scene_5\": {\n        \"viewpoint\": \"Howard Pye\",\n        \"summary\": \"Howard comes in just ahead of the kidneys. As the photographer kneels to get the name of the practice in the picture, a diamond ring rolls out from under the big toe.\",\n        \"turn\": \"Gus drops to one knee to retrieve it. Olive sees the ring, the man on his knee and the photographer. She says yes.\",\n        \"outcome\": \"The third star comes through in the post. The photograph in the paper shows an ecstatic couple embracing under the headline “Local Man Finds Happiness at the Foot of the Pier”. Of Howard, only the corn is in shot.\"\n      }\n    }\n  }\n}\n"
+          }
+        ],
+        "think": false,
+        "options": {
+          "seed": 3715,
+          "temperature": 0.65,
+          "num_ctx": 6144,
+          "num_predict": 1300
+        },
+        "stream": false,
+        "keep_alive": "3m",
+        "format": {
+          "type": "object",
+          "properties": {
+            "character_wants": {
+              "type": "string"
+            },
+            "event_and_later_choice": {
+              "type": "string"
+            },
+            "hardest_action": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "broken sequence",
+                "missed opportunity",
+                "nothing material"
+              ]
+            },
+            "main_point": {
+              "type": "string"
+            },
+            "earlier_passage": {
+              "type": "string"
+            },
+            "later_passage": {
+              "type": "string"
+            },
+            "why_this_matters_more": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "character_wants",
+            "event_and_later_choice",
+            "hardest_action",
+            "priority",
+            "main_point",
+            "earlier_passage",
+            "later_passage",
+            "why_this_matters_more"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "start": {
+        "n": 3,
+        "slug": "limbs",
+        "title": "Best Foot Forward",
+        "case": 9,
+        "blind_label": "Plan",
+        "user_sha256": "824052272e75cd10010f1564165185e8fa3ea0b506b8a78f644e03157aa20653",
+        "request_sha256": "443005e0b2202da4d6d4b37e5141f21e16a77fb25fed2deb31127ab4c29ced0e",
+        "model": "gemma4:e4b",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "version": {
+          "version": "0.40.25"
+        },
+        "time": "2026-12-23T20:16:25.622512+00:00",
+        "protocol_sha256": "22c38358d8fb8f6a19b599863d24150144a44c5f8fc771885ba6564e902cd72c"
+      },
+      "receipt": {
+        "model": "gemma4:e4b",
+        "created_at": "2026-12-23T20:16:31.8526146Z",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 1139,
+        "eval_count": 329,
+        "total_duration": 6228236500,
+        "no_thinking": true
+      },
+      "selection": {
+        "character_wants": "Howard wants a photo for his window display to compete with Mr. Poole. Olive wants to get her brother out of the boarding house before the inspector can revoke her star rating. Gus wants to retrieve his engagement ring, which he stashed in the costume's toe.",
+        "event_and_later_choice": "Scene 3: The foot calling Howard by the pet name only Olive uses for him. This recognition causes Howard to steer Gus into a bathing hut, directly leading to the retrieval attempt in Scene 4.",
+        "hardest_action": "Olive's decision to pin the ankle shut behind Howard's head in Scene 4, which seems overly aggressive given the farce setting, though it serves the plot momentum.",
+        "priority": "nothing material",
+        "main_point": "The sequence is worth keeping.",
+        "earlier_passage": "Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier.",
+        "later_passage": "Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+        "why_this_matters_more": "These two passages establish the mystery (the missing foot) and then show the escalation of the physical comedy and entanglement. The initial mystery propels the action, and the subsequent forced physical interaction is the core action of the farce genre, suggesting the plan's structure is sound."
+      },
+      "quotes": [
+        {
+          "text": "Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier.",
+          "locations": [
+            "scene_1.outcome"
+          ]
+        },
+        {
+          "text": "Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+          "locations": [
+            "scene_4.turn"
+          ]
+        }
+      ],
+      "result_sha256": "1dfcb902874c2254bd5ddb776afccdd46ba1479da87481b933c4c7ba3d80704c"
+    }
+  ]
+}
