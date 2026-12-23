@@ -1,0 +1,96 @@
+{
+  "study": "Experiment AD - comparing two approaches to priority review",
+  "date": "2026-12-23",
+  "stage": "Both model batches and masked preliminary assessments complete. Producer first reading and reveal pending.",
+  "public_sha256": {
+    "reader.html": "0e5e021caa868f456b3e8a6fcb6bcaacf43a97b1edb8c0ad57f43c834299bb60",
+    "plans.json": "9e5d6664c5ac8d029f80a4f4c410e4c8a3ca7163fc9704e15ab08ebabf473abf",
+    "README.md": "50b0b56787fced180d08858f2e84fb6f9efc293852daac3ea009cca49430eff8"
+  },
+  "sealed_sha256": {
+    "design.json": "1f5239dd070396ef7689d1ec1d52cc9cb100f505dcf4a85d5a73b124d1aed001",
+    "criteria.json": "fc012b051173c5f14a389bb02bd89db0a48c3f723963267ba04a1133ab25cfbd",
+    "expectations.json": "de35060092bc2ff21c50ecf62801104820c741399ba1c825a2a005f29cd0a20b",
+    "study.py": "fc6a9953e8d3727a6ed6f4bc8768c69d47064e025159393c44207ae2cb8576f3",
+    "protocol.json": "a4027c787491f5fe984002e37d5d4fa6757112aa6aa5e79254eecd90dfffc29b",
+    "terra.complete.json": "4e76deb09d64d7f001c2c83ff8970cc40b8c78d15f6a882f4f4825e4145532ed",
+    "astra.complete.json": "b9110ba439cc6760331d64adab5e357f4ef31a45d49cf643493d6367f7a0f9b1",
+    "records.json": "6b8573ff4cf4acc5068d8ed316a913f98647aa9a50c6e09ce3752a135309e5ce",
+    "masked.json": "fc05be099bdb6f9a837089638dd1a3374bda3cffa870cf5857ce748ea457da37",
+    "pre-reader-assessment.json": "4f2e464700806945ba0670dfcf82100659320b09e74b2785f24062027eac05a0",
+    "audit.py": "96f93753ee7e7267bb5f9eb891a786038cb00e75a24c68a813fa53a779653d5a"
+  },
+  "protocol_sha256": "a4027c787491f5fe984002e37d5d4fa6757112aa6aa5e79254eecd90dfffc29b",
+  "local_record_dir": "data/diagnostics/terra-astra-priorities-2026-12-23",
+  "verified_receipts": 32,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "1.44",
+  "usage": {
+    "terra": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 17716,
+      "cached": 7882,
+      "output": 2787,
+      "reasoning": 0,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 4251.5,
+      "total_generation_ms": 63316,
+      "estimated_usd": "0.0266216",
+      "counted_usd": "0.0266216"
+    },
+    "astra": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 17716,
+      "cached": 7882,
+      "output": 3003,
+      "reasoning": 0,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 6979.5,
+      "total_generation_ms": 115784,
+      "estimated_usd": "0.2216128",
+      "counted_usd": "0.2216128"
+    },
+    "total": {
+      "calls": 32,
+      "valid": 32,
+      "receipts": 32,
+      "missing": 0,
+      "input": 35432,
+      "cached": 15764,
+      "output": 5790,
+      "reasoning": 0,
+      "reported_reasoning_calls": 32,
+      "median_generation_ms": 5158.0,
+      "total_generation_ms": 179100,
+      "estimated_usd": "0.2482344",
+      "counted_usd": "0.2482344"
+    }
+  },
+  "timing_note": "Adapter total_ms includes token count and generation.",
+  "checks": [
+    "Verified all 16 Terra responses before Astra began. Four prompts and 20 scenes match all 32 requests. Two instructions per case and two independent rounds in the same order. Strict output schema and identical ceilings across methods and profiles.",
+    "Verified all receipts, rates, cache accounting, settings, body hashes and slot guards. No invalid results or missing usages.",
+    "Checked the shuffled evidence record, all 32 matched assessments, exclusion of answer text and expectations from reading files, local links and trackers."
+  ],
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1024,
+      820,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "All prompts, characters, 20 complete scenes, 28 text fields, 4 checkboxes, notes across stories, test clipboard, downloaded text, navigation, six widths and print"
+    ]
+  }
+}

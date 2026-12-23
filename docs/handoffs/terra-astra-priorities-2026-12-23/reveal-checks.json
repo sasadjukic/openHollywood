@@ -1,0 +1,61 @@
+{
+  "study": "Experiment AD",
+  "date": "2026-12-23",
+  "stage": "Complete. Neither model advanced. No subsequent calls or automatic revisions.",
+  "frozen_verification_sha256": "b7bb256ad2d60964002e4c344d52ef7b3b4be335e31ad5bfbb3724566c15d866",
+  "revealed_sha256": {
+    "producer-review.md": "106dbb773b9ca893a19756ebedff9b6dd6674a10e9a006ac102b3daa8653921a",
+    "reveal.json": "7d72f72cc5c894ee6c255ebd0344669bd40e34dbc3c394b7087f4cc86c12f5fd",
+    "comparison.html": "03fba7e2e8d7bd1060b8cacb7f3c46e2d461cfbf7073d55e2b481a7382dbe9bb",
+    "results.md": "1114a943e338b335ddf82250349c26903093247573972117c32b0a56f8827051"
+  },
+  "counts": {
+    "terra_open": {
+      "decisions": {
+        "reconsider": 8
+      },
+      "masked_assessments": {
+        "grounded concern": 4,
+        "unnecessary intervention": 2,
+        "plausible but unnecessary intervention": 2
+      }
+    },
+    "terra_priority": {
+      "decisions": {
+        "reconsider": 4,
+        "keep": 4
+      },
+      "masked_assessments": {
+        "grounded concern": 4,
+        "supported keep": 4
+      }
+    },
+    "astra_open": {
+      "decisions": {
+        "reconsider": 6,
+        "keep": 2
+      },
+      "masked_assessments": {
+        "grounded concern": 4,
+        "optional opportunity": 2,
+        "supported keep": 2
+      }
+    },
+    "astra_priority": {
+      "decisions": {
+        "reconsider": 4,
+        "keep": 4
+      },
+      "masked_assessments": {
+        "grounded concern": 4,
+        "supported keep": 4
+      }
+    }
+  },
+  "design_exception": "Private boots expectation names Olive and Howard. Neither appeared in any request. Retain the descriptive comparison, exclude the planned minor omission check.",
+  "checks": [
+    "Verified all original public and sealed hashes. Matched the 32 replies, roles, assignments, assessments, expectations, instructions, plan inputs and counts. Preserved original assessments and six follow-up flags.",
+    "Playwright offline in Chrome. Verified all 32 visible responses and their associated assessments, 20 scenes, method and round filters, story navigation and browser history. Six widths from 320 to 1440 px. All responses present for print.",
+    "Verified UTF-8, file endings, local links, anchors and tracker references."
+  ]
+}

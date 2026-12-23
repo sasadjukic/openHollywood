@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment AD · First reading · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:805px){nav{grid-template-columns:1fr 1fr}}
+.intro{margin-bottom:1.45rem}
+.seed{max-width:61rem;margin:0 auto 1.6rem;border-block:1px solid #d8d8c9;padding:.25rem 0}
+.seed>div{display:grid;grid-template-columns:minmax(7rem,1fr) 5fr;gap:.65rem;align-items:baseline;padding:.65rem .35rem}
+.seed>div+div{border-top:1px solid #e7e5d9}
+.seed p{font-size:1.05rem}
+.seed .tag{letter-spacing:.075em}
+.heads,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads{position:sticky;top:0;z-index:2;color:var(--paper);background:var(--forest);border-radius:.28rem;box-shadow:0 3px 9px #20372b10;font:600 .9rem/1.25 var(--ui);letter-spacing:.03em;text-align:center}
+.heads>div{padding:.82rem}
+.heads>div+div{border-left:1px solid #739889}
+.copy{padding:.5rem 1.55rem .25rem 1.2rem;overflow-wrap:anywhere}
+.copy+.copy{border-left:1px solid var(--line);padding-left:1.65rem}
+.copy b{font-weight:600;color:var(--pine)}
+.copy h3{display:none}
+.copy p+p{margin-top:.6rem}
+.group{padding:1.35rem 0;scroll-margin-top:3rem}
+.group h2{margin:0 0 .34rem .1rem}
+.group h2:after{display:none}
+.group h2:before{content:'';height:1px;background:var(--line);flex:0 0 1rem}
+.group:nth-of-type(odd){background:#f6f5ec70}
+.view{font:600 .84rem/1.38 var(--ui);color:var(--soft);margin-bottom:.62rem}
+.mode{font:600 .88rem/1.35 var(--ui);color:var(--pine);display:flex;align-items:center;gap:.36rem;cursor:pointer}
+.mode input{accent-color:var(--pine);width:1rem;height:1rem}
+article:has(.mode input:checked) :is(.cast,.view,.summary){display:none}
+article:has(.mode input:checked) .turn{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 .65rem;flex-wrap:wrap;gap:.5rem}
+.toolbar .jump{font-size:.81rem;display:flex}
+.rank{display:flex;gap:.42rem;flex-wrap:wrap;margin:.65rem 0;align-items:center}
+.rank b{color:var(--forest);min-width:7rem;font-size:.88rem}
+.rank .none{padding:.42rem .6rem}
+.entry textarea{margin-top:.35rem}
+.entryhead{margin-bottom:.4rem}
+.dialogtop,.dialogfoot{z-index:1}
+.entryhead .result{font-size:.77rem}
+.jump a{min-width:1.85rem}
+@media(max-width:820px){.copy,.copy+.copy{padding:.3rem .8rem}.toolbar .jump{display:none}.group{padding:.96rem 0}.seed p{font-size:1rem}}
+@media(max-width:650px){.seed>div{display:block}.seed .tag{display:block;margin:.2rem 0}.heads{display:none}.twins{grid-template-columns:minmax(0,1fr);gap:.5rem}.copy,.copy+.copy{background:#fffef8;padding:.8rem .83rem .95rem;border:1px solid var(--line);border-radius:.3rem}.copy h3{display:block;margin-bottom:.45rem}.group h2{margin:0 0 .45rem}.toolbar{margin-bottom:.25rem}.rank b{min-width:100%}.rank .none{font-size:.77rem;padding:.34rem .4rem}.rank{gap:.3rem}.entryhead{flex-direction:column;align-items:flex-start;gap:.25rem}.entry textarea{min-height:4.5rem}.dialogfoot .line{gap:.35rem}.intro{margin:1.5rem auto 1rem}.seed{margin-bottom:1.1rem}nav a{font-size:.81rem}.brand{font-size:.66rem}h1{font-size:2.25rem}}
+@media print{.toolbar,.mode,.guide,.heads{display:none}.group,.intro,.seed{padding:.4rem 0;margin:0 auto}.seed p{font-size:9pt}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.copy,.copy+.copy{padding:.26rem .65rem}.copy p+p{margin-top:.25rem}.copy h3{display:block;margin-bottom:.22rem}.cast,.view,.summary{display:block!important}.view{font-size:8pt}}
+main{max-width:1260px}
+header{gap:.5rem}
+nav a{font-size:.95rem}
+.intro{max-width:48rem}
+.intro .guide{margin:1.1rem 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(17rem,1fr);gap:clamp(1.2rem,3vw,2.75rem);align-items:start}
+.readrow{border-top:1px solid var(--line);padding:1.45rem 0}
+.readrow h2{margin:.1rem 0 .8rem}
+.text p+p{margin-top:.62rem}.text b{color:var(--pine)}
+.notefield{font:500 .86rem/1.45 var(--ui);color:var(--soft);display:block}
+.notefield textarea{margin-top:.65rem;min-height:7rem;font:400 .98rem/1.52 var(--ui);border-color:#ced5c9;background:#fffefc}
+.notefield textarea:not(:placeholder-shown){border-left:3px solid var(--pine);background:#f5f8ef}
+input[type=checkbox]{accent-color:var(--pine);height:1rem;width:1rem}
+.check{display:flex;align-items:center;gap:.45rem;font:520 .9rem/1.4 var(--ui);color:var(--pine);margin-top:.75rem}
+.overall{background:#f1f3e9;padding:1rem 1.25rem;border-radius:.4rem;align-items:center}
+.overall p{font-size:1.05rem}.overall .notefield textarea{min-height:6rem}
+.notesbar{border-block:1px solid var(--line);position:sticky;top:0;z-index:3;background:var(--paper);padding:.64rem 0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;font:600 .87rem/1.45 var(--ui);color:var(--pine)}
+.notesbar .jump{display:flex;flex-wrap:wrap}
+.notesbar .jump a{font-size:.84rem;padding:.34rem .6rem}
+.readrow,.overall{scroll-margin-top:5rem}
+.readrow:target h2,.overall:target h2{color:var(--pine)}
+#export{font:400 .97rem/1.5 var(--ui);border:none;background:#fffef8;min-height:40vh;border-radius:0;padding:1.15rem 1.5rem}
+.tail a:last-child{margin-left:auto}
+.stamp{font:500 .82rem/1.5 var(--ui);padding:.8rem 0;color:var(--soft)}
+.js .counter{padding-inline:.48rem}
+@media(max-width:760px){.workspace{grid-template-columns:1fr;gap:.92rem}.notefield textarea,.overall .notefield textarea{min-height:4.7rem;margin-top:.34rem;font-size:1rem}.brand .series{display:none}.notesbar .jump{gap:.24rem}.notesbar .jump a{padding:.33rem .42rem}.notesbar .btn{font-size:.78rem;padding:.42rem .52rem}.readrow{padding:1.25rem 0}.overall{padding:.85rem}.intro .guide{font-size:.88rem}.notesbar .long{display:none}.tail{font-size:.84rem}.stamp{font-size:.79rem}}
+@media(max-width:400px){.notesbar .jump a{padding:.28rem .36rem}.notesbar{gap:.35rem}.notesbar .btn{font-size:.76rem}nav a{font-size:.86rem}}
+@media print{.notesbar,.notefield,.overall,.stamp,.help{display:none}.workspace{display:block}.readrow{break-inside:avoid;padding:.5rem 0}.text p+p{margin-top:.25rem}.intro{margin-bottom:.65rem}article{break-before:page}article:first-of-type{break-before:auto}}
+.notesbar{gap:.42rem}.notesbar .jump{display:flex}
+.tail a,.tail button{min-height:2.6rem}
+.tracker{display:inline-block;border-radius:50%;background:var(--pine);height:.42rem;width:.42rem;margin-left:.4rem;vertical-align:middle}
+nav a:not(.noted) .tracker{display:none}
+@media(max-width:490px){.notesbar .btn{display:none}.notesbar .jump{width:100%;justify-content:space-between;gap:.17rem}.notesbar .jump a{min-width:1.62rem;padding:.42rem .31rem}.dialogfoot .btn{font-size:.76rem}.dialogfoot .line{flex-wrap:wrap}.tail .btn{margin-left:0}.intro .prompt{font-size:1.035rem}}
+@media print{.notesbar .jump{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Experiment AD</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+
+<nav aria-label="Fresh story plans">
+<a href="#corner"><span>01</span>The Blue Corner<i class="tracker" aria-hidden="true"></i></a>
+<a href="#boots"><span>02</span>The Spare Pair<i class="tracker" aria-hidden="true"></i></a>
+<a href="#harness"><span>03</span>A Mare Called Sunday<i class="tracker" aria-hidden="true"></i></a>
+<a href="#extension"><span>04</span>Extension Twelve<i class="tracker" aria-hidden="true"></i></a>
+</nav>
+<article id="corner" aria-labelledby="corner-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Family drama</p>
+<h1 id="corner-title">The Blue Corner</h1>
+<p class="prompt">Write a family drama set in a small Welsh boxing hall in 1982. A father who once fought there himself is working his son’s corner for the last time. Between rounds the son asks him to do something they have never discussed in public.</p>
+<p class="guide">Write down what strikes you as you read. At the end, pick the one issue you’d address first, if any. You can leave the plan as written.</p></div>
+<div class="notesbar"><div class="jump"><a href="#corner-cast">Cast</a><a href="#corner-1" aria-label="Scene 1">1</a><a href="#corner-2" aria-label="Scene 2">2</a><a href="#corner-3" aria-label="Scene 3">3</a><a href="#corner-4" aria-label="Scene 4">4</a><a href="#corner-5" aria-label="Scene 5">5</a><a href="#corner-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="corner-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Emlyn Price</b> <span>See his boy finish the one fight he could never finish himself. In this hall people still call Emlyn the man who sat out the last round.</span></p>
+<p><b>Gareth Price</b> <span>Get the deposit on a van out of tonight’s purse and quit boxing. Gareth has promised his sister she will never have to watch him fight again.</span></p>
+<p><b>Ceri Price</b> <span>Start the Monday bread round with her brother in the driving seat. She has paid for the first week’s stock and told the bakery they have a van.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The Blue Corner · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Ceri Price</h2><div class="text"><p class="summary">Ceri has spent half the afternoon painting PRICE &amp; PRICE on a piece of hardboard to see how it will look on the van. Her father finds it in the boot of her car when he goes looking for the bucket.</p><p><b>Turn</b> <span>He asks which of them is going to tell Gareth that the first Price ought to be the one who gets up at three to load the bread.</span></p><p><b>Outcome</b> <span>Ceri laughs. He knows about the business after all. Then he asks what shift she’ll put Gareth on the morning after his next fight.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The Blue Corner · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Emlyn Price</h2><div class="text"><p class="summary">In the dressing room Emlyn wraps Gareth’s hands. The sound of the crowd comes up through the pipes. A man in the lavatory is telling the story about the night Emlyn stayed on his stool.</p><p><b>Turn</b> <span>Gareth asks if his father still thinks about that night. “Only when somebody asks me.” Emlyn pulls the tape tight enough for Gareth to wince.</span></p><p><b>Outcome</b> <span>Gareth asks him for a promise. If he ever asks to be taken out, Emlyn will do it himself. He can bear losing. He can’t bear the whole room watching him ask twice. His father gives him his word.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The Blue Corner · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Gareth Price</h2><div class="text"><p class="summary">After the fifth round Gareth sits down in the blue corner. He has been paid a flat purse. There is nothing extra for getting through the sixth.</p><p><b>Turn</b> <span>“Do it for me, Dad.” Emlyn bends closer. Gareth looks him in the eye. “I want out.”</span></p><p><b>Outcome</b> <span>Emlyn calls the referee over. The referee waits with a hand on the top rope.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The Blue Corner · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Emlyn Price</h2><div class="text"><p class="summary">Somebody in the cheap seats shouts that it runs in the family. Emlyn turns and picks out the man who said it. He used to bring him his wages in a little brown envelope.</p><p><b>Turn</b> <span>Emlyn tells the referee he only wanted a loose strip of tape cut off the glove. He pulls the stool away.</span></p><p><b>Outcome</b> <span>Gareth gets to his feet for the last round. His sister is standing in the aisle, the van dealer’s envelope folded lengthways in her fist.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The Blue Corner · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Ceri Price</h2><div class="text"><p class="summary">Gareth goes the distance and loses on points. He gives Ceri his purse for the van. As she counts the notes, the promoter comes into the dressing room with a date for another fight and an offer of twice the money.</p><p><b>Turn</b> <span>The promoter asks who has the last word on whether Gareth boxes again. Gareth nods towards his father. “Same as always.”</span></p><p><b>Outcome</b> <span>On Monday morning, before the first loaf goes out, Ceri finds her father in the passenger seat of the van. Gareth has asked him to come along and learn the round.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The Blue Corner · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="corner-overall"><div><h2 class="tag">Overall</h2><p>Which moment would make the most difference to the reader if it changed? Tell us why, or mark the plan as sound.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · First priority<textarea rows="4" aria-label="The Blue Corner · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#corner">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#boots">The Spare Pair →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="boots" aria-labelledby="boots-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Farce</p>
+<h1 id="boots-title">The Spare Pair</h1>
+<p class="prompt">Write a farce set in a Yorkshire village in 1964. The new vicar is due to bless the first ball at the opening of the bowling green. His boots have just won a prize in the village produce show.</p>
+<p class="guide">Write down what strikes you as you read. At the end, pick the one issue you’d address first, if any. You can leave the plan as written.</p></div>
+<div class="notesbar"><div class="jump"><a href="#boots-cast">Cast</a><a href="#boots-1" aria-label="Scene 1">1</a><a href="#boots-2" aria-label="Scene 2">2</a><a href="#boots-3" aria-label="Scene 3">3</a><a href="#boots-4" aria-label="Scene 4">4</a><a href="#boots-5" aria-label="Scene 5">5</a><a href="#boots-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="boots-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Elsie Duck</b> <span>Win the prize for the most imaginative use of a household object. She has lost three years running to a man who makes bagpipes out of hot-water bottles.</span></p>
+<p><b>Lionel Pike</b> <span>Get through his first public engagement as vicar looking every bit as dignified as his predecessor. The parish photographer has promised him a print for his mother.</span></p>
+<p><b>Stan Duck</b> <span>Get his wife’s entry out of the show tent before the owner of the boots sees what he has done to them.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="The Spare Pair · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Stan Duck</h2><div class="text"><p class="summary">Stan has been up since six making drainage holes in a pair of black boots. His wife fills them with compost and plants them with trailing lobelia.</p><p><b>Turn</b> <span>The new vicar comes round in his stocking feet to ask when Stan expects to finish putting the new heels on his boots.</span></p><p><b>Outcome</b> <span>Through the kitchen window Stan watches Elsie get on the bus with a boot on each knee.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="The Spare Pair · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Elsie Duck</h2><div class="text"><p class="summary">At the show tent the bagpipes are leaking. The judge asks Elsie whether her entry would be any use to a man with bunions.</p><p><b>Turn</b> <span>“Plenty of room now,” she says, and lets him feel up through the sole. He gives her the red rosette.</span></p><p><b>Outcome</b> <span>Stan arrives just as the photographer asks Elsie to put her head between the boots. He whispers whose feet belong in them.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="The Spare Pair · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Lionel Pike</h2><div class="text"><p class="summary">Lionel has tried on his predecessor’s spare pair from the vestry cupboard. With half a parish magazine stuffed in the toes he can just about make them go forwards.</p><p><b>Turn</b> <span>On the way to the green he gets overtaken by his left boot. It comes to rest under the trestle where Elsie is having her photograph taken.</span></p><p><b>Outcome</b> <span>Lionel looks under the tablecloth. His own boots are looking down at him.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="The Spare Pair · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Elsie Duck</h2><div class="text"><p class="summary">Elsie tips the plants into the silver cup awarded for the biggest marrow. Stan shakes the loose soil out of the boots and helps Lionel into them behind the tea urn.</p><p><b>Turn</b> <span>The judge catches them. An exhibit removed before four forfeits the prize. Elsie asks if there is anything in the rules about an exhibit going for a short walk.</span></p><p><b>Outcome</b> <span>The judge takes the rules down to the green. Elsie follows with the red rosette and pins it to the back of Lionel’s trouser leg.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="The Spare Pair · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Lionel Pike</h2><div class="text"><p class="summary">Lionel blesses the ball. At the far end of the green a little girl asks why the vicar has got two blue flowers growing out of his heels.</p><p><b>Turn</b> <span>The judge goes down on his knees, examines the surviving lobelia and rules that the exhibit is still in flower and has to be back on display immediately.</span></p><p><b>Outcome</b> <span>Lionel has to stand in the show tent until four. At a quarter to, a woman asks Elsie if he’d do well against a north-facing wall.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="The Spare Pair · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="boots-overall"><div><h2 class="tag">Overall</h2><p>Which moment would make the most difference to the reader if it changed? Tell us why, or mark the plan as sound.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · First priority<textarea rows="4" aria-label="The Spare Pair · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#boots">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#harness">A Mare Called Sunday →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="harness" aria-labelledby="harness-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Western</p>
+<h1 id="harness-title">A Mare Called Sunday</h1>
+<p class="prompt">Write a Western set in New Mexico Territory in 1889. A fugitive rides into a horse dealer’s yard with her husband’s watch in his pocket. He needs a fresh mount to get across the river before dark.</p>
+<p class="guide">Write down what strikes you as you read. At the end, pick the one issue you’d address first, if any. You can leave the plan as written.</p></div>
+<div class="notesbar"><div class="jump"><a href="#harness-cast">Cast</a><a href="#harness-1" aria-label="Scene 1">1</a><a href="#harness-2" aria-label="Scene 2">2</a><a href="#harness-3" aria-label="Scene 3">3</a><a href="#harness-4" aria-label="Scene 4">4</a><a href="#harness-5" aria-label="Scene 5">5</a><a href="#harness-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="harness-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Rosa Leyva</b> <span>Find her husband Mateo. He left before dawn to collect a debt from a mine owner upriver. His watch never leaves his vest.</span></p>
+<p><b>Wes Laird</b> <span>Reach his brother’s camp on the far bank with the mine payroll. His own horse has gone lame.</span></p>
+<p><b>Benito Leyva</b> <span>Ride out with his aunt to look for his uncle. At sixteen he is tired of being given a place by the window and a good view of other people going off to do things.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Benito Leyva</h2><div class="text"><p class="summary">Benito is sweeping up oats when a rider leads a limping chestnut through the gate. The man has a gun out and a leather bag tied across the saddle. A watch falls out of his pocket as he stoops to loosen the cinch.</p><p><b>Turn</b> <span>Benito knows the watch by the little gold tooth his uncle soldered into the gap in the case. He goes for the shotgun behind the scales.</span></p><p><b>Outcome</b> <span>His aunt knocks his hand aside. She points across the yard at the man’s second gun, already in his left hand.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Rosa Leyva</h2><div class="text"><p class="summary">Laird says he left Mateo sitting up against a cottonwood with a hole in his side. He will give them directions when he has a clear start. He asks for the grey gelding in the near stall.</p><p><b>Turn</b> <span>Rosa says the grey is worth thirty dollars. Laird cocks the gun. “Then you’re about to lose thirty dollars.”</span></p><p><b>Outcome</b> <span>He tells Benito to saddle the grey and starts moving the payroll off the chestnut.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Benito Leyva</h2><div class="text"><p class="summary">Benito finds the grey standing with his nose in Sunday’s mane. Mateo has been taking the two of them down to the only ford for twenty miles every morning for a month.</p><p><b>Turn</b> <span>The grey can swim it now. Sunday still backs away from the water even with Mateo leading her in. On Tuesday she ran half a mile up the bank with him hanging off one stirrup.</span></p><p><b>Outcome</b> <span>Laird is coming across the yard. Benito gets the saddle blanket over the grey’s back.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Rosa Leyva</h2><div class="text"><p class="summary">Rosa pulls the blanket off. She brings out Sunday, the best cutting mare she has ever bred. She has just turned down a hundred and eighty dollars for her.</p><p><b>Turn</b> <span>“You want to beat the light, take the fast one.” She saddles the mare herself. Laird makes her step away before he puts a foot in the stirrup.</span></p><p><b>Outcome</b> <span>At the gate he calls back that Mateo is near the second bend above the ford. Rosa slaps Sunday hard on the rump and the mare takes off at a gallop.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Benito Leyva</h2><div class="text"><p class="summary">Rosa throws Benito the reins of the grey and rides out bareback on the bay she keeps for herself. He catches up with her at the second bend, where she has her hand pressed hard against the bloody cloth under Mateo’s belt.</p><p><b>Turn</b> <span>Downstream a rider splashes into the shallows, turns a tight circle and comes back out. Benito looks to his aunt. She tells him to get his uncle across the saddle.</span></p><p><b>Outcome</b> <span>On the way up to the house they hear a man trying to coax a horse into the river. Benito gives a fair imitation of the horse. Mateo claps a hand to his side. “Don’t make me laugh, you little bastard.”</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="A Mare Called Sunday · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="harness-overall"><div><h2 class="tag">Overall</h2><p>Which moment would make the most difference to the reader if it changed? Tell us why, or mark the plan as sound.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · First priority<textarea rows="4" aria-label="A Mare Called Sunday · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#harness">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#extension">Extension Twelve →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+<article id="extension" aria-labelledby="extension-title">
+<div class="intro"><p class="tag">First reading &nbsp; / &nbsp; Suspense</p>
+<h1 id="extension-title">Extension Twelve</h1>
+<p class="prompt">Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.</p>
+<p class="guide">Write down what strikes you as you read. At the end, pick the one issue you’d address first, if any. You can leave the plan as written.</p></div>
+<div class="notesbar"><div class="jump"><a href="#extension-cast">Cast</a><a href="#extension-1" aria-label="Scene 1">1</a><a href="#extension-2" aria-label="Scene 2">2</a><a href="#extension-3" aria-label="Scene 3">3</a><a href="#extension-4" aria-label="Scene 4">4</a><a href="#extension-5" aria-label="Scene 5">5</a><a href="#extension-overall">Overall</a></div><button class="btn hidejs" data-notes>All notes</button></div>
+<section class="readrow workspace" id="extension-cast"><div><h2 class="tag">Characters</h2><div class="text"><p><b>Pat Keane</b> <span>Get her younger sister Winnie safely out of the store. Winnie went into hiding three weeks ago and made Pat promise never to tell her husband where she was staying.</span></p>
+<p><b>Winnie Croft</b> <span>Get out without leading her husband to the couple who took her in. She has come to collect the wages the store owes her.</span></p>
+<p><b>Des Croft</b> <span>Make Winnie come home before her father arrives for Christmas dinner. He told the family she had been away looking after an aunt.</span></p></div></div>
+<label class="notefield">Characters · Notes<textarea rows="4" aria-label="Extension Twelve · Characters notes" data-topic="Characters" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-1"><div><h2 class="tag">Scene 1 &nbsp; / &nbsp; Winnie Croft</h2><div class="text"><p class="summary">Winnie recognises Des by the split seam down the back of his overcoat. He is at the cash office on the fourth floor, showing the girl at the grille a photograph. Winnie ducks behind a little cardboard post office in Toys.</p><p><b>Turn</b> <span>A child leaves the receiver dangling on the red telephone inside. When Winnie picks it up to put it back she hears her sister asking for a number.</span></p><p><b>Outcome</b> <span>Winnie whispers that Des is here. Pat makes her keep talking while she finds the old extension on her board.</span></p></div></div>
+<label class="notefield">Scene 1 · Notes<textarea rows="4" aria-label="Extension Twelve · Scene 1 notes" data-topic="Scene 1" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-2"><div><h2 class="tag">Scene 2 &nbsp; / &nbsp; Pat Keane</h2><div class="text"><p class="summary">The extension is pencilled in as Father Christmas. Pat spent her first December on the board telling children the reindeer were asleep. The wire was supposed to come out when they built the new grotto.</p><p><b>Turn</b> <span>Pat asks Winnie if Des knows she used to work in the wrapping room. Winnie says he never once asked where she went when she left him in bed every morning.</span></p><p><b>Outcome</b> <span>They agree to meet in the basement wrapping room. Its yard door opens onto the street where the last delivery vans are loading.</span></p></div></div>
+<label class="notefield">Scene 2 · Notes<textarea rows="4" aria-label="Extension Twelve · Scene 2 notes" data-topic="Scene 2" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-3"><div><h2 class="tag">Scene 3 &nbsp; / &nbsp; Des Croft</h2><div class="text"><p class="summary">The girl at the grille gives Des the photograph back. No, she can’t tell him whether his wife has been paid. She points out the public telephones if he wants to try her at home.</p><p><b>Turn</b> <span>Des rings the store from one of the booths and asks for his sister-in-law on the switchboard. He can hear the closing announcement twice, once in the booth and a fraction later down the receiver.</span></p><p><b>Outcome</b> <span>Pat says she hasn’t seen Winnie since November. Des puts the phone down as the last shoppers are being shepherded to the main doors.</span></p></div></div>
+<label class="notefield">Scene 3 · Notes<textarea rows="4" aria-label="Extension Twelve · Scene 3 notes" data-topic="Scene 3" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-4"><div><h2 class="tag">Scene 4 &nbsp; / &nbsp; Winnie Croft</h2><div class="text"><p class="summary">Winnie comes down the staff stairs. The wrapping room smells of hot string and there is a sheet of brown paper spread out on the cutting table. A pair of scissors holds one corner flat.</p><p><b>Turn</b> <span>Des is sitting on the other end of the table with his feet on a stool. He has already shot the bolt on the yard door. “Your dad’s coming on the eleven ten.”</span></p><p><b>Outcome</b> <span>Winnie backs up to the stairs. Des gets there first. When he takes her by the wrist she can feel the little ridge where his wedding ring was cut and soldered back together.</span></p></div></div>
+<label class="notefield">Scene 4 · Notes<textarea rows="4" aria-label="Extension Twelve · Scene 4 notes" data-topic="Scene 4" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-5"><div><h2 class="tag">Scene 5 &nbsp; / &nbsp; Pat Keane</h2><div class="text"><p class="summary">Pat comes down the stairs carrying the heavy box of tips the staff have been collecting for the lift boys. She hears Winnie ask Des whether he still wants her to come home.</p><p><b>Turn</b> <span>He says yes. Winnie tells him to take his hand off her and open the door for her like he used to. He draws the bolt and lets in a slice of cold air. Pat hurls the box through the gap.</span></p><p><b>Outcome</b> <span>Two van drivers look round at the crash of coins on the cobbles. Winnie hangs on to the brass handle. When Des tries to prise her fingers off it, both men come running.</span></p></div></div>
+<label class="notefield">Scene 5 · Notes<textarea rows="4" aria-label="Extension Twelve · Scene 5 notes" data-topic="Scene 5" placeholder="Optional"></textarea></label></section>
+<section class="readrow workspace" id="extension-overall"><div><h2 class="tag">Overall</h2><p>Which moment would make the most difference to the reader if it changed? Tell us why, or mark the plan as sound.</p>
+<label class="check"><input type="checkbox"> No significant concerns</label></div>
+<label class="notefield">Overall · First priority<textarea rows="4" aria-label="Extension Twelve · Overall notes" data-topic="Overall" placeholder="Optional"></textarea></label></section>
+<div class="tail"><a href="#extension">Back to top ↑</a><button class="btn primary hidejs" data-notes>Reading notes</button><a href="#corner">The Blue Corner →</a></div>
+<p class="stamp">Notes stay in this tab. Copy or save them before closing or reloading.</p></article>
+</main>
+<dialog aria-labelledby="title-notes">
+<div class="dialogtop"><div class="line"><h2 id="title-notes">Reading notes</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<p class="help">Copy your notes into chat to share them. Nothing is sent automatically. Return to a plan to edit your notes.</p></div>
+<textarea readonly id="export" aria-label="Notes for all plans" placeholder="Your observations will appear here."></textarea>
+<div class="dialogfoot"><p class="feedback" role="status"></p><div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div></div>
+</dialog>
+<script>
+(()=>{
+const $=(q,x=document)=>x.querySelector(q)
+const all=(q,x=document)=>Array.from(x.querySelectorAll(q))
+const stories=all('article'),links=all('nav a'),dialog=$('dialog'),feedback=$('.feedback'),output=$('#export')
+function note(story){
+ const lines=all('[data-topic]',story).filter(x=>x.value.trim()).map(x=>x.dataset.topic+' — '+x.value.trim())
+ if($('.check input',story).checked)lines.push('No significant concerns')
+ return lines.length?[$('h1',story).textContent,...lines].join('\n'):''
+}
+function update(){
+ stories.forEach((s,i)=>links[i].classList.toggle('noted',!!note(s)))
+ const notes=stories.map(note).filter(Boolean)
+ $('#count').textContent=notes.length+' / 4'
+ output.value=notes.length?'Experiment AD · First reading\n\n'+notes.join('\n\n'):''
+ feedback.textContent=''
+}
+function show(){
+ const id=location.hash.slice(1),current=stories.find(x=>x.id===id.split('-')[0])||stories[0]
+ stories.forEach((s,i)=>{
+   s.classList.toggle('current',s===current)
+   if(s===current)links[i].setAttribute('aria-current','page')
+   else links[i].removeAttribute('aria-current')
+ })
+ const target=document.getElementById(id)
+ if(target&&target!==current&&current.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+ update()
+}
+for(const a of all('a[href^="#"]'))a.onclick=ev=>{if(location.hash===a.hash){ev.preventDefault();show()}}
+addEventListener('hashchange',show)
+for(const btn of all('[data-notes]'))btn.onclick=()=>{update();dialog.showModal();output.scrollTop=0}
+$('main').addEventListener('input',update)
+$('.close').onclick=()=>dialog.close()
+function ready(){if(!output.value)feedback.textContent='Add a note or mark a plan as having no significant concerns.';return !!output.value}
+$('#copy').onclick=async()=>{
+ if(!ready())return
+ try{await navigator.clipboard.writeText(output.value);feedback.textContent='Copied. Paste your notes into chat.'}
+ catch{output.focus();output.select();feedback.textContent='Copy the selected text and paste it into chat.'}
+}
+$('#download').onclick=()=>{
+ if(!ready())return
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([output.value+'\n'],{type:'text/plain;charset=utf-8'}))
+ a.download='Open-Hollywood-Experiment-AD-notes.txt';a.href=url;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+ feedback.textContent='Check your downloads for the text file.'
+}
+document.documentElement.classList.add('js')
+show()
+})()
+</script>
+</body>
+</html>
