@@ -96,6 +96,10 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment AA · Terra writes the questions · COMPLETE · 2026-12-22.** Four selected observations yielded four questions before Terra saw any revision. All seven verdict pairs agreed. Terra recognized two of three changes twice and rejected the unsupported date conflict twice. The question about Cathy’s reasons missed the public consequence of her decision. A repeated verdict alone cannot justify another rewrite. [Results](../docs/handoffs/terra-question-design-2026-12-22/comparison.html) · [Findings and proposed Experiment AB](../docs/handoffs/terra-question-design-2026-12-22/README.md) · [Checks](../docs/handoffs/terra-question-design-2026-12-22/verification.json).
 
+**Experiment AB · Indirect consequences · COMPLETE · 2026-12-23.** Nine texts across four stories. Both instructions located the warning and future booking in the evidence, separated the physical repair and rejected an unsupported criticism. Broadening the question also allowed an earlier gesture to count in the family original. Retain AA for research. The producer’s concerns extend beyond the checks selected in advance. [Side-by-side reveal](../docs/handoffs/terra-indirect-consequences-2026-12-22/comparison.html) · [Producer review and proposed Experiment AC](../docs/handoffs/terra-indirect-consequences-2026-12-22/producer-review.md) · [Checks](../docs/handoffs/terra-indirect-consequences-2026-12-22/reveal-verification.json).
+
+**Research priority · 2026-12-22.** The producer prioritizes story quality and believable human behavior. Allow additional calls and latency when they improve the writing, within the approved budget for each test. Report their contribution and cost. These short planning trials cannot establish the cost of a 200-page manuscript.
+
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |
 | 1. Recover the *Innocence* input | COMPLETE · 2026-12-09 | Original message, run input and first brief matched. Source and fingerprint appear below. |

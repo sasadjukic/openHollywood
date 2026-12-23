@@ -1,0 +1,496 @@
+{
+  "study": "Experiment AB",
+  "stories": [
+    {
+      "slug": "matinee",
+      "title": "The Saturday Bus",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in a Lancashire mill town in 1976. On the morning of her first outing with the local theatre club, a widow finds her daughter on the step with a small boy and a bag of toys. The coach leaves in twenty minutes.",
+      "versions": [
+        {
+          "label": "Plan One",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Gwen Holt",
+                "motivation": "Get back to the cheap seats in Manchester. The last time she saw a play her husband was still well enough to complain about it on the way home."
+              },
+              "person_2": {
+                "name": "Janice Webb",
+                "motivation": "Keep the Saturday job she has just landed at the indoor market. Her first rent payment since the separation is due on Monday."
+              },
+              "person_3": {
+                "name": "Billy Webb",
+                "motivation": "Find out how they make it rain on a stage without getting the people in the front row wet."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.",
+                "turn": "She catches sight of herself in the glass, puts the second one back in and goes down to the door with her handbag.",
+                "outcome": "Janice asks her to take Billy till six. Just this once. The girl who was going to have him has let her down."
+              },
+              "scene_2": {
+                "viewpoint": "Janice Webb",
+                "summary": "Gwen walks them as far as the coach stop. Janice offers to pay for a seat for Billy out of her first wages. The club secretary counts heads. There is a waiting list even for the single seat beside the lavatory.",
+                "turn": "Gwen asks what became of Billy’s father’s Saturdays. Janice says he still takes the dog.",
+                "outcome": "A woman in the queue laughs. Janice gets up on her bicycle and tells Billy to get back on the bar. She’ll chance taking him to the stall."
+              },
+              "scene_3": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Billy starts to cry. The last time he went to the market he tipped a rack of watch straps down a grating. Gwen takes him aside to blow his nose.",
+                "turn": "He asks whether he can leave his racing cars at her house between Saturdays. Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                "outcome": "Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”"
+              },
+              "scene_4": {
+                "viewpoint": "Gwen Holt",
+                "summary": "The secretary shuts her book. The woman waiting for a cancellation is getting a lift home and her husband has just started the car.",
+                "turn": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                "outcome": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She asks for a programme from the theatre, one with the cast list still loose inside so Billy can see how the names are spelt."
+              },
+              "scene_5": {
+                "viewpoint": "Billy Webb",
+                "summary": "At home Gwen stretches a sheet across the kitchen doorway. Billy stands behind it with the watering can while she makes thunder with a baking tray.",
+                "turn": "When Janice comes in at ten to six Billy shows her to the best seat in the house. She is still wearing her market apron.",
+                "outcome": "Before Gwen can give the cue, Janice takes the tray out of her hands. “Go on, Mam. You sit down and watch one.”"
+              }
+            }
+          }
+        },
+        {
+          "label": "Plan Two",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Gwen Holt",
+                "motivation": "Get back to the cheap seats in Manchester. The last time she saw a play her husband was still well enough to complain about it on the way home."
+              },
+              "person_2": {
+                "name": "Janice Webb",
+                "motivation": "Keep the Saturday job she has just landed at the indoor market. Her first rent payment since the separation is due on Monday."
+              },
+              "person_3": {
+                "name": "Billy Webb",
+                "motivation": "Find out how they make it rain on a stage without getting the people in the front row wet."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.",
+                "turn": "She catches sight of herself in the glass, puts the second one back in and goes down to the door with her handbag.",
+                "outcome": "Janice asks her to take Billy till six. Just this once. The girl who was going to have him has let her down."
+              },
+              "scene_2": {
+                "viewpoint": "Janice Webb",
+                "summary": "Gwen walks them as far as the coach stop. Janice offers to pay for a seat for Billy out of her first wages. The club secretary counts heads. There is a waiting list even for the single seat beside the lavatory.",
+                "turn": "Gwen asks what became of Billy’s father’s Saturdays. Janice says he still takes the dog.",
+                "outcome": "A woman in the queue laughs. Janice gets up on her bicycle and tells Billy to get back on the bar. She’ll chance taking him to the stall."
+              },
+              "scene_3": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Billy starts to cry. The last time he went to the market he tipped a rack of watch straps down a grating. Gwen takes him aside to blow his nose.",
+                "turn": "He asks whether he can leave his racing cars at her house between Saturdays. Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                "outcome": "Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”"
+              },
+              "scene_4": {
+                "viewpoint": "Gwen Holt",
+                "summary": "The secretary shuts her book. The woman waiting for a cancellation is getting a lift home and her husband has just started the car.",
+                "turn": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                "outcome": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope."
+              },
+              "scene_5": {
+                "viewpoint": "Billy Webb",
+                "summary": "At home Gwen stretches a sheet across the kitchen doorway. Billy stands behind it with the watering can while she makes thunder with a baking tray.",
+                "turn": "When Janice comes in at ten to six Billy shows her to the best seat in the house. She is still wearing her market apron.",
+                "outcome": "Before Gwen can give the cue, Janice takes the tray out of her hands. “Go on, Mam. You sit down and watch one.”"
+              }
+            }
+          }
+        },
+        {
+          "label": "Plan Three",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Gwen Holt",
+                "motivation": "Get back to the cheap seats in Manchester. The last time she saw a play her husband was still well enough to complain about it on the way home."
+              },
+              "person_2": {
+                "name": "Janice Webb",
+                "motivation": "Keep the Saturday job she has just landed at the indoor market. Her first rent payment since the separation is due on Monday."
+              },
+              "person_3": {
+                "name": "Billy Webb",
+                "motivation": "Find out how they make it rain on a stage without getting the people in the front row wet."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Gwen has changed her blouse twice. From the bedroom she sees Janice racing Billy down the street on the crossbar of her bicycle. She starts taking out her good earrings.",
+                "turn": "She catches sight of herself in the glass, puts the second one back in and goes down to the door with her handbag.",
+                "outcome": "Janice asks her to take Billy till six. Just this once. The girl who was going to have him has let her down."
+              },
+              "scene_2": {
+                "viewpoint": "Janice Webb",
+                "summary": "Gwen walks them as far as the coach stop. Janice offers to pay for a seat for Billy out of her first wages. The club secretary counts heads. There is a waiting list even for the single seat beside the lavatory.",
+                "turn": "Gwen asks what became of Billy’s father’s Saturdays. Janice says he still takes the dog.",
+                "outcome": "A woman in the queue laughs. Janice gets up on her bicycle and tells Billy to get back on the bar. She’ll chance taking him to the stall."
+              },
+              "scene_3": {
+                "viewpoint": "Gwen Holt",
+                "summary": "Billy starts to cry. The last time he went to the market he tipped a rack of watch straps down a grating. Gwen takes him aside to blow his nose.",
+                "turn": "He asks whether he can leave his racing cars at her house between Saturdays. Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                "outcome": "Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”"
+              },
+              "scene_4": {
+                "viewpoint": "Gwen Holt",
+                "summary": "The secretary shuts her book. The woman waiting for a cancellation is getting a lift home and her husband has just started the car.",
+                "turn": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                "outcome": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet."
+              },
+              "scene_5": {
+                "viewpoint": "Billy Webb",
+                "summary": "At home Gwen stretches a sheet across the kitchen doorway. Billy stands behind it with the watering can while she makes thunder with a baking tray.",
+                "turn": "When Janice comes in at ten to six Billy shows her to the best seat in the house. She is still wearing her market apron.",
+                "outcome": "Before Gwen can give the cue, Janice takes the tray out of her hands. “Go on, Mam. You sit down and watch one.”"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ridge",
+      "title": "The Short Way In",
+      "genre": "Western",
+      "prompt": "Write a Western set in the Colorado mountains in 1891. Two bounty hunters pay a young guide to take them to a winter cabin before the light goes. The man they are after taught her the trail.",
+      "versions": [
+        {
+          "label": "Plan One",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Nell Voss",
+                "motivation": "Get the men to the cabin ahead of the larger party riding up the valley. She wants her older brother alive to stand trial."
+              },
+              "person_2": {
+                "name": "Curtis Bell",
+                "motivation": "Collect the reward for Clay Voss. He has already lost a month and two good horses to this chase."
+              },
+              "person_3": {
+                "name": "Clay Voss",
+                "motivation": "Stay out of a cell long enough to find the second man from the robbery. He can identify the man by the powder burns on his face."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Nell Voss",
+                "summary": "Nell is rubbing a saddle sore on the pack mule when Bell lays a wanted notice on the stable door. Somebody has added a moustache to her brother in pencil. She wipes at it with her thumb.",
+                "turn": "Six men have already taken the wagon road. Bell says he and his partner can get Clay down to the county jail ahead of them if she shows them the short way in.",
+                "outcome": "She takes half the fee. She makes Bell say in front of the stable boy that Clay will get a chance to put his hands up."
+              },
+              "scene_2": {
+                "viewpoint": "Nell Voss",
+                "summary": "At the first stretch of scree Bell’s partner whistles to his horse. The sound goes on up the draw long after the horse has stopped.",
+                "turn": "Nell remembers Clay teaching her to whistle through an acorn cap up here. One long note used to bring him down to help her with the traps. Two short ones sent him running for cover from their father.",
+                "outcome": "She tells the rider to keep quiet. They dismount to lead the horses up through the timber."
+              },
+              "scene_3": {
+                "viewpoint": "Curtis Bell",
+                "summary": "Bell sees a lantern moving on the wagon road far below. His partner says he won’t be the one to ride all the way back down with a prisoner tied to him.",
+                "turn": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens. The county pays the same either way.",
+                "outcome": "Bell sees her. He puts the folded notice back in his pocket and asks if she has a better offer from the six men below."
+              },
+              "scene_4": {
+                "viewpoint": "Nell Voss",
+                "summary": "Above the trees the trail forks. The right branch doubles back across open ground to the wagon road. The left runs the last quarter mile straight to the cabin.",
+                "turn": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                "outcome": "At the last stand of spruce, Nell stops to let her mare get her wind. She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses."
+              },
+              "scene_5": {
+                "viewpoint": "Clay Voss",
+                "summary": "Clay has his boots off to dry. From the dirt floor beside the bunk he can see the legs of three horses through a gap where the chinking has fallen out.",
+                "turn": "A fist beats on the door. He sees his sister’s split riding skirt between the rifleman and the steps. He slides the bar back with the barrel of his shotgun and pulls the door inward from the floor.",
+                "outcome": "Bell fires at chest height. Clay fires low. While Bell’s partner struggles to get the bleeding man onto a horse, Nell hauls Clay up behind her in his stocking feet. At the fork he begs her to keep clear of the wagon road. She tells him to hold on tight. They leave the trail altogether."
+              }
+            }
+          }
+        },
+        {
+          "label": "Plan Two",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Nell Voss",
+                "motivation": "Get the men to the cabin ahead of the larger party riding up the valley. She wants her older brother alive to stand trial."
+              },
+              "person_2": {
+                "name": "Curtis Bell",
+                "motivation": "Collect the reward for Clay Voss. He has already lost a month and two good horses to this chase."
+              },
+              "person_3": {
+                "name": "Clay Voss",
+                "motivation": "Stay out of a cell long enough to find the second man from the robbery. He can identify the man by the powder burns on his face."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Nell Voss",
+                "summary": "Nell is rubbing a saddle sore on the pack mule when Bell lays a wanted notice on the stable door. Somebody has added a moustache to her brother in pencil. She wipes at it with her thumb.",
+                "turn": "Six men have already taken the wagon road. Bell says he and his partner can get Clay down to the county jail ahead of them if she shows them the short way in.",
+                "outcome": "She takes half the fee. She makes Bell say in front of the stable boy that Clay will get a chance to put his hands up."
+              },
+              "scene_2": {
+                "viewpoint": "Nell Voss",
+                "summary": "At the first stretch of scree Bell’s partner whistles to his horse. The sound goes on up the draw long after the horse has stopped.",
+                "turn": "Nell remembers Clay teaching her to whistle through an acorn cap up here. One long note used to bring him down to help her with the traps. Two short ones sent him running for cover from their father.",
+                "outcome": "She tells the rider to keep quiet. They dismount to lead the horses up through the timber."
+              },
+              "scene_3": {
+                "viewpoint": "Curtis Bell",
+                "summary": "Bell sees a lantern moving on the wagon road far below. His partner says he won’t be the one to ride all the way back down with a prisoner tied to him.",
+                "turn": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens. The county pays the same either way.",
+                "outcome": "Bell sees her. He puts the folded notice back in his pocket and asks if she has a better offer from the six men below."
+              },
+              "scene_4": {
+                "viewpoint": "Nell Voss",
+                "summary": "Above the trees the trail forks. The right branch doubles back across open ground to the wagon road. The left runs the last quarter mile straight to the cabin.",
+                "turn": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                "outcome": "At the last stand of spruce, Nell stops to let her mare get her wind. She brushes ice off the saddle blanket. The stiff little curls keep the shape of the fringe all the way down to the snow."
+              },
+              "scene_5": {
+                "viewpoint": "Clay Voss",
+                "summary": "Clay has his boots off to dry. From the dirt floor beside the bunk he can see the legs of three horses through a gap where the chinking has fallen out.",
+                "turn": "A fist beats on the door. He sees his sister’s split riding skirt between the rifleman and the steps. He slides the bar back with the barrel of his shotgun and pulls the door inward from the floor.",
+                "outcome": "Bell fires at chest height. Clay fires low. While Bell’s partner struggles to get the bleeding man onto a horse, Nell hauls Clay up behind her in his stocking feet. At the fork he begs her to keep clear of the wagon road. She tells him to hold on tight. They leave the trail altogether."
+              }
+            }
+          }
+        },
+        {
+          "label": "Plan Three",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Nell Voss",
+                "motivation": "Get the men to the cabin ahead of the larger party riding up the valley. She wants her older brother alive to stand trial."
+              },
+              "person_2": {
+                "name": "Curtis Bell",
+                "motivation": "Collect the reward for Clay Voss. He has already lost a month and two good horses to this chase."
+              },
+              "person_3": {
+                "name": "Clay Voss",
+                "motivation": "Stay out of a cell long enough to find the second man from the robbery. He can identify the man by the powder burns on his face."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Nell Voss",
+                "summary": "Nell is rubbing a saddle sore on the pack mule when Bell lays a wanted notice on the stable door. Somebody has added a moustache to her brother in pencil. She wipes at it with her thumb.",
+                "turn": "Six men have already taken the wagon road. Bell says he and his partner can get Clay down to the county jail ahead of them if she shows them the short way in.",
+                "outcome": "She takes half the fee. She makes Bell say in front of the stable boy that Clay will get a chance to put his hands up."
+              },
+              "scene_2": {
+                "viewpoint": "Nell Voss",
+                "summary": "At the first stretch of scree Bell’s partner whistles to his horse. The sound goes on up the draw long after the horse has stopped.",
+                "turn": "Nell remembers Clay teaching her to whistle through an acorn cap up here. One long note used to bring him down to help her with the traps. Two short ones sent him running for cover from their father.",
+                "outcome": "She tells the rider to keep quiet. They dismount to lead the horses up through the timber."
+              },
+              "scene_3": {
+                "viewpoint": "Curtis Bell",
+                "summary": "Bell sees a lantern moving on the wagon road far below. His partner says he won’t be the one to ride all the way back down with a prisoner tied to him.",
+                "turn": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens. The county pays the same either way.",
+                "outcome": "Bell sees her. He puts the folded notice back in his pocket and asks if she has a better offer from the six men below."
+              },
+              "scene_4": {
+                "viewpoint": "Nell Voss",
+                "summary": "Above the trees the trail forks. The right branch doubles back across open ground to the wagon road. The left runs the last quarter mile straight to the cabin.",
+                "turn": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                "outcome": "At the last stand of spruce, Nell stops to let her mare get her wind. She watches a thread of smoke come loose from the chimney and flatten against the hill."
+              },
+              "scene_5": {
+                "viewpoint": "Clay Voss",
+                "summary": "Clay has his boots off to dry. From the dirt floor beside the bunk he can see the legs of three horses through a gap where the chinking has fallen out.",
+                "turn": "A fist beats on the door. He sees his sister’s split riding skirt between the rifleman and the steps. He slides the bar back with the barrel of his shotgun and pulls the door inward from the floor.",
+                "outcome": "Bell fires at chest height. Clay fires low. While Bell’s partner struggles to get the bleeding man onto a horse, Nell hauls Clay up behind her in his stocking feet. At the fork he begs her to keep clear of the wagon road. She tells him to hold on tight. They leave the trail altogether."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "clock",
+      "title": "The Clock Room",
+      "genre": "Suspense",
+      "prompt": "Write a short suspense story set in a railway station in 1958. A clock repairer above the booking hall sees a man she knows being marched towards the night train. His face is on the front of every paper in town.",
+      "versions": [
+        {
+          "label": "Plan One",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Ivy Penn",
+                "motivation": "Get her apprentice Peter Loach to surrender before anyone else gets hurt. She took him on at fourteen and taught him to set every clock on the line."
+              },
+              "person_2": {
+                "name": "Frank Loach",
+                "motivation": "Get his younger brother onto the boat train before the police find either of them."
+              },
+              "person_3": {
+                "name": "Peter Loach",
+                "motivation": "Get to the police station with the cash. The night watchman recognised him, and Peter only learnt this morning that the old man died."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy is setting the minute hand above the booking hall when a folded newspaper drops from the top of her ladder through the open inspection panel. She looks down to see who caught it.",
+                "turn": "Peter Loach is looking straight up at her. There is a police photograph of him on the page at his feet. His brother Frank has a hand inside Peter’s coat, hard against his ribs.",
+                "outcome": "Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang. Frank looks up."
+              },
+              "scene_2": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy scrambles down the ladder to the staff landing. Frank is coming up the stairs. He used to fetch Peter from work on paydays and knows the way up. Through the banisters she sees Peter bent over on the bottom step, nursing his stomach.",
+                "turn": "Frank takes the brass winding crank out of Ivy’s hand and drives her back into the clock room at gunpoint. He flings the crank onto the landing and turns the key on her.",
+                "outcome": "His boots go down the iron stairs. The guard below calls for passengers to take their seats."
+              },
+              "scene_3": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy shouts through the reopened panel. The station loudspeaker swallows every word. She can see the stationmaster in the hall, consulting his watch under the clock.",
+                "turn": "She looks at the long square spindle on the back of the dial. The little grub screw that holds it to the drive is still loose from her adjustment.",
+                "outcome": "Once she backs the screw out, the spindle turns freely. There is barely enough of it projecting for her fingers to get a purchase."
+              },
+              "scene_4": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through. She fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+                "turn": "The stationmaster glances up. Ivy winds the clock backwards a full hour in less than five seconds. He takes his cap off, puts it back on and breaks into a run.",
+                "outcome": "As he comes up the staff stairs, Ivy calls through the door. This time somebody hears her."
+              },
+              "scene_5": {
+                "viewpoint": "Peter Loach",
+                "summary": "The departure whistle blows. Frank pushes Peter aboard and puts a foot on the running board. Peter sees the stationmaster racing along the platform with a constable.",
+                "turn": "The train begins to move. Peter lets Frank get both feet up before he pulls the communication cord. The jerk knocks them both down. Peter has the gun hand pinned under his knee when the carriage door opens.",
+                "outcome": "Up in the clock room Ivy puts the hands back to the proper time. For the first time in thirty years she has made the boat train late."
+              }
+            }
+          }
+        },
+        {
+          "label": "Plan Two",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Ivy Penn",
+                "motivation": "Get her apprentice Peter Loach to surrender before anyone else gets hurt. She took him on at fourteen and taught him to set every clock on the line."
+              },
+              "person_2": {
+                "name": "Frank Loach",
+                "motivation": "Get his younger brother onto the boat train before the police find either of them."
+              },
+              "person_3": {
+                "name": "Peter Loach",
+                "motivation": "Get to the police station with the cash. The night watchman recognised him, and Peter only learnt this morning that the old man died."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy is setting the minute hand above the booking hall when a folded newspaper drops from the top of her ladder through the open inspection panel. She looks down to see who caught it.",
+                "turn": "Peter Loach is looking straight up at her. There is a police photograph of him on the page at his feet. His brother Frank has a hand inside Peter’s coat, hard against his ribs.",
+                "outcome": "Peter kicks the paper under a bench. As Frank steers him towards the barrier he mouths the word “gun”. Ivy drops the panel with a bang. Frank looks up."
+              },
+              "scene_2": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy scrambles down the ladder to the staff landing. Frank is coming up the stairs. He used to fetch Peter from work on paydays and knows the way up. Through the banisters she sees Peter bent over on the bottom step, nursing his stomach.",
+                "turn": "Frank takes the brass winding crank out of Ivy’s hand and drives her back into the clock room at gunpoint. He flings the crank onto the landing and turns the key on her.",
+                "outcome": "His boots go down the iron stairs. The guard below calls for passengers to take their seats."
+              },
+              "scene_3": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy shouts through the reopened panel. The station loudspeaker swallows every word. She can see the stationmaster in the hall, consulting his watch under the clock.",
+                "turn": "She looks at the long square spindle on the back of the dial. The little grub screw that holds it to the drive is still loose from her adjustment.",
+                "outcome": "Once she backs the screw out, the spindle turns freely. There is barely enough of it projecting for her fingers to get a purchase."
+              },
+              "scene_4": {
+                "viewpoint": "Ivy Penn",
+                "summary": "Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+                "turn": "The stationmaster glances up. Ivy winds the clock backwards a full hour in less than five seconds. He takes his cap off, puts it back on and breaks into a run.",
+                "outcome": "As he comes up the staff stairs, Ivy calls through the door. This time somebody hears her."
+              },
+              "scene_5": {
+                "viewpoint": "Peter Loach",
+                "summary": "The departure whistle blows. Frank pushes Peter aboard and puts a foot on the running board. Peter sees the stationmaster racing along the platform with a constable.",
+                "turn": "The train begins to move. Peter lets Frank get both feet up before he pulls the communication cord. The jerk knocks them both down. Peter has the gun hand pinned under his knee when the carriage door opens.",
+                "outcome": "Up in the clock room Ivy puts the hands back to the proper time. For the first time in thirty years she has made the boat train late."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "limbs",
+      "title": "Best Foot Forward",
+      "genre": "Farce",
+      "prompt": "Write a farce set at a seaside boarding house on the morning of a charity fun run. A chiropodist has promised the local paper a photograph of himself crossing the finish line dressed as a giant foot. The costume has gone missing.",
+      "versions": [
+        {
+          "label": "Plan",
+          "plan": {
+            "cast": {
+              "person_1": {
+                "name": "Howard Pye",
+                "motivation": "Get a picture for the window of his new practice opposite the much better established Mr Poole."
+              },
+              "person_2": {
+                "name": "Olive Pye",
+                "motivation": "Get her brother out of her boarding house before the inspector arrives to reconsider her application for a third star."
+              },
+              "person_3": {
+                "name": "Gus Poole",
+                "motivation": "Get his engagement ring back. He hid it in the toe of the costume last night, thinking it belonged to Olive."
+              }
+            },
+            "scenes": {
+              "scene_1": {
+                "viewpoint": "Olive Pye",
+                "summary": "Olive has seated the inspector in the bay window with a view of the sea between the buses. Her brother comes down in his running shorts to ask where she’s put the foot.",
+                "turn": "He says it will be easy to spot. It’s six feet long and the little toe has a corn the size of a bread roll. Olive had tried it on after supper last night and got a round of applause from the residents.",
+                "outcome": "Olive tells him the only foot she has seen this morning went past the breakfast room at half past seven, on the back of a tricycle bound for the pier."
+              },
+              "scene_2": {
+                "viewpoint": "Gus Poole",
+                "summary": "At the pier Gus has got the costume off the back of his delivery tricycle. Through the ankle he can see the jeweller’s box caught in the stuffing.",
+                "turn": "He has just wriggled inside when the race marshal blows a whistle and twenty people dressed as parts of the body set off round the sea front.",
+                "outcome": "Somebody gives the foot a sporting push. Gus can either run with it or go face down in the municipal flower bed."
+              },
+              "scene_3": {
+                "viewpoint": "Howard Pye",
+                "summary": "Howard catches up with his own foot on the second lap. A liver and a pair of kidneys are making steady gains on the inside.",
+                "turn": "The foot calls him by the pet name only Olive uses for him. Howard recognises the voice of the man across the street.",
+                "outcome": "He steers Gus into a bathing hut. Gus produces a flattened velvet box. There’s a neat little hole in the bottom. Howard sends a small boy to fetch his sister."
+              },
+              "scene_4": {
+                "viewpoint": "Olive Pye",
+                "summary": "Olive arrives at the hut with a safety pin and her good nail scissors. The inspector has followed her all the way along the beach in his carpet slippers.",
+                "turn": "She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+                "outcome": "The inspector asks Gus what he usually charges for the removal of a fully grown man from an ingrowing toenail."
+              },
+              "scene_5": {
+                "viewpoint": "Howard Pye",
+                "summary": "Howard comes in just ahead of the kidneys. As the photographer kneels to get the name of the practice in the picture, a diamond ring rolls out from under the big toe.",
+                "turn": "Gus drops to one knee to retrieve it. Olive sees the ring, the man on his knee and the photographer. She says yes.",
+                "outcome": "The third star comes through in the post. The photograph in the paper shows an ecstatic couple embracing under the headline “Local Man Finds Happiness at the Foot of the Pier”. Of Howard, only the corn is in shot."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

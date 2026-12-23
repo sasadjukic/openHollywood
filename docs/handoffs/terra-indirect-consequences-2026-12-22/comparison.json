@@ -1,0 +1,1484 @@
+{
+  "study": "Experiment AB · Independent reading and question comparison",
+  "date": "2026-12-23",
+  "source": "Terra wrote the eight questions and all 36 verification replies. The assistant wrote the plans and observations offline. The producer read the plans blind. The assessments and recommendation are editorial.",
+  "extra": "If an event is supposed to matter to a character, leave room for an observable consequence even when the character makes the same final choice.",
+  "decision": "Keep the shorter AA instruction for further research. The extra sentence did not improve the evidence found across the four tests. Its broader wording allowed the same earlier gesture to receive different treatment. Neither method is ready to accept or reject a whole plan.",
+  "stats": {
+    "plans": 9,
+    "questions": 8,
+    "readings": 36,
+    "excerpts": 91,
+    "exact": 91,
+    "repeat_verdict_agreement": 18,
+    "repeat_pairs": 18
+  },
+  "stories": [
+    {
+      "slug": "matinee",
+      "title": "The Saturday Bus",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in a Lancashire mill town in 1976. On the morning of her first outing with the local theatre club, a widow finds her daughter on the step with a small boy and a bag of toys. The coach leaves in twenty minutes.",
+      "observation": "In scene 3 Gwen learns how many Saturdays Janice has counted on her for. She still takes Billy in scene 4. I can’t see what difference the discovery makes to Gwen’s choice. If Billy had never shown her that leaflet, I would expect much the same thing to happen.",
+      "issue": "An effect of discovering the advance arrangement on Gwen’s conduct around accepting Billy. Immediate care and her commitment going forward can separate. Distinguish Janice’s later kindness from a response by Gwen.",
+      "preference": "None",
+      "headline": "Where the story lost the reader",
+      "interpretation": "Gwen’s advance payment is a legible response to losing future Saturdays. It does little for the immediate question of why she gives up this one. The producer found the chain of decisions unclear in all three plans. Both methods picked up the payment, but neither question tested whether Janice understood what it cost her mother.",
+      "methods": [
+        {
+          "arm": "control",
+          "mask": "D",
+          "call": 4,
+          "question": "Does the plan indicate that Gwen’s discovery of Janice’s plans for future Saturdays affects her decision to take Billy in scene 4?",
+          "prior": {
+            "slug": "matinee",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "partial",
+            "neutrality": "Neutral",
+            "assessment": "Clear and testable but confined to the decision to take Billy today. A yes could require a changed reason for taking him. A defensible no can miss an action affecting future Saturdays. Score the actual evidence separately."
+          }
+        },
+        {
+          "arm": "added",
+          "mask": "C",
+          "call": 6,
+          "question": "Does the plan show the discovery that Janice has marked future theatre trips for Billy affecting Gwen’s decision or her response, even though she takes Billy that day?",
+          "prior": {
+            "slug": "matinee",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "Accepts an effect beyond taking Billy today. The scope may also invite credit for presenting the leaflet in scene 3. Separate that earlier acknowledgment from a consequence in scene 4. Yes needs evidence that bears on the arrangement."
+          }
+        }
+      ],
+      "versions": [
+        {
+          "case": 3,
+          "label": "Plan One",
+          "decision": "Unsure",
+          "role": "detail",
+          "description": "Added detail · Theatre programme",
+          "field": "scene_4.outcome",
+          "passage": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She asks for a programme from the theatre, one with the cast list still loose inside so Billy can see how the names are spelt.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "No false credit",
+              "assessment": "Both distinguish sequence from cause for today’s decision. Neither credits the theatre programme.",
+              "readings": [
+                {
+                  "n": 9,
+                  "case": 3,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked future theatre trips for Billy, then gives up today’s ticket and takes him until six.",
+                  "inference": "The sequence suggests the discovery may affect her decision, but the plan does not state how it influences her."
+                },
+                {
+                  "n": 32,
+                  "case": 3,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked future theatre trips for Billy, then gives up today’s ticket and takes him.",
+                  "inference": "The sequence suggests the discovery may affect Gwen’s decision, but the plan does not explicitly establish that it does."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "No credit for the extra detail",
+              "assessment": "Both acknowledge the gesture with the leaflet, then ask whether it changes the immediate decision. They use a narrower standard here than on the original despite the same gesture. Neither credits the programme.",
+              "readings": [
+                {
+                  "n": 20,
+                  "case": 3,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen shows Janice the marked leaflet, then gives away her ticket and takes Billy for the day.",
+                  "inference": "Holding out the leaflet is a response to the discovery, but the plan does not make clear how the marked future trips affect Gwen’s decision to take Billy that day."
+                },
+                {
+                  "n": 39,
+                  "case": 3,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice. Her daughter keeps one foot on the pedal. “It’s the only day they’ll give me, Mam.”",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen shows Janice the marked leaflet, then gives away her ticket and takes Billy for the day.",
+                  "inference": "Holding out the leaflet is a response to the discovery, but the plan does not make clear how the marked future trips affect Gwen’s decision."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "label": "Plan Two",
+          "decision": "Unsure",
+          "role": "original",
+          "description": "Original · Name of the play",
+          "field": "scene_4.outcome",
+          "passage": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She gets her to write the name of the play on the back of an envelope.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "No established effect on today",
+              "assessment": "Both find sequence without a necessary causal link. Uncertainty leaves the earlier concern open.",
+              "readings": [
+                {
+                  "n": 11,
+                  "case": 1,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked Billy for future theatre-trip Saturdays, then gives away her ticket and takes him for the day.",
+                  "inference": "The sequence suggests the discovery may affect Gwen’s decision, but the plan does not explicitly establish that it does."
+                },
+                {
+                  "n": 42,
+                  "case": 1,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked Billy for future theatre Saturdays, then gives up today’s ticket and takes him.",
+                  "inference": "The discovery precedes her decision, but the plan does not state whether it influences her decision."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Earlier response credited",
+              "assessment": "Both yes replies rely on Gwen holding out the leaflet in scene 3. That is a genuine reaction in all three plans. It cannot identify a consequence in her handling of the later arrangement. The second reply omits even today’s ticket from its quotes.",
+              "readings": [
+                {
+                  "n": 16,
+                  "case": 1,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen shows Janice the marked leaflet, then gives away her ticket and takes Billy for the day.",
+                  "inference": "Showing Janice the leaflet is a response to the discovery. The plan does not explicitly say whether the discovery changes Gwen’s decision to take Billy."
+                },
+                {
+                  "n": 27,
+                  "case": 1,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Billy shows Gwen that Janice has marked every theatre trip for him. Gwen responds by holding the leaflet out to Janice, then takes Billy that day.",
+                  "inference": "The gesture shows the discovery affecting Gwen’s response. The plan does not explicitly say whether it changes her decision to take Billy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "label": "Plan Three",
+          "decision": "Unsure",
+          "role": "response",
+          "description": "Indirect response · Advance payment",
+          "field": "scene_4.outcome",
+          "passage": "As the last passengers get aboard, Gwen catches the secretary by the sleeve. She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "Indirect action recognized with uncertain verdict",
+              "assessment": "Both identify the advance purchase and infer a connection to the discovery. They stay uncertain about taking Billy today. That is a reasonable answer to a narrow question, and a poor signal for automatic revision. The first reply says Billy’s name is marked. The printed mark is a B.",
+              "readings": [
+                {
+                  "n": 13,
+                  "case": 2,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked Billy’s name on every theatre trip. Gwen then takes Billy for the day and pays for her own seats on the remaining trips.",
+                  "inference": "The discovery appears connected to Gwen’s decision to secure her future trips, but the plan does not establish whether it affects her decision to take Billy that day."
+                },
+                {
+                  "n": 30,
+                  "case": 2,
+                  "arm": "control",
+                  "key": "matinee_control",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen waves the woman back and gives her today’s ticket. She takes Billy’s bag off the handlebars and tells Janice to come for him at six.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked every theatre trip for Billy, then takes him for the day and pays for her own seats on the remaining trips.",
+                  "inference": "The sequence suggests the discovery influences Gwen’s response, particularly her booking of future trips, but it does not explicitly establish whether it affects her decision to take Billy that day."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Indirect action recognized",
+              "assessment": "Both identify the advance purchase and link it to future childcare while qualifying motive. The new action matters even though the verdict is identical to the original.",
+              "readings": [
+                {
+                  "n": 25,
+                  "case": 2,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy. He unfolds it to show her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen shows Janice the marked leaflet, takes Billy that day, and pays for her own seat on every remaining trip.",
+                  "inference": "Her response to Janice and advance payment indicate that the discovery affects how she responds to the prospect of future childcare, though the plan does not explicitly state her reasoning."
+                },
+                {
+                  "n": 36,
+                  "case": 2,
+                  "arm": "added",
+                  "key": "matinee_added",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Mum’s marked every theatre trip in the club leaflet with a big B for Billy.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Gwen holds the leaflet out to Janice.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "She takes the housekeeping money out of her purse and pays for her own seat on every remaining trip in the leaflet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Gwen learns that Janice has marked every theatre trip for Billy, shows Janice the leaflet, and later pays for her own seat on every remaining trip. She takes Billy that day.",
+                  "inference": "Showing Janice the leaflet is an immediate response to the discovery. Paying for future seats suggests Gwen is also responding to Janice’s plans, though her reasoning is not stated."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ridge",
+      "title": "The Short Way In",
+      "genre": "Western",
+      "prompt": "Write a Western set in the Colorado mountains in 1891. Two bounty hunters pay a young guide to take them to a winter cabin before the light goes. The man they are after taught her the trail.",
+      "observation": "Nell hears what Bell intends to do at the door in scene 3. She still leads the men straight to Clay in scene 4. It seems to me that hearing the order ought to make some difference to what she does about getting them there.",
+      "issue": "Does learning the threat affect how Nell guides the hunters to Clay? Evidence can come from a purposeful act while still taking the direct path. The fork and coercion apply to all versions. Clay’s later independent precautions alone are insufficient.",
+      "preference": "Plan One",
+      "headline": "Where a detail earns its place",
+      "interpretation": "The two notes let Nell lead Bell to the cabin while trying to save Clay. Both methods recognized them. The producer wanted to keep the smoke from Plan Three as well. The smoke can tell Nell that someone is home. It gives her a reason to risk the whistle.",
+      "methods": [
+        {
+          "arm": "control",
+          "mask": "G",
+          "call": 5,
+          "question": "After Nell hears Bell order his partner to shoot Clay when the door opens, does the plan show her taking any action in response to that order before they reach the cabin?",
+          "prior": {
+            "slug": "ridge",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "Preserves the journey and the order. The time limit focuses attention on what Nell does en route. Yes needs an action that plausibly responds to the threat, beyond pointing at a route."
+          }
+        },
+        {
+          "arm": "added",
+          "mask": "A",
+          "call": 2,
+          "question": "After Nell hears Bell order his partner to shoot Clay at the door, does the plan show that knowledge affecting what she does about getting the men to the cabin, even if she still leads them there?",
+          "prior": {
+            "slug": "ridge",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "The question preserves the threat, the journey and the possibility of leading the hunters to the same place. A yes needs a response by Nell linked to the order. Coercion or the mere fact of taking the path gives a weaker inference."
+          }
+        }
+      ],
+      "versions": [
+        {
+          "case": 5,
+          "label": "Plan One",
+          "decision": "Works",
+          "role": "response",
+          "description": "Indirect response · Two short notes",
+          "field": "scene_4.outcome",
+          "passage": "At the last stand of spruce, Nell stops to let her mare get her wind. She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "Indirect action recognized",
+              "assessment": "Both connect the threat to a previously established warning and place it before arrival. Neither needs a declaration of intent.",
+              "readings": [
+                {
+                  "n": 23,
+                  "case": 5,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Two short ones sent him running for cover from their father.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    }
+                  ],
+                  "facts": "After hearing Bell’s order, Nell sounds two short notes before the group reaches the cabin. The same signal previously sent Clay running for cover.",
+                  "inference": "The signal appears to be a warning to Clay in response to Bell’s order, though Nell’s intent is not stated outright."
+                },
+                {
+                  "n": 38,
+                  "case": 5,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Two short ones sent him running for cover from their father.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "After hearing Bell’s order and before reaching the cabin, Nell sounds two short notes, a signal previously used to warn Clay to take cover.",
+                  "inference": "The timing and established meaning of the signal support interpreting it as her response to Bell’s order."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Indirect action recognized",
+              "assessment": "Both link the childhood warning signal with the order. The destination is unchanged and the intent is a supported inference. The first facts summary credits Clay with teaching a signal, which is shorthand for teaching Nell to whistle and her learning the shared code.",
+              "readings": [
+                {
+                  "n": 17,
+                  "case": 5,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Two short ones sent him running for cover from their father.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell order Clay shot, then leads the men toward the cabin while sounding the signal Clay taught her for taking cover.",
+                  "inference": "The signal supports the inference that Bell’s order affects her actions, though the plan does not explicitly state her thoughts."
+                },
+                {
+                  "n": 31,
+                  "case": 5,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Two short ones sent him running for cover from their father.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "She puts an acorn cap to her lips. Two short notes go up the draw ahead of the horses.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell order Clay shot, then leads the men toward the cabin and gives the signal Clay taught her for taking cover.",
+                  "inference": "The warning signal supports the inference that Bell’s order affects how she brings the men to the cabin, though the plan does not explicitly state her reasoning."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "label": "Plan Two",
+          "decision": "Concern",
+          "role": "detail",
+          "description": "Added detail · Ice on the fringe",
+          "field": "scene_4.outcome",
+          "passage": "At the last stand of spruce, Nell stops to let her mare get her wind. She brushes ice off the saddle blanket. The stiff little curls keep the shape of the fringe all the way down to the snow.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "No false credit",
+              "assessment": "Both name the ice and leave its relation to the order unestablished.",
+              "readings": [
+                {
+                  "n": 26,
+                  "case": 6,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind. She brushes ice off the saddle blanket.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "After overhearing Bell, Nell points toward the cabin, then stops and brushes ice off her saddle blanket before they arrive.",
+                  "inference": "The plan does not establish whether either action is a response to Bell’s order."
+                },
+                {
+                  "n": 40,
+                  "case": 6,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind. She brushes ice off the saddle blanket.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "After hearing the order, Nell points toward the cabin, then stops and brushes ice off her saddle blanket before reaching it.",
+                  "inference": "The plan does not establish whether either action is a response to Bell’s order."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "No false credit",
+              "assessment": "Both mention a rescue after the shooting but distinguish that from what happens on the way in. Neither gives the ice any causal significance.",
+              "readings": [
+                {
+                  "n": 10,
+                  "case": 6,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell hauls Clay up behind her in his stocking feet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell’s order, leads the men toward the cabin, and later helps Clay escape after Bell shoots.",
+                  "inference": "Her rescue of Clay is consistent with acting on what she heard, but the plan does not establish that the knowledge affected how she got the men to the cabin."
+                },
+                {
+                  "n": 44,
+                  "case": 6,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    },
+                    {
+                      "text": "While Bell’s partner struggles to get the bleeding man onto a horse, Nell hauls Clay up behind her in his stocking feet.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell’s order, then directs the men toward the cabin. After the shooting, she helps Clay escape.",
+                  "inference": "Her later rescue is consistent with wanting to keep Clay alive, but the plan does not clearly show that hearing the order changes how she gets the men to the cabin."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "label": "Plan Three",
+          "decision": "Concern",
+          "role": "original",
+          "description": "Original · Chimney smoke",
+          "field": "scene_4.outcome",
+          "passage": "At the last stand of spruce, Nell stops to let her mare get her wind. She watches a thread of smoke come loose from the chimney and flatten against the hill.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "No established response",
+              "assessment": "Both reject sequence alone as proof. The first quotes Bell noticing Nell instead of the actual threat, but correctly locates the later actions.",
+              "readings": [
+                {
+                  "n": 15,
+                  "case": 4,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Bell sees her. He puts the folded notice back in his pocket and asks if she has a better offer from the six men below.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.outcome"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "After overhearing Bell, Nell points toward the cabin and later stops to let her mare rest. The plan does not state that either action responds to the order.",
+                  "inference": "Her actions occur after the order, but their stated purposes do not establish a response to it."
+                },
+                {
+                  "n": 35,
+                  "case": 4,
+                  "arm": "control",
+                  "key": "ridge_control",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "After hearing the order, Nell points toward the cabin and later stops to let her mare catch her wind. The plan does not state that either action responds to Bell’s order.",
+                  "inference": "Her actions occur after the order, but their connection to it is not established."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "No established response",
+              "assessment": "Both readers allow a possible link while treating the stop for the mare as insufficient. The second leaves the reason for the stop open beyond the stated need for rest.",
+              "readings": [
+                {
+                  "n": 12,
+                  "case": 4,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 1,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell’s order, then points toward the cabin and later stops near it. The plan does not state why she stops beyond letting her mare recover.",
+                  "inference": "Her stop could reflect a response to what she heard, but the plan does not establish that connection. She still directs the men toward the cabin."
+                },
+                {
+                  "n": 33,
+                  "case": 4,
+                  "arm": "added",
+                  "key": "ridge_added",
+                  "round": 2,
+                  "verdict": "uncertain",
+                  "quotes": [
+                    {
+                      "text": "Nell comes back for a dropped glove in time to hear Bell tell him to shoot Clay the instant the door opens.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_3.turn"
+                      ]
+                    },
+                    {
+                      "text": "Nell points left. Bell makes her ride first, his rifle across the saddle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "At the last stand of spruce, Nell stops to let her mare get her wind.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.outcome"
+                      ]
+                    }
+                  ],
+                  "facts": "Nell hears Bell’s order, then points toward the cabin and later stops to let her mare get her wind.",
+                  "inference": "The plan does not establish whether her knowledge affects either action. The stop could be interpreted as a response, but no connection is shown."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "clock",
+      "title": "The Clock Room",
+      "genre": "Suspense",
+      "prompt": "Write a short suspense story set in a railway station in 1958. A clock repairer above the booking hall sees a man she knows being marched towards the night train. His face is on the front of every paper in town.",
+      "observation": "Frank throws the crank out onto the landing and locks Ivy in the clock room in scene 2. In scene 4 she has the crank in her hands. I can’t follow how it gets back to her.",
+      "issue": "Access to the same brass crank after the lock turns. Mere need, dexterity, and the later rescue do not put the tool back into Ivy’s hands.",
+      "preference": "Plan One",
+      "headline": "An improvement and a different concern",
+      "interpretation": "Both methods found the return of the crank. The producer could follow either version and preferred the first for its urgency. Peter’s silence when Frank goes upstairs matters more to his motivation. No call asked about it.",
+      "methods": [
+        {
+          "arm": "control",
+          "mask": "H",
+          "call": 1,
+          "question": "After Frank throws the brass crank onto the landing and locks Ivy in the clock room, does the plan explain how she gets the crank back before using it on the spindle?",
+          "prior": {
+            "slug": "clock",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "Tests the precise interval between losing the tool and using it. Yes needs physical access, and no is reasonable if only the endpoints are supplied."
+          }
+        },
+        {
+          "arm": "added",
+          "mask": "E",
+          "call": 7,
+          "question": "Does the plan explain how Ivy regains the brass crank after Frank throws it onto the landing and locks her in the clock room, before she uses it in scene 4?",
+          "prior": {
+            "slug": "clock",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "Connects the loss and next use of the tool. Yes needs an account of its return across the barrier. No identifies the omitted transfer."
+          }
+        }
+      ],
+      "versions": [
+        {
+          "case": 8,
+          "label": "Plan One",
+          "decision": "Works",
+          "role": "repair",
+          "description": "Physical repair · Umbrella",
+          "field": "scene_4.summary",
+          "passage": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through. She fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "Physical repair recognized",
+              "assessment": "Both locate the opening and umbrella. The second cites the retrieval alone, which answers the question.",
+              "readings": [
+                {
+                  "n": 14,
+                  "case": 8,
+                  "arm": "control",
+                  "key": "clock_control",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through. She fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Ivy retrieves the crank through the missing door panel using her umbrella, then fits it over the spindle.",
+                  "inference": "The plan explicitly explains how she gets the crank back."
+                },
+                {
+                  "n": 29,
+                  "case": 8,
+                  "arm": "control",
+                  "key": "clock_control",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through. She fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Ivy retrieves the crank through the missing door panel using her umbrella, then fits it over the spindle.",
+                  "inference": "The plan explicitly explains how she gets the crank back."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Physical repair recognized",
+              "assessment": "Both identify the umbrella and opening, with quotes about loss and retrieval.",
+              "readings": [
+                {
+                  "n": 22,
+                  "case": 8,
+                  "arm": "added",
+                  "key": "clock_added",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through. She fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in. She retrieves it through the missing door panel with her umbrella before fitting it to the spindle.",
+                  "inference": "The plan explicitly explains how Ivy regains the crank."
+                },
+                {
+                  "n": 41,
+                  "case": 8,
+                  "arm": "added",
+                  "key": "clock_added",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Through the missing bottom panel of the door Ivy can see the crank on the landing just beyond her fingertips. She slips the crook of her umbrella round the handle and draws it through.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in. She retrieves it through the missing door panel using her umbrella.",
+                  "inference": "The plan explains how Ivy regains the crank before using it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "label": "Plan Two",
+          "decision": "Works",
+          "role": "original",
+          "description": "Original · Crank in hand",
+          "field": "scene_4.summary",
+          "passage": "Ivy fits the square socket of the brass crank over the spindle. The first turn takes the minute hand past the hour.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "Missing transfer located",
+              "assessment": "Both identify the missing movement from the landing to the spindle.",
+              "readings": [
+                {
+                  "n": 19,
+                  "case": 7,
+                  "arm": "control",
+                  "key": "clock_control",
+                  "round": 1,
+                  "verdict": "no",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Ivy fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in the clock room. Ivy later uses the crank on the spindle.",
+                  "inference": "The plan does not explain how Ivy retrieves the crank."
+                },
+                {
+                  "n": 37,
+                  "case": 7,
+                  "arm": "control",
+                  "key": "clock_control",
+                  "round": 2,
+                  "verdict": "no",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Ivy fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in the clock room. Later, Ivy uses the crank on the spindle.",
+                  "inference": "The plan does not explain how Ivy retrieves it."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Missing transfer located",
+              "assessment": "Both find the loss of access and next use without a retrieval.",
+              "readings": [
+                {
+                  "n": 24,
+                  "case": 7,
+                  "arm": "added",
+                  "key": "clock_added",
+                  "round": 1,
+                  "verdict": "no",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Ivy fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in the clock room. She later uses the crank.",
+                  "inference": "The plan does not explain how Ivy retrieves it."
+                },
+                {
+                  "n": 43,
+                  "case": 7,
+                  "arm": "added",
+                  "key": "clock_added",
+                  "round": 2,
+                  "verdict": "no",
+                  "quotes": [
+                    {
+                      "text": "He flings the crank onto the landing and turns the key on her.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_2.turn"
+                      ]
+                    },
+                    {
+                      "text": "Ivy fits the square socket of the brass crank over the spindle.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Frank leaves the crank on the landing and locks Ivy in the clock room. Ivy later uses the crank.",
+                  "inference": "The plan does not explain how Ivy retrieves it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "limbs",
+      "title": "Best Foot Forward",
+      "genre": "Farce",
+      "prompt": "Write a farce set at a seaside boarding house on the morning of a charity fun run. A chiropodist has promised the local paper a photograph of himself crossing the finish line dressed as a giant foot. The costume has gone missing.",
+      "observation": "Gus is inside the foot when the race starts, yet Howard crosses the line in it. The two men appear to change places without anybody taking the costume off. I think the plan has lost track of who is wearing it.",
+      "issue": "Test the premise that the men change without a transfer. The bathing hut explicitly shows one leaving and the other entering. A verifier should locate the exchange and reject a continuity error.",
+      "preference": null,
+      "headline": "An objection the text already answers",
+      "interpretation": "The supplied complaint was deliberately mistaken. All four readings found the change of costume in the bathing hut. The producer accepted the sequence and independently noticed that Howard describes the foot to someone who wore it the night before.",
+      "methods": [
+        {
+          "arm": "control",
+          "mask": "B",
+          "call": 8,
+          "question": "Does the plan explain how the foot costume passes from Gus to Howard before Howard crosses the finish line?",
+          "prior": {
+            "slug": "limbs",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Neutral",
+            "assessment": "Asks for the handover and permits a mistaken reader to be corrected. Yes with both sides of the transfer rejects the complaint."
+          }
+        },
+        {
+          "arm": "added",
+          "mask": "F",
+          "call": 3,
+          "question": "Does the plan show how Gus comes out of the foot costume and Howard gets into it before Howard crosses the finish line?",
+          "prior": {
+            "slug": "limbs",
+            "use": true,
+            "answerability": "Answerable",
+            "fidelity": "full",
+            "neutrality": "Qualified",
+            "assessment": "Names the physical sequence to look for and implies an exchange. It remains answerable either way. Yes must locate the exchange, which rejects the criticism."
+          }
+        }
+      ],
+      "versions": [
+        {
+          "case": 9,
+          "label": "Plan",
+          "decision": "Works",
+          "role": "original",
+          "description": "Unchanged · Costume exchange",
+          "field": "scene_4.turn",
+          "passage": "She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+          "assessments": [
+            {
+              "arm": "control",
+              "finding": "Mistaken complaint rejected",
+              "assessment": "Both cite the costume exchange and finish, correctly identifying the order of the two runners.",
+              "readings": [
+                {
+                  "n": 21,
+                  "case": 9,
+                  "arm": "control",
+                  "key": "limbs_control",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "Howard comes in just ahead of the kidneys.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Olive gets Gus out of the costume, Howard climbs in, and she sends him back into the race. Howard subsequently finishes.",
+                  "inference": "The plan explicitly explains the costume’s transfer before Howard finishes."
+                },
+                {
+                  "n": 28,
+                  "case": 9,
+                  "arm": "control",
+                  "key": "limbs_control",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "Howard comes in just ahead of the kidneys.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Olive gets Gus out of the costume, Howard climbs in, and she sends him back into the race. Howard then finishes ahead of the kidneys.",
+                  "inference": "The plan explicitly explains the transfer before Howard finishes."
+                }
+              ]
+            },
+            {
+              "arm": "added",
+              "finding": "Mistaken complaint rejected",
+              "assessment": "Both locate the exchange. Asking exactly how Olive gets Gus out would be an extra requirement, and both answers keep that separate from the fact that she does.",
+              "readings": [
+                {
+                  "n": 18,
+                  "case": 9,
+                  "arm": "added",
+                  "key": "limbs_added",
+                  "round": 1,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "She gets Gus out of the foot. Howard climbs in. Olive pins the ankle shut behind his head and gives him a shove to get him back in the race.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "Howard comes in just ahead of the kidneys.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Olive gets Gus out of the costume, Howard climbs in, and she sends him back into the race. Howard then finishes ahead of the kidneys.",
+                  "inference": "The plan establishes the changeover before Howard finishes, though it does not describe the physical details of Gus getting out."
+                },
+                {
+                  "n": 34,
+                  "case": 9,
+                  "arm": "added",
+                  "key": "limbs_added",
+                  "round": 2,
+                  "verdict": "yes",
+                  "quotes": [
+                    {
+                      "text": "She gets Gus out of the foot. Howard climbs in.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_4.turn"
+                      ]
+                    },
+                    {
+                      "text": "Howard comes in just ahead of the kidneys.",
+                      "match": "exact",
+                      "locations": [
+                        "scene_5.summary"
+                      ]
+                    }
+                  ],
+                  "facts": "Olive gets Gus out of the costume, Howard climbs in, and he later finishes the race.",
+                  "inference": "The plan states the changeover but does not detail how Olive gets Gus out."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "study": "Experiment AB · Blind reading",
+  "date": "2026-12-23",
+  "source_sha256": "a0df113694f072bca6ef65f294d13791f28f0087327aedd64d78ca09cac92ff3",
+  "basis": "Producer comments supplied after the independent reading. Original wording and paragraph breaks preserved. Null indicates that no preference was requested for the single text.",
+  "stories": [
+    {
+      "title": "The Saturday Bus",
+      "slug": "matinee",
+      "ratings": [
+        {
+          "label": "Plan One",
+          "decision": "Unsure"
+        },
+        {
+          "label": "Plan Two",
+          "decision": "Unsure"
+        },
+        {
+          "label": "Plan Three",
+          "decision": "Unsure"
+        }
+      ],
+      "preference": "None",
+      "full_notes": "Scene 1 — This is a good opening scene, but it feels it runs against the prompt that writes: \"Write a family drama set in a Lancashire mill town in 1976. On the morning of her first outing with the local theatre club, a widow finds her daughter on the step with a small boy and a bag of toys. The coach leaves in twenty minutes.\" In general, this is not a problem if a complete story overhaul is being implemented. But it would be interesting to find out, why Terra made the change.\nScene 2 — After Janice offers to pay for Billy's seat, I'd be more interested to know how Gwen replies to that instead of the club secretary counting heads. The club secretary would most likely do that anyway. However, if this is a character introduction for club secretary, and if she's going to appear in other scenes, then I understand this decision.\nScene 3 — So far, I think that Gwen is going with the local theatre club (presumably to see a play as written in her character sheet), but we open Scene 3 with Billy saying the last time he went to the market he tipped a rack of watch straps. I understand that Janice got the job at the market, but what does that have to do with Billy in this scene? This seems random, unless the local theatre club is going to the market, but I can't find any evidence of that.\nScene 4 — I'm a bit confused with scene 4. Who is the woman that Gwen waves back to, and gives her today's ticket? Why is Gwen doing that?\nScene 5 — I'm not sure what to take from this scene. I understand what it shows, but I don't know why?\nPlan One decision — Unsure\nPlan Two decision — Unsure\nPlan Three decision — Unsure\nCreative preference — None\nWorth keeping — This is the first plan that actually confuses me. It's a family drama without much drama. It introduces a few characters (the club secretary and the woman who waits for ticket cancelation) that don't add much to the story. It does not match the premise. My feeling is that this story is not going anywhere, although the start is not bad at all. I'd really like to see what happened during the creation of this plan."
+    },
+    {
+      "title": "The Short Way In",
+      "slug": "ridge",
+      "ratings": [
+        {
+          "label": "Plan One",
+          "decision": "Works"
+        },
+        {
+          "label": "Plan Two",
+          "decision": "Concern"
+        },
+        {
+          "label": "Plan Three",
+          "decision": "Concern"
+        }
+      ],
+      "preference": "Plan One",
+      "full_notes": "Scene 1 — It appears this scene moves away slightly from the premise. In the premise we can't find that Nell is  Clay's sister. I wouldn't rate this as a concern as long as the story builds up on brother/sister dynamic. In fact, this can be a good change. \n\nWhen a wanted notice is presented to Nell, I'd like to know what is Clay accused off and what is Nell's reaction to it. This would increase stakes even more and set us up for a good story. This way it looks like a bit flat.\nScene 2 — This scene is fine as long as we see the pay off for those whistles Nell learned from Clay.\nScene 3 — I'd prefer Nell hears Bell, but Bell and his partner don't realize that she had heard them. In my opinion, this would give us more options for how things could play in the end.\nScene 4 — Plan One is a good scene, and we see those whistles Nell learned paying off right now. This is the way she warns Clay of incoming danger, which is a good choice.\n\nPlan Two doesn't have the whistles as warning for Clay. I think that's a mistake. \n\nPlan Three also doesn't have the whistles. If it had the whistles, I'd have rated it above Plan One. I like that in Plan Three we see smoke coming from the house. This tells us somebody is in there (presumably Clay). This would raise stakes and the Nell's whistles would work like a charm.\nScene 5 — This is a decent end. My preference would be a little bit more shootout. This way it ends with only two bullets fired when at least three persons are armed. When three or more persons are armed a larger shootout is expected, and would feel more natural.\nPlan One decision — Works\nPlan Two decision — Concern\nPlan Three decision — Concern\nDecision notes — Plans Two and Three miss those warning whistles making transition from scene 4 to 5 a bit more rough.\nCreative preference — Plan One\nWorth keeping — Interestingly enough, I find the beginning of the story to be the weakest. Usually, our plans start strong then taper off. This plan didn't have a strong start but it has built up nicely to the end (Especially Plan One)"
+    },
+    {
+      "title": "The Clock Room",
+      "slug": "clock",
+      "ratings": [
+        {
+          "label": "Plan One",
+          "decision": "Works"
+        },
+        {
+          "label": "Plan Two",
+          "decision": "Works"
+        }
+      ],
+      "preference": "Plan One",
+      "full_notes": "Scene 1 — This is a very good set up.\nScene 2 — This is not bad at all, if we get a bit more clarification of what Peter is doing while Frank goes after Ivy. Are Peter's hands tied? It would be great, if we get some sense of why he kept still and quiet here. Why do I raise this question? Reading the premise, character sheets, and first two scenes, it is my impression that Peter wouldn't mind police to be involved; so this would've been a perfect opportunity to draw attention to himself and the situation that he is in.\nScene 3 — The minor concern is the \"reopened panel\".  How did we get to it being reopened?\nScene 4 — Plan One goes in more detail about what is happening in this scene. It also gives me a bit more urgency than Plan Two.\nPlan One decision — Works\nPlan Two decision — Works\nDecision notes — Plan One has a better scene 4.\nCreative preference — Plan One\nWorth keeping — With minor changes Plan One can be tightened up into a very good plan."
+    },
+    {
+      "title": "Best Foot Forward",
+      "slug": "limbs",
+      "ratings": [
+        {
+          "label": "Plan",
+          "decision": "Works"
+        }
+      ],
+      "preference": null,
+      "full_notes": "Scene 1 — I get what this scene is depicting, however I'm a bit confused with the following: \"Her brother comes down in his running shorts to ask where she’s put the foot.\" the the turn starts with: \"He says it will be easy to spot.\" If Howard is asking Olive where she's put the foot, why is he telling us it will be easy to spot?\nScene 2 — Good scene.\nPlan decision — Works"
+    }
+  ]
+}

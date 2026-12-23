@@ -1,0 +1,68 @@
+{
+  "study": "Experiment AB",
+  "date": "2026-12-22",
+  "stage": "Terra run complete. Independent reading and reveal pending.",
+  "public_sha256": {
+    "reader.html": "5bccade4c47563fd47e85ece107773d1e813647e533477c0c7e9dd4dcfee749a",
+    "plans.json": "ac2f5bfb41fd7d20ca6d76673a6955a0b7c25dc8037d05d62425e450131e58fa",
+    "README.md": "f829974f891badb7172b48c9e903ce22703bf26c7d433bedb0f8623d3a29a68b"
+  },
+  "sealed_sha256": {
+    "protocol.json": "b7792716173071752ae513aa7e6443ed92960848658daad3a52549a84546dd88",
+    "texts.json": "32894f0fa538f006514ed36b5904966ff9807ce274be2e6eb337ba60818295ee",
+    "criteria.json": "b763e39f64f58255f68fdc225a3297ba4fe3996d72ecee8976001b135810a39b",
+    "design.json": "ed5489c5dd8755a907a35f485198cc6c2dc823da32a82c1d344b1d99abe6663e",
+    "study.py": "f85d9fdad6ea6d158c85cd92747fc8a4dd5bfda13d6aa40d6284ab5db299f518",
+    "questions.json": "8c6b5d31e3d35760675e8979db641e220cd7462724221a29ac8ace2d601c837a",
+    "masked.json": "ca992f6dbeba8700f1a1274005b7eefb0becbf2cd38456ca0c0aef3001a948b6",
+    "question-assessment.json": "bc346db9bd74afacffc82952a9fd38757a947b53e61e9cba28294a7e33570198",
+    "verification-inputs.json": "ce0c6241afc774be24c6d6519b3f35bb3ef94c4e7984ff9b50704d83c5738db5",
+    "records.json": "a85c8bdf531784ba217b12cfb788538b619acff402cde70ce7d2919d7b7ffde6",
+    "evidence.json": "adea8de83f5b2f2690c3cf7ef3300e47c9cd570a170f1ddc7f4789e8432aa8c5",
+    "incomplete.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "pre-reader-assessment.json": "d09726f40c842f7b8bb2ad620cb2fe673f3e835b11f14c5e4419d7dd44f5248f",
+    "audit.py": "00484b3cc3ba6e25eaaeaa0386141d9d1b7100fd09cdc8a5dcdd6fa1e901f6b9"
+  },
+  "protocol_sha256": "b7792716173071752ae513aa7e6443ed92960848658daad3a52549a84546dd88",
+  "verification_inputs_sha256": "ce0c6241afc774be24c6d6519b3f35bb3ef94c4e7984ff9b50704d83c5738db5",
+  "local_record_dir": "data/diagnostics/terra-indirect-consequences-2026-12-22",
+  "verified_receipts": 44,
+  "technical_retries": 0,
+  "unreceipted": 0,
+  "cap_usd": "0.44",
+  "usage": {
+    "input": 49964,
+    "output": 4984,
+    "cached": 20385,
+    "reasoning": 0,
+    "calls": 44,
+    "estimated_usd": "0.062913"
+  },
+  "quotes": {
+    "excerpts": 91,
+    "exact": 91,
+    "typography": 0,
+    "unmatched": 0,
+    "no_quotes": 0
+  },
+  "checks": [
+    "Frozen matched original messages with selected observation, control identical to AA, added sentence only in the other instruction. Paired model, guide, pricing, schema and budgets.",
+    "Checked all eight authors and their pre-verification assessment, 36 isolated readings, both rounds, four matching complete user messages per text, quote locations, receipt amounts, input hashes and pre-reader assessment coverage.",
+    "Hidden order and assessments excluded from reader and plan data."
+  ],
+  "reader": {
+    "browser": "Chrome via Playwright offline",
+    "widths": [
+      1440,
+      1000,
+      820,
+      740,
+      390,
+      320
+    ],
+    "checks": [
+      "Nine plans with all forty-five scene presentations, prompts, characters, single and side-by-side navigation, four stories and nine ratings",
+      "Notes across stories, clear choices without erasing notes, mock clipboard and downloaded text, no external requests, six widths and print"
+    ]
+  }
+}

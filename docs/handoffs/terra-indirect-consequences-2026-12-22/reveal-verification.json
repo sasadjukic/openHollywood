@@ -1,0 +1,34 @@
+{
+  "study": "Experiment AB · Independent reading and question comparison",
+  "date": "2026-12-23",
+  "stage": "Complete",
+  "sha256": {
+    "comparison.html": "958d0d51f9770196f8d50dbe9615865cc4000eff51b0861ee849dfe4f5b1d12c",
+    "comparison.json": "d04aba7eb89a6dfed22c31692f9988e2af58b413e99a256b3c90fa4fd8676694",
+    "plans.json": "ac2f5bfb41fd7d20ca6d76673a6955a0b7c25dc8037d05d62425e450131e58fa",
+    "producer-notes.json": "9241a00c996c8928d8877062319238d8516dfe4fb08a618f8c9fac0c14fd151d",
+    "producer-review.md": "60b27ec88be11dd4a3623b16fcfc70b5d2573a7276f2b02d45dc3d379d8d5ced",
+    "reader.html": "5bccade4c47563fd47e85ece107773d1e813647e533477c0c7e9dd4dcfee749a",
+    "README.md": "2779e284c58cc94fac0368de55b17a4717d47d999b800e54c95b038dfccbccfa",
+    "verification.json": "b89788016bed1556a0a09f4c3456978d36eff5a24952855a66001073eb50e3d7"
+  },
+  "initial_readme_archive": "data/diagnostics/terra-indirect-consequences-2026-12-22/blind-readme.md",
+  "initial_readme_sha256": "f829974f891badb7172b48c9e903ce22703bf26c7d433bedb0f8623d3a29a68b",
+  "producer_notes_sha256": "a0df113694f072bca6ef65f294d13791f28f0087327aedd64d78ca09cac92ff3",
+  "original_usage": {
+    "input": 49964,
+    "output": 4984,
+    "cached": 20385,
+    "reasoning": 0,
+    "calls": 44,
+    "estimated_usd": "0.062913"
+  },
+  "new_provider_calls": 0,
+  "checks": [
+    "All 14 sealed hashes and the initial three public copies including the archived README. Original plan data and reader preserved.",
+    "Producer text matches after newline normalization. Nine ratings and three preferences mapped to the randomized positions.",
+    "Eight question drafts, 36 replies, 18 repeated verdict pairs and 91 quote locations verified against the recorded calls and blind texts. The prior assessments match the sealed records.",
+    "Offline Chrome via Playwright, five widths from 320 to 1440 pixels, print with details open, section links, notes, evidence toggles, exact questions and all replies."
+  ],
+  "limits": "Quality judgments and explanations of the intended story are editorial. The additional story examples were created after the review."
+}
