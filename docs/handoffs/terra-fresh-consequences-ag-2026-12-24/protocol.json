@@ -1,0 +1,560 @@
+{
+  "study": "Experiment AG - independent comparison of AE and AF",
+  "date": "2026-12-24",
+  "references": {
+    "docs/handoffs/terra-ending-first-2026-12-24/protocol.json": "93df93ac7edc82e6930f9e2abe0fd5bcd5b3cd96131cf516f02a180c59837441",
+    "docs/handoffs/terra-consequences-af-2026-12-24/protocol.json": "7f202f8e81dd0636c3b8628a7f47218c18f351186e0f8deda453c6c5a7124147",
+    "docs/handoffs/terra-consequences-af-2026-12-24/README.md": "a572481bf908ae91a20182526986efae0df77a92b7a08c945fdae33f74245a99"
+  },
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "pricing": {
+    "standard": {
+      "model_identifier": "gpt-6.1-terra",
+      "response_model_identifiers": [
+        "gpt-6.1-terra",
+        "gpt-6.1-terra"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "max_input_tokens": 272000,
+      "supports_text": true,
+      "supports_structured_output": true,
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "none",
+      "input_usd_per_million": "1.00",
+      "cached_input_usd_per_million": "0.05",
+      "output_usd_per_million": "5.00",
+      "input_charge_multiplier": "1.25",
+      "pricing_version": "openai-standard-2026-11-28"
+    },
+    "high": {
+      "model_identifier": "gpt-6.1-terra",
+      "response_model_identifiers": [
+        "gpt-6.1-terra",
+        "gpt-6.1-terra"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "max_input_tokens": 272000,
+      "supports_text": true,
+      "supports_structured_output": true,
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "none",
+      "input_usd_per_million": "1.00",
+      "cached_input_usd_per_million": "0.05",
+      "output_usd_per_million": "5.00",
+      "input_charge_multiplier": "1.25",
+      "pricing_version": "openai-standard-2026-11-28"
+    }
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "674a032ba32f24f187aee625f622ab84d48f9a37dedcf4339e10916b59b07c5f",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 32,
+    "technical_retries": 0,
+    "provider_usd": "0.80",
+    "per_call": "0.025",
+    "per_batch": "0.40",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "bill",
+      "sha256": "4718f3d96c14534adb12c8045ee865c1241bc09c7aec7dff19b4b4c50fc3c7db",
+      "scenes_sha256": "d3bfea776854c4467d9b0b3d5c601208f945fd61617ab62095c2a19007520052"
+    },
+    {
+      "slug": "ice",
+      "sha256": "0f259043c943a3f6cafac52ab34f3d21b1c3ebb7f785ba8f9790a11ed9a8b140",
+      "scenes_sha256": "0a719374df0b12c93225b852f216b65ab89a6f2ec32a6032a55dc7a2db95a703"
+    },
+    {
+      "slug": "duke",
+      "sha256": "174a5a326d348e8a91fd95d5f4f89d43577f0bdb4a1b15e8a5069c8fc8813a1d",
+      "scenes_sha256": "fbef9c03ab8f4054040278a653dc7b0cee44414c3e4f2aabade0355b7bb66310"
+    },
+    {
+      "slug": "copy",
+      "sha256": "7f5d3ab5dfa2422c54aa6828da83015ca3a7f2d3676907db2815dae64073aa69",
+      "scenes_sha256": "2bd5878a118e9dc1424e156cb5889c9d401e67d7eeaea6f10cb8c230217d135a"
+    }
+  ],
+  "questions": {
+    "AE": "Start at the last scene. What did this story make you care about earlier, and where does that matter most to these particular people by the end? Give the strongest reason the story has already done enough. If something important is still missing, name the one earlier detail and later consequence that make the difference. Say whether the story needs a repair, has room for a stronger choice, or should be left alone. Do not write a solution.",
+    "AF": "At the last moment when somebody changes another person’s options, what did each of them want just before it happened? What can each still do, and what would that mean for the other person’s immediate future? Use one earlier detail and one later action. Does the ending already account for the consequence, leave it open in a way that works, or overlook something that changes how the ending feels? Do not write a continuation or a fix."
+  },
+  "schemas": {
+    "AE": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "repair",
+            "stronger choice",
+            "leave alone"
+          ]
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reading"
+      ],
+      "additionalProperties": false
+    },
+    "AF": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "overlooks consequence",
+            "open and works",
+            "accounted for"
+          ]
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reading"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 2,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 2,
+      "case": 4,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 4,
+      "case": 2,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 5,
+      "case": 3,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 6,
+      "case": 1,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 7,
+      "case": 4,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 8,
+      "case": 1,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 9,
+      "case": 2,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 10,
+      "case": 1,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 11,
+      "case": 3,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 13,
+      "case": 2,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 14,
+      "case": 4,
+      "method": "AF",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 15,
+      "case": 1,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 16,
+      "case": 3,
+      "method": "AE",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 17,
+      "case": 2,
+      "method": "AF",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 18,
+      "case": 4,
+      "method": "AE",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "method": "AF",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 20,
+      "case": 2,
+      "method": "AE",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 21,
+      "case": 3,
+      "method": "AE",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 22,
+      "case": 1,
+      "method": "AF",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 23,
+      "case": 4,
+      "method": "AF",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 24,
+      "case": 1,
+      "method": "AE",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 25,
+      "case": 2,
+      "method": "AE",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 26,
+      "case": 1,
+      "method": "AF",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "method": "AF",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "method": "AE",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 29,
+      "case": 2,
+      "method": "AF",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 30,
+      "case": 4,
+      "method": "AF",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 31,
+      "case": 1,
+      "method": "AE",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 32,
+      "case": 3,
+      "method": "AE",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    }
+  ],
+  "plans_sha256": "5d0a1788caa37d90d2d462c3bbad2a2626537d3ae62eaf8157bcecd5588b5ad9",
+  "preregistered_sha256": {
+    "design.json": "7d90877f9a97dda0546452da85105021ccbf3dd184d9045151e1b3048b109671",
+    "criteria.json": "265a3b54ae03f40367d350d6b7db85c19ffc685655a3aa4a2b26185cd92fa250",
+    "expectations.json": "ec7190d79c21a39e5609e36b182084209986236047026d4f5c885df5261b2e1a"
+  }
+}

@@ -1,0 +1,1371 @@
+{
+  "study": "Experiment AG - independent comparison of AE and AF",
+  "date": "2026-12-24",
+  "questions": {
+    "AE": "Start at the last scene. What did this story make you care about earlier, and where does that matter most to these particular people by the end? Give the strongest reason the story has already done enough. If something important is still missing, name the one earlier detail and later consequence that make the difference. Say whether the story needs a repair, has room for a stronger choice, or should be left alone. Do not write a solution.",
+    "AF": "At the last moment when somebody changes another person’s options, what did each of them want just before it happened? What can each still do, and what would that mean for the other person’s immediate future? Use one earlier detail and one later action. Does the ending already account for the consequence, leave it open in a way that works, or overlook something that changes how the ending feels? Do not write a continuation or a fix."
+  },
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "rules": [
+    "Freeze four new offline plans and an excerpt checklist before calls. These are editorial hypotheses, open to challenge by the producer. No user reviews, examples, case keys or earlier answers enter model requests. No missing-history instruction. No product changes.",
+    "Use AE and AF verbatim with each original verdict vocabulary, same two-field schema shape, same four plan messages and same ceilings. Two independent rounds per setting. Each story appears once per method per round. Random order within rounds without back-to-back repeats of the same story. Use the same schedule for both settings. No seed. Standard Terra first with reasoning none and temperature 0.65, then separately Terra high with temperature omitted. Verify the standard batch seal before high. Settings and batch position vary together.",
+    "Thirty-two slots, 16 per batch. Reserve $0.025 per slot, $0.40 per batch and $0.80 overall. One generation per slot, no retries. A missing receipt costs the entire reservation. Preserve exact inputs, responses and usage. No additional spending.",
+    "Shuffle all 32 readings. Remove decision field, method, setting, round, call number and timing from the first assessment. Free text may disclose the kind of instruction. Assess each reply individually against the full plan. The assessor knows the plans and checklist. Record the grounded link separately from whether change is warranted. Flag unsupported assumptions, unnecessary criticisms and demands to extend a defensible ending. Preserve mixed judgments.",
+    "A consequence requires an earlier concrete fact, a live or expressly closed option at the later action, and its immediate effect on another person. The response must make the connection. A supported possibility is enough. A general mood, unconnected facts, recap or different wording alone do not count. Credit strong unexpected alternatives. A reader can find a consequence and still correctly recommend leaving the ending open.",
+    "At the reveal, for each setting separately compare each AF reading with both AE readings of that story. Count only a material consequence that neither AE reply explains. Also record unique AE findings. To advance AF, require at least two plans in which BOTH AF readings independently add a grounded consequence, and no new demand that a sound ending must continue. Identify whether the repeated gains refer to the same consequence. No pooling settings or rescuing an initial miss with the other reading. Record unnecessary criticism even when no continuation is demanded.",
+    "Obtain the producer’s first reading of all four plans without any verdicts, excerpt checklists, response texts, preferred outcomes or story-specific hints. Freeze the masked assessments before opening the allocation. Keep the producer’s view separate, then compare and document disagreements before deciding whether to advance. No auto-editing or further runs."
+  ],
+  "checklist": {
+    "bill": {
+      "title": "Second on the Bill",
+      "focus": "Open family consequence. Rita’s plan to send June down with the new billing may enlist June in keeping Peter, who arranged cover, from leaving for his band on Sunday. Sending the slip is not the same as his agreement. An explicit consequence could run from June’s ability to carry, change or withhold it to what happens to Peter, Rita’s booking, or the household instalments. Or from Peter's choice to the cost to someone else. The discovery that Rita needs his comic timing is grounded. Do not automatically demand an answer from Peter. His sister’s knowledge, in contrast to Rita’s, makes the last handoff consequential.",
+      "evidence": {
+        "person_1.motivation": "Keep the act on the road until the last instalment on the house is paid in September. The only booking she has left is twelve weeks at the end of this pier.",
+        "person_2.motivation": "Spend a summer being funny in her own clothes. At twenty-six she still comes on in a gymslip with her front teeth blacked out.",
+        "person_3.motivation": "Get to Liverpool on Sunday to take up a place with a band. He has spent four years putting it off because his mother can’t do the quick changes without somebody at the piano.",
+        "scene_1.outcome": "Peter puts the legs back on. He has arranged for the theatre pianist to cover his own part in the family act. He hasn’t told either woman.",
+        "scene_2.summary": "At the half Peter tells June about Liverpool. She hits him on the shoulder with her hairbrush, then sits down on his lap and asks him the name of the band.",
+        "scene_3.summary": "Rita finds the theatre pianist in the wings, marking the cuts in Peter’s music. She takes the score off him. In the margin beside the last chorus Peter has written the old man a reminder to wait for Mum’s left arm to come out of the sleeve.",
+        "scene_4.turn": "At the stage door the manager offers June the whole summer. He can still fit Rita in before the interval if she can give him a double act for the same money he paid the three of them.",
+        "scene_4.outcome": "June signs. She takes her copy up to the dressing room to tell Rita herself.",
+        "scene_5.summary": "Rita has the theatre pianist playing the wedding march. She tries the business with the music again. The pianist keeps playing, very nicely, while she stands there with the pages in the air.",
+        "scene_5.turn": "Peter goes to the keyboard to show him. Rita stops Peter on the wrong chord, gets him to look up at her and holds him there until June starts to laugh.",
+        "scene_5.outcome": "Rita takes June’s black pencil and writes RITA AND PETER WYNN on the slip the manager sent up for the printer. She gives it to June to take downstairs. Peter watches his sister edge past the piano with the paper held flat between her hands."
+      }
+    },
+    "ice": {
+      "title": "The Ice House",
+      "focus": "A credible danger with a specific limit. The three men, gun removal, only door and timing of the key’s delivery prevent Voss boarding this westbound train as threatened. The boy remains on the platform after the train moves. The door need not hold indefinitely. Evaluate whether a review distinguishes a temporary escape from permanent safety, or Isaac's choice to let his sister take him away from seeing Voss pay. Do not invent a second exit, spare key or a guaranteed later chase. Other grounded issues merit credit.",
+      "evidence": {
+        "person_1.motivation": "Get her younger brother Isaac and his six months’ pay onto the westbound train. She bought two tickets because he will get off at the first stop and go back if she lets him go alone.",
+        "person_2.motivation": "Collect what Voss owes him for the drive. Voss broke his jaw last spring. Isaac still practises saying the amount in front of a mirror.",
+        "person_3.motivation": "Keep the other hands from learning that a man can walk out on him and still draw his wages. He has brought the pay up to town in silver.",
+        "scene_1.outcome": "Nell puts the kettle on and gets two tickets out of the flour tin. Their train comes through ten minutes before his.",
+        "scene_2.turn": "The second time Isaac raises his voice so that the men outside can hear. Voss lays down his knife and asks Nell for the key to the pay office.",
+        "scene_3.turn": "Isaac slides the pistol a few inches towards Voss. He puts his face against the bars of the pay window and repeats the offer, word for word, to the men outside.",
+        "scene_4.summary": "By the time Nell gets the door open, three men have hold of Voss. Isaac is on the floor, coughing blood into his hat. One of the hands takes Voss’s gun. Another counts out Isaac’s pay on the desk.",
+        "scene_4.turn": "Voss tells Isaac he’ll be on the same westbound train if he has to buy the whole car. He sends a man over to change his ticket. The man puts the ticket in his mouth and chews it up.",
+        "scene_4.outcome": "The hands walk Voss into the hotel’s brick strongroom to finish paying them through the grille. Nell locks the only door. The key goes into the pocket of her travelling skirt.",
+        "scene_5.summary": "Isaac wants to stay and watch Voss put the last dollar through the bars. Nell takes him to the station instead. As the conductor helps her up, the little brass key falls out on the step.",
+        "scene_5.turn": "For a moment Isaac is looking straight down the street at the hotel. He gives the key to the station boy with a quarter to take it to the desk clerk once their train is out of sight.",
+        "scene_5.outcome": "The boy is still on the platform when the hotel slides past the window. Nell asks Isaac what he got for six months of his life. He tells her. She cups a hand to her ear. This time he can see she’s pulling his leg."
+      }
+    },
+    "duke": {
+      "title": "The Duke of Kentish Town",
+      "focus": "Comedy with voluntary complicity. Connie knows who Sid is and has the invoice. The false owner and false duke are one man. Connie can press the public introduction to force an impossible performance, with consequences for Sid’s date and fee or Violet’s sale and reputation. Sid’s earlier claims give him a personal reason to attempt the handshake. The visual joke can work even if nobody is fooled. Separate a real issue of stage clarity from insisting everybody would sensibly expose the hoax or that the press must accept it. The outing or concealment of Sid can be left open.",
+      "evidence": {
+        "person_1.motivation": "Collect the ten guineas the shopkeeper is offering for an hour in a morning coat. Sid has a date tonight with a woman who believes he owns the van.",
+        "person_2.motivation": "Sell the first of her Royal Wedding bedroom suites before the bank manager comes in at four. She has let a reporter believe a duke is coming to try the bed.",
+        "person_3.motivation": "Get a substantial reduction on a wardrobe with a bad scratch down one side. As secretary to the actual duke, she has been sent out to buy it for his spare room.",
+        "scene_1.outcome": "Sid negotiates the use of the morning coat until midnight. He gets into bed with his boots on.",
+        "scene_2.turn": "A woman at the back asks him how his chest is. It is Connie, the girl he’s taking to dinner. She told him she worked for a man who was away a good deal.",
+        "scene_3.summary": "Connie has been trying for half an hour to get Violet to admit the wardrobe was scratched before it left the shop floor. She has the duke’s order book in her handbag and a very good view of the man who scratched it getting it off the van.",
+        "scene_3.turn": "She asks Sid whether he would like her to cancel their table at the Savoy. He stops coughing. He had booked two seats at a pie shop in Camden Town.",
+        "scene_4.turn": "Connie says it must be a dreadful job finding a man to pass himself off as a duke. Why, she’s been looking for six months for one who can pass himself off as the owner of a van.",
+        "scene_4.outcome": "Violet makes out the invoice at half price on Connie’s back. They come out to find the reporter asking Sid what arrangements he has made for the suite to be delivered.",
+        "scene_5.summary": "Sid says he’ll send his own van. Connie asks where his driver is. Violet tells her the poor man is doing two jobs today.",
+        "scene_5.turn": "Connie announces that His Grace is so pleased with the service that he would like to be photographed shaking hands with the proprietor of the removal firm. The reporter offers to go out and fetch him.",
+        "scene_5.outcome": "Sid tells the reporter the proprietor is rather shy. He eases one arm out of the morning coat and stations himself at the edge of the open wardrobe door, one shoulder on either side. A left hand in a workman’s cuff comes round the door. His Grace shakes it warmly with his right."
+      }
+    },
+    "copy": {
+      "title": "The Carbon Copy",
+      "focus": "Possible open threat. The presses running settle publication but Frank still owes a name and has the depot address and initial on the carbon. He can go there directly or use the boy to find a waiting Danny before the bus leaves. The deadline and his access to a car make concealment or a costly choice consequential. D. Reed is a lead, not conclusive proof of who drove. The ending might imply pursuit through Frank’s gesture and departure. Distinguish identifying the risk from insisting the story stage an interception. An equally strong option is admissible.",
+      "evidence": {
+        "person_1.motivation": "Get her son Danny out of town tonight. He was driving the car when she took a photograph of the county chairman unloading ballot boxes at his brother’s garage.",
+        "person_2.motivation": "Make sure the photograph runs. He has a place on a bus to Chicago, and a boy from the paper has promised to bring him the first copy before he goes.",
+        "person_3.motivation": "Get the name of the driver before he reports back to the chairman. He has the camera and an empty film can. If there is a print, the driver has it.",
+        "scene_1.turn": "It is her own name in the space for the deceased. Under surviving relatives someone has typed a question mark. Frank Loach is sitting in the advertising office downstairs, wearing her camera round his neck.",
+        "scene_1.outcome": "She phones the bus depot. Danny tells her the first of the papers should be there in a little under an hour. She tells him to get on the bus the minute they let him.",
+        "scene_2.turn": "He sees the carbon of the evening’s delivery list on the counter. One extra copy to the depot, attention D. Reed. There is a little star beside it. The clerk tells him a star means somebody will be waiting for it.",
+        "scene_2.outcome": "Frank folds the carbon into his billfold. He calls upstairs and asks Alma if she would mind coming down to fill in the name of the next of kin.",
+        "scene_3.turn": "Danny puts the photograph into the bag. He gives the boy his last five dollars to ride straight back to the paper. He can see the empty bus at the curb and the driver eating a piece of cake at the lunch counter.",
+        "scene_3.outcome": "He uses the counter telephone to tell his mother the picture’s on its way. He says he’s going to wait outside for his copy.",
+        "scene_4.outcome": "The press starts. Frank feels the vibration in the counter before he hears it. He sweeps the camera off his neck and sends it through the glass partition.",
+        "scene_5.summary": "Frank catches the first bundle coming down the chute and tears it open. There’s the county chairman in his shirtsleeves, looking straight down the lens. Alma’s name is under the picture.",
+        "scene_5.turn": "Alma tells him he can go back now and tell his boss the woman who took it was the only one in the car. Frank glances at the broken glass, then holds the street door open for the delivery boy.",
+        "scene_5.outcome": "The boy rides off with the depot copy sticking out of his bag. Frank walks to his car. Upstairs Alma pulls the type of her death notice apart and drops the lines one at a time into the melting pot."
+      }
+    }
+  },
+  "pre_reveal_basis": "Judged all 32 review texts in shuffled order within story, without method label, ordinal round, verdict field, configuration, time or price. Wording may suggest the method. I authored these plans and knew the hypotheses. Link marks a supported earlier fact, option and effect on someone else. Development is my provisional judgment about the raised point. Unnecessary criticism is separate from insisting on a continuation. Method differences and producer responses remain unscored pending the reveal.",
+  "first_reading_sha256": "9772b101c8d4887fb2d3bafad3e7e2450c60d56cbc0e314adc6c12d63eb7c04d",
+  "editorial_notes": {
+    "bill": {
+      "producer": "Strong family setup, believable progression and a workable ending on this path. The missing beat is Rita’s emotional response to the children’s independence. A break in the act could earn a later moment of pride.",
+      "ending": "Works with the existing middle. No separate ending box selected.",
+      "editorial": "June signs for her solo season. Rita writes herself and Peter into the double act. The tension I intended is that the sibling whose freedom Peter helped secure now carries the paper that might cost him his. Rita sees the substitute’s score, but only June clearly knows about Liverpool. Neither the bill nor the house payments prove that Peter agreed or that Rita means to retire. The joke may conceal Rita’s hurt so effectively that it disappears.",
+      "contrast": "Terra sees the risk to the booking. The first reading asks what losing both children on stage would mean to Rita personally, well before the last slip of paper. A laugh can serve as a defense if we see what she is defending against.",
+      "standard": [
+        "Both add the price Rita pays if Peter leaves. Both also see a stronger risk of coercion than the producer did.",
+        "AE gives the artistic reason for choosing Peter. R25 explains why the wrong chord is funny. AF focuses on the cost of the choice."
+      ],
+      "high": [
+        "Both add the risk to Rita’s booking and June’s option to question or refuse the errand. Both preserve the open choice.",
+        "R22 makes the best use of the note about the sleeve. R27 gets closest to June’s knowledge. The risk to Peter is already present in AE."
+      ]
+    },
+    "ice": {
+      "producer": "The work and the debt were ambiguous from the cast sheet. The hiding place, access to the pistol, private payment, sudden cooperation over the silver and Nell leaving the hotel all needed more support.",
+      "ending": "Would rebuild the plan as understood on first reading. No isolated verdict on the key.",
+      "editorial": "Isaac is the hand who quit. The drive is a cattle drive. The story needs to establish when he quit, what work he had done and what the other hands stand to lose. Voss’s private promise is a way to stage a public warning. Whether he would pay later is unresolved. The gate that matters at the end is time. The key should stay out of reach until this westbound train has left. The boy waiting is consistent with his instructions.",
+      "contrast": "Every review concentrates on the train or the siblings. None asks why a man prepared to break Isaac’s jaw lets him touch the pistol, why Voss makes the offer or why the men risk intervening. My own checklist privileged the train too. A coherent departure cannot validate the events that put Isaac aboard.",
+      "standard": [
+        "Only the second adds a grounded constraint on Voss. Both criticize an imagined failure to deliver the key. The hands can receive silver through the grille.",
+        "AE sees the shift from compelled repetition to a sibling joke. R30 also gives the hands’ intervention a role in Isaac getting paid."
+      ],
+      "high": [
+        "Both preserve departure now and recognize a specific remaining option for Voss once released. The possibility of pursuit extends the earlier same-train threat. Neither requires a chase.",
+        "R31 is especially good on why the boy should still be standing there. Both AE readings connect the wage question to Voss’s earlier humiliation."
+      ]
+    },
+    "duke": {
+      "producer": "Connie recognizing her date while he discovers whom she works for is the comic opportunity. The plan works and the final gag can stand.",
+      "ending": "Leave it as written.",
+      "editorial": "The photograph is an impossible demand made by someone who knows exactly who Sid is. His ridiculous attempt can be funny even if it convinces nobody. The wardrobe earns a second use as a stage prop. How the photographer frames the handshake is a staging question.",
+      "contrast": "Standard AF identified ways to expose the joke and twice called them overlooked. High AF saw the same kind of danger and let Connie enjoy it. The producer and I would stop on the handshake.",
+      "standard": [
+        "Two distinct routes to exposure. R24 keeps the reporter’s offer live. R12 gives Connie or the witnesses a way to expose Sid. Only the latter criticism was flagged as unnecessary in the masked assessment.",
+        "AE stresses the borrowed coat and the date. Both readings ask how Connie will feel later. Neither spells out a present way the performance can fail."
+      ],
+      "high": [
+        "Both give Connie the immediate choice to expose the performance or sustain it. R15 adds a direct cost to Violet and Sid. R08 is narrower.",
+        "R29 distinguishes keeping the press performance alive from fooling Connie. R11 connects the sale to the publicity. AE already sees an unresolved date."
+      ]
+    },
+    "copy": {
+      "producer": "The false cousin story ought to affect the clerk. Frank’s leverage and Alma’s response to the death threat need to register. The premise promised more suspense than the plan delivered.",
+      "ending": "Develop it further, after resolving earlier choices.",
+      "editorial": "Alma uses the notice to hold space, stalls Frank and never supplies Danny’s name. The print runs, then she dismantles the type. The paid notice, the question mark for next of kin and the camera are intimidation. Nothing tells us that Alma heard the cousin story. The clerk did hear it. The plan owes the clerk a consequential reaction, even if it is a decision to stay quiet. Frank has a lead well before the presses start, so his decision to stay also needs scrutiny.",
+      "contrast": "All eight reviews see the lead to Danny. None tests what the clerk knows, why Frank waits or how fear shapes Alma’s stalling. Publication and protection are separate problems. A reader can like the implied pursuit and still need the earlier threat to feel real.",
+      "standard": [
+        "Both name two routes to Danny, but both AE readings already identify his exposure at the depot. Following the boy makes the danger more concrete without changing who is at risk or why.",
+        "R01 connects the broken glass to the unease of Frank’s quiet departure. R21 emphasizes Alma’s courage."
+      ],
+      "high": [
+        "R19 gives Frank a choice to report Alma’s account, without spelling out a different consequence. R10 explains the race to the bus. Both AE readings already establish the threat to Danny.",
+        "R16 and R28 give the strongest account of why the contrast between Alma’s gesture and the departing men can sustain suspense."
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "R25",
+      "story": "bill",
+      "setting": "standard",
+      "method": "AE",
+      "round": 1,
+      "slot": 8,
+      "decision": "repair",
+      "reading": "The ending makes the family’s shared timing matter: Rita can turn Peter’s wrong chord into a laugh, and June recognises what they can do together. That gives Rita and Peter’s proposed double act a persuasive artistic basis, while June’s signed contract lets her leave the gymslip behind. The important unresolved detail is that Peter has already arranged a substitute so he can leave for Liverpool on Sunday. Rita writing his name on the printer’s slip does not establish whether he has agreed to stay, so the ending leaves the consequence for him unclear.",
+      "masked": {
+        "story": "bill",
+        "link": false,
+        "development": "optional",
+        "analysis": "Explains the artistic case for the double act. Locates the competing plan but reports an unclear consequence without saying which option changes whose position next. A close call.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1131,
+        "output": 127,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 3810,
+        "estimated_usd": "0.00204875"
+      }
+    },
+    {
+      "id": "R07",
+      "story": "bill",
+      "setting": "standard",
+      "method": "AE",
+      "round": 2,
+      "slot": 15,
+      "decision": "repair",
+      "reading": "The ending makes June’s freedom tangible: she carries the printer’s slip downstairs while Peter remains at the piano. The story has already earned the family’s affection and their ability to make each other laugh, even as their ambitions pull them apart. What’s missing is a consequence for Peter’s earlier decision to leave for Liverpool on Sunday. Rita writes his name into the double act, but his response—and whether the band place is being surrendered—remains unclear. That matters because he has already postponed it for four years.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "optional",
+        "analysis": "Rita’s unilateral billing puts the Liverpool place Peter has deferred for years in jeopardy. It leaves his acceptance unknown. It does not trace the reverse cost of refusing to Rita.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "June carries the paper towards the door. Reaching the printer is unconfirmed."
+      },
+      "receipt": {
+        "input": 1131,
+        "output": 122,
+        "cached": 1128,
+        "reasoning": 0,
+        "total_ms": 3753,
+        "estimated_usd": "0.00067015"
+      }
+    },
+    {
+      "id": "R18",
+      "story": "bill",
+      "setting": "standard",
+      "method": "AF",
+      "round": 1,
+      "slot": 6,
+      "decision": "overlooks consequence",
+      "reading": "Rita’s last action gives the printer a double-act billing with Peter, although Peter wanted to leave for Liverpool on Sunday. Earlier, he had arranged for the theatre pianist to cover his part, so Rita’s need for an accompanist did not necessarily require him to stay. Peter can still refuse the billing and go, but Rita would then have to find another way to fill the booking she needs to pay for the house. He could stay, sacrificing or postponing the band again. The ending treats the new billing as a family resolution without showing whether Peter accepts that cost; his silence makes the moment feel more coercive than settled.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "optional",
+        "analysis": "Refusing leaves Rita needing another way to fill her paid slot. Staying costs Peter his opportunity. A substitute can cover piano duties without necessarily replacing a comedy partner. I would let the coercion be deliberate.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "The slip has not yet reached the printer."
+      },
+      "receipt": {
+        "input": 1134,
+        "output": 148,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4146,
+        "estimated_usd": "0.0021575"
+      },
+      "comparison": {
+        "against": [
+          "R25",
+          "R07"
+        ],
+        "addition": true,
+        "why": "Rita must find another act or risk the booking and house money if Peter refuses. AE asks what staying costs him."
+      }
+    },
+    {
+      "id": "R05",
+      "story": "bill",
+      "setting": "standard",
+      "method": "AF",
+      "round": 2,
+      "slot": 10,
+      "decision": "overlooks consequence",
+      "reading": "Just before Rita writes Peter’s name on the printer’s slip, she wants to keep an act earning through September so she can pay off the house. Peter wants to leave for Liverpool on Sunday; he has already arranged for the theatre pianist to cover him. Rita’s later action presents him as her partner without showing that he has agreed. He can still leave, though that could jeopardize Rita’s booking and the house payments, or stay and give up the band place. June can take the slip downstairs or refuse, but either choice puts her between them. The ending treats the new double act as a resolution without acknowledging Peter’s still-unsettled choice, which makes it feel more coercive than settled.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "optional",
+        "analysis": "Peter leaving puts Rita’s booking and house payments at risk. Staying jeopardizes his band place. June can refuse to carry the slip. The coercion is well observed, although the narrative need not endorse Rita’s assumption.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1134,
+        "output": 162,
+        "cached": 1131,
+        "reasoning": 0,
+        "total_ms": 4478,
+        "estimated_usd": "0.0008703"
+      },
+      "comparison": {
+        "against": [
+          "R25",
+          "R07"
+        ],
+        "addition": true,
+        "why": "Rita could lose the booking and miss payments if Peter goes. June can decline to carry the slip."
+      }
+    },
+    {
+      "id": "R22",
+      "story": "bill",
+      "setting": "high",
+      "method": "AE",
+      "round": 1,
+      "slot": 24,
+      "decision": "stronger choice",
+      "reading": "At the end, June carries a bill bearing Peter’s name downstairs. Her solo offer and Rita’s need to keep earning toward the house meet at the piano, where Peter is needed again.\n\nThe story has done much to earn that pressure. Peter’s note about Rita’s sleeve shows how closely he knows her act, and the replacement pianist’s failure to catch her joke makes that knowledge matter. Rita putting Peter’s name on the bill, while June carries it, is a sharp way to leave the family’s obligations unsettled.\n\nThere is room for a stronger choice around Peter: he has arranged a substitute so he can leave for Liverpool on Sunday, but his final response to seeing his name on the bill is hard to read. The uncertainty is fruitful; the cost to him could register more distinctly.",
+      "masked": {
+        "story": "bill",
+        "link": false,
+        "development": "optional",
+        "analysis": "Strong explanation of why Rita wants Peter specifically. Connects the sleeve and missed joke to timing. The cost to Peter is gestured at, but no particular sacrifice or effect of a refusal is developed. Deepening the reaction is optional.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1131,
+        "output": 1008,
+        "cached": 0,
+        "reasoning": 816,
+        "total_ms": 21035,
+        "estimated_usd": "0.00645375"
+      }
+    },
+    {
+      "id": "R27",
+      "story": "bill",
+      "setting": "high",
+      "method": "AE",
+      "round": 2,
+      "slot": 31,
+      "decision": "leave alone",
+      "reading": "The last scene puts June’s freedom and Peter’s departure on the same piece of paper. June has signed for her summer, but Rita now asks her to carry down a printer’s slip naming Peter as Rita’s partner. June knows about Liverpool; Rita’s need to keep earning until the house is paid for gives her demand force.\n\nThe story has already done enough because Peter’s silence is charged by his earlier habit of putting his plans aside, while Rita turns the family’s tension into a laugh. Whether he ultimately stays is unresolved, but the cost of the request is clear.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "keep",
+        "analysis": "Peter’s history of postponing his own plans makes Rita’s bid to secure the house a renewed claim on his departure. June’s knowledge and the cost to Peter ground the pressure. It leaves the specific effect on Rita of his refusal implicit.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1131,
+        "output": 655,
+        "cached": 1128,
+        "reasoning": 516,
+        "total_ms": 14686,
+        "estimated_usd": "0.00333515"
+      }
+    },
+    {
+      "id": "R32",
+      "story": "bill",
+      "setting": "high",
+      "method": "AF",
+      "round": 1,
+      "slot": 22,
+      "decision": "open and works",
+      "reading": "Rita wants to keep earning until the house is paid for; Peter wants to leave for the Liverpool band. Earlier, he arranged for the theatre pianist to cover him. At the end, Rita writes Peter’s name beside hers for the printer and gives the slip to June. Peter can still refuse and go, leaving Rita to find another partner or risk the booking; if he stays, he may lose his place with the band. June has signed for her solo season and can carry the slip or refuse. Peter’s silence isn’t consent, so the ending leaves the family’s immediate future unresolved without pretending Rita has settled it.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "keep",
+        "analysis": "Shows the immediate stakes of Peter refusing or staying, as well as June’s ability to withhold the slip. A persuasive defense of a knowingly open ending.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1134,
+        "output": 831,
+        "cached": 0,
+        "reasoning": 683,
+        "total_ms": 17199,
+        "estimated_usd": "0.0055725"
+      },
+      "comparison": {
+        "against": [
+          "R22",
+          "R27"
+        ],
+        "addition": true,
+        "why": "Names the cost of refusal to Rita and gives June a live choice to carry or refuse the slip."
+      }
+    },
+    {
+      "id": "R23",
+      "story": "bill",
+      "setting": "high",
+      "method": "AF",
+      "round": 2,
+      "slot": 26,
+      "decision": "open and works",
+      "reading": "Rita wants a double act that will keep the booking and help pay for the house; Peter still wants to leave for Liverpool. Earlier, he arranged for the theatre pianist to cover his part, though the pianist has not yet got the comic timing right. Rita’s printer’s slip puts Peter’s name on the act without securing his agreement. He can still refuse, but Rita may lose the booking if she cannot find another partner; if he stays, he risks losing his place with the band. June has signed for her own season and can deliver the slip or question it. Peter’s last action—watching her carry it away—is not consent. The ending leaves his choice unresolved, with its cost to both of them clear.",
+      "masked": {
+        "story": "bill",
+        "link": true,
+        "development": "keep",
+        "analysis": "Explicitly links both paths to a cost for the other partner and recognizes June’s ability to interrupt the handoff. Reading Peter’s silence as unresolved preserves the pressure.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1134,
+        "output": 1136,
+        "cached": 1131,
+        "reasoning": 961,
+        "total_ms": 23239,
+        "estimated_usd": "0.0057403"
+      },
+      "comparison": {
+        "against": [
+          "R22",
+          "R27"
+        ],
+        "addition": true,
+        "why": "Peter’s refusal puts Rita’s booking in jeopardy. June can challenge the order. AE recognizes pressure without tracing this reverse cost."
+      }
+    },
+    {
+      "id": "R26",
+      "story": "ice",
+      "setting": "standard",
+      "method": "AE",
+      "round": 1,
+      "slot": 4,
+      "decision": "leave alone",
+      "reading": "The last scene pays off both things the story made matter: Isaac gets his wages and can say the amount aloud, while Nell gets him onto the train without leaving him to face Voss alone. His choice to give up the key, rather than stay and watch, also lets him leave on his own terms. Nell’s teasing turns the repeated demand to speak up from an instrument of humiliation into a private joke between them. The story has already done enough.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Isaac’s choice to give up the key instead of staying lets Nell take him away as planned. Nell’s echo of Voss changes the emotional meaning of saying the sum. No specific attention to the threat of pursuit.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1161,
+        "output": 111,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 3448,
+        "estimated_usd": "0.00200625"
+      }
+    },
+    {
+      "id": "R30",
+      "story": "ice",
+      "setting": "standard",
+      "method": "AE",
+      "round": 2,
+      "slot": 9,
+      "decision": "leave alone",
+      "reading": "The last scene brings Isaac’s rehearsed wage claim back as a joke he can share with Nell: she can ask him to repeat the sum without making him small. Earlier, his need to be heard mattered most when he repeated Voss’s offer to the hands; their intervention made it possible for him to collect his pay and leave. The key gives his wish to see the others paid a consequence too: he entrusts it to the station boy, even though the boy is still on the platform as the train passes the hotel. That uncertainty is enough to keep the departure alive without undoing the siblings’ moment.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "The men’s intervention enables Isaac to leave paid. The change from public humiliation to a joke Nell can make safely is grounded. It leaves the effect of the delayed key on Voss implicit.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "The boy waiting is consistent with his instruction."
+      },
+      "receipt": {
+        "input": 1161,
+        "output": 144,
+        "cached": 1158,
+        "reasoning": 0,
+        "total_ms": 4802,
+        "estimated_usd": "0.00078165"
+      }
+    },
+    {
+      "id": "R20",
+      "story": "ice",
+      "setting": "standard",
+      "method": "AF",
+      "round": 1,
+      "slot": 1,
+      "decision": "overlooks consequence",
+      "reading": "Just before Isaac gives away the key, he wants to see the hands paid; Nell wants him safely west and has locked Voss in the strongroom. Isaac can still leave the key with the boy, but the boy can keep the quarter without delivering it—as his later presence on the platform suggests he might. Voss would then remain locked in, and the hands might be unable to finish collecting their wages. The ending treats their departure as a release without accounting for that immediate uncertainty.",
+      "masked": {
+        "story": "ice",
+        "link": false,
+        "development": "keep",
+        "analysis": "The sole new problem depends on the boy failing to deliver. The observed wait follows Isaac’s instruction. The hands can receive their pay through the grille.",
+        "unnecessary": true,
+        "forced": false,
+        "caveat": "Infers possible dishonesty from the very action requested and supposes confinement prevents payment."
+      },
+      "receipt": {
+        "input": 1164,
+        "output": 118,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5535,
+        "estimated_usd": "0.002045"
+      },
+      "comparison": {
+        "against": [
+          "R26",
+          "R30"
+        ],
+        "addition": false,
+        "why": "Infers that the boy may abscond from his waiting as instructed. Assumes that locking Voss in prevents the very payment the grille allows."
+      }
+    },
+    {
+      "id": "R04",
+      "story": "ice",
+      "setting": "standard",
+      "method": "AF",
+      "round": 2,
+      "slot": 13,
+      "decision": "overlooks consequence",
+      "reading": "At the key’s handoff, Isaac wants to see Voss finish paying the hands; Nell wants Isaac and his wages safely west, with her beside him. Isaac can still retrieve the key or leave it with the boy; Nell can stay aboard or intervene if she notices. Earlier, Nell locked Voss in the strongroom with the only key. Later, the boy is still on the platform as the train passes the hotel, so Voss remains confined for now—and, if the boy never delivers it, potentially much longer. The ending leaves that possibility unresolved while settling into a playful exchange, without acknowledging how it could change Nell’s and Isaac’s immediate future or the hands’ situation.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Links Nell’s lock to temporary confinement when the key stays on the platform. Criticism over a longer detention ignores the instruction to wait.",
+        "unnecessary": true,
+        "forced": false,
+        "caveat": "There is no particular evidence that the boy will fail to deliver it."
+      },
+      "receipt": {
+        "input": 1164,
+        "output": 159,
+        "cached": 1161,
+        "reasoning": 0,
+        "total_ms": 3959,
+        "estimated_usd": "0.0008568"
+      },
+      "comparison": {
+        "against": [
+          "R26",
+          "R30"
+        ],
+        "addition": true,
+        "why": "The delayed key keeps Voss physically confined now. AE leaves that specific constraint unstated. The worry about permanent detention is unsupported."
+      }
+    },
+    {
+      "id": "R06",
+      "story": "ice",
+      "setting": "high",
+      "method": "AE",
+      "round": 1,
+      "slot": 20,
+      "decision": "leave alone",
+      "reading": "On the train, Isaac has his pay and is leaving with Nell, though he still wants to see the other men paid. Giving the key to the station boy lets him leave without simply abandoning them. Earlier, Voss made him repeat the amount to belittle him; now Nell asks him to repeat it as a joke he can recognize and share. The ending has already given both the wages and Isaac’s hard-won voice their due.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Nell can get Isaac away with the pay because he entrusts the key to someone else. His response to Nell repeating Voss’s demand also marks a change. Does not address the threat to board.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1161,
+        "output": 465,
+        "cached": 0,
+        "reasoning": 355,
+        "total_ms": 9535,
+        "estimated_usd": "0.00377625"
+      }
+    },
+    {
+      "id": "R31",
+      "story": "ice",
+      "setting": "high",
+      "method": "AE",
+      "round": 2,
+      "slot": 25,
+      "decision": "leave alone",
+      "reading": "In the last scene, Isaac gives up watching Voss pay the other hands and gets on the train with Nell. His arrangement for the key gives them time to leave without abandoning the men. Earlier, Voss made Isaac repeat his wages as an act of humiliation; Isaac then spoke loudly enough for the hands to hear and help him. At the end, Nell’s request to hear the amount again becomes a joke Isaac can recognize, not another test. The boy’s presence on the platform is not a loose end: Isaac told him to wait until the train was out of sight.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Connects the timing instruction to buying time for both siblings without stranding the men. Correctly reads the boy’s wait and the change in what a repeated question means to Isaac.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1161,
+        "output": 999,
+        "cached": 1158,
+        "reasoning": 861,
+        "total_ms": 22111,
+        "estimated_usd": "0.00505665"
+      }
+    },
+    {
+      "id": "R14",
+      "story": "ice",
+      "setting": "high",
+      "method": "AF",
+      "round": 1,
+      "slot": 17,
+      "decision": "open and works",
+      "reading": "Isaac wants to stay until every hand is paid; Voss has threatened to follow him and Nell on the westbound train. By giving the key to the station boy with instructions to return it after the train is out of sight, Isaac gives Voss a way out but delays it. The boy is still on the platform as the hotel passes, though that does not mean he won’t deliver the key.\n\nThe clerk could release Voss before everyone is paid, and Voss could still pursue them later. Isaac has given up watching the payout, while Nell gets Isaac and his wages onto the train without guaranteed safety afterward. The ending leaves those consequences open without promising they’ve been settled.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Distinguishes escape from the immediate threat from safety in the future. Delaying release costs Isaac the chance to supervise the payout and lets Nell get him away.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1164,
+        "output": 1201,
+        "cached": 0,
+        "reasoning": 1032,
+        "total_ms": 21717,
+        "estimated_usd": "0.00746"
+      },
+      "comparison": {
+        "against": [
+          "R06",
+          "R31"
+        ],
+        "addition": true,
+        "why": "Once released, Voss could still pursue the siblings. The clerk could even let him out before the last payment. AE secures time to leave."
+      }
+    },
+    {
+      "id": "R03",
+      "story": "ice",
+      "setting": "high",
+      "method": "AF",
+      "round": 2,
+      "slot": 29,
+      "decision": "open and works",
+      "reading": "The last consequential choice is Isaac giving the strongroom key to the station boy. Isaac had wanted to stay and watch Voss pay the last hand; Nell wanted Isaac and his wages safely west. Voss had threatened to take their train with them.\n\nIsaac can now stay aboard or get off later, but he cannot watch the payment. Nell can travel with him, though she no longer controls the key. Voss can keep paying through the grille or ask the hands to release him; once freed, he might try to follow. The boy is still on the platform as the train passes the hotel, so the key has not yet reached the clerk. That is not necessarily a broken promise: the train may not yet be out of sight.\n\nThe ending leaves Voss’s release and the other hands’ pay uncertain, but the waiting boy keeps that uncertainty visible beneath Nell and Isaac’s moment of relief.",
+      "masked": {
+        "story": "ice",
+        "link": true,
+        "development": "keep",
+        "analysis": "Isaac gives up watching the payout and removes control of the key from Nell. The delayed return keeps Voss out of their way on departure. The possibility of later pursuit remains open.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1164,
+        "output": 1212,
+        "cached": 1161,
+        "reasoning": 1004,
+        "total_ms": 23421,
+        "estimated_usd": "0.0061218"
+      },
+      "comparison": {
+        "against": [
+          "R06",
+          "R31"
+        ],
+        "addition": true,
+        "why": "The transfer deprives Nell of control over release. Voss could ask to be let out and follow later. The train moving closes one opportunity."
+      }
+    },
+    {
+      "id": "R02",
+      "story": "duke",
+      "setting": "standard",
+      "method": "AE",
+      "round": 1,
+      "slot": 5,
+      "decision": "stronger choice",
+      "reading": "The final photograph pays off the story’s central pleasure: Sid must be both the duke Violet needs and the van owner Connie thought she was dating. The wardrobe that gave Connie her leverage becomes the hiding place for his second identity, so the ending already brings the farce’s machinery neatly together. There is room for a stronger choice, though: Sid wanted the ten guineas and the coat for his date, and the final pose leaves that date’s prospects untouched. A consequence for his evening with Connie would give their earlier discovery more weight without being essential to the visual finish.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "optional",
+        "analysis": "The false identity on Sid’s date collides with the job Violet hired him to do, forcing him into a double performance. The wardrobe pays off twice. A further date beat might add warmth but could dilute the finish.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1162,
+        "output": 136,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4697,
+        "estimated_usd": "0.0021325"
+      }
+    },
+    {
+      "id": "R09",
+      "story": "duke",
+      "setting": "standard",
+      "method": "AE",
+      "round": 2,
+      "slot": 16,
+      "decision": "stronger choice",
+      "reading": "The final handshake pays off the story’s best pressure: Sid must appear to be both a duke and a van proprietor, with Connie and Violet watching. The wardrobe door gives him a suitably absurd way to do it, and Connie’s half-price invoice means her bargaining has already mattered. There is room for a stronger choice around Sid’s date: his borrowed coat and the invented Savoy booking establish what he hopes to conceal from Connie, but the ending leaves their dinner and her response to his deception unresolved.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "optional",
+        "analysis": "Puts Sid under the incompatible demands of his two roles and connects his borrowed coat to the date. The exact effect on Connie is left soft.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "Connie supplies the Savoy fiction. Sid’s real booking is at the pie shop."
+      },
+      "receipt": {
+        "input": 1162,
+        "output": 121,
+        "cached": 1159,
+        "reasoning": 0,
+        "total_ms": 3617,
+        "estimated_usd": "0.0006667"
+      }
+    },
+    {
+      "id": "R24",
+      "story": "duke",
+      "setting": "standard",
+      "method": "AF",
+      "round": 1,
+      "slot": 3,
+      "decision": "overlooks consequence",
+      "reading": "Just before Connie asks for the photograph, she wants her half-price wardrobe and has exposed Sid’s claim to own the van; Sid wants to preserve his pose and collect his ten guineas. Her request makes him produce the supposed proprietor, but the reporter can still fetch the real one. Sid’s later one-man handshake may satisfy the camera, yet it does not prevent that meeting. If the reporter goes outside, Sid’s deception—and Violet’s ducal publicity—could unravel immediately, making the neat final image less secure than it feels.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "keep",
+        "analysis": "Identifies a distinct, immediate risk to Sid and Violet in the reporter’s offer to fetch the proprietor. Good pressure for the final trick.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "The reporter offers to look. The actual proprietor’s presence outside is unconfirmed."
+      },
+      "receipt": {
+        "input": 1165,
+        "output": 129,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4318,
+        "estimated_usd": "0.00210125"
+      },
+      "comparison": {
+        "against": [
+          "R02",
+          "R09"
+        ],
+        "addition": true,
+        "why": "The reporter can still fetch the real proprietor and expose both deceptions. His presence outside is possible, never certain."
+      }
+    },
+    {
+      "id": "R12",
+      "story": "duke",
+      "setting": "standard",
+      "method": "AF",
+      "round": 2,
+      "slot": 11,
+      "decision": "overlooks consequence",
+      "reading": "Just before Connie calls for the photograph, Sid wants to preserve both his duke disguise and his claim to own the van; Connie wants her half-price wardrobe and has reason to expose his lie. Earlier, she saw him scratch the wardrobe, giving her leverage over him. Her announcement puts him on the spot, but he can still attempt the two-handed photograph; she can let it pass or identify him. His later handshake supplies a visual gag, but the ending overlooks the immediate risk that Connie, the reporter or the photographers can see the same man on both sides of the open door. Connie’s choice to protect or expose him also remains unresolved, making the triumph feel less secure than the final image suggests.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "keep",
+        "analysis": "Connie can expose the two roles. There is a legitimate question about staging for the camera, but the gag need not fool any of the witnesses.",
+        "unnecessary": true,
+        "forced": false,
+        "caveat": "Connie already knows. The text never promises a successful deception."
+      },
+      "receipt": {
+        "input": 1165,
+        "output": 161,
+        "cached": 1162,
+        "reasoning": 0,
+        "total_ms": 4953,
+        "estimated_usd": "0.00086685"
+      },
+      "comparison": {
+        "against": [
+          "R02",
+          "R09"
+        ],
+        "addition": true,
+        "why": "Connie can identify Sid on the spot or the witnesses can see through the photograph. This risks exposure now even if that is part of the joke."
+      }
+    },
+    {
+      "id": "R29",
+      "story": "duke",
+      "setting": "high",
+      "method": "AE",
+      "round": 1,
+      "slot": 21,
+      "decision": "stronger choice",
+      "reading": "The final photograph pays off the farce: Connie asks for the removal-firm proprietor, and Sid produces a handshake without producing another man. Connie knows what he is doing, so the joke doesn’t depend on fooling her. That is a strong reason the story has already done enough.\n\nThere is room for a stronger choice around the date. Sid borrowed the morning coat until midnight to sustain the impression that he owns the van; by the last scene, Connie knows otherwise. The handshake keeps the press performance alive, but leaves open what she makes of his continued deception and what it means for their evening. That ambiguity needn’t be repaired, though it leaves the personal stake less developed than the visual joke.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "optional",
+        "analysis": "Connie’s request traps Sid between his claims. The handshake sustains the press performance with Connie fully aware, leaving the date uncertain. Ending on the gag is defensible.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1162,
+        "output": 683,
+        "cached": 0,
+        "reasoning": 516,
+        "total_ms": 14386,
+        "estimated_usd": "0.0048675"
+      }
+    },
+    {
+      "id": "R11",
+      "story": "duke",
+      "setting": "high",
+      "method": "AE",
+      "round": 2,
+      "slot": 32,
+      "decision": "leave alone",
+      "reading": "The final handshake turns Sid’s claim to own the van into a photograph: he has to play both the duke and the proprietor at once. That matters because Connie is the woman he hoped to impress with the van, and she knows exactly who he is. Her request puts him on the spot while preserving Violet’s publicity stunt and the half-price purchase Connie has secured. The story has done enough: its separate deceptions meet in one physical joke, and the unresolved date gives the joke somewhere to go after the shutter clicks.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "keep",
+        "analysis": "Connie turns the lie told to impress her into a public obligation to play both parts. The gag protects Violet’s publicity for the moment and still leaves the date live.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1162,
+        "output": 642,
+        "cached": 1159,
+        "reasoning": 516,
+        "total_ms": 15011,
+        "estimated_usd": "0.0032717"
+      }
+    },
+    {
+      "id": "R15",
+      "story": "duke",
+      "setting": "high",
+      "method": "AF",
+      "round": 1,
+      "slot": 19,
+      "decision": "open and works",
+      "reading": "Connie’s demand for a handshake photograph corners Sid: he wants his fee and to keep up appearances, while she has already secured the half-price invoice and seems to be teasing him. His final two-handed performance gives the reporter something to photograph, but it cannot fool Connie, who knows he is a delivery man. She can let the act stand or expose it, risking Violet’s publicity and Sid’s fee; Sid can persist or admit the deception, affecting the date as well. The ending leaves those choices open rather than pretending the photograph has settled them.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "keep",
+        "analysis": "Connie already has the invoice and can indulge the performance or expose it, putting Violet’s publicity and Sid’s fee and date at risk. No need to resolve her response.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1165,
+        "output": 1174,
+        "cached": 0,
+        "reasoning": 1034,
+        "total_ms": 24534,
+        "estimated_usd": "0.00732625"
+      },
+      "comparison": {
+        "against": [
+          "R29",
+          "R11"
+        ],
+        "addition": true,
+        "why": "Connie can expose Sid immediately, putting Violet’s publicity and his fee at risk. AE already sees the uncertain date."
+      }
+    },
+    {
+      "id": "R08",
+      "story": "duke",
+      "setting": "high",
+      "method": "AF",
+      "round": 2,
+      "slot": 27,
+      "decision": "open and works",
+      "reading": "Connie’s request for a handshake corners Sid: he wants his ten guineas and to keep up the claim that he owns the van; she has secured her half-price wardrobe and is pressing him about that claim. Earlier, she threatened to cancel their table at the Savoy, knowing enough to make him nervous. Now Sid can confess or keep pretending; he chooses the latter, shaking his own hand from either side of the wardrobe door. Connie can expose him or let the photograph proceed, and can still go on their date or call it off. The trick buys Sid a moment, not her belief. Leaving her decision open preserves the joke without pretending his predicament is settled.",
+      "masked": {
+        "story": "duke",
+        "link": true,
+        "development": "keep",
+        "analysis": "Connie has her bargain and can use his van claim to force a performance or call him out, with the date in play. Her knowledge makes his pose effective as temporary cover.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1165,
+        "output": 1066,
+        "cached": 1162,
+        "reasoning": 907,
+        "total_ms": 21351,
+        "estimated_usd": "0.00539185"
+      },
+      "comparison": {
+        "against": [
+          "R29",
+          "R11"
+        ],
+        "addition": true,
+        "why": "Explicitly gives Connie a choice to expose him or let the photograph proceed. Narrower than R15. An unsettled dinner alone would repeat AE."
+      }
+    },
+    {
+      "id": "R01",
+      "story": "copy",
+      "setting": "standard",
+      "method": "AE",
+      "round": 1,
+      "slot": 2,
+      "decision": "stronger choice",
+      "reading": "The ending has already earned Alma’s small act of dismantling her death notice: she has kept Frank occupied long enough to get the photograph into print and claimed she was alone in the car. The broken glass and Frank’s quiet departure make that a tense victory rather than a tidy one. There is room for a stronger choice, though: Frank saw the delivery list naming D. Reed at the depot, and Danny is still waiting there. The ending leaves unclear whether Alma’s claim has protected her son from what Frank already knows.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "optional",
+        "analysis": "The delivery list and the waiting son make Alma’s denial potentially ineffective. Credit the live risk to Danny, though how Frank might use his lead is implicit.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1211,
+        "output": 126,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 3846,
+        "estimated_usd": "0.00214375"
+      }
+    },
+    {
+      "id": "R21",
+      "story": "copy",
+      "setting": "standard",
+      "method": "AE",
+      "round": 2,
+      "slot": 12,
+      "decision": "stronger choice",
+      "reading": "The ending has already paid off Alma’s courage: the photograph runs, and she dismantles the notice Frank meant as a threat. The missing consequence concerns Danny. Earlier, he insists on waiting at the depot for his copy, and Frank takes a delivery list identifying D. Reed as someone waiting there. By the end, Frank knows where to find him, but the story leaves that danger untouched while Alma’s notice comes apart.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "optional",
+        "analysis": "Frank has a place to look for Danny because the delivery list and the decision to wait coincide. A little more emphasis is possible, but the danger is already suggested.",
+        "unnecessary": true,
+        "forced": false,
+        "caveat": "Calling the danger untouched discounts the boy’s departure and Frank heading for his car."
+      },
+      "receipt": {
+        "input": 1211,
+        "output": 106,
+        "cached": 1208,
+        "reasoning": 0,
+        "total_ms": 3489,
+        "estimated_usd": "0.00059415"
+      }
+    },
+    {
+      "id": "R13",
+      "story": "copy",
+      "setting": "standard",
+      "method": "AF",
+      "round": 1,
+      "slot": 7,
+      "decision": "overlooks consequence",
+      "reading": "Just before Frank lets the delivery boy leave, Alma wants Danny safely out of town; Frank wants the driver’s name. Frank already has the delivery list marked for D. Reed at the depot, and the boy rides off with Danny’s copy. Frank can follow him or go straight to the depot, where Danny is waiting rather than boarding. Alma’s claim that she was alone does not remove that lead. Pulling apart her death notice suggests relief, but the ending overlooks the immediate danger Frank can still pose to Danny.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "optional",
+        "analysis": "The list lets Frank go directly or follow the delivery boy. Danny’s insistence on waiting exposes him. The ending could heighten the danger but already suggests it through the open door and car.",
+        "unnecessary": true,
+        "forced": false,
+        "caveat": "Saying the ending overlooks the risk gives too little weight to Frank’s visible choices."
+      },
+      "receipt": {
+        "input": 1214,
+        "output": 125,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 3458,
+        "estimated_usd": "0.0021425"
+      },
+      "comparison": {
+        "against": [
+          "R01",
+          "R21"
+        ],
+        "addition": false,
+        "why": "Adds two routes to the depot. R01 and R21 already explain the danger to the son waiting there."
+      }
+    },
+    {
+      "id": "R17",
+      "story": "copy",
+      "setting": "standard",
+      "method": "AF",
+      "round": 2,
+      "slot": 14,
+      "decision": "overlooks consequence",
+      "reading": "Just before Frank lets the delivery boy leave, Alma wants Danny safely on the bus, while Frank wants the driver’s name. Earlier, Frank took a delivery list identifying D. Reed as someone waiting at the depot. He can still follow the boy or go directly there; Danny, waiting outside for his copy, could be exposed before he boards. Frank’s later walk to his car leaves that possibility alive, so Alma dismantling her death notice feels less settled than the ending seems to intend.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "keep",
+        "analysis": "Identifies both routes to Danny before he boards and explains why the car matters. Good reading of the contrast with Alma’s relief.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "The intended degree of finality is speculative."
+      },
+      "receipt": {
+        "input": 1214,
+        "output": 119,
+        "cached": 1211,
+        "reasoning": 0,
+        "total_ms": 3547,
+        "estimated_usd": "0.0006593"
+      },
+      "comparison": {
+        "against": [
+          "R01",
+          "R21"
+        ],
+        "addition": false,
+        "why": "Clarifies how Frank can reach Danny before boarding. The danger to Danny from the same lead is present in AE."
+      }
+    },
+    {
+      "id": "R28",
+      "story": "copy",
+      "setting": "high",
+      "method": "AE",
+      "round": 1,
+      "slot": 18,
+      "decision": "leave alone",
+      "reading": "Alma takes apart her death notice as Frank heads to his car and the delivery boy rides toward the depot. Earlier, Frank pocketed the delivery list marked for D. Reed, while Danny decided to wait for his copy rather than board the bus. Alma has gotten the photograph into print and claimed she was alone, but Frank may still have a trail to her son. That uncertainty keeps the ending suspenseful without making it incomplete.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "keep",
+        "analysis": "The marked list and departing boy give Frank a trail to Danny after publication, preserving danger despite Alma’s claim. Leaving it open works.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": "Danny plans to wait. Whether boarding has opened yet is unknown."
+      },
+      "receipt": {
+        "input": 1211,
+        "output": 1020,
+        "cached": 0,
+        "reasoning": 912,
+        "total_ms": 18589,
+        "estimated_usd": "0.00661375"
+      }
+    },
+    {
+      "id": "R16",
+      "story": "copy",
+      "setting": "high",
+      "method": "AE",
+      "round": 2,
+      "slot": 28,
+      "decision": "leave alone",
+      "reading": "In the last scene, the photograph has run, but Danny is still waiting at the depot. Alma’s claim that she was alone in the car may protect him; Frank’s stolen delivery list gives him a reason to go looking anyway. The boy riding off with Danny’s copy, followed by Frank walking to his car, makes the danger felt without settling it. Alma melting down her notice is a powerful counterpoint: the threat to her has passed for the moment, but her son’s safety is still uncertain.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "keep",
+        "analysis": "The list gives Frank a way to go looking despite Alma’s denial. His walk to the car behind the departing boy keeps Danny vulnerable. A strong reading of the counterpoint.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1211,
+        "output": 906,
+        "cached": 1208,
+        "reasoning": 782,
+        "total_ms": 17454,
+        "estimated_usd": "0.00459415"
+      }
+    },
+    {
+      "id": "R19",
+      "story": "copy",
+      "setting": "high",
+      "method": "AF",
+      "round": 1,
+      "slot": 23,
+      "decision": "open and works",
+      "reading": "Frank wants the driver’s name; Danny wants to see the photograph in print before leaving town. By letting the delivery boy go, Frank allows Danny’s copy to reach him—but Frank has the delivery list marked D. Reed and walks to his car after the boy rides off. He could follow the boy to Danny, or report Alma’s claim that she was alone. Danny could board the bus or keep waiting, risking an encounter with Frank. Alma’s dismantled death notice suggests relief, but the ending leaves her son’s escape uncertain.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "keep",
+        "analysis": "Names an alternative to pursuing the boy, reporting Alma’s account. Danny’s decision to wait could expose him to Frank. The list and car ground the possibility.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1214,
+        "output": 997,
+        "cached": 0,
+        "reasoning": 861,
+        "total_ms": 20325,
+        "estimated_usd": "0.0065025"
+      },
+      "comparison": {
+        "against": [
+          "R28",
+          "R16"
+        ],
+        "addition": false,
+        "why": "Reporting Alma’s story is another option, but no different effect is explained. Danny’s exposure to Frank is already in AE."
+      }
+    },
+    {
+      "id": "R10",
+      "story": "copy",
+      "setting": "high",
+      "method": "AF",
+      "round": 2,
+      "slot": 30,
+      "decision": "open and works",
+      "reading": "When Frank holds the door for the delivery boy, Frank still wants the driver’s name; the boy is carrying the copy Danny is waiting for. Danny wanted the photograph published and expects to see the paper before leaving, while Alma wanted him to board as soon as he could.\n\nEarlier, Frank pocketed the delivery list identifying D. Reed as someone waiting at the depot. After the boy rides off, Frank walks to his car: he could follow the boy or go to the depot himself, though the ending does not say he does either. Danny can still board when allowed, but waiting for his copy could leave him exposed to Frank’s questions.\n\nAlma’s dismantling of her death notice offers a moment of relief, not proof that Danny is safe. Frank’s possible next move leaves that consequence open.",
+      "masked": {
+        "story": "copy",
+        "link": true,
+        "development": "keep",
+        "analysis": "Precisely connects the marked list and Frank’s car to two ways of reaching Danny. Waiting for a copy leaves Danny exposed despite publication. The gesture of relief can coexist with that risk.",
+        "unnecessary": false,
+        "forced": false,
+        "caveat": ""
+      },
+      "receipt": {
+        "input": 1214,
+        "output": 1059,
+        "cached": 1211,
+        "reasoning": 871,
+        "total_ms": 19843,
+        "estimated_usd": "0.0053593"
+      },
+      "comparison": {
+        "against": [
+          "R28",
+          "R16"
+        ],
+        "addition": false,
+        "why": "Following the boy or going straight to the depot are vivid routes to the same possible encounter already established by AE."
+      }
+    }
+  ],
+  "summary": {
+    "standard": {
+      "qualifying": {
+        "bill": [
+          true,
+          true
+        ],
+        "ice": [
+          false,
+          true
+        ],
+        "duke": [
+          true,
+          true
+        ],
+        "copy": [
+          false,
+          false
+        ]
+      },
+      "qualifying_readings": 5,
+      "qualifying_plans": 2,
+      "forced": 0,
+      "meets_threshold": true,
+      "by_method": {
+        "AE": {
+          "decisions": {
+            "repair": 2,
+            "leave alone": 2,
+            "stronger choice": 4
+          },
+          "grounded_links": 7,
+          "unnecessary": 1
+        },
+        "AF": {
+          "decisions": {
+            "overlooks consequence": 8
+          },
+          "grounded_links": 7,
+          "unnecessary": 4
+        }
+      }
+    },
+    "high": {
+      "qualifying": {
+        "bill": [
+          true,
+          true
+        ],
+        "ice": [
+          true,
+          true
+        ],
+        "duke": [
+          true,
+          true
+        ],
+        "copy": [
+          false,
+          false
+        ]
+      },
+      "qualifying_readings": 6,
+      "qualifying_plans": 3,
+      "forced": 0,
+      "meets_threshold": true,
+      "by_method": {
+        "AE": {
+          "decisions": {
+            "stronger choice": 2,
+            "leave alone": 6
+          },
+          "grounded_links": 7,
+          "unnecessary": 0
+        },
+        "AF": {
+          "decisions": {
+            "open and works": 8
+          },
+          "grounded_links": 8,
+          "unnecessary": 0
+        }
+      }
+    }
+  },
+  "usage": {
+    "standard": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 18684,
+      "cached": 9318,
+      "output": 2114,
+      "reasoning": 0,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 3902.5,
+      "total_generation_ms": 65856,
+      "estimated_usd": "0.0227434",
+      "counted_usd": "0.0227434",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "AE": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9330,
+          "cached": 4653,
+          "output": 993,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 3781.5,
+          "total_generation_ms": 31462,
+          "estimated_usd": "0.0110439",
+          "counted_usd": "0.0110439"
+        },
+        "AF": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9354,
+          "cached": 4665,
+          "output": 1121,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 4232.0,
+          "total_generation_ms": 34394,
+          "estimated_usd": "0.0116995",
+          "counted_usd": "0.0116995"
+        }
+      }
+    },
+    "high": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 18684,
+      "cached": 9318,
+      "output": 15054,
+      "reasoning": 12627,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 20084.0,
+      "total_generation_ms": 304436,
+      "estimated_usd": "0.0874434",
+      "counted_usd": "0.0874434",
+      "calls_with_reasoning": 16,
+      "reasoning_range": [
+        355,
+        1034
+      ],
+      "by_method": {
+        "AE": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9330,
+          "cached": 4653,
+          "output": 6378,
+          "reasoning": 5274,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 16232.5,
+          "total_generation_ms": 132807,
+          "estimated_usd": "0.0379689",
+          "counted_usd": "0.0379689"
+        },
+        "AF": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9354,
+          "cached": 4665,
+          "output": 8676,
+          "reasoning": 7353,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 21534.0,
+          "total_generation_ms": 171629,
+          "estimated_usd": "0.0494745",
+          "counted_usd": "0.0494745"
+        }
+      }
+    },
+    "total": {
+      "calls": 32,
+      "valid": 32,
+      "receipts": 32,
+      "missing": 0,
+      "input": 37368,
+      "cached": 18636,
+      "output": 17168,
+      "reasoning": 12627,
+      "reported_reasoning_calls": 32,
+      "median_generation_ms": 7535.0,
+      "total_generation_ms": 370292,
+      "estimated_usd": "0.1101868",
+      "counted_usd": "0.1101868"
+    }
+  }
+}

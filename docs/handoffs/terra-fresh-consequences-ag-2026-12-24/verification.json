@@ -1,0 +1,254 @@
+{
+  "study": "Experiment AG - independent comparison of AE and AF",
+  "date": "2026-12-24",
+  "stage": "Complete. Producer first reading preserved and assessment key opened. No additional calls.",
+  "public_sha256": {
+    "plans.json": "5d0a1788caa37d90d2d462c3bbad2a2626537d3ae62eaf8157bcecd5588b5ad9",
+    "reader.html": "07ef46ec148e34d56c72222c85022a754d8b2517fcf6adf4250f10ee8d11567b",
+    "protocol.json": "582082d4e938b77f4272af20d9eb04bb0d6ef465346d10fbe6546ea0630327b2",
+    "README.md": "b6e3f4ca2c6c0a8778d587d4893c4bca4d2af474cea5591b17bcf2e438d2594f",
+    "reveal.json": "603b23fe0badd5a757adf600248d4acc74a3fbfa853fb2b926e2a9a1ddb6fe28",
+    "comparison.html": "3f319ffa495ae8d6b0d96b4e55cba8b2be255371006e8bbe41e37e72828827e7"
+  },
+  "local_record_dir": "data/diagnostics/terra-fresh-consequences-ag-2026-12-24",
+  "local_sha256": {
+    "protocol.json": "582082d4e938b77f4272af20d9eb04bb0d6ef465346d10fbe6546ea0630327b2",
+    "design.json": "7d90877f9a97dda0546452da85105021ccbf3dd184d9045151e1b3048b109671",
+    "criteria.json": "265a3b54ae03f40367d350d6b7db85c19ffc685655a3aa4a2b26185cd92fa250",
+    "expectations.json": "ec7190d79c21a39e5609e36b182084209986236047026d4f5c885df5261b2e1a",
+    "study.py": "674a032ba32f24f187aee625f622ab84d48f9a37dedcf4339e10916b59b07c5f",
+    "audit.py": "b4a233ae354be66247283d7dcb411fb0de7aca05a243f35cfc700afa452910d9",
+    "standard.complete.json": "7c6dc45c04671ab22ce7089fab326ab5c45fc549ee273c5590a7b3e14848f250",
+    "high.complete.json": "c44b6fbe7ae377aaabb00fa299ccb7504c42d150e9add73be581dd002aa4b1e0",
+    "records.json": "3b8cbb74b0059aa647757900218e2e25bcc347da4e7a55b32878f8d83d20bfde",
+    "masked.json": "a0221f4a9aab1decf46b7684ab88c24db967ba720f9a03f50e1fe7984e34f899",
+    "pre-reader-assessment.json": "315bd10ff8b8fbf0ef8f8be5243dd2d4482280170c8f17e97b18b1805d0954f0",
+    "producer-first-reading.txt": "9772b101c8d4887fb2d3bafad3e7e2450c60d56cbc0e314adc6c12d63eb7c04d",
+    "first-README.md": "0904bebc3828f46af3915571d901227f98e5fc42d6364fea9f1e929d6f316b29",
+    "first-verification.json": "bc940cae5faefb5b8db314d7d8321dd4abba636f8bfb3401d417e4e4b4b244be"
+  },
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 32,
+    "technical_retries": 0,
+    "provider_usd": "0.80",
+    "per_call": "0.025",
+    "per_batch": "0.40",
+    "unreceipted": "full slot"
+  },
+  "usage": {
+    "standard": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 18684,
+      "cached": 9318,
+      "output": 2114,
+      "reasoning": 0,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 3902.5,
+      "total_generation_ms": 65856,
+      "estimated_usd": "0.0227434",
+      "counted_usd": "0.0227434",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "AE": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9330,
+          "cached": 4653,
+          "output": 993,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 3781.5,
+          "total_generation_ms": 31462,
+          "estimated_usd": "0.0110439",
+          "counted_usd": "0.0110439"
+        },
+        "AF": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9354,
+          "cached": 4665,
+          "output": 1121,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 4232.0,
+          "total_generation_ms": 34394,
+          "estimated_usd": "0.0116995",
+          "counted_usd": "0.0116995"
+        }
+      }
+    },
+    "high": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 18684,
+      "cached": 9318,
+      "output": 15054,
+      "reasoning": 12627,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 20084.0,
+      "total_generation_ms": 304436,
+      "estimated_usd": "0.0874434",
+      "counted_usd": "0.0874434",
+      "calls_with_reasoning": 16,
+      "reasoning_range": [
+        355,
+        1034
+      ],
+      "by_method": {
+        "AE": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9330,
+          "cached": 4653,
+          "output": 6378,
+          "reasoning": 5274,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 16232.5,
+          "total_generation_ms": 132807,
+          "estimated_usd": "0.0379689",
+          "counted_usd": "0.0379689"
+        },
+        "AF": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9354,
+          "cached": 4665,
+          "output": 8676,
+          "reasoning": 7353,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 21534.0,
+          "total_generation_ms": 171629,
+          "estimated_usd": "0.0494745",
+          "counted_usd": "0.0494745"
+        }
+      }
+    },
+    "total": {
+      "calls": 32,
+      "valid": 32,
+      "receipts": 32,
+      "missing": 0,
+      "input": 37368,
+      "cached": 18636,
+      "output": 17168,
+      "reasoning": 12627,
+      "reported_reasoning_calls": 32,
+      "median_generation_ms": 7535.0,
+      "total_generation_ms": 370292,
+      "estimated_usd": "0.1101868",
+      "counted_usd": "0.1101868"
+    }
+  },
+  "technical_retries": 0,
+  "checks": [
+    "Verified the four fresh plans, excerpt fields and original AE and AF instructions and formats before generation. Passed 32 offline fixture calls.",
+    "Verified all 32 requests, generation slots and usage receipts, timing, costs, returned schema and the first seal before high. Matched all 32 shuffled readings to their separate editorial assessments. No response, finding or case expectation text in the public files.",
+    "Offline Chrome. Verified 4 plans, 12 cast entries, 20 scenes, 32 notes fields, 4 checkboxes, 4 ending selectors, navigation, export, test clipboard, download, six widths and print. Checked local links, IDs and trackers.",
+    "Original checks above refer to the blind package before reveal. Verified the original local files, original plans and reader against the first record. Preserved the first reading separately before opening the key.",
+    "Compared all 32 verbatim readings and masked assessments with the saved records. Checked every AF reading against both AE controls within story and configuration. Verified complete allocation, response menus, plan inputs, costs and counts.",
+    "Verified offline comparison in Chrome against all 32 readings, story navigation, original scene view, assessment details, settings filters, six widths and print visibility. Checked local links and trackers."
+  ],
+  "summary": {
+    "standard": {
+      "qualifying": {
+        "bill": [
+          true,
+          true
+        ],
+        "ice": [
+          false,
+          true
+        ],
+        "duke": [
+          true,
+          true
+        ],
+        "copy": [
+          false,
+          false
+        ]
+      },
+      "qualifying_readings": 5,
+      "qualifying_plans": 2,
+      "forced": 0,
+      "meets_threshold": true,
+      "by_method": {
+        "AE": {
+          "decisions": {
+            "repair": 2,
+            "leave alone": 2,
+            "stronger choice": 4
+          },
+          "grounded_links": 7,
+          "unnecessary": 1
+        },
+        "AF": {
+          "decisions": {
+            "overlooks consequence": 8
+          },
+          "grounded_links": 7,
+          "unnecessary": 4
+        }
+      }
+    },
+    "high": {
+      "qualifying": {
+        "bill": [
+          true,
+          true
+        ],
+        "ice": [
+          true,
+          true
+        ],
+        "duke": [
+          true,
+          true
+        ],
+        "copy": [
+          false,
+          false
+        ]
+      },
+      "qualifying_readings": 6,
+      "qualifying_plans": 3,
+      "forced": 0,
+      "meets_threshold": true,
+      "by_method": {
+        "AE": {
+          "decisions": {
+            "stronger choice": 2,
+            "leave alone": 6
+          },
+          "grounded_links": 7,
+          "unnecessary": 0
+        },
+        "AF": {
+          "decisions": {
+            "open and works": 8
+          },
+          "grounded_links": 8,
+          "unnecessary": 0
+        }
+      }
+    }
+  }
+}
