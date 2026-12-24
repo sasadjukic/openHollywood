@@ -1,0 +1,222 @@
+{
+  "study": "Experiment AD · First reading",
+  "date": "2026-12-23",
+  "stories": [
+    {
+      "slug": "corner",
+      "title": "The Blue Corner",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in a small Welsh boxing hall in 1982. A father who once fought there himself is working his son’s corner for the last time. Between rounds the son asks him to do something they have never discussed in public.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Emlyn Price",
+            "motivation": "See his boy finish the one fight he could never finish himself. In this hall people still call Emlyn the man who sat out the last round."
+          },
+          "person_2": {
+            "name": "Gareth Price",
+            "motivation": "Get the deposit on a van out of tonight’s purse and quit boxing. Gareth has promised his sister she will never have to watch him fight again."
+          },
+          "person_3": {
+            "name": "Ceri Price",
+            "motivation": "Start the Monday bread round with her brother in the driving seat. She has paid for the first week’s stock and told the bakery they have a van."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Ceri Price",
+            "summary": "Ceri has spent half the afternoon painting PRICE & PRICE on a piece of hardboard to see how it will look on the van. Her father finds it in the boot of her car when he goes looking for the bucket.",
+            "turn": "He asks which of them is going to tell Gareth that the first Price ought to be the one who gets up at three to load the bread.",
+            "outcome": "Ceri laughs. He knows about the business after all. Then he asks what shift she’ll put Gareth on the morning after his next fight."
+          },
+          "scene_2": {
+            "viewpoint": "Emlyn Price",
+            "summary": "In the dressing room Emlyn wraps Gareth’s hands. The sound of the crowd comes up through the pipes. A man in the lavatory is telling the story about the night Emlyn stayed on his stool.",
+            "turn": "Gareth asks if his father still thinks about that night. “Only when somebody asks me.” Emlyn pulls the tape tight enough for Gareth to wince.",
+            "outcome": "Gareth asks him for a promise. If he ever asks to be taken out, Emlyn will do it himself. He can bear losing. He can’t bear the whole room watching him ask twice. His father gives him his word."
+          },
+          "scene_3": {
+            "viewpoint": "Gareth Price",
+            "summary": "After the fifth round Gareth sits down in the blue corner. He has been paid a flat purse. There is nothing extra for getting through the sixth.",
+            "turn": "“Do it for me, Dad.” Emlyn bends closer. Gareth looks him in the eye. “I want out.”",
+            "outcome": "Emlyn calls the referee over. The referee waits with a hand on the top rope."
+          },
+          "scene_4": {
+            "viewpoint": "Emlyn Price",
+            "summary": "Somebody in the cheap seats shouts that it runs in the family. Emlyn turns and picks out the man who said it. He used to bring him his wages in a little brown envelope.",
+            "turn": "Emlyn tells the referee he only wanted a loose strip of tape cut off the glove. He pulls the stool away.",
+            "outcome": "Gareth gets to his feet for the last round. His sister is standing in the aisle, the van dealer’s envelope folded lengthways in her fist."
+          },
+          "scene_5": {
+            "viewpoint": "Ceri Price",
+            "summary": "Gareth goes the distance and loses on points. He gives Ceri his purse for the van. As she counts the notes, the promoter comes into the dressing room with a date for another fight and an offer of twice the money.",
+            "turn": "The promoter asks who has the last word on whether Gareth boxes again. Gareth nods towards his father. “Same as always.”",
+            "outcome": "On Monday morning, before the first loaf goes out, Ceri finds her father in the passenger seat of the van. Gareth has asked him to come along and learn the round."
+          }
+        }
+      }
+    },
+    {
+      "slug": "boots",
+      "title": "The Spare Pair",
+      "genre": "Farce",
+      "prompt": "Write a farce set in a Yorkshire village in 1964. The new vicar is due to bless the first ball at the opening of the bowling green. His boots have just won a prize in the village produce show.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Elsie Duck",
+            "motivation": "Win the prize for the most imaginative use of a household object. She has lost three years running to a man who makes bagpipes out of hot-water bottles."
+          },
+          "person_2": {
+            "name": "Lionel Pike",
+            "motivation": "Get through his first public engagement as vicar looking every bit as dignified as his predecessor. The parish photographer has promised him a print for his mother."
+          },
+          "person_3": {
+            "name": "Stan Duck",
+            "motivation": "Get his wife’s entry out of the show tent before the owner of the boots sees what he has done to them."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Stan Duck",
+            "summary": "Stan has been up since six making drainage holes in a pair of black boots. His wife fills them with compost and plants them with trailing lobelia.",
+            "turn": "The new vicar comes round in his stocking feet to ask when Stan expects to finish putting the new heels on his boots.",
+            "outcome": "Through the kitchen window Stan watches Elsie get on the bus with a boot on each knee."
+          },
+          "scene_2": {
+            "viewpoint": "Elsie Duck",
+            "summary": "At the show tent the bagpipes are leaking. The judge asks Elsie whether her entry would be any use to a man with bunions.",
+            "turn": "“Plenty of room now,” she says, and lets him feel up through the sole. He gives her the red rosette.",
+            "outcome": "Stan arrives just as the photographer asks Elsie to put her head between the boots. He whispers whose feet belong in them."
+          },
+          "scene_3": {
+            "viewpoint": "Lionel Pike",
+            "summary": "Lionel has tried on his predecessor’s spare pair from the vestry cupboard. With half a parish magazine stuffed in the toes he can just about make them go forwards.",
+            "turn": "On the way to the green he gets overtaken by his left boot. It comes to rest under the trestle where Elsie is having her photograph taken.",
+            "outcome": "Lionel looks under the tablecloth. His own boots are looking down at him."
+          },
+          "scene_4": {
+            "viewpoint": "Elsie Duck",
+            "summary": "Elsie tips the plants into the silver cup awarded for the biggest marrow. Stan shakes the loose soil out of the boots and helps Lionel into them behind the tea urn.",
+            "turn": "The judge catches them. An exhibit removed before four forfeits the prize. Elsie asks if there is anything in the rules about an exhibit going for a short walk.",
+            "outcome": "The judge takes the rules down to the green. Elsie follows with the red rosette and pins it to the back of Lionel’s trouser leg."
+          },
+          "scene_5": {
+            "viewpoint": "Lionel Pike",
+            "summary": "Lionel blesses the ball. At the far end of the green a little girl asks why the vicar has got two blue flowers growing out of his heels.",
+            "turn": "The judge goes down on his knees, examines the surviving lobelia and rules that the exhibit is still in flower and has to be back on display immediately.",
+            "outcome": "Lionel has to stand in the show tent until four. At a quarter to, a woman asks Elsie if he’d do well against a north-facing wall."
+          }
+        }
+      }
+    },
+    {
+      "slug": "harness",
+      "title": "A Mare Called Sunday",
+      "genre": "Western",
+      "prompt": "Write a Western set in New Mexico Territory in 1889. A fugitive rides into a horse dealer’s yard with her husband’s watch in his pocket. He needs a fresh mount to get across the river before dark.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Rosa Leyva",
+            "motivation": "Find her husband Mateo. He left before dawn to collect a debt from a mine owner upriver. His watch never leaves his vest."
+          },
+          "person_2": {
+            "name": "Wes Laird",
+            "motivation": "Reach his brother’s camp on the far bank with the mine payroll. His own horse has gone lame."
+          },
+          "person_3": {
+            "name": "Benito Leyva",
+            "motivation": "Ride out with his aunt to look for his uncle. At sixteen he is tired of being given a place by the window and a good view of other people going off to do things."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Benito Leyva",
+            "summary": "Benito is sweeping up oats when a rider leads a limping chestnut through the gate. The man has a gun out and a leather bag tied across the saddle. A watch falls out of his pocket as he stoops to loosen the cinch.",
+            "turn": "Benito knows the watch by the little gold tooth his uncle soldered into the gap in the case. He goes for the shotgun behind the scales.",
+            "outcome": "His aunt knocks his hand aside. She points across the yard at the man’s second gun, already in his left hand."
+          },
+          "scene_2": {
+            "viewpoint": "Rosa Leyva",
+            "summary": "Laird says he left Mateo sitting up against a cottonwood with a hole in his side. He will give them directions when he has a clear start. He asks for the grey gelding in the near stall.",
+            "turn": "Rosa says the grey is worth thirty dollars. Laird cocks the gun. “Then you’re about to lose thirty dollars.”",
+            "outcome": "He tells Benito to saddle the grey and starts moving the payroll off the chestnut."
+          },
+          "scene_3": {
+            "viewpoint": "Benito Leyva",
+            "summary": "Benito finds the grey standing with his nose in Sunday’s mane. Mateo has been taking the two of them down to the only ford for twenty miles every morning for a month.",
+            "turn": "The grey can swim it now. Sunday still backs away from the water even with Mateo leading her in. On Tuesday she ran half a mile up the bank with him hanging off one stirrup.",
+            "outcome": "Laird is coming across the yard. Benito gets the saddle blanket over the grey’s back."
+          },
+          "scene_4": {
+            "viewpoint": "Rosa Leyva",
+            "summary": "Rosa pulls the blanket off. She brings out Sunday, the best cutting mare she has ever bred. She has just turned down a hundred and eighty dollars for her.",
+            "turn": "“You want to beat the light, take the fast one.” She saddles the mare herself. Laird makes her step away before he puts a foot in the stirrup.",
+            "outcome": "At the gate he calls back that Mateo is near the second bend above the ford. Rosa slaps Sunday hard on the rump and the mare takes off at a gallop."
+          },
+          "scene_5": {
+            "viewpoint": "Benito Leyva",
+            "summary": "Rosa throws Benito the reins of the grey and rides out bareback on the bay she keeps for herself. He catches up with her at the second bend, where she has her hand pressed hard against the bloody cloth under Mateo’s belt.",
+            "turn": "Downstream a rider splashes into the shallows, turns a tight circle and comes back out. Benito looks to his aunt. She tells him to get his uncle across the saddle.",
+            "outcome": "On the way up to the house they hear a man trying to coax a horse into the river. Benito gives a fair imitation of the horse. Mateo claps a hand to his side. “Don’t make me laugh, you little bastard.”"
+          }
+        }
+      }
+    },
+    {
+      "slug": "extension",
+      "title": "Extension Twelve",
+      "genre": "Suspense",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Pat Keane",
+            "motivation": "Get her younger sister Winnie safely out of the store. Winnie went into hiding three weeks ago and made Pat promise never to tell her husband where she was staying."
+          },
+          "person_2": {
+            "name": "Winnie Croft",
+            "motivation": "Get out without leading her husband to the couple who took her in. She has come to collect the wages the store owes her."
+          },
+          "person_3": {
+            "name": "Des Croft",
+            "motivation": "Make Winnie come home before her father arrives for Christmas dinner. He told the family she had been away looking after an aunt."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Winnie Croft",
+            "summary": "Winnie recognises Des by the split seam down the back of his overcoat. He is at the cash office on the fourth floor, showing the girl at the grille a photograph. Winnie ducks behind a little cardboard post office in Toys.",
+            "turn": "A child leaves the receiver dangling on the red telephone inside. When Winnie picks it up to put it back she hears her sister asking for a number.",
+            "outcome": "Winnie whispers that Des is here. Pat makes her keep talking while she finds the old extension on her board."
+          },
+          "scene_2": {
+            "viewpoint": "Pat Keane",
+            "summary": "The extension is pencilled in as Father Christmas. Pat spent her first December on the board telling children the reindeer were asleep. The wire was supposed to come out when they built the new grotto.",
+            "turn": "Pat asks Winnie if Des knows she used to work in the wrapping room. Winnie says he never once asked where she went when she left him in bed every morning.",
+            "outcome": "They agree to meet in the basement wrapping room. Its yard door opens onto the street where the last delivery vans are loading."
+          },
+          "scene_3": {
+            "viewpoint": "Des Croft",
+            "summary": "The girl at the grille gives Des the photograph back. No, she can’t tell him whether his wife has been paid. She points out the public telephones if he wants to try her at home.",
+            "turn": "Des rings the store from one of the booths and asks for his sister-in-law on the switchboard. He can hear the closing announcement twice, once in the booth and a fraction later down the receiver.",
+            "outcome": "Pat says she hasn’t seen Winnie since November. Des puts the phone down as the last shoppers are being shepherded to the main doors."
+          },
+          "scene_4": {
+            "viewpoint": "Winnie Croft",
+            "summary": "Winnie comes down the staff stairs. The wrapping room smells of hot string and there is a sheet of brown paper spread out on the cutting table. A pair of scissors holds one corner flat.",
+            "turn": "Des is sitting on the other end of the table with his feet on a stool. He has already shot the bolt on the yard door. “Your dad’s coming on the eleven ten.”",
+            "outcome": "Winnie backs up to the stairs. Des gets there first. When he takes her by the wrist she can feel the little ridge where his wedding ring was cut and soldered back together."
+          },
+          "scene_5": {
+            "viewpoint": "Pat Keane",
+            "summary": "Pat comes down the stairs carrying the heavy box of tips the staff have been collecting for the lift boys. She hears Winnie ask Des whether he still wants her to come home.",
+            "turn": "He says yes. Winnie tells him to take his hand off her and open the door for her like he used to. He draws the bolt and lets in a slice of cold air. Pat hurls the box through the gap.",
+            "outcome": "Two van drivers look round at the crash of coins on the cobbles. Winnie hangs on to the brass handle. When Des tries to prise her fingers off it, both men come running."
+          }
+        }
+      }
+    }
+  ]
+}

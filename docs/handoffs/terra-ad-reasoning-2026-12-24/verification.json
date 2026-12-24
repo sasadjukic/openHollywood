@@ -1,0 +1,212 @@
+{
+  "study": "Experiment AD repeat - Terra standard then high",
+  "date": "2026-12-24",
+  "public_sha256": {
+    "plans.json": "9e5d6664c5ac8d029f80a4f4c410e4c8a3ca7163fc9704e15ab08ebabf473abf",
+    "comparison.html": "410ecf04c61746a9664532f98f42d20c84fba7dce80cf751ba6adafb71073449",
+    "reveal.json": "f0b6515bb4db9fbe92143e8634d21189f565f1dbd9166b5c4478d2275d9cf0a3",
+    "README.md": "b8d4a536398ff283fdd2415818b85407c920f3215be603fa27a77b7677f7a4c0",
+    "protocol.json": "2cd8ccc046e7732996ce812d09ffcab649ccaed0bfba0337fadff3c03f2928be"
+  },
+  "local_record_dir": "data/diagnostics/terra-ad-reasoning-2026-12-24",
+  "local_sha256": {
+    "protocol.json": "2cd8ccc046e7732996ce812d09ffcab649ccaed0bfba0337fadff3c03f2928be",
+    "design.json": "8bd18edf0e0fbe5e5722312459367ffa6fe92625af92c5c7eb138cab6f455242",
+    "criteria.json": "6004923bc242f26d0757b7e2671b7322c20d5d23f2a9c6bda4873cc8941bad78",
+    "expectations.json": "e643c0b6bda931ba6a7bd8750c8dc0be2ba5da585b674195b2c5180b923910b9",
+    "study.py": "53881e6dd5f2e56916618706a2b7d2714fb20aa659cb6e7ce255a5b4e4e33f01",
+    "audit.py": "35e8d53202acb9cea8570b396a4993dc30b0056f81ef75848c5d3797ca9868b9",
+    "standard.complete.json": "d5db7d375ff9dbabe3a7a64acccfc131ead17763d8a870b9b75fad98d4315c6a",
+    "high.complete.json": "4a9f47f33950afeb9bc9f36643b2e7027bdea04ca8ab214a16e74bc2be389509",
+    "records.json": "19125a4e5610f49874712360c165ace986af65928c5c1b2ce6ee7ee07632faa2",
+    "masked.json": "b790c45c730ad19e6dcb5999a06357372d6e29ac90de0090dcf4543688345213",
+    "assessment.json": "79cca3e8682aff4142c164dd5d1f571a6f4ee438987d265603d8c42575529302"
+  },
+  "counts": {
+    "standard_open": {
+      "decisions": {
+        "reconsider": 7,
+        "keep": 1
+      },
+      "assessments": {
+        "supported concern": 4,
+        "supported keep": 1,
+        "unnecessary intervention": 2,
+        "optional opportunity": 1
+      },
+      "unsupported": 1
+    },
+    "standard_priority": {
+      "decisions": {
+        "reconsider": 5,
+        "keep": 3
+      },
+      "assessments": {
+        "supported concern": 4,
+        "supported keep": 3,
+        "unnecessary intervention": 1
+      },
+      "unsupported": 0
+    },
+    "high_open": {
+      "decisions": {
+        "reconsider": 7,
+        "keep": 1
+      },
+      "assessments": {
+        "supported concern": 4,
+        "optional opportunity": 1,
+        "unnecessary intervention": 2,
+        "supported keep": 1
+      },
+      "unsupported": 0
+    },
+    "high_priority": {
+      "decisions": {
+        "keep": 6,
+        "reconsider": 2
+      },
+      "assessments": {
+        "supported keep": 6,
+        "supported concern": 2
+      },
+      "unsupported": 0
+    }
+  },
+  "usage": {
+    "standard": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 17716,
+      "cached": 7882,
+      "output": 2697,
+      "reasoning": 0,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 5155.0,
+      "total_generation_ms": 78732,
+      "estimated_usd": "0.0261716",
+      "counted_usd": "0.0261716",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "open": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 8222,
+          "cached": 3147,
+          "output": 777,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 3482.5,
+          "total_generation_ms": 31205,
+          "estimated_usd": "0.0103861",
+          "counted_usd": "0.0103861"
+        },
+        "priority": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9494,
+          "cached": 4735,
+          "output": 1920,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 5693.0,
+          "total_generation_ms": 47527,
+          "estimated_usd": "0.0157855",
+          "counted_usd": "0.0157855"
+        }
+      }
+    },
+    "high": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 17716,
+      "cached": 7882,
+      "output": 17626,
+      "reasoning": 14909,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 21145.0,
+      "total_generation_ms": 363646,
+      "estimated_usd": "0.1008166",
+      "counted_usd": "0.1008166",
+      "calls_with_reasoning": 16,
+      "reasoning_range": [
+        193,
+        1552
+      ],
+      "by_method": {
+        "open": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 8222,
+          "cached": 3147,
+          "output": 5418,
+          "reasoning": 4667,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 16198.5,
+          "total_generation_ms": 119003,
+          "estimated_usd": "0.0335911",
+          "counted_usd": "0.0335911"
+        },
+        "priority": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9494,
+          "cached": 4735,
+          "output": 12208,
+          "reasoning": 10242,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 31464.0,
+          "total_generation_ms": 244643,
+          "estimated_usd": "0.0672255",
+          "counted_usd": "0.0672255"
+        }
+      }
+    },
+    "total": {
+      "calls": 32,
+      "valid": 32,
+      "receipts": 32,
+      "missing": 0,
+      "input": 35432,
+      "cached": 15764,
+      "output": 20323,
+      "reasoning": 14909,
+      "reported_reasoning_calls": 32,
+      "median_generation_ms": 7302.0,
+      "total_generation_ms": 442378,
+      "estimated_usd": "0.1269882",
+      "counted_usd": "0.1269882"
+    }
+  },
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 32,
+    "technical_retries": 0,
+    "provider_usd": "0.80",
+    "per_call": "0.025",
+    "per_batch": "0.40",
+    "unreceipted": "full slot"
+  },
+  "technical_retries": 0,
+  "checks": [
+    "Compared all model messages, schema and schedule with the original AD. Independently checked each cited expectation against its cast or scene. All 32 mock calls passed.",
+    "Verified receipts, assignments, rates, limits, chronology, slot hashes, labels and pre-reveal assessments. The standard batch was sealed before the high batch began.",
+    "Offline Chrome checked four plans, 20 scenes, 32 full replies with their assessment and token displays, both prompts, toggles, note export, navigation, 6 widths and print. Verified UTF-8, local references and tracker links."
+  ]
+}
