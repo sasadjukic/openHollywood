@@ -1,0 +1,168 @@
+{
+  "study": "Experiment AI · Original story plans from AH",
+  "date": "2026-12-24",
+  "stories": [
+    {
+      "slug": "ice",
+      "title": "The Ice House",
+      "genre": "Western",
+      "prompt": "Write a Western set in a Montana rail town in 1891. On the morning a cattle buyer is due to leave town, the woman who runs the hotel finds a man sleeping in the ice house with a saddle for a pillow.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Nell Doran",
+            "motivation": "Get her younger brother Isaac and his six months’ pay onto the westbound train. She bought two tickets because he will get off at the first stop and go back if she lets him go alone."
+          },
+          "person_2": {
+            "name": "Isaac Doran",
+            "motivation": "Collect what Voss owes him for the drive. Voss broke his jaw last spring. Isaac still practises saying the amount in front of a mirror."
+          },
+          "person_3": {
+            "name": "Boyd Voss",
+            "motivation": "Keep the other hands from learning that a man can walk out on him and still draw his wages. He has brought the pay up to town in silver."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Nell Doran",
+            "summary": "Nell lifts the striped canvas off the ice and finds Isaac curled up behind the sawdust bins. Somebody has cut both his stirrup leathers. He has walked the last eleven miles carrying the saddle.",
+            "turn": "There is blood where his bad tooth has gone through his cheek. He tells her Voss is taking the noon train east with the money.",
+            "outcome": "Nell puts the kettle on and gets two tickets out of the flour tin. Their train comes through ten minutes before his."
+          },
+          "scene_2": {
+            "viewpoint": "Isaac Doran",
+            "summary": "Voss is eating beefsteak in the hotel dining room. His men are waiting outside the pay window in the yard. Isaac stands at the foot of the table and tells him the sum. The first time, Voss makes him say it again.",
+            "turn": "The second time Isaac raises his voice so that the men outside can hear. Voss lays down his knife and asks Nell for the key to the pay office.",
+            "outcome": "He takes Isaac in with him, closes the door and draws the blind. Through the little window the first man in line can see only the scales."
+          },
+          "scene_3": {
+            "viewpoint": "Boyd Voss",
+            "summary": "Voss takes the pistol out of his coat and puts it on the desk. He tells Isaac to give the men a good long look at him leaving empty-handed. Once they’ve gone he can come round to the back door for his money.",
+            "turn": "Isaac slides the pistol a few inches towards Voss. He puts his face against the bars of the pay window and repeats the offer, word for word, to the men outside.",
+            "outcome": "Voss grabs Isaac by the hair. The man at the head of the line reaches through the bars and catches Voss by the wrist."
+          },
+          "scene_4": {
+            "viewpoint": "Nell Doran",
+            "summary": "By the time Nell gets the door open, three men have hold of Voss. Isaac is on the floor, coughing blood into his hat. One of the hands takes Voss’s gun. Another counts out Isaac’s pay on the desk.",
+            "turn": "Voss tells Isaac he’ll be on the same westbound train if he has to buy the whole car. He sends a man over to change his ticket. The man puts the ticket in his mouth and chews it up.",
+            "outcome": "The hands walk Voss into the hotel’s brick strongroom to finish paying them through the grille. Nell locks the only door. The key goes into the pocket of her travelling skirt."
+          },
+          "scene_5": {
+            "viewpoint": "Isaac Doran",
+            "summary": "Isaac wants to stay and watch Voss put the last dollar through the bars. Nell takes him to the station instead. As the conductor helps her up, the little brass key falls out on the step.",
+            "turn": "For a moment Isaac is looking straight down the street at the hotel. He gives the key to the station boy with a quarter to take it to the desk clerk once their train is out of sight.",
+            "outcome": "The boy is still on the platform when the hotel slides past the window. Nell asks Isaac what he got for six months of his life. He tells her. She cups a hand to her ear. This time he can see she’s pulling his leg."
+          }
+        }
+      }
+    },
+    {
+      "slug": "duke",
+      "title": "The Duke of Kentish Town",
+      "genre": "Farce",
+      "prompt": "Write a farce set in a London furniture shop in 1958. The owner is about to unveil a bedroom suite to the press. One of the men who delivered it this morning has been asked to stay for the photographs.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Sid Baines",
+            "motivation": "Collect the ten guineas the shopkeeper is offering for an hour in a morning coat. Sid has a date tonight with a woman who believes he owns the van."
+          },
+          "person_2": {
+            "name": "Violet Platt",
+            "motivation": "Sell the first of her Royal Wedding bedroom suites before the bank manager comes in at four. She has let a reporter believe a duke is coming to try the bed."
+          },
+          "person_3": {
+            "name": "Connie Bell",
+            "motivation": "Get a substantial reduction on a wardrobe with a bad scratch down one side. As secretary to the actual duke, she has been sent out to buy it for his spare room."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Violet Platt",
+            "summary": "The duke’s office telephones to say His Grace is in bed with a bad chest. The photographers are already on the pavement. Violet sees one of the delivery men accepting a cup of tea through the window of the van.",
+            "turn": "He has the duke’s nose. With a bit of stuffing under the arms he could have the duke’s shoulders. Violet offers him ten guineas to lie on a bed fully dressed and say as little as possible.",
+            "outcome": "Sid negotiates the use of the morning coat until midnight. He gets into bed with his boots on."
+          },
+          "scene_2": {
+            "viewpoint": "Sid Baines",
+            "summary": "Violet pulls the gold cord. Through the open front of the display the photographers get a fine view of Sid sitting up in a shower of flashbulbs, wearing the expression he uses when somebody asks him to go up another flight of stairs.",
+            "turn": "A woman at the back asks him how his chest is. It is Connie, the girl he’s taking to dinner. She told him she worked for a man who was away a good deal.",
+            "outcome": "Sid has a prolonged fit of coughing. Connie comes up to the bed and takes his pulse. She tells Violet she had better fetch His Grace’s drops."
+          },
+          "scene_3": {
+            "viewpoint": "Connie Bell",
+            "summary": "Connie has been trying for half an hour to get Violet to admit the wardrobe was scratched before it left the shop floor. She has the duke’s order book in her handbag and a very good view of the man who scratched it getting it off the van.",
+            "turn": "She asks Sid whether he would like her to cancel their table at the Savoy. He stops coughing. He had booked two seats at a pie shop in Camden Town.",
+            "outcome": "When Violet gets back with a bottle of cough mixture, Connie tells her His Grace is prepared to take the wardrobe at half price. Sid raises a weak hand in assent."
+          },
+          "scene_4": {
+            "viewpoint": "Violet Platt",
+            "summary": "Violet asks to speak to His Grace’s secretary in the wardrobe. She shuts the door on the photographers and tells Connie exactly what ten guineas will buy you in Kentish Town.",
+            "turn": "Connie says it must be a dreadful job finding a man to pass himself off as a duke. Why, she’s been looking for six months for one who can pass himself off as the owner of a van.",
+            "outcome": "Violet makes out the invoice at half price on Connie’s back. They come out to find the reporter asking Sid what arrangements he has made for the suite to be delivered."
+          },
+          "scene_5": {
+            "viewpoint": "Sid Baines",
+            "summary": "Sid says he’ll send his own van. Connie asks where his driver is. Violet tells her the poor man is doing two jobs today.",
+            "turn": "Connie announces that His Grace is so pleased with the service that he would like to be photographed shaking hands with the proprietor of the removal firm. The reporter offers to go out and fetch him.",
+            "outcome": "Sid tells the reporter the proprietor is rather shy. He eases one arm out of the morning coat and stations himself at the edge of the open wardrobe door, one shoulder on either side. A left hand in a workman’s cuff comes round the door. His Grace shakes it warmly with his right."
+          }
+        }
+      }
+    },
+    {
+      "slug": "copy",
+      "title": "The Carbon Copy",
+      "genre": "Suspense",
+      "prompt": "Write a suspense story set in a small American newspaper office on election night in 1972. A woman who has never missed a shift comes in to set her own death notice. The man waiting for her downstairs has paid for it in advance.",
+      "plan": {
+        "cast": {
+          "person_1": {
+            "name": "Alma Reed",
+            "motivation": "Get her son Danny out of town tonight. He was driving the car when she took a photograph of the county chairman unloading ballot boxes at his brother’s garage."
+          },
+          "person_2": {
+            "name": "Danny Reed",
+            "motivation": "Make sure the photograph runs. He has a place on a bus to Chicago, and a boy from the paper has promised to bring him the first copy before he goes."
+          },
+          "person_3": {
+            "name": "Frank Loach",
+            "motivation": "Get the name of the driver before he reports back to the chairman. He has the camera and an empty film can. If there is a print, the driver has it."
+          }
+        },
+        "scenes": {
+          "scene_1": {
+            "viewpoint": "Alma Reed",
+            "summary": "The paper is going to press with a blank space where the county returns ought to be. Alma comes in out of the rain and takes a death notice off the spike. The date of her funeral is tomorrow. There is a receipt stapled to the corner.",
+            "turn": "It is her own name in the space for the deceased. Under surviving relatives someone has typed a question mark. Frank Loach is sitting in the advertising office downstairs, wearing her camera round his neck.",
+            "outcome": "She phones the bus depot. Danny tells her the first of the papers should be there in a little under an hour. She tells him to get on the bus the minute they let him."
+          },
+          "scene_2": {
+            "viewpoint": "Frank Loach",
+            "summary": "Frank has told the night clerk he’s a cousin up from Memphis. He ought to have said Nashville. According to the clerk, Memphis is where Alma buried the last of her cousins.",
+            "turn": "He sees the carbon of the evening’s delivery list on the counter. One extra copy to the depot, attention D. Reed. There is a little star beside it. The clerk tells him a star means somebody will be waiting for it.",
+            "outcome": "Frank folds the carbon into his billfold. He calls upstairs and asks Alma if she would mind coming down to fill in the name of the next of kin."
+          },
+          "scene_3": {
+            "viewpoint": "Danny Reed",
+            "summary": "Danny is wiping the edges of the print with his handkerchief. He has been carrying it under his shirt. The delivery boy comes into the depot looking for him, his canvas bag rolled up under one arm.",
+            "turn": "Danny puts the photograph into the bag. He gives the boy his last five dollars to ride straight back to the paper. He can see the empty bus at the curb and the driver eating a piece of cake at the lunch counter.",
+            "outcome": "He uses the counter telephone to tell his mother the picture’s on its way. He says he’s going to wait outside for his copy."
+          },
+          "scene_4": {
+            "viewpoint": "Alma Reed",
+            "summary": "Alma sets her own notice in type. She gives it to the make-up man to hold the space on page one and goes downstairs. Frank is watching the clock over the clerk’s desk. The rain beats so hard on the awning she nearly misses the rattle of a bicycle coming up the alley.",
+            "turn": "She tells Frank she’ll give him the driver’s name as soon as she sees the film. He sets the empty can on the counter. She rolls it back to him. They do this twice. She gets the clerk to bring them some coffee and begins to describe the man she says was driving.",
+            "outcome": "The press starts. Frank feels the vibration in the counter before he hears it. He sweeps the camera off his neck and sends it through the glass partition."
+          },
+          "scene_5": {
+            "viewpoint": "Frank Loach",
+            "summary": "Frank catches the first bundle coming down the chute and tears it open. There’s the county chairman in his shirtsleeves, looking straight down the lens. Alma’s name is under the picture.",
+            "turn": "Alma tells him he can go back now and tell his boss the woman who took it was the only one in the car. Frank glances at the broken glass, then holds the street door open for the delivery boy.",
+            "outcome": "The boy rides off with the depot copy sticking out of his bag. Frank walks to his car. Upstairs Alma pulls the type of her death notice apart and drops the lines one at a time into the melting pot."
+          }
+        }
+      }
+    }
+  ]
+}

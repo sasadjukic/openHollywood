@@ -1,0 +1,275 @@
+{
+  "study": "Experiment AI - reviewing the other person in a scene",
+  "date": "2026-12-24",
+  "stage": "Complete",
+  "public_sha256": {
+    "history.md": "7a81e829694d5eb41226d43eec1e25456d30d556e8b96467cc1a9bf63f2e0ddd",
+    "protocol.json": "a0d241d3569cf4eb26b9ab6db1c82e9a06fa344ff055ac80e26295cd7910c578",
+    "reveal.json": "7ef8b709d77ac04297f55f3879ddfc0d6dd4c30a13c05dc2d5865a374bb461ab",
+    "plans.json": "8f531832150233b5b4f7508b5ff28a2c0cb71a5f47feb0581508fda8f187e2bb",
+    "comparison.html": "a0458e1b27f9bd797932e626eea93473e7d81a0a4d838fa124e125667cbae97b",
+    "README.md": "f56440aee33dacf3f024b36c2fe8f9783b2a6c9469f97c56279028e2fe7a6b30"
+  },
+  "local_record_dir": "data/diagnostics/terra-scene-responses-ai-2026-12-24",
+  "local_sha256": {
+    "protocol.json": "a0d241d3569cf4eb26b9ab6db1c82e9a06fa344ff055ac80e26295cd7910c578",
+    "study.py": "4b9027dc13118a1fdac941cec708debadd9d6405edce5b3f638d36202e0af92c",
+    "audit.py": "64c00edc76559120a1b5b523337431c03752b71dbf1337ee7d014b328f0f0cad",
+    "criteria.json": "098c56a92924dd8e0e7e76932ecc215dd6ed48be45b7084dcdcbff3ca3c9ec65",
+    "expectations.json": "d3a762a9ecd0ba3bfd2f1434fe4250d98dcfa496bfcd8cb7d7ba902279bf5a23",
+    "design.json": "f171d9f43d7d849e295fc625551f554970fb132fed37d3b67a37fed6d83bd161",
+    "standard.complete.json": "e781ae1ee7345b725475784a49cf96a66befeb649880534a38a5ae5003e11165",
+    "high.complete.json": "0421f73e47e90899655250266a617ab91c86058281f8d447b557670616c4c025",
+    "records.json": "015e81beaa10ed36a82a3d22dfa1580d0f25f238bf6d475d4b8d9dce8152d683",
+    "masked.json": "5d7a64c0311de6a19c7b1f5cfb9c59f2a888f9695bde799d0c7cb054a64b6771",
+    "assessment.json": "57e377308a26ae1e455ea65f2d6194bfde809e7d7b45b99b00aaad433c22a8b3",
+    "decoded.json": "c115fcaa86140ea4b4ab8c2e10ca918891179d7c1fa2ded32db47246bedbd4fc"
+  },
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 88,
+    "technical_retries": 0,
+    "max_concurrent": 4,
+    "provider_usd": "2.20",
+    "per_call": "0.025",
+    "per_batch": "1.10",
+    "unreceipted": "full slot"
+  },
+  "usage": {
+    "standard": {
+      "calls": 44,
+      "valid": 44,
+      "receipts": 44,
+      "missing": 0,
+      "input": 54926,
+      "cached": 27397,
+      "output": 10555,
+      "reasoning": 0,
+      "reported_reasoning_calls": 44,
+      "median_generation_ms": 5577.5,
+      "total_generation_ms": 264153,
+      "estimated_usd": "0.0885561",
+      "counted_usd": "0.0885561",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "character": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27298,
+          "cached": 13616,
+          "output": 5459,
+          "reasoning": 0,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 5855.5,
+          "total_generation_ms": 133527,
+          "estimated_usd": "0.0450783",
+          "counted_usd": "0.0450783"
+        },
+        "response": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27628,
+          "cached": 13781,
+          "output": 5096,
+          "reasoning": 0,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 5423.5,
+          "total_generation_ms": 130626,
+          "estimated_usd": "0.0434778",
+          "counted_usd": "0.0434778"
+        }
+      }
+    },
+    "high": {
+      "calls": 44,
+      "valid": 44,
+      "receipts": 44,
+      "missing": 0,
+      "input": 54926,
+      "cached": 27397,
+      "output": 60126,
+      "reasoning": 49815,
+      "reported_reasoning_calls": 44,
+      "median_generation_ms": 24272.5,
+      "total_generation_ms": 1144059,
+      "estimated_usd": "0.3364111",
+      "counted_usd": "0.3364111",
+      "calls_with_reasoning": 44,
+      "reasoning_range": [
+        633,
+        2301
+      ],
+      "by_method": {
+        "character": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27298,
+          "cached": 13616,
+          "output": 31334,
+          "reasoning": 26128,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 24438.0,
+          "total_generation_ms": 593511,
+          "estimated_usd": "0.1744533",
+          "counted_usd": "0.1744533"
+        },
+        "response": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27628,
+          "cached": 13781,
+          "output": 28792,
+          "reasoning": 23687,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 23847.0,
+          "total_generation_ms": 550548,
+          "estimated_usd": "0.1619578",
+          "counted_usd": "0.1619578"
+        }
+      }
+    },
+    "total": {
+      "calls": 88,
+      "valid": 88,
+      "receipts": 88,
+      "missing": 0,
+      "input": 109852,
+      "cached": 54794,
+      "output": 70681,
+      "reasoning": 49815,
+      "reported_reasoning_calls": 88,
+      "median_generation_ms": 13398.5,
+      "total_generation_ms": 1408212,
+      "estimated_usd": "0.4249672",
+      "counted_usd": "0.4249672"
+    }
+  },
+  "technical_retries": 0,
+  "definition": "Each matched pair consists of two independent readings of the same question on the same scene in one setting. A repeated concern must have two direct matches.",
+  "comparison": {
+    "character": {
+      "standard": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [],
+        "primary_matched_reviews": [
+          "R56"
+        ],
+        "unmatched_by_other_methods": [],
+        "outside_focus": {
+          "R02": [
+            "C4"
+          ],
+          "R56": [
+            "C4"
+          ],
+          "R78": [
+            "I5"
+          ]
+        },
+        "cautions": [
+          "R21",
+          "R42",
+          "R62",
+          "R88",
+          "R19"
+        ],
+        "verdicts": {
+          "works": 16,
+          "problem": 6
+        }
+      },
+      "high": {
+        "primary_any": [
+          "I2"
+        ],
+        "primary_repeated": [],
+        "primary_matched_reviews": [
+          "R15"
+        ],
+        "unmatched_by_other_methods": [
+          "I2"
+        ],
+        "outside_focus": {},
+        "cautions": [
+          "R66",
+          "R72",
+          "R13"
+        ],
+        "verdicts": {
+          "works": 20,
+          "creative opportunity": 1,
+          "problem": 1
+        }
+      }
+    },
+    "response": {
+      "standard": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [
+          "C1"
+        ],
+        "primary_matched_reviews": [
+          "R09",
+          "R16"
+        ],
+        "unmatched_by_other_methods": [],
+        "outside_focus": {},
+        "cautions": [
+          "R34",
+          "R68",
+          "R27",
+          "R82"
+        ],
+        "verdicts": {
+          "problem": 7,
+          "works": 15
+        }
+      },
+      "high": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [
+          "C1"
+        ],
+        "primary_matched_reviews": [
+          "R73",
+          "R79"
+        ],
+        "unmatched_by_other_methods": [
+          "C1"
+        ],
+        "outside_focus": {},
+        "cautions": [
+          "R31"
+        ],
+        "verdicts": {
+          "works": 19,
+          "problem": 3
+        }
+      }
+    }
+  },
+  "checks": [
+    "All 88 offline fixtures verified. Three complete original plans match AH. Only the scene pointer, assigned question, common closing instruction, original prompt, character sheets, scenes and shared response format entered the requests.",
+    "Standard completed and verified before high. Checked the randomized rounds, generation slots, independent input versions, settings, paired requests, response validation, receipts, timing, counts and cost calculation. No retries.",
+    "Scored 88 shuffled review texts with method, round, decision and setting hidden. Verified the allocation against every assessment and the public comparison. Checked links and progress trackers.",
+    "Offline Chrome verified the response texts, filters, question and reading combinations, six widths and print visibility. Checked 112 table links and all 88 review IDs."
+  ]
+}

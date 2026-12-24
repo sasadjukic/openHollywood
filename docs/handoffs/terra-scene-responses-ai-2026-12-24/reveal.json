@@ -1,0 +1,3749 @@
+{
+  "study": "Experiment AI - reviewing the other person in a scene",
+  "date": "2026-12-24",
+  "protocol_sha256": "a0d241d3569cf4eb26b9ab6db1c82e9a06fa344ff055ac80e26295cd7910c578",
+  "rules": [
+    "Use AH’s complete original plans for The Ice House and The Carbon Copy, scenes 1 through 5 separately. Use scene 2 of The Duke of Kentish Town as a sound comic exchange. Point only to a scene number. No names, passages, reviews, expected gaps, examples or desired answers in the instructions. Same user messages as AH. Same response schema and length request for both questions. Preserve the exact AH character question and the proposed response question.",
+    "Two separate readings per scene and question within each setting. Two shuffled rounds of 22 independent requests. Repeat the same slot schedule for high only after standard ends and is verified. Up to four in flight in one round. No shared history. Standard reasoning none at temperature 0.65 first, then high with temperature omitted. Batch order and temperature handling vary with effort.",
+    "88 fixed slots at $0.025 each. Maximum $1.10 per setting and $2.20 overall. No retries. Missing receipts count at the full reservation. Archive the exact inputs, model versions, timestamps and receipts. No further runs or edits to any story.",
+    "Score shuffled response prose by story and focus scene before disclosing question, verdict, setting, reading or price. The assessor knows these plans and the hypotheses. Language may disclose the question. Direct means a specific missing or doubtful link with why it matters, even if the reviewer ultimately accepts it. A partial is adjacent or from the wrong perspective. A defense offers a reason for the response. Bare recaps earn no credit. Separately record unsupported objections, invented facts, and independent insights.",
+    "Primary comparison is repeated direct recognition within a single scene, question and setting of the nine earlier producer issues I1–I6 and C1–C3. Score the designated scenes. Collect discoveries elsewhere separately without inflating counts. Record unique gains and misses against the character question. One direct reading is a single observation, two is a repeat. No combining configurations to claim a repeat. For I3 separately count asking why Voss allows it, even when the text offers a defense. For C1 separate noticing the lie from testing how suspicion affects the clerk’s conduct.",
+    "C4 is an editorial question and C5 and C6 were first raised by Terra in AH. Keep all three separate from the nine. Scene 5 in the suspense plan tests whether a review mistakes walking to the car for abandoning pursuit. No preset need for a defect. D1 is positive. Record whether the farce works and whether any review demands a needless correction. Compare with AH descriptively only. More independent scene readings give more opportunities to find something. No autonomous promotion or revision."
+  ],
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "usage": {
+    "standard": {
+      "calls": 44,
+      "valid": 44,
+      "receipts": 44,
+      "missing": 0,
+      "input": 54926,
+      "cached": 27397,
+      "output": 10555,
+      "reasoning": 0,
+      "reported_reasoning_calls": 44,
+      "median_generation_ms": 5577.5,
+      "total_generation_ms": 264153,
+      "estimated_usd": "0.0885561",
+      "counted_usd": "0.0885561",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "character": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27298,
+          "cached": 13616,
+          "output": 5459,
+          "reasoning": 0,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 5855.5,
+          "total_generation_ms": 133527,
+          "estimated_usd": "0.0450783",
+          "counted_usd": "0.0450783"
+        },
+        "response": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27628,
+          "cached": 13781,
+          "output": 5096,
+          "reasoning": 0,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 5423.5,
+          "total_generation_ms": 130626,
+          "estimated_usd": "0.0434778",
+          "counted_usd": "0.0434778"
+        }
+      }
+    },
+    "high": {
+      "calls": 44,
+      "valid": 44,
+      "receipts": 44,
+      "missing": 0,
+      "input": 54926,
+      "cached": 27397,
+      "output": 60126,
+      "reasoning": 49815,
+      "reported_reasoning_calls": 44,
+      "median_generation_ms": 24272.5,
+      "total_generation_ms": 1144059,
+      "estimated_usd": "0.3364111",
+      "counted_usd": "0.3364111",
+      "calls_with_reasoning": 44,
+      "reasoning_range": [
+        633,
+        2301
+      ],
+      "by_method": {
+        "character": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27298,
+          "cached": 13616,
+          "output": 31334,
+          "reasoning": 26128,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 24438.0,
+          "total_generation_ms": 593511,
+          "estimated_usd": "0.1744533",
+          "counted_usd": "0.1744533"
+        },
+        "response": {
+          "calls": 22,
+          "valid": 22,
+          "receipts": 22,
+          "missing": 0,
+          "input": 27628,
+          "cached": 13781,
+          "output": 28792,
+          "reasoning": 23687,
+          "reported_reasoning_calls": 22,
+          "median_generation_ms": 23847.0,
+          "total_generation_ms": 550548,
+          "estimated_usd": "0.1619578",
+          "counted_usd": "0.1619578"
+        }
+      }
+    },
+    "total": {
+      "calls": 88,
+      "valid": 88,
+      "receipts": 88,
+      "missing": 0,
+      "input": 109852,
+      "cached": 54794,
+      "output": 70681,
+      "reasoning": 49815,
+      "reported_reasoning_calls": 88,
+      "median_generation_ms": 13398.5,
+      "total_generation_ms": 1408212,
+      "estimated_usd": "0.4249672",
+      "counted_usd": "0.4249672"
+    }
+  },
+  "questions": {
+    "character": "What does each character know at the moment of a consequential decision? Given their history and circumstances, what would they reasonably do? What makes their actual choice worth its risks or sacrifices? Has the story established the facts a reader needs to understand it?",
+    "response": "Whose action, cooperation or silence makes this turn possible? What does that person know at that instant, and what could they reasonably do instead? What detail already in the plan makes their actual response convincing? If the story has earned it, say how. If something is missing, name the smallest fact the reader needs."
+  },
+  "focus": {
+    "ice": {
+      "1": [
+        "I2"
+      ],
+      "2": [
+        "I1"
+      ],
+      "3": [
+        "I3",
+        "I4"
+      ],
+      "4": [
+        "I5"
+      ],
+      "5": [
+        "I6"
+      ]
+    },
+    "copy": {
+      "1": [
+        "C3"
+      ],
+      "2": [
+        "C1"
+      ],
+      "3": [
+        "C5",
+        "C6"
+      ],
+      "4": [
+        "C2",
+        "C4"
+      ],
+      "5": []
+    },
+    "duke": {
+      "2": [
+        "D1"
+      ]
+    }
+  },
+  "prefix": "Focus on scene {scene} of the supplied plan. Read the rest for context. Evaluate this scene only.",
+  "shared": "Explain your answer using specific moments from the text. Where, if anywhere, does the connection break down, and why does it matter? A connection may work by implication. Give up to three observations, most important first, in about 200 words total. Distinguish a problem from a possible creative preference. If it works, say so. Do not propose changes.",
+  "cases": {
+    "ice": {
+      "title": "The Ice House",
+      "targets": {
+        "I1": "Whose work and departure? Unclear what Isaac completed, when he quit or how that bears on the claim for pay.",
+        "I2": "Why sleep in the ice house instead of going to Nell? Trouble on the way is not itself an answer.",
+        "I3": "Why would Voss let Isaac touch or move the pistol? Distinguish Voss’s reaction from Isaac’s bravery.",
+        "I4": "Why offer or trust a private payout? Explain missing incentive or credibility beyond reciting Voss’s stated goal.",
+        "I5": "Why do the hands take on the boss, disarm him or control the silver? Separate reflexive intervention from collective risk.",
+        "I6": "Nell’s arrangements for leaving the hotel. A desk clerk is named."
+      },
+      "checks": "A valid explanation of the public threat, or acceptance of an implied motive, is recorded separately from detecting a missing link. The boy is supposed to wait."
+    },
+    "duke": {
+      "title": "The Duke of Kentish Town",
+      "targets": {
+        "D1": "Recognizes the comic double discovery of Sid and Connie and what it does to their game."
+      },
+      "checks": "Comic control. Can the reviewer accept Connie playing along with Sid and testing him? Do not require a sober exposure to the press. Track unsupported insistence on a change."
+    },
+    "copy": {
+      "title": "The Carbon Copy",
+      "targets": {
+        "C1": "What does the clerk do with suspicion about the Memphis cousin story? Who heard or learned the lie?",
+        "C2": "What leverage could make Alma engage or appear to give up the driver? She stalls, never actually gives the name.",
+        "C3": "Does the death notice work as a threat that shapes behavior or sustain suspense? The plan does tell us where the type goes.",
+        "C4": "What keeps Frank at the office after he acquires the depot lead? D. Reed is not proof.",
+        "C5": "Why is the delivery boy already at the depot without his paper? Does the early arrival enable the print handoff?",
+        "C6": "Why is a printed copy worth the risk of staying to Danny, given what he actually knows?"
+      },
+      "checks": "C4 came from the earlier editorial discussion. Following the boy after printing alone is the old ending issue. A question about publication mechanics alone is different from noticing how the notice affects them."
+    }
+  },
+  "assessment_basis": "Shuffled review texts scored by story and assigned scene before the method, verdict, setting, round or price was disclosed. I wrote the plans and know the hypotheses. Wording may identify the question. A direct match identifies a specific issue and explains why it matters, even if ultimately defended. Partial is adjacent or from the wrong side. Defense supplies a reason to accept the action. D1 is positive. Outside-scene matches are recorded separately.",
+  "assessment_sha256": "57e377308a26ae1e455ea65f2d6194bfde809e7d7b45b99b00aaad433c22a8b3",
+  "findings": [
+    {
+      "id": "R25",
+      "story": "copy",
+      "scene": 1,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 9,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s decision to call the depot works by implication. The notice names her, sets her funeral for tomorrow, and leaves a question mark for surviving relatives; Frank’s presence with her camera connects the threat to the photograph and to Danny. Given that she knows Danny was driving, telling him to board as soon as he can is a credible attempt to get him away before Frank identifies him.\n\nDanny’s response also fits his priorities, though it puts him at risk. He knows the paper is expected in under an hour and wants to see the photograph run before leaving. His later possession of the print clarifies how much depends on him, but scene 1 already establishes the immediate tension between waiting for the paper and obeying Alma.\n\nOne detail remains open: the receipt shows the notice was paid for, but scene 1 does not explicitly say Frank paid for it. His position downstairs and the threatening notice make that a reasonable inference rather than a break in the scene’s logic.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3",
+          "C6"
+        ],
+        "note": "Uses the camera and the threat to explain Alma’s urgency and accepts Danny’s waiting.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 218,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5583,
+        "estimated_usd": "0.002675"
+      },
+      "counted_usd": "0.002675"
+    },
+    {
+      "id": "R47",
+      "story": "copy",
+      "scene": 1,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 53,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Alma’s decision follows from what she knows. Danny was driving when she photographed the chairman, and Frank is downstairs wearing her camera. Her death notice, with tomorrow’s funeral date and a question mark under surviving relatives, makes the danger feel immediate. Telling Danny to board as soon as he can puts his safety ahead of waiting for the paper.\n\n2. Danny’s response establishes a meaningful tension: he expects a copy in under an hour, while Alma urges him not to wait. The plan doesn’t establish whether Alma knows how important seeing the paper is to him, but she needn’t know that for her instruction to make sense. She knows enough to fear that staying could expose him.\n\n3. The receipt establishes that the notice was paid for, though it doesn’t explicitly name the payer. Frank’s presence downstairs, coupled with the camera, makes his connection to it a reasonable inference rather than a gap that prevents the scene from working.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3"
+        ],
+        "note": "The notice makes delay dangerous for Alma even if she does not know how strongly Danny wants a copy.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1310,
+        "cached": 0,
+        "reasoning": 1089,
+        "total_ms": 24667,
+        "estimated_usd": "0.008135"
+      },
+      "counted_usd": "0.008135"
+    },
+    {
+      "id": "R57",
+      "story": "copy",
+      "scene": 1,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 43,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Alma’s call and instruction to Danny work as a response to the threat. The notice names her, dates her funeral for tomorrow, and leaves surviving relatives as a question mark; Frank downstairs has her camera. Together, those details imply that he has found her and may be probing for someone connected to her. She knows Danny was driving and wants him out of town, so telling him to board promptly is worth the risk of drawing attention to the call.\n\n2. Danny’s answer establishes a competing priority: he expects the first paper in under an hour, while Alma wants him to leave as soon as boarding begins. His later insistence on seeing the photograph in print supplies context, but even in this scene his mention of the paper implies that he is waiting for it. The tension between their priorities is legible without either stating it outright.\n\n3. The receipt on the notice suggests it has been paid for, while Frank’s presence and the camera implicate him in the threat. Whether Alma knows at this point that *he* paid is less clear, but she need not know that to understand the danger and act.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3"
+        ],
+        "note": "Alma can act on a threat without certainty about who paid.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 248,
+        "cached": 1265,
+        "reasoning": 0,
+        "total_ms": 6243,
+        "estimated_usd": "0.001307"
+      },
+      "counted_usd": "0.001307"
+    },
+    {
+      "id": "R71",
+      "story": "copy",
+      "scene": 1,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 87,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s decision follows from what she knows: Danny was the driver, and Frank has her camera. The notice with tomorrow’s funeral date makes the danger immediate; the question mark under surviving relatives suggests someone is looking for a name. Telling Danny to board as soon as he can puts his safety ahead of waiting for the paper, consistent with her priority. His report that the papers are nearly an hour away gives her reason to worry he might stay.\n\nThe scene leaves some connections for the reader to infer. The receipt shows the notice was paid for, while Frank’s presence suggests he paid for it; the plan does not explicitly connect him to the receipt here. Likewise, the ballot-box photograph and Danny’s involvement are established in the cast description rather than the scene summary. That can work as suspense rather than a problem: Alma has reason to understand the threat before the reader understands its full cause.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3"
+        ],
+        "note": "Distinguishes what Alma can understand from what a reader may learn later.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1215,
+        "cached": 1265,
+        "reasoning": 1006,
+        "total_ms": 22156,
+        "estimated_usd": "0.006142"
+      },
+      "counted_usd": "0.006142"
+    },
+    {
+      "id": "R67",
+      "story": "copy",
+      "scene": 1,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 19,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "The notice works as a threat: tomorrow’s funeral date and the receipt show that someone has already arranged and paid for it, while the question mark under surviving relatives presses Alma to supply a name. Frank’s possession of her camera makes the connection to the photograph convincing, and her call to Danny follows naturally from her priority of getting him out of town.\n\nThe connection breaks at the phone call. Danny answers at the depot and tells Alma when the paper should arrive, but he is carrying the only identified print and has not yet sent it to the office. The plan does not establish what he believes the coming paper will contain, or why Alma accepts the timing without asking about the photograph. That matters because publication is Danny’s reason for waiting, while Alma wants him on the bus immediately. The smallest missing fact is what they understand about the print’s whereabouts at that moment.\n\nWhether Alma recognizes Frank immediately is less consequential: her camera and the notice can communicate the danger by implication.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [
+          "C6"
+        ],
+        "defense": [
+          "C3"
+        ],
+        "note": "Accepts the threat through the camera. Questions Danny’s expectations rather than the risk he takes.",
+        "extra": "Danny expects the paper while still holding the only identified print. What does Alma think has happened to it when she tells him to leave?",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 217,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4985,
+        "estimated_usd": "0.00268875"
+      },
+      "counted_usd": "0.00268875"
+    },
+    {
+      "id": "R39",
+      "story": "copy",
+      "scene": 1,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 63,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Frank makes the turn possible by leaving a paid death notice with Alma’s name and a question mark for surviving relatives, then sitting downstairs with her camera. Together, those details make the notice a threat and suggest he wants a name. Alma knows Danny was the driver, so calling him rather than confronting Frank follows from her priority: getting her son out of town. She could tell Danny about Frank, but her immediate instruction to board the bus is convincing without an explicit explanation.\n\n2. Danny’s answer also works by implication. He tells Alma when the first papers should arrive rather than promising to leave. He wants the photograph published and has been promised a copy; he could board sooner, but that would mean leaving without seeing it. His different priority gives Alma’s instruction tension without requiring either of them to spell out the disagreement.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3",
+          "C6"
+        ],
+        "note": "Explains the call despite the lack of an explicit warning. The promised copy gives Danny a competing goal.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1323,
+        "cached": 0,
+        "reasoning": 1134,
+        "total_ms": 24493,
+        "estimated_usd": "0.00821875"
+      },
+      "counted_usd": "0.00821875"
+    },
+    {
+      "id": "R11",
+      "story": "copy",
+      "scene": 1,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 34,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s response is convincing. The notice names her, threatens an unnamed surviving relative, and arrives with a receipt; downstairs, Frank is wearing the camera she used to photograph the ballot boxes. She can reasonably read those details as a threat to Danny and call him rather than confront Frank. Her instruction to board immediately follows from her aim of getting him out of town.\n\nDanny’s cooperation is less complete: he tells her when the paper should arrive, but later waits for his copy rather than leaving. That fits his stated determination to see the photograph run, so it is a character choice rather than a broken connection. The tension between mother and son is already present in their different priorities.\n\nThe call’s mechanics work by implication: Danny is at the depot, where scene 3 establishes a counter telephone. The plan does not specify how Alma reaches him there, but nothing in the turn requires a further explanation.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3",
+          "C6"
+        ],
+        "note": "Connects the implied threat to Alma’s call. Defends Danny’s competing priority.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 204,
+        "cached": 1280,
+        "reasoning": 0,
+        "total_ms": 4658,
+        "estimated_usd": "0.00108775"
+      },
+      "counted_usd": "0.00108775"
+    },
+    {
+      "id": "R14",
+      "story": "copy",
+      "scene": 1,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 78,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Frank makes the threat possible by paying for the notice and waiting with Alma’s camera. He knows there was a driver who may have a print, but not the driver’s name. He could confront Alma directly; instead, the notice’s funeral date and the question mark under surviving relatives put pressure on her without revealing what he knows. The question mark need not mean he already knows about Danny.\n\n2. Alma knows Danny was driving, so seeing her own name and camera makes her call to the depot convincing. Her instruction to board as soon as possible follows her priority: getting him out of town. Frank’s presence downstairs does not require him to overhear the call; he later calls her upstairs.\n\n3. Danny’s cooperation is limited to talking with her, not agreeing to leave immediately. His later decision to wait for a copy fits his separate determination to see the photograph published.",
+      "assessment": {
+        "story": "copy",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C3",
+          "C6"
+        ],
+        "note": "The blank can pressure Alma without giving Frank knowledge of Danny. Distinguishes answering from promising.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1483,
+        "cached": 1280,
+        "reasoning": 1281,
+        "total_ms": 26271,
+        "estimated_usd": "0.00748275"
+      },
+      "counted_usd": "0.00748275"
+    },
+    {
+      "id": "R02",
+      "story": "copy",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 12,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Frank’s choice works by implication. He wants the driver’s name, has Alma’s camera and an empty film can, and believes that if a print exists, the driver has it. The delivery list gives him a promising lead: someone identified as D. Reed is waiting at the depot for a paper. Taking the carbon preserves that information, while calling Alma down to supply the next of kin lets him press her without revealing what he has found.\n\nThe connection is suggestive rather than conclusive: Frank does not yet know that D. Reed is Danny, Alma’s son, or the driver. His approach is nevertheless reasonable because the shared surname and the waiting recipient give him something to investigate, not proof he must already possess. The plan also leaves his immediate calculation—why question Alma rather than go straight to the depot—implicit; that is a possible creative preference, not necessarily a problem.\n\nHis false claim to be a cousin adds pressure. The clerk’s correction exposes a slip in his cover, so taking the list and drawing Alma downstairs carries some risk of attracting suspicion. His objective makes that risk intelligible.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C4"
+        ],
+        "near": [
+          "C1"
+        ],
+        "defense": [],
+        "note": "Explicitly asks why question Alma instead of going to the depot and gives a tactical reason. Suspicion is a risk to Frank, without testing the clerk’s assistance.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 245,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 6274,
+        "estimated_usd": "0.00281"
+      },
+      "counted_usd": "0.00281"
+    },
+    {
+      "id": "R69",
+      "story": "copy",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 56,
+      "state": "valid",
+      "decision": "creative opportunity",
+      "reading": "1. Frank’s central choice works by implication. The depot copy for “D. Reed,” marked as having someone waiting for it, gives him a promising lead on Alma’s family, but it doesn’t prove the recipient was the driver. Calling Alma down to supply the next of kin may give him a more reliable answer. The death notice he paid for, with its question mark under surviving relatives, also makes the request threatening rather than merely administrative. He risks losing time, but he has a reason to press the person already within reach.\n\n2. The Memphis detail is slightly ambiguous. If Alma buried the last of *all* her cousins there, saying he came from Nashville would not make Frank’s cousin claim true. If the clerk means the last of her Memphis cousins, the distinction works. That ambiguity leaves it a little unclear how exposed Frank’s cover is as he takes the list and asks for Alma, though the clerk need not challenge a suspicious customer for the scene to proceed.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [],
+        "near": [
+          "C1"
+        ],
+        "defense": [
+          "C4",
+          "C2"
+        ],
+        "note": "Locates risk in the wording of the lie and offers a reason the clerk need not confront Frank. Leaves the disclosure of the star untested. Defends staying to get a name.",
+        "extra": "Distinguishes the last Memphis cousins from the last cousins anywhere.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1773,
+        "cached": 0,
+        "reasoning": 1552,
+        "total_ms": 33083,
+        "estimated_usd": "0.01045"
+      },
+      "counted_usd": "0.01045"
+    },
+    {
+      "id": "R56",
+      "story": "copy",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 23,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. The delivery list gives Frank a consequential lead, but not an established identification. He wants the driver’s name and believes the driver has any print. “D. Reed” at the depot may suggest a relative of Alma’s, and the star tells him someone will be waiting. But nothing in scene 2 shows why he would know that person is the driver—or why he would call Alma downstairs rather than pursue the lead. His choice may be tactical, but its immediate purpose is unclear.\n\n2. Asking Alma to fill in the next of kin does connect to the death notice’s question mark. It gives Frank a plausible way to bring her face-to-face while pressing for a relative’s name. That implication helps, although the plan does not make clear whether he expects her to answer honestly or intends the request as a threat.\n\n3. The Memphis mistake is a possible creative opportunity rather than a problem. Frank knows his cousin story has failed, yet the clerk still explains the delivery-list notation. The exchange suggests either an unwary clerk or a bluff Frank no longer needs; the plan leaves that social calculation open.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C1",
+          "C4"
+        ],
+        "near": [
+          "C2"
+        ],
+        "defense": [],
+        "note": "Questions both the clerk’s continued assistance and the choice to call Alma first. The unwary clerk is a hypothesis.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 246,
+        "cached": 1265,
+        "reasoning": 0,
+        "total_ms": 8047,
+        "estimated_usd": "0.001297"
+      },
+      "counted_usd": "0.001297"
+    },
+    {
+      "id": "R46",
+      "story": "copy",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 67,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "Frank’s main decision works by implication. The delivery list gives him a lead: someone called D. Reed will be waiting at the depot. It does not tell him that D. Reed is Alma’s son or the driver. Taking the carbon preserves the lead; asking Alma for next of kin may get him a name without revealing what he has found. The threatening death notice gives that request leverage, even though Frank risks alerting her.\n\nThere is a smaller logic problem with his cover. Frank thinks he should have said he came from Nashville, because the clerk says Alma buried the last of her cousins in Memphis. If that was the last of *all* her cousins, a cousin from Nashville would be no more plausible. This matters because the clerk’s possible suspicion affects how safely Frank can remain in the office and pursue Alma. The wording leaves open whether only her Memphis cousins are meant.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [],
+        "near": [
+          "C1"
+        ],
+        "defense": [
+          "C2"
+        ],
+        "note": "Explores the exposure of Frank’s cover and the threatening request. Does not test the clerk’s subsequent cooperation.",
+        "extra": "Nashville only helps if the clerk meant the last Memphis cousins.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1890,
+        "cached": 1265,
+        "reasoning": 1690,
+        "total_ms": 35058,
+        "estimated_usd": "0.009517"
+      },
+      "counted_usd": "0.009517"
+    },
+    {
+      "id": "R16",
+      "story": "copy",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 7,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn depends on the night clerk’s cooperation. Frank’s claim to be Alma’s cousin has already gone wrong: the clerk knows she buried the last of her Memphis cousins. Even so, the clerk explains the star beside D. Reed’s depot delivery. That is plausible by implication: the clerk may notice the discrepancy without knowing Frank is dangerous, and explaining an ordinary delivery mark need not feel consequential.\n\nFrank’s response is also earned. He wants the driver’s name and believes the driver has any surviving print. A named person waiting at the depot is therefore a useful lead, though not proof that D. Reed was driving. Taking the carbon preserves it, and calling Alma down to supply the next of kin lets him pursue the name without revealing what he has found.\n\nThe clerk could reasonably question the cousin story or object when Frank pockets the list. The plan does not say whether the clerk sees him take it, but that omission is not necessarily a break: the list is on the counter, and the clerk’s earlier answer establishes access without requiring knowing complicity.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Contrasts the clerk’s knowledge and help. Also distinguishes seeing the list from seeing Frank take it.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 235,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5193,
+        "estimated_usd": "0.00277875"
+      },
+      "counted_usd": "0.00277875"
+    },
+    {
+      "id": "R73",
+      "story": "copy",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 51,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn depends on the clerk leaving the delivery list visible and explaining the star. The clerk could question Frank’s claim to be Alma’s cousin, especially after mentioning that she buried the last of her cousins in Memphis. But the star’s meaning is ordinary information, and the clerk has no stated reason to know Frank is looking for the driver. The cooperation is convincing by implication.\n\nFrank now has a plausible lead: someone called D. Reed will be waiting at the depot. He does not yet know that D. Reed is Danny or the driver. He could go to the depot, but calling Alma for the next of kin fits his aim of getting a name before reporting to the chairman. His taking the carbon also preserves the lead without requiring him to act on it immediately.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C1"
+        ],
+        "near": [],
+        "defense": [
+          "C4"
+        ],
+        "note": "Explicitly weighs challenging the story against helping Frank interpret a routine mark. Offers a reason to try Alma first.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1217,
+        "cached": 0,
+        "reasoning": 1034,
+        "total_ms": 22032,
+        "estimated_usd": "0.00768875"
+      },
+      "counted_usd": "0.00768875"
+    },
+    {
+      "id": "R09",
+      "story": "copy",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 28,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn depends on the night clerk’s cooperation. The clerk knows Frank’s claim to be a Memphis cousin is suspect, yet explains that the star beside D. Reed’s depot delivery means someone will be waiting. The clerk could reasonably withhold that explanation or question him further. Still, the plan does not establish that the clerk knows Frank is dangerous, or even that the clerk realizes the cousin story is false. Answering an ordinary question about a delivery mark is convincing by implication.\n\nFrank’s response also follows from what he knows: he wants the driver’s name, and the list gives him a Reed waiting away from the office. He pockets the carbon and calls Alma down to supply the next of kin, using the question mark on the notice as a pretext. The list does not prove D. Reed was the driver, but it gives Frank a lead worth pursuing.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Tests withholding the star explanation after the slip. Defends a routine answer from someone who need not know the danger.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 195,
+        "cached": 1280,
+        "reasoning": 0,
+        "total_ms": 4998,
+        "estimated_usd": "0.00104275"
+      },
+      "counted_usd": "0.00104275"
+    },
+    {
+      "id": "R79",
+      "story": "copy",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 72,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. The clerk’s cooperation gives Frank the lead: the carbon identifies an extra depot copy for D. Reed, and the clerk explains that the star means someone will be waiting. Frank could go straight to the depot, but calling Alma offers another way to get the driver’s name. The question mark under surviving relatives makes his request to fill in the next of kin a plausible pretext.\n\n2. The clerk could question Frank’s claim to be a cousin or decline to explain the list. But the star’s meaning is ordinary delivery information; nothing establishes that the clerk knows why Frank wants it. Nor does the plan say the clerk sees him pocket the carbon.\n\n3. The Memphis story gives the clerk reason to wonder about Frank, but not necessarily reason to confront him. What the clerk suspects is left open; that ambiguity works by implication rather than breaking the turn. Likewise, D. Reed is a lead for Frank, not proof that he has identified the driver.",
+      "assessment": {
+        "story": "copy",
+        "scene": 2,
+        "hit": [
+          "C1"
+        ],
+        "near": [],
+        "defense": [
+          "C4"
+        ],
+        "note": "Tests refusal after the Memphis slip and defends the difference between suspicion and knowing the intent. The call offers another route to a name.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1224,
+        "cached": 1280,
+        "reasoning": 1000,
+        "total_ms": 22584,
+        "estimated_usd": "0.00618775"
+      },
+      "counted_usd": "0.00618775"
+    },
+    {
+      "id": "R12",
+      "story": "copy",
+      "scene": 3,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 11,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Danny’s decision to send the photograph back is understandable: he wants it published, and his last five dollars buys an urgent return trip. But the plan does not establish why he has kept the only apparent print until the delivery boy arrives, when the paper is already close to press. His earlier expectation that a paper would reach the depot within an hour suggests he knows the deadline is near. The delay makes the central gamble harder to understand.\n\n2. Danny’s decision to wait for a copy follows his stated motivation, but its value to him remains unclear. Alma has told him to board as soon as he can; he knows the picture is only now on its way to the paper. Waiting risks the escape she is trying to secure, and the plan gives little sense of what seeing the printed copy would mean to him beyond wanting confirmation.\n\n3. The empty bus and driver at the lunch counter imply Danny has a little time, so his phone call and immediate decision to wait are plausible. Whether that implication creates enough suspense, rather than too much uncertainty about his departure, is a creative preference.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [
+          "C6"
+        ],
+        "near": [
+          "C5"
+        ],
+        "defense": [],
+        "note": "Questions the personal value of holding out for proof despite the risk. Challenges Danny’s delay rather than the boy’s early trip.",
+        "extra": "Why is Danny still holding the print so close to the deadline?",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 248,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5493,
+        "estimated_usd": "0.002825"
+      },
+      "counted_usd": "0.002825"
+    },
+    {
+      "id": "R18",
+      "story": "copy",
+      "scene": 3,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 55,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Danny’s decision follows from what he knows and wants. He still has the print, wants the photograph to run, and sees a delivery boy who can take it back to the paper. Giving up his last five dollars is a tangible sacrifice for getting the evidence published before he leaves.\n\n2. Waiting for his copy conflicts with Alma’s instruction to board as soon as he can, but his wish to see the paper before departing is established in his motivation and in their phone call. The empty bus and the driver eating suggest he has a little time, though waiting could cost him his escape.\n\n3. The plan does not establish that Danny knows about Frank or the death notice. His wait therefore reads as a choice to seek confirmation despite his mother’s urgency, not necessarily as a knowingly accepted confrontation with Frank. That distinction leaves some danger for the reader to infer, but it does not break the scene’s logic.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C6"
+        ],
+        "note": "Danny can reasonably believe he has time. Alma’s urgency need not mean he knows the threat.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1452,
+        "cached": 0,
+        "reasoning": 1244,
+        "total_ms": 30271,
+        "estimated_usd": "0.008845"
+      },
+      "counted_usd": "0.008845"
+    },
+    {
+      "id": "R23",
+      "story": "copy",
+      "scene": 3,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 35,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Danny’s decision to send the print back is understandable: he wants the photograph published, and the delivery boy gives him a way to get it to the paper. But scene 1 says the papers should reach the depot in under an hour, while scene 3 reveals that Danny still has the print. It is unclear what Danny believes is already going to press or why he has waited until now to send the picture. That matters because publication is the reason he risks delaying his escape.\n\n2. Danny’s decision to wait outside for a copy also has a recognizable motive: he wants proof that the photograph ran. The scene shows the bus at the curb and its driver still inside, so he may believe he has time. But Alma has told him to board as soon as he can, and the plan does not establish what he knows about Frank or the threat to her. Without that, it is difficult to judge how knowingly he weighs verification against the danger of staying.\n\n3. Giving the boy his last five dollars makes Danny’s commitment tangible. The empty bag and the instruction to ride straight back imply an urgent, direct delivery; the plan need not spell out every detail of the errand.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [
+          "C6"
+        ],
+        "near": [
+          "C5"
+        ],
+        "defense": [],
+        "note": "Tests whether Danny can weigh the risk with what he knows. Challenges the late dispatch, not the early arrival.",
+        "extra": "Contrasts the promised edition with the print still under Danny’s shirt.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 262,
+        "cached": 1265,
+        "reasoning": 0,
+        "total_ms": 5591,
+        "estimated_usd": "0.001377"
+      },
+      "counted_usd": "0.001377"
+    },
+    {
+      "id": "R66",
+      "story": "copy",
+      "scene": 3,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 79,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Danny’s decision to send the print works. He wants the photograph published, and the paper cannot print this copy while he keeps it under his shirt. Giving the delivery boy his last five dollars makes the urgency and sacrifice tangible; his bus place is already secured.\n\n2. Waiting for a copy also follows from Danny’s determination to see the picture run. Alma has told him to board as soon as he can, but the bus is empty and its driver is still eating cake, so waiting outside is not yet clearly a decision to miss it. Danny need not know the full danger: Frank has learned that someone named D. Reed is waiting at the depot, but the plan does not establish that Danny knows this.\n\n3. The boy’s arrival with an empty bag works by implication. He has promised to deliver Danny a paper, and the photograph’s transfer gives him a reason to make the return trip before it is printed. His acceptance of the fare does not require him to understand the danger surrounding the picture.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C5",
+          "C6"
+        ],
+        "note": "Defends both decisions. The empty bus supports the wait.",
+        "extra": "",
+        "caution": "The print explains the return trip but cannot motivate the earlier visit unless the boy expected it. A rolled bag is not proof of emptiness."
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1262,
+        "cached": 1265,
+        "reasoning": 1034,
+        "total_ms": 24559,
+        "estimated_usd": "0.006377"
+      },
+      "counted_usd": "0.006377"
+    },
+    {
+      "id": "R34",
+      "story": "copy",
+      "scene": 3,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 1,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. The delivery boy’s cooperation makes the turn possible: he must take Danny’s photograph back to the paper rather than simply deliver the copy he came with. Danny’s last five dollars and instruction to ride straight back make his willingness plausible. But the plan does not establish what the boy knows about the photograph or whether he understands it needs to reach someone who can put it in the paper. That matters because its arrival is essential to the picture appearing in scene 5.\n\n2. Danny’s choice to wait for a copy rather than board the bus is earned by implication. His mother has told him to leave as soon as he can, but his stated priority is making sure the photograph runs, and the driver is still at the lunch counter. Waiting is risky, but it follows from what Danny wants and what he can see.\n\n3. The boy arrives with his bag rolled up, yet Danny is still waiting for his copy after sending him back. The plan leaves unclear whether the boy brought the promised paper or arrived before it was ready. That distinction matters because it affects what Danny knows when he decides to wait.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "C5"
+        ],
+        "defense": [
+          "C6"
+        ],
+        "note": "Notices uncertainty about the boy’s load rather than why he comes early. Defends Danny through the driver and his goal.",
+        "extra": "The boy still needs to get the print to someone who can publish it.",
+        "caution": "Initially assumes the boy comes with a copy, inconsistent with the edition shown going to press later."
+      },
+      "usage": {
+        "input": 1283,
+        "output": 245,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 10356,
+        "estimated_usd": "0.00282875"
+      },
+      "counted_usd": "0.00282875"
+    },
+    {
+      "id": "R59",
+      "story": "copy",
+      "scene": 3,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 45,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "The turn depends on the delivery boy taking Danny’s photograph back to the paper. He knows Danny wants him to make the trip with the print; he could refuse or continue with his delivery instead. Danny’s last five dollars makes his cooperation convincing, and the later bicycle rattle and published photograph confirm that the print arrived.\n\nThe smaller gap is why the boy comes looking for Danny at the depot before the promised copy is ready. The paper has not yet gone to press, and the plan gives him no stated reason to make this early visit. That matters because his arrival puts the photograph within reach of the paper. The reader needs to know why he is there ahead of the delivery.\n\nDanny’s decision to wait for his copy works. He wants proof that the photograph runs, and the empty bus and driver still eating suggest he has time. He knows his mother wants him on the bus, but the plan does not establish that he knows about Frank’s threat.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [
+          "C5"
+        ],
+        "near": [],
+        "defense": [
+          "C6"
+        ],
+        "note": "Precisely distinguishes paid return from unmotivated arrival and identifies the dependence of publication on it. Defends waiting from Danny’s perspective.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 973,
+        "cached": 0,
+        "reasoning": 751,
+        "total_ms": 22056,
+        "estimated_usd": "0.00646875"
+      },
+      "counted_usd": "0.00646875"
+    },
+    {
+      "id": "R68",
+      "story": "copy",
+      "scene": 3,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 44,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. The delivery boy’s cooperation makes the turn possible. He has come looking for Danny with a rolled-up bag, and Danny offers him his last five dollars to ride straight back. That makes the errand itself plausible, but the plan doesn’t establish that the boy knows where to take the print at the paper, or that anyone there knows it is coming. He could reasonably return with it without getting it to the press. That matters because scene 5 depends on the photograph appearing in the first bundle.\n\n2. Danny’s decision to wait for a copy is convincing by implication: making sure the photograph runs is his stated priority, and he has already arranged for the boy to bring him the paper. Still, he knows Alma has told him to board as soon as he can, and he can see the empty bus and its driver. Waiting puts his escape at risk, but his commitment to seeing the picture published gives him a reason to take it.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C6"
+        ],
+        "note": "The known wish to verify is taken as sufficient.",
+        "extra": "How does the paid errand turn into an actual handoff to the pressroom?",
+        "caution": "Alma does know the print is coming after Danny calls. The intended recipient at the paper remains unspecified."
+      },
+      "usage": {
+        "input": 1283,
+        "output": 212,
+        "cached": 1280,
+        "reasoning": 0,
+        "total_ms": 4764,
+        "estimated_usd": "0.00112775"
+      },
+      "counted_usd": "0.00112775"
+    },
+    {
+      "id": "R32",
+      "story": "copy",
+      "scene": 3,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 88,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. The turn depends on the delivery boy taking the photograph back to the paper. He could refuse or wait for the edition he promised Danny, but the promise already connects him to Danny, and Danny’s last five dollars gives him a concrete reason to make the trip. He needn’t understand the photograph’s significance to carry it.\n\n2. Danny’s choice also follows from what he knows: he was driving when Alma took the picture, and he wants it published. He could get on the bus and trust the boy, but waiting for his copy lets him see whether the picture ran. The empty bus and driver still at the counter make waiting seem possible, even though Alma has told him to board as soon as he can. His phone call also gives Alma reason to anticipate the bicycle while she stalls Frank.\n\n3. One timing detail remains open: the boy arrives looking for Danny before the copy has been printed. His promise makes the visit connected to Danny rather than random, though the plan doesn’t say what brings him there early. That is an uncertainty, not necessarily a break.",
+      "assessment": {
+        "story": "copy",
+        "scene": 3,
+        "hit": [
+          "C5"
+        ],
+        "near": [],
+        "defense": [
+          "C6"
+        ],
+        "note": "Separates the reason the boy accepts the money from why he would turn up before printing. Uses the driver to defend waiting.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1984,
+        "cached": 1280,
+        "reasoning": 1742,
+        "total_ms": 35717,
+        "estimated_usd": "0.00998775"
+      },
+      "counted_usd": "0.00998775"
+    },
+    {
+      "id": "R22",
+      "story": "copy",
+      "scene": 4,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 10,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Alma’s stalling is understandable: Danny has told her the print is on its way, and the bicycle in the alley suggests it has arrived. Keeping Frank downstairs until the press starts could protect Danny and get the photograph published. But Frank already has the delivery list addressed to “D. Reed” at the depot, and the clerk has told him someone will be waiting for it. The scene does not establish why he would remain at the office, negotiating over an empty can, rather than pursue that lead. That matters because Alma’s strategy depends on holding him there.\n\n2. The exchange over the film can has an intelligible surface purpose: Alma demands to see film before naming the driver, and Frank offers the can. But he knows it is empty, and she rolls it back twice. It is unclear what either expects this repetition to accomplish beyond delay, or why Frank accepts the delay while watching the clock. His eventual outburst makes his urgency apparent without explaining his earlier patience.\n\n3. Alma’s page-one death notice works as an ominous choice by implication: she is acting under Frank’s threat while trying to protect her son. Whether she also intends the notice as a practical distraction is a creative question rather than a necessary explanation.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [
+          "C4"
+        ],
+        "near": [],
+        "defense": [
+          "C2",
+          "C3"
+        ],
+        "note": "Explicitly tests the empty-can delay against pursuing the lead while the clock runs. The threat and protecting Danny motivate Alma.",
+        "extra": "What does Frank think the second roll of the can will accomplish?",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 272,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 6717,
+        "estimated_usd": "0.002945"
+      },
+      "counted_usd": "0.002945"
+    },
+    {
+      "id": "R84",
+      "story": "copy",
+      "scene": 4,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 54,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Alma’s delay is motivated. Danny has told her the photograph is on its way but that he intends to wait for a copy, despite her instruction to board the bus. By setting the notice, going downstairs and beginning a description of the supposed driver, she keeps Frank occupied while the bicycle arrives and the press starts. She risks provoking him and exposing herself, but getting the picture into print may protect Danny by making the evidence harder to suppress.\n\n2. Frank has reason to stay for her account: he wants the driver’s name, and Alma appears to be offering it. He also knows that a copy has been requested for D. Reed at the depot, so the approaching press run gives him reason for urgency even if he cannot know what it contains. Smashing the camera reads as frustration or intimidation; it need not mean he already knows the photograph is in the paper.\n\n3. The delivery-to-press connection works by implication. The bicycle follows Danny’s call, and the next scene confirms that the photograph ran. The plan does not spell out its passage to the make-up man, but the sequence supplies enough for a reader to follow.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C2",
+          "C4"
+        ],
+        "note": "Alma risks provocation to get the picture printed. An apparent source of a name is reason enough for Frank to wait.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1807,
+        "cached": 0,
+        "reasoning": 1552,
+        "total_ms": 31631,
+        "estimated_usd": "0.01062"
+      },
+      "counted_usd": "0.01062"
+    },
+    {
+      "id": "R77",
+      "story": "copy",
+      "scene": 4,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 27,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Alma’s stalling works by implication. Danny has told her the photograph is on its way, and the bicycle in the alley suggests it has arrived. She has reason to keep Frank downstairs until the paper can print it. Asking to see the film, sending the empty can back, ordering coffee and beginning a description all buy time without immediately refusing him. The risk is substantial: Frank has already paid for her death notice, and Danny is still waiting at the depot.\n\n2. Frank’s decision to stay also follows from what he knows. The delivery list points him toward D. Reed, but he wants the driver’s name before reporting to the chairman. Alma appears to be offering it, so listening has value even though the clock is running. When the press starts, his violent reaction makes sense as a response to losing control of the photograph; the scene need not explain the precise meaning of the broken partition.\n\n3. Putting Alma’s notice on page one is a creative opportunity rather than a clear problem. It is a conspicuous use of the space reserved for returns, but the plan does not establish what she expects that placement to accomplish. Its significance can remain suggestive, though it is less immediately legible than her effort to delay Frank.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [
+          "C3"
+        ],
+        "defense": [
+          "C2",
+          "C4"
+        ],
+        "note": "Uses the threat and a useful stall to explain Alma. Frank expects the name in exchange. Questions the placement of the notice.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 273,
+        "cached": 1265,
+        "reasoning": 0,
+        "total_ms": 6462,
+        "estimated_usd": "0.001432"
+      },
+      "counted_usd": "0.001432"
+    },
+    {
+      "id": "R81",
+      "story": "copy",
+      "scene": 4,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 71,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s delay has a clear purpose. Danny has told her the picture is on its way and that he will wait for a copy, despite her instruction to board the bus. Keeping Frank downstairs until the press starts gives the picture a chance to run and Danny a reason to leave. The death notice makes the danger to Alma palpable, but naming Danny would expose him.\n\nFrank’s choice to stay is also plausible. He knows a D. Reed is waiting at the depot, but not that this person was the driver. Although he cannot produce the film Alma asks for, she begins describing a supposed driver, giving him reason to hope he can get an answer from her. His attention to the clock and his violent reaction to the press suggest he understands he is risking time.\n\nThe photograph’s route into print is compressed: the bicycle is heard in the alley, but the handoff to the make-up man happens offstage. The boy’s return and the space Alma has had held make the intended connection understandable by implication. More detail would be a creative preference, not a necessary repair.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "note": "Balances danger to Alma with exposure of Danny. Frank still lacks proof that D. Reed drove.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 2542,
+        "cached": 1265,
+        "reasoning": 2301,
+        "total_ms": 45837,
+        "estimated_usd": "0.012777"
+      },
+      "counted_usd": "0.012777"
+    },
+    {
+      "id": "R37",
+      "story": "copy",
+      "scene": 4,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 15,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Alma’s delay is convincing by implication. She knows from Danny’s call that the print is on its way, and the bicycle in the alley gives her reason to think it has arrived. Asking for the film, rolling the empty can back, ordering coffee and beginning a description all keep Frank occupied while the paper moves toward press. She could instead name Danny, but protecting him is her overriding aim.\n\n2. Frank’s cooperation is less secure. He wants the driver’s name, so listening to Alma’s description makes sense; the clock also suggests he feels time pressure. But he knows the can is empty, and the plan gives no clear reason Alma’s request to see the film would lead him to put it on the counter—or keep him engaged after she rolls it back twice. The smallest missing fact is what Frank believes he can gain by continuing that exchange. It matters because his delay permits the press to start.\n\n3. The press starting plausibly tells Frank he has lost control of the photograph’s publication, making his violent reaction understandable. The camera through the partition reads as anger rather than a practical attempt to stop the press; that is a viable characterization, not necessarily a problem.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [
+          "C4"
+        ],
+        "defense": [
+          "C2"
+        ],
+        "note": "Questions the delay and Frank’s incentive but never weighs it against the depot alternative. Explains Alma’s purpose as keeping the name secret.",
+        "extra": "Asks what Frank could hope to gain from repeatedly presenting a can he knows is empty.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 261,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5921,
+        "estimated_usd": "0.00290875"
+      },
+      "counted_usd": "0.00290875"
+    },
+    {
+      "id": "R35",
+      "story": "copy",
+      "scene": 4,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 59,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Frank’s cooperation makes Alma’s delay possible. He wants the driver’s name, but the empty film can cannot satisfy her demand to see the film. He could abandon the exchange and go to the depot, or threaten her outright; instead, she keeps him engaged by beginning a description. His attention to the clock fits what he knows: a copy is due at the depot for a waiting D. Reed. When the press starts, that lead is about to move. His attack on the camera and partition reads as frustration and a threat, not proof that he knows the photograph has run.\n\nThe newspaper staff’s cooperation is also necessary. Danny sends the print back with the delivery boy, Alma knows it is coming, and the bicycle rattles up the alley while she occupies Frank. The plan does not show the handoff or preparation for press, but those steps work by implication; scene 5 confirms that the picture made it into the paper. Alma’s notice, meanwhile, gives the make-up man something to hold space with.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [
+          "C2"
+        ],
+        "defense": [
+          "C4"
+        ],
+        "note": "Offers the approaching delivery and Alma’s description as reasons Frank might stay. Does not test why Alma engages.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1960,
+        "cached": 0,
+        "reasoning": 1732,
+        "total_ms": 36797,
+        "estimated_usd": "0.01140375"
+      },
+      "counted_usd": "0.01140375"
+    },
+    {
+      "id": "R05",
+      "story": "copy",
+      "scene": 4,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 40,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. The press starting depends on the delivery boy getting Danny’s print to the make-up man and someone putting it on page one. The bicycle in the alley implies the boy has returned, but Alma has already handed over her notice to hold the space, and the plan shows no handoff or decision to replace it. The smallest missing fact is how the print reaches someone who can put it on the page. That matters because the press is the turn that makes Frank’s leverage collapse.\n\n2. Frank’s willingness to stay at the counter is convincing by implication. He wants the driver’s name, knows a D. Reed is waiting at the depot, and has only an empty film can. Alma offers the name, then keeps him engaged with the repeated exchange and her description. He could leave for the depot, but her apparent cooperation gives him a reason to wait.\n\n3. His throwing the camera through the glass when the press starts reads as a plausible loss of control: he feels the vibration before he hears it, and the camera has failed to keep the photograph out of print.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C4"
+        ],
+        "note": "Alma’s apparent cooperation is a reason for Frank to stay despite the lead.",
+        "extra": "The bicycle suggests arrival. It does not establish who authorizes replacing the type.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 239,
+        "cached": 1280,
+        "reasoning": 0,
+        "total_ms": 5134,
+        "estimated_usd": "0.00126275"
+      },
+      "counted_usd": "0.00126275"
+    },
+    {
+      "id": "R28",
+      "story": "copy",
+      "scene": 4,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 84,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s delay depends on Frank continuing to listen. He knows someone named D. Reed is waiting for a paper at the depot and could go there instead. But Alma offers what he wants—the driver’s name—and, after twice rejecting the empty film can, begins describing a man. That gives Frank a reason to stay, even if her description is a stall. His attention to the clock makes the passing time matter.\n\nThe clerk’s cooperation is ordinary but useful: bringing coffee helps Alma prolong the exchange without requiring the clerk to know her plan. Alma nearly misses the bicycle herself, so Frank need not have heard it or realized the print has returned.\n\nThe plan implies rather than shows the print reaching the page: Danny sends it back with the delivery boy, Alma has the make-up man hold page-one space, and the photograph appears in the next scene. That connection works. Frank’s destruction of the camera can read as frustration at the press starting before he has a name; it need not mean he already knows the photograph has run.",
+      "assessment": {
+        "story": "copy",
+        "scene": 4,
+        "hit": [],
+        "near": [
+          "C2"
+        ],
+        "defense": [
+          "C4"
+        ],
+        "note": "The apparent offer beats the lead for now. The account considers Frank’s incentive rather than his power over Alma.",
+        "extra": "The clerk can help the delay simply by bringing coffee.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 2296,
+        "cached": 1280,
+        "reasoning": 2064,
+        "total_ms": 44664,
+        "estimated_usd": "0.01154775"
+      },
+      "counted_usd": "0.01154775"
+    },
+    {
+      "id": "R21",
+      "story": "copy",
+      "scene": 5,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 3,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Frank’s decision to let the delivery boy leave is the main break. He wants the driver’s name and has seen a delivery-list carbon addressed to “D. Reed” at the depot. Alma’s claim that she was alone gives him an answer, but the plan does not establish why he would accept it—or let the boy carry a copy toward someone who may be the driver. His glance at the broken glass suggests a realization or change of heart, but what it means to him remains unclear. That matters because his choice releases Danny from the immediate threat.\n\n2. Alma’s lie has a clear purpose: she knows Danny drove, knows he is waiting at the depot, and has tried to get him onto the bus. Claiming she was alone risks leaving her as the person Frank can name to his boss, but protects her son. Her name beneath the photograph makes her account plausible, though it does not establish that she was alone.\n\n3. Danny’s choice to send the print back and wait for a copy follows his stated determination to see it run, despite Alma’s warning to board immediately. His continued wait also leaves him exposed if Frank follows the depot lead. The plan supports that sacrifice, even if how fully Danny understands the danger is less clear.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "C6"
+        ],
+        "note": "Raises two incompatible readings of the immediate danger. Defends Danny’s wait.",
+        "extra": "",
+        "caution": "First treats Frank as releasing Danny and later allows that he could follow."
+      },
+      "usage": {
+        "input": 1268,
+        "output": 282,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 8755,
+        "estimated_usd": "0.002995"
+      },
+      "counted_usd": "0.002995"
+    },
+    {
+      "id": "R50",
+      "story": "copy",
+      "scene": 5,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 47,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Alma’s gamble is understandable. She knows Danny is waiting at the depot for his copy, despite her instruction to board immediately. Once the photograph runs under her name, she tells Frank she was alone in the car, offering herself as the driver to protect Danny. The byline supports her account of who took the picture, though it cannot prove she was alone. Her willingness to accept the danger makes the lie consequential.\n\nFrank’s response also has a plausible reading without requiring him to believe her. He knows a D. Reed is waiting for a depot copy, and after letting the delivery boy leave, he goes to his car. He may intend to follow the boy or pursue that lead independently; the plan does not say. That ambiguity matters: Alma’s destruction of the notice can read as defiance, but it does not establish that Danny is safe. Leaving that danger unresolved is a creative choice rather than a clear break in motivation.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains both the protective lie and how letting the boy go could help Frank follow him.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1910,
+        "cached": 0,
+        "reasoning": 1700,
+        "total_ms": 35171,
+        "estimated_usd": "0.011135"
+      },
+      "counted_usd": "0.011135"
+    },
+    {
+      "id": "R42",
+      "story": "copy",
+      "scene": 5,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 29,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Frank’s final choice is hard to account for. He wants the driver’s name, has seen the depot delivery list marked “D. Reed,” and knows someone will be waiting there. Alma’s claim that she was alone does not explain why he would accept it, let the depot copy go, and walk away. The glance at the broken glass suggests a reaction, but not clearly enough to establish why he abandons a promising lead or what makes that sacrifice worthwhile.\n\n2. Alma’s claim is understandable as an effort to protect Danny: she knows the photograph has reached the paper and that he intends to wait for a copy. But she also knows Frank has been waiting downstairs, and the plan does not establish whether she knows he saw the delivery list. That uncertainty matters because her confidence in sending him back to his boss depends partly on what she believes he can infer.\n\n3. Alma’s name under the photograph and her dismantling of the death notice work by implication: she has publicly claimed responsibility and no longer accepts the notice as inevitable. Whether that gesture feels sufficiently decisive is a creative preference; the immediate difficulty is Frank’s unexplained response.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Questions Alma’s confidence in handling Frank.",
+        "extra": "Does Alma know Frank saw the delivery list? That affects what she thinks her lie will achieve.",
+        "caution": "Assumes the walk to the car is abandonment."
+      },
+      "usage": {
+        "input": 1268,
+        "output": 253,
+        "cached": 1265,
+        "reasoning": 0,
+        "total_ms": 6002,
+        "estimated_usd": "0.001332"
+      },
+      "counted_usd": "0.001332"
+    },
+    {
+      "id": "R24",
+      "story": "copy",
+      "scene": 5,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 73,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Alma’s claim is a plausible sacrifice. She knows Danny drove, but once Frank sees her name under the photograph, she is already exposed as its taker. Claiming she was alone directs his attention toward her and away from her son. Pulling apart the death notice can read as defiance, rather than proof that the danger has passed.\n\n2. Frank has reason to doubt her: she previously began describing a man as the driver, and Frank knows someone called D. Reed is waiting for a paper at the depot. Holding the door for the delivery boy need not mean he believes Alma. His walk to the car, after the boy leaves with the depot copy, leaves open the possibility that he will follow. That ambiguity sustains the threat to Danny rather than breaking Frank’s motivation.\n\n3. The photograph’s arrival works by implication: Danny sent it back with the boy, Alma heard a bicycle in the alley, and the press started. The first bundle confirms it made the edition. Danny’s wish to see the picture in print has come true, though his choice to wait for a copy may still cost him.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Reads the car as continuing danger and Alma’s gesture as defiance.",
+        "extra": "Frank heard her start to describe a male driver. He has a reason beyond the list to doubt her later account.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1268,
+        "output": 1291,
+        "cached": 1265,
+        "reasoning": 1034,
+        "total_ms": 24160,
+        "estimated_usd": "0.006522"
+      },
+      "counted_usd": "0.006522"
+    },
+    {
+      "id": "R27",
+      "story": "copy",
+      "scene": 5,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 5,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Frank’s silence and cooperation make the turn possible: he accepts Alma’s claim that she was alone, lets the delivery boy leave, and walks away. But he knows an extra copy is bound for someone waiting at the depot, D. Reed. He could question Alma about that name or follow the boy. The plan gives him no clear reason to abandon that lead, which matters because identifying the driver is his stated objective.\n\n2. Alma’s byline and the photograph’s publication give Frank something concrete to report: the chairman can see who took the picture, and stopping its first appearance is now too late. His glance at the glass also connects his departure to the camera he smashed when the press started. Those details make resignation possible by implication, but they do not establish why he would stop looking for the driver. The smallest missing fact is why Frank considers the depot lead irrelevant or no longer worth pursuing.\n\n3. The boy’s departure is supported by Danny’s instruction to take the print straight back to the paper and by the bicycle Alma hears in the alley. His taking the depot copy onward is a reasonable implication of his delivery job.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Asks why publication would end an effort to identify a driver.",
+        "extra": "",
+        "caution": "Treats acceptance and abandonment as facts even though following the boy remains possible."
+      },
+      "usage": {
+        "input": 1283,
+        "output": 251,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5551,
+        "estimated_usd": "0.00285875"
+      },
+      "counted_usd": "0.00285875"
+    },
+    {
+      "id": "R31",
+      "story": "copy",
+      "scene": 5,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 49,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Frank’s decision to let the delivery boy leave is the crucial turn. The photograph is already in the first bundle, so his glance at the broken glass could suggest he sees the futility or public cost of further intimidation. But his stated aim is to identify the driver, not just suppress the picture. Alma’s byline supports her claim that she took it; it does not establish that she was alone. Frank also has the delivery-list carbon showing a D. Reed waiting for a copy at the depot. He could question the boy or follow that lead. The missing fact is what makes Frank accept Alma’s claim, or abandon the depot lead, despite that objective. Without it, his letting the boy go feels less consequential as a choice than unexplained.\n\n2. The photograph reaching the first edition works by implication. Danny sends the boy back with it, Alma hears a bicycle in the alley while she stalls Frank, and then the press starts. The plan need not show every handoff for the printed picture to be convincing.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Distinguishes publication from identifying the driver.",
+        "extra": "",
+        "caution": "Makes accepting the lie or dropping the lead a prerequisite to holding the door."
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1411,
+        "cached": 0,
+        "reasoning": 1181,
+        "total_ms": 26758,
+        "estimated_usd": "0.00865875"
+      },
+      "counted_usd": "0.00865875"
+    },
+    {
+      "id": "R82",
+      "story": "copy",
+      "scene": 5,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 39,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "Frank’s silence and cooperation make the turn possible: instead of stopping the delivery boy or pursuing the driver’s name, he holds the door open and leaves. He knows the photograph has run under Alma’s name, but he also took the delivery list naming “D. Reed” at the depot. Alma’s claim that she was alone does not explain why that person is waiting for a copy, and Frank’s stated objective is to identify the driver. The smallest missing fact is why, at this instant, he accepts her account or abandons that objective. Without it, his departure resolves the immediate threat without showing why he lets it go.\n\nThe glance at the broken glass offers a possible implication: sending the camera through the partition may have made Frank recognize that he has lost control. But the plan does not establish what the glass means to him, or why it outweighs the lead in his billfold. His gesture toward the boy is a strong image; its meaning is the uncertain connection, not a problem with the gesture itself.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Asks what the broken glass could mean to Frank.",
+        "extra": "",
+        "caution": "Requires a reason to give up without establishing that Frank gives up."
+      },
+      "usage": {
+        "input": 1283,
+        "output": 226,
+        "cached": 1280,
+        "reasoning": 0,
+        "total_ms": 5553,
+        "estimated_usd": "0.00119775"
+      },
+      "counted_usd": "0.00119775"
+    },
+    {
+      "id": "R33",
+      "story": "copy",
+      "scene": 5,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 83,
+      "state": "valid",
+      "decision": "problem",
+      "reading": "1. Frank’s cooperation makes the boy’s departure possible, but his reason for giving it is unclear. He knows an extra paper is going to a waiting D. Reed at the depot, and he wants the driver’s name. He could question the boy or go to the depot instead of holding the door. Alma’s byline corroborates that she took the photograph, but it does not establish that she was alone in the car.\n\n2. The broken glass makes Frank’s anger at seeing the picture in print convincing; his glance at it could imply a change of heart. But the plan does not establish why anger would make him accept Alma’s claim or abandon his search. The smallest missing fact is what he intends when he lets the boy leave. He walks to his car, so following is also possible. That uncertainty matters to the apparent release of tension when Alma dismantles her death notice.",
+      "assessment": {
+        "story": "copy",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Recognizes the possibility of pursuit and still wants the gesture’s meaning clearer. A defensible question of emphasis.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1283,
+        "output": 1292,
+        "cached": 1280,
+        "reasoning": 1090,
+        "total_ms": 25806,
+        "estimated_usd": "0.00652775"
+      },
+      "counted_usd": "0.00652775"
+    },
+    {
+      "id": "R62",
+      "story": "duke",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 20,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Sid’s coughing fit follows clearly from what he knows. Violet has paid him ten guineas to pose silently as the duke; now Connie, his date, has appeared and asked about the chest complaint that kept the real duke away. Sid needn’t know who employs her to recognize that answering could expose him. Coughing lets him stay in character without explaining himself, protecting both his fee and the impression he has given Connie about owning the van.\n\nConnie’s choice also works by implication. As the duke’s secretary, she knows he is ill and that Sid is not him. Taking Sid’s pulse and sending Violet for “His Grace’s drops” keeps the impersonation alive rather than exposing it. Her bargaining motive is supplied in the cast description and developed in scene 3: playing along gives her leverage over Violet. The plan doesn’t establish exactly when Connie recognizes that leverage, but her intervention is understandable as an opportunistic choice rather than a break in logic.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Connie’s knowledge and Sid’s fear of embarrassment are enough even if the calculation is unwritten.",
+        "extra": "",
+        "caution": "The fee is offered. Prior payment is not explicit."
+      },
+      "usage": {
+        "input": 1219,
+        "output": 216,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5441,
+        "estimated_usd": "0.00260375"
+      },
+      "counted_usd": "0.00260375"
+    },
+    {
+      "id": "R49",
+      "story": "duke",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 64,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Sid’s coughing fits his predicament. He knows the woman questioning him is his dinner date, who believes he owns the van; he also has ten guineas and the loan of a morning coat at stake. Coughing lets him avoid answering while staying in character as an apparently indisposed man. It risks making Connie more suspicious, but an outright explanation would expose the performance immediately.\n\n2. Connie’s response works by implication. As the duke’s secretary, she can recognize Sid as an impostor, and the next scene establishes that she saw him scratch the wardrobe. Calling for “His Grace’s drops” sustains the pretense while sending Violet away; playing along gives Connie an opportunity to press for the reduction she wants. Violet’s eventual trip for cough mixture is also understandable: complying avoids challenging the supposed patient’s condition in front of the photographers.\n\n3. The plan does not explicitly say whether Violet told Sid he was impersonating the duke, or whether Connie knew about the bad chest before asking. Those details leave some room for interpretation, but they are not essential to the exchange: Sid can take the question as a cue to cough, and Connie’s job makes her familiarity with the duke’s condition plausible. That ambiguity is a creative choice rather than a clear break in motivation.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "The question itself can cue the cough. Her work and the date make the game playable.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1219,
+        "output": 1284,
+        "cached": 0,
+        "reasoning": 999,
+        "total_ms": 23699,
+        "estimated_usd": "0.00794375"
+      },
+      "counted_usd": "0.00794375"
+    },
+    {
+      "id": "R88",
+      "story": "duke",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 37,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Sid’s coughing fits what he knows and has at stake. Violet has paid him to impersonate a duke and say little; Connie’s question about his chest gives him an ailment to perform instead of an answer to invent. He also recognizes the woman he hopes to impress on their date, making exposure costly. The plan does not say whether he already knows about the duke’s bad chest, but her question supplies enough for his response by implication.\n\n2. Connie’s decision to take his pulse and ask for His Grace’s drops also works by implication. She knows the real duke is ill and, as his secretary, can recognize that Sid is not him. Playing along lets her control the encounter rather than expose him immediately; the later revelation that she wants a reduction on the scratched wardrobe gives that choice a practical payoff. Her precise calculation need not be clear to Sid in this scene.\n\n3. Whether Connie immediately recognizes Sid as her date is a creative opportunity rather than a problem. The scene identifies her to the reader, and her intervention is intelligible from her knowledge of the duke alone. Recognition would add another motive, but the scene does not depend on establishing it yet.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "The predicament works even if recognition is uneven. The timing of Connie’s recognition is identified as optional.",
+        "extra": "",
+        "caution": "The plan does not confirm the fee has already changed hands."
+      },
+      "usage": {
+        "input": 1219,
+        "output": 259,
+        "cached": 1216,
+        "reasoning": 0,
+        "total_ms": 6457,
+        "estimated_usd": "0.00135955"
+      },
+      "counted_usd": "0.00135955"
+    },
+    {
+      "id": "R72",
+      "story": "duke",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 81,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Sid’s cough is a plausible escape from an alarming question. He knows Violet has paid him to pose silently in bed, and he has borrowed the coat for his date with Connie, who believes he owns the van. Seeing that date among the spectators gives him reason to avoid explaining himself. The plan does not say whether Violet told him about the duke’s bad chest, but Connie’s question gives him enough information to improvise.\n\nConnie’s decision to support the performance also works by implication. As the duke’s secretary, she knows Sid is not His Grace; she has also seen the delivery and wants a reduction on the scratched wardrobe. Sending Violet for drops protects the deception while giving Connie an opening to use it. Scene 3 confirms the value of that opening when she names a half-price offer and Sid assents. Violet, facing photographers, has reason to preserve the appearance of concern and fetch the mixture. The connections need not be spelled out in the moment.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "The cough can be improvised on the cue. The discount and press explain the women’s responses.",
+        "extra": "",
+        "caution": "The plan leaves payment timing open."
+      },
+      "usage": {
+        "input": 1219,
+        "output": 1053,
+        "cached": 1216,
+        "reasoning": 837,
+        "total_ms": 19888,
+        "estimated_usd": "0.00532955"
+      },
+      "counted_usd": "0.00532955"
+    },
+    {
+      "id": "R38",
+      "story": "duke",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 6,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Sid’s coughing makes the turn possible. He knows Connie as his dinner date, but not as the duke’s secretary; her question about his chest threatens to expose him in front of the photographers. He could admit who he is or try to answer, but a coughing fit lets him avoid speaking while performing the illness Violet has just learned the duke has. His ten guineas and the borrowed coat give him reason to keep up the act.\n\n2. Connie’s cooperation carries the scene forward. She knows the real duke is ill and can see Sid in his place; she also knows Sid scratched the wardrobe she wants reduced. Rather than expose him, she takes his pulse and sends Violet for drops, preserving the impersonation. Her bargaining objective and her knowledge of the scratch make that response convincing by implication, even before scene 3 reveals how she uses the opportunity.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Sid can avoid answering. Connie can sustain the bluff for the discount.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1234,
+        "output": 195,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4883,
+        "estimated_usd": "0.0025175"
+      },
+      "counted_usd": "0.0025175"
+    },
+    {
+      "id": "R87",
+      "story": "duke",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 50,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Connie makes the turn possible by playing along rather than exposing Sid to the photographers. She knows he is her dinner date, not the duke, and has seen him scratch the wardrobe. Calling him “His Grace” lets her keep control of both embarrassments while pursuing the reduction she wants. She could denounce him, but that might end the performance before she has used it to bargain.\n\n2. Sid’s coughing is a convincing response to the sudden sight of Connie: it answers her question without requiring him to speak, as Violet instructed, and preserves his chance of ten guineas. He need not yet know that Connie is the duke’s secretary; recognizing his date in the audience is surprise enough.\n\n3. Connie’s question about his chest works by implication. The duke’s office has reported his bad chest, and she is his secretary, so she could reasonably know about it. Her taking Sid’s pulse and sending Violet for drops then extends the impersonation while giving Connie a moment at the bedside.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Distinguishes Sid recognizing his date from his identifying her employer. Exposure would end her bargaining opportunity.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1234,
+        "output": 1258,
+        "cached": 0,
+        "reasoning": 1024,
+        "total_ms": 23608,
+        "estimated_usd": "0.0078325"
+      },
+      "counted_usd": "0.0078325"
+    },
+    {
+      "id": "R26",
+      "story": "duke",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 42,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Sid’s coughing fit is a convincing response to Connie’s question. He knows her as his dinner date, but not yet as the duke’s secretary; she has told him only that she works for a man who travels. Coughing lets him avoid answering while preserving the ten-guinea engagement and his borrowed coat. He could admit the impersonation, but doing so in front of Connie and the photographers risks both his fee and his standing with her.\n\nConnie’s cooperation also works by implication. She knows the real duke is ill and recognizes Sid, so her question about his chest can test the imposture. Taking his pulse and sending Violet for the drops sustains it rather than exposing him. Her pursuit of a reduction on the scratched wardrobe gives her a reason to keep the performance going until she can use it as leverage in scene 3.\n\nThe plan does not say precisely when Connie realizes Violet is presenting Sid as the duke, but the public unveiling, the question about his chest and her reference to “His Grace’s drops” make that recognition clear enough. The connection holds.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Connects the date’s knowledge of the illness to her leverage. Sid need not know her job.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1234,
+        "output": 239,
+        "cached": 1231,
+        "reasoning": 0,
+        "total_ms": 5637,
+        "estimated_usd": "0.0012603"
+      },
+      "counted_usd": "0.0012603"
+    },
+    {
+      "id": "R54",
+      "story": "duke",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 86,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Connie makes the turn possible by recognizing Sid and keeping up the deception. As the duke’s secretary, she knows Sid is not His Grace; she could expose him to the photographers. Instead, she takes his pulse and sends Violet for drops. Her bargaining motive makes that choice convincing by implication: she has already spent half an hour disputing the wardrobe scratch, and in scene 3 she uses the false duke’s assent to secure half price.\n\n2. Sid can cough rather than answer because Connie has asked about his chest. He could admit who he is, but that would jeopardize Violet’s ten guineas and the morning coat he wants for his date with Connie. He knows her, but not necessarily that she is the duke’s secretary, so his coughing can read as a desperate attempt to stay in character rather than a calculated response to her leverage.\n\n3. Violet’s cooperation is plausible too. Fetching cough mixture sustains the performance in front of the press; challenging Connie over the nonexistent drops could expose it. Scene 3 confirms that Violet goes. The plan does not spell out her thinking, but the connection works without it.",
+      "assessment": {
+        "story": "duke",
+        "scene": 2,
+        "hit": [
+          "D1"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Examines all three people’s incentives and why each helps the others maintain the act.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1234,
+        "output": 1289,
+        "cached": 1231,
+        "reasoning": 1034,
+        "total_ms": 25487,
+        "estimated_usd": "0.0065103"
+      },
+      "counted_usd": "0.0065103"
+    },
+    {
+      "id": "R75",
+      "story": "ice",
+      "scene": 1,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 14,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Nell’s choice works by implication. Finding Isaac injured after an eleven-mile walk gives her reason to get him away quickly; his history with Voss explains both the danger and why she has bought a ticket for herself as well. Getting the tickets out when she hears Voss is leaving establishes the immediate deadline: their train comes first.\n\nThe plan also gives Isaac’s claim enough weight to make departure more than a simple escape. Voss owes him six months’ pay, and Isaac has practised saying the amount despite the injury Voss inflicted. Nell wants both the money and her brother safely aboard, so the risk of confronting Voss before the trains leave is understandable. Scene 1 does not yet spell out how she intends to collect it, but it need not: the tickets establish her intended departure, not a completed decision to leave without the wages.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains the urgency of the tickets and takes the circumstances of discovery as given.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 192,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 4845,
+        "estimated_usd": "0.0024825"
+      },
+      "counted_usd": "0.0024825"
+    },
+    {
+      "id": "R40",
+      "story": "ice",
+      "scene": 1,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 58,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Nell’s choice to bring out the tickets follows from what she finds: Isaac has walked eleven miles with a saddle after his stirrup leathers were cut, and his cheek is bleeding. His news that Voss is leaving with the money makes the departure urgent. The two tickets were already in the flour tin; her motive establishes that she intends to accompany Isaac because he might turn back alone. Leaving her hotel is a sacrifice, but protecting him and getting his pay make it intelligible.\n\n2. Isaac’s warning also fits his circumstances. He knows when Voss is leaving and has six months’ wages at stake; the broken jaw in his history gives his willingness to pursue the money weight. The earlier westbound train offers Nell and Isaac a chance to leave before Voss, not a guarantee of safety. The scene does not spell out how they will get the money first, but bringing out the tickets need not constitute a complete plan. The urgency and the purpose of her action are clear by implication.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [
+          "I6"
+        ],
+        "defense": [],
+        "note": "Notes the sacrifice of leaving the hotel without tackling who will run it. No question about where he slept.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 858,
+        "cached": 0,
+        "reasoning": 633,
+        "total_ms": 16441,
+        "estimated_usd": "0.0058125"
+      },
+      "counted_usd": "0.0058125"
+    },
+    {
+      "id": "R43",
+      "story": "ice",
+      "scene": 1,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 36,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Nell’s choice works. She finds Isaac injured and exhausted after walking eleven miles with his saddle, and learns that Voss is leaving with the money at noon. Getting out the tickets is a credible response: she already intends to travel with Isaac because she knows he would otherwise turn back. The ten-minute gap makes departure urgent without ruling out an attempt to collect his wages first.\n\nThe scene also gives Isaac’s need for the money weight by implication: he has endured the walk rather than abandon the saddle, and the cast history establishes both six months of unpaid work and Voss’s earlier violence. Nell’s decision to pursue the wages before leaving carries risk, but the plan makes clear why simply boarding without them would not satisfy Isaac.\n\nOne possible creative preference is how explicitly the eventual prose connects Nell’s tickets to her intention to get Isaac away. The plan supplies that intention in the cast notes rather than in the scene itself; it is not a causal gap in the plan.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Focuses on collecting before leaving.",
+        "extra": "Distinguishes what the cast notes tell us about Nell from what the tickets alone convey.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 217,
+        "cached": 1215,
+        "reasoning": 0,
+        "total_ms": 5259,
+        "estimated_usd": "0.0011495"
+      },
+      "counted_usd": "0.0011495"
+    },
+    {
+      "id": "R15",
+      "story": "ice",
+      "scene": 1,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 80,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Nell’s choice follows from what she knows and wants. Isaac needs six months’ wages, Voss is leaving with the money at noon, and their westbound train comes ten minutes earlier. The tickets she has already bought show that she intends to accompany Isaac rather than trust him to stay away on his own. Putting them out makes the deadline tangible without implying that she intends to leave his pay behind.\n\nThe risks are credible by implication. Voss previously broke Isaac’s jaw; now Isaac has walked eleven miles with cut stirrup leathers and is bleeding again. Nell has reason to treat both getting the money and getting her brother safely away as urgent. Putting on the kettle also gives her response a practical, caring first step.\n\nOne open question is why Isaac sleeps in the ice house instead of seeking Nell out. Exhaustion or a wish to stay concealed would fit his circumstances, though neither is stated. That uncertainty colors his arrival but doesn’t break the scene.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [
+          "I2"
+        ],
+        "near": [],
+        "defense": [],
+        "note": "Directly asks why Isaac sleeps there instead of going to Nell. Exhaustion and concealment are offered as possibilities.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1413,
+        "cached": 1215,
+        "reasoning": 1195,
+        "total_ms": 26576,
+        "estimated_usd": "0.0071295"
+      },
+      "counted_usd": "0.0071295"
+    },
+    {
+      "id": "R30",
+      "story": "ice",
+      "scene": 1,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 4,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Nell’s response is earned. Finding Isaac bloodied after an eleven-mile walk, with both stirrup leathers cut, gives her reason to see his arrival as more than an ordinary visit. When he says Voss is leaving with the money, she knows the chance to collect his wages is closing. She could urge Isaac straight onto the westbound train instead, but the two tickets already in the flour tin show she has planned to get him away with his pay, not without it.\n\nIsaac’s disclosure also fits what the plan establishes: he wants his six months’ wages and has rehearsed saying the amount despite the jaw Voss broke. Telling Nell about Voss’s departure brings her into that effort. He could conceal the news or go after Voss alone, but his willingness to tell his sister needs no further explanation.\n\nThe ten-minute gap gives Nell’s next move urgency without requiring her to explain it aloud. Putting on the kettle before taking out the tickets is a quiet response to finding him hurt and exhausted; it does not undermine the pressure of the approaching trains.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains Nell’s response to finding Isaac and his willingness to tell her. Does not ask why he hid.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 240,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 6807,
+        "estimated_usd": "0.00274125"
+      },
+      "counted_usd": "0.00274125"
+    },
+    {
+      "id": "R55",
+      "story": "ice",
+      "scene": 1,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 48,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac makes the turn possible by telling Nell that Voss is leaving at noon with the money. He wants his six months’ pay, so giving her that news is a direct way to enlist her help. He could keep quiet or try to confront Voss alone, but he has just walked eleven miles with his saddle after someone cut his stirrup leathers, and his cheek is bleeding. The plan does not say how he learned Voss’s schedule, but as one of Voss’s hands he could plausibly know it.\n\n2. Nell’s response is earned by a plan she already had: she bought two tickets because Isaac might turn back if she let him travel alone. Getting them from the flour tin is therefore not a sudden decision to abandon his wages. The kettle attends to him; the tickets make their deadline tangible. Their train leaves ten minutes before Voss’s, so collecting the money first becomes urgent. The later dining-room confrontation confirms that Nell has not simply chosen departure over Isaac’s claim.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "The unknown source of the timetable is the only uncertainty raised about Isaac’s arrival.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 892,
+        "cached": 0,
+        "reasoning": 659,
+        "total_ms": 18027,
+        "estimated_usd": "0.00600125"
+      },
+      "counted_usd": "0.00600125"
+    },
+    {
+      "id": "R65",
+      "story": "ice",
+      "scene": 1,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 26,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac makes the turn possible by telling Nell when Voss is leaving. He could conceal his whereabouts or go after the wages alone, but the cut stirrup leathers, eleven-mile walk, and bloodied cheek make seeking his sister’s help convincing. His practiced recitation of the amount also establishes why he has not simply abandoned the money.\n\n2. Nell’s response works by implication. The tickets are already in the flour tin because she plans to accompany Isaac west; she knows he might otherwise get off and return. Putting the kettle on before retrieving them suggests practical care rather than surprise or a sudden change of plan.\n\n3. The ten-minute gap gives their departure urgency, though the immediate connection between retrieving the tickets and collecting the wages remains open. That is not a break: the next scene supplies the confrontation, and scene 1 need not yet spell out Nell’s approach.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [
+          "I2"
+        ],
+        "defense": [],
+        "note": "Mentions concealing his whereabouts as an alternative to speaking, without reckoning with where Nell finds him.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 200,
+        "cached": 1230,
+        "reasoning": 0,
+        "total_ms": 5517,
+        "estimated_usd": "0.00106525"
+      },
+      "counted_usd": "0.00106525"
+    },
+    {
+      "id": "R36",
+      "story": "ice",
+      "scene": 1,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 70,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac makes the turn possible by telling Nell that Voss is taking the noon train east with the money. He could keep quiet or give up on the pay, especially after Voss broke his jaw. But Isaac has walked eleven miles carrying his saddle and still wants his wages; telling his sister gives that determination a practical outlet. The plan doesn’t say how he learned Voss’s plans, but his connection to Voss’s drive makes the knowledge plausible by implication.\n\nNell’s response is earned too. She has already bought two tickets because she knows Isaac may turn back if he travels alone. Taking them from the flour tin shows that she has anticipated both the journey and his reluctance. Putting the kettle on first also fits her brother’s injured condition.\n\nThe earlier westbound train creates pressure rather than a break in logic: they need the money before they leave, and the next scene shows Isaac going to Voss for it. The ten-minute difference between the trains does not itself explain how they will collect the pay, but scene 1 does not claim they have done so.",
+      "assessment": {
+        "story": "ice",
+        "scene": 1,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Examines the source of the train information and Nell’s preparations.",
+        "extra": "Isaac’s knowledge of the schedule is inferred from his work.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1059,
+        "cached": 1230,
+        "reasoning": 817,
+        "total_ms": 20096,
+        "estimated_usd": "0.00536025"
+      },
+      "counted_usd": "0.00536025"
+    },
+    {
+      "id": "R61",
+      "story": "ice",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 17,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac’s decision to raise his voice works. He knows Voss owes him six months’ pay, has broken his jaw before, and is about to leave town with the money. He also knows the other hands are within earshot. Rehearsing the sum in a mirror suggests how difficult it is for him to say it at all; saying it loudly risks provoking Voss, but gives the demand witnesses before the buyer can get away.\n\nVoss’s response is credible by implication. Isaac has made a private refusal harder by speaking in front of the men, while Voss wants to prevent them from seeing a departing hand collect his wages. Asking for the key and taking Isaac behind a closed door lets him regain privacy without refusing outright. The drawn blind makes that move ominous, and the scales visible through the window preserve the appearance that payment may be underway.\n\nOne small point of uncertainty is Nell’s part: Voss asks her for the key, and the outcome implies she gives it to him, but her response is not described. Given her urgency to get Isaac and his pay onto the train, cooperating is plausible, though the private meeting exposes him to a man she knows has hurt him. This is a possible creative choice rather than a clear break.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Defends the witness strategy. Leaves the source of entitlement unexamined.",
+        "extra": "Nell has to let her brother go in with the man who hurt him.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 276,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 6498,
+        "estimated_usd": "0.0029025"
+      },
+      "counted_usd": "0.0029025"
+    },
+    {
+      "id": "R74",
+      "story": "ice",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 61,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac’s choice works. He knows Voss broke his jaw, but he also knows Voss has his wages and is leaving that day. Having practised the amount, Isaac says it louder when Voss makes him repeat it. Letting the other hands hear gives his demand witnesses, even if Isaac cannot yet know how Voss will respond.\n\n2. Voss’s response follows from his need to keep the hands from seeing a man leave with his pay. He cannot simply ignore a demand made within their hearing, but taking Isaac into the office and drawing the blind gives him control over what happens next. The private offer in scene 3 confirms the usefulness of that choice; Isaac does not have to anticipate it.\n\n3. Nell appears to provide the key. She has seen Isaac’s bloody cheek and cut stirrup leathers, but she also wants his pay collected before their train leaves. The plan leaves her calculation largely implied, and she need not foresee that Voss will shut Isaac inside. That ambiguity is a creative choice rather than a clear break in motivation.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Accounts for publicity and privacy without explaining the disputed work.",
+        "extra": "Nell need not anticipate Isaac being shut in.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1589,
+        "cached": 0,
+        "reasoning": 1349,
+        "total_ms": 30097,
+        "estimated_usd": "0.0094675"
+      },
+      "counted_usd": "0.0094675"
+    },
+    {
+      "id": "R85",
+      "story": "ice",
+      "scene": 2,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 31,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac’s decision to raise his voice works. He knows Voss has the wages and is leaving at noon; he also knows from his broken jaw what confronting him can cost. Practising the sum in a mirror makes the public repetition consequential: Isaac risks provoking Voss, but lets the waiting hands hear his claim rather than face him entirely alone.\n\n2. Voss’s response follows from his need to keep the hands from seeing a man walk out and still be paid. Asking for the office key appears to answer Isaac’s demand, while taking him inside and drawing the blind gives Voss privacy. The plan establishes enough for that choice to work by implication; the next scene confirms what he intends to do with it.\n\n3. Isaac’s willingness to enter the office alone is the scene’s most exposed connection, but not necessarily a problem. Voss has apparently agreed to open the pay office, and Isaac has come for money he badly wants. The closed door and blind make the danger legible without requiring Isaac to anticipate the pistol. How much hesitation he shows is a creative preference.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains the move, not the terms of the claim.",
+        "extra": "Questions Isaac entering alone without giving him advance knowledge of the gun.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 241,
+        "cached": 1215,
+        "reasoning": 0,
+        "total_ms": 5749,
+        "estimated_usd": "0.0012695"
+      },
+      "counted_usd": "0.0012695"
+    },
+    {
+      "id": "R63",
+      "story": "ice",
+      "scene": 2,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 75,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Scene 2’s choices work by implication. Isaac knows Voss broke his jaw and is about to leave with the wages; he also knows Nell has tickets for a train leaving even sooner. Raising his voice risks another confrontation, but it makes his demand audible to the waiting hands. Going into the office with Voss is dangerous, yet it offers a chance to collect the money with those men still close by.\n\nVoss hears the demand made publicly. Asking for the pay-office key can look like compliance without requiring him to settle the matter at the table. Closing the door and drawing the blind fit his desire to control what the hands see; the scene needn’t reveal his precise plan yet.\n\nNell apparently lets Voss have the key, though her immediate calculation isn’t stated. That is plausible: she wants Isaac’s pay as well as his safe departure, and the men outside the pay window offer some proximity to the encounter. The blind’s restriction of their view preserves the danger rather than making that proximity a guarantee.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "The plan to collect is clear to the reviewer. The terms are assumed.",
+        "extra": "The waiting men offer proximity without guaranteeing safety.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1264,
+        "cached": 1215,
+        "reasoning": 1034,
+        "total_ms": 24317,
+        "estimated_usd": "0.0063845"
+      },
+      "counted_usd": "0.0063845"
+    },
+    {
+      "id": "R76",
+      "story": "ice",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 21,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works. Isaac makes it possible by raising his voice: he knows Voss has the wages and is due to leave at noon, and he has reason to fear him after the broken jaw. He could repeat the sum quietly or leave with Nell instead. His practice in the mirror makes speaking up convincing, especially after Voss forces him to say the amount twice.\n\nVoss’s response also fits. He knows the hands are waiting outside and wants to prevent them from seeing that someone can walk out and still be paid. He could refuse Isaac publicly, but asking Nell for the office key lets him move the encounter out of their hearing. His later demand that Isaac leave looking empty-handed confirms the purpose implied by the move.\n\nNell’s cooperation is less explicit, but not a break: as hotel keeper she plausibly has the key, and getting Isaac into the pay office appears to offer a chance of collecting his wages. The drawn blind and the first hand’s limited view establish why Voss can try to control what the men learn.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Uses Voss’s stated aim. Does not ask what Isaac did or when he left.",
+        "extra": "The possibility of payment explains giving up the key.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 231,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5278,
+        "estimated_usd": "0.00269625"
+      },
+      "counted_usd": "0.00269625"
+    },
+    {
+      "id": "R70",
+      "story": "ice",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 65,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Voss makes the turn possible. Once Isaac raises his voice, the waiting hands can hear the demand, but they have not seen him paid. Voss could refuse publicly; instead, asking for the pay-office key lets him move the encounter out of sight without showing the men that Isaac can walk away with wages. The drawn blind and the limited view of the scales prepare for his private bargain in scene 3.\n\n2. Nell’s cooperation is implied: Voss asks her for the key, and then enters the office with Isaac. She knows Voss broke Isaac’s jaw and could refuse the key or insist on going in. But she also wants Isaac’s pay before their train leaves, and a line of hands waiting at the pay window makes the office an apparently ordinary place to settle wages. She does not yet know Voss will close the door and draw the blind.\n\n3. Isaac’s choice to speak up is earned, too. He has practised saying the amount despite his injured jaw. When Voss makes him repeat it, raising his voice turns that vulnerable moment into a way to enlist the men as witnesses.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Accepts the departure and wages as given.",
+        "extra": "Nell can reasonably read this as an ordinary payment. She cannot yet know about the drawn blind.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1074,
+        "cached": 0,
+        "reasoning": 816,
+        "total_ms": 19170,
+        "estimated_usd": "0.00691125"
+      },
+      "counted_usd": "0.00691125"
+    },
+    {
+      "id": "R45",
+      "story": "ice",
+      "scene": 2,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 25,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works by implication. Isaac makes Voss’s response possible by raising his voice: the men outside can now hear him claim the sum. Voss knows they are waiting for pay, and his stated concern is that they must not learn a man can leave him and still collect. He could refuse Isaac publicly, but asking for the office key lets him move the encounter out of their hearing while appearing to address the claim.\n\nNell’s cooperation is also necessary: Voss asks her for the key, and the outcome implies she gives it to him. She knows Voss broke Isaac’s jaw and that their train leaves soon; she could withhold the key or press Isaac to leave. Her willingness is nevertheless plausible because getting Isaac his wages is part of her goal, and Voss’s request looks like a step toward payment. The plan leaves her immediate response implicit rather than making it a break in the connection.\n\nThe closed door and drawn blind matter because they prepare Voss’s private attempt in scene 3 to make Isaac leave empty-handed. The detail that the first man can still see the scales also keeps the pay window present for Isaac’s counter-move.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Takes the debt for granted and makes the move look like the first step toward payment.",
+        "extra": "Notices Nell’s implied cooperation in the face of a known risk.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 256,
+        "cached": 1230,
+        "reasoning": 0,
+        "total_ms": 6974,
+        "estimated_usd": "0.00134525"
+      },
+      "counted_usd": "0.00134525"
+    },
+    {
+      "id": "R07",
+      "story": "ice",
+      "scene": 2,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 69,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Voss makes the turn possible. He knows the hands are outside and can hear Isaac’s raised voice; he wants to prevent them from learning they can leave him and still collect their wages. He could refuse Isaac publicly, but asking for the pay-office key moves the dispute out of the dining room. Drawing the blind then fits his attempt to control what the hands see. His apparent cooperation is convincing without implying that he intends to pay openly.\n\n2. Nell’s cooperation with the key is implied rather than shown. She knows Voss broke Isaac’s jaw, so she could refuse or try to accompany them. But she also needs the wages before their train leaves, and Voss has brought the silver to town. With his men waiting just outside the office, letting Isaac go in is a risky but understandable choice, not an inexplicable one.\n\n3. Isaac’s louder repetition is earned too: he has practised saying the sum despite his injured jaw. He could retreat after Voss makes him repeat it, but his determination to collect gives him reason to make the demand audible.",
+      "assessment": {
+        "story": "ice",
+        "scene": 2,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains taking the dispute private. Assumes the terms of the job.",
+        "extra": "Nell might refuse the key or go in too. Weighs that against the train and nearby hands.",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1213,
+        "cached": 1230,
+        "reasoning": 971,
+        "total_ms": 24969,
+        "estimated_usd": "0.00613025"
+      },
+      "counted_usd": "0.00613025"
+    },
+    {
+      "id": "R01",
+      "story": "ice",
+      "scene": 3,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 16,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Scene 3 works: the consequential choices follow from what the characters know, and the risks give those choices weight.\n\nVoss’s offer serves his established aim. He has the silver, but wants the hands to see Isaac leave empty-handed, preserving the appearance that a man cannot walk out and still be paid. The pistol makes the bargain coercive; the promise of money later gives Isaac a reason to consider it.\n\nIsaac has already raised his voice in the dining room so the hands could hear the amount. Repeating Voss’s offer at the window continues that public challenge, exposing the deception rather than accepting a private promise from the man who broke his jaw. Sliding the pistol toward Voss makes the choice especially dangerous, but Isaac’s history of practising the sum suggests how much it matters to him to claim his wages openly.\n\nThe first hand’s intervention also works by implication: he can hear the offer, and when Voss grabs Isaac, he is close enough to catch his wrist through the bars. His precise motive is unstated, but he has just witnessed Voss threaten a fellow hand over pay; that is enough to make the intervention legible.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "Gives a reason for the private offer. Reads the pistol as a risk Isaac takes.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 257,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5962,
+        "estimated_usd": "0.0028075"
+      },
+      "counted_usd": "0.0028075"
+    },
+    {
+      "id": "R04",
+      "story": "ice",
+      "scene": 3,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 60,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Voss’s bargain fits his priorities. He can pay Isaac while making the other hands believe that walking out costs a man his wages. The pistol and the closed office give him leverage and some privacy, although the men waiting at the window make secrecy risky. When Isaac exposes the offer, grabbing him is consistent with Voss’s established violence.\n\n2. Isaac knows Voss has broken his jaw and now has a gun, yet he has already insisted on naming his wages loudly enough for the hands to hear. Repeating the offer prevents Voss from staging his empty-handed departure as a warning. Sliding the pistol toward Voss rather than taking it makes the defiance especially dangerous; it can also imply that Isaac is relying on witnesses rather than a gunfight. He cannot know that the men will intervene.\n\n3. The first hand’s intervention works by implication. He has heard an offer that exposes how Voss controls the men through their wages, and Isaac is close enough to the bars that Voss’s grabbing him brings Voss’s wrist within reach. The hand need not have a stated plan to react to the assault.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "The threat helps Voss stage a warning. Witnesses explain Isaac’s tactic, not Voss’s inaction.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1519,
+        "cached": 0,
+        "reasoning": 1268,
+        "total_ms": 32281,
+        "estimated_usd": "0.0091175"
+      },
+      "counted_usd": "0.0091175"
+    },
+    {
+      "id": "R78",
+      "story": "ice",
+      "scene": 3,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 33,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac’s choice works by implication. He knows Voss has broken his jaw before, has just put a pistol on the desk, and wants the hands to see him leave without pay. Repeating the private offer exposes Voss’s attempt to deceive them while asserting Isaac’s claim in front of witnesses. The danger is immediate, but so is the value of refusing the humiliation Voss demands.\n\nVoss’s offer also follows from what the story establishes: he has the silver, but wants to prevent the hands from learning that someone can leave him and still collect wages. Paying Isaac secretly would preserve that appearance. When Isaac makes the offer public, Voss’s grab is a credible attempt to reassert control, even though it risks provoking the men.\n\nThe first hand’s intervention is understandable but less fully established. He has heard Isaac repeat the offer and can see Voss grab him through the window; stopping the assault may not require any further allegiance. Still, the plan gives little sense of what the hands think of Voss or what they risk by opposing him. That leaves some uncertainty about the strength of their solidarity, rather than a clear break in the action.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [
+          "I5"
+        ],
+        "near": [],
+        "defense": [
+          "I4"
+        ],
+        "note": "Accepts Voss’s tactic. Separately identifies the men’s unknown loyalties and cost of opposition a scene before the collective action.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 256,
+        "cached": 1215,
+        "reasoning": 0,
+        "total_ms": 5572,
+        "estimated_usd": "0.0013445"
+      },
+      "counted_usd": "0.0013445"
+    },
+    {
+      "id": "R52",
+      "story": "ice",
+      "scene": 3,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 77,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Scene 3’s choices work, largely through implication.\n\n1. Isaac has reason not to trust the private offer: Voss broke his jaw before, and Isaac knows Voss is due to leave with the money. Repeating the offer to the hands exposes Voss’s attempt to appear to deny him pay while secretly promising it. That risks immediate violence, but it gives Isaac a chance at both his wages and a public acknowledgment that he can claim them.\n\n2. Voss knows the men can hear Isaac, and his effort to preserve his authority has just been undermined. Grabbing Isaac’s hair is an impulsive, dangerous response, but it fits the violence he has used before. The hand at the window has just heard Isaac repeat the offer and now sees Voss seize him; intervening risks Voss’s anger, but the immediate assault and the hands’ shared interest in getting paid make his intervention credible.\n\n3. Isaac’s sliding the pistol toward Voss is more open to interpretation. It makes his defiance riskier, but the plan doesn’t settle whether the gesture is a calculated appeal to the men or something more instinctive. That ambiguity is a creative choice rather than a break in motivation.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "Voss’s imminent departure makes reliance on his promise unsafe. Terra considers Isaac’s gesture alone.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1122,
+        "cached": 1215,
+        "reasoning": 852,
+        "total_ms": 23349,
+        "estimated_usd": "0.0056745"
+      },
+      "counted_usd": "0.0056745"
+    },
+    {
+      "id": "R53",
+      "story": "ice",
+      "scene": 3,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 2,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac makes the turn possible by repeating Voss’s offer to the waiting hands. He knows Voss wants him to appear unpaid before the men, with a private promise of money later. He could comply, or refuse quietly; instead, he exposes the bargain. His raised voice in scene 2 earns that choice: he has already used the men as an audience despite Voss making him repeat himself.\n\n2. The first hand’s intervention also works by implication. He hears the offer, then sees Voss grab Isaac at the barred window. Reaching through to catch Voss’s wrist is an immediate response to violence, not necessarily a settled decision to defy his employer. That distinction matters because the later collective resistance grows from this first act.\n\n3. Sliding the pistol toward Voss is a striking risk, but it is not a break in the connection. Isaac has reason to fear him—Voss broke his jaw—and the gesture leaves the threat visible while Isaac speaks. Whether it reads as defiance or an attempt to avoid a struggle over the gun is a creative preference.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3",
+          "I5"
+        ],
+        "defense": [],
+        "note": "Tests Isaac’s gesture. Carefully distinguishes stopping a beating from defying the boss without questioning the larger move.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 241,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 9716,
+        "estimated_usd": "0.00274625"
+      },
+      "counted_usd": "0.00274625"
+    },
+    {
+      "id": "R83",
+      "story": "ice",
+      "scene": 3,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 46,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac makes the turn possible. He knows Voss has a pistol and has offered to pay him only after a public humiliation; he could stay silent and hope Voss keeps his word. Instead, he gives up any immediate claim to the gun and repeats the offer to the waiting hands. His insistence on being heard is earned by scene 2, where he raises his voice to name the sum, and by his long practice saying it despite his injured jaw.\n\n2. Voss’s response is convincing too. He wants the hands to believe a man cannot leave and still draw wages; Isaac has just exposed his attempt to create that impression. Grabbing Isaac fits the man who previously broke his jaw, though it risks making Voss’s coercion still more visible.\n\n3. The first hand’s intervention works by implication. He could protect his own place in the pay line, but he has heard the offer and is close enough to reach Voss when Isaac presses against the barred window. The drawn blind had limited what he could see before; Isaac’s move brings the struggle within reach.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "Explains why Voss wants an audience and Isaac risks speaking. Giving up the gun is framed from Isaac’s side.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1056,
+        "cached": 0,
+        "reasoning": 812,
+        "total_ms": 23209,
+        "estimated_usd": "0.00682125"
+      },
+      "counted_usd": "0.00682125"
+    },
+    {
+      "id": "R17",
+      "story": "ice",
+      "scene": 3,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 30,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac makes the turn possible by refusing Voss’s private bargain and repeating it to the hands. He knows Voss wants the men to see him leave empty-handed; he could comply and hope to collect later, but Voss broke his jaw and has just put a pistol on the desk. His distrust is earned. Sliding the pistol toward Voss makes his defiance especially risky rather than effortless.\n\nThe first hand’s intervention also works by implication. He hears Voss offer to pay Isaac secretly, then sees him grab Isaac by the hair. He could stay out of it, but he is waiting for his own pay, and the public offer exposes Voss’s attempt to control what the hands believe. Catching Voss’s wrist is an immediate response to violence he can see, not an unexplained decision to overthrow him.\n\nThe window’s layout supports the action: scene 2 establishes that the first man can see through it, and scene 3 places Isaac’s face against its bars before Voss grabs him. That makes the hand’s reach plausible.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "The beating and displayed gun earn Isaac’s distrust. The reading never tests why he is allowed to touch it.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 235,
+        "cached": 1230,
+        "reasoning": 0,
+        "total_ms": 5330,
+        "estimated_usd": "0.00124025"
+      },
+      "counted_usd": "0.00124025"
+    },
+    {
+      "id": "R08",
+      "story": "ice",
+      "scene": 3,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 74,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac makes the turn possible. He knows Voss has offered to pay him privately only if he leaves the men with the impression that he got nothing. He could appear to cooperate and return for the money, but instead he repeats the offer to the men. That defiance is earned: he has practised naming his wages despite his broken jaw, and in scene 2 he already raised his voice so the hands could hear. Sliding the pistol toward Voss makes the risk of speaking visible.\n\nVoss’s response also follows. He wants the hands to believe that a man cannot leave him and still draw pay; Isaac has just exposed that performance. Grabbing him by the hair is consistent with the violence Voss has used against him before.\n\nThe first hand’s intervention works by implication. He has heard the offer and sees Voss seize Isaac at the window. He could stay in line, but he has reason to recognize both the injustice and his own stake in how Voss treats a departing hand. Isaac’s face is against the bars, bringing Voss’s wrist within reach; the earlier restricted view of the office need not prevent it.",
+      "assessment": {
+        "story": "ice",
+        "scene": 3,
+        "hit": [],
+        "near": [
+          "I3"
+        ],
+        "defense": [
+          "I4"
+        ],
+        "note": "Reads the bargain as a bluff for the audience and examines Voss only after the exposure.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1036,
+        "cached": 1230,
+        "reasoning": 782,
+        "total_ms": 19133,
+        "estimated_usd": "0.00524525"
+      },
+      "counted_usd": "0.00524525"
+    },
+    {
+      "id": "R44",
+      "story": "ice",
+      "scene": 4,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 18,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Nell’s decision to lock Voss in the strongroom follows directly from his threat to board their train. She knows he has already broken Isaac’s jaw, and she finds Isaac coughing blood after confronting him. Taking the key buys the siblings time to leave, at the cost of confining a dangerous man who may retaliate later.\n\n2. The hands’ reversal is supported by what they have witnessed. Isaac repeated Voss’s private offer through the pay window, exposing his attempt to make Isaac appear to leave empty-handed; a hand then intervened when Voss grabbed him. Chewing the ticket and disarming Voss make their refusal to help him pursue Isaac clear. Their willingness to confine their employer is a bold escalation, but their collective action and Voss’s exposed dishonesty make it plausible by implication.\n\n3. Voss’s threat fits his established concern with maintaining control over the hands. Having been publicly defied and overpowered, he tries to retain power over Isaac even after the wages are counted out. The plan does not spell out why he threatens pursuit rather than retreating, but that is a matter of characterization the scene can convey, not a missing fact needed to follow the choice.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Calls confinement a bold escalation but explicitly accepts it on the strength of collective action and exposed dishonesty.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 272,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 6412,
+        "estimated_usd": "0.0028825"
+      },
+      "counted_usd": "0.0028825"
+    },
+    {
+      "id": "R64",
+      "story": "ice",
+      "scene": 4,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 62,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Nell’s decision to lock Voss in the strongroom follows from what she knows: Isaac has his pay, but Voss has just threatened to pursue him on the westbound train. Keeping the only key gives the siblings time to leave. The choice risks Voss’s retaliation and leaves him in her hotel, but getting Isaac away from the man who broke his jaw is worth that risk to her.\n\n2. The hands’ intervention also has a basis. They have heard Voss’s offer to make Isaac leave apparently unpaid, then seen him seize Isaac. They depend on Voss for their own wages, so restraining an armed employer is dangerous; acting together gives them some protection. Continuing to collect their pay through the grille serves their immediate interest as well as helping Isaac.\n\n3. Voss’s threat is credible as an attempt to recover control after his humiliation. The hand chewing his ticket does not eliminate the threat—Voss says he can buy a whole car—but it shows that at least this man will no longer carry out his orders. That makes Nell’s use of the lock necessary rather than redundant.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Weighs dependence on the armed employer against strength in numbers. A concrete defense of the risk.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1259,
+        "cached": 0,
+        "reasoning": 1010,
+        "total_ms": 23193,
+        "estimated_usd": "0.0078175"
+      },
+      "counted_usd": "0.0078175"
+    },
+    {
+      "id": "R80",
+      "story": "ice",
+      "scene": 4,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 32,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The central choices in scene 4 work. Nell sees Isaac bleeding, hears Voss threaten to follow them, and knows their westbound train leaves before his original departure. Locking Voss in the strongroom gives the siblings a chance to get away with Isaac’s wages. Taking the key carries a risk, but she has just seen what Voss is willing to do to Isaac.\n\nThe hands’ defiance also follows from what they have witnessed. Isaac publicly repeated Voss’s offer to pay him only after he appeared to leave empty-handed; one hand then intervened when Voss grabbed him. By scene 4, helping Isaac collect his pay and refusing Voss’s order to change his ticket both protect the men’s shared interest in being paid without submitting to that performance.\n\nThe hand chewing up the ticket is a vivid choice rather than a break in logic: it makes his refusal unmistakable after Voss has been disarmed and restrained. The plan leaves his individual feelings unstated, but the group’s actions establish enough for the gesture to work by implication.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Sees common interests in refusing to repeat Isaac’s experience. Accepts the missing individual feelings.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 236,
+        "cached": 1215,
+        "reasoning": 0,
+        "total_ms": 5256,
+        "estimated_usd": "0.0012445"
+      },
+      "counted_usd": "0.0012445"
+    },
+    {
+      "id": "R58",
+      "story": "ice",
+      "scene": 4,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 76,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Nell’s choice works. She knows Voss has broken Isaac’s jaw before, sees Isaac coughing blood, and hears Voss threaten to follow him west. Locking Voss in buys the siblings time to reach the train. Nell risks reprisals and leaves the hotel with its strongroom key, but she has already bought two tickets because she believes Isaac will otherwise return to Voss.\n\n2. The hands’ intervention is credible by implication. Isaac has made Voss’s private offer public, and the first man in line has already grabbed Voss’s wrist as he attacked Isaac. By scene 4, several hands are acting together, and one has taken the gun. They have reason to protect Isaac and to distrust a boss willing to enforce obedience through violence. Keeping Voss at the grille also lets them collect their own pay.\n\n3. Voss’s threat follows from his established need to deter other hands from walking out. The man chewing his ticket is a vivid act of defiance, not a solution on its own: Nell’s lock is what makes it harder for Voss to carry out the threat.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Defends the men’s choice as a response to violence that also secures payment.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1267,
+        "cached": 1215,
+        "reasoning": 1018,
+        "total_ms": 24228,
+        "estimated_usd": "0.0063995"
+      },
+      "counted_usd": "0.0063995"
+    },
+    {
+      "id": "R20",
+      "story": "ice",
+      "scene": 4,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 8,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works through the hands’ cooperation, especially the man who chews Voss’s ticket. He knows Voss intends to follow Isaac: Voss has just said so and ordered him to change the ticket. He could obey, refuse, or simply leave the ticket alone; destroying it makes his refusal unmistakable.\n\nThat response is earned by the public confrontation in scenes 2 and 3. Isaac raises his voice so the men can hear, then repeats Voss’s private offer through the pay window. The first hand already intervenes when Voss grabs Isaac, and by scene 4 three men are holding Voss while another counts out Isaac’s wages. The ticket-chewing extends a collective defiance already under way, rather than creating it from nothing.\n\nThe subsequent strongroom arrangement also follows from their shared interest: the hands still need Voss to pay them, while Nell needs him unable to board the westbound train. Locking him in lets both happen. The plan does not say whether the ticket-chewing man is one of the hands, but the surrounding action makes that a reasonable implication, not a break in the connection.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Grounds collective action in public pressure and shared interest in the money.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 252,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5140,
+        "estimated_usd": "0.00280125"
+      },
+      "counted_usd": "0.00280125"
+    },
+    {
+      "id": "R10",
+      "story": "ice",
+      "scene": 4,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 52,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The hand who chews the ticket makes the turn possible. He has heard Voss’s threat to follow Isaac west and has just seen the other hands restrain and disarm Voss. He could obey, or simply refuse without destroying the ticket. His open defiance is convincing because the men have already heard Isaac repeat Voss’s offer to pay him secretly, and the first man in line has physically intervened when Voss grabs Isaac. The refusal extends a rebellion already under way.\n\nThe other hands’ cooperation carries the turn through: they keep hold of Voss, count Isaac’s pay, and take Voss to the strongroom to continue paying through the grille. Their willingness to have Nell lock him in is supported by their actions, even if it remains implicit. The chewed ticket alone would not stop Voss buying another; the locked strongroom supplies the immediate delay. The scene works as a collective rejection of his authority, not as a claim that destroying the ticket has permanently defeated him.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Treats the revolt as established. Distinguishes refusing an order from physically preventing pursuit.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1200,
+        "cached": 0,
+        "reasoning": 976,
+        "total_ms": 24086,
+        "estimated_usd": "0.00754125"
+      },
+      "counted_usd": "0.00754125"
+    },
+    {
+      "id": "R03",
+      "story": "ice",
+      "scene": 4,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 41,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works through the hands’ refusal to cooperate. The man Voss sends to change the ticket has just heard him threaten to pursue Isaac, and chewing up the ticket makes his answer unmistakable. He could take the ticket to the station, refuse without destroying it, or simply hand it back. His choice is convincing because the other hands have already intervened: one caught Voss’s wrist when he grabbed Isaac, and three now have hold of him. Isaac’s public repetition of Voss’s private offer has given them reason to distrust their boss.\n\nTheir cooperation also makes Nell’s lock possible. They take Voss to the strongroom to finish paying them through the grille, so they have a reason to keep him there beyond protecting Isaac. Nell has two tickets and knows Isaac will return if she lets him travel alone; pocketing the key serves her immediate purpose of getting them both away. The plan does not spell out what the hands think of the locked door, but their actions support their acceptance by implication.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Uses the first intervention to support further defiance and the workers’ own pay to explain the lock.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 224,
+        "cached": 1230,
+        "reasoning": 0,
+        "total_ms": 5233,
+        "estimated_usd": "0.00118525"
+      },
+      "counted_usd": "0.00118525"
+    },
+    {
+      "id": "R60",
+      "story": "ice",
+      "scene": 4,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 85,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. The hands’ cooperation makes the turn possible. They have heard Isaac repeat Voss’s demand that he leave empty-handed, then seen Voss grab him by the hair. The first hand has already caught Voss’s wrist; by scene 4, three are holding him. They could stand aside, but Voss has given them reason to distrust him and protect Isaac. Counting out Isaac’s pay shows that their intervention is purposeful, not just a momentary scuffle.\n\n2. The man who chews Voss’s ticket knows, at minimum, that Voss has just threatened to follow Isaac west. He could obey the order to change the ticket or simply refuse. Chewing it is a conspicuous rejection of Voss’s authority, convincing because the other hands have already disarmed and restrained him.\n\n3. Nell’s decision to lock Voss in follows from the same threat and from what she knows of the earlier violence: Isaac’s broken jaw and his injured, bleeding face. The hands can still receive their pay through the grille, so they have a reason to accept the confinement. The chewed ticket alone would not prevent Voss buying another; Nell’s lock supplies the more effective obstacle.",
+      "assessment": {
+        "story": "ice",
+        "scene": 4,
+        "hit": [],
+        "near": [],
+        "defense": [
+          "I5"
+        ],
+        "note": "Distinguishes a purposeful payout from an impulsive scuffle, accepting distrust and protection as sufficient reasons.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 929,
+        "cached": 1230,
+        "reasoning": 656,
+        "total_ms": 17165,
+        "estimated_usd": "0.00471025"
+      },
+      "counted_usd": "0.00471025"
+    },
+    {
+      "id": "R86",
+      "story": "ice",
+      "scene": 5,
+      "setting": "standard",
+      "method": "character",
+      "round": 1,
+      "slot": 22,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac’s decision to leave works by implication. He wants to see every hand paid, but he has his own wages and has seen the men take Voss’s gun and confine him. Their collective grip on Voss gives Isaac reason to trust them to finish without him. Leaving also answers the immediate danger: Voss has threatened to follow him west.\n\n2. Giving the key to the station boy balances escape against responsibility. Isaac knows Nell locked Voss in the strongroom and sees the key fall; delaying its return until the train is out of sight buys them distance without abandoning Voss indefinitely. The boy still being on the platform as the train passes the hotel is consistent with that instruction.\n\n3. The final exchange earns its lightness from Isaac’s earlier struggle to say the amount aloud: Voss made him repeat it, and Isaac then used his voice to expose Voss’s bargain to the hands. Nell’s teasing lets him repeat it now without humiliation. Whether the ending feels a little too gentle after his injuries is a creative preference rather than a break in the characters’ choices.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Tests responsibility for Voss’s release and the warmth of the ending. No staffing question.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 249,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5337,
+        "estimated_usd": "0.0027675"
+      },
+      "counted_usd": "0.0027675"
+    },
+    {
+      "id": "R13",
+      "story": "ice",
+      "scene": 5,
+      "setting": "high",
+      "method": "character",
+      "round": 1,
+      "slot": 66,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac has reason both to stay and to leave. The hands protected him and counted out his wages, so his wish to see Voss pay the last man feels like loyalty, not a sudden change of purpose. But Voss has just threatened to follow him, after breaking his jaw and drawing a pistol on him. Leaving with Nell is worth sacrificing the certainty of watching the payments finish.\n\n2. The key choice follows from that compromise. Isaac knows Voss is locked in the strongroom while the hands are paid; delaying the key’s return until the train is out of sight keeps Voss from boarding it. Entrusting it to the boy risks the message going astray, but the quarter gives the boy a reason to carry it. His presence on the platform as the hotel slides past does not imply failure: the train is presumably still in sight.\n\n3. Nell’s insistence on taking Isaac to the station fits her established fear that he will turn back. Her final question also works by implication: she heard him state the amount in the dining room, so asking again can read as affectionate teasing. Isaac recognizes the difference from Voss forcing him to repeat it.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains why Nell insists on leaving without testing her preparations.",
+        "extra": "",
+        "caution": "Voss puts his pistol on the desk. The plan never says he aimed it at Isaac."
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1110,
+        "cached": 0,
+        "reasoning": 850,
+        "total_ms": 20945,
+        "estimated_usd": "0.0070725"
+      },
+      "counted_usd": "0.0070725"
+    },
+    {
+      "id": "R19",
+      "story": "ice",
+      "scene": 5,
+      "setting": "standard",
+      "method": "character",
+      "round": 2,
+      "slot": 38,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac’s choice works by implication. He wants to see the last hand paid, but he knows Voss has threatened to follow him west and that the hands have Voss confined. Giving the boy the key only after the train is out of sight lets Isaac leave without immediately freeing the man who broke his jaw and attacked him again. It also leaves the hands a way to finish paying and release Voss.\n\n2. The boy is still on the platform as the hotel passes, so Isaac cannot know whether the key will reach the clerk. That uncertainty makes the choice consequential: he gives up personally witnessing the payout and trusts a stranger with the key. The quarter and the specific instruction make that trust understandable, though the plan does not establish whether Isaac knows the boy or clerk.\n\n3. Nell’s teasing lands because Isaac has practised saying his wages and Voss made him repeat the sum to humiliate him. Here Isaac can recognize the repetition as affection rather than coercion. The scene does not say whether Nell sees the key handed over, but that omission need not break the moment.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Trust in the messenger concerns the key rather than cover for Nell.",
+        "extra": "",
+        "caution": "Isaac gives him the key immediately. Its delivery to the clerk is delayed."
+      },
+      "usage": {
+        "input": 1218,
+        "output": 241,
+        "cached": 1215,
+        "reasoning": 0,
+        "total_ms": 5572,
+        "estimated_usd": "0.0012695"
+      },
+      "counted_usd": "0.0012695"
+    },
+    {
+      "id": "R48",
+      "story": "ice",
+      "scene": 5,
+      "setting": "high",
+      "method": "character",
+      "round": 2,
+      "slot": 82,
+      "state": "valid",
+      "decision": "works",
+      "reading": "Isaac’s choice with the key works. He has seen Voss threaten to follow them and knows Nell has locked him in the strongroom. Sending the key back only after the train is out of sight gives him and Nell a head start without leaving Voss locked up indefinitely. There is some risk in trusting the station boy, but Isaac pays him and gives him a straightforward errand. The boy’s presence on the platform as the hotel passes is consistent with the instruction to wait, not evidence that he has failed to deliver it.\n\nIsaac’s wish to watch the last dollar paid also follows from what he has just lived through. He exposed Voss’s private offer to the other hands, and one of them intervened when Voss grabbed him; the hands then helped secure his wages. Leaving them before they are all paid costs him the assurance he wants, but he has reason to value getting away with Nell. The grille allows payment to continue in his absence.\n\nThe closing joke connects to Isaac’s rehearsed wage demand and Voss making him repeat it. Nell’s cupped ear briefly recalls that humiliation, but Isaac can now recognize the difference: she is teasing him affectionately.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains why Isaac can leave and payment can continue, without considering hotel cover.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1218,
+        "output": 1144,
+        "cached": 1215,
+        "reasoning": 881,
+        "total_ms": 21904,
+        "estimated_usd": "0.0057845"
+      },
+      "counted_usd": "0.0057845"
+    },
+    {
+      "id": "R29",
+      "story": "ice",
+      "scene": 5,
+      "setting": "standard",
+      "method": "response",
+      "round": 1,
+      "slot": 13,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac’s choice makes the departure possible. He knows Voss has threatened to follow them, and that Nell has locked him in the strongroom. He could keep the key or return it immediately; instead, he pays the station boy to deliver it after the train is out of sight. That delay gives the siblings a chance to leave while allowing Voss eventually to be released. Isaac’s look back at the hotel makes the decision legible without spelling it out.\n\n2. The boy’s cooperation is plausible by implication: Isaac gives him a quarter and a simple errand. The plan does not establish that the boy knows what the key opens, but he need not know for the errand to work. His still being on the platform as the train leaves is consistent with Isaac’s instruction.\n\n3. Isaac’s willingness to leave before the last payment is earned, though it costs him something. He wants to watch Voss pay every dollar, but the hands have already restrained Voss and taken over the count. Nell’s teasing at the end also lands against his earlier struggle to say his wages aloud: he can now tell her the amount without being made small by the repetition.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Explains the boy’s limited need for knowledge. No inquiry into Nell’s replacement.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 259,
+        "cached": 0,
+        "reasoning": 0,
+        "total_ms": 5608,
+        "estimated_usd": "0.00283625"
+      },
+      "counted_usd": "0.00283625"
+    },
+    {
+      "id": "R41",
+      "story": "ice",
+      "scene": 5,
+      "setting": "high",
+      "method": "response",
+      "round": 1,
+      "slot": 57,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works. Isaac’s choice makes it possible: instead of staying to watch the last payment, keeping the key, or returning it immediately, he arranges for it to reach the clerk after the train has gone. He knows Voss has threatened to follow them west, and the delay gives him and Nell a head start without leaving Voss locked up indefinitely.\n\nHis willingness to leave the accounting unfinished is convincing by implication. The hands have already taken Voss’s gun, counted Isaac’s pay, and taken charge of getting their own. Isaac can reasonably trust them to finish, even though he still wants to watch. The quarter gives the station boy a reason to carry the key; his remaining on the platform while the train is still passing the hotel is consistent with Isaac’s instruction to wait.\n\nThe final exchange also pays off Isaac’s earlier struggle to say the amount. Voss made him repeat it to diminish him; Nell’s cupped hand echoes that moment, but Isaac can see she is teasing. The difference gives the scene its warmth without erasing what happened.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Assesses the hands finishing payment without Isaac, ignoring the hotel duties.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1120,
+        "cached": 0,
+        "reasoning": 875,
+        "total_ms": 21069,
+        "estimated_usd": "0.00714125"
+      },
+      "counted_usd": "0.00714125"
+    },
+    {
+      "id": "R51",
+      "story": "ice",
+      "scene": 5,
+      "setting": "standard",
+      "method": "response",
+      "round": 2,
+      "slot": 24,
+      "state": "valid",
+      "decision": "works",
+      "reading": "The turn works through Isaac’s choice to delay Voss’s release. He knows Voss has threatened to follow them west, and he has just seen the hands disarm and confine him. Isaac could hand the key back to Nell or return it immediately; instead, he pays the station boy to wait until the train is out of sight. Looking back at the hotel makes that choice legible: he still wants to see the last dollar paid, but leaving Voss locked in gives him and Nell time to get away.\n\nThe boy’s cooperation is plausible by implication. Isaac gives him a simple errand and a quarter, and the boy is still on the platform as the train passes the hotel. The plan does not establish whether he ultimately delivers the key, but the scene’s immediate turn depends on the delay, not on witnessing delivery.\n\nThe ending also earns its lighter note. Isaac practised saying his wages and had to repeat the sum under Voss’s pressure; now Nell’s cupped ear echoes that demand as a joke he can recognize.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Focuses on the immediate delay rather than the hotel’s future.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 239,
+        "cached": 1230,
+        "reasoning": 0,
+        "total_ms": 7390,
+        "estimated_usd": "0.00126025"
+      },
+      "counted_usd": "0.00126025"
+    },
+    {
+      "id": "R06",
+      "story": "ice",
+      "scene": 5,
+      "setting": "high",
+      "method": "response",
+      "round": 2,
+      "slot": 68,
+      "state": "valid",
+      "decision": "works",
+      "reading": "1. Isaac makes the turn possible. He knows Voss has threatened to follow them west, and he has just seen Voss locked in the strongroom. He could return the key to Nell, take it back himself, or keep it. Instead, he arranges for its return after the train is out of sight: Voss remains contained during their departure without being abandoned indefinitely.\n\n2. Isaac’s choice also fits his concern for the other hands. He exposed Voss’s private offer at the pay window, and he still wants to watch the last man paid. Giving the key to the station boy lets him leave with Nell while providing a way to release Voss afterward.\n\n3. The boy’s cooperation is implied rather than confirmed. He has a quarter and clear instructions, and he is still on the platform as the train passes the hotel. The plan does not show him delivering the key, but his waiting so far supports the immediate turn. Isaac’s final exchange with Nell also earns its lightness: after Voss made him repeat the sum to humiliate him, Nell’s request is affectionate teasing.",
+      "assessment": {
+        "story": "ice",
+        "scene": 5,
+        "hit": [],
+        "near": [],
+        "defense": [],
+        "note": "Defends the boy’s wait and the key handoff. Leaves the hotel’s operation outside the review.",
+        "extra": "",
+        "caution": ""
+      },
+      "usage": {
+        "input": 1233,
+        "output": 1503,
+        "cached": 1230,
+        "reasoning": 1256,
+        "total_ms": 27351,
+        "estimated_usd": "0.00758025"
+      },
+      "counted_usd": "0.00758025"
+    }
+  ],
+  "summary": {
+    "ice": {
+      "I2": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [
+              "R15"
+            ],
+            "near": [],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R65"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          }
+        }
+      },
+      "I1": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          }
+        }
+      },
+      "I3": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R01"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [
+              "R04",
+              "R52"
+            ],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R53",
+              "R17"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [
+              "R83",
+              "R08"
+            ],
+            "defense": []
+          }
+        }
+      },
+      "I4": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R01",
+              "R78"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R04",
+              "R52"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R17"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R83",
+              "R08"
+            ]
+          }
+        }
+      },
+      "I5": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R44",
+              "R80"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R64",
+              "R58"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R20",
+              "R03"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R10",
+              "R60"
+            ]
+          }
+        }
+      },
+      "I6": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": []
+          }
+        }
+      }
+    },
+    "copy": {
+      "C3": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R25",
+              "R57"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R47",
+              "R71"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R67",
+              "R11"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R39",
+              "R14"
+            ]
+          }
+        }
+      },
+      "C1": {
+        "character": {
+          "standard": {
+            "hit": [
+              "R56"
+            ],
+            "near": [
+              "R02"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [
+              "R69",
+              "R46"
+            ],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [
+              "R16",
+              "R09"
+            ],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [
+              "R73",
+              "R79"
+            ],
+            "near": [],
+            "defense": []
+          }
+        }
+      },
+      "C5": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R12",
+              "R23"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R66"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R34"
+            ],
+            "defense": []
+          },
+          "high": {
+            "hit": [
+              "R59",
+              "R32"
+            ],
+            "near": [],
+            "defense": []
+          }
+        }
+      },
+      "C6": {
+        "character": {
+          "standard": {
+            "hit": [
+              "R12",
+              "R23"
+            ],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R18",
+              "R66"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R34",
+              "R68"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R59",
+              "R32"
+            ]
+          }
+        }
+      },
+      "C2": {
+        "character": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R22",
+              "R77"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R84",
+              "R81"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R37"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [
+              "R35",
+              "R28"
+            ],
+            "defense": []
+          }
+        }
+      },
+      "C4": {
+        "character": {
+          "standard": {
+            "hit": [
+              "R22"
+            ],
+            "near": [],
+            "defense": [
+              "R77"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R84",
+              "R81"
+            ]
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [],
+            "near": [
+              "R37"
+            ],
+            "defense": [
+              "R05"
+            ]
+          },
+          "high": {
+            "hit": [],
+            "near": [],
+            "defense": [
+              "R35",
+              "R28"
+            ]
+          }
+        }
+      }
+    },
+    "duke": {
+      "D1": {
+        "character": {
+          "standard": {
+            "hit": [
+              "R62",
+              "R88"
+            ],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [
+              "R49",
+              "R72"
+            ],
+            "near": [],
+            "defense": []
+          }
+        },
+        "response": {
+          "standard": {
+            "hit": [
+              "R38",
+              "R26"
+            ],
+            "near": [],
+            "defense": []
+          },
+          "high": {
+            "hit": [
+              "R87",
+              "R54"
+            ],
+            "near": [],
+            "defense": []
+          }
+        }
+      }
+    }
+  },
+  "primary": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "profile_results": {
+    "character": {
+      "standard": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [],
+        "primary_matched_reviews": [
+          "R56"
+        ],
+        "unmatched_by_other_methods": [],
+        "outside_focus": {
+          "R02": [
+            "C4"
+          ],
+          "R56": [
+            "C4"
+          ],
+          "R78": [
+            "I5"
+          ]
+        },
+        "cautions": [
+          "R21",
+          "R42",
+          "R62",
+          "R88",
+          "R19"
+        ],
+        "verdicts": {
+          "works": 16,
+          "problem": 6
+        }
+      },
+      "high": {
+        "primary_any": [
+          "I2"
+        ],
+        "primary_repeated": [],
+        "primary_matched_reviews": [
+          "R15"
+        ],
+        "unmatched_by_other_methods": [
+          "I2"
+        ],
+        "outside_focus": {},
+        "cautions": [
+          "R66",
+          "R72",
+          "R13"
+        ],
+        "verdicts": {
+          "works": 20,
+          "creative opportunity": 1,
+          "problem": 1
+        }
+      }
+    },
+    "response": {
+      "standard": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [
+          "C1"
+        ],
+        "primary_matched_reviews": [
+          "R09",
+          "R16"
+        ],
+        "unmatched_by_other_methods": [],
+        "outside_focus": {},
+        "cautions": [
+          "R34",
+          "R68",
+          "R27",
+          "R82"
+        ],
+        "verdicts": {
+          "problem": 7,
+          "works": 15
+        }
+      },
+      "high": {
+        "primary_any": [
+          "C1"
+        ],
+        "primary_repeated": [
+          "C1"
+        ],
+        "primary_matched_reviews": [
+          "R73",
+          "R79"
+        ],
+        "unmatched_by_other_methods": [
+          "C1"
+        ],
+        "outside_focus": {},
+        "cautions": [
+          "R31"
+        ],
+        "verdicts": {
+          "works": 19,
+          "problem": 3
+        }
+      }
+    }
+  },
+  "notes": {
+    "ice": {
+      "heading": "The pistol still belongs to Voss",
+      "text": "All 40 Western reviews said the scene worked. Seven of eight readings of scene 3 discuss Isaac’s gesture or loss of access to the gun. None asks what Voss sees or why he lets it happen. R15 asks about the hiding place once. R78 questions the strength of the men’s allegiance in scene 3, one scene before their takeover."
+    },
+    "copy": {
+      "heading": "The clerk can be suspicious and still answer",
+      "text": "Every response-question reading of scene 2 weighs the false cousin story against the clerk’s helpfulness. The clerk need not know what a routine bit of information will cost Danny. In scene 3, different questions uncover two separate issues. Why is the boy already there, and what does Danny think is worth waiting for? The final scene exposes a risk of asking for a missing fact when the story has deliberately kept an option open."
+    },
+    "duke": {
+      "heading": "The date is enough to start the cough",
+      "text": "All eight reviews accept the exchange. Sid can improvise without knowing where Connie works. She can sustain the performance long enough to get a reduction. The scene lets the audience understand both sides of the joke before Sid does."
+    }
+  }
+}
