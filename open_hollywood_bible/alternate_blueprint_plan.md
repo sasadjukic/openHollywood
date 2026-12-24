@@ -104,7 +104,13 @@ For future comparisons, default to the [side-by-side reader](../docs/handoffs/te
 
 **Experiment AD repeat · Terra standard and high reasoning · COMPLETE · 2026-12-24.** Repeated AD’s two review instructions using standard Terra followed by high. The clearest difference was the defense of Gareth’s nod under high with priority questions. No new consequential issue met the advancement rule. AE remains proposed. [Comparison](../docs/handoffs/terra-ad-reasoning-2026-12-24/comparison.html) · [Results](../docs/handoffs/terra-ad-reasoning-2026-12-24/README.md) · [Checks](../docs/handoffs/terra-ad-reasoning-2026-12-24/verification.json).
 
+**Experiment AE · Terra ending-first reviews · COMPLETE · 2026-12-24.** Compared each new ending-first reading with both saved AD priority readings under the same Terra setting. Standard repeated Benito’s payoff, high repeated Pat’s protection of the refuge. Neither passed the rule for fresh material. [Comparison](../docs/handoffs/terra-ending-first-2026-12-24/comparison.html) · [Results and proposed AF](../docs/handoffs/terra-ending-first-2026-12-24/README.md) · [Checks](../docs/handoffs/terra-ending-first-2026-12-24/verification.json).
+
+**Experiment AF · Follow the consequence · COMPLETE · 2026-12-24.** High met the two-plan threshold for a fresh test. Standard came close on two first readings but left the effects implicit. All four farce readings questioned the closing joke. No automatic edits. [Comparison](../docs/handoffs/terra-consequences-af-2026-12-24/comparison.html) · [Results and proposed AG](../docs/handoffs/terra-consequences-af-2026-12-24/README.md) · [Checks](../docs/handoffs/terra-consequences-af-2026-12-24/verification.json).
+
 **Research priority · 2026-12-22.** The producer prioritizes story quality and believable human behavior. Allow additional calls and latency when they improve the writing, within the approved budget for each test. Report their contribution and cost. These short planning trials cannot establish the cost of a 200-page manuscript.
+
+**Research settings · 2026-12-24.** The producer wants each experiment run first with standard Terra and then separately with Terra at high reasoning. Use the same materials and evaluation criteria in both. Occasionally include Astra at high reasoning as a separate comparison. Record configuration, usage and cost for each batch. This preference does not extend a completed test’s spending approval.
 
 | Step | Status | Evidence to record before closing |
 | --- | --- | --- |

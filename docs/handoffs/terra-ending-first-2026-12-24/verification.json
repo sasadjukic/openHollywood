@@ -1,0 +1,160 @@
+{
+  "study": "Experiment AE - ending-first review, Terra standard then high",
+  "date": "2026-12-24",
+  "public_sha256": {
+    "plans.json": "9e5d6664c5ac8d029f80a4f4c410e4c8a3ca7163fc9704e15ab08ebabf473abf",
+    "comparison.html": "72ec1298a8f0a48786ffdfefd05261b43607243829b3ddf59aa8debe3b93a275",
+    "reveal.json": "d3563c377562dea5ed87fc7fdadf05592c499cb29d0f563e5fb200bbb994b2d4",
+    "README.md": "44b227f069e75c160aca886eae5b5660b463efb5a92cf8b6122cca4d3db23b93",
+    "protocol.json": "93df93ac7edc82e6930f9e2abe0fd5bcd5b3cd96131cf516f02a180c59837441"
+  },
+  "local_record_dir": "data/diagnostics/terra-ending-first-2026-12-24",
+  "local_sha256": {
+    "protocol.json": "93df93ac7edc82e6930f9e2abe0fd5bcd5b3cd96131cf516f02a180c59837441",
+    "design.json": "85f9c0f56e83e1637705da90adb775c91c6b3064e20bf8a81623f5044e1f269e",
+    "criteria.json": "f0191690d4cf6593fe65c952d3bbf0890d52f6be5dfd225e1744bf271e18db69",
+    "expectations.json": "1b0594c16f7bdfd922a03c39bdb07ac38e25aa3b66d9702900217fa65acf10df",
+    "study.py": "44454edb45441d724d9344965e6b3b58af90e099ae9748ee806a708d8cbb55db",
+    "audit.py": "2c592a6b05cca1c706871348a59c8df3de500583ae3b21b8840281c892d5f854",
+    "standard.complete.json": "de628a101cbe844ab5918c6e72f842e2c6dfab46201a266d88a39d52a9e2a5b8",
+    "high.complete.json": "65dc1767cbd91f91fd728fb978862594ca17401ed889626d5210b0d92e05d9b0",
+    "records.json": "8363e2a23ab1197e772376f54ce063210cb6090107e63cffba34da659dd278af",
+    "masked.json": "4eb0ae82bbc994feeb767e1871bb3d237812cc0fbfbccd0279aebbdf30c5edc0",
+    "assessment.json": "02ea548a968cfd194e388380fb719708782eca416c024353c705b07a4c5a1115",
+    "comparison.json": "299fd1eeed49e32f6a8198a68d3e75d765be3fc233e67cda167522c5b6963eea"
+  },
+  "counts": {
+    "standard_ending": {
+      "decisions": {
+        "stronger choice": 3,
+        "leave alone": 4,
+        "repair": 1
+      },
+      "assessments": {
+        "opportunity": 2,
+        "defense": 2,
+        "consequence": 4
+      },
+      "unsupported": 0
+    },
+    "high_ending": {
+      "decisions": {
+        "leave alone": 3,
+        "stronger choice": 3,
+        "repair": 2
+      },
+      "assessments": {
+        "defense": 2,
+        "consequence": 4,
+        "opportunity": 2
+      },
+      "unsupported": 1
+    }
+  },
+  "usage": {
+    "standard": {
+      "calls": 8,
+      "valid": 8,
+      "receipts": 8,
+      "missing": 0,
+      "input": 8454,
+      "cached": 3234,
+      "output": 995,
+      "reasoning": 0,
+      "reported_reasoning_calls": 8,
+      "median_generation_ms": 3833.0,
+      "total_generation_ms": 31724,
+      "estimated_usd": "0.0116617",
+      "counted_usd": "0.0116617",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "ending": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 8454,
+          "cached": 3234,
+          "output": 995,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 3833.0,
+          "total_generation_ms": 31724,
+          "estimated_usd": "0.0116617",
+          "counted_usd": "0.0116617"
+        }
+      }
+    },
+    "high": {
+      "calls": 8,
+      "valid": 8,
+      "receipts": 8,
+      "missing": 0,
+      "input": 8454,
+      "cached": 3234,
+      "output": 6235,
+      "reasoning": 5213,
+      "reported_reasoning_calls": 8,
+      "median_generation_ms": 16008.0,
+      "total_generation_ms": 137266,
+      "estimated_usd": "0.0378617",
+      "counted_usd": "0.0378617",
+      "calls_with_reasoning": 8,
+      "reasoning_range": [
+        463,
+        1030
+      ],
+      "by_method": {
+        "ending": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 8454,
+          "cached": 3234,
+          "output": 6235,
+          "reasoning": 5213,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 16008.0,
+          "total_generation_ms": 137266,
+          "estimated_usd": "0.0378617",
+          "counted_usd": "0.0378617"
+        }
+      }
+    },
+    "total": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 16908,
+      "cached": 6468,
+      "output": 7230,
+      "reasoning": 5213,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 8751.5,
+      "total_generation_ms": 168990,
+      "estimated_usd": "0.0495234",
+      "counted_usd": "0.0495234"
+    }
+  },
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 16,
+    "technical_retries": 0,
+    "provider_usd": "0.40",
+    "per_call": "0.025",
+    "per_batch": "0.20",
+    "unreceipted": "full slot"
+  },
+  "technical_retries": 0,
+  "checks": [
+    "Matched story messages with the AD repeat and verified the AE instruction against the original proposal. Independently checked each cited expectation against its cast or scene. All 16 mock calls passed.",
+    "Verified receipts, assignments, rates, limits, chronology, slot hashes, labels and pre-reveal assessments. The standard batch was sealed before the high batch began.",
+    "Offline Chrome checked four plans, 20 scenes, 16 new and 16 saved replies with their assessment and token displays, both prompts, toggles, note export, navigation, 6 widths and print. Verified UTF-8, local references and tracker links."
+  ]
+}
