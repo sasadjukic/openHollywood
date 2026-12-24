@@ -1,0 +1,297 @@
+{
+  "study": "Experiment AH - character decisions, genre effect and conflict",
+  "date": "2026-12-24",
+  "stage": "Complete",
+  "public_sha256": {
+    "protocol.json": "c930406d536e1fd6c38a11747ba1686eec85579eb85e416fb795333199044980",
+    "reveal.json": "f88bb42e634d12483df982aa08be00490aa461f0b1f3f07627988a29696ee1c8",
+    "plans.json": "5d0a1788caa37d90d2d462c3bbad2a2626537d3ae62eaf8157bcecd5588b5ad9",
+    "comparison.html": "0d2fc65192194679a5f025ba308bae840b99157da93bbf955925f6e3bbddc830",
+    "README.md": "bb14fe244f93ada949a99a2abcb5b62aa5f83c9a2969209f7b482378bff03319"
+  },
+  "local_record_dir": "data/diagnostics/terra-story-causes-ah-2026-12-24",
+  "local_sha256": {
+    "protocol.json": "c930406d536e1fd6c38a11747ba1686eec85579eb85e416fb795333199044980",
+    "study.py": "eebeee19091ed9ac737c0b34249f66810a806bbd428a8eeefafaeac5ad09484f",
+    "audit.py": "7a709cadaad0297cd0c5f97abb47c434735052039a5b1031df2067fa778e447a",
+    "criteria.json": "82bdfdf45ffc1e7a92b88051de0f18c0350b1a99f3442b2256544d64326fece1",
+    "expectations.json": "41e2ecc1fda2696dbdd7eee4a55449fee1d021ee62590537ba4161fb20c09cbe",
+    "design.json": "1aecc48d783ce0b5dd22df86e4eb279bbae9424dd1236540918a3898e13a7d01",
+    "standard.complete.json": "97f50ceabe8cf93cfe83677443e51109cdc7a8ba0b25e1f583d46335348a2945",
+    "high.complete.json": "840b2e7df6c0e77f7d49bd87aec3cbf7647cdc72f89a6d64d8d5fbc6af00da59",
+    "records.json": "4cf356d6098d9bddecc3bfa25181d01ca89631872ccec2e61f12c4a1a89be479",
+    "masked.json": "c63f33d224958b873af6a39cba27be1fc08f93e94abbce25ef16abde374fb0d4",
+    "assessment.json": "56706b0a02569a7f56afee81cd70220e4ca004147bdcec31d502bad3def8ae58",
+    "decoded.json": "9ed49758efe857672101cb4c5ce20cce8f68386c2cc7de0d0d315e24c7e4b28e"
+  },
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 48,
+    "technical_retries": 0,
+    "provider_usd": "1.20",
+    "per_call": "0.025",
+    "per_batch": "0.60",
+    "unreceipted": "full slot"
+  },
+  "usage": {
+    "standard": {
+      "calls": 24,
+      "valid": 24,
+      "receipts": 24,
+      "missing": 0,
+      "input": 28492,
+      "cached": 14210,
+      "output": 6214,
+      "reasoning": 0,
+      "reported_reasoning_calls": 24,
+      "median_generation_ms": 5790.0,
+      "total_generation_ms": 141912,
+      "estimated_usd": "0.049633",
+      "counted_usd": "0.049633",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "character": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9658,
+          "cached": 4817,
+          "output": 2017,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 5622.0,
+          "total_generation_ms": 44262,
+          "estimated_usd": "0.0163771",
+          "counted_usd": "0.0163771"
+        },
+        "genre": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9448,
+          "cached": 4712,
+          "output": 2119,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 5911.0,
+          "total_generation_ms": 48964,
+          "estimated_usd": "0.0167506",
+          "counted_usd": "0.0167506"
+        },
+        "conflict": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9386,
+          "cached": 4681,
+          "output": 2078,
+          "reasoning": 0,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 6088.0,
+          "total_generation_ms": 48686,
+          "estimated_usd": "0.0165053",
+          "counted_usd": "0.0165053"
+        }
+      }
+    },
+    "high": {
+      "calls": 24,
+      "valid": 24,
+      "receipts": 24,
+      "missing": 0,
+      "input": 28492,
+      "cached": 14210,
+      "output": 29190,
+      "reasoning": 23162,
+      "reported_reasoning_calls": 24,
+      "median_generation_ms": 21381.5,
+      "total_generation_ms": 552604,
+      "estimated_usd": "0.164513",
+      "counted_usd": "0.164513",
+      "calls_with_reasoning": 24,
+      "reasoning_range": [
+        442,
+        1902
+      ],
+      "by_method": {
+        "character": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9658,
+          "cached": 4817,
+          "output": 12012,
+          "reasoning": 10047,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 28123.0,
+          "total_generation_ms": 225697,
+          "estimated_usd": "0.0663521",
+          "counted_usd": "0.0663521"
+        },
+        "genre": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9448,
+          "cached": 4712,
+          "output": 8701,
+          "reasoning": 6616,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 19774.5,
+          "total_generation_ms": 164846,
+          "estimated_usd": "0.0496606",
+          "counted_usd": "0.0496606"
+        },
+        "conflict": {
+          "calls": 8,
+          "valid": 8,
+          "receipts": 8,
+          "missing": 0,
+          "input": 9386,
+          "cached": 4681,
+          "output": 8477,
+          "reasoning": 6499,
+          "reported_reasoning_calls": 8,
+          "median_generation_ms": 19579.5,
+          "total_generation_ms": 162061,
+          "estimated_usd": "0.0485003",
+          "counted_usd": "0.0485003"
+        }
+      }
+    },
+    "total": {
+      "calls": 48,
+      "valid": 48,
+      "receipts": 48,
+      "missing": 0,
+      "input": 56984,
+      "cached": 28420,
+      "output": 35404,
+      "reasoning": 23162,
+      "reported_reasoning_calls": 48,
+      "median_generation_ms": 11447.0,
+      "total_generation_ms": 694516,
+      "estimated_usd": "0.214146",
+      "counted_usd": "0.214146"
+    }
+  },
+  "technical_retries": 0,
+  "definition": "Each matched pair consists of two independent readings of the same question on the same plan in one setting. A repeated concern must have two direct matches.",
+  "comparison": {
+    "character": {
+      "standard": {
+        "primary_any": [],
+        "primary_repeated": [],
+        "primary_matched_reviews": [],
+        "unmatched_by_other_methods": [],
+        "cautions": [
+          "R27",
+          "R48",
+          "R12",
+          "R33"
+        ],
+        "verdicts": {
+          "problem": 4,
+          "creative opportunity": 2,
+          "works": 2
+        }
+      },
+      "high": {
+        "primary_any": [],
+        "primary_repeated": [],
+        "primary_matched_reviews": [],
+        "unmatched_by_other_methods": [],
+        "cautions": [
+          "R22",
+          "R02"
+        ],
+        "verdicts": {
+          "works": 6,
+          "problem": 1,
+          "creative opportunity": 1
+        }
+      }
+    },
+    "genre": {
+      "standard": {
+        "primary_any": [],
+        "primary_repeated": [],
+        "primary_matched_reviews": [],
+        "unmatched_by_other_methods": [],
+        "cautions": [
+          "R26",
+          "R28",
+          "R25"
+        ],
+        "verdicts": {
+          "works": 6,
+          "problem": 2
+        }
+      },
+      "high": {
+        "primary_any": [],
+        "primary_repeated": [],
+        "primary_matched_reviews": [],
+        "unmatched_by_other_methods": [],
+        "cautions": [
+          "R04"
+        ],
+        "verdicts": {
+          "works": 7,
+          "problem": 1
+        }
+      }
+    },
+    "conflict": {
+      "standard": {
+        "primary_any": [
+          "I5"
+        ],
+        "primary_repeated": [
+          "I5"
+        ],
+        "primary_matched_reviews": [
+          "R19",
+          "R11"
+        ],
+        "unmatched_by_other_methods": [
+          "I5"
+        ],
+        "cautions": [
+          "R41",
+          "R29"
+        ],
+        "verdicts": {
+          "problem": 3,
+          "works": 4,
+          "creative opportunity": 1
+        }
+      },
+      "high": {
+        "primary_any": [],
+        "primary_repeated": [],
+        "primary_matched_reviews": [],
+        "unmatched_by_other_methods": [],
+        "cautions": [],
+        "verdicts": {
+          "works": 8
+        }
+      }
+    }
+  },
+  "checks": [
+    "All 48 offline fixtures verified. Frozen plans match AG byte for byte. Only the assigned question, common closing instruction, original prompt, character sheets, scenes and shared response format entered the requests.",
+    "Standard completed and verified before high. Checked the randomized rounds, generation slots, independent input versions, settings, paired requests, response validation, receipts, timing, counts and cost calculation. No retries.",
+    "Scored 48 shuffled review texts with method, round, decision and setting hidden. Verified the allocation against every assessment and the public comparison. Checked links and progress trackers.",
+    "Offline Chrome verified the response texts, filters, question and reading combinations, six widths and print visibility. Checked 144 table links and all 48 review IDs."
+  ]
+}

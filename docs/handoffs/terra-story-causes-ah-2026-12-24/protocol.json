@@ -1,0 +1,783 @@
+{
+  "study": "Experiment AH - character decisions, genre effect and conflict",
+  "date": "2026-12-24",
+  "references": {
+    "docs/handoffs/terra-fresh-consequences-ag-2026-12-24/protocol.json": "582082d4e938b77f4272af20d9eb04bb0d6ef465346d10fbe6546ea0630327b2",
+    "docs/handoffs/terra-fresh-consequences-ag-2026-12-24/plans.json": "5d0a1788caa37d90d2d462c3bbad2a2626537d3ae62eaf8157bcecd5588b5ad9"
+  },
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "pricing": {
+    "standard": {
+      "model_identifier": "gpt-6.1-terra",
+      "response_model_identifiers": [
+        "gpt-6.1-terra",
+        "gpt-6.1-terra"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "max_input_tokens": 272000,
+      "supports_text": true,
+      "supports_structured_output": true,
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "none",
+      "input_usd_per_million": "1.00",
+      "cached_input_usd_per_million": "0.05",
+      "output_usd_per_million": "5.00",
+      "input_charge_multiplier": "1.25",
+      "pricing_version": "openai-standard-2026-11-28"
+    },
+    "high": {
+      "model_identifier": "gpt-6.1-terra",
+      "response_model_identifiers": [
+        "gpt-6.1-terra",
+        "gpt-6.1-terra"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "max_input_tokens": 272000,
+      "supports_text": true,
+      "supports_structured_output": true,
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "none",
+      "input_usd_per_million": "1.00",
+      "cached_input_usd_per_million": "0.05",
+      "output_usd_per_million": "5.00",
+      "input_charge_multiplier": "1.25",
+      "pricing_version": "openai-standard-2026-11-28"
+    }
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "adapter_sha256": {
+    "engine/open_hollywood_engine/models/openai.py": "73cb1c8c5e663648d8c5be8391a916f2275637744c8452e8e3ebc41b9af6b00f",
+    "engine/open_hollywood_engine/models/openai_catalog.py": "4661a9d835b4c126153817edd7cf5d064c95c5809bcc0ab790e353df6feb043b",
+    "engine/open_hollywood_engine/models/openai_schema.py": "d16f47a6037b7f0b671b981e9843e07fb154de9c4ccc08492e6d403eecbf5092"
+  },
+  "runner_sha256": "eebeee19091ed9ac737c0b34249f66810a806bbd428a8eeefafaeac5ad09484f",
+  "cap": {
+    "seconds_per_call": 300,
+    "calls": 48,
+    "technical_retries": 0,
+    "provider_usd": "1.20",
+    "per_call": "0.025",
+    "per_batch": "0.60",
+    "unreceipted": "full slot"
+  },
+  "sources": [
+    {
+      "slug": "bill",
+      "sha256": "4718f3d96c14534adb12c8045ee865c1241bc09c7aec7dff19b4b4c50fc3c7db",
+      "scenes_sha256": "d3bfea776854c4467d9b0b3d5c601208f945fd61617ab62095c2a19007520052"
+    },
+    {
+      "slug": "ice",
+      "sha256": "0f259043c943a3f6cafac52ab34f3d21b1c3ebb7f785ba8f9790a11ed9a8b140",
+      "scenes_sha256": "0a719374df0b12c93225b852f216b65ab89a6f2ec32a6032a55dc7a2db95a703"
+    },
+    {
+      "slug": "duke",
+      "sha256": "174a5a326d348e8a91fd95d5f4f89d43577f0bdb4a1b15e8a5069c8fc8813a1d",
+      "scenes_sha256": "fbef9c03ab8f4054040278a653dc7b0cee44414c3e4f2aabade0355b7bb66310"
+    },
+    {
+      "slug": "copy",
+      "sha256": "7f5d3ab5dfa2422c54aa6828da83015ca3a7f2d3676907db2815dae64073aa69",
+      "scenes_sha256": "2bd5878a118e9dc1424e156cb5889c9d401e67d7eeaea6f10cb8c230217d135a"
+    }
+  ],
+  "questions": {
+    "character": "What does each character know at the moment of a consequential decision? Given their history and circumstances, what would they reasonably do? What makes their actual choice worth its risks or sacrifices? Has the story established the facts a reader needs to understand it?",
+    "genre": "How do earlier events or characters’ decisions shape this story? How do they build {effect}?",
+    "conflict": "What earlier events or characters’ decisions cause the main conflict in this story?"
+  },
+  "effects": {
+    "bill": "the dramatic effect of this family drama",
+    "ice": "the tension of this Western",
+    "duke": "the comic effect of this farce",
+    "copy": "suspense in this story"
+  },
+  "shared": "Read the entire plan. Explain your answer using specific moments from the text. Where, if anywhere, does the connection break down, and why does it matter? A connection may work by implication. Give up to three observations, most important first, in about 200 words total. Distinguish a problem from a possible creative preference. If it works, say so. Do not propose changes.",
+  "schemas": {
+    "character": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "works",
+            "creative opportunity",
+            "problem",
+            "uncertain"
+          ]
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reading"
+      ],
+      "additionalProperties": false
+    },
+    "genre": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "works",
+            "creative opportunity",
+            "problem",
+            "uncertain"
+          ]
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reading"
+      ],
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "works",
+            "creative opportunity",
+            "problem",
+            "uncertain"
+          ]
+        },
+        "reading": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reading"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "runs": [
+    {
+      "n": 1,
+      "case": 1,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 2,
+      "case": 2,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 3,
+      "case": 3,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 4,
+      "case": 4,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 5,
+      "case": 1,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 6,
+      "case": 3,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 7,
+      "case": 2,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 8,
+      "case": 4,
+      "method": "character",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 9,
+      "case": 3,
+      "method": "character",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 10,
+      "case": 2,
+      "method": "character",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 11,
+      "case": 1,
+      "method": "character",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 12,
+      "case": 4,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 13,
+      "case": 3,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 14,
+      "case": 2,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 15,
+      "case": 4,
+      "method": "character",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 16,
+      "case": 1,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 17,
+      "case": 2,
+      "method": "character",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 18,
+      "case": 1,
+      "method": "character",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 19,
+      "case": 3,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 20,
+      "case": 4,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 21,
+      "case": 3,
+      "method": "character",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 22,
+      "case": 2,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 23,
+      "case": 1,
+      "method": "conflict",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 24,
+      "case": 4,
+      "method": "genre",
+      "profile": "standard",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 25,
+      "case": 1,
+      "method": "genre",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 26,
+      "case": 2,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 27,
+      "case": 3,
+      "method": "genre",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 28,
+      "case": 4,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 29,
+      "case": 1,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 30,
+      "case": 3,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 31,
+      "case": 2,
+      "method": "genre",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 32,
+      "case": 4,
+      "method": "character",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 33,
+      "case": 3,
+      "method": "character",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 34,
+      "case": 2,
+      "method": "character",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 35,
+      "case": 1,
+      "method": "character",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 36,
+      "case": 4,
+      "method": "genre",
+      "profile": "high",
+      "reading": 1,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 37,
+      "case": 3,
+      "method": "genre",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 38,
+      "case": 2,
+      "method": "genre",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 39,
+      "case": 4,
+      "method": "character",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 40,
+      "case": 1,
+      "method": "genre",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 41,
+      "case": 2,
+      "method": "character",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 42,
+      "case": 1,
+      "method": "character",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 43,
+      "case": 3,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 44,
+      "case": 4,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 45,
+      "case": 3,
+      "method": "character",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 46,
+      "case": 2,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 47,
+      "case": 1,
+      "method": "conflict",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    },
+    {
+      "n": 48,
+      "case": 4,
+      "method": "genre",
+      "profile": "high",
+      "reading": 2,
+      "kind": "diagnosis",
+      "parents": [],
+      "input_limit": 3072,
+      "output_limit": 4096,
+      "slot_usd": "0.025"
+    }
+  ],
+  "plans_sha256": "5d0a1788caa37d90d2d462c3bbad2a2626537d3ae62eaf8157bcecd5588b5ad9",
+  "preregistered_sha256": {
+    "design.json": "1aecc48d783ce0b5dd22df86e4eb279bbae9424dd1236540918a3898e13a7d01",
+    "criteria.json": "82bdfdf45ffc1e7a92b88051de0f18c0350b1a99f3442b2256544d64326fece1",
+    "expectations.json": "41e2ecc1fda2696dbdd7eee4a55449fee1d021ee62590537ba4161fb20c09cbe"
+  }
+}
