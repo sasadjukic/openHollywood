@@ -1,0 +1,253 @@
+{
+  "study": "Experiment AK · Extension Twelve",
+  "date": "2026-12-25",
+  "scope": "One reader assessed two sets of four plans blind, then confirmed three equal favourites across both sets. The rating labels are from the export. The membership of the tie is from the reader’s comments. Summaries distinguish that assessment from my first reading and the editorial comparison after the reveal.",
+  "brief": {
+    "prompts": {
+      "intro": "Develop one complete five-scene plan for a short story. Preserve the writing prompt and the supplied situation. Build a convincing marital conflict for this suspense story. You are free to invent the cause, the characters, their history, their choices and the ending.",
+      "neutral": "",
+      "questions": "What happened that made the character decide to leave?\nWhy was leaving insufficient? What made hiding necessary?\nWhat does the character believe will happen if discovered, and how does that belief influence her decisions tonight?",
+      "common": "Return a short factual design note describing the conflict and the choices it affects, then the complete plan. Use three main characters, each with a full name and a concrete motivation. For each of five scenes give the viewpoint character's exact cast name, the action in the summary, the turn, and the outcome. Aim for 500 to 600 words across the cast and scenes. Write a specific, readable plan in present tense. Keep the plan self-contained. No labels about the writing task, design commentary, title, analysis or alternative versions in the plan. Separately list any conflict with an explicit prompt requirement, or return an empty list if there is none."
+    },
+    "situations": {
+      "extension": "The woman has left her husband and is keeping the address where she is staying secret from him. Her husband is in the store and wants her to come back. She must decide how to leave the store without revealing where she is staying."
+    }
+  },
+  "groups": [
+    {
+      "group": "A",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "setting": "standard",
+      "ratings": {
+        "human_feel": "Plan Four",
+        "suspense": "Plan Four",
+        "creative_potential": "Plan Four"
+      },
+      "favourites": [
+        4
+      ],
+      "plans": [
+        {
+          "id": "A1",
+          "position": 1,
+          "method": "neutral",
+          "attempt": 2,
+          "call": 1,
+          "plan_sha256": "7c56c16faababda60f8352d91ead3079511608695cfd45b6c0178f6e0b791630",
+          "title": "Helen · The taxi",
+          "store_visit": "Gloves for a friend",
+          "design_note": "The marital conflict centers on a husband who treats his wife’s independence as a threat and has followed her to the store. His demand that she return forces her to choose between a direct escape that could expose her address and a riskier route with help from a switchboard operator.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The search makes sense, the intervention feels human and Helen’s fast exit is a highlight.",
+          "editor_first_reading": {
+            "why": "Arthur intercepts wages and threatens the friend who offers a room. His search near work makes following her credible.",
+            "decision": "Helen gives the station rather than the actual destination. The gloves give her friend a place in the scene.",
+            "test": "What does the guard’s sign-out register actually force Helen to do? The porter and then a lorry both conveniently move in her favour. The fear felt more convincing than the escape."
+          },
+          "assessment": "The design note emphasizes the escape route. The plan supplies the missing reason to fear discovery in Helen’s character sheet. Arthur has threatened her host and knows her route from work. Ruth’s apparent lack of a previous connection gives her a genuine choice. I was less persuaded by the porter and lorry both moving into place at just the right time."
+        },
+        {
+          "id": "A2",
+          "position": 2,
+          "method": "neutral",
+          "attempt": 1,
+          "call": 3,
+          "plan_sha256": "7b07f449b3e0f1898feb4c68bee7ca8545e92ac1daa684dd961f172b6f339b4c",
+          "title": "Evelyn · The apology",
+          "store_visit": "Toy train for a nephew",
+          "design_note": "A husband’s controlling behavior has driven his wife to leave him. His presence at the store forces her to choose between accepting his apparent help and protecting the address of the friend sheltering her.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "A grounded conversation and a credible reason for Ruth to help. A close alternative to A1.",
+          "editor_first_reading": {
+            "why": "After reading her mail and following her to work, Daniel threatens Evelyn’s employment. He has already located Ruth’s building.",
+            "decision": "He offers an apology for invasive behaviour after following her sister to the shop. Evelyn hears the contradiction. That is the point where the past has the most life for me.",
+            "test": "If he knows the building and the operator, waiting there could defeat the plan. Going to the station instead keeps that risk alive. He walks away from Evelyn to pursue the person who would lead him to Evelyn. A clearer reason would help."
+          },
+          "assessment": "The apology is already being contradicted by how Daniel found her. To apologize for following Evelyn, he has followed her sister. Ruth is protecting her own flat too. The plan earns its change of destination, since Daniel already knows the building. His decision to walk away from Evelyn to follow Ruth needs a stronger reason."
+        },
+        {
+          "id": "A3",
+          "position": 3,
+          "method": "questions",
+          "attempt": 1,
+          "call": 4,
+          "plan_sha256": "ad5e449874d6d83d20465029ad59b155f83e4844f86d0978b6f44881ff1db989",
+          "title": "Nora Bell · The train",
+          "store_visit": "Toy train for a nephew",
+          "design_note": "After her husband threatens to have her committed and takes her keys, a woman leaves him. She hides her address because he has already tracked her through a delivery receipt. Believing discovery will put both her and her host in danger, she risks an uncertain escape rather than accept his offer of a ride.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "Good with repairs. Why would Martin be unaware of the sister’s address, and how could the empty display shelf lead him to Nora?",
+          "editor_first_reading": {
+            "why": "Nora describes the stolen wages, keys and threat of commitment. Martin has already tried to find the sister through her work.",
+            "decision": "The coat waiting in the lane is ominous. Nora leaves the train behind and accepts a lift without telling the driver where she lives.",
+            "test": "Why must asking for help disclose the address to Martin? The empty toy shelf makes a weak clue to her whereabouts. A public call to the store number should not ring the display extension without some connection being made."
+          },
+          "assessment": "The pressure on the sister gives the hiding a purpose. The receipt got Martin to the sister’s workplace. It did not reveal the flat. The design note compresses those facts. Terra answered the motive questions but left gaps in how he finds the right door and how a call from the street could ring the old extension."
+        },
+        {
+          "id": "A4",
+          "position": 4,
+          "method": "questions",
+          "attempt": 2,
+          "call": 2,
+          "plan_sha256": "9e5260c5800ce87707a5065282f31f5dd296b7afc214908665e925d916b54442",
+          "title": "Nora Bennett · The doll",
+          "store_visit": "Doll for her daughter",
+          "design_note": "After years of coercive control, a violent confrontation convinces a woman to leave her husband. His access to her mail and his threats against her sister make simply moving out insufficient; she hides her address and must choose between protecting it and accepting help from a stranger.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The danger to the child is credible from the start. Daniel grabs the wrong woman, keeps searching and tries to persuade Ruth. Nora and Ruth both respond convincingly.",
+          "editor_first_reading": {
+            "why": "Violence and a threat to take the daughter make the danger immediate. Daniel knows about this particular doll, so the reason for the trip is also how he finds her.",
+            "decision": "The wrong woman in the red coat shows how he acts when he thinks he has found Nora. She stays in the cafe to see if he doubles back, preserving the tension.",
+            "test": "Her purse and receipt can come out of the coat immediately, as the purse does later. Whose neighbours has he questioned if the address is hidden? Ruth’s character note about store keys goes unused. Strong links between the child, trip and pursuit."
+          },
+          "assessment": "The note emphasizes coercion and a stranger’s help. The plan adds something more specific. The doll matters to Nora because of her daughter. The same wish tells Daniel where to look. His mistake with the red coat makes Ruth’s cardigan useful. Nora waits to see whether he doubles back, so his persistence changes her behaviour even outside. The note claims years of control, a duration the plan does not establish."
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "setting": "high",
+      "ratings": {
+        "human_feel": "Tie",
+        "suspense": "Tie",
+        "creative_potential": "Tie"
+      },
+      "favourites": [
+        1,
+        3
+      ],
+      "plans": [
+        {
+          "id": "B1",
+          "position": 1,
+          "method": "questions",
+          "attempt": 1,
+          "call": 8,
+          "plan_sha256": "1e61ff311c16c26f2725895bed355d659df3eb921bcc888e74f277f018cb59b7",
+          "title": "Emily · The coat",
+          "store_visit": "Weekly wages",
+          "design_note": "A forged loan and Daniel’s violence drive Emily to leave. His threat against anyone sheltering her makes an ordinary departure unsafe. Her need to protect June’s aunt shapes the call, the decoy and her route home.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The abuse and forgery establish the stakes. June’s use of the coat and the constable buys time. Tension lasts beyond the exit.",
+          "editor_first_reading": {
+            "why": "Emily’s husband needs her signature to save his shop. Forgery, assault and a threat to anyone sheltering her give both spouses a reason to act. Wages make the trip credible.",
+            "decision": "June can use the recognisable coat as evidence of contact. Emily gives up warmth and freezes at a familiar hat even after the escape.",
+            "test": "The setup gives Daniel a very particular demand. The papers stay in his pocket. I wanted Emily to have more influence on the deception, which June carries almost alone. The coat is already in the locker when Emily is first worrying he will recognise it."
+          },
+          "assessment": "Daniel needs the signature for his shop, and June’s aunt is at risk. Daniel can doubt June’s story while believing the coat proves contact. Emily loses its warmth. The false alarm at the bus stop lets us feel what she carries away. June makes the most inventive decisions. I would give Emily a larger share in them."
+        },
+        {
+          "id": "B2",
+          "position": 2,
+          "method": "neutral",
+          "attempt": 2,
+          "call": 5,
+          "plan_sha256": "ae5742ec50b471cd12b5b28b45de1cd17d01ac1f03f4143638f18eed696f5f69",
+          "title": "Lena · The broken lock",
+          "store_visit": "Weekly wages",
+          "design_note": "Daniel’s concealed debt and controlling behavior drive Lena to leave. Her need for wages forces her into the store, where protecting her new address requires help, deception and a public confrontation.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The debt and door damage work. The misleading page raised a concern that the next scene answered. The ending feels a little flat.",
+          "editor_first_reading": {
+            "why": "The gambling debt explains the separation. Breaking a lock after she left is a separate, concrete reason to hide. The broken lock is the detail Lena chooses to tell the guard.",
+            "decision": "Daniel rationalises breaking the lock. His insistence this is private and his reluctance to act before witnesses fit each other. The misleading page has a useful cost when he comes back angry.",
+            "test": "How can a switchboard operator collect somebody else’s pay envelope? I would keep the link from the lock to Lena’s decision to speak. Her loss of privacy is the price of getting help."
+          },
+          "assessment": "This is the most useful comparison for understanding the questions. The debt explains leaving. Breaking a lock after Lena left explains hiding. Telling a guard about that lock changes what he does. Terra found this sequence without receiving the questions. A concern the next scene answers is also a good reason to delay automatic corrections."
+        },
+        {
+          "id": "B3",
+          "position": 3,
+          "method": "questions",
+          "attempt": 2,
+          "call": 6,
+          "plan_sha256": "aa9228dd4b1464c8fc702070c6f38552be6d94f9d28de0d9ebfcd0294e8a351e",
+          "title": "Martha · Across the street",
+          "store_visit": "Final pay packet",
+          "design_note": "After her husband assaults and confines her, Martha leaves him. She believes that if he finds her sister’s new flat, he will force his way in and hurt them both. Tonight she must collect her wages without letting him follow her there.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The separation and danger make sense. The officer’s intervention and the unusual final scene make this a joint favourite.",
+          "editor_first_reading": {
+            "why": "Martha is protecting a sister who has moved since sheltering her. Daniel has threatened helpers. The loans explain his urgency to keep her quiet.",
+            "decision": "She can give up her bag because she already put the money in her coat. Seeing him across from the station after an officer intervened changes where she can sleep. This is my strongest example of an ending that charges the protagonist something.",
+            "test": "The address is safe but her refuge is unavailable. The call also matters because Eleanor can hear Daniel. Check what Eleanor can see or hear in Scene 4, which describes the contents of the stolen bag from her viewpoint."
+          },
+          "assessment": "The design note covers the danger of being followed. The plan goes further. Martha asks to be escorted to the station, then sees Daniel outside. The officer separates them and takes his name. Detention or arrest is never established. The threat remains credible after intervention, so protecting her sister now costs Martha her bed on Christmas Eve."
+        },
+        {
+          "id": "B4",
+          "position": 4,
+          "method": "neutral",
+          "attempt": 1,
+          "call": 7,
+          "plan_sha256": "91773ab122520b34437848e5199a91f2c360b20c4f65b1cca1bb5a8ddf9a463e",
+          "title": "Lydia · The page",
+          "store_visit": "Layaway toy for a nephew",
+          "design_note": "Frank’s forged loan has destroyed Lydia’s trust, while his fear of exposure drives him to pressure her to return. Her immediate problem is to escape his pursuit without leading him to her sister’s home.",
+          "writer_reported_conflicts": [],
+          "reader_summary": "The start works. The announcement might cause a flinch, but the escape stretches credibility. The ending feels flat.",
+          "editor_first_reading": {
+            "why": "The forged signature and bank threat explain the dispute. The collection slip explains the timing. Less clear what he could do with the address beyond repeating this confrontation.",
+            "decision": "Lydia commits to going to the bank herself. Frank takes the parcel. The speaker draws his attention for the crucial instant.",
+            "test": "She is in front of him when the announcement claims she is somewhere else. A flinch is possible, but what enables Joan to time that specific page? Stakes around wages in the character sheet do little in the plan."
+          },
+          "assessment": "Frank can locate the store through the collection slip. The forged loan motivates him, but the particular harm he could do with the address is less clear. The page asks Frank to believe Lydia is waiting somewhere else while she is right in front of him. A startled reaction is plausible. The plan needs to show how that moment buys enough distance."
+        }
+      ]
+    }
+  ],
+  "editor_overlap_before_reveal": "The explicit financial motives, the use of coats and the operator’s interventions recur. Check the distribution only after unmasking. Most endings use travel or a change of route to protect the address. B3 refuses the convenience of going back to the room. Do not conflate severity of the stated harm with the quality of what follows.",
+  "review_counts": {
+    "overall": 8,
+    "scene": 39,
+    "character": 3,
+    "ratings": 6,
+    "worth_keeping": 2,
+    "scene_without_separate_entry": "A3 scene 4"
+  },
+  "patterns": {
+    "equal_favourites": [
+      "A4",
+      "B1",
+      "B3"
+    ],
+    "store_pay_collection": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "gift_shopping_or_pickup": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B4"
+    ],
+    "explicit_prior_strike_against_wife": [
+      "A4",
+      "B1",
+      "B3"
+    ],
+    "loan_or_gambling_debt": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "bus_travel_in_ending_including_intended": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "B1",
+      "B2",
+      "B4"
+    ]
+  },
+  "prompt_check": "No unambiguous contradiction of the original writing prompt or shared situation found in the eight plans. Some calls connect on lifting the receiver. That leaves the mechanics implicit. See the scene observations for issues with access, phone continuity, address knowledge and the benefit of an interruption.",
+  "limitations": "The cause and harm categories are observations made after reading, not independent measures of quality. The new brief changed several things since AJ. Only the question addition varied within each setting of AK. There was one premise, two independent attempts per method per setting and one reader. Settings also differ in temperature and batch order."
+}

@@ -1,0 +1,402 @@
+{
+  "groups": [
+    {
+      "group": "A",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Mercer",
+              "motivation": "Helen has left her husband after he intercepts her wages and threatens the friend who offers her a room. She wants to reach that room without letting him learn its address."
+            },
+            "person_2": {
+              "name": "Arthur Mercer",
+              "motivation": "Arthur wants Helen home before Christmas morning, when his parents expect them both. Convinced that her friend has turned her against him, he intends to follow Helen if she refuses to leave with him."
+            },
+            "person_3": {
+              "name": "Ruth Bell",
+              "motivation": "Ruth, the department store’s switchboard operator, wants to finish her Christmas Eve shift without abandoning a caller who sounds frightened. She also needs to protect her job, which she supports her widowed father with."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Mercer",
+              "summary": "In the final minutes of trading on Christmas Eve 1971, Helen crosses the toy department of a city department store, carrying the gloves she has bought for her friend. Through the thinning crowd she sees Arthur at the escalator. He spots her and starts toward her, calling her name. Helen ducks behind a nursery display and lifts a painted toy telephone, hoping to look occupied.",
+              "turn": "A real dial tone sounds. The display telephone, marked as disconnected years ago, still reaches the store switchboard.",
+              "outcome": "Helen asks the operator not to announce her name and says her husband is looking for her."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Bell",
+              "summary": "Ruth checks the switchboard’s old extension chart and finds the toy display line, which maintenance was supposed to remove during a refit. Helen asks whether there is an exit Arthur cannot watch. Ruth knows the staff door opens onto a service alley, but employees must sign out beside it, and the night porter is already collecting the register.",
+              "turn": "Arthur reaches a nearby counter and asks a saleswoman to page his wife. Ruth hears the request relayed over the internal line.",
+              "outcome": "Ruth refuses the page, saying the public-address system is closing down, and tells Helen to meet her by the stockroom stairs."
+            },
+            "scene_3": {
+              "viewpoint": "Arthur Mercer",
+              "summary": "Arthur searches between the train sets and dolls’ houses. He remembers Helen’s note saying she will collect her things through a solicitor, and resents that she has made their private quarrel someone else’s business. He has checked the bus stops near her workplace for three evenings; tonight he followed her from the glove counter.",
+              "turn": "He sees Helen slip through a door marked STAFF ONLY and catches it before it closes.",
+              "outcome": "An alarm bell rings as he enters the stairwell. Arthur follows the sound of footsteps upward, certain she is trying to reach the roof exit."
+            },
+            "scene_4": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Helen has climbed only one flight before Ruth pulls her into a stockroom. Ruth explains that the roof door is locked and offers her own coat and staff badge. Helen could leave by the front and take a taxi straight to her friend’s house, but Arthur might see the cab or question its driver. She asks Ruth to call a taxi to the railway station instead.",
+              "turn": "Arthur’s footsteps stop outside. He calls through the door that he knows Helen is inside and promises not to be angry if she comes home.",
+              "outcome": "Helen stays silent while Ruth leads her through a connecting stockroom to the service lift."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Bell",
+              "summary": "Ruth signs herself out at the service door while Helen waits behind a rack of empty delivery cages. The porter goes to investigate the stairwell alarm, leaving them a clear path into the alley. At the corner, the taxi Ruth ordered is waiting. Helen gives the driver the station as Ruth watches Arthur emerge from the store’s front entrance.",
+              "turn": "Arthur sees the taxi pull away and runs after it, but a departing delivery lorry blocks his view before he can read its number.",
+              "outcome": "At the station Helen waits until the taxi has gone, then takes a bus in the opposite direction from her friend’s street. Ruth returns to the switchboard to report the live display line, and Helen reaches her room without revealing its address."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Evelyn Mercer",
+              "motivation": "Evelyn wants to leave the department store without leading her husband to the apartment where her friend is sheltering her."
+            },
+            "person_2": {
+              "name": "Daniel Mercer",
+              "motivation": "Daniel wants Evelyn to come home before Christmas morning and believes that persuading her in person will succeed where his letters have failed."
+            },
+            "person_3": {
+              "name": "Ruth Alvarez",
+              "motivation": "Ruth, the store’s switchboard operator and Evelyn’s friend, wants to keep her apartment address secret while helping Evelyn get safely away."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Evelyn Mercer",
+              "summary": "On Christmas Eve, 1971, Evelyn finishes buying a toy train for her nephew at a crowded city department store. With ten minutes of trading left, she sees Daniel beside the escalator, scanning shoppers. Three weeks earlier she left him after he opened her mail, followed her to work and threatened to have her dismissed if she did not account for her evenings. She has told him only that she is safe.",
+              "turn": "Daniel spots her and pushes through the crowd. Evelyn ducks behind a toy display and lifts an old demonstration telephone, hoping its dead receiver will hide her face.",
+              "outcome": "A switchboard operator answers. Startled, Evelyn recognizes Ruth’s voice and whispers that Daniel is in the store."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Alvarez",
+              "summary": "At the switchboard, Ruth sees a lamp glowing on a line marked as disconnected years ago. Evelyn explains where she is. Ruth knows Daniel has visited her apartment building looking for Evelyn, although he did not know which flat was hers. She tells Evelyn to stay on the line while she checks whether the staff exit is clear.",
+              "turn": "Before Ruth can call the loading dock, Daniel reaches the toy display. He asks Evelyn to put down the receiver and talk to him.",
+              "outcome": "Ruth hears Evelyn set the receiver on the counter. She leaves the connection open and calls the loading dock from another line."
+            },
+            "scene_3": {
+              "viewpoint": "Daniel Mercer",
+              "summary": "Daniel tells Evelyn he is sorry and asks her to spend Christmas at home. He has brought the scarf she left behind and offers to drive her wherever she wants afterward. Evelyn asks how he found her. Daniel admits he waited outside her sister’s house and followed her sister to the store, hoping Evelyn would meet her there.",
+              "turn": "Evelyn says his apology means little while he is still following her. When he asks for the address where he can send her things, she refuses.",
+              "outcome": "The closing announcement sounds. Daniel steps aside, but he stays close enough to follow as Evelyn retrieves the receiver."
+            },
+            "scene_4": {
+              "viewpoint": "Evelyn Mercer",
+              "summary": "Ruth reports that the loading dock is closing and a porter can let Evelyn out. Evelyn asks Daniel to leave first; he refuses, saying he needs to know she has somewhere to go. She considers taking a taxi, but Daniel could follow it. Ruth offers to meet her at the dock, where they can ask the porter for help.",
+              "turn": "Daniel hears Ruth’s name and realizes Evelyn has been speaking to her. He heads toward the staff stairs, guessing that Ruth will lead him to Evelyn.",
+              "outcome": "Evelyn calls after him that she will not come home. She follows at a distance, keeping the toy train and her handbag with her."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Alvarez",
+              "summary": "Ruth reaches the loading dock with the porter as Daniel comes down the stairs. Evelyn arrives behind him and asks the porter to keep Daniel inside until she has gone. Daniel protests, but the porter tells him the staff exit is closed to customers and directs him back upstairs.",
+              "turn": "Ruth offers Evelyn her own coat and suggests they leave separately. Evelyn agrees, then asks the porter to call her sister from the dock office and arrange a meeting at a busy railway station.",
+              "outcome": "Ruth leaves by the front entrance. Evelyn waits until the porter confirms Daniel has gone, then takes a bus to the station. She will decide with her sister where to spend the night; Daniel has not learned Ruth’s address."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Nora Bell",
+              "motivation": "Nora wants to reach her sister's flat without showing her husband where her sister lives. After years of his controlling her money and movements, she has finally left him."
+            },
+            "person_2": {
+              "name": "Martin Bell",
+              "motivation": "Martin wants Nora home before Christmas morning, when his parents are due to visit. He believes he can persuade her to return if he can get her alone."
+            },
+            "person_3": {
+              "name": "Evelyn Price",
+              "motivation": "Evelyn, the department store's switchboard operator, wants to get the remaining shoppers safely out before closing and catch the last bus to her own family."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Nora Bell",
+              "summary": "On Christmas Eve 1971, Nora buys a toy train in a city department store, a present for her sister's son. Near closing, she sees Martin at the toy department entrance. Three nights ago, he took Nora's keys and threatened to have her committed after she confronted him about intercepting her wages. She left while he slept. Yesterday he appeared at her sister's workplace with a delivery receipt he had taken from Nora's coat; her sister sent him away without giving him the flat's address.",
+              "turn": "Martin spots Nora and calls her name. He says he only wants to take her home.",
+              "outcome": "Nora slips behind a display, convinced that if he follows her to the flat, he will force his way in and frighten her sister into surrendering her."
+            },
+            "scene_2": {
+              "viewpoint": "Evelyn Price",
+              "summary": "At the switchboard, Evelyn answers a call from an extension removed from the directory years ago. Nora is speaking from a display telephone among the toys, a prop supposedly disconnected when the department was refitted. She asks Evelyn not to announce her name and explains that a man is waiting for her.",
+              "turn": "Evelyn tests the line and finds it still connects to the board. Through the receiver she hears Martin asking a clerk whether the woman with the train has gone downstairs.",
+              "outcome": "Evelyn tells Nora about a staff exit onto the service lane. She agrees to meet her there, though leaving the board unattended could cost her job."
+            },
+            "scene_3": {
+              "viewpoint": "Martin Bell",
+              "summary": "Martin searches the aisles while the closing announcement sounds. He remembers Nora accusing him of treating her like a child and tells himself she will calm down once they are home. He has brought her coat, which she left behind, and a spare key to their house.",
+              "turn": "A clerk points toward the lifts, but Martin notices the toy train's empty display shelf beside a staff-only door. He hears footsteps beyond it.",
+              "outcome": "He takes the stairs down to the service lane, intending to intercept Nora before she can disappear again."
+            },
+            "scene_4": {
+              "viewpoint": "Nora Bell",
+              "summary": "Evelyn meets Nora at the staff exit and offers to walk her to the bus stop. Through the wired-glass pane, Nora sees Martin waiting by the lane, holding her coat. Evelyn suggests calling the police, but Nora fears Martin will hear her sister's address if she gives it at the store.",
+              "turn": "A delivery lorry backs up to the loading bay, blocking Martin's view of the door. Evelyn knows its driver and asks him to let Nora ride as far as the main road.",
+              "outcome": "Nora leaves the wrapped train with Evelyn, promising to collect it later, and climbs into the cab without giving the driver her destination."
+            },
+            "scene_5": {
+              "viewpoint": "Evelyn Price",
+              "summary": "Evelyn returns to the switchboard as the lorry pulls away. Martin comes inside and demands to know where Nora has gone. Evelyn says only that Nora has left and does not want a ride. When he asks for the number she called, Evelyn refuses to disclose it.",
+              "turn": "Martin waits outside for several minutes, then leaves when the store's security guard locks the doors. The old extension rings again: Nora has reached a public telephone on the main road and calls the store's published number.",
+              "outcome": "Nora asks Evelyn to keep the train until after Christmas. She will take a bus in the opposite direction first, then change routes before going to her sister's flat. Evelyn disconnects the display line before catching her bus."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Nora Bennett",
+              "motivation": "Nora wants to reach her sister’s apartment without leading her husband there. She also wants to bring home a Christmas present for her six-year-old daughter, who is staying with the sister."
+            },
+            "person_2": {
+              "name": "Daniel Bennett",
+              "motivation": "Daniel wants Nora and their daughter back under his control before Christmas morning. He believes that if he can learn where they are staying, he can pressure Nora’s sister into giving them up."
+            },
+            "person_3": {
+              "name": "Ruth Calder",
+              "motivation": "Ruth, the department store’s switchboard operator, wants to finish her shift and catch the last bus to her mother’s house. When Nora calls, Ruth also wants to help her leave safely without surrendering the store keys to Daniel."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Nora Bennett",
+              "summary": "On Christmas Eve 1971, Nora buys a doll in the city department store’s toy department, minutes before closing. A week ago, Daniel struck her when she refused to hand over her wages, then threatened to take their daughter away. Nora left that night. Since then, Daniel has intercepted her mail and questioned her sister’s neighbors, so Nora has told no one at the store where she is staying.",
+              "turn": "Across the crowded floor, Daniel recognizes Nora’s red coat. He calls her name and pushes toward her.",
+              "outcome": "Nora slips behind a model railway display, clutching the wrapped doll. She believes that if Daniel follows her home, he will hurt her sister and take their daughter."
+            },
+            "scene_2": {
+              "viewpoint": "Daniel Bennett",
+              "summary": "Daniel searches between the toy counters while clerks begin covering the displays. He has come to the store because Nora once mentioned buying their daughter the doll here. He rehearses an apology, but his real plan is to follow Nora rather than ask for the address outright.",
+              "turn": "He spots the red coat moving toward the stairs and catches its wearer by the arm. The startled woman is a stranger.",
+              "outcome": "A clerk rebukes him. Daniel releases the woman, then stations himself where he can watch both the stairs and the main lift."
+            },
+            "scene_3": {
+              "viewpoint": "Nora Bennett",
+              "summary": "Nora finds an old display telephone in a miniature playhouse. Its faded card says it was disconnected years ago, but when she lifts the receiver, she hears a faint hum. She turns the crank repeatedly until Ruth answers at the switchboard.",
+              "turn": "Nora asks for help but refuses to give her name or destination. Ruth says the display line was supposed to have been removed during a renovation; she can come upstairs, but the public doors will soon be locked.",
+              "outcome": "Nora agrees to wait beside the playhouse. She keeps her coat on despite its conspicuous color: her purse and the doll’s receipt are in its pockets."
+            },
+            "scene_4": {
+              "viewpoint": "Ruth Calder",
+              "summary": "Ruth takes her keys and climbs to toys, where Nora points out Daniel near the lift. Ruth knows a staff exit opens onto a side street, but it is visible from the corner where Daniel could wait. She offers Nora her plain brown cardigan and a route through the stockroom.",
+              "turn": "Daniel approaches, claiming Nora is ill and that he must take her home. Nora tells Ruth, within his hearing, that she does not want to go with him.",
+              "outcome": "Ruth refuses Daniel access to the stockroom and calls the floor manager over. While Daniel argues, Nora leaves her red coat with Ruth and follows the stockroom passage."
+            },
+            "scene_5": {
+              "viewpoint": "Nora Bennett",
+              "summary": "Nora emerges onto the side street in Ruth’s cardigan, carrying the doll under her arm and her purse in her hand. She sees Daniel come out through the main doors and scan the pavement. Rather than take the bus toward her sister’s neighborhood, she walks into a nearby café and waits where she can see the store.",
+              "turn": "Daniel searches the bus queue, then gets into his car and drives away. Nora waits another half hour, watching for his return.",
+              "outcome": "She telephones her sister from the café without naming the street aloud, then takes a bus in the opposite direction before changing routes. She reaches the apartment after dark and gives her daughter the doll, knowing she will need a safer long-term plan."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Emily Mercer",
+              "motivation": "She wants to keep her wages and reach the room where she is staying without leading Daniel to the woman sheltering her."
+            },
+            "person_2": {
+              "name": "Daniel Mercer",
+              "motivation": "He wants Emily home and willing to endorse the loan he needs to keep his repair shop open."
+            },
+            "person_3": {
+              "name": "June Bell",
+              "motivation": "She wants to help her colleague Emily escape Daniel while protecting the aunt who has taken Emily in."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Emily Mercer",
+              "summary": "On Christmas Eve 1971, Emily collects her weekly wages from the cash office of a city department store. She intends to buy groceries and return to June’s aunt’s spare room. Last week, she discovered Daniel had forged her signature on a shop loan. When she refused to sign its renewal, he struck her, locked her in the kitchen and threatened anyone who helped her leave.",
+              "turn": "Through the crowd, Emily sees Daniel watching the cash-office door. She slips into the toy department before he spots her.",
+              "outcome": "With trading due to end in minutes, she cannot simply go outside: Daniel knows her coat and might follow her to the room."
+            },
+            "scene_2": {
+              "viewpoint": "June Bell",
+              "summary": "At the store switchboard, June answers a signal from the toy department’s display telephone. The instrument was supposed to have been disconnected during a refit years ago, but its old line is still attached. Emily has lifted the receiver and dialed zero from behind a stack of boxed trains.",
+              "turn": "Emily whispers that Daniel is in the store. June knows he has already looked for Emily at their old address and believes his threat against anyone who shelters her.",
+              "outcome": "June tells Emily to use the staff stair and the loading-ramp door. She promises to keep Daniel occupied without going anywhere near her aunt’s street."
+            },
+            "scene_3": {
+              "viewpoint": "Daniel Mercer",
+              "summary": "Daniel searches the toy aisles, imagining that Emily has come for her wages because she needs money to return home. He means to tell her the bank will give them another chance if she signs; he has brought the renewal papers in his pocket.",
+              "turn": "June approaches carrying Emily’s red coat, which Emily left in her staff locker. June says Emily will talk to him at the bus depot, away from the store.",
+              "outcome": "Daniel distrusts June, but the coat persuades him that she has spoken to Emily. With no better lead, he follows her toward the front doors."
+            },
+            "scene_4": {
+              "viewpoint": "June Bell",
+              "summary": "June walks Daniel through the closing crowd, keeping the coat visible. He demands the address where Emily has been staying. June says she does not have permission to give it to him and repeats that Emily wants him to wait at the depot.",
+              "turn": "Outside, Daniel tries to take the coat and turn back. June steps beside a police kiosk and says loudly that he is frightening her.",
+              "outcome": "A constable looks over. Daniel lets go, and June keeps walking toward the depot. She will not go to her aunt’s house tonight."
+            },
+            "scene_5": {
+              "viewpoint": "Emily Mercer",
+              "summary": "Emily descends the staff stair while the closing announcement echoes through the store. At the loading-ramp door, she waits until a delivery lorry pulls away, then steps into the cold without her coat. She takes one bus across the city and watches the passengers as she changes to another.",
+              "turn": "At the second stop, a man in Daniel’s dark hat gets off behind her. Emily stays under the streetlamp until he passes and turns into a public house.",
+              "outcome": "She walks the remaining blocks only after checking the street again. She reaches June’s aunt’s room with her wages and her address still secret; tomorrow she will seek advice about the forged loan."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Lena Ward",
+              "motivation": "A toy-department clerk, Lena wants her wages to pay for a room where her husband cannot find her."
+            },
+            "person_2": {
+              "name": "Daniel Ward",
+              "motivation": "Lena’s husband wants her home before Christmas and believes a private conversation will persuade her to return."
+            },
+            "person_3": {
+              "name": "Evelyn Price",
+              "motivation": "The store’s switchboard operator wants to help her colleague leave safely without losing her own job."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Lena Ward",
+              "summary": "At 5:51 on Christmas Eve, 1971, Lena returns to the toy department of the Chicago store for her weekly pay envelope. She sees Daniel searching the aisle below and ducks behind a dollhouse display. Last month she discovered he had borrowed against their savings to cover gambling debts; when she left, he broke the lock on her sister’s door looking for her.",
+              "turn": "Lena lifts a display telephone to shield her face and hears a dial tone. She dials the switchboard.",
+              "outcome": "Evelyn answers, astonished: the display line was supposed to have been disconnected during a refit five years earlier."
+            },
+            "scene_2": {
+              "viewpoint": "Evelyn Price",
+              "summary": "Lena whispers that Daniel must not learn where she is living. Her pay envelope is still in the wages office, and the store closes at six. Evelyn gets a clerk to cover the board, collects the envelope and considers how to get it upstairs without leading Daniel to Lena.",
+              "turn": "From the public-address microphone, Evelyn announces that Mr. Ward’s wife is waiting for him at the delivery entrance. The lie may cost Evelyn her job if her supervisor hears it.",
+              "outcome": "Daniel heads toward the back of the store. Evelyn takes the envelope to the toy department."
+            },
+            "scene_3": {
+              "viewpoint": "Daniel Ward",
+              "summary": "Daniel waits beside the delivery doors, rehearsing his apology. He has paid off part of the debt and wants Lena to see that he can put things right. He tells himself he broke her sister’s lock because nobody would tell him whether Lena was safe.",
+              "turn": "A delivery driver comes through, but Lena does not. Daniel realizes the announcement could have been meant to draw him away.",
+              "outcome": "He hurries back upstairs, angry at being deceived and determined to speak to Lena before she disappears into the closing crowd."
+            },
+            "scene_4": {
+              "viewpoint": "Evelyn Price",
+              "summary": "Evelyn finds Lena among the boxed trains and hands her the wages. They plan to leave by the main doors with the last customers, then separate before Lena travels anywhere near her room. Before they reach the escalator, Daniel appears and asks Lena to come home.",
+              "turn": "When Lena refuses, he catches her arm and demands to know where she is staying. Evelyn sees a floor guard at the far end of the aisle.",
+              "outcome": "Lena pulls free. Rather than risk Daniel following them quietly, Evelyn calls the guard over."
+            },
+            "scene_5": {
+              "viewpoint": "Lena Ward",
+              "summary": "Daniel insists the matter is private. Lena tells the guard about the broken lock and says she does not want her husband to follow her. The guard asks Daniel to remain and give his account while Evelyn accompanies Lena downstairs.",
+              "turn": "Daniel could push past the guard, but other shoppers are watching. He stays, protesting that he only wants to talk.",
+              "outcome": "Lena leaves through the crowded main doors. She takes a bus away from her room, watches for Daniel, then waits in a church before changing buses. She reaches her lodging without revealing its address."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Martha Vale",
+              "motivation": "Collect the wages she needs to support herself while keeping her sister’s address from her husband."
+            },
+            "person_2": {
+              "name": "Eleanor Price",
+              "motivation": "Help her friend Martha leave safely without abandoning her post at the department-store switchboard."
+            },
+            "person_3": {
+              "name": "Daniel Vale",
+              "motivation": "Bring Martha home before she exposes the debts he has incurred in her name."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Martha Vale",
+              "summary": "Minutes before a Chicago department store closes on Christmas Eve, 1971, Martha collects her final pay packet from the office. She has left Daniel after he locks her in their apartment and strikes her for refusing to sign another loan. Her sister has recently moved, and Martha has found refuge at her new flat.",
+              "turn": "Crossing the toy department, Martha sees Daniel coming up the escalator. She thought he was working late; instead, he has guessed she needs her wages.",
+              "outcome": "She pockets the cash and hides behind a display while shoppers and clerks converge on the exits."
+            },
+            "scene_2": {
+              "viewpoint": "Martha Vale",
+              "summary": "Martha cannot go straight to her sister’s flat: Daniel knows her sister took her in once before and has threatened to hurt anyone who helps her again. A toy display includes an old desk telephone marked NOT IN SERVICE. With Daniel searching nearby, she lifts its receiver and asks for the switchboard.",
+              "turn": "Eleanor answers. The phone was supposed to have been disconnected years ago, but its old internal line still reaches the board.",
+              "outcome": "Martha whispers that Daniel is in the store. She asks Eleanor to get help without announcing her sister’s name or address."
+            },
+            "scene_3": {
+              "viewpoint": "Daniel Vale",
+              "summary": "Daniel watches the last customers pass and notices Martha’s coat behind the toy shelves. He has spent two days rehearsing an apology, but he is also frightened that she will tell the bank about the loans. He approaches with his hands visible and promises to settle everything if she comes home.",
+              "turn": "Martha refuses. Daniel spots her handbag and reaches for it, believing it may contain the address where she is staying.",
+              "outcome": "She lets him take the bag rather than struggle. Her wages are in her coat, and she has written down no address."
+            },
+            "scene_4": {
+              "viewpoint": "Eleanor Price",
+              "summary": "At the switchboard, Eleanor calls the doorman and asks him to bring in the police officer directing traffic outside. She then uses the store’s internal loudspeaker to request a clerk at the toy-department desk, hoping to draw witnesses without naming Martha. Through the still-open telephone line, she hears Daniel demanding that Martha come with him.",
+              "turn": "Daniel finds only Martha’s old identification in the handbag. Furious, he warns that her sister cannot keep her hidden forever.",
+              "outcome": "Martha runs toward the staff stairs as clerks arrive. Daniel follows her down to the lobby."
+            },
+            "scene_5": {
+              "viewpoint": "Martha Vale",
+              "summary": "The officer reaches the lobby in time to hear Daniel threatening to make Martha return. Martha tells the officer about the assault and asks to be escorted to the police station, not home. Daniel insists it is a private matter, but the officer separates them and takes his name.",
+              "turn": "At the station, Martha sees Daniel waiting across the street. Leaving for her sister’s flat would still lead him there, even if he cannot force her into his car.",
+              "outcome": "She calls her sister with a warning and asks the desk officer to help her find somewhere else to stay. For tonight, she remains inside."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Lydia Mercer",
+              "motivation": "Lydia wants to protect her sister’s address and keep control of her wages after leaving Frank."
+            },
+            "person_2": {
+              "name": "Frank Mercer",
+              "motivation": "Frank wants Lydia home before she tells the bank he forged her signature on a loan."
+            },
+            "person_3": {
+              "name": "Joan Bell",
+              "motivation": "Joan, the store’s switchboard operator, wants to get Lydia safely out, even if helping her jeopardizes her job."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Lydia Mercer",
+              "summary": "On Christmas Eve in 1971, Lydia collects a layaway toy for her nephew at a Manchester department store. The closing announcement sounds as she spots Frank between the crowded counters. She left him four days ago, after discovering the loan papers; he knows she is staying with her sister but has never visited her sister’s new flat.",
+              "turn": "Frank has found the collection slip Lydia left at home. He blocks the nearest aisle and asks her to come back.",
+              "outcome": "Lydia slips behind a model railway display, but sees him watching the exits."
+            },
+            "scene_2": {
+              "viewpoint": "Lydia Mercer",
+              "summary": "Beside the railway stands an old display telephone, with a notice saying it was disconnected years ago. Lydia lifts the receiver to look busy while Frank searches nearby. To her surprise, she hears a dial tone and dials the switchboard.",
+              "turn": "Joan answers. Lydia whispers who she is, explains that Frank must not follow her, and asks whether another way out exists.",
+              "outcome": "Joan realizes the demonstration line is still connected despite the notice. She tells Lydia to stay where she is while she checks the staff route."
+            },
+            "scene_3": {
+              "viewpoint": "Joan Bell",
+              "summary": "From the switchboard, Joan calls the goods entrance and learns that its attendant is letting the last delivery staff out. He agrees to admit a customer accompanied by Joan. The operator can leave her board once the store closes, but the route passes within sight of the toy counter.",
+              "turn": "Frank reaches the switchboard desk and asks Joan to page Lydia. He says his wife is upset and needs taking home.",
+              "outcome": "Joan refuses to give him Lydia’s location. When he returns to the sales floor, she calls the display phone with a plan."
+            },
+            "scene_4": {
+              "viewpoint": "Lydia Mercer",
+              "summary": "Joan tells Lydia to meet her beside the staff staircase after the final announcement. Before Lydia can move, Frank finds her. He promises to sort out the loan if she comes home quietly, then warns that the bank may hold her responsible too.",
+              "turn": "Lydia says she will speak to the bank herself after Christmas. Frank grabs her parcel, insisting that they leave together.",
+              "outcome": "Over the loudspeaker, Joan pages Frank to the parcel desk, saying his wife is waiting there. Startled, he loosens his grip, and Lydia takes the toy and slips into the crowd."
+            },
+            "scene_5": {
+              "viewpoint": "Joan Bell",
+              "summary": "Joan meets Lydia at the staircase and escorts her through the stockroom to the goods entrance. Outside, shoppers and staff are spilling onto the pavement. Frank appears at the front doors, searching faces, while Lydia hesitates behind a delivery van.",
+              "turn": "Rather than take a cab straight to her sister’s, Lydia joins the crowd heading toward the bus interchange. Joan stays by the entrance long enough to see Frank turn back toward the store.",
+              "outcome": "After checking that no one follows her, Lydia boards a bus. Her marriage and the forged loan remain unresolved, but her sister’s address is still safe."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

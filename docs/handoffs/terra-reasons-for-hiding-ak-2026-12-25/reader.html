@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment AK · Blind reading</title>
+<style>
+:root{--paper:#faf9f4;--ink:#22332d;--muted:#52645a;--green:#1b503e;--line:#d7dbd0;--gold:#944827;--soft:#edf2ea;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--w:1480px;--g:clamp(1rem,3.5vw,3.75rem);--size:18px;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--size)/1.56 Georgia,"Times New Roman",serif}
+body[data-count="4"]{--w:1940px}
+main,header,.barinner,.nav{margin:auto;width:100%;max-width:var(--w);padding-inline:var(--g)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+header{padding-top:2rem}
+h1{font-weight:500;font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.035em;margin:.5rem 0 .85rem}
+h2{font-size:1.45rem}h3{font-size:1.28rem}
+button,select,textarea{font:550 .94rem/1.4 var(--ui);padding:.51rem .8rem;max-width:100%;background:#fff;color:var(--green);border:1px solid #afbeb4;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:var(--soft)}
+button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a95d29;outline-offset:3px}
+button[aria-pressed=true],.primary{border-color:var(--green);background:var(--green);color:white}
+.primary:hover,button[aria-pressed=true]:hover{background:#113928}
+a{color:var(--green);text-underline-offset:3px}
+.kicker,.tag{font:750 .76rem/1.4 var(--ui);color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+.tag{color:var(--gold);letter-spacing:.065em}
+.nav,.flex,.actions,.switch,.choice,.barinner,.between{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.between,.barinner{justify-content:space-between}
+.nav{padding-block:1rem;border-bottom:1px solid var(--line);gap:1.1rem}
+.navset{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+.navset>span{margin-right:.35rem}
+.navset a{font:600 .94rem/1.35 var(--ui);padding:.58rem .78rem;border:1px solid transparent;border-radius:7px;text-decoration:none}
+.navset a:hover{background:#e7eee4}
+.navset a[aria-current]{color:white;background:var(--green)}
+.prompt{border-left:3px solid #b37651;padding-left:1rem;max-width:91ch}
+.prompt p{margin-top:.22rem}
+.sub,.fine,.actions a,.helper,label,.status,.pick,summary{font:500 .91rem/1.45 var(--ui);color:var(--muted)}
+.sub{margin-block:1.15rem .4rem}
+.sub strong{color:var(--ink)}
+.bar{position:sticky;z-index:3;top:0;background:#faf9f4f8;border-block:1px solid var(--line);margin-top:1.25rem}
+.barinner{padding-block:.68rem}
+.switch{gap:.28rem}
+.switch button{font-size:.88rem;padding:.48rem .73rem}
+.actions{gap:.75rem}.actions a,summary{color:var(--green);font-weight:650;cursor:pointer}
+.note-btn{display:inline-flex;align-items:center;gap:.45rem}
+.badge{background:#ffffff24;padding:.05rem .42rem;border-radius:.4rem;font:650 .82rem/1.4 var(--ui)}
+.selectors{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1.15rem;width:100%;padding-top:.12rem}
+.pick{display:flex;gap:.7rem;align-items:center;justify-content:space-between}
+.pick select{font-weight:700;font-size:1rem;flex:1}
+.pick .index{text-align:right;font-size:.84rem}
+.stage{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1.15rem}
+.level{margin:1.6rem 0 2rem;scroll-margin-top:var(--offset,155px)}
+.rule{display:flex;gap:.9rem;align-items:center;margin-bottom:.85rem}
+.rule:after{content:"";height:1px;background:var(--line);flex:1}
+.sheet{border:1px solid var(--line);border-radius:10px;background:white;padding:clamp(1rem,2vw,1.65rem);min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+[data-count="1"] .level{max-width:850px;margin-inline:auto}
+[data-count="1"] .sheet{padding:clamp(1.1rem,3vw,2.65rem)}
+[data-count="4"] .sheet{padding:1rem}
+[data-count="4"] .stage,[data-count="4"] .selectors{gap:.7rem}
+.sheet p{margin-top:.38rem}
+.sheet .block{margin-top:1rem}
+.sheet .block:first-of-type{margin-top:.75rem}
+.sheet h3{margin-top:.35rem}
+.sheet .castline+.castline{margin-top:1rem;border-top:1px solid #e7e8df;padding-top:.85rem}
+.sheet .foot{margin-top:auto;padding-top:1.2rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5.5rem;margin-top:.55rem;line-height:1.55;font-size:1rem;font-weight:400;cursor:text;color:var(--ink);background:#fdfcf8}
+textarea::placeholder{color:#62736c;opacity:1}
+.notes{background:var(--soft);border:1px solid #cdd8ca;border-radius:12px;padding:clamp(1.1rem,2.4vw,2rem);scroll-margin-top:var(--offset,155px)}
+.notes .fine{margin:.55rem 0 1rem}
+.rating{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
+.rating select{display:block;width:100%;margin-top:.42rem}
+.rating label,.notes label,.feedback{font-weight:650;color:var(--ink)}
+.notes textarea{background:white}
+.notes .write{margin-top:.85rem}
+.feedback{font:600 .93rem var(--ui);color:var(--green)}
+.end{margin:1.25rem 0 2rem;gap:.8rem}
+.fineprint{border-top:1px solid var(--line);padding:1rem 0 2rem;font:500 .86rem/1.5 var(--ui);color:var(--muted)}
+#preview{width:min(820px,94vw);padding:1.35rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+#preview::backdrop{background:#142b22a8}
+#preview textarea{height:50vh;margin:.9rem 0;font:1rem/1.52 var(--ui);white-space:pre-wrap;background:white}
+#preview .fine{margin-top:.6rem}
+#preview h2{font-size:1.5rem}
+.close{font-size:1.25rem}
+.rotate{font:600 .92rem var(--ui)}
+#paper{display:none}
+@media(max-width:1180px){.pick .index{display:none}.actions{gap:.5rem}.nav{gap:.5rem}.switch button{padding:.42rem .57rem}}
+@media(max-width:950px){.navset a{font-size:.89rem}.navset{width:100%}.barinner{gap:.45rem}.nav{align-items:start}.actions a{font-size:.86rem}.rating{grid-template-columns:1fr}.actions{gap:.5rem}.kicker{font-size:.7rem}}
+@media(max-width:760px){.navset a{flex:1;min-width:8rem}.navset>span{font-size:.72rem}.actions a,.pick .index,#swap{display:none}.stage,.selectors{gap:.6rem}.pick select{min-width:0;width:100%}.sheet h3{font-size:1.14rem}h2{font-size:1.25rem}.barinner{padding-block:.48rem}.barinner button{font-size:.83rem}.sheet{padding:1rem}.barinner .actions{margin-left:auto}header{padding-top:1.3rem}.note-btn{gap:.22rem}.barinner .badge{display:none}}
+@media(max-width:510px){.navset a{font-size:.8rem;padding:.45rem;min-width:7rem}.navset{gap:.12rem}.switch{gap:.2rem}.switch button,.barinner button{padding:.41rem .48rem}.tag{font-size:.71rem}.barinner select{font-size:.92rem}.barinner .actions{margin-left:0}.pick .index{display:none}.barinner{gap:.28rem}}
+@media(max-height:480px){.bar{position:static}}
+@media print{body>*:not(#paper){display:none!important}#paper{display:block;color:black;font:11pt/1.45 Georgia,serif}#paper h2{margin:1rem 0}#paper section+section{break-before:page}#paper h3{break-after:avoid;margin:.75rem 0 .2rem}#paper .block{margin-top:.5rem}#paper .tag{color:black}#paper p{margin:.3rem 0;white-space:pre-wrap}}
+.sheet p{white-space:pre-wrap}
+#sets{justify-content:center}
+#sets .navset+.navset{padding-left:1rem;border-left:1px solid var(--line)}
+.sheet .block:first-child{margin-top:.45rem}
+#compare{scroll-margin-top:var(--offset,155px)}
+#review h2{margin-bottom:.35rem}
+#review .write label{display:block}
+#identity{white-space:nowrap}
+#next{margin-left:auto}
+#end{margin-top:1rem}
+#preview .between{flex-wrap:nowrap}
+#preview .flex{margin-bottom:.75rem}
+#jump{font-size:.88rem;max-width:9.5rem}
+#sets .navset a{white-space:nowrap}
+@media(max-width:1030px){#sets .navset+.navset{border:0;padding:0}#sets{justify-content:start}}
+@media(max-width:760px){#sets .navset a{white-space:normal;text-align:center;min-width:0}#jump{font-size:.81rem;padding:.4rem;width:7rem}#identity{font-size:.73rem}}
+@media(max-width:400px){#identity{display:none}#jump{width:6.4rem}.barinner{justify-content:space-between}}
+.prompt.common{margin-top:.9rem;border-color:#91a99c}
+#sets.nav{justify-content:flex-start;gap:.42rem}
+#sets>.kicker{margin-right:auto}
+#sets .navset{width:auto}
+#sets .navset+.navset{border:0;padding-left:0}
+#sets .navset a{white-space:nowrap}
+#reflections{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.9rem}
+.quick{border-block:1px solid #cbd5c5;padding-block:.85rem}
+@media(max-width:760px){#reflections{grid-template-columns:1fr}#sets>.kicker{font-size:.65rem;letter-spacing:.05em}#sets.nav{gap:.2rem}}
+@media(max-width:390px){#sets>.kicker{width:100%}#sets.nav{padding-block:.6rem}}
+</style>
+</head>
+<body>
+<nav class="nav" id="sets" aria-label="Reading sets"></nav>
+<header>
+<div id="edition" class="kicker"></div>
+<h1 id="title"></h1>
+<div class="prompt"><div class="kicker">Original prompt</div><p id="prompt"></p></div>
+<div class="prompt common"><div class="kicker">Shared situation</div><p id="situation">The woman has left her husband and is keeping the address where she is staying secret from him. Her husband is in the store and wants her to come back. She must decide how to leave the store without revealing where she is staying.</p></div>
+<p class="sub"><strong>Four new plans in each set.</strong> <span id="hint"></span> Each set has its own notes. Copy or save them before closing this tab.</p>
+</header>
+<div class="bar">
+<div class="barinner">
+<div class="switch" role="group" aria-label="Reading layout">
+<span class="tag" id="identity"></span>
+<button id="solo">Single</button><button id="pair">Side by side</button><button id="all">All four</button>
+</div>
+<div class="actions">
+<button id="swap" class="rotate">Three &amp; Four</button>
+<select id="jump" aria-label="Jump to section"></select>
+<button class="primary note-btn" id="open">Reading notes <span class="badge" id="count">0</span></button>
+</div>
+<div class="selectors" id="selectors"></div>
+</div>
+</div>
+<main>
+<div id="compare"></div>
+<section id="review" class="notes" aria-labelledby="review-title">
+<h2 id="review-title"></h2>
+<p class="fine">Judge each quality separately. A tie can mean several plans work equally well. Choose “None” if you would pass on all four. Leave anything undecided blank.</p>
+<div class="rating" id="ratings"></div>
+<details class="quick"><summary>Notes by plan · Optional</summary>
+<div id="reflections"></div>
+</details>
+<div id="comments"></div>
+</section>
+<div class="between end" id="end">
+<button id="top">Back to start</button>
+<button id="previewBtn">Review all notes</button>
+<button id="next" class="primary"></button>
+</div>
+<p class="fineprint" id="storage">Your notes stay in this tab. Use Reading notes to copy or save both sets before closing.</p>
+</main>
+<dialog id="preview" aria-labelledby="preview-title">
+<div class="between"><h2 id="preview-title">Reading notes</h2><button id="close" class="close" aria-label="Close">×</button></div>
+<p class="fine">Only filled fields appear below. You can edit them in the reader. Copy or save this text before closing the tab.</p>
+<textarea readonly id="output" aria-label="Notes for both sets"></textarea>
+<div class="flex"><button class="primary" id="copy">Copy all notes</button><button id="save">Save as text</button></div>
+<p class="feedback" id="feedback" role="status"></p>
+</dialog>
+<div id="paper"></div>
+<script type="application/json" id="data">{"groups":[{"group":"A","title":"Extension Twelve","prompt":"Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.","plans":[{"cast":{"person_1":{"name":"Helen Mercer","motivation":"Helen has left her husband after he intercepts her wages and threatens the friend who offers her a room. She wants to reach that room without letting him learn its address."},"person_2":{"name":"Arthur Mercer","motivation":"Arthur wants Helen home before Christmas morning, when his parents expect them both. Convinced that her friend has turned her against him, he intends to follow Helen if she refuses to leave with him."},"person_3":{"name":"Ruth Bell","motivation":"Ruth, the department store’s switchboard operator, wants to finish her Christmas Eve shift without abandoning a caller who sounds frightened. She also needs to protect her job, which she supports her widowed father with."}},"scenes":{"scene_1":{"viewpoint":"Helen Mercer","summary":"In the final minutes of trading on Christmas Eve 1971, Helen crosses the toy department of a city department store, carrying the gloves she has bought for her friend. Through the thinning crowd she sees Arthur at the escalator. He spots her and starts toward her, calling her name. Helen ducks behind a nursery display and lifts a painted toy telephone, hoping to look occupied.","turn":"A real dial tone sounds. The display telephone, marked as disconnected years ago, still reaches the store switchboard.","outcome":"Helen asks the operator not to announce her name and says her husband is looking for her."},"scene_2":{"viewpoint":"Ruth Bell","summary":"Ruth checks the switchboard’s old extension chart and finds the toy display line, which maintenance was supposed to remove during a refit. Helen asks whether there is an exit Arthur cannot watch. Ruth knows the staff door opens onto a service alley, but employees must sign out beside it, and the night porter is already collecting the register.","turn":"Arthur reaches a nearby counter and asks a saleswoman to page his wife. Ruth hears the request relayed over the internal line.","outcome":"Ruth refuses the page, saying the public-address system is closing down, and tells Helen to meet her by the stockroom stairs."},"scene_3":{"viewpoint":"Arthur Mercer","summary":"Arthur searches between the train sets and dolls’ houses. He remembers Helen’s note saying she will collect her things through a solicitor, and resents that she has made their private quarrel someone else’s business. He has checked the bus stops near her workplace for three evenings; tonight he followed her from the glove counter.","turn":"He sees Helen slip through a door marked STAFF ONLY and catches it before it closes.","outcome":"An alarm bell rings as he enters the stairwell. Arthur follows the sound of footsteps upward, certain she is trying to reach the roof exit."},"scene_4":{"viewpoint":"Helen Mercer","summary":"Helen has climbed only one flight before Ruth pulls her into a stockroom. Ruth explains that the roof door is locked and offers her own coat and staff badge. Helen could leave by the front and take a taxi straight to her friend’s house, but Arthur might see the cab or question its driver. She asks Ruth to call a taxi to the railway station instead.","turn":"Arthur’s footsteps stop outside. He calls through the door that he knows Helen is inside and promises not to be angry if she comes home.","outcome":"Helen stays silent while Ruth leads her through a connecting stockroom to the service lift."},"scene_5":{"viewpoint":"Ruth Bell","summary":"Ruth signs herself out at the service door while Helen waits behind a rack of empty delivery cages. The porter goes to investigate the stairwell alarm, leaving them a clear path into the alley. At the corner, the taxi Ruth ordered is waiting. Helen gives the driver the station as Ruth watches Arthur emerge from the store’s front entrance.","turn":"Arthur sees the taxi pull away and runs after it, but a departing delivery lorry blocks his view before he can read its number.","outcome":"At the station Helen waits until the taxi has gone, then takes a bus in the opposite direction from her friend’s street. Ruth returns to the switchboard to report the live display line, and Helen reaches her room without revealing its address."}}},{"cast":{"person_1":{"name":"Evelyn Mercer","motivation":"Evelyn wants to leave the department store without leading her husband to the apartment where her friend is sheltering her."},"person_2":{"name":"Daniel Mercer","motivation":"Daniel wants Evelyn to come home before Christmas morning and believes that persuading her in person will succeed where his letters have failed."},"person_3":{"name":"Ruth Alvarez","motivation":"Ruth, the store’s switchboard operator and Evelyn’s friend, wants to keep her apartment address secret while helping Evelyn get safely away."}},"scenes":{"scene_1":{"viewpoint":"Evelyn Mercer","summary":"On Christmas Eve, 1971, Evelyn finishes buying a toy train for her nephew at a crowded city department store. With ten minutes of trading left, she sees Daniel beside the escalator, scanning shoppers. Three weeks earlier she left him after he opened her mail, followed her to work and threatened to have her dismissed if she did not account for her evenings. She has told him only that she is safe.","turn":"Daniel spots her and pushes through the crowd. Evelyn ducks behind a toy display and lifts an old demonstration telephone, hoping its dead receiver will hide her face.","outcome":"A switchboard operator answers. Startled, Evelyn recognizes Ruth’s voice and whispers that Daniel is in the store."},"scene_2":{"viewpoint":"Ruth Alvarez","summary":"At the switchboard, Ruth sees a lamp glowing on a line marked as disconnected years ago. Evelyn explains where she is. Ruth knows Daniel has visited her apartment building looking for Evelyn, although he did not know which flat was hers. She tells Evelyn to stay on the line while she checks whether the staff exit is clear.","turn":"Before Ruth can call the loading dock, Daniel reaches the toy display. He asks Evelyn to put down the receiver and talk to him.","outcome":"Ruth hears Evelyn set the receiver on the counter. She leaves the connection open and calls the loading dock from another line."},"scene_3":{"viewpoint":"Daniel Mercer","summary":"Daniel tells Evelyn he is sorry and asks her to spend Christmas at home. He has brought the scarf she left behind and offers to drive her wherever she wants afterward. Evelyn asks how he found her. Daniel admits he waited outside her sister’s house and followed her sister to the store, hoping Evelyn would meet her there.","turn":"Evelyn says his apology means little while he is still following her. When he asks for the address where he can send her things, she refuses.","outcome":"The closing announcement sounds. Daniel steps aside, but he stays close enough to follow as Evelyn retrieves the receiver."},"scene_4":{"viewpoint":"Evelyn Mercer","summary":"Ruth reports that the loading dock is closing and a porter can let Evelyn out. Evelyn asks Daniel to leave first; he refuses, saying he needs to know she has somewhere to go. She considers taking a taxi, but Daniel could follow it. Ruth offers to meet her at the dock, where they can ask the porter for help.","turn":"Daniel hears Ruth’s name and realizes Evelyn has been speaking to her. He heads toward the staff stairs, guessing that Ruth will lead him to Evelyn.","outcome":"Evelyn calls after him that she will not come home. She follows at a distance, keeping the toy train and her handbag with her."},"scene_5":{"viewpoint":"Ruth Alvarez","summary":"Ruth reaches the loading dock with the porter as Daniel comes down the stairs. Evelyn arrives behind him and asks the porter to keep Daniel inside until she has gone. Daniel protests, but the porter tells him the staff exit is closed to customers and directs him back upstairs.","turn":"Ruth offers Evelyn her own coat and suggests they leave separately. Evelyn agrees, then asks the porter to call her sister from the dock office and arrange a meeting at a busy railway station.","outcome":"Ruth leaves by the front entrance. Evelyn waits until the porter confirms Daniel has gone, then takes a bus to the station. She will decide with her sister where to spend the night; Daniel has not learned Ruth’s address."}}},{"cast":{"person_1":{"name":"Nora Bell","motivation":"Nora wants to reach her sister's flat without showing her husband where her sister lives. After years of his controlling her money and movements, she has finally left him."},"person_2":{"name":"Martin Bell","motivation":"Martin wants Nora home before Christmas morning, when his parents are due to visit. He believes he can persuade her to return if he can get her alone."},"person_3":{"name":"Evelyn Price","motivation":"Evelyn, the department store's switchboard operator, wants to get the remaining shoppers safely out before closing and catch the last bus to her own family."}},"scenes":{"scene_1":{"viewpoint":"Nora Bell","summary":"On Christmas Eve 1971, Nora buys a toy train in a city department store, a present for her sister's son. Near closing, she sees Martin at the toy department entrance. Three nights ago, he took Nora's keys and threatened to have her committed after she confronted him about intercepting her wages. She left while he slept. Yesterday he appeared at her sister's workplace with a delivery receipt he had taken from Nora's coat; her sister sent him away without giving him the flat's address.","turn":"Martin spots Nora and calls her name. He says he only wants to take her home.","outcome":"Nora slips behind a display, convinced that if he follows her to the flat, he will force his way in and frighten her sister into surrendering her."},"scene_2":{"viewpoint":"Evelyn Price","summary":"At the switchboard, Evelyn answers a call from an extension removed from the directory years ago. Nora is speaking from a display telephone among the toys, a prop supposedly disconnected when the department was refitted. She asks Evelyn not to announce her name and explains that a man is waiting for her.","turn":"Evelyn tests the line and finds it still connects to the board. Through the receiver she hears Martin asking a clerk whether the woman with the train has gone downstairs.","outcome":"Evelyn tells Nora about a staff exit onto the service lane. She agrees to meet her there, though leaving the board unattended could cost her job."},"scene_3":{"viewpoint":"Martin Bell","summary":"Martin searches the aisles while the closing announcement sounds. He remembers Nora accusing him of treating her like a child and tells himself she will calm down once they are home. He has brought her coat, which she left behind, and a spare key to their house.","turn":"A clerk points toward the lifts, but Martin notices the toy train's empty display shelf beside a staff-only door. He hears footsteps beyond it.","outcome":"He takes the stairs down to the service lane, intending to intercept Nora before she can disappear again."},"scene_4":{"viewpoint":"Nora Bell","summary":"Evelyn meets Nora at the staff exit and offers to walk her to the bus stop. Through the wired-glass pane, Nora sees Martin waiting by the lane, holding her coat. Evelyn suggests calling the police, but Nora fears Martin will hear her sister's address if she gives it at the store.","turn":"A delivery lorry backs up to the loading bay, blocking Martin's view of the door. Evelyn knows its driver and asks him to let Nora ride as far as the main road.","outcome":"Nora leaves the wrapped train with Evelyn, promising to collect it later, and climbs into the cab without giving the driver her destination."},"scene_5":{"viewpoint":"Evelyn Price","summary":"Evelyn returns to the switchboard as the lorry pulls away. Martin comes inside and demands to know where Nora has gone. Evelyn says only that Nora has left and does not want a ride. When he asks for the number she called, Evelyn refuses to disclose it.","turn":"Martin waits outside for several minutes, then leaves when the store's security guard locks the doors. The old extension rings again: Nora has reached a public telephone on the main road and calls the store's published number.","outcome":"Nora asks Evelyn to keep the train until after Christmas. She will take a bus in the opposite direction first, then change routes before going to her sister's flat. Evelyn disconnects the display line before catching her bus."}}},{"cast":{"person_1":{"name":"Nora Bennett","motivation":"Nora wants to reach her sister’s apartment without leading her husband there. She also wants to bring home a Christmas present for her six-year-old daughter, who is staying with the sister."},"person_2":{"name":"Daniel Bennett","motivation":"Daniel wants Nora and their daughter back under his control before Christmas morning. He believes that if he can learn where they are staying, he can pressure Nora’s sister into giving them up."},"person_3":{"name":"Ruth Calder","motivation":"Ruth, the department store’s switchboard operator, wants to finish her shift and catch the last bus to her mother’s house. When Nora calls, Ruth also wants to help her leave safely without surrendering the store keys to Daniel."}},"scenes":{"scene_1":{"viewpoint":"Nora Bennett","summary":"On Christmas Eve 1971, Nora buys a doll in the city department store’s toy department, minutes before closing. A week ago, Daniel struck her when she refused to hand over her wages, then threatened to take their daughter away. Nora left that night. Since then, Daniel has intercepted her mail and questioned her sister’s neighbors, so Nora has told no one at the store where she is staying.","turn":"Across the crowded floor, Daniel recognizes Nora’s red coat. He calls her name and pushes toward her.","outcome":"Nora slips behind a model railway display, clutching the wrapped doll. She believes that if Daniel follows her home, he will hurt her sister and take their daughter."},"scene_2":{"viewpoint":"Daniel Bennett","summary":"Daniel searches between the toy counters while clerks begin covering the displays. He has come to the store because Nora once mentioned buying their daughter the doll here. He rehearses an apology, but his real plan is to follow Nora rather than ask for the address outright.","turn":"He spots the red coat moving toward the stairs and catches its wearer by the arm. The startled woman is a stranger.","outcome":"A clerk rebukes him. Daniel releases the woman, then stations himself where he can watch both the stairs and the main lift."},"scene_3":{"viewpoint":"Nora Bennett","summary":"Nora finds an old display telephone in a miniature playhouse. Its faded card says it was disconnected years ago, but when she lifts the receiver, she hears a faint hum. She turns the crank repeatedly until Ruth answers at the switchboard.","turn":"Nora asks for help but refuses to give her name or destination. Ruth says the display line was supposed to have been removed during a renovation; she can come upstairs, but the public doors will soon be locked.","outcome":"Nora agrees to wait beside the playhouse. She keeps her coat on despite its conspicuous color: her purse and the doll’s receipt are in its pockets."},"scene_4":{"viewpoint":"Ruth Calder","summary":"Ruth takes her keys and climbs to toys, where Nora points out Daniel near the lift. Ruth knows a staff exit opens onto a side street, but it is visible from the corner where Daniel could wait. She offers Nora her plain brown cardigan and a route through the stockroom.","turn":"Daniel approaches, claiming Nora is ill and that he must take her home. Nora tells Ruth, within his hearing, that she does not want to go with him.","outcome":"Ruth refuses Daniel access to the stockroom and calls the floor manager over. While Daniel argues, Nora leaves her red coat with Ruth and follows the stockroom passage."},"scene_5":{"viewpoint":"Nora Bennett","summary":"Nora emerges onto the side street in Ruth’s cardigan, carrying the doll under her arm and her purse in her hand. She sees Daniel come out through the main doors and scan the pavement. Rather than take the bus toward her sister’s neighborhood, she walks into a nearby café and waits where she can see the store.","turn":"Daniel searches the bus queue, then gets into his car and drives away. Nora waits another half hour, watching for his return.","outcome":"She telephones her sister from the café without naming the street aloud, then takes a bus in the opposite direction before changing routes. She reaches the apartment after dark and gives her daughter the doll, knowing she will need a safer long-term plan."}}}]},{"group":"B","title":"Extension Twelve","prompt":"Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.","plans":[{"cast":{"person_1":{"name":"Emily Mercer","motivation":"She wants to keep her wages and reach the room where she is staying without leading Daniel to the woman sheltering her."},"person_2":{"name":"Daniel Mercer","motivation":"He wants Emily home and willing to endorse the loan he needs to keep his repair shop open."},"person_3":{"name":"June Bell","motivation":"She wants to help her colleague Emily escape Daniel while protecting the aunt who has taken Emily in."}},"scenes":{"scene_1":{"viewpoint":"Emily Mercer","summary":"On Christmas Eve 1971, Emily collects her weekly wages from the cash office of a city department store. She intends to buy groceries and return to June’s aunt’s spare room. Last week, she discovered Daniel had forged her signature on a shop loan. When she refused to sign its renewal, he struck her, locked her in the kitchen and threatened anyone who helped her leave.","turn":"Through the crowd, Emily sees Daniel watching the cash-office door. She slips into the toy department before he spots her.","outcome":"With trading due to end in minutes, she cannot simply go outside: Daniel knows her coat and might follow her to the room."},"scene_2":{"viewpoint":"June Bell","summary":"At the store switchboard, June answers a signal from the toy department’s display telephone. The instrument was supposed to have been disconnected during a refit years ago, but its old line is still attached. Emily has lifted the receiver and dialed zero from behind a stack of boxed trains.","turn":"Emily whispers that Daniel is in the store. June knows he has already looked for Emily at their old address and believes his threat against anyone who shelters her.","outcome":"June tells Emily to use the staff stair and the loading-ramp door. She promises to keep Daniel occupied without going anywhere near her aunt’s street."},"scene_3":{"viewpoint":"Daniel Mercer","summary":"Daniel searches the toy aisles, imagining that Emily has come for her wages because she needs money to return home. He means to tell her the bank will give them another chance if she signs; he has brought the renewal papers in his pocket.","turn":"June approaches carrying Emily’s red coat, which Emily left in her staff locker. June says Emily will talk to him at the bus depot, away from the store.","outcome":"Daniel distrusts June, but the coat persuades him that she has spoken to Emily. With no better lead, he follows her toward the front doors."},"scene_4":{"viewpoint":"June Bell","summary":"June walks Daniel through the closing crowd, keeping the coat visible. He demands the address where Emily has been staying. June says she does not have permission to give it to him and repeats that Emily wants him to wait at the depot.","turn":"Outside, Daniel tries to take the coat and turn back. June steps beside a police kiosk and says loudly that he is frightening her.","outcome":"A constable looks over. Daniel lets go, and June keeps walking toward the depot. She will not go to her aunt’s house tonight."},"scene_5":{"viewpoint":"Emily Mercer","summary":"Emily descends the staff stair while the closing announcement echoes through the store. At the loading-ramp door, she waits until a delivery lorry pulls away, then steps into the cold without her coat. She takes one bus across the city and watches the passengers as she changes to another.","turn":"At the second stop, a man in Daniel’s dark hat gets off behind her. Emily stays under the streetlamp until he passes and turns into a public house.","outcome":"She walks the remaining blocks only after checking the street again. She reaches June’s aunt’s room with her wages and her address still secret; tomorrow she will seek advice about the forged loan."}}},{"cast":{"person_1":{"name":"Lena Ward","motivation":"A toy-department clerk, Lena wants her wages to pay for a room where her husband cannot find her."},"person_2":{"name":"Daniel Ward","motivation":"Lena’s husband wants her home before Christmas and believes a private conversation will persuade her to return."},"person_3":{"name":"Evelyn Price","motivation":"The store’s switchboard operator wants to help her colleague leave safely without losing her own job."}},"scenes":{"scene_1":{"viewpoint":"Lena Ward","summary":"At 5:51 on Christmas Eve, 1971, Lena returns to the toy department of the Chicago store for her weekly pay envelope. She sees Daniel searching the aisle below and ducks behind a dollhouse display. Last month she discovered he had borrowed against their savings to cover gambling debts; when she left, he broke the lock on her sister’s door looking for her.","turn":"Lena lifts a display telephone to shield her face and hears a dial tone. She dials the switchboard.","outcome":"Evelyn answers, astonished: the display line was supposed to have been disconnected during a refit five years earlier."},"scene_2":{"viewpoint":"Evelyn Price","summary":"Lena whispers that Daniel must not learn where she is living. Her pay envelope is still in the wages office, and the store closes at six. Evelyn gets a clerk to cover the board, collects the envelope and considers how to get it upstairs without leading Daniel to Lena.","turn":"From the public-address microphone, Evelyn announces that Mr. Ward’s wife is waiting for him at the delivery entrance. The lie may cost Evelyn her job if her supervisor hears it.","outcome":"Daniel heads toward the back of the store. Evelyn takes the envelope to the toy department."},"scene_3":{"viewpoint":"Daniel Ward","summary":"Daniel waits beside the delivery doors, rehearsing his apology. He has paid off part of the debt and wants Lena to see that he can put things right. He tells himself he broke her sister’s lock because nobody would tell him whether Lena was safe.","turn":"A delivery driver comes through, but Lena does not. Daniel realizes the announcement could have been meant to draw him away.","outcome":"He hurries back upstairs, angry at being deceived and determined to speak to Lena before she disappears into the closing crowd."},"scene_4":{"viewpoint":"Evelyn Price","summary":"Evelyn finds Lena among the boxed trains and hands her the wages. They plan to leave by the main doors with the last customers, then separate before Lena travels anywhere near her room. Before they reach the escalator, Daniel appears and asks Lena to come home.","turn":"When Lena refuses, he catches her arm and demands to know where she is staying. Evelyn sees a floor guard at the far end of the aisle.","outcome":"Lena pulls free. Rather than risk Daniel following them quietly, Evelyn calls the guard over."},"scene_5":{"viewpoint":"Lena Ward","summary":"Daniel insists the matter is private. Lena tells the guard about the broken lock and says she does not want her husband to follow her. The guard asks Daniel to remain and give his account while Evelyn accompanies Lena downstairs.","turn":"Daniel could push past the guard, but other shoppers are watching. He stays, protesting that he only wants to talk.","outcome":"Lena leaves through the crowded main doors. She takes a bus away from her room, watches for Daniel, then waits in a church before changing buses. She reaches her lodging without revealing its address."}}},{"cast":{"person_1":{"name":"Martha Vale","motivation":"Collect the wages she needs to support herself while keeping her sister’s address from her husband."},"person_2":{"name":"Eleanor Price","motivation":"Help her friend Martha leave safely without abandoning her post at the department-store switchboard."},"person_3":{"name":"Daniel Vale","motivation":"Bring Martha home before she exposes the debts he has incurred in her name."}},"scenes":{"scene_1":{"viewpoint":"Martha Vale","summary":"Minutes before a Chicago department store closes on Christmas Eve, 1971, Martha collects her final pay packet from the office. She has left Daniel after he locks her in their apartment and strikes her for refusing to sign another loan. Her sister has recently moved, and Martha has found refuge at her new flat.","turn":"Crossing the toy department, Martha sees Daniel coming up the escalator. She thought he was working late; instead, he has guessed she needs her wages.","outcome":"She pockets the cash and hides behind a display while shoppers and clerks converge on the exits."},"scene_2":{"viewpoint":"Martha Vale","summary":"Martha cannot go straight to her sister’s flat: Daniel knows her sister took her in once before and has threatened to hurt anyone who helps her again. A toy display includes an old desk telephone marked NOT IN SERVICE. With Daniel searching nearby, she lifts its receiver and asks for the switchboard.","turn":"Eleanor answers. The phone was supposed to have been disconnected years ago, but its old internal line still reaches the board.","outcome":"Martha whispers that Daniel is in the store. She asks Eleanor to get help without announcing her sister’s name or address."},"scene_3":{"viewpoint":"Daniel Vale","summary":"Daniel watches the last customers pass and notices Martha’s coat behind the toy shelves. He has spent two days rehearsing an apology, but he is also frightened that she will tell the bank about the loans. He approaches with his hands visible and promises to settle everything if she comes home.","turn":"Martha refuses. Daniel spots her handbag and reaches for it, believing it may contain the address where she is staying.","outcome":"She lets him take the bag rather than struggle. Her wages are in her coat, and she has written down no address."},"scene_4":{"viewpoint":"Eleanor Price","summary":"At the switchboard, Eleanor calls the doorman and asks him to bring in the police officer directing traffic outside. She then uses the store’s internal loudspeaker to request a clerk at the toy-department desk, hoping to draw witnesses without naming Martha. Through the still-open telephone line, she hears Daniel demanding that Martha come with him.","turn":"Daniel finds only Martha’s old identification in the handbag. Furious, he warns that her sister cannot keep her hidden forever.","outcome":"Martha runs toward the staff stairs as clerks arrive. Daniel follows her down to the lobby."},"scene_5":{"viewpoint":"Martha Vale","summary":"The officer reaches the lobby in time to hear Daniel threatening to make Martha return. Martha tells the officer about the assault and asks to be escorted to the police station, not home. Daniel insists it is a private matter, but the officer separates them and takes his name.","turn":"At the station, Martha sees Daniel waiting across the street. Leaving for her sister’s flat would still lead him there, even if he cannot force her into his car.","outcome":"She calls her sister with a warning and asks the desk officer to help her find somewhere else to stay. For tonight, she remains inside."}}},{"cast":{"person_1":{"name":"Lydia Mercer","motivation":"Lydia wants to protect her sister’s address and keep control of her wages after leaving Frank."},"person_2":{"name":"Frank Mercer","motivation":"Frank wants Lydia home before she tells the bank he forged her signature on a loan."},"person_3":{"name":"Joan Bell","motivation":"Joan, the store’s switchboard operator, wants to get Lydia safely out, even if helping her jeopardizes her job."}},"scenes":{"scene_1":{"viewpoint":"Lydia Mercer","summary":"On Christmas Eve in 1971, Lydia collects a layaway toy for her nephew at a Manchester department store. The closing announcement sounds as she spots Frank between the crowded counters. She left him four days ago, after discovering the loan papers; he knows she is staying with her sister but has never visited her sister’s new flat.","turn":"Frank has found the collection slip Lydia left at home. He blocks the nearest aisle and asks her to come back.","outcome":"Lydia slips behind a model railway display, but sees him watching the exits."},"scene_2":{"viewpoint":"Lydia Mercer","summary":"Beside the railway stands an old display telephone, with a notice saying it was disconnected years ago. Lydia lifts the receiver to look busy while Frank searches nearby. To her surprise, she hears a dial tone and dials the switchboard.","turn":"Joan answers. Lydia whispers who she is, explains that Frank must not follow her, and asks whether another way out exists.","outcome":"Joan realizes the demonstration line is still connected despite the notice. She tells Lydia to stay where she is while she checks the staff route."},"scene_3":{"viewpoint":"Joan Bell","summary":"From the switchboard, Joan calls the goods entrance and learns that its attendant is letting the last delivery staff out. He agrees to admit a customer accompanied by Joan. The operator can leave her board once the store closes, but the route passes within sight of the toy counter.","turn":"Frank reaches the switchboard desk and asks Joan to page Lydia. He says his wife is upset and needs taking home.","outcome":"Joan refuses to give him Lydia’s location. When he returns to the sales floor, she calls the display phone with a plan."},"scene_4":{"viewpoint":"Lydia Mercer","summary":"Joan tells Lydia to meet her beside the staff staircase after the final announcement. Before Lydia can move, Frank finds her. He promises to sort out the loan if she comes home quietly, then warns that the bank may hold her responsible too.","turn":"Lydia says she will speak to the bank herself after Christmas. Frank grabs her parcel, insisting that they leave together.","outcome":"Over the loudspeaker, Joan pages Frank to the parcel desk, saying his wife is waiting there. Startled, he loosens his grip, and Lydia takes the toy and slips into the crowd."},"scene_5":{"viewpoint":"Joan Bell","summary":"Joan meets Lydia at the staircase and escorts her through the stockroom to the goods entrance. Outside, shoppers and staff are spilling onto the pavement. Frank appears at the front doors, searching faces, while Lydia hesitates behind a delivery van.","turn":"Rather than take a cab straight to her sister’s, Lydia joins the crowd heading toward the bus interchange. Joan stays by the entrance long enough to see Frank turn back toward the store.","outcome":"After checking that no one follows her, Lydia boards a bus. Her marriage and the forged loan remain unresolved, but her sister’s address is still safe."}}}]}]}</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const {groups} = JSON.parse(get('data').textContent);
+const names = ['Plan One','Plan Two','Plan Three','Plan Four'];
+const levels = ['Characters','Scene 1','Scene 2','Scene 3','Scene 4','Scene 5'];
+const fields = ['Human feel','Suspense','Creative potential','Motives and evidence','Choices and consequences','Worth keeping'];
+const labels = groups.map(g => 'Set '+g.group[0]+' · '+g.title);
+const key = 'openHollywood.ak.ea8d564b.v1';
+let notes = {}, active, order, cols, wanted = 2, widthMode;
+const layouts = {1:'solo', 2:'pair', 4:'all'};
+const maxCols = () => innerWidth<=760 ? 1 : innerWidth<1120 ? 2 : 4;
+const box = (parent, tag, css='', txt='') => {
+  const e = document.createElement(tag);
+  if(css) e.className=css;
+  if(txt) e.textContent=txt;
+  parent.append(e);
+  return e;
+};
+const makeOptions = (select, list) => list.forEach((n,i) => select.add(new Option(n,String(i))));
+const groupId = () => groups[active].group;
+function localOnly() {
+  get('storage').textContent='Storage is unavailable. Copy or save notes before reloading or closing.';
+}
+try {
+  const saved = JSON.parse(sessionStorage.getItem(key));
+  if(saved && typeof saved==='object' && !Array.isArray(saved)) notes=saved;
+} catch {localOnly()}
+const count = () => get('count').textContent=Object.keys(notes).length;
+function bind(el,id,cb) {
+  const k=groupId()+'/'+id;
+  el.dataset.note=k;
+  el.value=notes[k] || '';
+  el.oninput=() => {
+    if(el.value.trim()) notes[k]=el.value; else delete notes[k];
+    try {sessionStorage.setItem(key,JSON.stringify(notes))} catch {localOnly()}
+    count();
+    if(cb) cb(el.value.trim());
+  };
+}
+function renderNotes() {
+  const lines=['Experiment AK · Blind reading'];
+  groups.forEach((g,i) => {
+    const content=[];
+    function push(id,heading) {
+      const text=notes[g.group+'/'+id];
+      if(text) content.push(heading+' — '+text.trim());
+    }
+    names.forEach((name,j) => levels.forEach((level,l) => push(j+'/'+l,name+' · '+level)));
+    names.forEach((name,j) => push('p'+j,name+' · Overall'));
+    fields.forEach((field,k) => push('r'+k,field));
+    if(content.length) lines.push('',labels[i],...content);
+  });
+  return lines.join('\n');
+}
+function preview() {
+  const empty=Object.keys(notes).length===0;
+  get('output').value=empty?'':renderNotes();
+  get('feedback').textContent=empty?'Add a scene note or a judgment in the reader to get started.':'';
+  get('save').disabled=get('copy').disabled=empty;
+  get('preview').showModal();
+}
+get('open').onclick=get('previewBtn').onclick=preview;
+get('close').onclick=()=>get('preview').close();
+get('copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(get('output').value);
+    get('feedback').textContent='Copied all notes.';
+  } catch {
+    get('output').focus();get('output').select();
+    get('feedback').textContent='The browser blocked copying. The text is selected. Press Ctrl+C or use Copy.';
+  }
+};
+get('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([get('output').value+'\n'],{type:'text/plain;charset=utf-8'}));
+  a.download='Experiment-AK-notes.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+function review() {
+  get('review-title').textContent=labels[active];
+  get('ratings').replaceChildren();
+  get('comments').replaceChildren();
+  fields.slice(0,3).forEach((name,i)=>{
+    const label=box(get('ratings'),'label','',name);
+    const select=box(label,'select');
+    select.add(new Option('Undecided',''));
+    [...names,'Tie','None'].forEach(n=>select.add(new Option(n,n)));
+    bind(select,'r'+i);
+  });
+  get('reflections').replaceChildren();
+  names.forEach((name,j)=>{
+    const label=box(get('reflections'),'label','',name);
+    const input=box(label,'textarea');
+    input.placeholder='What stood out?';
+    input.rows=3;
+    bind(input,'p'+j);
+  });
+  const prompts=[
+    'What did you understand about the separation? Which detail gave you that impression?',
+    'What would it cost her if he found her? Which action made you believe it?',
+    'What would you keep or change? Mention any repeated choices or gaps in the story.'
+  ];
+  prompts.forEach((question,i)=>{
+    const label=box(box(get('comments'),'div','write'),'label','',question);
+    const input=box(label,'textarea');
+    input.placeholder='Optional notes · Include the plan number';
+    input.rows=3;
+    bind(input,'r'+(i+3));
+  });
+}
+function section(parent,plan,l) {
+  if(l===0) {
+    for(const person of Object.values(plan.cast)) {
+      const row=box(parent,'div','castline');
+      box(row,'h3','person',person.name);
+      box(row,'p','motivation',person.motivation);
+    }
+  } else {
+    const s=plan.scenes['scene_'+l];
+    box(parent,'h3','viewpoint',s.viewpoint);
+    box(parent,'p','summary',s.summary);
+    for(const k of ['turn','outcome']) {
+      const block=box(parent,'div','block');
+      box(block,'div','kicker',k==='turn'?'Turn':'Outcome');
+      box(block,'p',k,s[k]);
+    }
+  }
+}
+function render() {
+  const g=groups[active];
+  widthMode=maxCols();
+  cols=Math.min(wanted,widthMode);
+  document.body.dataset.count=String(cols);
+  document.body.style.setProperty('--cols',String(cols));
+  Object.entries(layouts).forEach(([x,id])=>{
+    get(id).hidden=+x>maxCols() || maxCols()===1;
+    get(id).setAttribute('aria-pressed',String(+x===cols));
+  });
+  get('hint').textContent=cols===1?'Use the selector to switch plans.':cols===4?'Read the matching scenes across each row.':'Choose any two plans to compare, then switch to the other pair.';
+  get('swap').hidden=cols!==2;
+  get('swap').textContent='Show '+order.slice(2).map(n=>names[n].slice(5)).join(' & ');
+  const root=get('compare'), pick=get('selectors');
+  pick.replaceChildren();root.replaceChildren();
+  order.slice(0,cols).forEach((n,i)=>{
+    const label=box(pick,'div','pick');
+    const select=box(label,'select');
+    select.setAttribute('aria-label','Plan in column '+(i+1));
+    makeOptions(select,names);select.value=String(n);
+    select.onchange=()=>{
+      const other=order.indexOf(+select.value);
+      [order[i],order[other]]=[order[other],order[i]];
+      changeLayout();
+      pick.querySelectorAll('select')[i].focus({preventScroll:true});
+    };
+    box(label,'span','index','Set '+g.group+' · '+g.title);
+  });
+  levels.forEach((level,l)=>{
+    const row=box(root,'section','level');
+    row.id='level'+l;
+    box(row,'h2','rule',level);
+    const stage=box(row,'div','stage');
+    order.slice(0,cols).forEach(n=>{
+      const sheet=box(stage,'article','sheet');
+      sheet.dataset.plan=String(n);
+      sheet.setAttribute('aria-label',names[n]+' · '+level);
+      box(sheet,'div','tag',names[n]);
+      section(sheet,g.plans[n],l);
+      const detail=box(sheet,'details','foot');
+      const summary=box(detail,'summary');
+      const label=l===0?'Character notes':'Scene notes';
+      const show=v=>summary.textContent=v?label+' · Added':label;
+      const input=box(detail,'textarea');
+      input.rows=3;input.placeholder='Your first impression';
+      input.setAttribute('aria-label',g.group+' · '+names[n]+' · '+level);
+      bind(input,n+'/'+l,show);show(input.value);
+    });
+  });
+  offset();
+}
+function offset() {
+  const bar=document.querySelector('.bar');
+  const top=getComputedStyle(bar).position==='sticky'?bar.offsetHeight+14:12;
+  document.documentElement.style.setProperty('--offset',top+'px');
+  return top;
+}
+function changeLayout() {
+  const rows=[...document.querySelectorAll('.level,#review')];
+  const top=offset();
+  const row=rows.find(e=>e.getBoundingClientRect().bottom>top+8);
+  const keep=row && rows[0].getBoundingClientRect().top<=top+5;
+  render();
+  if(keep) get(row.id).scrollIntoView();
+}
+for(const [x,id] of Object.entries(layouts)) get(id).onclick=()=>{
+  wanted=+x;
+  if(wanted===4) order=[0,1,2,3];
+  changeLayout();
+};
+get('swap').onclick=()=>{order=[...order.slice(2),...order.slice(0,2)];changeLayout()};
+get('top').onclick=()=>window.scrollTo(0,0);
+makeOptions(get('jump'),['Go to…',...levels,'Judgments']);
+get('jump').onchange=e=>{
+  const n=+e.target.value;
+  e.target.selectedIndex=0;
+  if(n) get(n===7?'review':'level'+(n-1)).scrollIntoView();
+};
+box(get('sets'),'div','kicker','Experiment AK · Blind reading');
+for(const set of ['A','B']) {
+  const nav=box(get('sets'),'div','navset');
+  for(const g of groups.filter(g=>g.group.startsWith(set))) {
+    const a=box(nav,'a','','Set '+g.group);
+    a.href='#'+g.group;
+    a.setAttribute('aria-label','Set '+set+' · '+g.title);
+  }
+}
+function loadGroup() {
+  active=Math.max(0,groups.findIndex(g=>g.group===location.hash.slice(1)));
+  const g=groups[active];
+  document.querySelectorAll('#sets a').forEach(a=>{
+    if(a.hash==='#'+g.group) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  document.title=labels[active]+' · Experiment AK';
+  get('edition').textContent='Suspense     /     Set '+g.group+'     /     '+(active+1)+' of '+groups.length;
+  get('identity').textContent='Set '+g.group;
+  get('title').textContent=g.title;
+  get('prompt').textContent=g.prompt;
+  get('next').textContent=active===groups.length-1?'Finish & review notes':'Next · '+labels[active+1]+' →';
+  get('next').onclick=active===groups.length-1?preview:()=>{location.hash=groups[active+1].group};
+  order=[0,1,2,3];
+  render();review();count();
+  const paper=get('paper');
+  paper.replaceChildren();
+  g.plans.forEach((plan,n)=>{
+    const s=box(paper,'section');
+    box(s,'h2','',labels[active]+' · '+names[n]);
+    box(s,'p','',g.prompt);box(s,'p','',get('situation').textContent);
+    levels.forEach((label,l)=>{
+      box(s,'h3','tag',label);
+      section(s,plan,l);
+    });
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',loadGroup);
+window.addEventListener('resize',()=>{if(widthMode!==maxCols()) changeLayout();else offset()});
+new ResizeObserver(offset).observe(document.querySelector('.bar'));
+loadGroup();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "study": "Experiment AK",
+  "date": "2026-12-25",
+  "status": "generation, blind reading, reveal and editorial review complete",
+  "local_record_directory": "data/diagnostics/terra-reasons-for-hiding-ak-2026-12-25",
+  "protocol_sha256": "ea8d564b1ef76ce72c4ee914d44398bb91edc2d6dc3a8651558f05ff759ce11a",
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "limits": {
+    "seconds_per_call": 300,
+    "calls": 8,
+    "technical_retries": 0,
+    "max_concurrent": 3,
+    "provider_usd": "0.40",
+    "per_call": "0.05",
+    "per_batch": "0.20",
+    "unreceipted": "full slot"
+  },
+  "pricing_version": "openai-standard-2026-11-28",
+  "usage": {
+    "standard": {
+      "calls": 4,
+      "valid": 4,
+      "receipts": 4,
+      "missing": 0,
+      "input": 2672,
+      "cached": 0,
+      "output": 4323,
+      "reasoning": 0,
+      "reported_reasoning_calls": 4,
+      "median_generation_ms": 18899.0,
+      "total_generation_ms": 75863,
+      "estimated_usd": "0.024955",
+      "counted_usd": "0.024955",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ]
+    },
+    "high": {
+      "calls": 4,
+      "valid": 4,
+      "receipts": 4,
+      "missing": 0,
+      "input": 2672,
+      "cached": 0,
+      "output": 11155,
+      "reasoning": 7334,
+      "reported_reasoning_calls": 4,
+      "median_generation_ms": 44447.0,
+      "total_generation_ms": 189304,
+      "estimated_usd": "0.059115",
+      "counted_usd": "0.059115",
+      "calls_with_reasoning": 4,
+      "reasoning_range": [
+        1552,
+        2272
+      ]
+    },
+    "total": {
+      "calls": 8,
+      "valid": 8,
+      "receipts": 8,
+      "missing": 0,
+      "input": 5344,
+      "cached": 0,
+      "output": 15478,
+      "reasoning": 7334,
+      "reported_reasoning_calls": 8,
+      "median_generation_ms": 31326.5,
+      "total_generation_ms": 265167,
+      "estimated_usd": "0.08407",
+      "counted_usd": "0.08407"
+    }
+  },
+  "technical_retries": 0,
+  "checks": {
+    "standard_verified_before_high": true,
+    "matched_configurations_except_reasoning_and_temperature": true,
+    "method_difference_only_three_questions": true,
+    "questions_at_initial_generation": true,
+    "prior_story_and_editor_notes_excluded_from_requests": true,
+    "independent_repeats_of_same_body_per_setting_method": 2,
+    "validated_outputs": 8,
+    "receipts_recalculated": 8,
+    "distinct_plan_texts": 8,
+    "word_range": [
+      528,
+      655
+    ],
+    "self_reported_conflicts": 0,
+    "viewpoint_name_mismatches": 0,
+    "blind_positions_verified": 8,
+    "design_and_editorial_notes_held_back": true,
+    "original_prompt_unchanged": true,
+    "tracker_and_handoff_links_checked": true
+  },
+  "offline_chrome": {
+    "groups": 2,
+    "cast_records": 24,
+    "scenes": 40,
+    "widths": [
+      1440,
+      1280,
+      1120,
+      1024,
+      900,
+      768,
+      640,
+      390,
+      320
+    ],
+    "passed": [
+      "all rendered fields checked against plans",
+      "switching and jumping",
+      "notes by scene, plan and set",
+      "same-tab reload",
+      "mocked clipboard success and blocked clipboard fallback",
+      "text download",
+      "print view",
+      "no network requests"
+    ]
+  },
+  "public_sha256": {
+    "README.md": "47f2ac56119f1129beb9430690f04e2e9358f4f9f3611b54619c2ad1f8e2a363",
+    "plans.json": "9fd34771b6a5e83a5e5aa4c3502f044f025516a130db17513489254115710fa1",
+    "reader.html": "b12fead064f0272a889d16709e173588c8672ac07c53f39e394efa7c6532ed87",
+    "reveal.json": "b1e0dcf43052a2a9e239dd15de6cd81c77d7d833049d7b3747ba673fd26f211c",
+    "reveal.html": "1d67dca1cfdfa340f7d9c32789bd7ccbbae84eb6936ac25f61288f76f5f4061a"
+  },
+  "local_sha256": {
+    "protocol.json": "ea8d564b1ef76ce72c4ee914d44398bb91edc2d6dc3a8651558f05ff759ce11a",
+    "design.json": "54dcf79c90bffdca3e3d3b60ad2e72c84ab01dd966fd71910be15e74af15c65f",
+    "source.json": "ec51df56804e7569610cbaf65b7c1c45fbd99a534da6ceadf6a24a0779683314",
+    "situations.json": "e17224ee0bb3497c40b30a19cbd2d48d427a58930ca1fcfa339d19fc6e9f655c",
+    "criteria.json": "a9a1d2f0d449ff0a45c661cd73d82043511a16d7cb7a304830566a13debd1f6e",
+    "records.json": "7c8e9f054ddeb237f6cb2d842157b798ea18bc44b735ddfd7a4f9bd8c539613a",
+    "key.json": "871e0e8a27016cfd076dfde014deabd6467737d8ced4fc88e5c235f87745ea19",
+    "study.py": "0232744b92080bdf88379c8f30968a91751971b03f4ac49a123c80d609dc25bf",
+    "audit.py": "726591b2a7a497ab4f7bec2380b6cdf42105c6a792043a5575085fe7879860cf",
+    "standard.complete.json": "79dccae8156cb4607ea512075d8263a4ac495ffff0bb77a906f1f6f9e4378b15",
+    "standard.verified.json": "d80f624ff2c96e4e69f11c174f65ea181e7b865cd5f5aede26e81b2fd14af23f",
+    "high.complete.json": "165fae2b15bfd4973fb3ca8cf6bd9b69954ea7d77c308e8b8bda840c570c30f9",
+    "reader-template.html": "d552c2a5da86eb4b9c0ed21e2cf38b5b0e2a5aafc9342fe16159e17d14af345e",
+    "reader-test.cjs": "4c710cc32c498bb6f13c961d58b98bd3e3284cd482d14b5f77c8387e536447f6",
+    "editor-first-reading.json": "1bb6cfc65ff12c1cc8f9b0c9c7648627dff6df19e2bfcc5a77e31292466d02df"
+  },
+  "review": {
+    "producer_notes_sha256": "116db5bc8057b1dbb8a7e334bb86af4e14583af3ea02ae9911badfe8ba06ae40",
+    "producer_notes_file": "producer-first-reading.txt",
+    "reviewed_positions": 8,
+    "overall_entries": 8,
+    "scene_entries": 39,
+    "scene_entry_missing": [
+      "A3 scene 4"
+    ],
+    "character_entries": 3,
+    "ratings": 6,
+    "closing_notes": 2,
+    "assignment_and_design_note_checks": 8,
+    "first_reading_matches_frozen_snapshot": true,
+    "original_reader_and_plans_unchanged": true,
+    "additional_calls": 0,
+    "checks": [
+      "original snapshot hashes",
+      "raw producer notes archived verbatim",
+      "group ratings and plan coverage",
+      "method and setting for all eight plans",
+      "wage visits, prior strikes, credit conflicts, bus endings against scene text",
+      "offline reveal, anchor navigation and mobile widths",
+      "report and tracker links"
+    ],
+    "generation_snapshot_sha256": {
+      "generation-verification.json": "21b7c49e52cb4b572e00d87575c310a0848ce4832ed98e7603c2d1ffa97401cf",
+      "generation-README.md": "c1858ed6fc3e90a108c778bc72db327c48c5d92a458ddb2f84e621dad558bcb7"
+    }
+  }
+}
