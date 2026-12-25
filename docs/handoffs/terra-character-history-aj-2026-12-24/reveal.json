@@ -1,0 +1,295 @@
+{
+  "study": "Experiment AJ",
+  "date": "2026-12-25",
+  "reading": "The reader confirmed all four plans in every group were considered. The three ratings are recorded at group level. Comments summarize the submitted notes. Individual alternatives were not scored separately.",
+  "method": "After opening the assignments I compared the plans, asking what each history changes when removed. The observations are editorial judgments. The design notes are Terra’s recorded output. An original is a reused reference, with no AJ generation setting.",
+  "brief": {
+    "situations": {
+      "extension": "A woman who has been in hiding must decide how to get out of the store without giving away where she has been staying. Someone who wants her to come back is there.",
+      "bill": "One of the grown children has the chance to work alone. The family has to decide whether, and in what form, the act can go on."
+    },
+    "prompts": {
+      "intro": "Develop one complete five-scene plan for a short story. Preserve every explicit requirement in the writing prompt. Use the decision situation as your starting point. Everything invented beyond the prompt is open to change, including relationships, timing, actions, and the ending.",
+      "present": "Choose two people whose interests collide. Build the strongest conflict available in the present situation. What happens during this story that each understands differently? What does each want the other to do now? Let that immediate pressure drive the choices. Do not invent an additional incident or history from before the story to explain them. The supplied circumstances can stand.",
+      "history": "Choose two people whose interests collide. Invent one specific prior event that could shape their conflict. What happened between them before the opening that each remembers differently? What does each believe the other now owes them? Let that history drive choices in the present. Carry the necessary clues into the story itself.",
+      "common": "Find one moment where both act on those beliefs and neither can get what they want without costing the other something. Show the first sign a reader could notice and a later decision the pressure changes. Follow its consequences to an ending that belongs to this genre, time and place. Give the characters room to surprise us.\n\nReturn a short factual design note naming the event or pressure and the choices it affects, then the complete plan. Use three main characters, each with a full name and a concrete motivation. For each of five scenes give the viewpoint character's exact cast name, the action in the summary, the turn, and the outcome. Aim for 500 to 600 words across the cast and scenes. Write a specific, readable plan in present tense. Keep the plan self-contained. No labels about the writing task, design commentary, title, analysis or alternative versions in the plan. Separately list any conflict with an explicit prompt requirement, or return an empty list if there is none."
+    }
+  },
+  "groups": [
+    {
+      "group": "A1",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "batch": "standard",
+      "ratings": {
+        "human_feel": "None",
+        "genre_effect": "None",
+        "creative_potential": "None"
+      },
+      "reader_summary": "All three ratings were None. The demonstration raises a question about Nora’s trust in Evelyn but leaves the six-month separation, danger to the boy and decision to shop unexplained. In the saved plan the family’s knowledge of Winnie’s work and Des’s arrival in the wrapping room need attention.",
+      "plans": [
+        {
+          "position": 1,
+          "arm": "history_2",
+          "setting": "standard",
+          "call": 3,
+          "plan_sha256": "72a9880ec00f4177051d9bc96d558de0f7b1626737d6a837e5adf20d9ef04f47",
+          "design_note": "A disputed rescue during a 1968 police raid drives the sisters’ conflict. Their competing beliefs shape the switchboard call, the choice of exit and the final exchange.",
+          "writer_reported_conflicts": [],
+          "label": "Nora and the guard",
+          "evidence": "Scene 1 puts Evelyn beside another uniformed man. After the raid, Nora has reason to fear what name her sister might give him. In Scene 3 Evelyn can summon the guard but sends him the wrong way. In Scene 5 Nora comes to the house alone.",
+          "comparison": "Without the raid, Nora still wants to protect her son, a guard still approaches and their mother is still dying. The old incident makes Evelyn’s gesture meaningful. The same exit and visit remain available. Neither the immediate threat nor the six months of hiding follows from it. Compared with Winnie, Nora has a stronger reason to go back and a weaker reason to be at the store."
+        },
+        {
+          "position": 2,
+          "arm": "original",
+          "setting": null,
+          "call": null,
+          "plan_sha256": "a5a368e98558fe0a6ec45ccfc588843eec1376c3e8ecda38ab6d4197521e7b43",
+          "design_note": null,
+          "writer_reported_conflicts": null,
+          "label": "The saved plan · Winnie and Des",
+          "evidence": "In Scene 1 Winnie takes a risk to collect wages. In Scene 4 Des has bolted the yard door. In Scene 5 his threat becomes visible to two van drivers because Pat throws the box through the gap.",
+          "comparison": "Des can know the store without knowing which room Winnie worked in. His appearance in the right room ahead of her is the larger gap. The former job explains the trip to the store better than the new plans explain theirs. Des’s behaviour shows coercion, but the incident that made Winnie leave is open."
+        },
+        {
+          "position": 3,
+          "arm": "history_1",
+          "setting": "standard",
+          "call": 4,
+          "plan_sha256": "c5de162bc73ec26e998adc7eb0138ff4644e6d69cadae9c1971117c50b00fb13",
+          "design_note": "A disputed escape from a locked flat shapes both women’s choices: one seeks help without exposing her refuge, while the other must choose between bringing her home and protecting her.",
+          "writer_reported_conflicts": [],
+          "label": "Evelyn and Margaret · the locked room",
+          "evidence": "In Scene 3 Margaret says she saved Evelyn from a fire. Evelyn says Margaret took her wages and locked her in. In Scene 4 the memory of being carried through smoke makes Evelyn hesitate when Margaret offers her a coat. Margaret then reaches for the address.",
+          "comparison": "Remove the fire and the hesitation loses its force. The taking of wages and control over the door give the flight more substance than the suitcase dispute or the saved plan’s unexplained separation. The rescue lets gratitude and fear coexist. The convenient address slip and sudden decision to stop following still need work."
+        },
+        {
+          "position": 4,
+          "arm": "present",
+          "setting": "standard",
+          "call": 6,
+          "plan_sha256": "61fe126b5840626c20c6f3daffb275a6b8d3eb4fedeefe56c2ba88776d4bec45",
+          "design_note": "A call from a supposedly disconnected display telephone exposes a woman in hiding. The closing store forces her to choose between accepting help that may reveal her lodging and leaving through a route controlled by the person seeking her return.",
+          "writer_reported_conflicts": [],
+          "label": "Nora and Daniel · the suitcase",
+          "evidence": "When Daniel grabs the suitcase in Scene 4, Nora lets it go. The operator returns the envelope unread. Nora later gives up the suitcase key and gets out while Daniel looks at it.",
+          "comparison": "The present gives Nora a cost and shows Daniel pursuing her despite his reassurances. The key buys a moment, though what is at risk in the envelope remains unclear. No new prior incident was allowed."
+        }
+      ]
+    },
+    {
+      "group": "A2",
+      "title": "Second on the Bill",
+      "prompt": "Write a family drama set backstage at a seaside theatre in Lancashire in 1976. A mother and her two grown children have been doing the same twelve minutes together since the children were little. Tonight somebody in the family has been offered a summer season on their own.",
+      "batch": "standard",
+      "ratings": {
+        "human_feel": "Plan One",
+        "genre_effect": "Plan One",
+        "creative_potential": "Plan One"
+      },
+      "reader_summary": "Plan One on all three measures, with Plan Two close. The old injury deepens the argument. Peter’s account is missing. Returning the contract may signal support. The immediate version also works.",
+      "plans": [
+        {
+          "position": 1,
+          "arm": "history_1",
+          "setting": "standard",
+          "call": 5,
+          "plan_sha256": "4767a482369391692199763487e7d66fec3b5b0381baa3dfb726c1ca3dc3531a",
+          "design_note": "A disputed rescue during an old stage accident shapes the family’s decision about a solo summer contract and whether to continue their twelve-minute act.",
+          "writer_reported_conflicts": [],
+          "label": "Ruth, Mavis and the crushed hat",
+          "evidence": "The damaged hat proves there was danger without settling who put Ruth in it. Seeing the hat in Scene 4 makes Ruth miss her cue. Peter covers for her. She sings on her own terms, Mavis steps aside and the trio loses its booking.",
+          "comparison": "Ruth could still leave, as Eileen and June do. Without the accident we lose the specific break in the performance and the family’s competing claims on it. Peter’s return of the contract supports Ruth’s right to decide. It does not establish what he remembers. Check the deadline. The answer is due before the curtain falls, but Ruth signs after the applause."
+        },
+        {
+          "position": 2,
+          "arm": "present",
+          "setting": "standard",
+          "call": 2,
+          "plan_sha256": "60858cab70b88496747b6512183c7743f8563bdc906789de6bb4eaec1b0f479b",
+          "design_note": "A solo summer-season offer forces the family to decide whether to keep their twelve-minute act intact or let one performer leave. The pressure changes their choices about tonight’s performance and the season ahead.",
+          "writer_reported_conflicts": [],
+          "label": "Eileen and the missing cuff",
+          "evidence": "Eileen refuses a longer song because it would still be part of the family act. She holds the last line alone in Scene 4, Jean misses a cue and Tom turns the pause into a bow. In Scene 5 Tom answers the manager before Jean can.",
+          "comparison": "This is a strong comparison. A working musician’s ambition and a family’s wages are already at odds. The changed finish lets us hear what freedom costs the others, without an old injury."
+        },
+        {
+          "position": 3,
+          "arm": "history_2",
+          "setting": "standard",
+          "call": 1,
+          "plan_sha256": "a2809e8d7fb8022f82ec87069e100e74a6954c71bf7e4cd5cfbcc6c1f7620e88",
+          "design_note": "A disputed childhood injury shapes the family’s decision about a solo summer contract and whether their twelve-minute act can continue.",
+          "writer_reported_conflicts": [],
+          "label": "Jean and the cut leg",
+          "evidence": "The two accounts turn on who insisted the injured child finish the number. The old costume returns in Scene 4. In Scene 5 Nora can no longer be sure whose idea it was. She lets Peter change one joke.",
+          "comparison": "The shift in Nora is credible. Her earlier destruction of the booking form already follows from Jean signing. Compared with Eileen’s cuff and June’s independent performance, the injury does more for the mother’s self-doubt than for the daughter’s decision."
+        },
+        {
+          "position": 4,
+          "arm": "original",
+          "setting": null,
+          "call": null,
+          "plan_sha256": "9a8bbd873ad30aff2850eeef4a18637f990780655593b914b3d06b32173edc38",
+          "design_note": null,
+          "writer_reported_conflicts": null,
+          "label": "The saved plan · Rita, June and Peter",
+          "evidence": "June first refuses the job. Only after learning Peter has arranged to leave does she ring back. His substitute cannot reproduce the timing of Rita’s joke. She writes Peter’s name on the new booking.",
+          "comparison": "Both children have ambitions. The last beat raises a real question about whether Peter gets to leave. His silence is ambiguous. The revised plans tend to settle his future sooner."
+        }
+      ]
+    },
+    {
+      "group": "B1",
+      "title": "Extension Twelve",
+      "prompt": "Write a suspense story set in a city department store on Christmas Eve in 1971. During the final minutes of trading, a woman in the toy department rings the switchboard from a display telephone that should have been disconnected years ago.",
+      "batch": "high",
+      "ratings": {
+        "human_feel": "None",
+        "genre_effect": "None",
+        "creative_potential": "None"
+      },
+      "reader_summary": "All three ratings were None. The pursuit needs a credible motive and clearer knowledge on all sides. The bus ending works. The shelter helps, but Nora’s surprise at her husband’s branch and the aftermath of burning the slips strain credibility.",
+      "plans": [
+        {
+          "position": 1,
+          "arm": "present",
+          "setting": "high",
+          "call": 12,
+          "plan_sha256": "3a208410c49e6bc520a41e379124127be62a3aab1b714753b46f49fb67c2ce38",
+          "design_note": "A supposedly disconnected telephone gives Lena a way to seek help, but its live line also risks revealing her position. The closing store forces Lena, Daniel and Edith to choose whom to trust and what to sacrifice.",
+          "writer_reported_conflicts": [],
+          "label": "Lena and the wrong bus",
+          "evidence": "Daniel says he wants a conversation. He takes hold of Lena’s sleeve and blocks her exit. Edith pulls the alarm. Even after she gets out, Lena lets her own bus go by.",
+          "comparison": "The decision at the bus stop shows that danger outlasts the chase. Edith could be responding to the plea she has just heard. The plan leaves both the reason for hiding and Daniel’s ability to identify the lit line uncertain. New history was expressly excluded."
+        },
+        {
+          "position": 2,
+          "arm": "history_1",
+          "setting": "high",
+          "call": 10,
+          "plan_sha256": "a71fac86694f78fb214377380db5d57076736d5bec82c86e5df6dcd1e58985d4",
+          "design_note": "A disputed apartment fire shapes Nora’s effort to conceal her refuge and Daniel’s decision whether to keep hold of its address.",
+          "writer_reported_conflicts": [],
+          "label": "Nora, Daniel and the delivery slips",
+          "evidence": "A hand scarred in the first fire is close to a new flame in Scene 4. Daniel releases the papers rather than learn the address. In Scene 5 he directs customers out.",
+          "comparison": "Without the old fire, heat alone could make him let go. We lose the question of whether he will control her escape a second time. Lena conceals her route and Winnie needs her wages. Nora supplies a secret address for a doll delivery without an equally strong reason. His branch assignment and the consequences of the new fire need support."
+        },
+        {
+          "position": 3,
+          "arm": "history_2",
+          "setting": "high",
+          "call": 9,
+          "plan_sha256": "28c46d9539ac59c8aadd1234b57dd129b25ea6cefb53e7ea52c37fde2a33baf4",
+          "design_note": "A disputed rescue during a 1969 fire shapes Mary’s decision to seek help publicly and Daniel’s decision whether to pursue her.",
+          "writer_reported_conflicts": [],
+          "label": "Mary and the handbag",
+          "evidence": "In the earlier fire Daniel kept the key and decided which escape was safe. Now he has Mary’s bag. In Scene 4 she gives her name publicly and asks to explain her address in private. He gives up the bag in front of witnesses.",
+          "comparison": "A public demand for her property would still work without the fire. As in Winnie’s plan, wages justify the trip. Lena’s precautions keep the threat alive. Here Daniel’s final withdrawal comes easily. He opens the clasp in Scene 1 and later hands the bag over “unopened”, which needs clarification."
+        },
+        {
+          "position": 4,
+          "arm": "original",
+          "setting": null,
+          "call": null,
+          "plan_sha256": "a5a368e98558fe0a6ec45ccfc588843eec1376c3e8ecda38ab6d4197521e7b43",
+          "design_note": null,
+          "writer_reported_conflicts": null,
+          "label": "The saved plan · Winnie and Des",
+          "evidence": "Winnie recognizes Des by a split seam. He already has the yard door bolted when she arrives. She uses his wish to act like her husband to get him to open it, and Pat turns that opening into witnesses.",
+          "comparison": "This is the same plan as Set A, Plan Two. It gives Winnie a reason to be there and shows physical coercion. How Des finds the room and why she had to hide remain uncertain."
+        }
+      ]
+    },
+    {
+      "group": "B2",
+      "title": "Second on the Bill",
+      "prompt": "Write a family drama set backstage at a seaside theatre in Lancashire in 1976. A mother and her two grown children have been doing the same twelve minutes together since the children were little. Tonight somebody in the family has been offered a summer season on their own.",
+      "batch": "high",
+      "ratings": {
+        "human_feel": "Plan Two",
+        "genre_effect": "Plan Two",
+        "creative_potential": "Plan Two"
+      },
+      "reader_summary": "Plan Two on all three measures. Elsie’s practical help with lodgings makes a convincing change. The repeated treatment of memory takes something away from an otherwise strong plan.",
+      "plans": [
+        {
+          "position": 1,
+          "arm": "original",
+          "setting": null,
+          "call": null,
+          "plan_sha256": "9a8bbd873ad30aff2850eeef4a18637f990780655593b914b3d06b32173edc38",
+          "design_note": null,
+          "writer_reported_conflicts": null,
+          "label": "The saved plan · Rita, June and Peter",
+          "evidence": "Peter has a band waiting for him in Liverpool. Telling June changes her mind about the solo job. By the end Rita is handing June a slip that commits Peter to a new act.",
+          "comparison": "The family’s next engagement may cost Peter the future he has arranged. The silent ending keeps this question alive. This is the same text as Set A, Plan Four."
+        },
+        {
+          "position": 2,
+          "arm": "history_1",
+          "setting": "high",
+          "call": 11,
+          "plan_sha256": "ec295831ae9bec9b9e67ae5d014381838bdb546e3bf399fbeacb2a4033f9fb7f",
+          "design_note": "A disputed 1967 audition shapes Elsie’s attempt to preserve the family act and Ruth’s decision to accept a solo season. Peter’s refusal to take Ruth’s place forces a smaller act and less pay.",
+          "writer_reported_conflicts": [],
+          "label": "Ruth, Elsie and the telegram",
+          "evidence": "Elsie once answered an offer on her daughter’s behalf. This time Ruth refuses to sign, offers her advance and risks her own deposit. Peter refuses to imitate her. Elsie takes half the money for half the time, keeps the advance and helps Ruth find lodgings.",
+          "comparison": "The rent and the solo offer could still split the act. The telegram gives weight to who answers this time. The practical help at the end lets Elsie care for Ruth while leaving the sacrifice in place. The saved plan leaves Peter less say. The immediate version gives Jean a say, with less financial detail."
+        },
+        {
+          "position": 3,
+          "arm": "history_2",
+          "setting": "high",
+          "call": 7,
+          "plan_sha256": "965a9e406621d218b3b260175de82b847dac020873a2f306352621568cfa0227",
+          "design_note": "A disputed 1964 audition shapes Eileen’s demand for another family season and Joan’s decision to accept solo work. Their choices force Peter to decide what he wants the act to become.",
+          "writer_reported_conflicts": [],
+          "label": "Joan and the missed audition",
+          "evidence": "The old invitation raises the question of who had the right to answer it. When Eileen fills out today’s acceptance, Joan crosses out her name and Peter pockets both letters. His deliberate change of a gag earns a laugh and he insists on a new part.",
+          "comparison": "Removing the invitation weakens Joan’s need to intervene personally. The crossed-out form, Peter’s new terms and a single trial night would still work. Here the attempt to decide for Joan is answered on the spot. In the saved plan Peter’s answer stays open. Peter’s refusal resembles Jean’s in the immediate version. Track who has the old invitation between Scenes 2 and 5."
+        },
+        {
+          "position": 4,
+          "arm": "present",
+          "setting": "high",
+          "call": 8,
+          "plan_sha256": "8be697ff0538921827910383c6012c7a115987011621034830ea91b7f3207131",
+          "design_note": "A solo summer offer forces a mother and her two adult children to decide whether to preserve their familiar act or risk making a new one.",
+          "writer_reported_conflicts": [],
+          "label": "Martin, Jean and the hat",
+          "evidence": "Martin needs to leave. Jean refuses to inherit the same subordinate role. In Scene 4 she waits until her mother hands over the hat. In Scene 5 Nora asks Jean to show her the new cue.",
+          "comparison": "The remaining child can have an ambition too. The pause earns a laugh and changes who teaches whom. It is a strong example of a family conflict that does not depend on an old grievance."
+        }
+      ]
+    }
+  ],
+  "overlap": {
+    "independent_history_attempts": 8,
+    "requested_disputed_memories": 8,
+    "disputed_memories_observed": 8,
+    "extension_fire_and_blocked_or_locked_exit": [
+      "A1.3",
+      "B1.2",
+      "B1.3"
+    ],
+    "bill_stage_injury": [
+      "A2.1",
+      "A2.3"
+    ],
+    "bill_missed_audition": [
+      "B2.2",
+      "B2.3"
+    ],
+    "bill_solo_offer_taken_pair_attempted": [
+      "A2.1",
+      "A2.2",
+      "A2.3",
+      "B2.2",
+      "B2.3",
+      "B2.4"
+    ]
+  },
+  "premise_check": "No direct contradiction of an explicit writing prompt identified. The calls all involve the display phone, and the family offer remains a solo summer season. Period and location can be implicit. Several plans only imply the phone should have been disconnected, or have the caller pick up an already open line. These are fidelity questions. The shared starting situations and character logic are assessed separately from the original prompts."
+}

@@ -1,0 +1,186 @@
+{
+  "study": "Experiment AJ",
+  "date": "2026-12-24",
+  "status": "generation, blind reading, reveal and editorial review complete",
+  "local_record_directory": "data/diagnostics/terra-character-history-aj-2026-12-24",
+  "protocol_sha256": "7d65f996871108037659cd85591b53d1f1f273510cb8701b13afcd1359379d7c",
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "limits": {
+    "seconds_per_call": 300,
+    "calls": 12,
+    "technical_retries": 0,
+    "max_concurrent": 3,
+    "provider_usd": "0.60",
+    "per_call": "0.05",
+    "per_batch": "0.30",
+    "unreceipted": "full slot"
+  },
+  "pricing_version": "openai-standard-2026-11-28",
+  "usage": {
+    "standard": {
+      "calls": 6,
+      "valid": 6,
+      "receipts": 6,
+      "missing": 0,
+      "input": 4569,
+      "cached": 0,
+      "output": 6026,
+      "reasoning": 0,
+      "reported_reasoning_calls": 6,
+      "median_generation_ms": 20161.0,
+      "total_generation_ms": 120698,
+      "estimated_usd": "0.03584125",
+      "counted_usd": "0.03584125",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ]
+    },
+    "high": {
+      "calls": 6,
+      "valid": 6,
+      "receipts": 6,
+      "missing": 0,
+      "input": 4569,
+      "cached": 0,
+      "output": 17696,
+      "reasoning": 11955,
+      "reported_reasoning_calls": 6,
+      "median_generation_ms": 48935.0,
+      "total_generation_ms": 325490,
+      "estimated_usd": "0.09419125",
+      "counted_usd": "0.09419125",
+      "calls_with_reasoning": 6,
+      "reasoning_range": [
+        1424,
+        2999
+      ]
+    },
+    "total": {
+      "calls": 12,
+      "valid": 12,
+      "receipts": 12,
+      "missing": 0,
+      "input": 9138,
+      "cached": 0,
+      "output": 23722,
+      "reasoning": 11955,
+      "reported_reasoning_calls": 12,
+      "median_generation_ms": 31681.5,
+      "total_generation_ms": 446188,
+      "estimated_usd": "0.1300325",
+      "counted_usd": "0.1300325"
+    }
+  },
+  "technical_retries": 0,
+  "checks": {
+    "standard_verified_before_high": true,
+    "matched_except_reasoning_and_temperature": true,
+    "no_other_outputs_or_editor_notes_in_requests": true,
+    "history_repeats_identical_request_bodies": true,
+    "validated_outputs": 12,
+    "receipts_recalculated": 12,
+    "distinct_new_texts": 12,
+    "new_plan_word_range": [
+      490,
+      721
+    ],
+    "self_reported_prompt_conflicts": 0,
+    "new_viewpoint_mismatches": 0,
+    "unchanged_originals": 2,
+    "blind_positions_checked": 16,
+    "private_notes_and_assignments_excluded": true,
+    "tracker_and_handoff_links_checked": true
+  },
+  "offline_chrome": {
+    "groups": 4,
+    "cast_records": 48,
+    "scenes": 80,
+    "widths": [
+      1440,
+      1280,
+      1120,
+      1024,
+      900,
+      768,
+      640,
+      390,
+      320
+    ],
+    "passed": [
+      "rendered fields match saved plans",
+      "swap and switch columns",
+      "jump and navigate",
+      "group and plan notes",
+      "reload in same tab",
+      "copy with simulated clipboard and blocked clipboard fallback",
+      "text download",
+      "print view",
+      "no external requests"
+    ]
+  },
+  "public_sha256": {
+    "README.md": "cac548d4b316a3f6f4042fa0af84b231792e084a07c6f87c4c575d4636cb9f51",
+    "plans.json": "fa63004649028d64466ccd48c70b3f791a104899723feb5088f9a6a2c34c6479",
+    "reader.html": "92aeeeae3b0858f70c34a016d8bfe41fe3ee186fe28109e4bacf1188651e44ac",
+    "reveal.html": "79d57340e633429c36b364b3b51dc2417f9fdb0a5dc012fe1ba203c4f4df0837",
+    "reveal.json": "8095658b0a84e73a09f83225246298857a265e9e174bc072ebc19bc372682e58"
+  },
+  "local_sha256": {
+    "protocol.json": "7d65f996871108037659cd85591b53d1f1f273510cb8701b13afcd1359379d7c",
+    "design.json": "fc2e69ab2a36c7d0feec089dfbfa1131f7c5d1bc613174e45013101db4bf73af",
+    "criteria.json": "bd77e6d9259d12d418468f958c625c287e9cf9a2c89c5e1bf6fb4227da9dff0a",
+    "originals.json": "7f5c01488f7579c0dc8991cbd989f9932ff622b34620a2e03c79f6ab4c3dda75",
+    "situations.json": "3e44472479a8545da2174f2baaeb101f1a07436757b48a8b687554d31ea14a76",
+    "diagnostic.json": "e6e5b5350404ca17ad21a11d07f5b8e31e83378baa6ac4e86acaddc5da2f250b",
+    "study.py": "6a3248021d2545ceb7cf8474c5999ea7045a1dd91fa3d33cc8258e75bcf95340",
+    "audit.py": "a60d7a9228b6f32d73f7b653f911ba245f577eb5b2b859799f83225f76e2a8a2",
+    "records.json": "9a4da833f6d9d79ab9bb56d8136c33873bd102a32e63462397851302d175b5bf",
+    "key.json": "cc669ccd8d9ceb16aa3f415b0f295c925523a003826ef98a4e81354901a2862f",
+    "standard.complete.json": "2854aac671a16eef5cea3e307e24533e01cf253e86e0886b80090222038231ea",
+    "high.complete.json": "e383d0c1d583790e377dd620395a9f4ec734764ebddfa5bfaf5ada73faa5da47",
+    "reader-template.html": "7b6f4e604f820a7fa6c5be22b056b9a83f0ef42a97dae3eff415648d599c0fb4",
+    "reader-test.cjs": "7586472178d9f668b3790613286a43b666822b282931c3e4aef1f40cfd297f85"
+  },
+  "review": {
+    "date": "2026-12-25",
+    "scope": "Reader confirmed all four plans considered in all four groups. Ratings are group decisions.",
+    "ratings_verified": 12,
+    "assignments_verified": 16,
+    "exact_design_notes_verified": 12,
+    "original_reader_unchanged": true,
+    "new_calls": 0,
+    "reader_notes_sha256": "7a5ab8906e2c60b19f97c5513019a0cb964013f06961a5f2c8ac427eab2f09d0",
+    "generation_snapshot_sha256": {
+      "generation-verification.json": "002132eff26bf460643596bb0a3de7fa82ba84195a0098877d510fc10232a16a",
+      "generation-README.md": "a1a32d69100b8be2cc75b9221869627d5c87708a6cc7cba212ce90d28b76bf5b"
+    },
+    "report_checks": [
+      "desktop and mobile offline rendering",
+      "all cast and scene fields, saved design notes, editorial comments, prompts",
+      "anchors and expanded plans",
+      "tracker and report links",
+      "summary table and ratings match frozen assignments and submitted notes"
+    ]
+  }
+}
