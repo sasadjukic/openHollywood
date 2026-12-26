@@ -1,0 +1,808 @@
+{
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "situation": "The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. She has let both men believe the honour is theirs. They are due at the church in half an hour. What she risks is the trust of both men.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Ruth Bennett",
+              "motivation": "Ruth wants to marry without losing either the stepfather who raised her or the father she has only just begun to know again. She believes that if she disappoints them publicly, both will leave her to manage without them."
+            },
+            "person_2": {
+              "name": "Frank Bennett",
+              "motivation": "Ruth’s stepfather wants to walk her down the aisle as she asked him to, and to know that their years together matter even though her father has returned."
+            },
+            "person_3": {
+              "name": "Arthur Shaw",
+              "motivation": "Ruth’s father wants to keep the place she has offered him at the wedding and prove, through the car he has restored, that he can finish something for her."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Ruth Bennett",
+              "summary": "On a bright Saturday morning in Sheffield, Ruth watches Arthur pull up outside her mother’s terraced house in the pale-blue Morris Minor he has spent the summer restoring. He has polished the chrome and tied white ribbon to the door handles. When she comes out in her wedding dress, he asks whether he should walk on her left or her right. Frank is upstairs fetching his jacket; he expects to take her arm at the church.",
+              "turn": "Arthur’s question makes Ruth realise that both men are about to arrive expecting the same honour. She has told Arthur he can walk her down the aisle, though she asked Frank months earlier.",
+              "outcome": "She asks Arthur to come inside rather than answer him on the pavement. With the church booking half an hour away, she knows she cannot put the conversation off much longer."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Bennett",
+              "summary": "In the front room, Arthur explains that he has borrowed a neighbour’s garage and spent evenings finding parts for the Morris. Ruth remembers his first visit in sixteen years: he brought photographs and said he had thought of her often. Since then she has met him for tea twice, wanting to believe he might stay in touch.",
+              "turn": "Frank comes downstairs, sees Arthur’s buttonhole and asks if he is ready to drive them. Arthur says he thought he would park at the church and walk Ruth in. Frank looks at Ruth for an explanation.",
+              "outcome": "Ruth considers letting them settle it between themselves, but she has given each a promise. She asks them both to sit down and admits what she has done."
+            },
+            "scene_3": {
+              "viewpoint": "Frank Bennett",
+              "summary": "Frank reminds Ruth that she asked him after Sunday dinner, and that he has practised walking slowly enough not to tread on her dress. Arthur says Ruth invited him only last week, when she came to see the finished car. Frank asks why she did not tell him then.",
+              "turn": "Ruth says she was afraid Arthur would disappear again if she refused him. Frank hears that she has counted on him to absorb the disappointment because he is less likely to leave.",
+              "outcome": "He says he will still come to the wedding, but he will not pretend she has treated him fairly. Ruth wants to offer him the aisle at once; instead, she asks Arthur to hear her out too."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Shaw",
+              "summary": "Arthur says he knows he has no claim on the years Frank spent raising Ruth. He had taken her invitation as a sign that she wanted him back, not merely as thanks for the car. Ruth tells him she does want to see him again, but that she should not have made a promise she could not keep.",
+              "turn": "Arthur offers to stay outside the church while Frank walks her in. Ruth refuses to let him vanish from the day as a punishment she has arranged for him. She asks Frank to walk her down the aisle, as she first promised, and asks Arthur to drive them and sit with the family.",
+              "outcome": "Arthur is hurt but agrees. Frank accepts Ruth’s choice without saying that everything is forgiven. They leave together, with less than twenty minutes to reach the church."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Bennett",
+              "summary": "Arthur drives carefully through the Sheffield streets while Frank sits beside Ruth in the back, keeping her skirt clear of the door. Outside the church, Arthur opens her door and gives her the car keys, saying she can decide later whether she wants to keep it. Frank offers his arm.",
+              "turn": "Ruth asks Arthur to wait after the service so they can arrange another visit. Then she tells Frank she is sorry she relied on him to forgive her without asking.",
+              "outcome": "Frank says they will talk after the wedding. Ruth takes his arm and enters the church, knowing neither relationship is settled, but that both men have heard the truth before she makes her vows."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Mercer",
+              "motivation": "Helen wants her wedding to begin without losing the newly restored relationship with her father or hurting the stepfather who has cared for her since childhood."
+            },
+            "person_2": {
+              "name": "Arthur Mercer",
+              "motivation": "Arthur wants to prove he can be relied on after leaving Helen when she was eight, and hopes that walking her down the aisle will mark a genuine reconciliation."
+            },
+            "person_3": {
+              "name": "Dennis Shaw",
+              "motivation": "Dennis wants to honour Helen’s invitation to walk her down the aisle and to know that his years of raising her have not become an embarrassment to her."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Mercer",
+              "summary": "On a bright Saturday morning in Sheffield in 1984, Helen waits in her mother’s front room in her wedding dress. Dennis is upstairs fetching his jacket; the church is half an hour away. Arthur pulls up outside in the cream-coloured Morris Minor he has spent the summer restoring for her, its chrome shining against the soot-darkened terrace. He comes to the door with a buttonhole pinned crookedly to his lapel.",
+              "turn": "Arthur asks whether he should walk on her left or her right. Helen realises he has taken her invitation to come to the church as a promise of the aisle.",
+              "outcome": "She says she needs a moment, leaving him on the doorstep while Dennis calls down that he is ready."
+            },
+            "scene_2": {
+              "viewpoint": "Dennis Shaw",
+              "summary": "Dennis comes downstairs carrying the small sewing tin he has used to mend a loose button on his jacket. Through the window he sees Arthur examining the car’s bonnet. Dennis remembers teaching Helen to ride a bicycle on this street and holding the saddle until she was ready to pedal alone. He has practised matching his steps to hers since she asked him to accompany her.",
+              "turn": "Helen asks whether he would mind going into the church ahead of her. She offers no explanation beyond saying that the arrangements have become complicated.",
+              "outcome": "Dennis puts down the tin and asks her plainly whether Arthur thinks he is walking with her. Her silence gives him his answer."
+            },
+            "scene_3": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Helen admits that she asked Dennis months ago, then failed to correct Arthur when he spoke excitedly about giving her away. She wanted Arthur to keep visiting and could not bear to tell him that someone else already had the place he imagined. Dennis says he would have listened if she had told him sooner, but he will not help her pretend she never asked him.",
+              "turn": "Arthur knocks to say the engine is warm. Helen has time to send Dennis ahead and let Arthur discover nothing, but she sees that doing so would make Dennis carry her lie.",
+              "outcome": "She asks Dennis to stay while she speaks to Arthur, and goes outside before she can change her mind."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Mercer",
+              "summary": "Beside the Morris, Helen tells Arthur that Dennis is supposed to walk her down the aisle. Arthur feels foolish for having polished the car and rehearsed his part, then angry that Helen let him believe he had one. He starts to say that he has tried all summer to make things right, but stops when she reminds him that Dennis was there for the years before it.",
+              "turn": "Helen apologises without asking Arthur to forgive her. She says she wants him at the wedding and offers him a seat beside her mother, if he still wants to come.",
+              "outcome": "Arthur says he needs a minute. Helen returns inside, uncertain whether he will drive them or leave."
+            },
+            "scene_5": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Dennis waits in the hall with Helen’s bouquet. She tells him she still wants him beside her, but understands if he is too hurt. He says he is hurt and that they will have to talk after the wedding; then he offers her his arm. Outside, Arthur opens the Morris’s rear door for them. He says he will take them to church, though he is not ready to make conversation.",
+              "turn": "At the church, Arthur hands Helen a clean rag for a spot of grease on her glove. She thanks him, and he goes inside to find his seat.",
+              "outcome": "Helen takes Dennis’s arm at the entrance. Neither man has promised that everything is settled, but both know the choice she has made, and she walks in without asking either to keep her secret."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Ruth Ellis",
+              "motivation": "Ruth wants a wedding that includes the father she has recently found again without diminishing the stepfather who raised her."
+            },
+            "person_2": {
+              "name": "Alan Briggs",
+              "motivation": "Alan wants a lasting place in his daughter’s life after leaving when she was eight."
+            },
+            "person_3": {
+              "name": "George Ellis",
+              "motivation": "George wants Ruth to trust him enough to be honest, even when the truth hurts."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Ruth Ellis",
+              "summary": "On a September morning in Sheffield in 1984, Alan pulls up outside the terrace house in the cream Morris Minor he has spent the summer restoring for Ruth. In her wedding dress, she comes to admire its polished bonnet. They are due at the church in half an hour.",
+              "turn": "Alan asks whether he should walk on her left or her right. Ruth remembers telling him he would walk her down the aisle, weeks after making the same promise to George.",
+              "outcome": "She asks Alan inside before answering, hoping to find a way to keep both promises."
+            },
+            "scene_2": {
+              "viewpoint": "Alan Briggs",
+              "summary": "Alan follows Ruth into the front room, carrying the spare key he has cut for her. He has imagined giving it to her after the service. George is there in his best suit, checking the time and holding a small box of tissues for Ruth.",
+              "turn": "George asks whether Alan has come to drive them. Alan says he is walking Ruth down the aisle, and George looks to her for an explanation.",
+              "outcome": "Ruth admits that she asked George first and later told Alan he could do it too."
+            },
+            "scene_3": {
+              "viewpoint": "George Ellis",
+              "summary": "George puts the tissues on the mantelpiece. He has taken Ruth to school, sat with her through illnesses and practiced walking beside her at the rehearsal. He asks why she let him carry on believing their arrangement stood.",
+              "turn": "Ruth says she feared that telling Alan no would send him away again. George asks whether she thought he would simply accept being displaced.",
+              "outcome": "George says he will not decide for her or compete with Alan. If Ruth wants him beside her, she must say so plainly."
+            },
+            "scene_4": {
+              "viewpoint": "Ruth Ellis",
+              "summary": "Ruth tells Alan she wants George to walk with her because she asked him first and because he raised her. She apologizes for promising Alan something she had already given away, and asks him to come to the service.",
+              "turn": "Alan says the car was never meant to purchase his place, but he cannot bear to drive them there and watch from behind the wheel.",
+              "outcome": "He gives Ruth the spare key and drives to the church alone. With less than ten minutes left, Ruth and George set off on foot."
+            },
+            "scene_5": {
+              "viewpoint": "George Ellis",
+              "summary": "George walks beside Ruth past the shuttered shops, keeping her hem clear of the wet pavement. She says she is sorry she made him discover the truth in front of Alan. He tells her he is still angry and will need time.",
+              "turn": "At the church, they see the Morris parked outside. Through the open door, George spots Alan taking a seat near the back.",
+              "outcome": "George offers Ruth his arm. She takes it, and they enter together. Alan stays seated; there will be another conversation after the ceremony."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Mercer",
+              "motivation": "Helen wants to honour the stepfather who raised her without losing the father she has only recently begun to know again."
+            },
+            "person_2": {
+              "name": "Peter Mercer",
+              "motivation": "Peter wants to show Helen that he can keep a promise, beginning with the car he has restored for her wedding."
+            },
+            "person_3": {
+              "name": "Alan Price",
+              "motivation": "Alan wants to walk Helen into church because she asked him, and because he has cherished the place she gave him in her life."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Mercer",
+              "summary": "On a Saturday morning in Sheffield, Helen hears an unfamiliar engine outside her mother’s house. Peter stands beside a green Morris Minor, its paint polished unevenly. He has spent the summer restoring it for her and offers to drive her to the church.",
+              "turn": "Peter asks whether he should walk on her left or her right. Helen had told him she wanted him beside her when she went in, though she had already asked Alan to walk her down the aisle.",
+              "outcome": "With the service due in half an hour, Helen realises she cannot keep the two men apart much longer."
+            },
+            "scene_2": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Helen finds Alan in the kitchen, adjusting his tie. He has practised walking slowly enough for her dress and asks whether she needs an arm on the steps. She nearly tells him the plan has changed, then sees how carefully he has pressed his old suit.",
+              "turn": "She considers asking both men to escort her, but that would let them meet at the church believing they had each been promised the honour. She would still owe them an explanation.",
+              "outcome": "Helen asks Alan to come outside with her. She decides to speak before either man hears the truth from the other."
+            },
+            "scene_3": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Beside the Morris, Helen tells them that Alan is the person she asked to walk her down the aisle. She admits she also let Peter believe he would do it. When Peter asks why, she says she was afraid that correcting him would send him away again.",
+              "turn": "Alan asks why she did not trust him enough to say so. Helen has no answer that makes her silence kinder.",
+              "outcome": "Peter puts the car keys in his pocket. Alan goes indoors. Helen fears that one will leave and the other will stop believing anything she promises."
+            },
+            "scene_4": {
+              "viewpoint": "Alan Price",
+              "summary": "Alan fetches Helen’s coat and finds her waiting in the hall. She tells him she still wants him to walk her in, but understands if he cannot. He remembers collecting her from school after Peter left and resents having to decide now, with the church waiting.",
+              "turn": "Helen says she should have told him about Peter’s misunderstanding as soon as it happened. She does not ask him to reassure her.",
+              "outcome": "Alan agrees to escort her, though he says they will need to talk later. He carries her coat out without offering Peter an easy reconciliation."
+            },
+            "scene_5": {
+              "viewpoint": "Peter Mercer",
+              "summary": "Peter watches Alan help Helen into the Morris. He is hurt that she expected him to disappear, but he knows he gave her reason to think so. He drives them through Sheffield’s quiet streets and parks outside the church.",
+              "turn": "At the gate, Helen asks him to come inside and sit near the front. Peter wants more time with her, but accepts what she is offering.",
+              "outcome": "Alan takes Helen’s arm. Peter enters ahead of them and finds a seat. Neither man has forgiven her yet, but both stay for the wedding."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Seat Seventeen",
+      "genre": "Suspense",
+      "prompt": "Write a suspense story set at a motorway service station in England in 1989. While the passengers are having supper, a coach cleaner finds a note folded into the ashtray of seat seventeen. It reads, “Please don’t let me get back on this coach.” The woman who wrote it comes back and tells the cleaner to forget it.",
+      "situation": "The passenger witnessed a killing. She has recognised one of the killers among her fellow passengers. If he learns she can identify him, her life is in danger. The cleaner has only minutes before the coach leaves.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Elsie Warren",
+              "motivation": "A coach cleaner, Elsie wants to get the passenger safely to the police rather than leave her alone with a threat."
+            },
+            "person_2": {
+              "name": "Judith Hale",
+              "motivation": "Judith wants to report a killing without the gunman learning that she saw him."
+            },
+            "person_3": {
+              "name": "Martin Beckett",
+              "motivation": "Martin wants to reach Birmingham before police connect him to the killing."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Elsie Warren",
+              "summary": "At an M1 service station in Northamptonshire in 1989, Elsie clears rubbish from a coach while its passengers eat supper. Folded inside the ashtray at seat seventeen is a note: “Please don’t let me get back on this coach.” A red coat lies across the seat. The driver has left the ignition key in place and expects to depart in minutes.",
+              "turn": "Judith returns, sees the note in Elsie’s hand and tells her to forget it.",
+              "outcome": "Elsie notices Judith is shaking. Instead of throwing the note away, she asks who Judith is afraid of."
+            },
+            "scene_2": {
+              "viewpoint": "Judith Hale",
+              "summary": "Judith admits that, outside a London warehouse the night before, she saw a man shoot a guard. The gunman saw her red coat but not her face. In the restaurant she recognises him among the passengers. Her coat and bag are on the coach, and her bag contains a payslip with her name and address.",
+              "turn": "Judith fears that if she simply stays behind, he will investigate the empty seat, find her details and come after her.",
+              "outcome": "She agrees to wait in a staff room while Elsie retrieves her things and calls the police."
+            },
+            "scene_3": {
+              "viewpoint": "Elsie Warren",
+              "summary": "Elsie collects the coat and bag, then uses a payphone to call 999. The operator says officers are coming, but cannot promise they will arrive before departure. Elsie sees the driver heading back to the coach and realises she cannot explain the danger to him in time without alerting the passengers.",
+              "turn": "She pockets the ignition key, knowing the driver will be furious and may call the police himself.",
+              "outcome": "Carrying Judith’s belongings, Elsie hurries through the restaurant towards the staff corridor. The delayed coach remains outside."
+            },
+            "scene_4": {
+              "viewpoint": "Martin Beckett",
+              "summary": "Martin notices the cleaner carrying the red coat and follows her. At the corridor entrance he sees Judith waiting for her; Judith reaches for the coat. He remembers the figure who ran from the warehouse and understands why the cleaner might be taking her away from the passengers.",
+              "turn": "He moves to intercept them, but Elsie pushes Judith through the staff-room door and locks it.",
+              "outcome": "Martin rattles the handle, then retreats as employees approach. He decides to leave on foot rather than wait for the coach."
+            },
+            "scene_5": {
+              "viewpoint": "Elsie Warren",
+              "summary": "From the locked room, Elsie hears the driver demanding his key and then police sirens outside. She gives the key to an officer and describes the man who followed them. Officers stop Martin near the edge of the car park. Judith identifies him and hands over the note.",
+              "turn": "The officer asks Judith to make a formal statement; identifying Martin means she can no longer remain anonymous to the investigation.",
+              "outcome": "Judith goes with the officers. Elsie returns to the coach, where the driver is still angry, but the passengers are safe to leave."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Joan Fletcher",
+              "motivation": "A service-station cleaner, Joan wants to protect the passenger without making her a target or causing a panic."
+            },
+            "person_2": {
+              "name": "Noreen Vale",
+              "motivation": "Noreen wants to report a killing, but first she needs to get away from a man who could identify and silence her."
+            },
+            "person_3": {
+              "name": "Peter Mallory",
+              "motivation": "Peter wants to reach his destination with the stolen payroll records that connect him to a killing."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Joan Fletcher",
+              "summary": "At a motorway service station in the Midlands in 1989, Joan empties the ashtrays of a coach while its passengers have supper. In seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” She has just read it when a woman returns and tells her to forget it.",
+              "turn": "Through the coach window, the woman spots a man leaving the restaurant and abruptly moves out of his sight.",
+              "outcome": "Joan pockets the note rather than call after the man, and follows the woman off the coach."
+            },
+            "scene_2": {
+              "viewpoint": "Noreen Vale",
+              "summary": "Noreen explains that she saw two men kill a warehouse night watchman. She was hidden across the street, but she saw both faces under a loading-bay lamp. One of them is on this coach. She wrote the note hoping someone would help, then saw him watching the coach from the restaurant and feared he might notice her speaking to Joan.",
+              "turn": "The driver announces that the coach leaves in five minutes. Noreen describes the man’s grey suit, torn cuff and blue holdall.",
+              "outcome": "Joan offers her a place to wait in the staff corridor while she telephones the police."
+            },
+            "scene_3": {
+              "viewpoint": "Peter Mallory",
+              "summary": "Peter finishes his tea and checks that his blue holdall is still beneath his seat. The payroll records inside it are worth money, but they could also connect him to the dead watchman. He sees the cleaner and the woman from seat seventeen disappear through a staff door. The driver is counting passengers and complaining that someone is missing.",
+              "turn": "Peter considers leaving the coach, but a man walking away with luggage just before departure might attract attention.",
+              "outcome": "He stays near the coach steps, unaware that the missing passenger witnessed the killing."
+            },
+            "scene_4": {
+              "viewpoint": "Joan Fletcher",
+              "summary": "From a staff telephone, Joan calls 999 and gives the operator the coach’s destination, the man’s description and what Noreen has told her. Police are being sent, but the operator cannot promise they will arrive before departure. Outside, the driver asks Joan to find the missing passenger; Peter is close enough to hear her answer.",
+              "turn": "Joan could ask the driver to delay everyone, but that might bring Peter looking for Noreen.",
+              "outcome": "She says the passenger has decided not to travel. Peter boards, and the coach pulls away."
+            },
+            "scene_5": {
+              "viewpoint": "Noreen Vale",
+              "summary": "Noreen hears the coach engine fade and comes out of the corridor. She wants to leave before anyone asks her name, but Joan tells her that the police know where the coach is going and will need an account of the killing. A patrol car arrives at the station, and an officer asks Noreen to describe what she saw.",
+              "turn": "Giving her account means accepting that Peter may eventually learn who identified him.",
+              "outcome": "Noreen stays with Joan and makes her statement while officers arrange to intercept the coach."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Jean Mercer",
+              "motivation": "Keep her cleaning job long enough to pay the rent, but prevent a frightened passenger from being forced back onto the coach."
+            },
+            "person_2": {
+              "name": "Ruth Ellison",
+              "motivation": "Escape a man she saw help kill a night porter, then reach the police without revealing herself to him."
+            },
+            "person_3": {
+              "name": "Peter Vale",
+              "motivation": "Get Ruth back aboard and discover whether she can identify him before the coach reaches its next stop."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Jean Mercer",
+              "summary": "At an English motorway service station in 1989, Jean cleans the coach while its passengers eat supper. In the ashtray of seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” She is still holding it when Ruth returns from the restaurant and asks for her handbag.",
+              "turn": "Ruth sees the note and tells Jean to forget it. Through the window, she spots Peter coming out of the restaurant and abruptly crouches below the seats.",
+              "outcome": "Jean pockets the note rather than throw it away. Peter stops outside the coach, and Ruth whispers that he must not see her there."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Ellison",
+              "summary": "Ruth tells Jean that two nights earlier she saw two men attack a night porter behind the hotel where she works. One held him while the other stabbed him. She ran before either man noticed her, and the police have not yet found her. On the coach she recognised Peter as the man who held the porter.",
+              "turn": "Peter peers through the front window. Ruth says he spoke to her during the journey, but she kept her face turned away; she does not think he recognised her. If he learns what she saw, he may kill her too.",
+              "outcome": "Ruth asks Jean to let her slip away alone. Jean points out that Peter is watching the only coach door."
+            },
+            "scene_3": {
+              "viewpoint": "Peter Vale",
+              "summary": "Peter has noticed Ruth avoiding him and leaving her supper untouched. He remembers a woman running from the hotel yard but cannot picture her face. He approaches the driver, who is finishing a cigarette, and offers to check that nobody has been left behind.",
+              "turn": "The driver calls that departure is in three minutes. Peter sees Jean step off the coach carrying a rubbish sack; she says she is finished, though he has not seen Ruth come out.",
+              "outcome": "Peter boards to look. Jean walks towards the service building, hoping Ruth can use the moment to reach the door behind him."
+            },
+            "scene_4": {
+              "viewpoint": "Jean Mercer",
+              "summary": "Jean reaches the restaurant entrance and asks a cashier to call the police from the staff telephone. She gives the location and says a passenger is in danger. The cashier hesitates, wanting a name and an explanation, while Jean watches the coach through the glass.",
+              "turn": "Ruth appears at the coach door, but Peter catches sight of her and follows. Jean knows that shouting a warning could tell him Ruth has spoken about the killing.",
+              "outcome": "Jean pulls the fire alarm beside the entrance. Bells sound, the cashier makes the call, and passengers begin spilling out between Peter and Ruth."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Ellison",
+              "summary": "Ruth joins the crowd leaving the restaurant, keeping a family between herself and Peter. Jean meets her near the entrance and steers her into the staff corridor, where the cashier locks the door behind them. Outside, Peter demands to know where Ruth has gone, but Jean refuses to answer.",
+              "turn": "The driver, delayed by the alarm and the missing passenger, tells Peter the coach cannot leave yet. Peter walks towards the car park instead, but a police car arrives before he reaches the exit.",
+              "outcome": "Ruth gives the officers her account and identifies Peter from the corridor window. As they approach him, Jean retrieves the crumpled note from her pocket and hands it to Ruth, who tears it in half."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "June Mercer",
+              "motivation": "A coach cleaner working the evening shift, June wants to get the passenger safely into police protection. Years earlier, she ignored a neighbour’s cries for help and learned the next morning that the woman had been badly hurt; she cannot bear to dismiss another plea."
+            },
+            "person_2": {
+              "name": "Elaine Foster",
+              "motivation": "A hotel receptionist, Elaine wants to reach the police without revealing that she witnessed a killing outside her workplace. She has recognised one of the two killers on her coach and fears he will silence her if he realises she can identify him."
+            },
+            "person_3": {
+              "name": "Martin Vale",
+              "motivation": "A travelling salesman and one of the killers, Martin wants to reach his destination without attracting police attention. He knows a receptionist saw the killing but has not yet recognised Elaine, who has changed her coat and hairstyle since that night."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "June Mercer",
+              "summary": "At an English motorway service station in 1989, June clears litter from a coach while its passengers eat supper. In the ashtray of seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” She is still holding it when Elaine returns for her handbag, sees the paper and tells her to forget it. Elaine’s shaking hands and a bruise on her wrist make June think of the neighbour she once failed to help.",
+              "turn": "Elaine snatches the note, but instead of leaving, asks how long the supper stop lasts.",
+              "outcome": "June says the coach is due to leave in ten minutes and offers to call the police. Elaine refuses, insisting that nobody must see her talking to them."
+            },
+            "scene_2": {
+              "viewpoint": "Elaine Foster",
+              "summary": "Between the parked coaches, Elaine admits that she saw two men kill a hotel guest behind the building three nights ago. She recognised Martin when he boarded this evening. He glanced at her without recognition, but she fears he will remember her if he hears her name or sees her face clearly. She wrote the note when he went inside, then panicked that June might show it to the driver.",
+              "turn": "Martin appears at the restaurant door and scans the car park. Elaine ducks behind the coach and says he may have seen her return.",
+              "outcome": "June pockets the note and sends Elaine through the staff entrance. Elaine agrees to wait there while June finds a way to call for help."
+            },
+            "scene_3": {
+              "viewpoint": "June Mercer",
+              "summary": "June uses the staff-room telephone to call the police, giving the station’s location and explaining that a witness fears a passenger. The operator promises to send officers but cannot say they will arrive before the coach leaves. June could simply let Elaine stay behind, but Elaine’s suitcase bears her name and destination, and Martin may notice her absence and search for her.",
+              "turn": "Through the window June sees Martin speaking to the driver and pointing towards the staff entrance.",
+              "outcome": "June tells Elaine about the call. They agree to hide Elaine in the locked linen cupboard while June retrieves the suitcase, so Martin has no reason to look for a missing passenger."
+            },
+            "scene_4": {
+              "viewpoint": "Martin Vale",
+              "summary": "Martin has noticed the woman from seat seventeen slip away from the restaurant and wants to know whether she is the receptionist. He tells the driver that she may have left her handbag aboard, then follows June towards the luggage hold. June claims the woman has gone to the lavatory and asks him to help identify her case.",
+              "turn": "Martin spots the name E. Foster on a luggage label and remembers the receptionist’s name badge. He reaches for the case before June can take it.",
+              "outcome": "June slams the hold door against his arm and runs for the restaurant, shouting for the driver to call the police. Martin abandons the case and follows her."
+            },
+            "scene_5": {
+              "viewpoint": "June Mercer",
+              "summary": "June reaches the crowded restaurant with Martin close behind. She tells the driver that police are coming and that a passenger has threatened a witness. Martin denies it, but the driver blocks the exit and asks two waiting passengers to stay nearby. June keeps Martin talking in public, afraid that if she leads him towards the cupboard he will find Elaine.",
+              "turn": "A police car pulls into the forecourt. Martin tries to leave by the side door, but the driver calls out to the arriving officers.",
+              "outcome": "The officers stop Martin and separate him from June. Only when an officer accompanies her does June unlock the cupboard. Elaine gives her name and agrees to make a statement, while the coach waits and its passengers watch from inside."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "situation": "The crew believes the prisoner stole two of their horses. The young cowboy stole and sold them himself. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli sold the crew’s horses to pay a doctor who treated his sister. He wants to save Tomás without leaving his sister alone to face the debt again."
+            },
+            "person_2": {
+              "name": "Silas Wade",
+              "motivation": "The trail boss wants his two valuable horses returned and his herd delivered. After losing mounts to thieves on a previous drive, he is determined that his crew not become an easy mark."
+            },
+            "person_3": {
+              "name": "Tomás Rivas",
+              "motivation": "A hired drover, Tomás wants to live, clear his name, and collect the wages he has earned on the drive."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas cattle trail north of Caldwell in 1881, Silas sets Tomás on a horse beneath a cottonwood, a noose around his neck. The crew found one of the missing horses’ picket ropes in Tomás’s bedroll. Silas orders Eli to lead the horse away, and Eli takes hold of the bridle. He planted the rope himself and knows Tomás is innocent.",
+              "turn": "Tomás asks Eli to tell them what he saw. Eli blurts out that he sold the horses.",
+              "outcome": "Silas stops him, but keeps Tomás on the horse while the startled crew closes around Eli."
+            },
+            "scene_2": {
+              "viewpoint": "Silas Wade",
+              "summary": "Silas questions Eli in front of the crew. Eli names the buyer, a Caldwell liveryman, and says he can repay part of the price. Silas has heard Tomás blame Eli already; he suspects the two have agreed on a story to save Tomás. The herd needs moving, and Silas refuses to put off judgment until someone can ride back to town.",
+              "turn": "Eli offers to show Silas the signed bill of sale, hidden under his saddle lining.",
+              "outcome": "Silas sends a hand for the saddle and warns that a worthless scrap will not save either man."
+            },
+            "scene_3": {
+              "viewpoint": "Tomás Rivas",
+              "summary": "Still mounted, Tomás struggles to keep the horse quiet while the hand fetches Eli’s saddle. He remembers seeing Eli ride toward Caldwell leading the horses. He kept quiet because he had fallen asleep on watch and feared losing his job. When he finally spoke up after his arrest, Silas dismissed him.",
+              "turn": "Tomás tells Silas he saw the horses’ distinctive brands and names the same liveryman Eli named.",
+              "outcome": "Silas orders the noose loosened while he examines the saddle, but leaves Tomás’s hands tied."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Silas finds the bill under the lining. It describes both horses and bears Eli’s signature. Eli kept it because he hoped to buy them back before they were missed. He admits planting the picket rope and explains that most of the money has gone to his sister’s doctor.",
+              "turn": "Silas demands the remaining money and says Eli must answer for the theft in Caldwell.",
+              "outcome": "Eli gives him the few dollars he has left. Silas cuts Tomás down and puts Eli under guard."
+            },
+            "scene_5": {
+              "viewpoint": "Tomás Rivas",
+              "summary": "Tomás collects his wages and quits the drive. Silas asks him to take Eli back to the town marshal, along with the bill of sale and the recovered money. Tomás wants nothing more to do with either man, but he wants the marshal to hear how close Silas came to hanging him.",
+              "turn": "Eli asks whether Tomás will tell his sister where he has gone. Tomás agrees, without promising to excuse him.",
+              "outcome": "Tomás rides south with Eli while Silas turns the herd north. Eli faces a theft charge and a debt he cannot yet repay."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to keep his wages and send them home to his mother, whose Kansas farm is threatened by a mortgage. He sold the crew’s horses to raise money sooner, then let suspicion fall on another man."
+            },
+            "person_2": {
+              "name": "Ruth Calder",
+              "motivation": "The trail boss wants to bring her herd and crew safely to the railhead. With two remounts missing and the men angry, she believes a swift hanging will prevent further theft and keep the drive moving."
+            },
+            "person_3": {
+              "name": "Samuel Pike",
+              "motivation": "A traveling harness mender, Samuel wants to survive the accusation and reach Abilene, where his sister is waiting for the money he has earned. His worn tack and presence near the missing horses make him an easy suspect."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas trail in 1881, Eli grips the bridle of the horse beneath Samuel. A rope runs from Samuel’s neck over a cottonwood limb. Ruth has ordered Eli to lead the horse away while the crew watches. Eli recognizes the bay gelding Samuel rides: he borrowed it from a nearby ranch after Eli sold the crew’s two horses to a trader.",
+              "turn": "Samuel says the rancher can account for him, but the ranch lies half a day back, and Ruth refuses to turn the herd around.",
+              "outcome": "Eli keeps hold of the bridle without moving. Ruth tells him to obey or explain himself."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Calder",
+              "summary": "Ruth sees the herd drifting toward a creek and hears her riders arguing about who will stand the night watches with fewer remounts. Samuel was found near the horse line at dawn, and one rider swears he saw him leading animals away. Ruth has already promised the crew that the thief will hang.",
+              "turn": "Eli says the witness saw him, not Samuel, and admits he sold the horses. He offers the trader’s name and the place where they met.",
+              "outcome": "The crew demands that Ruth put Eli under the rope instead. She orders Samuel down but has both men bound until she decides whom to believe."
+            },
+            "scene_3": {
+              "viewpoint": "Samuel Pike",
+              "summary": "Samuel rubs his bruised neck and watches Eli empty his pockets. Eli produces a folded bill of sale bearing the trader’s mark, but it names only one horse. Samuel remembers passing the trader’s wagon the previous afternoon and seeing a second horse tied behind it.",
+              "turn": "One rider accuses Samuel and Eli of working together. Samuel counters with a detail Eli has not supplied: the second horse had a fresh cut above its left hoof.",
+              "outcome": "Ruth remembers treating that cut herself. She releases Samuel, though she keeps Eli tied and sends two riders toward the trader’s camp."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli rides beside the wagon with his wrists bound. He tells Ruth that he sent most of the sale money home and hid the rest in his bedroll. She retrieves the coins and asks why he let Samuel be accused. Eli admits he hoped the crew would drive Samuel off rather than hang him.",
+              "turn": "The riders return with the trader, who confirms buying both horses from Eli but says he has already sold them onward.",
+              "outcome": "Ruth refuses the crew’s renewed demand for a hanging. She will take Eli to the sheriff at the railhead and use his unpaid wages and remaining money toward replacing the horses."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Calder",
+              "summary": "At evening camp, Ruth pays Samuel for mending two damaged bridles and offers him a place by the fire. He accepts the money but chooses to sleep apart from the men who nearly hanged him. Eli sits under guard, watching Ruth divide his recovered coins among the riders who must find replacement mounts.",
+              "turn": "A rider asks whether Ruth will tell the sheriff that she ordered Samuel hanged. She says she will, and asks Samuel to come to town as a witness.",
+              "outcome": "Samuel agrees on condition that he can leave for his sister afterward. At dawn the herd moves on, with Eli riding toward the railhead and the judgment he tried to avoid."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to keep his wages and his life after selling two crew horses to pay his mother's doctor. He also wants to stop an innocent man from dying for his theft."
+            },
+            "person_2": {
+              "name": "Ruth Calder",
+              "motivation": "The trail boss wants her crew and cattle safely delivered to Abilene. She believes a swift hanging will keep horse thieves from following the herd and discourage theft within her own outfit."
+            },
+            "person_3": {
+              "name": "Tomás Vega",
+              "motivation": "A hired drover accused of stealing the horses, Tomás wants to live long enough to collect his wages and return to his family. He knows Eli has been hiding something but cannot prove the theft."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas trail, Eli grips the bridle of the horse beneath Tomás, whose wrists are tied and whose neck is in a noose thrown over a cottonwood limb. Ruth orders Eli to lead the horse away. The crew found Tomás returning alone from the creek after the two horses vanished, and his claim that he was checking a loose cinch convinces no one. Eli sold the horses at a nearby trading post before dawn and hid the money in his bedroll.",
+              "turn": "Tomás recognizes the blood on Eli's cuff: one of the horses bit Eli while he was saddling it. Tomás asks where he got the wound.",
+              "outcome": "Eli says a steer caught him on a thorn, but he keeps hold of the bridle without moving. He believes Ruth will hang him if he confesses, yet Tomás's question makes silence feel like a choice to kill."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Calder",
+              "summary": "Ruth sees the herd drifting toward an unfenced cornfield and hears her riders arguing over whether Tomás deserves a trial. She cannot spare men to escort him to the nearest town without leaving the cattle short-handed. She orders Eli again to move the horse.",
+              "turn": "Eli claims a trader may have seen the missing animals and asks for an hour to fetch him. Ruth demands to know why a trader would know anything.",
+              "outcome": "Eli says he saw fresh wagon tracks near the creek. Ruth gives him until the sun reaches the top of the cottonwood, then sends a rider to the trading post while keeping Eli beside the horse. She will not let a possible witness escape."
+            },
+            "scene_3": {
+              "viewpoint": "Tomás Vega",
+              "summary": "Waiting under the rope, Tomás watches Eli's hands shake on the bridle. He remembers Eli leaving camp before dawn and returning with a swollen pocket. Tomás asks Ruth to search Eli's bedroll, but she suspects a desperate lie and refuses to delay the hanging for it.",
+              "turn": "Eli could deny the accusation and let the returning rider settle nothing. Instead, he admits he left camp and says the money is in his bedroll, though he still claims he found it.",
+              "outcome": "Ruth has the bedroll brought over. Inside is a pouch of coins and a folded bill of sale bearing Eli's name and the trader's mark. She cuts Tomás down from the noose and orders Eli disarmed."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "With the crew gathered around him, Eli admits selling the horses and explains his mother's illness. Ruth asks why he let Tomás stand beneath the rope. Eli has no answer that excuses him; he says he was afraid she would hang him in Tomás's place.",
+              "turn": "The rider returns with the trader, who confirms the sale and says the horses are still in his corral. The trader wants his money back before he releases them. Ruth must choose between an immediate hanging and recovering the animals.",
+              "outcome": "Ruth takes the coins from Eli's pouch, adds enough of his unpaid wages to cover the price, and sends two riders with the trader. She binds Eli's wrists and tells him he will answer to a court in Abilene."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Calder",
+              "summary": "The horses return before the herd moves out. Ruth assigns Tomás to lead one and has Eli ride between two drovers. Tomás asks whether Eli will get his wages after the debt is paid; Ruth says the court will decide what else he owes.",
+              "turn": "A rider complains that taking Eli to town wastes time and that Ruth was ready to hang Tomás. She acknowledges that she nearly killed the wrong man and orders the crew back to work.",
+              "outcome": "The cattle turn north in a long cloud of dust. Eli rides toward an uncertain sentence, while Tomás stays with the outfit to earn the wages he came for. Ruth keeps the bill of sale to give the sheriff."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Hart",
+              "motivation": "Eli, a nineteen-year-old cowboy, wants to keep his widowed mother from losing her rented farm without being exposed as the thief who sent her money."
+            },
+            "person_2": {
+              "name": "Silas Mercer",
+              "motivation": "The trail boss wants his two missing horses back so he can finish moving the herd north and pay his crew."
+            },
+            "person_3": {
+              "name": "Mateo Salazar",
+              "motivation": "A stranded cowhand, Mateo wants to reach Wichita and collect wages owed by his former employer."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Hart",
+              "summary": "On the Kansas trail outside Wichita in 1881, Silas orders Eli to lead a horse out from under Mateo, who has a noose around his neck. The crew found Mateo walking beside the creek with a distinctive halter from one of two missing horses. Eli takes the bridle. He knows Mateo is innocent: two nights earlier, during a supply run, Eli sold the horses at a Wichita livery and left the halter by the creek.",
+              "turn": "Mateo says he picked up the halter to return it to the outfit for a reward.",
+              "outcome": "Silas dismisses the explanation and tells Eli to move."
+            },
+            "scene_2": {
+              "viewpoint": "Eli Hart",
+              "summary": "Eli remembers buying a bank draft with the proceeds and mailing it to his mother. He has kept the livery receipt, hoping someday to earn enough to buy the horses back. Around him, the cattle are beginning to drift, and the waiting crew grows impatient. Eli pulls the receipt from his pocket instead of moving the horse. He admits selling both animals, though he gives no reason for the theft.",
+              "turn": "The receipt describes the horses and their brand, but it gives a false seller’s name.",
+              "outcome": "Silas holds up a hand to stop the hanging and demands an explanation."
+            },
+            "scene_3": {
+              "viewpoint": "Silas Mercer",
+              "summary": "Eli says he used the false name because he meant to conceal the sale. Silas recognizes the livery’s printed heading, but the paper alone does not prove who brought the horses in. Some of the crew want to hang Eli instead; others still suspect Mateo. Silas needs the horses more than another argument beside the herd. He questions Mateo separately, then orders him down and cuts the noose.",
+              "turn": "Mateo offers to go to the livery and repeat what he told Silas about finding the halter.",
+              "outcome": "Silas leaves the herd with his second hand and takes both men toward Wichita."
+            },
+            "scene_4": {
+              "viewpoint": "Mateo Salazar",
+              "summary": "On the ride, Eli admits that his mother has already received the money. Mateo is furious that Eli stood by while the crew put the rope around his neck. He considers leaving Silas to settle the matter, but the livery lies on his own road to Wichita. At the stable, Mateo stays to repeat his account while Silas questions the owner, who recognizes Eli and produces a record of the sale.",
+              "turn": "The two branded horses are still in the stable, but the owner demands repayment before releasing them.",
+              "outcome": "Silas pays from the outfit’s funds and takes charge of the horses."
+            },
+            "scene_5": {
+              "viewpoint": "Silas Mercer",
+              "summary": "Silas tells Eli that the price of the horses will come out of his wages, though it will not cover the whole loss. He intends to leave Eli with the Wichita constable rather than take him back to face the angry crew. Mateo asks whether Silas will tell the crew he had nothing to do with the theft. Silas promises he will, then gives Mateo a dollar for the halter he returned.",
+              "turn": "Eli asks Silas not to send word to his mother until the constable decides what happens.",
+              "outcome": "Silas agrees to wait. Mateo goes to collect his wages, and Silas leads Eli to the constable."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "The Prize Marrow",
+      "genre": "Farcical comedy",
+      "prompt": "Write a farcical comedy set at an English village show in 1966. Two lifelong rivals arrive at the vegetable tent carrying opposite ends of the same enormous marrow. Each has entered it under their own name.",
+      "situation": "The marrow grew across the boundary between their allotments. Both tended it. The rules allow only one grower to claim the cup. Judging starts in ten minutes in front of their neighbours. The stakes are village bragging rights and the humiliation of losing to each other.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Arthur Pritchard",
+              "motivation": "Arthur wants the marrow cup so he can finally silence Beatrice’s stories about his undersized onions. He believes losing to her will make him the village joke for another year."
+            },
+            "person_2": {
+              "name": "Beatrice Finch",
+              "motivation": "Beatrice wants public recognition for her gardening and refuses to let Arthur take sole credit. She believes withdrawing would let him boast that she grew nothing worth showing."
+            },
+            "person_3": {
+              "name": "Elsie Wren",
+              "motivation": "Elsie, the volunteer judge, wants to award the cup fairly and finish the show without a repeat of last year’s quarrel over the jam prizes."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "Ten minutes before judging at the 1966 village show, Arthur and Beatrice reach the vegetable tent carrying opposite ends of an enormous marrow. It grew across the boundary between their allotments, and each has entered it under their own name. Arthur has discovered her entry only because Elsie has pinned the exhibits list beside the door.",
+              "turn": "Beatrice refuses to withdraw. Arthur has watered and fed the plant, but so has she; he cannot honestly claim she never touched it.",
+              "outcome": "With neighbours gathering, Arthur proposes that Elsie award them the cup jointly. Elsie points out that the rules permit only one grower to claim it."
+            },
+            "scene_2": {
+              "viewpoint": "Beatrice Finch",
+              "summary": "Beatrice tells Elsie she planted the seed and brings out the faded packet, on which she recorded the sowing date. Arthur produces a receipt for manure and declares that his feeding made the marrow enormous. They balance it on a trestle table while each demonstrates the care the other supposedly neglected.",
+              "turn": "Elsie says she will exclude the marrow unless they agree on one name or accept her judgment between them. Beatrice imagines Arthur announcing her withdrawal to everyone at the fête.",
+              "outcome": "She demands that Elsie inspect the stalk, certain it will prove her case. Arthur seizes the other end before Elsie can reach it."
+            },
+            "scene_3": {
+              "viewpoint": "Elsie Wren",
+              "summary": "Elsie tries to separate the contestants’ evidence from their insults. Arthur insists the stalk grew towards his plot because of his manure; Beatrice says it was escaping his shadow. As they rotate the marrow to demonstrate, a trestle leg folds and the vegetable rolls towards a display of tomatoes.",
+              "turn": "Arthur catches the marrow against his waistcoat, but Beatrice’s attempt to pull it back sends a tomato rolling beneath Elsie’s shoe.",
+              "outcome": "Elsie grabs the table and stays upright. She orders them to hold still while she rights the trestle, warning that a split marrow will not be judged."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "Arthur and Beatrice lift together as Elsie steadies the table. The marrow is intact, though Arthur’s waistcoat is streaked green. He starts to blame Beatrice, then sees her holding the heavy end against her apron while her hands shake.",
+              "turn": "Beatrice offers to accept Elsie’s decision if Arthur will. Losing would be awful, but smashing the marrow would give the whole village a better story than either victory.",
+              "outcome": "Arthur agrees. Both state their contributions: Beatrice planted and watered the seedling through a dry spell; Arthur fed the established plant and protected it with netting."
+            },
+            "scene_5": {
+              "viewpoint": "Elsie Wren",
+              "summary": "The judging bell rings as Elsie checks the marrow for damage. She considers its condition, compares it with the other entries, and awards it first prize. To settle the name, she credits Beatrice’s planting and early care, without which the plant would not have survived; Arthur accepts that account, though he points out that his netting kept the rabbits off.",
+              "turn": "Elsie hands Beatrice the cup. Arthur braces himself for laughter, but the neighbours applaud both growers for saving the exhibit.",
+              "outcome": "Beatrice invites Arthur to help carry the marrow home. He takes one end and announces that next year he will grow one too large for her to lift."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Arthur Pritchard",
+              "motivation": "Arthur wants the vegetable cup on his mantelpiece after twelve years of losing to his neighbour. He believes another defeat will make him the village’s permanent joke, especially after he has boasted that this year’s marrow is entirely his own work."
+            },
+            "person_2": {
+              "name": "Bernard Sykes",
+              "motivation": "Bernard wants to keep Arthur from claiming the marrow and using the cup to mock him for another year. He has watered the plant through a dry June and cannot bear to surrender it, even though he knows Arthur supplied the manure."
+            },
+            "person_3": {
+              "name": "Edith Bell",
+              "motivation": "Edith, the show secretary, wants the judging to start on time and the vegetable tent to remain standing. She intends to enforce the one-grower rule without letting the rivals turn her carefully organised show into a public wrestling match."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "With ten minutes until judging, Arthur reaches the vegetable tent carrying one end of an enormous marrow; Bernard carries the other. Each has entered it under his own name, and neither will put it down while the other has a free hand. Edith checks the entry cards and announces that the cup can go to only one grower.",
+              "turn": "Arthur proposes that Bernard withdraw, but Bernard points out that the marrow’s thickest end grew on his side of the allotment boundary. Neighbours gather as the men begin shuffling sideways through the tent flap.",
+              "outcome": "Arthur refuses to share the credit or abandon the entry. Certain that the village will remember a retreat as a surrender to Bernard, he resolves to prove sole ownership before the judge arrives."
+            },
+            "scene_2": {
+              "viewpoint": "Bernard Sykes",
+              "summary": "Bernard steers his end toward the display table and recounts every watering he gave the plant. Arthur counters with a detailed account of his manure. Their competing demonstrations make the marrow seesaw over a row of onions while Edith rescues the entry cards.",
+              "turn": "Bernard produces a photograph of the young plant, expecting it to settle the matter. Unfortunately, it shows Arthur holding the watering can while Bernard leans on the fence.",
+              "outcome": "Rather than risk Arthur displaying the photograph as proof, Bernard stuffs it into his jacket. He insists that Edith inspect the allotments, though the judge is now only minutes away."
+            },
+            "scene_3": {
+              "viewpoint": "Edith Bell",
+              "summary": "Edith refuses the inspection: the allotments are across the village, and the boundary cannot establish who grew a plant both men tended. She offers to withdraw both entries quietly. Arthur and Bernard reject the suggestion at once, each suspecting the other will claim a moral victory.",
+              "turn": "As Edith clears a space on the table, the men try to lower the marrow from opposite directions. It rolls onto the scales, whose pan drops with a clang and sends a tray of beetroot across the floor.",
+              "outcome": "The noise draws the judge and a larger audience ahead of schedule. Edith gives the rivals one minute to agree on a single entrant or lose eligibility for the cup."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "Arthur whispers that Bernard may claim the marrow if he promises never to mention the result. Bernard demands the same promise in return. Neither trusts the other, and their bargaining grows loud enough for the front row to hear.",
+              "turn": "Arthur reaches for the entry cards just as Bernard does. Both miss, clutch the marrow instead and lift it off the scales. Their braces catch on a tent rope, pulling the canvas down over their heads.",
+              "outcome": "Trapped together beneath the canvas, they hear their neighbours laughing. Arthur realises that fighting over the cup has already made them look more ridiculous than losing it would."
+            },
+            "scene_5": {
+              "viewpoint": "Edith Bell",
+              "summary": "Edith frees the men and sets the marrow back on the table. Arthur admits that Bernard watered it; Bernard admits that Arthur fed the soil. Neither will withdraw in the other’s favour, so Edith removes both cards and explains the rule to the judge.",
+              "turn": "The judge awards the cup to a modest marrow grown by another exhibitor. Arthur and Bernard stare at it, then simultaneously declare that theirs is twice the size.",
+              "outcome": "The neighbours laugh again, but this time the rivals join in. They carry their enormous, ineligible marrow home together, each loudly explaining which end did most of the growing."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Arthur Pritchard",
+              "motivation": "Arthur wants the vegetable cup displayed in his front window before his sister visits on Sunday. She has heard him predict victory for twenty years and has never seen it."
+            },
+            "person_2": {
+              "name": "Edwin Bell",
+              "motivation": "Edwin wants to beat Arthur publicly after a lifetime of coming second to him, most recently in the church fête wheelbarrow race, which Arthur still mentions every market day."
+            },
+            "person_3": {
+              "name": "Mabel Finch",
+              "motivation": "Mabel, the show secretary, wants judging to begin on time and the cup awarded according to the printed rules, so nobody can blame her for another disorderly show."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Mabel Finch",
+              "summary": "Ten minutes before judging, Mabel sees Arthur and Edwin enter the vegetable tent backwards, each gripping an end of a marrow so long that neither can see the other over it. They manoeuvre around a pyramid of onions while their neighbours gather. Each produces an entry card bearing his own name and demands the central place on the judging table.",
+              "turn": "Mabel checks the rulebook: only one grower may claim the cup, and entries close when judging begins. Both men insist they are the grower.",
+              "outcome": "She gives them until the judge arrives to settle on one name. They put the marrow down between them, each keeping a hand on it."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "Arthur argues that the marrow belongs under his name because its stem grew on his side of the allotment boundary. Edwin counters that the fruit rests mostly on his soil and that he watered it every evening. Their neighbours offer measurements, string and contradictory memories. Arthur produces a photograph of himself watering the plant, but Edwin points out his own watering can behind the leaves.",
+              "turn": "Arthur proposes cutting the marrow at the boundary and entering the larger piece. Mabel reads the schedule aloud: specimens must be whole.",
+              "outcome": "Arthur hides his pocketknife and suggests that Edwin withdraw gracefully. Edwin tightens his grip and suggests the same to him."
+            },
+            "scene_3": {
+              "viewpoint": "Edwin Bell",
+              "summary": "With five minutes left, Edwin tries to demonstrate that his end is heavier and therefore more deserving. He lifts it onto the scale used for giant onions, leaving Arthur to support the other end. The scale tips, the marrow rolls, and both men chase it along the table, scattering onions into the crowd. A neighbour catches it against her handbag.",
+              "turn": "The judge appears at the tent entrance early, and Edwin sees Arthur quietly straighten the bent stem before anyone can step on it.",
+              "outcome": "Edwin admits that Arthur has tended the plant too. He offers to let Arthur claim the cup if Arthur will publicly say Edwin grew the heavier half. Arthur refuses to make a speech about a half that cannot be weighed."
+            },
+            "scene_4": {
+              "viewpoint": "Mabel Finch",
+              "summary": "Mabel retrieves onions from under chairs while the judge inspects the flower displays outside. Arthur proposes entering the marrow under Edwin's name if Edwin promises to lend him the cup for Sunday. Edwin agrees, provided Arthur also admits losing the wheelbarrow race. Arthur objects that he won it, and the bargain collapses.",
+              "turn": "Mabel notices a separate certificate for the heaviest exhibit, awarded without a grower's name. The marrow is plainly larger than anything else in the tent, but it cannot be considered unless one valid entry remains.",
+              "outcome": "She explains that either man may withdraw and leave the other eligible for the cup; the certificate, if awarded, will describe only the exhibit. Neither likes the choice, but both look at the certificate."
+            },
+            "scene_5": {
+              "viewpoint": "Arthur Pritchard",
+              "summary": "As the judge reaches the vegetable table, Arthur imagines his sister laughing at an empty window. He also sees Edwin preparing to pull the marrow away rather than surrender. Arthur withdraws his own entry and tells the neighbours that Edwin has watered the plant faithfully. Edwin, startled, adds that Arthur planted and fed it.",
+              "turn": "The judge awards Edwin the cup and the marrow the heaviest-exhibit certificate. Edwin accepts the cup, then asks Mabel whether the certificate may be displayed beside it at Arthur's house on Sunday.",
+              "outcome": "Mabel says the certificate may go wherever its owner wishes; the cup must remain with its winner. Arthur accepts the certificate for his window. Edwin promises to visit on Sunday carrying the cup, and both immediately begin rehearsing how they will explain the arrangement to Arthur's sister."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Arthur Bell",
+              "motivation": "Arthur wants the marrow cup on his mantelpiece, chiefly so that Bernard must pass it whenever he visits."
+            },
+            "person_2": {
+              "name": "Bernard Pike",
+              "motivation": "Bernard wants to beat Arthur after forty years of losing arguments about whose allotment produces the better vegetables."
+            },
+            "person_3": {
+              "name": "Eleanor Finch",
+              "motivation": "As show secretary, Eleanor wants the vegetable judging to start on time and without another quarrel that might cost her the position."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eleanor Finch",
+              "summary": "At the 1966 village show, Eleanor watches Arthur and Bernard arrive at the vegetable tent carrying opposite ends of an enormous marrow. Each produces an entry slip bearing his own name. They have been rivals since school, and neighbours gather as the men explain that the plant grew across their allotment boundary and both tended it.",
+              "turn": "Eleanor consults the show rules: only one grower may claim the cup, and the marrow cannot compete under two names.",
+              "outcome": "With judging due in ten minutes, she gives them until the judge reaches the marquee to agree on one entry or withdraw the marrow."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Bell",
+              "summary": "Arthur proposes measuring the marrow against the allotment boundary and awarding it to whoever owns the larger portion. Bernard points out that the marrow has curled since picking. They try to recreate its growing position with a length of twine, knocking over a display of onions while their neighbours offer contradictory advice.",
+              "turn": "Bernard produces a notebook recording every watering. Arthur counters with a packet of seeds and claims he bought the plant’s parent.",
+              "outcome": "Eleanor restores the onions and declares both exhibits irrelevant. Arthur sees the judge crossing the field and accepts that neither man will persuade the other."
+            },
+            "scene_3": {
+              "viewpoint": "Bernard Pike",
+              "summary": "Rather than let the marrow be disqualified, Bernard proposes tossing a sixpence. Arthur agrees, taking heads; Bernard takes tails. Eleanor tosses the coin, which bounces off the marrow and rolls beneath the trestle table. Both men drop to their knees, trapping their jackets under its legs.",
+              "turn": "Their struggle tips the table. Eleanor catches the marrow while the coin spins into view and settles tails up.",
+              "outcome": "Arthur protests that the toss has not been dignified, but admits it has been fair. He signs the withdrawal on his entry slip, to the disappointment of several spectators."
+            },
+            "scene_4": {
+              "viewpoint": "Eleanor Finch",
+              "summary": "Eleanor sets the marrow on the table under Bernard’s name just as the judge enters. Arthur stays beside it, ostensibly to make sure Bernard does not polish away the natural bloom. The judge examines the entries while Bernard tries to keep Arthur from explaining how often he watered.",
+              "turn": "The trestle leg, loosened during the scramble, folds. Arthur catches one end of the marrow and Bernard catches the other.",
+              "outcome": "The judge inspects the unbruised specimen in their arms and awards Bernard first prize. Eleanor records one winner in the book and sends for the cup."
+            },
+            "scene_5": {
+              "viewpoint": "Arthur Bell",
+              "summary": "At the presentation, Bernard holds the cup high while Arthur endures a round of sympathetic applause. Bernard invites him to admire the engraving space, making sure every neighbour can hear. Arthur notices a streak of onion soil on Bernard’s best jacket and politely brushes at it.",
+              "turn": "The soil spreads into a broad brown handprint just as the village photographer asks Bernard to stand still with his prize.",
+              "outcome": "Bernard wins the bragging rights, and Arthur has plainly lost. Nevertheless, Arthur orders a copy of the photograph for his own mantelpiece and promises to point out the handprint to every visitor."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

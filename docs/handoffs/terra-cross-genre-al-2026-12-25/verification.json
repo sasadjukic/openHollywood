@@ -1,0 +1,223 @@
+{
+  "study": "Experiment AL",
+  "date": "2026-12-25",
+  "status": "generation, blind reading, diagnostics and reveal complete",
+  "local_record_directory": "data/diagnostics/terra-cross-genre-al-2026-12-25",
+  "protocol_sha256": "4dd25909c07a7224bdb9607b86e6e0cfb5e32077e05f247b201670730e1ffc55",
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "limits": {
+    "seconds_per_call": 300,
+    "calls": 16,
+    "technical_retries": 0,
+    "max_concurrent": 3,
+    "provider_usd": "0.80",
+    "per_call": "0.05",
+    "per_batch": "0.40",
+    "unreceipted": "full slot"
+  },
+  "pricing_version": "openai-standard-2026-11-28",
+  "usage": {
+    "standard": {
+      "calls": 8,
+      "valid": 8,
+      "receipts": 8,
+      "missing": 0,
+      "input": 5510,
+      "cached": 0,
+      "output": 8781,
+      "reasoning": 0,
+      "reported_reasoning_calls": 8,
+      "median_generation_ms": 17151.0,
+      "total_generation_ms": 137503,
+      "estimated_usd": "0.0507925",
+      "counted_usd": "0.0507925",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ]
+    },
+    "high": {
+      "calls": 8,
+      "valid": 8,
+      "receipts": 8,
+      "missing": 0,
+      "input": 5510,
+      "cached": 0,
+      "output": 18581,
+      "reasoning": 10894,
+      "reported_reasoning_calls": 8,
+      "median_generation_ms": 33258.0,
+      "total_generation_ms": 281924,
+      "estimated_usd": "0.0997925",
+      "counted_usd": "0.0997925",
+      "calls_with_reasoning": 8,
+      "reasoning_range": [
+        876,
+        2454
+      ]
+    },
+    "total": {
+      "calls": 16,
+      "valid": 16,
+      "receipts": 16,
+      "missing": 0,
+      "input": 11020,
+      "cached": 0,
+      "output": 27362,
+      "reasoning": 10894,
+      "reported_reasoning_calls": 16,
+      "median_generation_ms": 21617.0,
+      "total_generation_ms": 419427,
+      "estimated_usd": "0.150585",
+      "counted_usd": "0.150585"
+    }
+  },
+  "technical_retries": 0,
+  "checks": {
+    "standard_verified_before_high": true,
+    "matched_configurations_except_reasoning_and_temperature": true,
+    "method_difference_only_three_questions": true,
+    "questions_at_initial_generation": true,
+    "prior_story_and_editor_notes_excluded_from_requests": true,
+    "fresh_premises": 4,
+    "independent_attempts_per_premise_setting_method": 1,
+    "validated_outputs": 16,
+    "receipts_recalculated": 16,
+    "distinct_plan_texts": 16,
+    "word_range": [
+      509,
+      743
+    ],
+    "self_reported_conflicts": 0,
+    "viewpoint_name_mismatches": 0,
+    "blind_positions_verified": 16,
+    "design_and_editorial_notes_held_back": true,
+    "original_prompt_unchanged": true,
+    "tracker_and_handoff_links_checked": true
+  },
+  "offline_chrome": {
+    "groups": 4,
+    "cast_records": 48,
+    "scenes": 80,
+    "widths": [
+      1440,
+      1280,
+      1120,
+      1024,
+      900,
+      768,
+      640,
+      390,
+      320
+    ],
+    "passed": [
+      "all rendered fields checked against plans",
+      "switching and jumping",
+      "notes by scene, plan and story, including the pivotal choice",
+      "same-tab reload",
+      "mocked clipboard success and blocked clipboard fallback",
+      "text download",
+      "print view",
+      "no network requests"
+    ]
+  },
+  "public_sha256": {
+    "README.md": "527d2fc4afa141055d71ebd2f970e79524ed9f1eec530e4b86ee78d66e8e6fe4",
+    "reader.html": "ce4ca2131508d5450a5ef3644aefb846f167a996b436c836dc6d5185e1125a40",
+    "plans.json": "ee599d06dc64b5e5b0a0c1bfe148f00474b24345e1ae76117edc35f70c4ad0fd",
+    "reveal.html": "95f59271afe0195c1cb9f3c4582b6bfaffa2b0fc1ee86bf3bb421cf2d644f18b",
+    "reveal.json": "1265ea1ce3a41c2d7098828713b4c1d0de5acf4c7a41b8a12c625799d39b1e4e"
+  },
+  "local_sha256": {
+    "protocol.json": "4dd25909c07a7224bdb9607b86e6e0cfb5e32077e05f247b201670730e1ffc55",
+    "design.json": "8ac32154b0f49b8ad29ff04488c0d06aebacaaae0e44e6fd4b1e074b40746e05",
+    "source.json": "ef2b002a8d9efa8c51079c9937ef5dbe92ada2adc3fceb737e61d5af5dce738f",
+    "situations.json": "c33b480b50850f714483776a682afabd91b1961d18d9a9e1a0f59329456e6f21",
+    "criteria.json": "b770abfbe4edfe939732a6802b077d7a160f98b60a8ed9e99523e587dabc877d",
+    "records.json": "ec27807f83f139ccb3a84160ae25c2d3ee77dc866fe6f8540b59116dfd77994e",
+    "key.json": "515f89190ddac7efe8f18150e91265f684a5d5991245c7fe342644408571cfcc",
+    "study.py": "dbf3f38fa066fffcbd87209fde4f60960fa1b1cb0b0df27cfcaf24fe77b96037",
+    "audit.py": "82cf7cfd676c5201714326fc02eaf9f3934cba42f87a5e3a4bfb7db341d71ce2",
+    "standard.complete.json": "b70c2521d29ddeb1fc3ffa294c2f1325ad80cf22aefa17d3406ec3d8cdfcb723",
+    "standard.verified.json": "de78cda22ea5248bd1fc75ec4a4e305f9e421ed2d9010bc93285c4587c0c319d",
+    "high.complete.json": "29604b9cbc49e90f9852577c07630567e15823fc7e72911eb71ba64c4f0672e7",
+    "reader-template.html": "c7e0ce279e958783a88b96e41d9a003ade644bdaccba656272ff0880c2a50283",
+    "reader-test.cjs": "6d76e7c89eaf605279d595ea0e979c89233d426ffdd8853e5da4fb4052e197aa",
+    "editor-first-reading.json": "3192600f71d945b74f7741ad2d84e16596f39954d63a9d029386483d50513316"
+  },
+  "review": {
+    "date": "2026-12-26",
+    "producer_notes_sha256": "74208e87ad791712bcc782542685d981faf299fe281872898a958acfedbeb357",
+    "new_calls": 0,
+    "notes_verified": {
+      "overall": 16,
+      "pivotal": 16,
+      "scene": 52,
+      "character": 4,
+      "group_ratings": 12,
+      "worth_keeping": 4,
+      "motives": 2
+    },
+    "verified_pairs": 8,
+    "verified_assignments_and_design_notes": 16,
+    "verified_editor_first_readings": 16,
+    "verified_ratings": {
+      "questions": {
+        "Works": 2,
+        "Partly works": 2,
+        "Doesn’t work": 4
+      },
+      "neutral": {
+        "Works": 2,
+        "Partly works": 0,
+        "Doesn’t work": 6
+      },
+      "standard": {
+        "Works": 2,
+        "Partly works": 1,
+        "Doesn’t work": 5
+      },
+      "high": {
+        "Works": 2,
+        "Partly works": 1,
+        "Doesn’t work": 5
+      }
+    },
+    "original_blind_files_unchanged": true,
+    "offline_reveal_checks": {
+      "passed": 546,
+      "failed": 0,
+      "widths": [
+        1440,
+        1080,
+        765,
+        390,
+        320
+      ]
+    },
+    "generation_snapshot_sha256": {
+      "generation-README.md": "8245807e33af03d26eb22e322f9bf1997ee84f345640db2b0ba36fc25b985f4d",
+      "generation-verification.json": "7ae8d04ba84e0c8c848fb63ff6e5dab310a68706201c2cdcae46034936b59287"
+    }
+  }
+}

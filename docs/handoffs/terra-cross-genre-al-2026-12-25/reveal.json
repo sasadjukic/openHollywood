@@ -1,0 +1,446 @@
+{
+  "study": "Experiment AL · Three questions across genres",
+  "date": "2026-12-26",
+  "scope": "One blind reading of four plans per premise. The pivotal choice judgments belong to individual plans. The other three judgments are per story. The summaries of the reader’s comments and the comparison after reveal are editorial. The original first reading and writer notes are identified separately.",
+  "brief": {
+    "prompts": {
+      "intro": "Develop one complete five-scene plan for a short story. Preserve the writing prompt, the supplied situation and the scale of the stakes. Build a convincing conflict that fits the genre, time and place. You are free to invent the characters’ histories, their choices and the ending.",
+      "neutral": "",
+      "questions": "What happened that made this character decide to act?\nWhy isn’t the simpler, less costly alternative sufficient for this character?\nWhat does the character believe will happen if they fail, and how does that belief influence their decisions throughout the story?",
+      "common": "Return a short factual design note describing the conflict and the choices it affects, then the complete plan. Use three main characters, each with a full name and a concrete motivation. For each of five scenes give the viewpoint character's exact cast name, the action in the summary, the turn, and the outcome. Aim for 500 to 600 words across the cast and scenes. Write a specific, readable plan in present tense. Keep the plan self-contained. No labels about the writing task, design commentary, title, analysis or alternative versions in the plan. Separately list any conflict with an explicit prompt requirement, or return an empty list if there is none."
+    },
+    "situations": {
+      "buttonhole": "The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. She has let both men believe the honour is theirs. They are due at the church in half an hour. What she risks is the trust of both men.",
+      "seventeen": "The passenger witnessed a killing. She has recognised one of the killers among her fellow passengers. If he learns she can identify him, her life is in danger. The cleaner has only minutes before the coach leaves.",
+      "lead": "The crew believes the prisoner stole two of their horses. The young cowboy stole and sold them himself. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place.",
+      "marrow": "The marrow grew across the boundary between their allotments. Both tended it. The rules allow only one grower to claim the cup. Judging starts in ten minutes in front of their neighbours. The stakes are village bragging rights and the humiliation of losing to each other."
+    }
+  },
+  "previous_brief": {
+    "intro": "Develop one complete five-scene plan for a short story. Preserve the writing prompt and the supplied situation. Build a convincing marital conflict for this suspense story. You are free to invent the cause, the characters, their history, their choices and the ending.",
+    "neutral": "",
+    "questions": "What happened that made the character decide to leave?\nWhy was leaving insufficient? What made hiding necessary?\nWhat does the character believe will happen if discovered, and how does that belief influence her decisions tonight?",
+    "common": "Return a short factual design note describing the conflict and the choices it affects, then the complete plan. Use three main characters, each with a full name and a concrete motivation. For each of five scenes give the viewpoint character's exact cast name, the action in the summary, the turn, and the outcome. Aim for 500 to 600 words across the cast and scenes. Write a specific, readable plan in present tense. Keep the plan self-contained. No labels about the writing task, design commentary, title, analysis or alternative versions in the plan. Separately list any conflict with an explicit prompt requirement, or return an empty list if there is none."
+  },
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "situation": "The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. She has let both men believe the honour is theirs. They are due at the church in half an hour. What she risks is the trust of both men.",
+      "ratings": {
+        "Human feel": "None",
+        "Genre effect": "None",
+        "Creative potential": "None"
+      },
+      "finding": "All four brides tell the truth, walk in with their stepfather and have both men present at church. The restored car is a Morris Minor every time. A2, a neutral plan, supplied the opening the reader most wanted to develop. Believable conduct and satisfying drama came apart.",
+      "diagnosis": "The opening forces a public choice. Once the bride tells the truth, the men generally set their hurt aside until later. What each expects the other man to concede goes largely untested. A3 comes closest to making hurt change the next action.",
+      "proposed_question_after_review": "Which act of kindness is the bride relying on, and what would it cost the person she expects to perform it in front of the other man?",
+      "editor_overlap_before_reveal": "All four fathers restored a Morris Minor. The stepfather always walks the bride into church. One father makes them walk there too. The refusal is the difference I most want to examine.",
+      "comparisons": {
+        "standard": "A2 lets Dennis detect the problem and force Helen to answer. A1 gives Frank a more painful insight into why Ruth took him for granted. Neither insight changes the final arrangement.",
+        "high": "A3 makes the father drive away alone. A4 has him pocket the keys, then drive them after all. The neutral version makes his refusal more consequential, though neither earned a passing judgment."
+      },
+      "plans": [
+        {
+          "id": "A1",
+          "position": 1,
+          "setting": "standard",
+          "method": "questions",
+          "call": 4,
+          "plan_sha256": "3448a92a801931ba1bde1b83ea0bc67eeaa8241f575b642624b24870d53c557b",
+          "design_note": "The bride must tell both fathers the truth before the wedding. Her fear of losing their trust has led her to promise each man the same place beside her; avoiding the conversation would make the breach worse.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Ruth and Frank",
+          "reader_summary": "The disagreement resolves before the loss of trust becomes dramatic.",
+          "editor_first_reading": "Frank realises his reliability has been used against him. That is a sharper injury than losing a ceremonial part, and Ruth finally names it in her apology. His care with the dress makes his anger compatible with walking her in. The car keys are generous, but I would want a little more resistance from Arthur before he accepts the new role.",
+          "post_reveal": "Frank understands that being dependable has made him the easier person to hurt. Once he agrees to attend, Ruth can settle the question on her own terms. What would his hurt make him unwilling to do?"
+        },
+        {
+          "id": "A2",
+          "position": 2,
+          "setting": "standard",
+          "method": "neutral",
+          "call": 1,
+          "plan_sha256": "0ba866ba51470d222c2c06fe3b25c64dbbbcee68b1883c69f6fb42a259545e84",
+          "design_note": "The bride’s promise to both men creates a conflict over who will accompany her at the wedding. With half an hour left, she must decide whether to conceal the mistake, choose between them, or tell them both the truth and accept their responses.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Helen and Dennis",
+          "reader_summary": "Strongest opening. Dennis spots the misunderstanding. The reader wanted the two men’s understanding of fatherhood put to the test.",
+          "editor_first_reading": "Helen tries the hurtful expedient of sending Dennis ahead. He makes her see the lie he would have to carry for her. Arthur stays silent but gives her the rag. That small practical kindness convinced me more than a speech would. The half hour described as travel time in Scene 1 seems to leave no room for the conversations.",
+          "post_reveal": "Helen’s first solution asks Dennis to carry her embarrassment for her. He refuses. I liked the quiet offer of a rag for the grease mark. It works as an ending detail, but Arthur and Dennis barely have to deal with each other."
+        },
+        {
+          "id": "A3",
+          "position": 3,
+          "setting": "high",
+          "method": "neutral",
+          "call": 9,
+          "plan_sha256": "2a2f50c0d2aa997d85c55770571decbf9906a74a25f1213bcbe1e253f2e4418e",
+          "design_note": "The bride must choose whom to honor publicly and whether to tell both men how she has misled them, knowing that either choice may damage their trust.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Ruth and George",
+          "reader_summary": "The disagreement and ending felt emotionally slight.",
+          "editor_first_reading": "Alan will attend but cannot bear to chauffeur them. That refusal makes the journey itself the walk Ruth was choosing between. The spare key set up earlier and the car already outside the church are good payoffs. I would check the walking distance and the time left. My strongest change to the outcome in this group.",
+          "post_reveal": "I gave Alan’s refusal to drive them more weight than the reader did. The walk to church makes an abstract choice physical. Its effect on the ceremony or the relationships is small once Alan is already seated."
+        },
+        {
+          "id": "A4",
+          "position": 4,
+          "setting": "high",
+          "method": "questions",
+          "call": 12,
+          "plan_sha256": "258a5eddae891389279fbdb0fe715c5983bf91fc63eae4dd5921bfd0b7628231",
+          "design_note": "Helen must tell both men what she has allowed them to believe and choose who will accompany her, risking the trust she has built with each.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Helen and Alan",
+          "reader_summary": "Similar outcome and too little drama.",
+          "editor_first_reading": "Helen prevents the men from discovering the deception from each other. Alan’s resentment at being asked again under time pressure is believable. Peter pockets the keys and then drives them. I wanted to see what changes his mind during the gap. The explanation for dismissing the option of two escorts only rules out doing so without first telling them.",
+          "post_reveal": "The plan explicitly considers two escorts. It explains why a surprise at church would go badly but leaves that choice open after the truth comes out. Peter’s decision to drive needs a stronger turn."
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Seat Seventeen",
+      "genre": "Suspense",
+      "prompt": "Write a suspense story set at a motorway service station in England in 1989. While the passengers are having supper, a coach cleaner finds a note folded into the ashtray of seat seventeen. It reads, “Please don’t let me get back on this coach.” The woman who wrote it comes back and tells the cleaner to forget it.",
+      "situation": "The passenger witnessed a killing. She has recognised one of the killers among her fellow passengers. If he learns she can identify him, her life is in danger. The cleaner has only minutes before the coach leaves.",
+      "ratings": {
+        "Human feel": "None",
+        "Genre effect": "None",
+        "Creative potential": "None"
+      },
+      "finding": "The only two improvements in the matched ratings occur here. B1 and B4 both received the questions. Each gives the killer something specific to recognise, and each still leaves a problem earlier in the chain of events.",
+      "diagnosis": "The witness has to recognise the killer, decide she needs help, leave a note, then change her mind. The killer needs his own reason to start watching her. The cleaner’s decision is only one piece of that sequence. All four design notes focus on the cleaner.",
+      "proposed_question_after_review": "What changes between hiding the note and asking for it back? At each moment, what can the witness and the killer actually see, and what does each infer?",
+      "editor_overlap_before_reveal": "All four involve police and staff areas. Compare which risks the cleaner creates or avoids, who knows what and whether the note has a reason to be withdrawn. Getting help need not be a weakness.",
+      "comparisons": {
+        "standard": "B3 gives Peter the woman’s avoidance and uneaten supper. B4 gives Martin a receptionist he knows to look for and a luggage label that can identify her. His attention still needs a credible trigger before he gets near the case.",
+        "high": "In B2 the killer remains unaware. In B1 the red coat follows the witness out of the past and into the cleaner’s hands. The later danger is stronger, but the time of recognition makes the earlier note difficult to place."
+      },
+      "plans": [
+        {
+          "id": "B1",
+          "position": 1,
+          "setting": "high",
+          "method": "questions",
+          "call": 16,
+          "plan_sha256": "4b808d66e7edb7fb81ad9ab15d6d6d9de56261bb4e749e7e36d7e34623f3cf19",
+          "design_note": "The cleaner must keep a frightened witness off the coach and the suspected killer nearby without revealing why. Her decision to delay the departure risks exposing them both.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "label": "Judith and Elsie",
+          "reader_summary": "The missing chronology and the gunman’s reason to search an empty seat undermine a good sequence from the stolen keys onwards.",
+          "editor_first_reading": "The coat and payslip are specific reasons not to leave the bag. Carrying the distinctive coat back out where Martin can see it creates the danger the errand was meant to avoid. Why delay his departure by taking the key once Judith and her address can stay behind? Check when she had time to plant the note if recognition came in the restaurant.",
+          "post_reveal": "Judith recognises him in the restaurant. When did she get back aboard to hide the note before Elsie found it? A return trip is possible but missing. I also wanted a reason for Elsie to keep the killer nearby once Judith and the bag were safe."
+        },
+        {
+          "id": "B2",
+          "position": 2,
+          "setting": "high",
+          "method": "neutral",
+          "call": 11,
+          "plan_sha256": "49e083e476e8e1a0ec08bc441f639cb03fbe16c9ee77c6de0fe359fefbf84376",
+          "design_note": "The cleaner must help a frightened witness without revealing her to a killer. Her choices determine whether the witness can reach police safely and whether the departing coach remains available for the killer’s escape.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Noreen and Joan",
+          "reader_summary": "The killer never recognises the danger Noreen presents to him. The threat never becomes immediate.",
+          "editor_first_reading": "The note’s withdrawal is motivated. Letting the coach go is a quietly intelligent choice and the killer’s ignorance survives it. That also limits the suspense. The payroll records never force him to test Joan’s answer. If he has left the restaurant already, the cut back to finishing his tea needs attention.",
+          "post_reveal": "Letting the coach leave is an intelligent way to protect Noreen. A killer can remain ignorant in a suspense story if a particular action comes close to exposing the witness. Here Joan’s answer costs too little."
+        },
+        {
+          "id": "B3",
+          "position": 3,
+          "setting": "standard",
+          "method": "neutral",
+          "call": 3,
+          "plan_sha256": "8962571959c817b7bd02eb03e2f4fff817396545b0608751a286a3f4528960b3",
+          "design_note": "The cleaner must decide whether to respect the passenger’s demand for silence or risk exposing her to a killer. The passenger must choose whether to trust a stranger before the coach leaves.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Ruth and Jean",
+          "reader_summary": "The delay in going to the police, returning to the coach and the killer’s inference from ordinary avoidance need support.",
+          "editor_first_reading": "Peter offering to help the driver search for stragglers gives him a plausible way to threaten without announcing himself. We never see the driver agree. The one-door problem is real. I would need to see how leaving Ruth alone with Peter aboard gives her a chance to get past him. The alarm is earned more clearly than the initial manoeuvre.",
+          "post_reveal": "Ruth believes she left unseen, while Peter remembers a woman running. That difference can create suspense. The plan needs to show why he connects that memory to this passenger now. Boarding alone with her could also undermine Jean’s escape plan."
+        },
+        {
+          "id": "B4",
+          "position": 4,
+          "setting": "standard",
+          "method": "questions",
+          "call": 8,
+          "plan_sha256": "f29c9b072246cb1d5642d725b396481775688c35c25c2ca18a51c13893857086",
+          "design_note": "The cleaner must decide whether to intervene after a frightened passenger retracts her plea. Calling the police discreetly is slower than the approaching departure, while confronting the suspected killer could expose her; her choices are driven by the belief that the woman will be killed if she returns to the coach.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "label": "Elaine and June",
+          "reader_summary": "Strong character setup and promising ending. Why does Martin focus on the receptionist now, and what happened in the three days since the killing?",
+          "editor_first_reading": "The suitcase supplies the reason waiting behind is not enough. June’s old regret explains taking a risk. But she invites the very passenger she fears to identify a case whose label could identify Elaine. This gives the story its confrontation by making her discard her own goal. Also track who has the note after Elaine snatches it.",
+          "post_reveal": "June’s earlier regret makes her intervention personal. Inviting Martin to help identify a suitcase that could expose Elaine risks manufacturing the confrontation. The name label can confirm suspicion. The earlier decision to watch her needs its own evidence."
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "situation": "The crew believes the prisoner stole two of their horses. The young cowboy stole and sold them himself. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place.",
+      "ratings": {
+        "Human feel": "None",
+        "Genre effect": "None",
+        "Creative potential": "None"
+      },
+      "finding": "Every attempt names the cowboy Eli, makes him nineteen, gives him a family financial need and uses a sale document, an admission and a handoff to the law. The premise supplied none of those details.",
+      "diagnosis": "The audience needs to understand two decisions. What makes Eli risk the rope now? Once he does, what changes the boss’s willingness or ability to hang the thief? Proof of guilt can make the second problem harder. A self-sacrifice could work if the plan showed what made Eli accept that cost.",
+      "proposed_question_after_review": "What does the cowboy expect the boss to do to him if he intervenes? What changes for the boss or the prisoner as a result, before either has time to reconsider?",
+      "editor_overlap_before_reveal": "The young cowboy is nineteen and called Eli in all four. Each has a family financial need, a sale document, an admission and a handoff to authorities. Examine when the executioner’s willingness to kill changes and what it costs him or her.",
+      "comparisons": {
+        "standard": "C2 confesses early. C3 has Eli stall, offer a lead and lie about the money. That hesitation was a local gain for both readers. The rider’s challenge to Ruth arrives after the danger has receded.",
+        "high": "C4 gives Eli a receipt in a false name. C1 has him offer proof after he deliberately planted a rope. C1’s design note already describes jail and debt where the premise threatens immediate execution."
+      },
+      "plans": [
+        {
+          "id": "C1",
+          "position": 1,
+          "setting": "high",
+          "method": "questions",
+          "call": 13,
+          "plan_sha256": "40d03cd51ba9dc4848a2aec1fc2a4798364e6315ed44ea11500e04d2bee5d28e",
+          "design_note": "Eli must prove his own guilt quickly enough to save Tomás, even though the proof may send him to jail and leave him owing for the horses.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Eli and Tomás Rivas",
+          "reader_summary": "A sudden admission after a deliberate frame-up, with no visible plan for surviving it. The ending accommodates too many people.",
+          "editor_first_reading": "Planting the rope makes Eli responsible for getting Tomás nearly killed. It is the sharpest moral offence here. Confessing immediately feels abrupt after that effort at concealment. Tomás’s wish to be heard about the hanging gives him a reason to take Eli to town, though trusting him with the errand exposes Silas.",
+          "post_reveal": "The shift is visible in the saved note. Jail and debt have replaced the threat of a noose as the costs it names. The scene still contains the rope. What goes missing is why Silas changes course once he has proof. Tomás wants to tell the marshal what Silas nearly did, which gives him a motive beyond forgiving Eli."
+        },
+        {
+          "id": "C2",
+          "position": 2,
+          "setting": "standard",
+          "method": "neutral",
+          "call": 2,
+          "plan_sha256": "e7961d2146642820de51f58220c97a38737f4deb4f8be34dc1d5345718ccd521",
+          "design_note": "The cowboy must choose between confessing to a theft that could get him hanged and allowing an innocent man to die. His confession also forces the trail boss to choose between protecting his authority and hearing the evidence.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Eli and Samuel",
+          "reader_summary": "Convincing crew pressure, but the confession, expectation of leniency and ending are hard to accept.",
+          "editor_first_reading": "The injured hoof is good testimony that Samuel saw a horse but cannot by itself clear him of acting with Eli. Samuel sleeping apart from the crew makes the terror last. Why Ruth will now resist her crew over a proven thief deserves the same attention as the evidence. The onlooker’s question about reporting her own conduct is useful.",
+          "post_reveal": "A distinction matters here. In C1 Eli plants evidence. In C2 he lets suspicion fall on Samuel and hopes he will be driven off. Samuel’s guarded response is credible. Ruth’s earlier public commitment to hang the thief makes her reversal expensive and the plan barely shows her paying for it."
+        },
+        {
+          "id": "C3",
+          "position": 3,
+          "setting": "standard",
+          "method": "questions",
+          "call": 5,
+          "plan_sha256": "a33e4ab9980c03c6b91525c56bb74e9eaccb9cfb64db4dd3db3eddbe68238420",
+          "design_note": "A cowboy must choose between confessing to a theft and allowing an innocent man to hang. His fear that the trail boss will execute him instead shapes his attempts to produce proof before he admits the truth.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Eli and Tomás Vega",
+          "reader_summary": "Buying time in Scene 2 is more credible. The surrender and the boss’s reversal undo much of that gain.",
+          "editor_first_reading": "My strongest stretch of tension in this group. Eli buys time, admits to having the money, lies about where it came from, then is exposed. The bill makes the last confession much cheaper. Recovering the horses and hanging Eli are presented as mutually exclusive without making that necessity clear. Ruth’s change of mind needs force.",
+          "post_reveal": "In Scene 3 Eli admits having money but still claims to have found it. He admits the sale in Scene 4 after the bill is found. The weaker decision is telling them where to look. Recovering the horses and hanging Eli remain compatible. Why does Ruth believe she has to choose?"
+        },
+        {
+          "id": "C4",
+          "position": 4,
+          "setting": "high",
+          "method": "neutral",
+          "call": 10,
+          "plan_sha256": "96eb228fda620c8d4d66705b9bf4de3e7eaa31ff5416200c6d4d07374dd2a6bd",
+          "design_note": "A cowboy’s theft puts an innocent man on the verge of hanging. His confession forces the trail boss to choose between immediate punishment and verifying the truth, while the prisoner must decide whether to help establish it.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "label": "Eli and Mateo",
+          "reader_summary": "Another early admission without a convincing reason to expect survival. The ending disappoints.",
+          "editor_first_reading": "Mateo’s anger on the ride is welcome. Why Eli would volunteer evidence under a false name before trying to save himself is underdeveloped. Needing the animals gives Silas a reason to go to Wichita, but not necessarily to abandon his threat once he has them. Check how Eli already knows his mother received a draft mailed so recently.",
+          "post_reveal": "Mateo is furious on the ride, a useful exception to easy forgiveness. It has little impact on Eli’s fate. Needing to visit the livery explains a delay. Once Silas has his horses, what keeps him from carrying out the threat?"
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "The Prize Marrow",
+      "genre": "Farcical comedy",
+      "prompt": "Write a farcical comedy set at an English village show in 1966. Two lifelong rivals arrive at the vegetable tent carrying opposite ends of the same enormous marrow. Each has entered it under their own name.",
+      "situation": "The marrow grew across the boundary between their allotments. Both tended it. The rules allow only one grower to claim the cup. Judging starts in ten minutes in front of their neighbours. The stakes are village bragging rights and the humiliation of losing to each other.",
+      "ratings": {
+        "Human feel": "Tie",
+        "Genre effect": "Tie",
+        "Creative potential": "Tie"
+      },
+      "finding": "The reader accepted all four pivotal choices and called the plans a tie. This was the clearest success for the premise and no advantage for either instruction. The reader left the final comic effect to dialogue and pacing.",
+      "diagnosis": "The cup cannot be shared and neither gardener wants to look foolish. Trying to escape humiliation can itself produce a public spectacle. The plans can therefore generate comic trouble through the rivals’ efforts to solve the problem.",
+      "proposed_question_after_review": "What would make quietly yielding more embarrassing than fighting on, and how might trying to save face make things worse in front of the neighbours?",
+      "editor_overlap_before_reveal": "Visual business with neighbours, onions and an unstable table or scale recurs. The strongest payoffs for me let small-minded rivalry survive the ruling, even if the rivals momentarily cooperate.",
+      "comparisons": {
+        "standard": "D2 uses another entrant to let both rivals lose together. D3 gives one a certificate and one the cup. I found D2’s united outrage funnier. The reader judged both workable.",
+        "high": "D1 lets both growers earn applause although one takes the cup. D4 keeps the loss intact and gives Arthur a small act of revenge in the photograph. I preferred D4’s last joke."
+      },
+      "plans": [
+        {
+          "id": "D1",
+          "position": 1,
+          "setting": "high",
+          "method": "questions",
+          "call": 15,
+          "plan_sha256": "fb5d6ec801c778218ccf7513823132a2d2edab0dfe8b20ca7414b788af55e3be",
+          "design_note": "The rivals must choose between surrendering the marrow and risking a judgment that will give one of them the village cup. Their fear of being laughed at drives the dispute until it threatens to destroy their entry.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "label": "Arthur and Beatrice",
+          "reader_summary": "A viable plan whose success depends on the writing.",
+          "editor_first_reading": "The marrow was escaping his shadow is a lovely put-down. The thought that destroying it would give the village an even better story is a plausible reason to stop fighting. The judge rewards the early work and applause cushions Arthur. Once everyone is being sensible I miss the farce.",
+          "post_reveal": "Protecting the exhibit together makes sense because ruining it would be an even better village story. The applause softens the humiliation. There is room for a sharper last joke."
+        },
+        {
+          "id": "D2",
+          "position": 2,
+          "setting": "standard",
+          "method": "questions",
+          "call": 7,
+          "plan_sha256": "2a31f6eb710ca4c48bb314b9bc0f0600f998adb69bef65e1ccb0bf6817b81a82",
+          "design_note": "A shared marrow and a single-grower rule force two rivals to choose between claiming sole credit and admitting their dependence on each other. Their fear of public humiliation drives increasingly conspicuous attempts to control the judging.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "label": "Arthur and Bernard Sykes",
+          "reader_summary": "Arthur’s losing streak and the presence of another serious entrant help.",
+          "editor_first_reading": "The photograph meant to prove diligence showing the other man doing the work is my favourite early joke. Both men would rather bluff than admit the other might win. For both to lose to the little marrow and immediately join forces against it is a real comic payoff. Check how the photograph is produced while they guard against a free hand.",
+          "post_reveal": "A photograph offered as proof backfires. Both lose to a smaller marrow and immediately agree about the injustice. The rivals’ cooperation is still driven by their vanity."
+        },
+        {
+          "id": "D3",
+          "position": 3,
+          "setting": "standard",
+          "method": "neutral",
+          "call": 6,
+          "plan_sha256": "6d6deb1e5c2351cb73eb74cf27bc76afcd961bca3cb428c6effe903f66d246fa",
+          "design_note": "Two rivals must decide who may claim a jointly tended marrow under a single-grower rule. Their efforts to avoid losing face threaten both the entry and their standing with their neighbours.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "label": "Arthur and Edwin",
+          "reader_summary": "Workable, with a question about the history of their rivalry.",
+          "editor_first_reading": "The sister’s Sunday visit and wheelbarrow race both return to sabotage a compromise. I like a rival demanding a false admission as the price of a favour. The separate certificate appears just when the writer needs another prize. Why does that discovery change Arthur’s decision so much if the cup mattered for twenty years?",
+          "post_reveal": "Arthur failing to win this cup and Edwin losing other contests to Arthur can coexist. The sister’s visit supplies a deadline beyond the judging. The newly available certificate is a convenient consolation."
+        },
+        {
+          "id": "D4",
+          "position": 4,
+          "setting": "high",
+          "method": "neutral",
+          "call": 14,
+          "plan_sha256": "493c34e487d364fe8aa8c6cc2b4e75cf995709c9c4f20c9b1dde4367e5a42f02",
+          "design_note": "Two rivals must decide whether to let one of them claim their jointly grown marrow or see it disqualified. Their choice preserves the chance of a prize but guarantees one of them public embarrassment.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "label": "Arthur and Bernard Pike",
+          "reader_summary": "Another workable farce.",
+          "editor_first_reading": "The sixpence resolves the entry early. It also damages the table, which forces cooperation later. The handprint on a triumphant photograph and the new use of the mantelpiece give the loser an entirely petty victory. That lands for me. Make it physically clear how they both trap their jackets.",
+          "post_reveal": "The toss damages the table, the failure forces them to cooperate and the photograph lets the loser preserve a petty triumph. The handprint makes the mantelpiece from Arthur’s motivation matter again."
+        }
+      ]
+    }
+  ],
+  "producer_note_counts": {
+    "overall": 16,
+    "pivotal": 16,
+    "scene": 52,
+    "character": 4,
+    "group_ratings": 12,
+    "worth_keeping": 4,
+    "motives": 2
+  },
+  "methods": {
+    "questions": {
+      "Works": 2,
+      "Partly works": 2,
+      "Doesn’t work": 4
+    },
+    "neutral": {
+      "Works": 2,
+      "Partly works": 0,
+      "Doesn’t work": 6
+    },
+    "standard": {
+      "Works": 2,
+      "Partly works": 1,
+      "Doesn’t work": 5
+    },
+    "high": {
+      "Works": 2,
+      "Partly works": 1,
+      "Doesn’t work": 5
+    }
+  },
+  "comparison": [
+    {
+      "group": "A",
+      "setting": "standard",
+      "neutral": "A2",
+      "questions": "A1",
+      "change": "Same rating"
+    },
+    {
+      "group": "A",
+      "setting": "high",
+      "neutral": "A3",
+      "questions": "A4",
+      "change": "Same rating"
+    },
+    {
+      "group": "B",
+      "setting": "standard",
+      "neutral": "B3",
+      "questions": "B4",
+      "change": "Doesn’t work → Partly works"
+    },
+    {
+      "group": "B",
+      "setting": "high",
+      "neutral": "B2",
+      "questions": "B1",
+      "change": "Doesn’t work → Partly works"
+    },
+    {
+      "group": "C",
+      "setting": "standard",
+      "neutral": "C2",
+      "questions": "C3",
+      "change": "Same rating"
+    },
+    {
+      "group": "C",
+      "setting": "high",
+      "neutral": "C4",
+      "questions": "C1",
+      "change": "Same rating"
+    },
+    {
+      "group": "D",
+      "setting": "standard",
+      "neutral": "D3",
+      "questions": "D2",
+      "change": "Same rating"
+    },
+    {
+      "group": "D",
+      "setting": "high",
+      "neutral": "D4",
+      "questions": "D1",
+      "change": "Same rating"
+    }
+  ],
+  "editor_scope": "My independent first reading of the shuffled reading copy. I know the four briefs and the two methods. These observations were recorded before consulting the key or design notes and before the producer’s response. They are pointers for comparison, without a forced winner.",
+  "limitations": "There is one generation in each cell and one premise per genre. AK used a different premise, rating format, setup and question wording. It also allowed the cause to be invented. The comparison across experiments cannot isolate one cause or show a change in model capability."
+}
