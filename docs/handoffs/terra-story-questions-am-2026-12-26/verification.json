@@ -1,0 +1,324 @@
+{
+  "study": "Experiment AM - general and story-specific questions",
+  "date": "2026-12-26",
+  "status": "generation, blind reading, diagnostics and reveal complete",
+  "local_record_directory": "data/diagnostics/terra-story-questions-am-2026-12-26",
+  "protocol_sha256": "701dfef81d4e492ad59d9d520142f37f5227241006d4d967d573f862edefb97a",
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "limits": {
+    "seconds_per_call": 300,
+    "calls": 24,
+    "technical_retries": 0,
+    "max_concurrent": 3,
+    "provider_usd": "1.00",
+    "per_plan": "0.05",
+    "per_questions": "0.025",
+    "per_batch": "0.50",
+    "unreceipted": "full slot"
+  },
+  "pricing_version": "openai-standard-2026-11-28",
+  "usage": {
+    "standard": {
+      "calls": 12,
+      "valid": 12,
+      "receipts": 12,
+      "missing": 0,
+      "input": 7078,
+      "cached": 0,
+      "output": 8790,
+      "reasoning": 0,
+      "reported_reasoning_calls": 12,
+      "median_generation_ms": 17555.5,
+      "total_generation_ms": 158470,
+      "estimated_usd": "0.0527975",
+      "counted_usd": "0.0527975",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "ask": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 1353,
+          "cached": 0,
+          "output": 299,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 3614.5,
+          "total_generation_ms": 13797,
+          "estimated_usd": "0.00318625",
+          "counted_usd": "0.00318625"
+        },
+        "general": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2849,
+          "cached": 0,
+          "output": 4179,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 17555.5,
+          "total_generation_ms": 70183,
+          "estimated_usd": "0.02445625",
+          "counted_usd": "0.02445625"
+        },
+        "tailored": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2876,
+          "cached": 0,
+          "output": 4312,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 18520.5,
+          "total_generation_ms": 74490,
+          "estimated_usd": "0.025155",
+          "counted_usd": "0.025155"
+        }
+      }
+    },
+    "high": {
+      "calls": 12,
+      "valid": 12,
+      "receipts": 12,
+      "missing": 0,
+      "input": 7087,
+      "cached": 0,
+      "output": 20125,
+      "reasoning": 12197,
+      "reported_reasoning_calls": 12,
+      "median_generation_ms": 32348.5,
+      "total_generation_ms": 334451,
+      "estimated_usd": "0.10948375",
+      "counted_usd": "0.10948375",
+      "calls_with_reasoning": 12,
+      "reasoning_range": [
+        245,
+        2144
+      ],
+      "by_method": {
+        "ask": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 1353,
+          "cached": 0,
+          "output": 1494,
+          "reasoning": 1164,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 5839.5,
+          "total_generation_ms": 23397,
+          "estimated_usd": "0.00916125",
+          "counted_usd": "0.00916125"
+        },
+        "general": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2849,
+          "cached": 0,
+          "output": 9047,
+          "reasoning": 5232,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 38968.5,
+          "total_generation_ms": 152599,
+          "estimated_usd": "0.04879625",
+          "counted_usd": "0.04879625"
+        },
+        "tailored": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2885,
+          "cached": 0,
+          "output": 9584,
+          "reasoning": 5801,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 39421.5,
+          "total_generation_ms": 158455,
+          "estimated_usd": "0.05152625",
+          "counted_usd": "0.05152625"
+        }
+      }
+    },
+    "total": {
+      "calls": 24,
+      "valid": 24,
+      "receipts": 24,
+      "missing": 0,
+      "input": 14165,
+      "cached": 0,
+      "output": 28915,
+      "reasoning": 12197,
+      "reported_reasoning_calls": 24,
+      "median_generation_ms": 17930.5,
+      "total_generation_ms": 492921,
+      "estimated_usd": "0.16228125",
+      "counted_usd": "0.16228125"
+    }
+  },
+  "technical_retries": 0,
+  "checks": {
+    "offline_fixture_calls": 24,
+    "starting_briefs_match_AL": 4,
+    "controls_match_AL_provider_payloads": 8,
+    "new_questions_sets": 8,
+    "questions_copied_unchanged": 24,
+    "matched_writing_comparisons": 8,
+    "standard_verified_before_high": true,
+    "independent_contexts": true,
+    "reader_contains_no_generated_questions_or_assignments": true,
+    "producer_review_pending": true,
+    "creative_compliance_assessment_pending": true,
+    "plans": 16,
+    "cast_records": 48,
+    "scenes": 80,
+    "distinct_plans": 16,
+    "viewpoint_mismatches": 0,
+    "prompt_conflicts_reported": 0,
+    "distinct_names_within_plan": 16,
+    "words": [
+      505,
+      707
+    ]
+  },
+  "offline_chrome": {
+    "passed": true,
+    "fields_verified": "Four groups, 16 plans, 48 cast records and 80 scenes, including turns and outcomes.",
+    "widths": [
+      1440,
+      1280,
+      1120,
+      1024,
+      900,
+      768,
+      640,
+      390,
+      320
+    ],
+    "tested": [
+      "modes",
+      "plan order",
+      "navigation",
+      "scene jumps",
+      "per-plan judgments",
+      "session storage",
+      "copy, fallback and download",
+      "print",
+      "no external requests"
+    ]
+  },
+  "public_sha256": {
+    "README.md": "f3ff4542157e1cfa419475a9d42d62ae4214243fa8ba0856b44108e9d56ed86b",
+    "reader.html": "ac5bde47b309d55e0b95c54c0b449d627453b91920478f5b4b984926563a6036",
+    "plans.json": "7d4a55f2b86df5d8f1f58869c22367118a0fcd41f256b7de5098edcf6a04f7e7",
+    "reveal.html": "37ecbcead3588ba33e8daa527d466cb0b3a03c1808794a4d4e05179d3967aad9",
+    "reveal.json": "80d102e4f5cb159254e15bebd1e0267174e1576375f7474ffcefe2f228e5d5d0"
+  },
+  "local_sha256": {
+    "protocol.json": "701dfef81d4e492ad59d9d520142f37f5227241006d4d967d573f862edefb97a",
+    "design.json": "4e2ad11202077c46c6200eb8d0bb6e2c669812a9a082a3d23cfe03eeafc80ef8",
+    "source.json": "ef2b002a8d9efa8c51079c9937ef5dbe92ada2adc3fceb737e61d5af5dce738f",
+    "situations.json": "c33b480b50850f714483776a682afabd91b1961d18d9a9e1a0f59329456e6f21",
+    "criteria.json": "af75ba1ee4bc9e9f6248950dbc05612ae53f255cce209380fc59059649e3f12b",
+    "records.json": "979c1d2f5f7dcd095b53b2c0f718fafeb1a3403babdcefdc12307172ae55d82c",
+    "key.json": "6f46d7fa0e6b00cfa1c390054b1b85925e2e34c67dbeacd94d95d67b182b7f09",
+    "study.py": "1ebee9f2a89d3dad51bf08fdbef20c6c3852bb211d6c94a23d7a7e9b57995db1",
+    "audit.py": "ccba98850f67ecbe8635b06a1930bb45a97c11adb44515389a117d117c11270d",
+    "standard.complete.json": "ed0e97ea306acb4a7e6589abbd1334f35af84cb9dd9bd033f3e30daec4bed9b6",
+    "standard.verified.json": "8543c60aa88ae1822f538314e40af01ee4bbe72fe0416fc7d18cfe76c900e4df",
+    "high.complete.json": "6aa9c2faef78c34049b7af79e10700bb7dff0282ffa892f9a2d674cd1b27340c",
+    "reader-template.html": "96a580a4571456f3472aab7cdd0a7aac12ea5beb06f911ca41a4dc2b625e7674",
+    "reader-test.cjs": "41c8e7835465c800fe071d96810021e1e324f6f3da18eb08132344399668f7e0",
+    "editor-first-reading.json": "e62515bf2996bc9efa1f909b18289512e84eb22511d489204139d777a976fd72"
+  },
+  "review": {
+    "date": "2026-12-27",
+    "producer_notes_sha256": "2cc38c2af3c63dec2b7cce76b6fd47478d3c99409f6098e29d267018c977461d",
+    "review_calls": 0,
+    "notes_verified": {
+      "overall": 16,
+      "pivotal": 16,
+      "scene": 41,
+      "character": 0,
+      "group_ratings": 12,
+      "worth_keeping": 4,
+      "motives": 1
+    },
+    "verified_pairs": 8,
+    "verified_assignments_and_design_notes": 16,
+    "verified_editor_first_readings": 16,
+    "verified_question_sets": 8,
+    "verified_al_replays": 8,
+    "verified_ratings": {
+      "general": {
+        "Doesn’t work": 4,
+        "Partly works": 1,
+        "Works": 3
+      },
+      "tailored": {
+        "Doesn’t work": 4,
+        "Partly works": 1,
+        "Works": 3
+      },
+      "standard": {
+        "Doesn’t work": 4,
+        "Works": 4,
+        "Partly works": 0
+      },
+      "high": {
+        "Doesn’t work": 4,
+        "Partly works": 2,
+        "Works": 2
+      }
+    },
+    "original_blind_files_unchanged": true,
+    "offline_reveal_checks": {
+      "passed": 620,
+      "linked_files_and_targets": 11,
+      "failed": 0,
+      "widths": [
+        1440,
+        1080,
+        765,
+        390,
+        320
+      ],
+      "test_sha256": "da7c2a455e7cfcf6ac21332bf9c1b768713115c3f4f26a3054629ce93c0612da"
+    },
+    "generation_snapshot_sha256": {
+      "generation-README.md": "1d73bfc70810513cef5659fcac798f91d1f231e552a24dad8fa6b041f4f29fc3",
+      "generation-verification.json": "ae2ad50a34e84112bdc72a7dce723fc11adf50c6175914b001f1a56625950de2"
+    }
+  }
+}

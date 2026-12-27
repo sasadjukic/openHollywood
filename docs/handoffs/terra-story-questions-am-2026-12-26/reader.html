@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment AM · Blind reading</title>
+<style>
+:root{--paper:#faf9f4;--ink:#22332d;--muted:#52645a;--green:#1b503e;--line:#d7dbd0;--gold:#944827;--soft:#edf2ea;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--w:1480px;--g:clamp(1rem,3.5vw,3.75rem);--size:18px;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--size)/1.56 Georgia,"Times New Roman",serif}
+body[data-count="4"]{--w:1940px}
+main,header,.barinner,.nav{margin:auto;width:100%;max-width:var(--w);padding-inline:var(--g)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+header{padding-top:2rem}
+h1{font-weight:500;font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.035em;margin:.5rem 0 .85rem}
+h2{font-size:1.45rem}h3{font-size:1.28rem}
+button,select,textarea{font:550 .94rem/1.4 var(--ui);padding:.51rem .8rem;max-width:100%;background:#fff;color:var(--green);border:1px solid #afbeb4;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:var(--soft)}
+button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a95d29;outline-offset:3px}
+button[aria-pressed=true],.primary{border-color:var(--green);background:var(--green);color:white}
+.primary:hover,button[aria-pressed=true]:hover{background:#113928}
+a{color:var(--green);text-underline-offset:3px}
+.kicker,.tag{font:750 .76rem/1.4 var(--ui);color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+.tag{color:var(--gold);letter-spacing:.065em}
+.nav,.flex,.actions,.switch,.choice,.barinner,.between{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.between,.barinner{justify-content:space-between}
+.nav{padding-block:1rem;border-bottom:1px solid var(--line);gap:1.1rem}
+.navset{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+.navset>span{margin-right:.35rem}
+.navset a{font:600 .94rem/1.35 var(--ui);padding:.58rem .78rem;border:1px solid transparent;border-radius:7px;text-decoration:none}
+.navset a:hover{background:#e7eee4}
+.navset a[aria-current]{color:white;background:var(--green)}
+.prompt{border-left:3px solid #b37651;padding-left:1rem;max-width:91ch}
+.prompt p{margin-top:.22rem}
+.sub,.fine,.actions a,.helper,label,.status,.pick,summary{font:500 .91rem/1.45 var(--ui);color:var(--muted)}
+.sub{margin-block:1.15rem .4rem}
+.sub strong{color:var(--ink)}
+.bar{position:sticky;z-index:3;top:0;background:#faf9f4f8;border-block:1px solid var(--line);margin-top:1.25rem}
+.barinner{padding-block:.68rem}
+.switch{gap:.28rem}
+.switch button{font-size:.88rem;padding:.48rem .73rem}
+.actions{gap:.75rem}.actions a,summary{color:var(--green);font-weight:650;cursor:pointer}
+.note-btn{display:inline-flex;align-items:center;gap:.45rem}
+.badge{background:#ffffff24;padding:.05rem .42rem;border-radius:.4rem;font:650 .82rem/1.4 var(--ui)}
+.selectors{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1.15rem;width:100%;padding-top:.12rem}
+.pick{display:flex;gap:.7rem;align-items:center;justify-content:space-between}
+.pick select{font-weight:700;font-size:1rem;flex:1}
+.pick .index{text-align:right;font-size:.84rem}
+.stage{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1.15rem}
+.level{margin:1.6rem 0 2rem;scroll-margin-top:var(--offset,155px)}
+.rule{display:flex;gap:.9rem;align-items:center;margin-bottom:.85rem}
+.rule:after{content:"";height:1px;background:var(--line);flex:1}
+.sheet{border:1px solid var(--line);border-radius:10px;background:white;padding:clamp(1rem,2vw,1.65rem);min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+[data-count="1"] .level{max-width:850px;margin-inline:auto}
+[data-count="1"] .sheet{padding:clamp(1.1rem,3vw,2.65rem)}
+[data-count="4"] .sheet{padding:1rem}
+[data-count="4"] .stage,[data-count="4"] .selectors{gap:.7rem}
+.sheet p{margin-top:.38rem}
+.sheet .block{margin-top:1rem}
+.sheet .block:first-of-type{margin-top:.75rem}
+.sheet h3{margin-top:.35rem}
+.sheet .castline+.castline{margin-top:1rem;border-top:1px solid #e7e8df;padding-top:.85rem}
+.sheet .foot{margin-top:auto;padding-top:1.2rem}
+textarea{display:block;width:100%;resize:vertical;min-height:5.5rem;margin-top:.55rem;line-height:1.55;font-size:1rem;font-weight:400;cursor:text;color:var(--ink);background:#fdfcf8}
+textarea::placeholder{color:#62736c;opacity:1}
+.notes{background:var(--soft);border:1px solid #cdd8ca;border-radius:12px;padding:clamp(1.1rem,2.4vw,2rem);scroll-margin-top:var(--offset,155px)}
+.notes .fine{margin:.55rem 0 1rem}
+.rating{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
+.rating select{display:block;width:100%;margin-top:.42rem}
+.rating label,.notes label,.feedback{font-weight:650;color:var(--ink)}
+.notes textarea{background:white}
+.notes .write{margin-top:.85rem}
+.feedback{font:600 .93rem var(--ui);color:var(--green)}
+.end{margin:1.25rem 0 2rem;gap:.8rem}
+.fineprint{border-top:1px solid var(--line);padding:1rem 0 2rem;font:500 .86rem/1.5 var(--ui);color:var(--muted)}
+#preview{width:min(820px,94vw);padding:1.35rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+#preview::backdrop{background:#142b22a8}
+#preview textarea{height:50vh;margin:.9rem 0;font:1rem/1.52 var(--ui);white-space:pre-wrap;background:white}
+#preview .fine{margin-top:.6rem}
+#preview h2{font-size:1.5rem}
+.close{font-size:1.25rem}
+.rotate{font:600 .92rem var(--ui)}
+#paper{display:none}
+@media(max-width:1180px){.pick .index{display:none}.actions{gap:.5rem}.nav{gap:.5rem}.switch button{padding:.42rem .57rem}}
+@media(max-width:950px){.navset a{font-size:.89rem}.navset{width:100%}.barinner{gap:.45rem}.nav{align-items:start}.actions a{font-size:.86rem}.rating{grid-template-columns:1fr}.actions{gap:.5rem}.kicker{font-size:.7rem}}
+@media(max-width:760px){.navset a{flex:1;min-width:8rem}.navset>span{font-size:.72rem}.actions a,.pick .index,#swap{display:none}.stage,.selectors{gap:.6rem}.pick select{min-width:0;width:100%}.sheet h3{font-size:1.14rem}h2{font-size:1.25rem}.barinner{padding-block:.48rem}.barinner button{font-size:.83rem}.sheet{padding:1rem}.barinner .actions{margin-left:auto}header{padding-top:1.3rem}.note-btn{gap:.22rem}.barinner .badge{display:none}}
+@media(max-width:510px){.navset a{font-size:.8rem;padding:.45rem;min-width:7rem}.navset{gap:.12rem}.switch{gap:.2rem}.switch button,.barinner button{padding:.41rem .48rem}.tag{font-size:.71rem}.barinner select{font-size:.92rem}.barinner .actions{margin-left:0}.pick .index{display:none}.barinner{gap:.28rem}}
+@media(max-height:480px){.bar{position:static}}
+@media print{body>*:not(#paper){display:none!important}#paper{display:block;color:black;font:11pt/1.45 Georgia,serif}#paper h2{margin:1rem 0}#paper section+section{break-before:page}#paper h3{break-after:avoid;margin:.75rem 0 .2rem}#paper .block{margin-top:.5rem}#paper .tag{color:black}#paper p{margin:.3rem 0;white-space:pre-wrap}}
+.sheet p{white-space:pre-wrap}
+#sets{justify-content:center}
+#sets .navset+.navset{padding-left:1rem;border-left:1px solid var(--line)}
+.sheet .block:first-child{margin-top:.45rem}
+#compare{scroll-margin-top:var(--offset,155px)}
+#review h2{margin-bottom:.35rem}
+#review .write label{display:block}
+#identity{white-space:nowrap}
+#next{margin-left:auto}
+#end{margin-top:1rem}
+#preview .between{flex-wrap:nowrap}
+#preview .flex{margin-bottom:.75rem}
+#jump{font-size:.88rem;max-width:9.5rem}
+#sets .navset a{white-space:nowrap}
+@media(max-width:1030px){#sets .navset+.navset{border:0;padding:0}#sets{justify-content:start}}
+@media(max-width:760px){#sets .navset a{white-space:normal;text-align:center;min-width:0}#jump{font-size:.81rem;padding:.4rem;width:7rem}#identity{font-size:.73rem}}
+@media(max-width:400px){#identity{display:none}#jump{width:6.4rem}.barinner{justify-content:space-between}}
+.prompt.common{margin-top:.9rem;border-color:#91a99c}
+#sets.nav{justify-content:flex-start;gap:.42rem}
+#sets>.kicker{margin-right:auto}
+#sets .navset{width:auto}
+#sets .navset+.navset{border:0;padding-left:0}
+#sets .navset a{white-space:nowrap}
+#reflections{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.9rem}
+.quick{border-block:1px solid #cbd5c5;padding-block:.85rem}
+@media(max-width:760px){#reflections{grid-template-columns:1fr}#sets>.kicker{font-size:.65rem;letter-spacing:.05em}#sets.nav{gap:.2rem}}
+@media(max-width:390px){#sets>.kicker{width:100%}#sets.nav{padding-block:.6rem}}
+.reflection select{display:block;width:100%;margin:.35rem 0}.reflection{min-width:0}
+#sets.nav{justify-content:center}#sets .navset a{font-size:.91rem}
+@media(max-width:1110px){#sets>.kicker{width:100%;text-align:center;margin-bottom:.3rem}#sets.nav{padding-block:.6rem}}
+@media(max-width:790px){#sets.nav{display:grid;grid-template-columns:1fr 1fr;gap:.18rem}#sets>.kicker{grid-column:1/-1}#sets .navset a{width:100%;text-align:center;white-space:normal;font-size:.85rem;padding:.4rem .2rem}}
+@media(max-width:380px){#sets .navset a{font-size:.77rem}}
+</style>
+</head>
+<body>
+<nav class="nav" id="sets" aria-label="Stories"></nav>
+<header>
+<div id="edition" class="kicker"></div>
+<h1 id="title"></h1>
+<div class="prompt"><div class="kicker">Writing prompt</div><p id="prompt"></p></div>
+<div class="prompt common"><div class="kicker">Conflict and stakes shared by all four plans</div><p id="situation"></p></div>
+<p class="sub"><strong>Four plans per story.</strong> <span id="hint"></span> Each story has its own notes. Copy or save them before closing this tab.</p>
+</header>
+<div class="bar">
+<div class="barinner">
+<div class="switch" role="group" aria-label="Reading layout">
+<span class="tag" id="identity"></span>
+<button id="solo">Single</button><button id="pair">Side by side</button><button id="all">All four</button>
+</div>
+<div class="actions">
+<button id="swap" class="rotate">Three &amp; Four</button>
+<select id="jump" aria-label="Jump to section"></select>
+<button class="primary note-btn" id="open">Reading notes <span class="badge" id="count">0</span></button>
+</div>
+<div class="selectors" id="selectors"></div>
+</div>
+</div>
+<main>
+<div id="compare"></div>
+<section id="review" class="notes" aria-labelledby="review-title">
+<h2 id="review-title"></h2>
+<p class="fine">Judge each quality separately. A tie can mean several plans work equally well. Choose “None” if you would pass on all four. Leave anything undecided blank.</p>
+<div class="rating" id="ratings"></div>
+<details class="quick"><summary>Pivotal choice and notes by plan · Optional</summary>
+<div id="reflections"></div>
+</details>
+<div id="comments"></div>
+</section>
+<div class="between end" id="end">
+<button id="top">Back to start</button>
+<button id="previewBtn">Review all notes</button>
+<button id="next" class="primary"></button>
+</div>
+<p class="fineprint" id="storage">Your notes stay in this tab. Use Reading notes to copy or save all four stories before closing.</p>
+</main>
+<dialog id="preview" aria-labelledby="preview-title">
+<div class="between"><h2 id="preview-title">Reading notes</h2><button id="close" class="close" aria-label="Close">×</button></div>
+<p class="fine">Only filled fields appear below. You can edit them in the reader. Copy or save this text before closing the tab.</p>
+<textarea readonly id="output" aria-label="Notes for all four stories"></textarea>
+<div class="flex"><button class="primary" id="copy">Copy all notes</button><button id="save">Save as text</button></div>
+<p class="feedback" id="feedback" role="status"></p>
+</dialog>
+<div id="paper"></div>
+<script type="application/json" id="data">{"groups":[{"group":"A","title":"The Buttonhole","genre":"Family drama","prompt":"Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.","situation":"The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. She has let both men believe the honour is theirs. They are due at the church in half an hour. What she risks is the trust of both men.","plans":[{"cast":{"person_1":{"name":"Helen Carter","motivation":"Helen wants her stepfather beside her at the wedding without losing the fragile relationship she has rebuilt with her father. She also wants to stop making promises simply to spare people embarrassment."},"person_2":{"name":"Arthur Bell","motivation":"Helen’s father wants a place in her adult life after leaving when she was eight. He has restored an old car for her through the summer and hopes driving her to church will show that he can finish something for her."},"person_3":{"name":"David Carter","motivation":"Helen’s stepfather wants to honour the place she gave him when she asked him to walk her down the aisle. Having raised her through school and her apprenticeship, he fears being treated as a substitute now that Arthur has returned."}},"scenes":{"scene_1":{"viewpoint":"Helen Carter","summary":"On a September morning in Sheffield in 1984, Helen watches Arthur pull up outside the house in the pale-blue car he has spent the summer restoring. He opens the passenger door with a flourish, then asks whether he should walk on her left or her right. David is upstairs collecting his jacket; Helen has already asked him to accompany her.","turn":"Arthur takes her silence for uncertainty about the custom and offers to ask at the church. She realises that her vague encouragement during his visits has become, for him, a definite promise.","outcome":"With the church only half an hour away, Helen asks Arthur inside and calls David down, determined to tell them together."},"scene_2":{"viewpoint":"David Carter","summary":"David comes downstairs wearing the suit he bought for the wedding. Helen tells both men that she asked David to walk her down the aisle and that she should have corrected Arthur when he began speaking as though he would do it.","turn":"Arthur says she let him believe it all summer. David expects her to defend herself, but she admits that she enjoyed seeing Arthur hopeful and was afraid he would stop visiting if she disappointed him.","outcome":"David accepts that she has told them the truth, but not that the matter is settled. He asks whether she still wants him beside her, or whether she is merely keeping an old promise."},"scene_3":{"viewpoint":"Arthur Bell","summary":"Arthur remembers the evenings spent rubbing rust from the car’s doors and the visits when Helen brought him tea. He has imagined those visits leading to a public sign that she has forgiven him. Now he sees that he mistook her reluctance to contradict him for an invitation.","turn":"He says he will drive her to church but cannot bear to wait at the door while David takes his place. He offers David the car keys instead and says he will go home.","outcome":"Helen refuses to let him leave believing she wants him absent. She asks him to come as her guest, while acknowledging that she cannot demand it."},"scene_4":{"viewpoint":"Helen Carter","summary":"Helen tells David she wants him to walk with her because he is the man who stayed and raised her, not because she owes him a reward. She asks Arthur whether he will still drive them. After a long pause, he agrees, and David sits in the back for the short journey.","turn":"At the church door, relatives gather around the polished car. Someone assumes Arthur is accompanying the bride and calls for David to join the guests inside. Both men look to Helen.","outcome":"Her private explanation is no longer enough: unless she corrects the assumption in front of the family, David must either surrender his place or appear to claim it from Arthur."},"scene_5":{"viewpoint":"David Carter","summary":"Helen thanks Arthur aloud for bringing her and says David is walking her down the aisle. Arthur hands her the small bunch of flowers he has kept safe on the dashboard, then goes inside without waiting to be reassured again.","turn":"David offers Helen his arm but tells her that being chosen today does not erase the hurt of hearing her hesitate. She agrees and asks whether they can talk after the wedding, when neither has to hurry.","outcome":"David walks her into the church. From the aisle she sees Arthur take a seat near the back; he meets her eye. Neither relationship is repaired in a morning, but both men have heard her choice and seen her stand by it."}}},{"cast":{"person_1":{"name":"Helen Marsh","motivation":"Helen wants to marry without losing either the stepfather who raised her or the father she has only recently allowed back into her life. She has avoided correcting them because she believes another rejection will send her father away and that disappointing her stepfather will make him regret all he has done for her."},"person_2":{"name":"Frank Marsh","motivation":"Helen’s father wants a place in her life that lasts beyond the wedding. After years away, he has spent the summer restoring an old car for her, hoping the work will show that he can keep a commitment."},"person_3":{"name":"David Turner","motivation":"Helen’s stepfather wants to honour the place she has given him in the family. He has raised her since childhood and treasures her invitation to walk her down the aisle, though he does not want her to feel she owes him the privilege."}},"scenes":{"scene_1":{"viewpoint":"Helen Marsh","summary":"On a bright Saturday morning in Sheffield, Helen hears a horn outside her mother’s terrace. Frank stands beside the cream-coloured car he has restored, its paint gleaming and its passenger door tied with ribbon. He asks whether he should walk on her left or her right. David is upstairs fastening his best jacket, ready to take her to the church in half an hour.","turn":"Helen realises Frank has taken her silence during their recent visits as a promise. She has already asked David to walk her down the aisle.","outcome":"She asks Frank to wait while she fetches David, deciding she cannot let either man discover the truth at the church door."},"scene_2":{"viewpoint":"Helen Marsh","summary":"Helen finds David checking the time in the bedroom mirror. She admits that Frank believes he is walking her down the aisle too. David asks why she did not correct him. Helen says that when Frank first mentioned it, he sounded so certain that she feared he would stop visiting if she refused.","turn":"David offers to step aside. His readiness to spare her embarrassment makes Helen see how easily she could let him absorb the cost of her silence.","outcome":"She refuses his offer and asks him to come downstairs. She intends to tell both men what she wants, rather than make David deliver the disappointment."},"scene_3":{"viewpoint":"Frank Marsh","summary":"Frank waits beside the car, rubbing a stubborn mark from its bonnet. Helen brings David out and explains that she asked David months ago. Frank looks at the ribbon and says he thought the car would make the day special for them both.","turn":"Helen admits she understood what Frank expected and let him go on believing it. Frank asks whether she invited him back only because she wanted the car.","outcome":"Helen tells him she wanted him at the wedding before she knew about the car. Frank remains hurt, but he stays to hear her out."},"scene_4":{"viewpoint":"David Turner","summary":"With twenty minutes left, David suggests that both men walk beside Helen. She considers it: the arrangement would avoid an argument at the church. Then she remembers asking David privately, because he was the person who took her to school and sat with her through childhood illnesses.","turn":"Helen says she still wants David to walk her down the aisle. She asks Frank to drive her to the church and sit where she can see him.","outcome":"David accepts, though he tells Helen that her silence has hurt him too. Frank says he needs time to believe her invitation is genuine, but agrees to drive."},"scene_5":{"viewpoint":"Helen Marsh","summary":"Frank drives carefully through Sheffield while David follows in another car. At the church, Helen thanks Frank for the restoration and apologises again without asking him to forgive her immediately. He helps her out, then goes inside to find a seat.","turn":"David offers Helen his arm, but she hesitates, worried that Frank may still leave. Through the open church door she sees him settle into a pew.","outcome":"Helen takes David’s arm and walks in. Neither relationship is repaired in a morning, but both men know the choice she has made and have stayed for the ceremony."}}},{"cast":{"person_1":{"name":"Jane Mercer","motivation":"Jane wants a lasting relationship with her newly returned father without losing the stepfather who raised her."},"person_2":{"name":"Arthur Mercer","motivation":"Arthur wants Jane to believe he can keep a promise after leaving her when she was eight."},"person_3":{"name":"Dennis Booth","motivation":"Dennis wants Jane to be honest with him, even when she knows her answer will hurt him."}},"scenes":{"scene_1":{"viewpoint":"Jane Mercer","summary":"On a September morning in Sheffield in 1984, Arthur arrives at Jane’s house in a blue Ford Cortina, polished after a summer’s restoration. They must leave for the church in half an hour. He asks whether he should walk on her left or her right. Last week, when he spoke of giving her away, Jane nodded rather than correct him.","turn":"Dennis comes downstairs fastening his tie. Jane has already asked him to walk her down the aisle, and he has practised the slow steps with her.","outcome":"She asks Arthur to wait by the car and follows Dennis into the kitchen."},"scene_2":{"viewpoint":"Dennis Booth","summary":"Dennis has heard Arthur’s question. While Jane searches for an explanation, he puts the kettle on, then remembers there is no time for tea. She admits she let Arthur believe he would accompany her.","turn":"She asks whether Dennis would mind letting Arthur do it. Dennis says he would mind very much: he took her invitation as a sign that she wanted him there, not as a place held until Arthur appeared.","outcome":"Dennis refuses to make the decision for her. He will still attend the wedding, but he will not pretend that withdrawing her invitation means nothing."},"scene_3":{"viewpoint":"Jane Mercer","summary":"Jane goes outside and tells Arthur that she asked Dennis first and should have corrected Arthur last week. Arthur’s face falls; he says the car was never meant to buy him a place beside her. He offers to drive them and sit at the back.","turn":"Jane thinks of telling him simply that Dennis has the honour, but that would leave her own silence unexplained. Arthur is moving to Leicester for work on Monday, and she wants him beside her today, not only as the man who brought the car.","outcome":"She asks Arthur to walk with her. He agrees, knowing what she has taken back from Dennis."},"scene_4":{"viewpoint":"Arthur Mercer","summary":"Arthur waits while Jane tells Dennis her decision. He hears Dennis say that he needs a moment, then sees him go into the front room alone. Arthur follows Jane to the car but cannot find a reassuring word that does not sound like an excuse.","turn":"When Dennis emerges, Arthur apologises for assuming. Dennis accepts that Arthur did not know, but tells him the hurt is between Jane and himself.","outcome":"Arthur opens the passenger door for Dennis without insisting that he take it. Dennis gets into the back, and they set off."},"scene_5":{"viewpoint":"Jane Mercer","summary":"At the church, Dennis straightens Jane’s veil where it has caught under her coat. She thanks him and asks if they can still have their dance at the reception. He says he cannot promise that now; she must let him feel hurt without asking him to make the day easy for her.","turn":"Jane apologises without asking him to forgive her. Dennis says they can talk after the wedding, when there is time to listen.","outcome":"He goes inside. Jane takes Arthur’s arm and follows, glad he is there and aware that she has work to do with both men."}}},{"cast":{"person_1":{"name":"Ruth Hargreaves","motivation":"Ruth wants Alan to know she values the years he raised her, while keeping the fragile connection she has recently regained with her father."},"person_2":{"name":"Michael Hargreaves","motivation":"Michael wants a place in his daughter’s life that feels secure enough to survive his long absence."},"person_3":{"name":"Alan Booth","motivation":"Alan wants Ruth to honour her request that he walk her down the aisle, rather than treat his years of care as an obligation easily set aside."}},"scenes":{"scene_1":{"viewpoint":"Ruth Hargreaves","summary":"On a Sheffield morning in 1984, Ruth hears a car outside and finds Michael standing beside the Morris Minor he has spent the summer restoring for her. The church expects them in half an hour. He admires her dress, then asks whether he should walk on her left or her right.","turn":"Ruth remembers saying yes when he asked weeks earlier if he could take her down the aisle. Alan, already inside, has also been promised the walk.","outcome":"She tells Michael to come in. She believes that if either man discovers the deception from the other, she may lose both."},"scene_2":{"viewpoint":"Michael Hargreaves","summary":"Michael follows Ruth into the kitchen, carrying a cloth to protect her dress from the car’s newly polished door. He has imagined the walk as proof that their recent meetings mean more than polite visits. Alan comes downstairs in his suit and asks whether Michael will drive them.","turn":"Michael says he will, and that he is walking Ruth in. Alan looks at Ruth, who cannot answer him.","outcome":"Michael realizes something is wrong. Rather than demand an explanation in front of Alan, he steps into the passage and waits."},"scene_3":{"viewpoint":"Alan Booth","summary":"Alan reminds Ruth that she asked him to walk her down the aisle, and that he has been looking forward to it. When she suggests the two men could accompany her together, he asks whether Michael knows about her promise to him.","turn":"Ruth admits that he does not. Alan says he will not let a shared walk cover up the truth, though he will listen if that is what she genuinely wants.","outcome":"Alan goes to check the time. Ruth sees that arranging their positions will not resolve what she has concealed."},"scene_4":{"viewpoint":"Ruth Hargreaves","summary":"With fifteen minutes left, Ruth brings both men into the kitchen. She says she asked Alan first, then agreed to Michael’s request because she feared he would disappear again if she refused him. She apologizes to each without asking either to excuse her.","turn":"Michael says he thought she had chosen him. Alan admits he wonders whether she would have kept her promise if Michael had not spoken.","outcome":"Ruth asks Alan to walk her in, as they agreed, and asks Michael to drive them. She accepts that either man may need more from her than an apology."},"scene_5":{"viewpoint":"Ruth Hargreaves","summary":"Michael drives through the Sheffield streets with Ruth and Alan in the back. At the church he opens Ruth’s door and carefully lifts her skirt clear of the sill. She thanks him for the car, and he says he hopes she will come and see him next week.","turn":"Before offering his arm, Alan tells Ruth he is glad she chose him, but he is still hurt that she let him discover the other promise that way.","outcome":"Ruth says she understands and will talk with him after the wedding. She takes his arm; Michael goes inside ahead of them, and neither relationship is settled yet."}}}]},{"group":"B","title":"Seat Seventeen","genre":"Suspense","prompt":"Write a suspense story set at a motorway service station in England in 1989. While the passengers are having supper, a coach cleaner finds a note folded into the ashtray of seat seventeen. It reads, “Please don’t let me get back on this coach.” The woman who wrote it comes back and tells the cleaner to forget it.","situation":"The passenger witnessed a killing. She has recognised one of the killers among her fellow passengers. If he learns she can identify him, her life is in danger. The cleaner has only minutes before the coach leaves.","plans":[{"cast":{"person_1":{"name":"June Mercer","motivation":"A coach cleaner at the service station, June needs her wages and has already been warned not to interfere with departures. She nevertheless cannot bear the thought of sending a frightened passenger away to be killed."},"person_2":{"name":"Helen Vale","motivation":"A freight clerk travelling to her sister’s home, Helen wants to survive long enough to tell the police about a murder she witnessed. She is terrified that the killer will discover what she saw."},"person_3":{"name":"Martin Rook","motivation":"Martin is travelling south after helping kill a warehouse watchman. He wants to reach London without attracting attention and has no idea that Helen witnessed the killing."}},"scenes":{"scene_1":{"viewpoint":"June Mercer","summary":"At an M1 service station outside Leicester, June cleans the coach while its passengers eat supper. In the ashtray of seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” Helen returns for her handbag and sees the paper in June’s hand. She tells June to forget it. Through the window, June notices a man watching them from the cafeteria door.","turn":"Helen admits that she wrote the note, but insists it was a mistake.","outcome":"June pockets it. With departure only minutes away, she follows Helen inside rather than finish her shift."},"scene_2":{"viewpoint":"Helen Vale","summary":"Two nights earlier, Helen hid behind stacked crates when men entered the warehouse where she worked. She watched one of them, his face lit by a loading-bay lamp, kill the night watchman. Tonight she recognises that man on the coach. She wrote the note hoping the cleaner would find help, then came back to retrieve it when she saw him leaving the cafeteria.","turn":"At the condiment counter, June quietly asks whether someone is threatening her. Helen sees Martin watching from a few tables away.","outcome":"Without naming him, Helen whispers that she witnessed a killing and cannot safely get back aboard."},"scene_3":{"viewpoint":"June Mercer","summary":"June considers telling the driver, but he is gathering passengers, and a public accusation could show the killer that Helen can identify him. A call to the police alone will not keep the coach from leaving before they arrive. June believes Helen could be killed once the passengers disperse, so she takes a risk with her job.","turn":"She persuades the station manager to call 999 from the office and tell the driver that an unattended bag needs checking in the luggage bay.","outcome":"The driver delays boarding to inspect the bags. June returns to Helen, hoping the check will buy enough time."},"scene_4":{"viewpoint":"Martin Rook","summary":"Martin sees the driver opening the luggage bay and hears passengers complain about the delay. He wants to leave before anyone looks too closely at the passenger list, but arguing would draw notice. Through the cafeteria window, he sees the cleaner speak to Helen again, then guide her toward the staff corridor.","turn":"Helen glances back at him and abruptly turns away. Martin remembers a light going out inside the warehouse shortly before the watchman died.","outcome":"He follows them into the building, uncertain whether Helen saw him but determined to find out before the coach departs."},"scene_5":{"viewpoint":"June Mercer","summary":"The manager brings Helen into the office as Martin approaches. June stops him at the corridor entrance, saying the lavatories are the other way. He tries to pass her; she calls loudly for the manager, and nearby passengers turn to look. A police patrol, already close to the service station, arrives while Martin is still protesting.","turn":"Helen identifies Martin privately to an officer and describes the warehouse killing. The officer asks colleagues to check her account while Martin is detained for questioning.","outcome":"The coach finally leaves without either of them. June faces an angry driver, but Helen is not travelling alone with the man she recognises."}}},{"cast":{"person_1":{"name":"Noreen Price","motivation":"A service-station cleaner, Noreen wants to keep her evening job while making sure a frightened passenger is not left alone with someone dangerous."},"person_2":{"name":"Helen Marsh","motivation":"Helen wants to survive long enough to tell the police about a killing she witnessed without alerting the man who took part."},"person_3":{"name":"Colin Rudd","motivation":"Colin wants to complete his coach journey without attracting police attention or leaving an identifiable witness behind."}},"scenes":{"scene_1":{"viewpoint":"Noreen Price","summary":"At an English motorway service station in 1989, Noreen clears the coach ashtrays while the passengers eat supper. Folded into the ashtray of seat seventeen is a note: “Please don’t let me get back on this coach.” A woman returning for her handbag catches Noreen reading it and tells her to forget it.","turn":"The woman watches a man cross the forecourt, then stuffs her handbag under her coat and repeats the request more urgently.","outcome":"Noreen pockets the note. She cannot dismiss the fear in the woman’s face, but she does not call after her."},"scene_2":{"viewpoint":"Helen Marsh","summary":"Helen has seen Colin Rudd and another man kill a night watchman behind a warehouse. She recognises Colin at supper, though she has never spoken to him. She writes the note hoping someone will stop the departure without making her explain why.","turn":"Seeing Noreen with it, she imagines the cleaner showing it to the driver and Colin hearing about it. He does not yet know that she saw the killing.","outcome":"Helen returns to the restaurant and sits where Colin cannot approach her unnoticed. The driver announces that the coach leaves in four minutes."},"scene_3":{"viewpoint":"Noreen Price","summary":"Noreen approaches Helen quietly, returns the note and offers to telephone the police without using her name. Helen hesitates, then tells her about the watchman and points Colin out across the restaurant.","turn":"From the telephone behind the counter, Noreen gives the police the service station’s location. The nearest patrol is at least eight minutes away.","outcome":"Noreen asks the driver to wait, but he says he must keep to schedule. Passengers are already collecting their coats."},"scene_4":{"viewpoint":"Helen Marsh","summary":"Noreen tells Helen how long the patrol will take. Helen could stay behind, but she fears Colin will see her alone after the coach leaves. Noreen offers to remain beside her in the crowded restaurant.","turn":"Colin comes over as passengers file outside. With him only a few feet away, Helen tells Noreen, loudly enough for nearby diners to hear, that he killed the watchman.","outcome":"Colin understands that Helen can identify him. He grabs her arm and insists she come outside with him."},"scene_5":{"viewpoint":"Noreen Price","summary":"Noreen pulls at Colin’s hand while Helen shouts for the driver. Diners rise from their tables, and the driver comes back through the doors. Colin releases Helen and runs across the forecourt instead of boarding.","turn":"The coach departs without either of them. Noreen keeps Helen in the restaurant, where several people can see the entrances, until the patrol arrives.","outcome":"The officers search for Colin and arrange to take Helen’s statement. He is still at large, but Helen is no longer facing him alone."}}},{"cast":{"person_1":{"name":"Jean Mercer","motivation":"A coach cleaner trying to keep her job, Jean wants the frightened passenger to reach safety without alerting the man who threatens her."},"person_2":{"name":"Ruth Ellison","motivation":"Ruth wants to reach her sister in Leeds alive. She fears that identifying a killer to the wrong person will reveal what she witnessed."},"person_3":{"name":"Martin Vale","motivation":"Martin wants to complete his coach journey without being connected to the killing Ruth saw. He watches her because he recognises her from the scene."}},"scenes":{"scene_1":{"viewpoint":"Jean Mercer","summary":"At an English motorway service station in 1989, Jean clears supper rubbish from a coach while its passengers eat inside. In the ashtray of seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” She is still holding it when Ruth hurries aboard to retrieve her handbag.","turn":"Ruth sees the note, snatches it back and tells Jean to forget it. Through the window, she spots Martin leaving the restaurant and abruptly changes her mind about fetching the bag.","outcome":"Ruth slips off the coach. Jean notices that she leaves her handbag behind and is trembling too badly to close its clasp."},"scene_2":{"viewpoint":"Ruth Ellison","summary":"Ruth returns to the crowded restaurant, where she can see the coach doors. Earlier that day she saw two men kill a man behind a warehouse near her workplace. She recognised Martin when he boarded the coach, but he gave no sign that he knew her. She wrote the note when he began watching her in the reflection of the window.","turn":"Martin approaches her table and asks whether she has found her bag. His casual question tells her he has seen her return to the coach.","outcome":"Ruth says she changed her mind and keeps her face turned towards the other diners. She cannot simply stay behind: Martin could get off too, and her handbag contains her sister’s address."},"scene_3":{"viewpoint":"Jean Mercer","summary":"Jean considers leaving the matter alone; a complaint could cost her the cleaning contract. Then she sees Martin standing over Ruth’s table while Ruth grips the torn note beneath it. Jean takes the handbag from seat seventeen and brings it to the service-station cashier rather than carrying it directly to Ruth.","turn":"Jean quietly asks the cashier to telephone the police and say that a passenger appears frightened of a man on the coach. The cashier agrees, but the driver is already calling passengers to board.","outcome":"Jean tells the driver that a handbag has been handed in and asks him to wait while its owner is found. The delay is brief, but it gives Ruth a chance to notice the bag behind the till."},"scene_4":{"viewpoint":"Ruth Ellison","summary":"Ruth understands that Jean has intervened. Furious at first, she fears the police call will make Martin bolt or attack her before anyone arrives. Martin offers to fetch her handbag, but Ruth reaches the cashier first and asks to use the staff room because she feels ill.","turn":"Once out of Martin’s hearing, Ruth tells Jean and the cashier that she witnessed a killing and can identify one of the men. She describes Martin and asks them not to confront him.","outcome":"The cashier passes the information to the police by telephone. Jean asks the driver to keep the coach at the station without announcing why; he agrees to say there is a paperwork problem."},"scene_5":{"viewpoint":"Jean Mercer","summary":"Jean watches from the restaurant as Martin boards, then steps down again when the coach fails to leave. He searches the windows for Ruth. Jean stays by the staff-room door while the cashier keeps the telephone line open and relays his movements.","turn":"Martin heads back towards the restaurant just as a police car arrives. The officers approach him outside, away from Ruth, and ask him to remain while they make enquiries.","outcome":"Ruth gives her account to an officer in the staff room and hands over the torn note. The coach eventually leaves without her. Jean returns to her cleaning, uncertain what will happen to Martin but relieved that Ruth has not had to face him alone."}}},{"cast":{"person_1":{"name":"Jean Mercer","motivation":"A coach cleaner working the evening shift, Jean wants to keep the passenger safe without repeating the mistake she made when she dismissed her younger sister’s plea for help from a violent husband."},"person_2":{"name":"Ruth Ellison","motivation":"Ruth wants to reach the police without alerting the man she saw help kill a warehouse night watchman. She fears he will silence her if he discovers she recognises him."},"person_3":{"name":"Colin Vane","motivation":"Colin wants to reach Birmingham before the police connect him to the killing. He suspects Ruth might have seen something and intends to keep her close until he knows."}},"scenes":{"scene_1":{"viewpoint":"Jean Mercer","summary":"At an English motorway service station in 1989, Jean cleans the coach while its passengers eat supper. In the ashtray of seat seventeen she finds a folded note: “Please don’t let me get back on this coach.” Ruth returns, sees the paper in Jean’s hand and tells her to forget it. Through the windscreen, Jean notices Colin watching them from the cafeteria window.","turn":"Ruth says she wrote the note in panic and reaches for it, but her hand shakes when Colin comes through the cafeteria door.","outcome":"Jean pockets the note. The driver has announced a ten-minute stop, and only a few minutes remain."},"scene_2":{"viewpoint":"Ruth Ellison","summary":"Ruth remembers seeing two men attack the warehouse night watchman as she passed an open loading bay. One struck him with a metal bar; the other, Colin, checked his pockets while he lay still. She recognised Colin when he boarded the coach after her. She wrote the note because she could not think how else to ask for help unseen.","turn":"Colin approaches and casually asks whether she is enjoying the journey. Ruth says yes, afraid that running to the cafeteria telephone will tell him she can identify him.","outcome":"She returns to the cafeteria with him nearby, hoping Jean will understand that her withdrawal is not genuine."},"scene_3":{"viewpoint":"Jean Mercer","summary":"Jean considers telling the driver to leave Ruth behind, but Ruth has not agreed to stay, and Colin could follow her off the coach. Jean also cannot safely question Ruth in front of the other passengers. Remembering how her sister once insisted everything was fine within her husband’s hearing, Jean decides that treating Ruth’s words as settled may put her back in danger.","turn":"Jean tells the driver she has found a spilled drink under a seat and needs two minutes to mop it. He agrees reluctantly and remains at the coach.","outcome":"Jean hurries to the cafeteria telephone and asks the operator for the police, keeping her voice low as passengers begin collecting their coats."},"scene_4":{"viewpoint":"Colin Vane","summary":"Colin sees Jean on the telephone and Ruth watching her. He recalls Ruth near the warehouse and realises she may have seen more than he thought. He tells her the coach is leaving and takes her elbow, steering her toward the door.","turn":"Ruth pulls away and knocks a tray of cups from a table. The crash draws the driver and several passengers; Colin releases her rather than struggle in front of them.","outcome":"Jean tells the police where they are and that a witness is afraid to board. Colin heads for the coach, but the driver, alerted by the commotion, blocks its door."},"scene_5":{"viewpoint":"Jean Mercer","summary":"Jean stays beside Ruth in the crowded cafeteria while the driver delays departure, saying the coach cannot leave until the disturbance is settled. Colin waits near the exit, then tries to walk away when a police car arrives. An officer stops him after Jean points him out.","turn":"Ruth sees Colin held apart from her and finally tells the officers what she witnessed. They take her statement away from the other passengers and arrange to take her to the station.","outcome":"The coach leaves late without Ruth or Colin. Jean retrieves her cleaning things, relieved that she acted, though she knows Ruth’s account must still be investigated."}}}]},{"group":"C","title":"Lead Him Out","genre":"Western","prompt":"Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.","situation":"The crew believes the prisoner stole two of their horses. The young cowboy stole and sold them himself. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place.","plans":[{"cast":{"person_1":{"name":"Eli Mercer","motivation":"Eli, a young cowboy, wants to save the innocent prisoner without leaving his sick mother unable to pay her doctor."},"person_2":{"name":"Thomas Rourke","motivation":"Thomas, the trail boss, wants his horses back and his authority over the crew intact."},"person_3":{"name":"Jonah Bell","motivation":"Jonah, a freighter, wants to survive and return to the wife waiting for him in Wichita."}},"scenes":{"scene_1":{"viewpoint":"Eli Mercer","summary":"In 1881, a cattle drive moves north from Caldwell, Kansas. Eli has secretly sold two of the crew’s horses in town and sent the money to his mother. He keeps the buyer’s receipt, hoping to redeem the horses after payday. Two days later, the crew catches Jonah Bell beside the trail with a halter bearing the outfit’s brand.","turn":"Eli recognizes the halter: he threw it into a ditch after the sale. Jonah says he found it and used it to lead his lame mule.","outcome":"The angry hands bind Jonah and take him to Thomas."},"scene_2":{"viewpoint":"Thomas Rourke","summary":"Thomas questions Jonah under a cottonwood while the herd grazes nearby. Jonah cannot name anyone who saw him find the halter. The crew demands a hanging, and Thomas fears that backing down will invite more theft and disorder.","turn":"Eli asks Thomas to take Jonah back to Caldwell for a hearing. Thomas refuses to lose driving time on what he considers an obvious case.","outcome":"Thomas orders a noose rigged from the tree and tells Eli to lead the horse from under Jonah."},"scene_3":{"viewpoint":"Jonah Bell","summary":"With his hands tied and the noose tight around his neck, Jonah watches Eli take the horse’s bridle. He tells Eli where to find his wife and asks him to say that Jonah did not steal the horses.","turn":"Eli sees that silence will not merely leave another man to die: he must move the horse himself. He stalls, asking whether anyone saw Jonah with either stolen horse.","outcome":"The hands have only the halter. Thomas orders Eli to get on with it, and one of the men reaches for the bridle."},"scene_4":{"viewpoint":"Eli Mercer","summary":"Eli pulls the bridle away and confesses. He produces the receipt, names the Caldwell buyer, and explains that the money is already gone. The hands drag him toward the tree, shouting that he should hang instead.","turn":"Thomas initially lets them seize Eli, but Jonah insists the buyer can settle the matter. Eli offers to lead them to the man. Thomas realizes he can recover the horses and establish the truth, though his own order may come out.","outcome":"Thomas draws his pistol, stops the hands, and cuts Jonah down."},"scene_5":{"viewpoint":"Thomas Rourke","summary":"Thomas leaves a trusted hand in charge of the drive and takes Eli and Jonah back to Caldwell. The buyer confirms the sale and still has both horses. At the marshal’s office, Thomas reports Eli’s theft and admits that he ordered Jonah hanged without proof.","turn":"The marshal holds Eli for the theft. Thomas dismisses him from the outfit but refuses the crew’s later demand to take him away from the jail.","outcome":"Jonah goes free and continues toward Wichita. Eli remains in custody, facing a charge rather than a lynching; Thomas returns to a crew that knows he chose the law over its anger."}}},{"cast":{"person_1":{"name":"Eli Mercer","motivation":"A nineteen-year-old cowboy, Eli wants to keep his widowed mother’s Kansas homestead from foreclosure. He sells two remuda horses to raise the overdue payment, then lets another man take the blame."},"person_2":{"name":"Caleb Rourke","motivation":"The trail boss wants to deliver his herd to the railhead without losing more horses or control of his crew. He believes a swift hanging will deter theft on the remote trail."},"person_3":{"name":"Jonah Bell","motivation":"A traveling harness mender, Jonah wants to reach Abilene with enough money to buy a shop. He must persuade the crew he is innocent before they hang him for horses he never touched."}},"scenes":{"scene_1":{"viewpoint":"Eli Mercer","summary":"At a creek crossing on the Kansas trail, riders bring Jonah into camp with a halter from one of the missing horses in his wagon. Eli recognizes it: he left the halter beside the road after selling the horses to a passing trader. Jonah says he found it and picked it up for the leather. Caleb questions him while the crew gathers.","turn":"A rider reports fresh horse tracks leading away from Jonah’s campsite, and Caleb takes them as proof. Eli knows the tracks are his, made when he returned to look for the discarded halter.","outcome":"Caleb orders a rope fetched. Eli says nothing, calculating that a confession would cost his mother the money and perhaps cost him his life."},"scene_2":{"viewpoint":"Jonah Bell","summary":"Jonah offers Caleb his account book and asks him to compare the dates of his repair jobs with the horses’ disappearance. Caleb finds a gap on the relevant day. Jonah explains that he spent it alone mending his wagon axle, but no one can confirm it.","turn":"Jonah notices Eli staring at the halter and remembers seeing him near the road that morning. He asks Eli to tell the crew where he was.","outcome":"Eli claims he was checking strays. Caleb sends two riders to find a suitable tree, and Jonah realizes that an appeal to fairness will not delay the hanging."},"scene_3":{"viewpoint":"Eli Mercer","summary":"At a cottonwood beside the trail, Caleb puts Jonah on a horse with a noose around his neck. He orders Eli to lead the horse out from under him. Eli takes hold of the bridle, knowing Jonah is innocent. He refuses to move, and Caleb tells another cowboy to take his place.","turn":"Jonah calls out that his account book contains the name of the trader who passed his wagon. Eli recognizes the name as the man who bought the horses. The trader can confirm the sale if anyone reaches him.","outcome":"Eli keeps his grip on the bridle and confesses before the other cowboy can pull him away. The crew falls silent, but Caleb demands proof rather than accepting a desperate claim."},"scene_4":{"viewpoint":"Caleb Rourke","summary":"Eli describes the trader’s patched bay team and produces the sale receipt, folded inside his boot. It names the horses and bears the trader’s mark. Caleb compares it with Jonah’s entry and sees that the accounts agree. Eli admits he mailed most of the money home.","turn":"One rider demands that Caleb hang Eli instead. Caleb has already promised a hanging, and backing down risks making his crew think they can defy him. Yet he has nearly killed a man on evidence he now knows was false.","outcome":"Caleb cuts Jonah’s rope and orders Eli disarmed and bound. He announces that the sheriff in Abilene will decide what happens to him; anyone who touches either prisoner answers to the boss."},"scene_5":{"viewpoint":"Jonah Bell","summary":"Jonah rides with the herd toward Abilene, keeping his distance from the men who wanted him dead. Caleb asks him to give the sheriff his account book and testify about the receipt. Jonah agrees, though he makes clear that he will also describe how close Caleb came to hanging him.","turn":"At the railhead, Eli asks Jonah to carry a letter to his mother explaining why the money must be returned. Jonah accepts it but refuses Eli’s request to call the theft a misunderstanding.","outcome":"Caleb delivers Eli and the receipt to the sheriff. Jonah leaves the letter for mailing, then goes to look at a vacant shop, free to continue his journey while Eli faces the consequences of his choice."}}},{"cast":{"person_1":{"name":"Eli Mercer","motivation":"Eli wants to send his sick mother enough money for a doctor, but cannot bear to let another man hang for his theft."},"person_2":{"name":"Amos Rourke","motivation":"The trail boss wants to recover his horses and keep a tired crew together long enough to deliver the herd."},"person_3":{"name":"Daniel Vale","motivation":"Daniel needs work to repair his family’s broken wagon and get them safely to Dodge City."}},"scenes":{"scene_1":{"viewpoint":"Eli Mercer","summary":"South of Dodge City in 1881, Amos orders Eli to lead a horse out from under Daniel, who sits with a noose around his neck. Eli takes the bridle. The crew believes Daniel stole two horses, but Eli sold them himself. When Daniel came looking for work, Eli hid a branded lead rope in his bedroll, hoping the crew would chase him away.","turn":"Daniel says his family is waiting beside a broken wagon. Eli realizes nobody will know what happened to him.","outcome":"Eli keeps hold of the bridle but does not move."},"scene_2":{"viewpoint":"Eli Mercer","summary":"Eli asks Amos to take Daniel to the sheriff instead. Amos refuses: the herd has been short of mounts since the theft, and he fears the hands will desert if he lets a horse thief escape. Eli stole the animals to pay a doctor for his mother; he has not yet reached Dodge City to send her the money.","turn":"Amos draws his pistol and tells Eli to move the horse or hand the bridle to another hand.","outcome":"Eli says Daniel is innocent. The crew demands to know how he can be sure."},"scene_3":{"viewpoint":"Daniel Vale","summary":"Daniel watches Eli struggle to answer. He offers to show Amos the wagon tracks leading to his family’s camp, but Amos says that proves nothing about the missing horses. Daniel asks for a chance to face a sheriff, not a rope. He thinks of his family waiting without food enough for another day.","turn":"Eli admits he planted the lead rope. Amos suspects he is lying to save a friend and orders another cowboy toward the bridle.","outcome":"Daniel calls out that he never saw Eli before last night. The approaching cowboy hesitates."},"scene_4":{"viewpoint":"Eli Mercer","summary":"Eli pulls a folded bill of sale from his boot. The buyer paid most of the price in cash and gave Eli the signed copy as proof of the balance still owed. It describes the horses and names Eli as seller. He has kept it because his mother needs every dollar.","turn":"Amos recognizes the buyer’s mark and realizes that Eli has given him a way to find the horses. Eli puts the cash in Amos’s hand too.","outcome":"Amos orders Daniel down and has the crew bind Eli’s wrists."},"scene_5":{"viewpoint":"Amos Rourke","summary":"Amos leaves the herd with his second hand and takes both men toward Dodge City. He sends a rider to find Daniel’s family and bring them food. The bill of sale may recover the horses, but Amos knows the sheriff will also hear how nearly he hanged a man without proof.","turn":"Eli asks Amos to send the cash to his mother. Amos refuses to dispose of evidence before the sheriff sees it.","outcome":"Daniel rides free beside them. Eli faces a theft charge, uncertain whether help will reach his mother in time."}}},{"cast":{"person_1":{"name":"Eli Mercer","motivation":"A nineteen-year-old cowboy, Eli wants to save the prisoner without being hanged himself. He sold the horses to pay a doctor treating his younger sister, and he has hidden the bill of sale in his saddlebag."},"person_2":{"name":"Mara Keene","motivation":"The trail boss wants the herd delivered safely and the horse thief punished before more mounts disappear. She trusts her crew’s account of the theft and fears that delay will invite a fight with the prisoner’s friends."},"person_3":{"name":"Caleb Voss","motivation":"An itinerant harness mender, Caleb wants to survive long enough to reach Wichita and collect wages owed him. He was camped near the missing horses and cannot prove where he was when they vanished."}},"scenes":{"scene_1":{"viewpoint":"Eli Mercer","summary":"On the Kansas cattle trail, the crew finds Caleb beside a creek with a halter from one of the missing horses. Caleb says he picked it up on the bank. Eli recognizes it: he dropped it after leading both horses to a trader two nights earlier. The men drag Caleb back to camp while Eli searches for a way to speak to Mara alone.","turn":"A cowboy says he saw Caleb near the remuda on the night of the theft. Mara orders a rope brought out before Eli can approach her.","outcome":"Eli realizes that keeping quiet will let the crew turn suspicion into a hanging."},"scene_2":{"viewpoint":"Mara Keene","summary":"Mara questions Caleb beneath a cottonwood while the herd grazes nearby. Caleb admits he was at the creek that night but says he never touched the horses. The crew is angry, and two riders warn that Caleb may have partners close enough to take more stock.","turn":"Eli asks Mara to hold Caleb until they reach the next town. She refuses: the herd cannot wait, and she will not spare riders to guard him.","outcome":"Mara orders Caleb onto a horse, puts a noose around his neck, and tells Eli to lead the animal away."},"scene_3":{"viewpoint":"Eli Mercer","summary":"Eli takes the bridle. Caleb grips the saddle horn and begs him to look at the worn halter: its buckle is broken, so it could not have held a horse. Eli knows Mara might dismiss that detail, since Caleb could have broken it afterward. He also knows a quiet plea has already failed.","turn":"When Mara repeats the order, Eli says he sold the horses to a trader on the south road. The crew falls silent, then one man reaches for his gun.","outcome":"Mara stops him and demands proof. Eli offers the bill of sale in his saddlebag, though it bears his own name."},"scene_4":{"viewpoint":"Caleb Voss","summary":"Still mounted beneath the rope, Caleb watches Mara send a cowboy for Eli’s saddlebag. Eli explains that he needed money for his sister’s doctor; the crew answers with curses. Caleb keeps his hands on the saddle horn as the horse shifts under him.","turn":"The bill names both horses and the trader, but one cowboy insists Eli could have bought it from Caleb. Mara asks Eli to describe the trader and the place of sale; his answers match a wagon and campfire she passed the following morning.","outcome":"Mara cuts Caleb down and orders Eli disarmed. She decides to take both men to town, where the trader can be found."},"scene_5":{"viewpoint":"Eli Mercer","summary":"At dawn, Mara sends the herd ahead with her second and rides toward town with Eli and Caleb. Eli offers to work off the horses’ value, but Mara says restitution cannot erase the theft. Caleb rides free beside them, rubbing the rope burn on his neck.","turn":"Caleb tells Mara he will testify that Eli confessed before anyone forced him. He will also tell the court exactly how close he came to dying.","outcome":"Eli faces arrest and an uncertain sentence, but Caleb is alive. Eli rides on without asking him to soften the account."}}}]},{"group":"D","title":"The Prize Marrow","genre":"Farcical comedy","prompt":"Write a farcical comedy set at an English village show in 1966. Two lifelong rivals arrive at the vegetable tent carrying opposite ends of the same enormous marrow. Each has entered it under their own name.","situation":"The marrow grew across the boundary between their allotments. Both tended it. The rules allow only one grower to claim the cup. Judging starts in ten minutes in front of their neighbours. The stakes are village bragging rights and the humiliation of losing to each other.","plans":[{"cast":{"person_1":{"name":"Ethel Finch","motivation":"Ethel wants the cup on her mantelpiece so she can finally boast that she has beaten Arthur at the village show."},"person_2":{"name":"Arthur Bell","motivation":"Arthur wants his name on the cup before Ethel can spend another year calling his gardening all talk."},"person_3":{"name":"Margaret Pike","motivation":"The show secretary wants judging to start on time, with the vegetable tent orderly and the rules observed."}},"scenes":{"scene_1":{"viewpoint":"Margaret Pike","summary":"At the 1966 village show, Ethel Finch and Arthur Bell arrive at the vegetable tent carrying opposite ends of one enormous marrow. It grew across their allotment boundary, and each has entered it under a separate name. Both insist they tended it. A transistor radio plays as neighbours gather, delighted to see the pair still quarrelling after a lifetime of competition.","turn":"Margaret checks the schedule: judging starts in ten minutes. The rules permit only one grower to claim the cup, even if both have helped.","outcome":"She gives them until the judges arrive to settle whose name stays on the marrow."},"scene_2":{"viewpoint":"Ethel Finch","summary":"Ethel produces a packet of receipts for manure and stakes. Arthur counters with a watering timetable so elaborate that its pages unfold across the trestle table. Ethel points out that his timetable includes a week when he was away; Arthur points out that her receipts include a garden gnome. Their neighbours edge closer, offering conflicting memories of who did what.","turn":"Margaret says the judges can choose a claimant if neither withdraws, but their decision will be announced before the crowd.","outcome":"Ethel realizes that a verdict will give one of them not merely a cup, but a year's supply of jokes about the other."},"scene_3":{"viewpoint":"Arthur Bell","summary":"Arthur fetches a painted sign proclaiming himself the marrow's sole grower. As he squeezes behind the table to display it, his braces catch on a nail. The nail holds, his trousers sag, and the crowd erupts. Arthur tries to salute as though this is part of his presentation, but his ears redden and he cannot free himself without dropping his trousers farther.","turn":"Ethel sees him gripping the table and recognizes how badly he wants to escape being the village joke.","outcome":"She shields him with her apron while Margaret unhooks him, then asks Margaret for the withdrawal form."},"scene_4":{"viewpoint":"Ethel Finch","summary":"With three minutes left, Ethel signs away her claim. She tells Arthur that the marrow drank enough of his water to float a boat and that he may have the cup if it wins. He is too surprised to answer. A neighbour immediately asks whether Ethel's contribution was limited to carrying her end, and several people laugh.","turn":"Arthur looks at his sign and remembers Ethel kneeling in the rain to cover the young plant with a cloche. He cannot accept the sole-grower claim without pretending she did nothing.","outcome":"He crosses out his entry too, to Margaret's astonishment."},"scene_5":{"viewpoint":"Margaret Pike","summary":"Margaret explains that a marrow with no claimant cannot compete, but it may remain on the table as an exhibition. She writes a card naming both gardeners and puts it beside the vegetable. The judges arrive on time and award the cup to another entrant, whose modest marrow has been almost hidden behind the enormous one.","turn":"Arthur lifts his end of the exhibition marrow to make room for the winning exhibit; Ethel automatically takes the other.","outcome":"The neighbours applaud the winning grower, then laugh as Ethel and Arthur argue over who must carry their marrow home."}}},{"cast":{"person_1":{"name":"Arthur Pritchard","motivation":"Arthur wants his first vegetable cup before his neighbour can remind the village that Arthur’s prize onions were accidentally grown from flower bulbs."},"person_2":{"name":"Edith Bellamy","motivation":"Edith wants to win the cup outright and silence Arthur’s claim that her garden succeeds only because his compost washes downhill into it."},"person_3":{"name":"Mabel Finch","motivation":"Mabel, the show secretary, wants a properly judged competition and a peaceful tent before the visiting county judge arrives."}},"scenes":{"scene_1":{"viewpoint":"Mabel Finch","summary":"Ten minutes before judging, Mabel sees Arthur and Edith enter the vegetable tent carrying opposite ends of an enormous marrow. Each presents an entry card bearing the same variety and a different name. Their neighbours gather as the rivals lower the marrow onto the judging table, which bows alarmingly.","turn":"Arthur announces that the root is on his side of the allotment boundary. Edith produces a photograph showing the fruit resting on hers and declares that roots cannot win cups.","outcome":"Mabel explains that the rules permit only one grower to claim the cup. Neither will withdraw, and she has nine minutes to find a lawful entry."},"scene_2":{"viewpoint":"Arthur Pritchard","summary":"Arthur offers to list Edith as his assistant, promising to mention her watering if he wins. He imagines accepting the cup while she stands beside him, obliged to smile. Edith responds by naming every evening she watered the plant while Arthur was at the pub.","turn":"She adds that she tied the growing fruit into a sling made from Arthur’s missing vest. The neighbours recognise its embroidered initials peeping from beneath the marrow.","outcome":"Arthur abandons the assistant proposal. To prove his own contribution, he fetches the compost ledger from his jacket, spilling a packet of onion seeds across the floor."},"scene_3":{"viewpoint":"Edith Bellamy","summary":"Edith offers Arthur a bargain: she will claim the marrow and let him display the cup in his window on alternate Sundays. Arthur refuses, saying that a borrowed cup would advertise his defeat every other day.","turn":"Edith proposes cutting the marrow in two so each can enter a half. Mabel points out that the schedule requires whole specimens; the resulting pieces would be disqualified.","outcome":"Edith puts down the bread knife borrowed from the refreshment table. With four minutes left, Mabel removes both entry cards until the rivals agree whose name belongs on one."},"scene_4":{"viewpoint":"Mabel Finch","summary":"The county judge arrives early and asks why the largest specimen has no card. Mabel stalls him with a plate of sandwiches while Arthur and Edith argue behind the table. Each finally offers to withdraw, provided the other admits that the marrow would never have grown without them.","turn":"They make the admissions simultaneously and hear their neighbours laugh. Neither can accept the cup after that without appearing to take credit for a joint effort.","outcome":"Mabel notices an unclaimed space in the exhibition-only section, which carries no cup and requires no grower’s name. The rivals agree to move the marrow there, provided neither gets a larger share of the carrying."},"scene_5":{"viewpoint":"Arthur Pritchard","summary":"Arthur and Edith lift the marrow together. The vest sling catches on the table, and they shuffle across the tent with the table following them until Mabel frees it. They place the marrow in the exhibition section just as judging begins.","turn":"The judge awards the vegetable cup to a modest marrow grown by Mabel’s husband. Arthur and Edith protest in perfect unison that it is hardly bigger than a cucumber.","outcome":"Their neighbours laugh again, but now the rivals direct their indignation at the same winner. Arthur and Edith leave without the cup, carrying their enormous specimen between them and arguing over whose end is heavier."}}},{"cast":{"person_1":{"name":"Edith Pritchard","motivation":"Edith wants the cup to prove that Bernard cannot take sole credit for the marrow she watered all summer."},"person_2":{"name":"Bernard Hales","motivation":"Bernard wants to beat Edith openly, ending the neighbours’ jokes about his defeat by her at a childhood flower show."},"person_3":{"name":"Ruth Weller","motivation":"Show secretary Ruth wants a lawful result before the brass band begins, sparing herself another year of complaints."}},"scenes":{"scene_1":{"viewpoint":"Edith Pritchard","summary":"At the English village show in August 1966, Edith and Bernard reach the vegetable tent carrying opposite ends of their enormous marrow. It grew across their allotment boundary, and each has entered it under their own name. Edith registered after hearing Bernard tell the neighbours he had grown it himself.","turn":"Ruth finds both entry forms and announces that judging starts in ten minutes; only one grower can claim the cup.","outcome":"Edith refuses to withdraw. She is certain Bernard will spend the next twenty years describing her surrender."},"scene_2":{"viewpoint":"Bernard Hales","summary":"Bernard proposes that Ruth award the cup to them both. Ruth points to the printed rule: a single grower must be named. She can cross out either entry before judging, but if both stand, the marrow is disqualified.","turn":"Edith suggests crossing out Bernard. He remembers the village laughing when her childhood bouquet beat his, and imagines the laughter beginning again.","outcome":"He grips his end harder and refuses. Together they attempt to manoeuvre the marrow onto the judging table without letting the other put it down first."},"scene_3":{"viewpoint":"Ruth Weller","summary":"With six minutes left, Ruth clears a space between a tray of beans and a rival marrow. Edith and Bernard each insist on positioning their own entry card beside the giant. As they reach across each other, the vegetable rolls towards the tent flap.","turn":"Ruth catches it against her knees, but the table leg collapses into soft ground. The brass band assembles outside, attracting an audience.","outcome":"She orders the pair to hold the marrow while she fetches a wooden block. They continue arguing over whose end is heavier."},"scene_4":{"viewpoint":"Edith Pritchard","summary":"The marrow begins to slide again. Edith wedges her best straw hat beneath it, crushing the brim, while Bernard braces the table. Ruth returns with the block and warns them that there are only two minutes left to settle the entry.","turn":"Edith sees their neighbours gathering and imagines the laughter if their struggle sends the marrow into the mud. She offers to withdraw, provided Bernard tells everyone she helped grow it.","outcome":"Bernard stares at her flattened hat. For once, accepting her surrender seems less satisfying than winning."},"scene_5":{"viewpoint":"Bernard Hales","summary":"Bernard crosses out his own entry. Ruth steadies the table, places Edith’s card beside the marrow and calls in the judge as the band strikes up. The judge measures the exhibits and awards Edith’s marrow first prize.","turn":"Before Edith can claim he has contributed nothing, Bernard announces to the crowd that he watered its eastern half every evening.","outcome":"Edith acknowledges his work and accepts the cup. Bernard retrieves her ruined hat and puts it on: he declares that, having kept the marrow off the floor, it deserves second prize."}}},{"cast":{"person_1":{"name":"Arthur Pritchard","motivation":"Arthur wants the marrow cup in his own name after losing the village show to his lifelong rival for three consecutive years. He is certain that a fourth defeat will make him the butt of every conversation at the allotments."},"person_2":{"name":"Edwin Barlow","motivation":"Edwin wants to beat Arthur publicly and recover his reputation after Arthur spent the previous winter describing Edwin’s prize onions as undersized pickling onions. He believes withdrawing now will confirm Arthur’s version of their rivalry."},"person_3":{"name":"Mabel Thorne","motivation":"Mabel, the show secretary, wants judging to begin on time and the vegetable tent to remain standing. She also wants the cup awarded according to the printed rules, which she has spent weeks defending against complaints."}},"scenes":{"scene_1":{"viewpoint":"Arthur Pritchard","summary":"With ten minutes until judging, Arthur and Edwin arrive at opposite ends of their enormous marrow, each insisting that the other let go. Arthur has entered it after discovering that Edwin has submitted an entry for the same fruit. The marrow grew across their allotment boundary, and both men watered and fed it, but Arthur considers his compost decisive. Neighbours gather as Mabel checks the duplicate entry cards.","turn":"Mabel reads the rule aloud: only one grower can claim the cup. She offers to remove both entries quietly before the judge arrives.","outcome":"Arthur refuses. He imagines Edwin telling everyone that Arthur withdrew because his own half was inferior, and demands that Mabel identify the true grower."},"scene_2":{"viewpoint":"Edwin Barlow","summary":"Edwin proposes measuring the marrow against a sketch of the allotment boundary. Arthur produces a different sketch, drawn on the back of a seed catalogue, and both men pull the marrow toward their preferred side of the display table. Mabel tells them to put it down before they knock over the beetroot.","turn":"Edwin spots a faint soil mark around the middle and declares it proof that most of the marrow grew on his side. Arthur reveals that the mark is where he tied an old stocking around it for support.","outcome":"Their tugging sends a beetroot rolling beneath the table. Edwin retrieves it to general applause, which he mistakes for support, and refuses Mabel’s renewed offer to withdraw both entries."},"scene_3":{"viewpoint":"Mabel Thorne","summary":"Mabel has six minutes left. She asks each man for one witness who can establish who did most of the growing. Arthur calls a neighbour who remembers him watering; Edwin calls the same neighbour, who remembers Edwin doing it too. The neighbour adds that both men shouted instructions over the fence while the other worked.","turn":"The judge’s car appears beyond the tent. Mabel discovers that the entry cards have been pinned to opposite ends of the marrow, making it look like two exhibits.","outcome":"She removes both cards and announces that unless the men agree on one entrant before the judge reaches the table, she will disqualify the marrow. Each immediately tries to persuade the other to concede."},"scene_4":{"viewpoint":"Arthur Pritchard","summary":"Arthur offers Edwin the first photograph with the cup if Arthur’s name goes on the card. Edwin counters with visiting rights to the cup on Sundays. Their bargaining becomes so animated that they lift the marrow again, swing it around, and catch the tent’s centre pole between their elbows.","turn":"The pole tilts and the canvas sags over the judge as he enters. Arthur can save his end of the marrow or release it to steady the pole; Edwin faces the same choice.","outcome":"Both let go. Mabel catches the pole while the marrow lands intact in a basket of straw. The judge emerges from the canvas and asks whose exhibit has nearly flattened him."},"scene_5":{"viewpoint":"Edwin Barlow","summary":"Edwin sees the neighbours waiting for an answer. He still cannot bear to give Arthur the cup, but the judge has witnessed enough to make a false claim ridiculous. Edwin admits that both men grew the marrow and that neither will yield. Arthur, after a pause, confirms it.","turn":"Mabel disqualifies the entry under the one-grower rule. The judge awards the cup to a modest marrow on the next table, grown by the neighbour who witnessed both men’s work.","outcome":"Arthur and Edwin carry their disqualified marrow out together. When the winner asks whether they would like it back for soup, each claims the larger end; the neighbours laugh, and neither rival can say the other has won."}}}]}]}</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const {groups} = JSON.parse(get('data').textContent);
+const names = ['Plan One','Plan Two','Plan Three','Plan Four'];
+const levels = ['Characters','Scene 1','Scene 2','Scene 3','Scene 4','Scene 5'];
+const fields = ['Human feel','Genre effect','Creative potential','Motives and evidence','Choices and consequences','Worth keeping'];
+const labels = groups.map(g => g.group+' · '+g.title);
+const key = 'openHollywood.am.701dfef8.v1';
+let notes = {}, active, order, cols, wanted = 2, widthMode;
+const layouts = {1:'solo', 2:'pair', 4:'all'};
+const maxCols = () => innerWidth<=760 ? 1 : innerWidth<1120 ? 2 : 4;
+const box = (parent, tag, css='', txt='') => {
+  const e = document.createElement(tag);
+  if(css) e.className=css;
+  if(txt) e.textContent=txt;
+  parent.append(e);
+  return e;
+};
+const makeOptions = (select, list) => list.forEach((n,i) => select.add(new Option(n,String(i))));
+const groupId = () => groups[active].group;
+function localOnly() {
+  get('storage').textContent='Storage is unavailable. Copy or save notes before reloading or closing.';
+}
+try {
+  const saved = JSON.parse(sessionStorage.getItem(key));
+  if(saved && typeof saved==='object' && !Array.isArray(saved)) notes=saved;
+} catch {localOnly()}
+const count = () => get('count').textContent=Object.keys(notes).length;
+function bind(el,id,cb) {
+  const k=groupId()+'/'+id;
+  el.dataset.note=k;
+  el.value=notes[k] || '';
+  el.oninput=() => {
+    if(el.value.trim()) notes[k]=el.value; else delete notes[k];
+    try {sessionStorage.setItem(key,JSON.stringify(notes))} catch {localOnly()}
+    count();
+    if(cb) cb(el.value.trim());
+  };
+}
+function renderNotes() {
+  const lines=['Experiment AM · Blind reading'];
+  groups.forEach((g,i) => {
+    const content=[];
+    function push(id,heading) {
+      const text=notes[g.group+'/'+id];
+      if(text) content.push(heading+' — '+text.trim());
+    }
+    names.forEach((name,j) => levels.forEach((level,l) => push(j+'/'+l,name+' · '+level)));
+    names.forEach((name,j) => {
+      push('d'+j,name+' · Pivotal choice');
+      push('p'+j,name+' · Overall');
+    });
+    fields.forEach((field,k) => push('r'+k,field));
+    if(content.length) lines.push('',labels[i],...content);
+  });
+  return lines.join('\n');
+}
+function preview() {
+  const empty=Object.keys(notes).length===0;
+  get('output').value=empty?'':renderNotes();
+  get('feedback').textContent=empty?'Add a scene note or a judgment in the reader to get started.':'';
+  get('save').disabled=get('copy').disabled=empty;
+  get('preview').showModal();
+}
+get('open').onclick=get('previewBtn').onclick=preview;
+get('close').onclick=()=>get('preview').close();
+get('copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(get('output').value);
+    get('feedback').textContent='Copied all notes.';
+  } catch {
+    get('output').focus();get('output').select();
+    get('feedback').textContent='The browser blocked copying. The text is selected. Press Ctrl+C or use Copy.';
+  }
+};
+get('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([get('output').value+'\n'],{type:'text/plain;charset=utf-8'}));
+  a.download='Experiment-AM-notes.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+function review() {
+  get('review-title').textContent=labels[active];
+  get('ratings').replaceChildren();
+  get('comments').replaceChildren();
+  fields.slice(0,3).forEach((name,i)=>{
+    const label=box(get('ratings'),'label','',name);
+    const select=box(label,'select');
+    select.add(new Option('Undecided',''));
+    [...names,'Tie','None'].forEach(n=>select.add(new Option(n,n)));
+    bind(select,'r'+i);
+  });
+  get('reflections').replaceChildren();
+  names.forEach((name,j)=>{
+    const block=box(get('reflections'),'div','reflection');
+    const label=box(block,'label','',name+' · Pivotal choice');
+    const sel=box(label,'select');
+    sel.add(new Option('Undecided',''));
+    for(const value of ['Works','Partly works','Doesn’t work'])sel.add(new Option(value,value));
+    bind(sel,'d'+j);
+    const input=box(block,'textarea');
+    input.setAttribute('aria-label',name+' · Overall');
+    input.placeholder='What stood out?';
+    input.rows=3;
+    bind(input,'p'+j);
+  });
+  const prompts=[
+    'Whose decision mattered most? Which moment made it feel believable or hard to accept?',
+    'Did that decision change anything later? How well did the story deliver on its genre?',
+    'What would you keep or change? If you chose a tie, which plans share it?'
+  ];
+  prompts.forEach((question,i)=>{
+    const label=box(box(get('comments'),'div','write'),'label','',question);
+    const input=box(label,'textarea');
+    input.placeholder='Optional notes · Include the plan number';
+    input.rows=3;
+    bind(input,'r'+(i+3));
+  });
+}
+function section(parent,plan,l) {
+  if(l===0) {
+    for(const person of Object.values(plan.cast)) {
+      const row=box(parent,'div','castline');
+      box(row,'h3','person',person.name);
+      box(row,'p','motivation',person.motivation);
+    }
+  } else {
+    const s=plan.scenes['scene_'+l];
+    box(parent,'h3','viewpoint',s.viewpoint);
+    box(parent,'p','summary',s.summary);
+    for(const k of ['turn','outcome']) {
+      const block=box(parent,'div','block');
+      box(block,'div','kicker',k==='turn'?'Turn':'Outcome');
+      box(block,'p',k,s[k]);
+    }
+  }
+}
+function render() {
+  const g=groups[active];
+  widthMode=maxCols();
+  cols=Math.min(wanted,widthMode);
+  document.body.dataset.count=String(cols);
+  document.body.style.setProperty('--cols',String(cols));
+  Object.entries(layouts).forEach(([x,id])=>{
+    get(id).hidden=+x>maxCols() || maxCols()===1;
+    get(id).setAttribute('aria-pressed',String(+x===cols));
+  });
+  get('hint').textContent=cols===1?'Use the selector to switch plans.':cols===4?'Read the matching scenes across each row.':'Choose any two plans to compare, then switch to the other pair.';
+  get('swap').hidden=cols!==2;
+  get('swap').textContent='Show '+order.slice(2).map(n=>names[n].slice(5)).join(' & ');
+  const root=get('compare'), pick=get('selectors');
+  pick.replaceChildren();root.replaceChildren();
+  order.slice(0,cols).forEach((n,i)=>{
+    const label=box(pick,'div','pick');
+    const select=box(label,'select');
+    select.setAttribute('aria-label','Plan in column '+(i+1));
+    makeOptions(select,names);select.value=String(n);
+    select.onchange=()=>{
+      const other=order.indexOf(+select.value);
+      [order[i],order[other]]=[order[other],order[i]];
+      changeLayout();
+      pick.querySelectorAll('select')[i].focus({preventScroll:true});
+    };
+    box(label,'span','index',g.title);
+  });
+  levels.forEach((level,l)=>{
+    const row=box(root,'section','level');
+    row.id='level'+l;
+    box(row,'h2','rule',level);
+    const stage=box(row,'div','stage');
+    order.slice(0,cols).forEach(n=>{
+      const sheet=box(stage,'article','sheet');
+      sheet.dataset.plan=String(n);
+      sheet.setAttribute('aria-label',names[n]+' · '+level);
+      box(sheet,'div','tag',names[n]);
+      section(sheet,g.plans[n],l);
+      const detail=box(sheet,'details','foot');
+      const summary=box(detail,'summary');
+      const label=l===0?'Character notes':'Scene notes';
+      const show=v=>summary.textContent=v?label+' · Added':label;
+      const input=box(detail,'textarea');
+      input.rows=3;input.placeholder='Your first impression';
+      input.setAttribute('aria-label',g.group+' · '+names[n]+' · '+level);
+      bind(input,n+'/'+l,show);show(input.value);
+    });
+  });
+  offset();
+}
+function offset() {
+  const bar=document.querySelector('.bar');
+  const top=getComputedStyle(bar).position==='sticky'?bar.offsetHeight+14:12;
+  document.documentElement.style.setProperty('--offset',top+'px');
+  return top;
+}
+function changeLayout() {
+  const rows=[...document.querySelectorAll('.level,#review')];
+  const top=offset();
+  const row=rows.find(e=>e.getBoundingClientRect().bottom>top+8);
+  const keep=row && rows[0].getBoundingClientRect().top<=top+5;
+  render();
+  if(keep) get(row.id).scrollIntoView();
+}
+for(const [x,id] of Object.entries(layouts)) get(id).onclick=()=>{
+  wanted=+x;
+  if(wanted===4) order=[0,1,2,3];
+  changeLayout();
+};
+get('swap').onclick=()=>{order=[...order.slice(2),...order.slice(0,2)];changeLayout()};
+get('top').onclick=()=>window.scrollTo(0,0);
+makeOptions(get('jump'),['Go to…',...levels,'Judgments']);
+get('jump').onchange=e=>{
+  const n=+e.target.value;
+  e.target.selectedIndex=0;
+  if(n) get(n===7?'review':'level'+(n-1)).scrollIntoView();
+};
+box(get('sets'),'div','kicker','Experiment AM · Blind reading');
+for(const g of groups) {
+  const nav=box(get('sets'),'div','navset');
+  const a=box(nav,'a','',g.group+' · '+g.title);
+  a.href='#'+g.group;
+  a.setAttribute('aria-label',g.genre+' · '+g.title);
+}
+function loadGroup() {
+  active=Math.max(0,groups.findIndex(g=>g.group===location.hash.slice(1)));
+  const g=groups[active];
+  document.querySelectorAll('#sets a').forEach(a=>{
+    if(a.hash==='#'+g.group) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  document.title=labels[active]+' · Experiment AM';
+  get('edition').textContent=g.genre+'     /     Story '+(active+1)+' of '+groups.length;
+  get('identity').textContent=g.group;
+  get('title').textContent=g.title;
+  get('prompt').textContent=g.prompt;
+  get('situation').textContent=g.situation;
+  get('next').textContent=active===groups.length-1?'Finish & review notes':'Next · '+labels[active+1]+' →';
+  get('next').onclick=active===groups.length-1?preview:()=>{location.hash=groups[active+1].group};
+  order=[0,1,2,3];
+  render();review();count();
+  const paper=get('paper');
+  paper.replaceChildren();
+  g.plans.forEach((plan,n)=>{
+    const s=box(paper,'section');
+    box(s,'h2','',labels[active]+' · '+g.genre+' · '+names[n]);
+    box(s,'p','',g.prompt);box(s,'p','',get('situation').textContent);
+    levels.forEach((label,l)=>{
+      box(s,'h3','tag',label);
+      section(s,plan,l);
+    });
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',loadGroup);
+window.addEventListener('resize',()=>{if(widthMode!==maxCols()) changeLayout();else offset()});
+new ResizeObserver(offset).observe(document.querySelector('.bar'));
+loadGroup();
+</script>
+</body>
+</html>
