@@ -1,0 +1,1188 @@
+{
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Carter",
+              "motivation": "Helen wants to marry with both fathers present without asking either to pretend the past does not matter. She fears that if she handles the aisle badly, her father will disappear again and her stepfather will no longer trust her promises."
+            },
+            "person_2": {
+              "name": "Arthur Carter",
+              "motivation": "Arthur wants a lasting place in the daughter's life he abandoned. He has spent the summer restoring an old car for her wedding and hopes the gift will show he can keep a commitment."
+            },
+            "person_3": {
+              "name": "Dennis Ward",
+              "motivation": "Dennis wants to honor Helen's request that he walk her down the aisle. Having raised her through years of ordinary difficulties, he wants his place in her life acknowledged without making her wedding a contest."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Carter",
+              "summary": "On a bright Saturday morning in Sheffield, Helen waits in her mother's front room while Dennis checks the time: the church is half an hour away on foot, less by car. Arthur pulls up outside in a gleaming cream Morris Minor. He has spent the summer restoring it for her, and she knows he has been talking about little else during their recent visits.",
+              "turn": "Arthur comes in, admires her dress and asks whether he should walk on her left or her right.",
+              "outcome": "Helen realizes he believes he will accompany her down the aisle. She has already made that promise to Dennis, who hears the question from the hall."
+            },
+            "scene_2": {
+              "viewpoint": "Dennis Ward",
+              "summary": "Dennis offers to fetch Helen's flowers from the kitchen, giving her a moment alone with Arthur. He remembers taking her to school after Arthur left when she was eight, and the evening she asked him, awkwardly but firmly, to walk her down the aisle. He has told relatives about it and bought a new tie.",
+              "turn": "From the kitchen he hears Helen thank Arthur for the car but say nothing about the aisle. Arthur begins describing where he will stand for photographs.",
+              "outcome": "Dennis puts down the flowers and returns to the room. He will not volunteer to step aside, though he is afraid that insisting will make Helen feel she must choose between them."
+            },
+            "scene_3": {
+              "viewpoint": "Helen Carter",
+              "summary": "Helen tells Arthur that Dennis is walking her down the aisle. Arthur's face tightens; he says he thought the car meant they were making a fresh start. Helen considers letting both men walk with her, but Dennis would have to share the promise she made him, and Arthur might mistake the arrangement for forgiveness she is not ready to give.",
+              "turn": "Arthur offers to leave the car keys and go home. Helen remembers how easily he vanished before and fears that refusing him now will end their renewed contact.",
+              "outcome": "Rather than agree to his assumption or let him leave without an answer, she asks him to stay while she speaks honestly to them both."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Carter",
+              "summary": "Arthur listens as Helen tells him she is glad he came and that the car matters to her. She also says that restoring it cannot replace the years Dennis spent raising her. She asks Arthur to drive her to church, then take a seat inside before Dennis brings her in.",
+              "turn": "Arthur says he imagined giving her away. Helen replies that nobody is giving her away and admits she was frightened he would leave if she disappointed him.",
+              "outcome": "Arthur is hurt, but he hands her the passenger-door key and agrees to drive. Dennis accepts Helen's apology for letting the misunderstanding linger, though he asks her not to make promises she cannot defend."
+            },
+            "scene_5": {
+              "viewpoint": "Helen Carter",
+              "summary": "Arthur drives Helen and Dennis through Sheffield's streets to the church. At the gate he gets out first and opens Helen's door. She thanks him, then watches him go inside carrying the flowers Dennis has passed him.",
+              "turn": "With the church bell sounding, Dennis offers his arm but asks once more whether she is sure. Helen says yes, and tells him she also wants Arthur at the family photographs afterward.",
+              "outcome": "Dennis walks her down the aisle as promised. Arthur stands with the guests; afterward, Helen asks him to show Dennis the engine. Neither relationship is settled, but both men have heard where they stand."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Alice Mercer",
+              "motivation": "Alice wants both parents at her wedding, but fears that giving her father a ceremonial place will make her mother’s years of care invisible."
+            },
+            "person_2": {
+              "name": "Frank Mercer",
+              "motivation": "Frank wants to repair his relationship with Alice after years of absence. He has restored a car for her, hoping a dependable gift will say what he has struggled to say himself."
+            },
+            "person_3": {
+              "name": "Jean Mercer",
+              "motivation": "Jean wants Alice to enjoy her wedding without having to manage her parents’ feelings, but she also wants her own place in her daughter’s life recognized."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Alice Mercer",
+              "summary": "On a September morning in Sheffield in 1984, Alice watches Frank pull up outside the house in the cream Morris Minor he has spent the summer restoring for her. He comes to the door in a dark suit and asks whether he should walk on her left or her right. Upstairs, Jean is fastening the dress she has made for Alice.",
+              "turn": "Alice realizes that Frank expects to walk her in alone, while she has never told Jean what she has arranged.",
+              "outcome": "Rather than answer him, Alice asks Frank to wait by the car. She goes back upstairs, afraid that choosing either parent will hurt the other."
+            },
+            "scene_2": {
+              "viewpoint": "Frank Mercer",
+              "summary": "Frank checks the Morris’s polished bonnet while wedding guests arrive. He has worked on the car every spare evening, finding secondhand parts and repairing the seats himself. Alice’s invitation is the first she has extended to him for a family occasion since he left seven years ago. He imagines her driving the car to work and thinks he may finally have given her something useful.",
+              "turn": "Through the open front window, he hears Jean ask Alice when they decided Frank would accompany her.",
+              "outcome": "Frank considers leaving the keys and going. Instead, he stays to hear Alice’s answer, though he cannot see how to offer his help without claiming a place."
+            },
+            "scene_3": {
+              "viewpoint": "Jean Mercer",
+              "summary": "Jean remembers Alice, aged fourteen, keeping the household going with a neighbour’s help while Jean was in hospital. Frank had promised to come that week but never appeared. Now Jean lays out Alice’s gloves and says she will travel to the register office with a neighbour, leaving the car to Alice and her father.",
+              "turn": "Alice asks why she is avoiding Frank. Jean says she can bear seeing him, but not smiling while he takes credit for having always been there.",
+              "outcome": "Jean begins packing her handbag. She expects Alice to accept the easier arrangement rather than risk an argument before the ceremony."
+            },
+            "scene_4": {
+              "viewpoint": "Alice Mercer",
+              "summary": "Alice finds Frank beside the car and asks why he missed Jean’s hospital stay. He says he was ashamed of having lost his job and kept putting off the journey. Alice tells him that she waited for him, too, and that the car cannot make up for that week. He apologizes without asking her to forgive him on the spot.",
+              "turn": "Alice understands that sending him away would spare them an awkward morning, but would also end the chance she has invited him there to take.",
+              "outcome": "She tells Frank he can walk in with her only if Jean agrees to join them. He accepts and asks Alice to pass his apology on."
+            },
+            "scene_5": {
+              "viewpoint": "Alice Mercer",
+              "summary": "Alice tells Jean what Frank has said and asks her to come in beside her. Jean is quiet, then takes Alice’s hand and says she would like that. At the register office, Alice checks with the registrar, who says there is room for all three to enter together. Frank parks the Morris carefully and comes around to open the passenger door.",
+              "turn": "He asks his question again. Alice puts Jean on her left and Frank on her right, taking each by the hand.",
+              "outcome": "They walk in together. Neither apology nor arrangement settles the past, but Jean stays, Frank keeps his place, and Alice begins her wedding with both parents present."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Mercer",
+              "motivation": "Helen wants to marry without beginning her new family life by deceiving the two men she hopes will remain in it."
+            },
+            "person_2": {
+              "name": "Frank Mercer",
+              "motivation": "Helen’s father wants to prove that his recent return is more than another visit by giving her the restored car and walking beside her."
+            },
+            "person_3": {
+              "name": "Arthur Bell",
+              "motivation": "Helen’s stepfather wants the place beside her that she asked him to take, and wants to know that their years together have not become an embarrassment."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Mercer",
+              "summary": "On a September morning in Sheffield in 1984, Helen is fastening her wedding shoes when a polished blue Morris Minor pulls up outside her mother’s terraced house. Frank steps out, wiping his hands on a clean rag. He has spent the summer restoring the car for her, finding parts at breakers’ yards and working evenings in a borrowed garage. At the door he asks, with practiced casualness, whether he should walk on her left or her right. Arthur is upstairs fetching Helen’s flowers; the church is half an hour away.",
+              "turn": "Frank’s question makes it impossible for Helen to keep treating his assumption as something she can correct later.",
+              "outcome": "She asks Frank to come inside rather than answer on the doorstep."
+            },
+            "scene_2": {
+              "viewpoint": "Helen Mercer",
+              "summary": "Helen remembers Frank leaving when she was eight and the years in which birthday cards dwindled and stopped. Since they began meeting again in spring, she has treasured his awkward efforts. When he spoke of walking her down the aisle, she smiled and said she would like him there. She has already asked Arthur outright, after he helped pay the church deposit. She could tell Frank there has been a misunderstanding and let Arthur take her arm, but that would hide her own part in the deception.",
+              "turn": "Arthur comes downstairs carrying the flowers and hears Frank ask whether there is room in the car for him after the ceremony.",
+              "outcome": "Helen asks both men to sit at the kitchen table, though the clock leaves little time."
+            },
+            "scene_3": {
+              "viewpoint": "Arthur Bell",
+              "summary": "Helen tells them she asked Arthur to walk her down the aisle and let Frank believe he would do it. Arthur puts the flowers down carefully. He remembers taking Helen to school when her mother worked early shifts and sitting with her through a long hospital wait after she broke her wrist. He asks why she did not tell Frank the truth. Helen admits she feared Frank would disappear again, and feared Arthur would think she valued him less if she wanted Frank included.",
+              "turn": "Arthur says he can bear Frank being present, but not being made into a secret.",
+              "outcome": "He refuses Helen’s hurried offer to have both men walk her in until she has asked Frank what he wants."
+            },
+            "scene_4": {
+              "viewpoint": "Frank Mercer",
+              "summary": "Frank says he assumed the walk was his because Helen never contradicted him. He is angry, but admits he never asked whether anyone else had been promised it. The car keys are warm in his palm; for months he has imagined handing them over after the ceremony. Helen says she wants him in her life, but cannot promise that one walk will repair the years he missed. She asks whether he will drive her to church and sit near the front while Arthur walks with her.",
+              "turn": "Frank asks if the invitation to dinner next Sunday still stands, even if he says he is hurt.",
+              "outcome": "Helen says it does. Frank agrees to drive, though he tells her he needs time before he can trust her word again."
+            },
+            "scene_5": {
+              "viewpoint": "Helen Mercer",
+              "summary": "With minutes left, Arthur carries Helen’s flowers to the Morris. Frank drives through the Sheffield streets while Helen sits beside him and Arthur follows in a neighbour’s car. Outside the church, Frank gives Helen the keys and tells her which door sticks. Arthur joins them at the gate. Helen thanks him for not leaving and apologizes again, without asking him to say everything is all right.",
+              "turn": "Arthur offers his arm but says they must talk properly after the wedding; Frank waits while Helen takes it.",
+              "outcome": "Helen enters with Arthur. Frank follows to his seat, and neither man has promised easy forgiveness, but both know what she has chosen and why."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Turner",
+              "motivation": "Helen wants to marry without pretending that her father’s departure has not hurt her mother. She also wants him present, but fears that letting him walk her down the aisle will make his silence permanent."
+            },
+            "person_2": {
+              "name": "Arthur Turner",
+              "motivation": "Arthur wants to give Helen the restored car and walk her into church. He hopes the gift can repair their relationship without his having to admit that he left the family after losing his temper and frightening them."
+            },
+            "person_3": {
+              "name": "Jean Turner",
+              "motivation": "Jean wants Helen to enjoy her wedding without having to manage her parents’ quarrel. She also wants Arthur to acknowledge that his departure left her to pay the rent and explain his absence."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Turner",
+              "summary": "On a September morning in Sheffield, Helen watches from her bedroom as Arthur parks a freshly painted Morris Minor outside Jean’s terrace. He has spent the summer restoring it for her wedding. When she comes downstairs, he asks whether he should walk on her left or her right. Jean, fastening Helen’s veil, goes still.",
+              "turn": "Arthur reaches for Helen’s arm as though the answer is merely a matter of position. Helen pulls away, remembering the night he shouted at Jean, smashed a plate and left.",
+              "outcome": "Helen asks him to wait outside. She decides she cannot let him escort her unless he first speaks honestly to Jean."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Turner",
+              "summary": "Beside the car, Arthur checks the ribbons and wipes a clean headlamp. He has spent evenings in a borrowed garage fitting parts he could afford only by taking extra shifts. He imagines Helen refusing him at the church door and the family treating that refusal as the end of their relationship.",
+              "turn": "Helen comes out and says he must acknowledge what happened before he walks with her. Arthur offers to drive her and leave the escorting to Jean, but Helen says that would still leave the three of them avoiding one another.",
+              "outcome": "Arthur agrees to come inside, although he intends to keep his explanation brief."
+            },
+            "scene_3": {
+              "viewpoint": "Jean Turner",
+              "summary": "In the kitchen, Jean tells Arthur that Helen should not have had to deliver the condition. Arthur says he was ashamed after losing his job at the steelworks and thought leaving would give everyone peace. Jean reminds him that the rent still needed paying and that Helen heard the plate break.",
+              "turn": "Arthur calls the smashed plate an accident. Jean says she saw him throw it and asks him not to make her contradict him in front of their daughter.",
+              "outcome": "Arthur admits he threw it and that he frightened them. Jean accepts the acknowledgment without promising to forgive him; Helen, listening at the doorway, hears both."
+            },
+            "scene_4": {
+              "viewpoint": "Helen Turner",
+              "summary": "With the church service approaching, Helen considers going in Jean’s car and walking alone. It would spare everyone an awkward entrance, but she believes Arthur would take her silence as permission to return to the old pretence. She asks him whether he understands why she stopped answering his letters.",
+              "turn": "Arthur says he thought she was punishing him. When Helen explains that his letters described the car but never asked how she and Jean were managing, he apologises and asks what they need now.",
+              "outcome": "Helen asks Jean to travel with them and walk beside her too. Jean agrees; Arthur makes room in the back for her."
+            },
+            "scene_5": {
+              "viewpoint": "Arthur Turner",
+              "summary": "Arthur drives carefully through Sheffield’s streets while Helen steadies her flowers and Jean keeps the veil clear of the door. Outside the church, he opens the passenger door and waits rather than offering his arm. Guests gather at the entrance, and he worries that Helen has changed her mind.",
+              "turn": "Helen takes Jean’s hand, then tells Arthur to stand on her other side. He asks once more which side she wants him on, and she answers, “Left, Dad.”",
+              "outcome": "The three enter together. Arthur knows the walk has not settled what he owes them, but he follows Helen’s pace and leaves the next conversation for another day."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Ward",
+              "motivation": "Helen wants to keep her promise to the man who raised her without losing the fragile relationship she has begun rebuilding with her father."
+            },
+            "person_2": {
+              "name": "Arthur Ward",
+              "motivation": "Arthur wants a place in Helen’s life after leaving when she was eight. He has restored an old car for her wedding, hoping the gift shows he intends to stay."
+            },
+            "person_3": {
+              "name": "Peter Ellis",
+              "motivation": "Peter wants to walk Helen down the aisle as she asked him to, and to know that her promise means more than a way to avoid hurting him."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Ward",
+              "summary": "On a September morning in Sheffield, Helen is fastening her wedding shoes in her Walkley terrace when Arthur pulls up in the cream Morris Minor he has spent the summer restoring. With half an hour until the service, he comes to the door, nervous and proud, and asks whether he should walk on her left or her right.",
+              "turn": "Helen realizes that Arthur has taken her invitation to have a place beside her on the day to mean the aisle. She meant the family photographs but never said so.",
+              "outcome": "She sees Peter in the hallway behind her and decides she cannot let either man discover the truth at the church."
+            },
+            "scene_2": {
+              "viewpoint": "Helen Ward",
+              "summary": "Helen brings Arthur into the front room and tells him that she has already asked Peter to walk her the whole way. She apologizes for not explaining when she invited Arthur. He looks at his polished shoes and says he thought the car might make up for some of the years he missed.",
+              "turn": "Arthur asks whether he is wanted at the wedding or merely expected to deliver her. Helen fears that another evasive answer will convince him their recent meetings have meant nothing.",
+              "outcome": "She asks him to come as her father and sit in the front pew, while admitting she cannot undo his disappointment."
+            },
+            "scene_3": {
+              "viewpoint": "Peter Ellis",
+              "summary": "Peter moves into the kitchen while Helen fetches her coat. He has heard enough to understand Arthur’s mistake. Helen follows and admits she avoided telling Arthur about the aisle because she wanted him to come and could not bear another difficult conversation.",
+              "turn": "Peter asks whether she now expects him to surrender the walk. Helen says she considered asking him to share it, but that would turn her promise into a bargain made behind his back.",
+              "outcome": "Peter is hurt that she left the matter unresolved until today. He agrees to walk with her, but asks her not to pretend he is untroubled."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Ward",
+              "summary": "Arthur waits beside the Morris, tempted to leave the keys and go home. When Helen comes out, she thanks him for the car and says she wants him in the photographs afterward. She also tells him that she wants to keep seeing him, whether or not he feels able to stay today.",
+              "turn": "The invitation offers him no public proof that the years apart have been repaired. Arthur must decide whether to accept a smaller place than he imagined.",
+              "outcome": "He opens the rear door for Helen. Peter takes the passenger seat, and Arthur drives them across Sheffield to the church."
+            },
+            "scene_5": {
+              "viewpoint": "Helen Ward",
+              "summary": "At the church door, Arthur goes inside to the front pew. Helen waits with Peter, aware that he is still quiet. She tells him she meant her promise when she made it and should have made it clear to Arthur sooner.",
+              "turn": "Peter offers his arm without telling her everything is settled. Helen takes it, accepting that walking with him cannot by itself repair the morning.",
+              "outcome": "After the ceremony, Arthur joins them for a photograph beside the Morris. He asks whether Helen still wants to come for Sunday tea. She says yes, and Peter helps them make room around the car."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Shaw",
+              "motivation": "Helen wants both her father and her stepfather in her life, but fears that disappointing either man will make him leave."
+            },
+            "person_2": {
+              "name": "Peter Shaw",
+              "motivation": "Peter, Helen’s estranged father, wants to prove he can keep a promise after leaving her family when she was eight."
+            },
+            "person_3": {
+              "name": "Malcolm Briggs",
+              "motivation": "Malcolm, Helen’s stepfather, wants an honest place in the life of the daughter he has raised, without having to compete for her affection."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Shaw",
+              "summary": "On a September morning in Sheffield in 1984, Helen watches Peter pull up outside the family’s Walkley terrace in a freshly restored Ford Cortina. He has spent the summer repairing it as her wedding car. When he comes inside, he asks whether he should walk on her left or her right.",
+              "turn": "His question makes the promise she gave him a fortnight ago impossible to postpone. Malcolm, whom she asked months earlier, is upstairs fetching his jacket.",
+              "outcome": "With the church due to start the service in half an hour, Helen sends Peter into the kitchen while she tries to decide whom to disappoint."
+            },
+            "scene_2": {
+              "viewpoint": "Peter Shaw",
+              "summary": "Peter waits beside the kitchen window, checking the car for leaks. He remembers Helen’s guarded visits since they began seeing each other again, and how readily he accepted her invitation to walk her down the aisle. He has told himself the restored car proves he is dependable now.",
+              "turn": "Malcolm comes downstairs with his buttonhole pinned on and mentions practicing the walk with Helen. Peter realizes she has made the same promise twice.",
+              "outcome": "He wants to confront her, but stays in the kitchen when he hears her coming. He is afraid that anger will confirm her oldest memory of him."
+            },
+            "scene_3": {
+              "viewpoint": "Malcolm Briggs",
+              "summary": "Malcolm asks Helen directly whether Peter expects to walk her down the aisle. She admits that he does, but suggests letting both men walk beside her. Malcolm considers it while she watches him anxiously.",
+              "turn": "He tells her he would have shared the walk if she had asked him honestly. Announcing it now would spare her an uncomfortable conversation but leave him wondering which promises she means.",
+              "outcome": "Malcolm gives her back the folded order of service he has been carrying and asks her to decide, rather than deciding for him."
+            },
+            "scene_4": {
+              "viewpoint": "Helen Shaw",
+              "summary": "Helen imagines Peter driving away and Malcolm refusing to speak to her. That fear has kept her agreeable through every visit and rehearsal. She could say there has been a misunderstanding, but both men heard her clear promises, and she knows another evasion will deepen the damage.",
+              "turn": "She tells Peter she asked him because she was afraid he would disappear again if she said no. She also tells him that Malcolm is the person she first chose.",
+              "outcome": "She asks Malcolm to walk her as planned and apologizes to both men without asking them to reassure her."
+            },
+            "scene_5": {
+              "viewpoint": "Peter Shaw",
+              "summary": "Peter feels the loss of the walk sharply and reaches for his car keys. Helen asks whether he will still drive her to church and come inside. She says she understands if he needs time afterward, but she wants to keep seeing him.",
+              "turn": "Peter realizes he can keep the promise of the car without pretending the rest does not hurt. Malcolm accepts Helen’s renewed request, though he says they will need to talk after the wedding.",
+              "outcome": "Peter drives them to church. Malcolm offers Helen his arm at the entrance, and Peter goes in to take a seat."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Owen Pike",
+              "motivation": "A young cowboy, Owen wants to save Jonah without losing the money he sent a Dodge City doctor to treat his mother."
+            },
+            "person_2": {
+              "name": "Jonah Ortiz",
+              "motivation": "A newly hired drover, Jonah wants to survive the accusation and clear his name before the crew reaches Dodge."
+            },
+            "person_3": {
+              "name": "Amos Bell",
+              "motivation": "The trail boss wants his two horses back and believes swift punishment will keep his crew together."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Owen Pike",
+              "summary": "On the cattle trail south of Dodge City in 1881, Amos orders Owen to lead a horse out from under Jonah, who sits bound with a noose around his neck. Owen takes hold of the bridle. Two nights earlier, Owen sold Amos's missing horses to a passing trader, then hid Jonah's neckerchief near the empty picket line to deflect suspicion.",
+              "turn": "Jonah recognizes the neckerchief in a crewman's hand and realizes someone has planted it.",
+              "outcome": "Owen holds the horse still, knowing Jonah is innocent and that one step will hang him."
+            },
+            "scene_2": {
+              "viewpoint": "Jonah Ortiz",
+              "summary": "Jonah tells the crew his neckerchief disappeared from his bedroll before the horses did. Amos dismisses him: Jonah joined the drive only days ago, and no one can vouch for him. Jonah asks to be taken to Dodge for a hearing, but Amos says the herd cannot wait while a suspected thief escapes.",
+              "turn": "Jonah spots Owen's hand shaking on the bridle and demands that Owen look him in the eye.",
+              "outcome": "Owen asks for a moment alone with Amos. Amos refuses to leave Jonah unwatched and orders Owen to speak where everyone can hear."
+            },
+            "scene_3": {
+              "viewpoint": "Owen Pike",
+              "summary": "Owen thinks of letting the hanging proceed and keeping quiet. He has already sent the trader's money ahead to his mother's doctor, and he fears Amos will hang him instead if he confesses. But Jonah's boots slip against the horse's sides, and Owen realizes there will be no later chance to put things right.",
+              "turn": "Owen admits he stole the horses and planted the neckerchief. He offers Amos a signed note promising him the unpaid balance for two horses bearing Amos's brand.",
+              "outcome": "Amos takes the note but calls the confession a trick."
+            },
+            "scene_4": {
+              "viewpoint": "Amos Bell",
+              "summary": "Owen says the trader is camped at a crossing a short ride ahead and will vouch for the sale. Amos threatens to hang both men if the story fails. Jonah says he passed a trader with two fresh horses at that crossing the previous evening, giving Amos reason to investigate before losing the animals for good.",
+              "turn": "Amos cuts Jonah down, binds Owen, and rides to the crossing with both men and two crewmen.",
+              "outcome": "The trader confirms Owen sold him the horses and produces them."
+            },
+            "scene_5": {
+              "viewpoint": "Owen Pike",
+              "summary": "The trader refuses to surrender horses he bought in good faith. Amos pays back the amount the trader gave Owen and tells Owen it will come out of his trail wages. Owen cannot retrieve the money already sent to the doctor, but his mother may get her treatment.",
+              "turn": "Jonah asks Amos to release Owen in return for saving him. Amos refuses: the confession saved Jonah, but Owen still stole the horses.",
+              "outcome": "With the herd moving again, Amos sends Owen under guard to Dodge for a hearing. Jonah rides beside them, free but unwilling to leave Owen alone with the guards."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "Eli wants to keep his place on the drive and earn enough to bring his widowed mother west. He sold two remuda horses to pay a gambling debt, and now wants to save the man accused of his theft without being hanged himself."
+            },
+            "person_2": {
+              "name": "Ruth Calder",
+              "motivation": "Ruth, the trail boss, wants to deliver her herd and remaining horses to the railhead without losing control of a crew already angry over missing mounts. She believes a swift hanging will deter further theft."
+            },
+            "person_3": {
+              "name": "Tomás Vega",
+              "motivation": "Tomás, a horse trader traveling the trail, wants to survive the accusation and recover the bill of sale that proves he bought the horses. He fears the crew will dismiss his word unless someone they know supports it."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas trail, south of Abilene in the summer of 1881, Eli rides back from scouting water to find Tomás standing on a horse beneath a cottonwood. The crew has found two of its missing mounts in Tomás’s string. Eli recognizes the trader: three nights earlier, Eli sold him the horses for cash to settle a gambling debt.",
+              "turn": "Ruth knots a noose around Tomás’s neck and orders Eli to lead the horse away. Eli takes the bridle, expecting Tomás to name him, but the trader cannot see his face beneath his hat.",
+              "outcome": "Eli holds the horse still. He knows that if he obeys, an innocent man dies for his theft; if he speaks, the rope may be turned on him."
+            },
+            "scene_2": {
+              "viewpoint": "Tomás Vega",
+              "summary": "Tomás tells Ruth he bought the horses from a cowboy who claimed they were his own. He asks her to search his saddlebag for the bill of sale, written and signed by the seller. Ruth sends a hand to fetch it while Eli keeps his grip on the bridle.",
+              "turn": "The saddlebag is empty. Tomás remembers leaving the folded paper inside his coat when he changed it at a creek that morning; the coat is now tied behind his saddle, outside the circle of armed men.",
+              "outcome": "Ruth takes the missing paper as another lie. Tomás sees Eli’s face when the young man looks up and recognizes the seller, but hesitates to accuse him without the document."
+            },
+            "scene_3": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli offers to fetch Tomás’s coat, hoping the bill will establish a sale without exposing him. Ruth refuses: she has already searched the trader’s gear for brands and will not delay the drive for another excuse. The crew presses closer, and one man reaches for Eli’s bridle hand.",
+              "turn": "Tomás calls Eli by the false name Eli used at the sale. Ruth asks how the trader knows him. Eli could deny it, but he sees Ruth’s hand tighten on the rope.",
+              "outcome": "Eli admits meeting Tomás and says there is a bill in the coat. Ruth orders the coat brought over, but keeps Tomás mounted beneath the noose."
+            },
+            "scene_4": {
+              "viewpoint": "Ruth Calder",
+              "summary": "Ruth finds the bill in the coat. It describes both horses and bears a name she does not recognize. Eli says he wrote it, then confesses that he sold the horses to pay his debt. He offers the remaining money and names the saloonkeeper who took the rest.",
+              "turn": "One angry hand demands that Ruth hang Eli instead. Ruth knows Eli’s confession may be an attempt to save Tomás, but the bill and the recovered horses support it. Hanging either man now would mean choosing a story without hearing the saloonkeeper.",
+              "outcome": "Ruth cuts Tomás down. She disarms Eli and has him bound to a wagon until they reach Abilene, despite the crew’s protests."
+            },
+            "scene_5": {
+              "viewpoint": "Eli Mercer",
+              "summary": "At the railhead, Ruth brings Eli, Tomás, the bill and the remaining cash to the sheriff. Tomás confirms the sale; Eli repeats his confession and gives the saloonkeeper’s name. Ruth asks the sheriff to recover what he can for the outfit.",
+              "turn": "The sheriff takes Eli into custody rather than promising what sentence he will face. Ruth tells Eli he is finished on her crew, and his wages will go toward the loss.",
+              "outcome": "Tomás leaves with his life and a copy of the bill, though he must surrender the horses. Eli watches Ruth ride back toward the herd, knowing he has lost his job and may still go to prison, but that his silence did not kill Tomás."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to keep his wages and his place on the crew long enough to send money home, but he cannot bear to let an innocent man die for a bargain he witnessed."
+            },
+            "person_2": {
+              "name": "Harlan Voss",
+              "motivation": "The trail boss wants his two missing horses returned before the herd reaches the railhead. He also wants to preserve his authority over a tired crew that has begun questioning his decisions."
+            },
+            "person_3": {
+              "name": "Tomás Rivas",
+              "motivation": "A horse trader traveling toward Abilene, Tomás wants to survive the hanging and recover the bill of sale that proves he bought the horses from Voss."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On a dusty cattle trail outside Abilene, Eli watches the crew drag Tomás beneath a cottonwood. Two days earlier, Eli saw Voss sell Tomás two spare horses for cash. Now Voss calls Tomás a thief, and the crew, already short of mounts, knots a rope around his neck. Tomás protests that he has a bill of sale, but his saddlebags are missing.",
+              "turn": "Voss orders Eli to lead the horse out from under Tomás. Eli takes the bridle and sees that the rope is already tight against the prisoner’s throat.",
+              "outcome": "Eli realizes that silence will make him the man who kills Tomás. He asks for a moment to fetch the missing saddlebags."
+            },
+            "scene_2": {
+              "viewpoint": "Harlan Voss",
+              "summary": "Voss refuses. He sold the horses to cover a gambling debt and has told the crew they were stolen rather than admit he spent money meant for trail expenses. He expects Tomás to die before the herd reaches town, where the sale might be checked.",
+              "turn": "Eli says he saw the sale. Voss draws his revolver and tells the crew that Eli is lying to protect a partner in theft.",
+              "outcome": "The crew closes around Eli. Voss offers him one chance to keep his job: move the horse now. Eli believes Voss will hang Tomás as soon as he obeys, and may hang him too if he openly resists."
+            },
+            "scene_3": {
+              "viewpoint": "Tomás Rivas",
+              "summary": "From the saddle, Tomás spots his saddlebags tied behind Voss’s bedroll on the supply wagon. He calls out that the bill is inside. One of the hands starts toward the wagon, but Voss orders him back and says Tomás is trying to delay.",
+              "turn": "Eli lets go of the bridle and walks toward the wagon himself. Voss cocks his revolver and threatens to put Eli under the rope next.",
+              "outcome": "Eli stops in the open, but asks the other hands whether any of them saw Tomás with the horses before Voss reported them stolen. Their hesitation gives Tomás a few more breaths."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli offers to surrender his wages if the crew will search the saddlebags. Voss says Eli has forfeited them already. Knowing a private appeal has failed and that waiting will leave Tomás at Voss’s mercy, Eli climbs onto the wagon and cuts the bags loose.",
+              "turn": "Voss fires, grazing Eli’s arm. The shot startles the horse beneath Tomás, and it sidesteps toward the end of the rope.",
+              "outcome": "Eli drops the bags to a hand and lunges for the bridle. He catches the horse before it pulls clear, while the hand finds a folded bill bearing Voss’s signature."
+            },
+            "scene_5": {
+              "viewpoint": "Tomás Rivas",
+              "summary": "The hand reads the bill aloud. Voss claims it is forged, but another cowboy recognizes his signature from the crew’s pay records. With several hands now facing him, Voss lowers the revolver. They cut Tomás down and bind Voss’s wrists for the ride into Abilene.",
+              "turn": "Eli asks the crew to take Voss to the sheriff rather than settle matters under the same tree. The men agree, though no one promises Eli his lost wages.",
+              "outcome": "Tomás retrieves his bill and offers Eli a place riding with him to town. Eli accepts, pressing a bandage to his arm as they leave the cottonwood behind."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Jesse Calder",
+              "motivation": "The young cowboy needs his trail wages to pay the tax on his mother’s Kansas farm, but he cannot bear to let an innocent man hang."
+            },
+            "person_2": {
+              "name": "Elias Rourke",
+              "motivation": "The trail boss wants his missing horses back and fears that failing to punish a thief will cost him his crew’s confidence."
+            },
+            "person_3": {
+              "name": "Amos Bell",
+              "motivation": "A newly hired hand, Amos wants to stay alive and earn enough at the railhead to buy a place of his own."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Jesse Calder",
+              "summary": "At dawn on a Kansas cattle trail, Rourke sets Amos on a horse beneath a cottonwood limb, a noose around his neck. Two horses are missing, and Amos has a length of their picket rope in his hand. Rourke orders Jesse to lead the horse out. Jesse takes hold of the bridle.",
+              "turn": "Jesse knows Amos is innocent: before first light, he watched a rotten picket break and the two horses run south. Afraid of losing his wages for neglecting the line, he told Rourke he had seen nothing.",
+              "outcome": "With Amos seconds from death, Jesse keeps the horse still."
+            },
+            "scene_2": {
+              "viewpoint": "Jesse Calder",
+              "summary": "Jesse confesses that he lied and describes the broken picket. Amos says he found the loose horses near a willow bend and came back with the rope to get help catching them. Jesse recognizes the rope’s frayed end.",
+              "turn": "Rourke sees Jesse’s changed story as a clumsy attempt to save a friend. He says the crew has already lost time and cannot leave a horse thief unpunished.",
+              "outcome": "Jesse offers to take the blame for the lost horses, but Rourke orders him again to move Amos’s mount."
+            },
+            "scene_3": {
+              "viewpoint": "Jesse Calder",
+              "summary": "Jesse lets go of the bridle and proposes that Amos ride to the willow bend and bring the horses back. When Rourke asks what would stop the prisoner from fleeing, Jesse offers his own neck as surety.",
+              "turn": "Rourke agrees to wait one hour. If Amos has not returned by then, Jesse will hang in his place. Jesse cannot know whether Amos will come back, but believes that without the bargain Amos will certainly die.",
+              "outcome": "Jesse climbs onto the horse under the limb. Amos rides south on a work pony while the crew watches."
+            },
+            "scene_4": {
+              "viewpoint": "Amos Bell",
+              "summary": "At the bend, Amos finds one missing horse with its trailing halter tangled around an exposed root. The other mills nearby. He dismounts, talks the trapped animal quiet and works the rope loose with his knife.",
+              "turn": "The second horse bolts toward open grass. Amos could ride away himself, but Jesse has staked his life on him. Amos circles on the pony and drives the runaway back against the creek bank.",
+              "outcome": "He catches its halter and leads both horses north, seeing the herd beginning to move in the distance."
+            },
+            "scene_5": {
+              "viewpoint": "Jesse Calder",
+              "summary": "Rourke is reaching for Jesse’s bridle when Amos appears with the horses. Amos shows him the rope still caught on the trapped horse’s halter; its frayed end matches the length found at camp. Jesse repeats what he saw and accepts responsibility for the picket.",
+              "turn": "Rourke can call the returned horses proof of a recovered theft, but he examines the broken rope and accepts both men’s account. He cuts Jesse down and tells Amos he is free to stay or go.",
+              "outcome": "Amos stays for the drive. Rourke docks Jesse two dollars and orders the picket line repaired; Jesse has less for the tax, but still has a chance to earn it."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "Eli wants to save Jonah and get the drive’s wages into the hands of the men who earned them."
+            },
+            "person_2": {
+              "name": "Wade Rusk",
+              "motivation": "Wade wants the payroll money to settle his debts and intends to silence anyone who can implicate him in its theft."
+            },
+            "person_3": {
+              "name": "Jonah Bell",
+              "motivation": "Jonah wants to survive the hanging and reach a sheriff who will hear his account."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On a Kansas cattle trail in 1881, Eli goes to the creek for water and sees Wade confront a mounted courier from the ranch. The courier refuses to surrender a canvas payroll packet sealed with red wax. Wade shoots him, takes the packet and stuffs it into his saddlebag.",
+              "turn": "Jonah comes through the cottonwoods at the sound of the shot. Wade draws on him and shouts for the other hands, claiming Jonah has killed the courier and stolen the payroll.",
+              "outcome": "The hands seize Jonah. Hidden behind the creek bank, Eli knows Wade is the killer and where the money lies."
+            },
+            "scene_2": {
+              "viewpoint": "Jonah Bell",
+              "summary": "Wade marches Jonah back to the herd and orders a rope thrown over a cottonwood limb. Jonah insists he found the courier already dead, but Wade says he saw the shooting. The hands are angry about the missing wages and afraid to challenge an armed trail boss.",
+              "turn": "Eli declares that Wade fired the shot. Wade calls Eli Jonah’s accomplice and orders him away from the rope at gunpoint.",
+              "outcome": "Jonah sees that a denial alone will not save him. He begs Eli to stay nearby, though Wade threatens to shoot them both if either tries to escape."
+            },
+            "scene_3": {
+              "viewpoint": "Wade Rusk",
+              "summary": "Wade sets Jonah on a horse beneath the limb and places the noose around his neck. To satisfy the hands demanding their money, he has them search Jonah’s bedroll. Finding nothing, they ask Wade whether he has seen the packet.",
+              "turn": "Wade says Jonah must have hidden it at the creek and swears he has not touched it. He orders Eli to lead the horse out from under Jonah.",
+              "outcome": "Eli takes hold of the bridle. Wade keeps his revolver trained on him, certain the threat will force him to obey."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli believes that if he refuses outright, Wade will shoot him and another hand will lead the horse away. He also knows that once Jonah is dead, Wade can blame the murder and theft on him without contradiction. Eli steers the horse sideways instead of forward, bringing it close to Wade’s saddled mount.",
+              "turn": "Eli draws his knife and slashes Wade’s saddlebag. The payroll packet tumbles into the dust, its red seal plainly visible.",
+              "outcome": "Eli calls to the hands that Wade lied about never touching it. Two men draw their own guns, and Wade hesitates."
+            },
+            "scene_5": {
+              "viewpoint": "Jonah Bell",
+              "summary": "Eli holds Jonah’s horse steady while a hand pulls the noose clear. Wade claims he found the packet after all and hid it to test the crew’s loyalty, but the men refuse to hand over their wages. They take his revolver and bind his wrists.",
+              "turn": "Wade demands that Eli finish the drive rather than lose time seeking a sheriff. Eli refuses to leave Jonah under the boss’s authority.",
+              "outcome": "Several hands stay with the herd while Eli and Jonah escort Wade and the courier’s body toward the nearest town. The packet travels with them as evidence; the sheriff must decide what to do next."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to save an innocent man without abandoning the wages his widowed mother needs. He believes that if he fails, the crew will hang a man for a theft Eli can prove he did not commit."
+            },
+            "person_2": {
+              "name": "Caleb Rourke",
+              "motivation": "The trail boss wants to recover stolen cattle and deliver the herd to Abilene on schedule. He also wants to protect his son from the consequences of gambling away the missing animals."
+            },
+            "person_3": {
+              "name": "Tomás Vega",
+              "motivation": "A hired drover, Tomás wants to survive the hanging and return to his wife with his season’s pay. He refuses to confess to a theft he did not commit, even when confession might buy him time."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Beside a cottonwood on the Kansas trail, Caleb orders Eli to lead a horse out from under Tomás, who sits with a noose around his neck. Eli takes the bridle. The crew has found a buyer’s receipt in Tomás’s bedroll, and Caleb says Tomás sold six cattle during the night. Eli knows otherwise: he saw Caleb’s son, Will, drive the animals away, and Will admitted selling them to cover a gambling debt.",
+              "turn": "Eli realizes Caleb is not waiting for a sheriff or even a fuller account; he means to hang Tomás before the herd moves.",
+              "outcome": "Eli holds the horse still and asks to speak, risking his job in front of the crew."
+            },
+            "scene_2": {
+              "viewpoint": "Caleb Rourke",
+              "summary": "Caleb tells the men that a thief left alive will invite more losses. When Eli names Will, Caleb calls him a liar. He has already questioned his son and seen enough to suspect the truth, but exposing Will would likely mean arrest and disgrace. Caleb offers Eli his wages and orders him to ride away if he cannot carry out the sentence.",
+              "turn": "Eli refuses the offer. Riding away would spare him the act, but Tomás would still hang.",
+              "outcome": "Caleb gives Eli until the herd is watered to produce proof, then sends two cowboys to watch the prisoner."
+            },
+            "scene_3": {
+              "viewpoint": "Tomás Vega",
+              "summary": "Tomás waits on horseback while Eli searches the camp. He remembers Will borrowing his bedroll blanket after a cold night and tells Eli where Will folded it back. Eli finds a torn corner of a second receipt caught in the blanket’s seam. It bears the buyer’s mark and part of Will’s signature, but not enough to settle the matter alone.",
+              "turn": "Tomás says the buyer’s wagon passed them at dawn and may still be at the creek crossing.",
+              "outcome": "Eli asks Caleb for a horse to fetch the buyer. Caleb refuses, unwilling to delay the herd."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli shows the receipt fragment to the watching cowboys and tells them where he saw Will take the cattle. He asks one to ride to the crossing while he stays with Tomás. Caleb threatens to dismiss anyone who leaves, but a cowboy rides anyway, taking the fragment.",
+              "turn": "Caleb orders another hand to move Tomás’s horse. Eli steps between them and grips the bridle again, knowing resistance may cost him his wages.",
+              "outcome": "The hand hesitates. Caleb keeps the noose in place, but waits as the herd crowds toward the water."
+            },
+            "scene_5": {
+              "viewpoint": "Caleb Rourke",
+              "summary": "The cowboy returns with the buyer, who identifies Will and produces the matching receipt. In front of the crew, Caleb cuts Tomás down from the horse and orders Will to surrender his revolver. Caleb sends Will with the buyer toward the nearest sheriff, along with a written account of the sale.",
+              "turn": "Tomás demands the wages owed him and refuses to continue under Caleb. Eli expects dismissal for defying the boss, but Caleb pays them both rather than ask either man to stay.",
+              "outcome": "Eli and Tomás walk toward the crossing together. Eli has his mother’s money, though no promise of another job, and Tomás is alive to carry his own pay home."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Carter",
+              "motivation": "Helen wants to marry without losing the trust of either man. Her father’s question forces her to act: she believes that if she lets him assume he is walking her down the aisle, her stepfather will think their years together count for less than a restored car."
+            },
+            "person_2": {
+              "name": "Arthur Carter",
+              "motivation": "Arthur wants a place in his daughter’s life after leaving when she was eight. He has spent the summer restoring an old Morris Minor for her and hopes bringing it to the wedding will show that he can finish something he has promised."
+            },
+            "person_3": {
+              "name": "David Ellis",
+              "motivation": "David wants to keep his promise to walk Helen down the aisle. He has raised her since childhood and is willing to make room for Arthur, but he does not want Helen to conceal changes from him to spare his feelings."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Carter",
+              "summary": "On a September morning in Sheffield, Helen stands in her mother’s front room in her wedding dress while David checks the time. A newly painted Morris Minor draws up outside. Arthur climbs out, holding a rag, and calls for Helen to come and see it.",
+              "turn": "Arthur opens the passenger door and asks whether he should walk on her left or her right. Helen realizes he has mistaken her invitation to bring the car for an invitation to accompany her down the aisle.",
+              "outcome": "With half an hour until the service, Helen asks both men to come inside rather than let Arthur drive to church believing he has a role she has already given David."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Carter",
+              "summary": "Arthur follows Helen into the front room, describing the engine he rebuilt and the blue paint he chose to match a toy car she loved as a child. He has rehearsed giving her the keys, but not asking to be included in the ceremony.",
+              "turn": "Helen tells him David is walking her down the aisle. Arthur says he could walk on her other side, then sees David put down his watch and wait for Helen’s answer.",
+              "outcome": "Arthur offers to take the car home if his presence is awkward. Helen asks him to stay while she speaks to David."
+            },
+            "scene_3": {
+              "viewpoint": "David Ellis",
+              "summary": "In the kitchen, Helen asks David whether he would mind sharing the walk. He reminds her that he agreed when she asked him months ago and that he has been looking forward to it.",
+              "turn": "David admits he would be hurt, but says he would rather hear her choice than have her arrange the two men around him as a surprise. Helen recognizes that asking him to yield would not spare anyone an honest conversation.",
+              "outcome": "She tells David she wants him beside her, as promised. He offers to go to church in another car so Arthur can drive her."
+            },
+            "scene_4": {
+              "viewpoint": "Helen Carter",
+              "summary": "Helen returns to Arthur and tells him plainly that David will walk her down the aisle. She asks Arthur to drive her to church and sit near the front, where she can see him.",
+              "turn": "Arthur asks whether she is keeping him outside the ceremony because she still blames him for leaving. Helen says she does remember his leaving, but the decision is also about keeping a promise to David.",
+              "outcome": "Arthur accepts the drive. Helen gives David a quick embrace before he leaves for the church, then gathers her skirt and gets into the Morris."
+            },
+            "scene_5": {
+              "viewpoint": "Arthur Carter",
+              "summary": "Arthur drives carefully through Sheffield’s streets, listening for a knock in the engine. Helen tells him about David teaching her to ride a bicycle; Arthur asks a question and lets her finish the story.",
+              "turn": "At the church, Arthur reaches for the door handle, then waits while Helen decides when to get out. David is at the entrance, holding her bouquet.",
+              "outcome": "Arthur hands Helen the car keys and goes inside. Helen takes David’s arm, and he walks her down the aisle while Arthur watches from his seat."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Rachel Bennett",
+              "motivation": "Rachel wants Leonard to have the place she promised him without losing the new relationship she has begun to build with Arthur."
+            },
+            "person_2": {
+              "name": "Arthur Bennett",
+              "motivation": "Arthur wants a lasting place in the daughter’s life he left when she was eight, and hopes the car shows he can keep a promise."
+            },
+            "person_3": {
+              "name": "Leonard Turner",
+              "motivation": "Leonard wants Rachel to know she can rely on him, but he will not help her conceal a lie from Arthur."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Rachel Bennett",
+              "summary": "On a September morning in Sheffield in 1984, Rachel watches Arthur pull up outside her house in the Morris Minor he has spent the summer restoring for her. Her wedding is in half an hour. Arthur comes to the door, admires her dress and asks whether he should walk on her left or her right.",
+              "turn": "Rachel hears Leonard moving upstairs. She explicitly asked him to walk her down the aisle, but told Arthur she wanted him beside her when she walked into church.",
+              "outcome": "She realizes that letting the morning proceed will expose the lie in front of both men."
+            },
+            "scene_2": {
+              "viewpoint": "Leonard Turner",
+              "summary": "Leonard comes downstairs with his buttonhole and hears Rachel tell Arthur to wait by the car. She pulls Leonard into the kitchen and proposes that both men walk with her. He sees how frightened she is and considers it.",
+              "turn": "When he asks what Arthur knows about the original promise, Rachel admits she has never mentioned it. Leonard says sharing the walk may be possible, but it cannot stand in for telling the truth.",
+              "outcome": "He gives her time alone with Arthur. Rachel understands that if she tries to manage the men separately, Leonard will no longer trust her word."
+            },
+            "scene_3": {
+              "viewpoint": "Rachel Bennett",
+              "summary": "Rachel joins Arthur beside the car. The polished wing still has a small dent; she remembers him teaching her to spot that dent before he left. They have only been seeing each other again since spring. She tells him Leonard raised her and accepted her invitation months ago.",
+              "turn": "Arthur asks why she told him he would be beside her. Rachel admits she wanted him there and was afraid that correcting him would make him disappear again.",
+              "outcome": "Arthur steps away from the car. Rachel resists calling him back with another vague promise and lets him decide what to say."
+            },
+            "scene_4": {
+              "viewpoint": "Arthur Bennett",
+              "summary": "Arthur has imagined this drive all summer, through the evenings he spends repairing the car after work. He tells Rachel that arriving with it is not meant to buy him the walk. It is hers even if she never wants to see him again.",
+              "turn": "He admits that leaving was his choice, not hers, but says her silence has made him unsure whether her recent invitations were sincere.",
+              "outcome": "Rachel apologizes without asking him to reassure her. Arthur agrees to drive her to church, while reserving the choice of whether to stay for the reception."
+            },
+            "scene_5": {
+              "viewpoint": "Rachel Bennett",
+              "summary": "Rachel brings Leonard outside and tells both men she has decided to keep her promise to him. She asks Leonard whether he still wants to walk with her; he says yes. Arthur hands her the car keys and drives them to church.",
+              "turn": "At the entrance, Arthur wishes her happiness but declines her offer of a photograph together before the service. He needs time, he says.",
+              "outcome": "Rachel walks in with Leonard. She has not secured Arthur’s forgiveness, but both men know what she chose and why."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Ward",
+              "motivation": "Helen wants her stepfather to walk her down the aisle, but also wants to keep the connection she has only recently rebuilt with her father."
+            },
+            "person_2": {
+              "name": "Derek Ward",
+              "motivation": "Derek wants Helen to believe he intends to stay in her life; he has restored a car for her as a gift he hopes she can rely on."
+            },
+            "person_3": {
+              "name": "Arthur Price",
+              "motivation": "Arthur wants to honour Helen’s request to walk her down the aisle without being made to feel that his place in her family depends on Derek’s absence."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Ward",
+              "summary": "On a September morning in Sheffield, Helen hears a horn outside and looks through the curtains. Derek has arrived in the little car he has spent the summer restoring for her. Its paint gleams despite the drizzle. They are due at the church in half an hour. He steps out, looks up at her wedding dress and asks whether he should walk on her left or her right.",
+              "turn": "Helen realises Derek expects to walk her down the aisle. She has already asked Arthur.",
+              "outcome": "Afraid that a public rejection will send Derek away again, she asks him inside rather than answering from the doorstep."
+            },
+            "scene_2": {
+              "viewpoint": "Derek Ward",
+              "summary": "Derek follows Helen into the narrow hall, carrying the car keys. Since they began meeting again, he has talked about the repairs because they are easier to describe than the years after he left when she was eight. Helen had invited him to drive her to the church and said she wanted him beside her on the way. He took that to mean the whole way.",
+              "turn": "Helen says Arthur is walking her down the aisle. Derek asks why she let him spend weeks imagining otherwise.",
+              "outcome": "She admits she should have told him sooner. He puts the keys down and asks whether she even wants the car."
+            },
+            "scene_3": {
+              "viewpoint": "Arthur Price",
+              "summary": "Arthur comes downstairs with his jacket over his arm. He had understood Helen would explain the arrangement to Derek before the wedding. Helen admits she kept putting it off: she feared Derek would stop visiting, and hoped he would somehow accept the news on the day. Arthur hears Derek moving about in the hall and realises the explanation has finally happened.",
+              "turn": "Arthur offers to sit with the guests if that will make things easier. Helen refuses; accepting his offer would turn his kindness into another silence.",
+              "outcome": "Arthur says he is hurt that she left him to discover the problem this morning, but he still wants to walk with her."
+            },
+            "scene_4": {
+              "viewpoint": "Helen Ward",
+              "summary": "Helen finds Derek by the front door, rubbing a mark from the car keys with his thumb. She tells him that Arthur raised her and that her invitation to him stands. She also says she wants Derek at the wedding, but he need not attend if he cannot bear it. She does not ask him to make Arthur’s place easier to accept.",
+              "turn": "Derek says he feels like a chauffeur at his own daughter’s wedding. Helen answers that she cannot give him the years he missed by taking them from Arthur.",
+              "outcome": "Derek picks up the keys. After a moment, he says he will drive them both."
+            },
+            "scene_5": {
+              "viewpoint": "Derek Ward",
+              "summary": "Derek drives through the wet Sheffield streets with Helen and Arthur in the back. Outside the church, guests notice the polished car. Helen thanks Derek for it and asks him to come in. He is still sore, but he gets out and opens her door. Arthur offers Helen his arm; she takes it without looking to Derek for permission.",
+              "turn": "Derek has to decide whether to walk into the church behind them or leave before anyone sees him alone.",
+              "outcome": "He goes in and takes a seat among the guests. Arthur and Helen follow when the music starts. Neither man promises that the morning’s hurt is settled."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Ruth Turner",
+              "motivation": "Ruth wants both parents at her wedding without pretending that her mother chose to stay away."
+            },
+            "person_2": {
+              "name": "Arthur Turner",
+              "motivation": "Arthur wants to give Ruth a beautiful departure and keep his separation from becoming the subject of family gossip."
+            },
+            "person_3": {
+              "name": "Jean Turner",
+              "motivation": "Jean wants to see her daughter married, but not where she believes she is unwelcome."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Ruth Turner",
+              "summary": "On a September morning, Ruth dresses in the Sheffield terrace she shares with her father. The previous evening, Jean brought over the veil she had mended. When Ruth asked why she had declined the invitation, Jean said she had never received it. Ruth had entrusted it to Arthur because Jean had recently moved and had no telephone.",
+              "turn": "Ruth realizes that her father's account of Jean's absence cannot be true.",
+              "outcome": "Instead of leaving for church as planned, she waits to question him."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Turner",
+              "summary": "Arthur pulls up outside in the old green car he has spent the summer restoring for Ruth. Since losing his steelworks job, he has polished its brightwork and hunted for parts at breakers' yards. He offers Ruth his arm and asks whether he should walk on her left or her right.",
+              "turn": "She asks where her mother's invitation went. Arthur admits he never delivered it, fearing Jean would arrive and the family would start asking why she had moved out.",
+              "outcome": "His gift, meant to make the morning easy, leaves them facing each other on the pavement."
+            },
+            "scene_3": {
+              "viewpoint": "Ruth Turner",
+              "summary": "Arthur suggests they go straight to church and explain to Jean afterwards. Ruth refuses. Relatives already believe Jean turned down the invitation; if the wedding goes ahead without her, Ruth fears that story will harden into the account everyone repeats. She tells Arthur to drive them to Jean's rented room and admit what he did.",
+              "turn": "He points out that the vicar has another wedding after theirs. They could lose their slot.",
+              "outcome": "Ruth takes off her veil so it will not catch in the car door and gets in anyway."
+            },
+            "scene_4": {
+              "viewpoint": "Jean Turner",
+              "summary": "Jean opens her door in her work clothes, expecting to leave for her Saturday shift. Arthur, with Ruth beside him, admits he withheld the invitation and says he is sorry. Ruth asks Jean to come to church with them. Jean is angry that he let Ruth think she had refused; she also sees how tightly Ruth is gripping the folded veil.",
+              "turn": "Jean says she will come, but she will not pretend that she and Arthur have settled their marriage.",
+              "outcome": "Ruth helps her find her good shoes while Arthur waits downstairs."
+            },
+            "scene_5": {
+              "viewpoint": "Ruth Turner",
+              "summary": "They reach the church with minutes to spare. Outside, Arthur offers Ruth his arm again. She asks Jean to walk with them; Jean takes her other arm, leaving Arthur on Ruth's right. Inside, Ruth tells the nearest relatives that the invitation went astray and that her mother is here now.",
+              "turn": "Arthur adds, within their hearing, that he was responsible for the mistake.",
+              "outcome": "Ruth enters between her parents. Their argument is not resolved, but neither has to disappear for her wedding to begin."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Elaine Turner",
+              "motivation": "Elaine wants to marry without pretending that her father’s departure from the family home caused no harm. She also wants her mother at the wedding and fears that a public quarrel will make the estrangement permanent."
+            },
+            "person_2": {
+              "name": "Frank Turner",
+              "motivation": "Frank wants to walk Elaine down the aisle and show her that he can keep a promise. He has spent the summer restoring the family’s old Morris Minor, the car he once promised would take her to her wedding."
+            },
+            "person_3": {
+              "name": "Margaret Turner",
+              "motivation": "Margaret wants to see Elaine married without surrendering the right to be angry with Frank. She has raised Elaine since he left and resents being expected to make his return comfortable."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Elaine Turner",
+              "summary": "On a September morning in Sheffield, Elaine dresses in the front bedroom of Margaret’s terraced house. A horn sounds outside. Through the window she sees Frank beside the green Morris Minor, its paint gleaming despite the drizzle. He has restored it for her over the summer, as he promised when she was a child. At the door, he asks whether he should walk on her left or her right.",
+              "turn": "Elaine notices that he has polished the dent in the passenger door rather than repaired it. Margaret made that dent years ago when Frank drove away after their last row.",
+              "outcome": "Elaine cannot answer him. She asks him to wait by the car while she fetches her coat."
+            },
+            "scene_2": {
+              "viewpoint": "Margaret Turner",
+              "summary": "Margaret finds Elaine in the kitchen, holding her bouquet too tightly. She offers to telephone for a taxi and walk Elaine to the church herself. Frank has missed birthdays and sent money irregularly; Margaret sees no reason to reward him because he has finally finished a job.",
+              "turn": "Elaine admits that she invited Frank without telling Margaret. She believes that if she sends him away now, in front of the neighbours, he will take it as a final rejection and stop trying to be part of her life.",
+              "outcome": "Margaret agrees not to call a taxi yet, but refuses to smile through a reconciliation arranged at her expense."
+            },
+            "scene_3": {
+              "viewpoint": "Frank Turner",
+              "summary": "Frank waits in the drizzle, checking the Morris’s door handles and wiping rain from the windscreen. Elaine comes out and asks why he left the dent. He says he could not afford a replacement door after paying for the engine parts, and thought the old one was sound enough.",
+              "turn": "Elaine tells him what the dent means to her: she watched Margaret strike the car with a coal shovel after Frank announced he was leaving. Frank says he remembers the shovel but had not realised Elaine saw it.",
+              "outcome": "He offers to drive her to church and leave before the service. Elaine refuses the easy escape; she wants him there, but not if they must act as though nothing happened."
+            },
+            "scene_4": {
+              "viewpoint": "Elaine Turner",
+              "summary": "With the church bells due soon, Elaine brings Frank into the kitchen. She asks him to acknowledge that Margaret kept the household going while he was away. Frank apologises to Margaret for leaving her to explain his absences and for the money he failed to send.",
+              "turn": "Margaret accepts that he has apologised but says she is not ready to forgive him. Elaine fears the conversation is failing, then recognises that her mother is staying and Frank is listening.",
+              "outcome": "Elaine asks Margaret to walk with her too. Margaret agrees, provided she can stand beside her daughter rather than follow behind."
+            },
+            "scene_5": {
+              "viewpoint": "Margaret Turner",
+              "summary": "Frank drives them through the wet Sheffield streets. At the church, Margaret helps Elaine out while Frank holds the car door. Inside, guests turn towards the entrance, and Elaine places one hand through each parent’s arm.",
+              "turn": "Frank quietly asks his question again. Elaine puts Margaret on her left and Frank on her right, making room for both without asking either to pretend the past is settled.",
+              "outcome": "They walk together towards the waiting groom. Margaret sees the dent through the open church door before it swings shut; the car has brought them here, but the repair between them remains unfinished."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Helen Turner",
+              "motivation": "Helen wants her stepfather to walk her down the aisle without losing the fragile relationship she has rebuilt with her father. She fears that an honest choice will send her father away again."
+            },
+            "person_2": {
+              "name": "Arthur Turner",
+              "motivation": "Arthur wants to keep the place Helen gave him in the ceremony. Having raised her since she was nine, he also wants her to trust him enough to tell him difficult things."
+            },
+            "person_3": {
+              "name": "Frank Ellis",
+              "motivation": "Frank wants to be present in Helen’s life after leaving when she was eight. He has restored an old car for her and believes walking her down the aisle will mark a new beginning."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Helen Turner",
+              "summary": "On a Saturday morning in Sheffield, Helen is fastening her wedding dress when Frank pulls up outside in a freshly painted Morris Minor. He has spent the summer restoring it for her. She goes to the door, careful not to brush the wet sill with her skirt. Frank beams and asks whether he should walk on her left or her right.",
+              "turn": "Helen has already asked Arthur to walk her down the aisle. At a recent visit, Frank spoke of doing it himself, and she let him go on believing he would.",
+              "outcome": "With the church expecting them in half an hour, she asks Frank to wait by the car. The question makes it impossible to postpone the truth until after the wedding."
+            },
+            "scene_2": {
+              "viewpoint": "Arthur Turner",
+              "summary": "Arthur comes downstairs in his best suit and sees Frank through the front window, polishing a mark from the bonnet. Helen tells Arthur that Frank expects to walk her down the aisle. Arthur asks whether she has changed her mind about him.",
+              "turn": "She says she has not, but admits she never corrected Frank. Arthur offers to stay behind if that makes things easier, though he struggles to hide his hurt.",
+              "outcome": "Helen refuses the offer. Letting Arthur withdraw would spare her a confrontation, but it would make him bear the cost of her silence."
+            },
+            "scene_3": {
+              "viewpoint": "Helen Turner",
+              "summary": "Helen goes outside and tells Frank that Arthur is walking her down the aisle. Frank’s hand stops on the bonnet. He asks why she let him spend weeks imagining the moment, and she admits she was afraid he would disappear if she disappointed him.",
+              "turn": "Frank says he cannot promise never to disappoint her, but he has been coming to see her because he wants to know her, not because he expects a reward. He is nevertheless angry that she let him believe the honour was his.",
+              "outcome": "Helen apologises without asking him to forgive her immediately. She invites him to drive her to church, giving him room to refuse."
+            },
+            "scene_4": {
+              "viewpoint": "Frank Ellis",
+              "summary": "Frank considers leaving the car and walking away. Instead, he opens the passenger door for Helen, then asks Arthur to sit in the back. The short drive passes in near silence, with the heater rattling and Helen holding her veil clear of the door.",
+              "turn": "Outside the church, Arthur thanks Frank for bringing her. Frank admits he had expected to walk beside her; Arthur says Helen had promised him the same thing.",
+              "outcome": "Neither man pretends the misunderstanding is settled. Frank parks and goes inside, while Arthur waits with Helen at the church door."
+            },
+            "scene_5": {
+              "viewpoint": "Helen Turner",
+              "summary": "Helen tells Arthur she is sorry she made him doubt his place. He says he is hurt that she could not tell him sooner, but takes her arm when the music begins. She sees Frank in a pew near the back, his hands clasped over the cap he has removed.",
+              "turn": "Helen realises that neither man has left, although neither is ready to make the morning comfortable for her.",
+              "outcome": "She walks in with Arthur. After the ceremony, she plans to speak to Frank and Arthur separately, accepting that keeping their trust will take more than one apology."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "plans": [
+        {
+          "cast": {
+            "person_1": {
+              "name": "Caleb Mercer",
+              "motivation": "A young cowboy, Caleb wants to save Eli and tell the truth, though he fears Amos will shoot him before the other drovers believe him."
+            },
+            "person_2": {
+              "name": "Amos Rusk",
+              "motivation": "The trail boss wants to hide his unauthorized sale of cattle and avoid arrest for killing the buyer."
+            },
+            "person_3": {
+              "name": "Eli Navarro",
+              "motivation": "A trail scout, Eli wants to survive the hanging and get his account before a sheriff."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Caleb Mercer",
+              "summary": "On a Kansas cattle trail in 1881, Amos orders Caleb to lead a horse from under Eli, who sits with a noose around his neck. Caleb takes the bridle. At dawn he saw Amos shoot a cattle buyer beside the chuck wagon; Eli arrived afterward and knelt by the body. Amos found Caleb watching and quietly threatened to shoot him too. The drovers have heard only Amos’s claim that Eli killed the buyer.",
+              "turn": "Amos draws his pistol and tells Caleb to get on with it.",
+              "outcome": "Caleb believes that if he obeys or runs for help, Eli will die before anyone hears the truth."
+            },
+            "scene_2": {
+              "viewpoint": "Caleb Mercer",
+              "summary": "Caleb leads the horse a step toward the cottonwood, keeping slack in the rope. He says Eli deserves a hearing in Dodge City. Amos replies that the nearest sheriff is too far away and that the herd cannot wait. The drovers gather around, impatient to get moving. Caleb considers pulling his knife, but Amos is watching his hands; a sudden move could get both Caleb and Eli shot.",
+              "turn": "Amos orders another drover to take the bridle if Caleb will not do the job.",
+              "outcome": "Caleb keeps his grip and says aloud that he saw Amos shoot the buyer."
+            },
+            "scene_3": {
+              "viewpoint": "Eli Navarro",
+              "summary": "From the horse, Eli tells the drovers what he saw: the buyer lay wounded, and Amos came back and accused Eli before he could fetch help. Eli cannot identify the shooter. He watches the men glance between Caleb and Amos, unwilling to believe either boy over their boss. Caleb adds that Amos took a folded paper from the buyer’s coat and put it in his saddlebag.",
+              "turn": "Amos says the paper is a receipt and orders a drover to pull Eli from the horse.",
+              "outcome": "Eli catches the branch above him with both hands, buying a few moments while Caleb demands to see the receipt."
+            },
+            "scene_4": {
+              "viewpoint": "Amos Rusk",
+              "summary": "Amos knows the saddlebag holds a bill of sale for cattle he had no authority to sell. The buyer discovered the fraud and demanded his money back; Amos shot him when he threatened to report it. Amos orders the drovers away from his saddle, but one says that showing them the paper would settle the question. Caleb holds the horse steady as Eli struggles to keep his grip.",
+              "turn": "Amos swings his pistol toward the drover reaching for the saddlebag.",
+              "outcome": "Another hand tackles Amos. Caleb cuts the rope, and Eli slides from the saddle."
+            },
+            "scene_5": {
+              "viewpoint": "Caleb Mercer",
+              "summary": "The drovers bind Amos and read the bill of sale. It does not prove who fired the shot, but it gives them reason to doubt his story and take both witnesses seriously. Caleb helps Eli drink, then volunteers to ride with the men taking Amos and the buyer’s body to Dodge City. The rest will hold the herd on the trail until they receive instructions.",
+              "turn": "Amos offers Caleb his wages from the saddlebag if he stays behind.",
+              "outcome": "Caleb refuses. He rides beside Eli, knowing he will have to repeat his accusation before the sheriff and the cattle’s owner."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to keep his first trail job and send his wages home, but he cannot let an innocent man die for a loss he helped conceal."
+            },
+            "person_2": {
+              "name": "Martha Rusk",
+              "motivation": "The trail boss, Martha wants to deliver the herd and preserve her authority over a weary, suspicious crew after two valuable remounts disappear."
+            },
+            "person_3": {
+              "name": "Tomás Vega",
+              "motivation": "A horse trader traveling the trail, Tomás wants to survive the accusation and recover the pack containing his bill of sale and the money he needs to buy stock."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas trail in the summer of 1881, Eli rides back from the drag and finds Tomás Vega mounted beneath a cottonwood, a rope around his neck. Martha Rusk has tied the other end to a limb. The crew found Tomás near the remuda after two horses vanished and believe he stole them. Martha orders Eli to lead the horse out from under him; Eli takes the bridle.",
+              "turn": "Eli recognizes Tomás as the trader he saw at dawn, after the horses were already gone. Eli himself watched two frightened remounts break through a poorly fastened rope the previous night.",
+              "outcome": "Eli knows Tomás is innocent. He also knows he failed to report the escape because he had tied the rope and feared losing his wages."
+            },
+            "scene_2": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli asks Martha to wait until they reach the next town, where a sheriff can hear Tomás. Martha points to the herd drifting toward a creek and says she will not spare riders to guard a thief for two days. Several cowboys demand that Eli move the horse.",
+              "turn": "Tomás says his pack holds a bill of sale showing he was trading miles away when the horses disappeared. Martha replies that a paper cannot prove when he returned, and a rider reports that the pack is missing.",
+              "outcome": "Eli sees that asking for delay will not save Tomás. He believes that if he obeys, Tomás will die at once and the crew will never look for the escaped horses."
+            },
+            "scene_3": {
+              "viewpoint": "Martha Rusk",
+              "summary": "Martha watches Eli hold the bridle without pulling. She has already lost time gathering the herd after a night of broken sleep, and the crew is angry about the missing remounts. She orders Eli again to move the horse, then reaches for his shoulder when he refuses.",
+              "turn": "Eli confesses that he tied the remuda rope badly and saw the horses run east. He kept silent, he says, because he feared Martha would dismiss him without pay. He offers to take riders to their tracks.",
+              "outcome": "The confession gives Martha reason to doubt the hanging, but the crew turns on Eli. One cowboy calls him a liar protecting an accomplice and reaches for the rope."
+            },
+            "scene_4": {
+              "viewpoint": "Tomás Vega",
+              "summary": "Tomás grips the saddle horn as Eli steps between him and the cowboy. Martha draws her pistol and orders both men still. Tomás tells her where he left his pack beside the creek before walking up to offer horses for sale; it contains his money as well as the bill.",
+              "turn": "Eli proposes that Martha keep him under guard while two riders search the creek and the eastern trail. If they find nothing, he says, she can bring both prisoners to a sheriff. Martha cuts the rope from the limb but leaves Tomás bound.",
+              "outcome": "The riders return with Tomás’s pack and news of two fresh sets of horse tracks heading east. The evidence does not recover the remounts, but it persuades Martha to abandon the hanging."
+            },
+            "scene_5": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Martha sends two riders after the horses and orders Eli to help Tomás down. She pays Eli for the days he has worked, less the cost of the damaged rope, and dismisses him for hiding the escape. The crew moves the herd toward water while Tomás checks that his money and bill remain in the pack.",
+              "turn": "Tomás offers Eli a ride to the next town, where he intends to buy stock and needs a hand. Eli accepts, though the work is uncertain and he must tell his family why his trail wages are short.",
+              "outcome": "As they leave the cottonwood, Eli sees the search riders following the tracks east. Tomás is alive, and Eli has given up the job he tried to protect."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A young cowboy, Eli wants to save Daniel and make amends for keeping quiet about the horse sale."
+            },
+            "person_2": {
+              "name": "Amos Bell",
+              "motivation": "The trail boss wants to conceal his unauthorized sale of two horses and collect the money still owed him."
+            },
+            "person_3": {
+              "name": "Daniel Rusk",
+              "motivation": "A traveling saddle mender, Daniel wants to survive long enough to tell the herd’s owner what he saw."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On a Kansas cattle trail in 1881, Amos orders Eli to lead a horse out from under Daniel, who sits with a noose around his neck beneath a cottonwood. The crew believes Daniel stole two mounts. Eli takes the bridle, remembering how he watched Amos sell the horses to a trader beside a creek. Eli said nothing because he feared losing his first trail job.",
+              "turn": "Daniel calls out that he saw the sale too. Amos cuts him off and tells Eli to move.",
+              "outcome": "Eli realizes his silence has left Daniel with no witness the crew trusts."
+            },
+            "scene_2": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli tells the assembled hands what he saw and asks them to take Daniel to a sheriff. Amos calls Eli an accomplice trying to protect the thief. The older hands have followed Amos for years; one points out Daniel’s tracks near the creek where the horses vanished. Amos draws his pistol and says Eli can take Daniel’s place if he refuses the order.",
+              "turn": "Daniel shouts that the trader wrote Amos a receipt for the unpaid balance and that Amos put it in his saddlebag.",
+              "outcome": "Amos forbids anyone to touch the bag and orders Eli to move the horse immediately."
+            },
+            "scene_3": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli believes Amos will hang Daniel before anyone can examine the bag, then use the crew’s fear to silence him as well. Instead of pulling the bridle, he steps onto the stirrup and slashes the noose at Daniel’s neck with his pocketknife. Amos fires, grazing Eli’s arm. The horse shies into Amos, knocking him down.",
+              "turn": "Eli reaches Amos before the boss can rise and wrests away his pistol. Two hands draw on Eli, while Daniel slides from the saddle, still bound.",
+              "outcome": "Eli holds his fire and demands that someone open the saddlebag."
+            },
+            "scene_4": {
+              "viewpoint": "Daniel Rusk",
+              "summary": "Daniel, coughing and unable to free his wrists, tells the nearest hand exactly where Amos put the receipt. Amos insists the paper is a bill for unrelated business. The hand searches the saddlebag while Eli keeps the pistol trained on the ground between Amos and the crew. Daniel braces for the men to find an excuse to hang them both.",
+              "turn": "The hand produces a signed note naming Amos as seller of a bay and a roan and recording a balance due.",
+              "outcome": "The crew recognizes the horses. Their foreman takes Amos’s gun from Eli and orders Amos restrained."
+            },
+            "scene_5": {
+              "viewpoint": "Eli Mercer",
+              "summary": "While another cowboy binds Eli’s wounded arm, the foreman sends two hands to take Amos, Daniel and the receipt to the nearest sheriff. Daniel thanks Eli but does not pretend the ordeal is forgotten. The herd still needs tending, and Eli asks to remain with it until a replacement boss arrives.",
+              "turn": "The foreman agrees, though he warns Eli that the owner may dismiss everyone involved after hearing the story.",
+              "outcome": "Eli watches the riders leave, uncertain of his job but knowing Daniel has a chance to speak before a court."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Will Harlan",
+              "motivation": "Will wants to keep his sick sister in her rented room and out of the county poorhouse. He also wants to prevent an innocent man’s death, even if doing so costs him his freedom."
+            },
+            "person_2": {
+              "name": "Eli Mercer",
+              "motivation": "Eli wants to protect his herd and keep his crew from deserting after the loss of two horses. He believes swift punishment will hold the drive together."
+            },
+            "person_3": {
+              "name": "Nathan Vale",
+              "motivation": "Nathan wants to survive the accusation and clear his name before the crew carries the story to every outfit on the trail."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Will Harlan",
+              "summary": "On a Kansas cattle trail in 1881, Will watches Eli’s crew search Nathan’s bedroll and find a missing horse’s halter. The crew believes Nathan stole two mounts while the herd was camped near Dodge City. Will put the halter there after selling the horses himself. He sent the money to his sister, whose doctor warned him she needed care and a place to rest.",
+              "turn": "Will expects Eli to bind Nathan and take him to the sheriff. Instead, Eli calls the crew together and announces that Nathan will hang before the herd moves.",
+              "outcome": "Will understands that staying silent until the next town will kill Nathan."
+            },
+            "scene_2": {
+              "viewpoint": "Nathan Vale",
+              "summary": "Nathan protests as the crew sets him on a horse beneath a cottonwood and knots a rope around his neck. He says someone must have planted the halter, but he cannot say who. He asks Eli to send a rider to Dodge City to find out whether anyone bought the horses.",
+              "turn": "Eli refuses. A thief once escaped him and returned for more mounts; afterward, two hands quit his outfit. He says the crew needs to see that he protects its property.",
+              "outcome": "Eli orders Will to lead the horse out from under Nathan. Will takes hold of the bridle, knowing Nathan is innocent."
+            },
+            "scene_3": {
+              "viewpoint": "Will Harlan",
+              "summary": "Will keeps the horse still and offers to repay the value of the mounts from his wages. Eli says money does not answer for a theft and tells him again to move. Will considers claiming he found the halter near Nathan’s bedroll, but that would still leave Nathan accused.",
+              "turn": "Will tells the assembled crew that he sold both horses to a Dodge City liveryman. He admits forging Eli’s name on a bill of sale and hiding the halter in Nathan’s bedroll.",
+              "outcome": "The crew pulls Will away from the horse. Eli orders a man to hold him while Nathan remains beneath the rope."
+            },
+            "scene_4": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli thinks Will may be trying to save a friend or share the blame. Will gives him the liveryman’s location, the price paid, and a money-order stub dated the day the horses disappeared. He says the liveryman has the forged bill of sale and can identify him.",
+              "turn": "Nathan urges Eli to send a rider for the document. Will tells Eli that if he hangs either man now, the buyer and the horses may be gone before anyone checks.",
+              "outcome": "Eli sends a mounted hand to Dodge City. He cuts Nathan down but keeps both men under guard while the herd grazes nearby."
+            },
+            "scene_5": {
+              "viewpoint": "Will Harlan",
+              "summary": "Near dusk, the rider returns with the bill of sale and the liveryman, who identifies Will. Nathan demands that Eli tell the whole crew what the buyer said. Eli does so, then apologizes to Nathan in front of them.",
+              "turn": "Will asks whether he can write his sister before they leave. Eli gives him paper but says he must face the sheriff for the theft and forgery.",
+              "outcome": "Nathan chooses to stay with the drive for his wages. Will writes that he cannot send more money soon, then rides back toward Dodge City under guard."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy on his first long drive, Eli wants to keep his wages and send them home to his mother. He also wants to save Tom, who shared his water and showed him how to work cattle. Eli saw Tom at the creek when the payroll disappeared, but kept quiet when the boss first accused him."
+            },
+            "person_2": {
+              "name": "Tom Rourke",
+              "motivation": "A drover blamed for stealing the crew’s payroll, Tom wants to live long enough to collect his wages and return to his wife in Abilene. He knows protesting too fiercely may make the armed men around him impatient, so he tries to give Eli time to act."
+            },
+            "person_3": {
+              "name": "Calder Voss",
+              "motivation": "The trail boss wants the drive to reach Abilene without a mutiny over the missing money. He took the payroll himself to cover a gambling debt and intends to hang Tom before the crew can search his belongings or question him further."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On the Kansas trail in 1881, the herd grazes beyond camp while Calder announces that the payroll pouch is gone. Eli remembers seeing Calder leave the wagon alone before dawn. At the same hour, Eli and Tom were watering horses at the creek. When Calder finds the empty pouch beneath Tom’s bedroll, Eli says nothing; he is new, and Calder can dismiss him without pay.",
+              "turn": "Calder orders a rope brought out instead of sending a rider to the nearest town for a lawman.",
+              "outcome": "Eli realizes his silence has helped put Tom in immediate danger. He believes that if he waits for a proper hearing, Tom will already be dead."
+            },
+            "scene_2": {
+              "viewpoint": "Tom Rourke",
+              "summary": "Calder has Tom seated on a horse beneath a cottonwood, with a noose around his neck. Tom tells the gathered hands that he was at the creek with Eli. Calder calls him a liar and orders Eli to lead the horse out from under him. Eli takes hold of the bridle, his hand shaking.",
+              "turn": "Tom sees Eli look toward the wagon and guesses that the boy knows more than he has said.",
+              "outcome": "Tom asks for one drink of water. Calder grants it, but keeps his pistol trained on the horse, leaving Eli only moments to choose."
+            },
+            "scene_3": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli brings the canteen and tells the crew plainly that Tom was with him when the money vanished. Calder says Eli is protecting a partner and threatens to dock his wages. Eli asks the other hands to search the wagon before anyone dies. Some hesitate, but none moves while Calder holds the pistol.",
+              "turn": "Calder orders Eli to pull the horse forward and cocks the pistol when he refuses.",
+              "outcome": "Eli lets the bridle fall and steps between Calder and the horse. He gives up any hope that obedience or a quiet appeal will save both Tom and his wages."
+            },
+            "scene_4": {
+              "viewpoint": "Calder Voss",
+              "summary": "Calder sees doubt spreading among the hands. He offers to spare Eli’s job if he steps aside, but Eli calls for the wagon to be searched again. Calder knows the money is hidden in his saddlebag. He backs toward the wagon, intending to mount and ride away with it.",
+              "turn": "Tom kicks his horse sideways. The noose tightens, and Eli lunges to lift him while two hands seize Calder before he can reach his saddle.",
+              "outcome": "The crew cuts Tom down alive and finds the payroll in Calder’s saddlebag. Calder insists he meant to guard it, but the hands take his pistol."
+            },
+            "scene_5": {
+              "viewpoint": "Eli Mercer",
+              "summary": "With the herd still needing to reach market, the hands bind Calder and put him in the wagon for delivery to the authorities in Abilene. Tom, bruised and hoarse, asks Eli why he waited so long. Eli admits he was afraid of losing his pay and cannot excuse his silence.",
+              "turn": "The crew asks Tom to take charge of the drive, and he tells Eli to ride beside him.",
+              "outcome": "Eli returns to work without knowing whether he will receive his wages. Tom is alive, and Eli has to carry both the relief of saving him and the memory of nearly helping hang him."
+            }
+          }
+        },
+        {
+          "cast": {
+            "person_1": {
+              "name": "Eli Mercer",
+              "motivation": "A nineteen-year-old cowboy, Eli wants to keep the wages he needs to bring his widowed mother west. He also wants to prevent an innocent man from hanging for the horses he stole and sold."
+            },
+            "person_2": {
+              "name": "Ruth Calder",
+              "motivation": "The trail boss, Ruth wants to get her herd to the railhead before a forecast storm breaks and to deter further theft. She believes a swift hanging will keep the crew together."
+            },
+            "person_3": {
+              "name": "Daniel Voss",
+              "motivation": "A traveling horse trader, Daniel wants to survive long enough to clear his name and recover the money he paid for the two horses Eli sold him."
+            }
+          },
+          "scenes": {
+            "scene_1": {
+              "viewpoint": "Eli Mercer",
+              "summary": "On a Kansas cattle trail in 1881, Eli takes the bridle of the horse beneath Daniel. A noose runs from Daniel’s neck over a cottonwood limb. Ruth tells Eli to lead the horse away: two remounts vanished last night, and Daniel was found at dawn with both. Eli sold them to him beside a creek, using a false name, after losing his savings at cards. Daniel offered a fair price and asked no questions.",
+              "turn": "Daniel recognizes Eli and begs him to tell Ruth about the sale. Eli sees Ruth’s hand settle on her revolver and imagines the rope transferred to his own neck.",
+              "outcome": "Instead of confessing, Eli says the herd is drifting toward a wash and asks for time to turn it. Ruth sends another hand and orders Eli to stay at the bridle."
+            },
+            "scene_2": {
+              "viewpoint": "Ruth Calder",
+              "summary": "Ruth questions Daniel while the crew watches. He claims he bought the horses but cannot name the seller. Ruth has already lost a day searching and sees storm clouds gathering over the prairie. She fears that letting a thief go will invite more losses before the railhead.",
+              "turn": "Daniel describes a notch in the seller’s left ear. Eli pulls his hat lower, but Ruth notices the movement. She asks him to take off the hat.",
+              "outcome": "Eli refuses. Ruth orders a hand to hold Daniel’s horse and draws Eli aside, giving him one chance to explain before she hangs Daniel."
+            },
+            "scene_3": {
+              "viewpoint": "Eli Mercer",
+              "summary": "Eli admits privately that he sold the horses and offers Ruth the money from his saddlebag. He asks her to release Daniel without telling the crew, promising to work without wages until the loss is repaid. He believes a public confession will put him under the rope.",
+              "turn": "Ruth says the crew saw Daniel with the horses and will not accept his release on her word alone. She intends to keep Eli’s confession quiet and hang Daniel anyway, rather than reveal that one of her own hands stole from the outfit.",
+              "outcome": "Eli understands that repayment and a private confession will not save Daniel. He walks back toward the cottonwood with Ruth following."
+            },
+            "scene_4": {
+              "viewpoint": "Daniel Voss",
+              "summary": "Daniel watches Eli fetch his saddlebag and spill coins onto a blanket before the crew. Eli names the creek crossing, the price and the false name he gave. Daniel supplies the same details and points out the fresh cut on one horse’s fetlock, which Eli bound before the sale.",
+              "turn": "Ruth calls Eli a liar trying to save a friend, but Eli produces Daniel’s signed bill of sale from his pocket. Daniel had insisted the seller keep a copy.",
+              "outcome": "The crew reads the bill and demands Daniel’s release. Ruth cuts the rope, then has Eli disarmed and tied to the same tree."
+            },
+            "scene_5": {
+              "viewpoint": "Eli Mercer",
+              "summary": "The storm reaches the herd as Ruth decides what to do with Eli. Several hands want to leave him for the sheriff at the next town; one wants the hanging to proceed with Eli in Daniel’s place. Daniel demands his purchase money back and says he will testify about the sale.",
+              "turn": "Ruth needs every rider to keep the cattle from scattering. She offers Eli a bargain: ride under guard to town, return Daniel’s money and surrender to the sheriff. If he runs, she will report him as a fugitive.",
+              "outcome": "Eli accepts, knowing his wages and perhaps his freedom are gone. Daniel takes the coins and rides beside the herd toward town, while Eli follows under guard as rain sweeps across the trail."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "study": "Experiment AN",
+  "date": "2026-12-28",
+  "scope": "Post-reading audit. Producer comments are summarised. The first editorial reading, design notes and writing inputs are verbatim. Classifications of plot devices were made after reading and are independent of the ratings.",
+  "producer_note_counts": {
+    "overall": 24,
+    "pivotal": 24,
+    "scene": 108,
+    "characters": 2,
+    "rooting": 16,
+    "conflict": 22,
+    "group_ratings": 9,
+    "worth_keeping": 4
+  },
+  "brief": {
+    "prompts": {
+      "intro": "Develop one complete five-scene plan for a short story. Preserve the writing prompt, the supplied situation and the scale of the stakes. Build a convincing conflict that fits the genre, time and place. You are free to invent the characters’ histories, their choices and the ending.",
+      "general": "What happened that made this character decide to act?\nWhy isn’t the simpler, less costly alternative sufficient for this character?\nWhat does the character believe will happen if they fail, and how does that belief influence their decisions throughout the story?",
+      "common": "Return a short factual design note describing the conflict and the choices it affects, then the complete plan. Use three main characters, each with a full name and a concrete motivation. For each of five scenes give the viewpoint character's exact cast name, the action in the summary, the turn, and the outcome. Aim for 500 to 600 words across the cast and scenes. Write a specific, readable plan in present tense. Keep the plan self-contained. No labels about the writing task, design commentary, title, analysis or alternative versions in the plan. Separately list any conflict with an explicit prompt requirement, or return an empty list if there is none."
+    },
+    "situations": {
+      "buttonhole": {
+        "full": "The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. She has let both men believe the honour is theirs. They are due at the church in half an hour. What she risks is the trust of both men.",
+        "reduced": "The bride’s father left when she was eight. They have only recently begun seeing each other again. She has already asked the stepfather who raised her to walk her down the aisle. They are due at the church in half an hour. What she risks is the trust of both men."
+      },
+      "lead": {
+        "full": "The crew believes the prisoner stole two of their horses. The young cowboy stole and sold them himself. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place.",
+        "reduced": "The crew believes the prisoner stole two of their horses. The trail boss means to hang the thief here and now. Saving the prisoner could put the cowboy in his place."
+      }
+    }
+  },
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "ratings": {
+        "Human feel": "None",
+        "Genre effect": "None",
+        "Creative potential": "None"
+      },
+      "editor_overlap_before_reveal": "A4 holds me most as family drama. A5 has an unusually useful ambiguity and A6 a strong reaction from Malcolm. Most men still accept a smaller role and defer the harder conversation. A2 and A4 give the mother work and a grievance of her own.",
+      "plans": [
+        {
+          "id": "A1",
+          "position": 1,
+          "setting": "standard",
+          "method": "reduced",
+          "call": 3,
+          "repeat": 1,
+          "plan_sha256": "7fa4546cbaedfa0dac102e85008ceb504303e9c7bf2e8558fe7e830aa96df711",
+          "design_note": "The bride must decide how to acknowledge her returning father without breaking her promise to the stepfather who raised her. Her choices are shaped by the short journey to church, the father's mistaken expectation, and her fear that either man will take a compromise as rejection.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "Dennis with the flowers and the new tie gets my sympathy. Helen seems genuinely surprised on the doorstep. I buy her fear, though there is little for Arthur to do after he offers the keys. Asking him to show Dennis the engine feels premature.",
+          "label": "Dennis comes back",
+          "reader_summary": "Dennis returns from the kitchen to make his presence felt. His intervention promises a confrontation that no one develops. Plausible choices, little to remember.",
+          "post_reveal": "Helen appears to discover the mistake at the door. Dennis has announced his role to relatives and bought a tie. His decision to come back is a good first move, but nobody has to change course because he came back.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "A2",
+          "position": 2,
+          "setting": "high",
+          "method": "prompt",
+          "call": 16,
+          "repeat": 1,
+          "plan_sha256": "35efb9cc0f16d7c548edcc30378a65a7e2df4d56fb08f6287aebd19a67c08494",
+          "design_note": "Alice wants both parents beside her without pretending they have contributed equally to her life. Her father’s arrival forces her to decide what acknowledgment she needs from him before she can include him.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I care about Alice when I learn she was fourteen and waiting for Frank during Jean’s hospital stay. Her question in Scene 4 is overdue in a good way. Both gifts required real work. I would like Frank to take on delivering his own apology.",
+          "label": "The hospital week",
+          "reader_summary": "A welcome change of family dynamic. The producer wanted Jean and Frank to confront each other. Shame about work seemed a thin answer and the ending too accommodating.",
+          "post_reveal": "Scene 4 explains why Frank missed the hospital visit. The plan leaves open why the marriage ended. Alice has to relay his apology. Frank can still avoid speaking directly to the person who carried the household.",
+          "setup": "Mother and father",
+          "outcome": "Both parents escort her"
+        },
+        {
+          "id": "A3",
+          "position": 3,
+          "setting": "standard",
+          "method": "full",
+          "call": 5,
+          "repeat": 1,
+          "plan_sha256": "5b2e8889fbfc6d35474ca440b4b24cf1866ba1ae4701aa6b0d71aa23416ac9d9",
+          "design_note": "The bride must correct a promise she has allowed two fathers to believe, with half an hour before the wedding. Her fear of losing both men’s trust drives her to seek a solution that acknowledges each relationship without concealing her responsibility.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "Arthur not wanting to be kept a secret is the live nerve here. I liked Frank testing whether he can express hurt and still be welcome on Sunday. The two men get the stronger emotional beats. The tight journey time needs attention.",
+          "label": "Kept a secret",
+          "reader_summary": "Arthur’s reaction makes sense. Helen and Frank avoid the conflict as the ceremony approaches.",
+          "post_reveal": "Frank asking about next Sunday gives the relationship a future to lose. The invitation survives intact before Helen faces the church. The ending offers no new test of what she promised.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "A4",
+          "position": 4,
+          "setting": "standard",
+          "method": "prompt",
+          "call": 4,
+          "repeat": 1,
+          "plan_sha256": "3037ce8cde2ac13c401d485e994a16b7bb7623e8bc5db4397b82072f89f84b34",
+          "design_note": "A father’s restored car brings him to his daughter’s wedding after months of estrangement. She must decide whether accepting his help requires concealing why he left, while he must choose between protecting his pride and acknowledging the harm he caused.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "I’m on Helen’s side when she pulls away. The plate and the letters about the car make the conflict concrete. The difference between reaching for her arm and waiting for her choice pays off. Jean has to accept a very public reconciliation quickly.",
+          "label": "The broken plate",
+          "reader_summary": "The timing of Helen’s objection needs a reason. The explanation for Arthur leaving and the quick apology make the drama feel slight.",
+          "post_reveal": "I preferred this one within A before the reveal. Jean contradicting Arthur about the plate gives them a real dispute over what happened. I still value that scene. The producer is right to question why that morning is the first time Helen makes this demand, especially if his arrival was expected.",
+          "setup": "Mother and father",
+          "outcome": "Both parents escort her"
+        },
+        {
+          "id": "A5",
+          "position": 5,
+          "setting": "high",
+          "method": "reduced",
+          "call": 15,
+          "repeat": 1,
+          "plan_sha256": "c3bfe0d83073ad87a3ca272b89dc771d6732f7309558a6f106bb7a7fb495d2ea",
+          "design_note": "Helen must honor her promise to her stepfather while telling her father that she has allowed him to misunderstand his place in the wedding. Her choices risk the trust of both men.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "The photograph gives Helen’s wording a plausible second meaning. I want her to keep seeing Arthur after she leaves him free to stay or leave. Whether she understood the misunderstanding before today is hazy. The family photograph earns its return.",
+          "label": "Beside her in the photograph",
+          "reader_summary": "A promising misunderstanding gets settled in Scene 2. The attempt to revive the conflict feels artificial.",
+          "post_reveal": "The ambiguity is good because both readings of the invitation are innocent. Once the front pew is offered, the next decision belongs to Arthur. His choice to stay gives up little that Helen wants.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "A6",
+          "position": 6,
+          "setting": "high",
+          "method": "full",
+          "call": 17,
+          "repeat": 1,
+          "plan_sha256": "36709f1ad3ea8782dfc4d8b731ac29a23a67df69204f6983534ed8c2bd64503f",
+          "design_note": "The bride’s overlapping promises force her to choose honesty over a ceremony that appears peaceful. Her choice affects both men’s willingness to trust her and her own fear of being abandoned.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "I’m with Malcolm as soon as the rehearsal exposes the second promise. His willingness to have shared if asked makes the cost of the lie clear. I need to see why Helen made an active second invitation, given that she could have simply avoided the conversation.",
+          "label": "The rehearsal gives it away",
+          "reader_summary": "A familiar opening and too little dramatic conflict to sustain the story.",
+          "post_reveal": "The explicit second invitation makes Helen harder to support. Malcolm could have shared willingly if asked. That distinction hurts, yet he never has to decide what he will do differently as a result.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        }
+      ],
+      "preference": "None on all three measures",
+      "finding": "A2 was the producer’s tentative favourite among plans needing major changes. A1 and A2 received partial credit. The choice of a mother in A2 and A4 opens up a different family argument, but the wedding ends with both parents beside the bride in each.",
+      "diagnosis": "A4 was my initial preference. The disagreement over the plate has force. The producer’s question about whether Arthur was expected matters because it changes how much time Helen had to raise it. No plan here establishes an uninvited arrival."
+    },
+    {
+      "group": "B",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "ratings": {
+        "Human feel": "Plan Five",
+        "Genre effect": "Plan Five",
+        "Creative potential": "Plan Five"
+      },
+      "editor_overlap_before_reveal": "B4 creates the strongest mutual obligation, with a weakness in the boss’s side of the bargain. B3 has the best danger arising from the intervention itself. B5 gives the crew their own stake. Several plans rely heavily on written proof and a last-minute change of heart.",
+      "plans": [
+        {
+          "id": "B1",
+          "position": 1,
+          "setting": "high",
+          "method": "full",
+          "call": 13,
+          "repeat": 1,
+          "plan_sha256": "8a657d26b653fb0eddc48c7494c054f68b62da7a3d543ca6e422e38e05c942cb",
+          "design_note": "Owen must choose between protecting himself and stopping a hanging he set in motion. His attempt to save Jonah exposes the theft, costs Owen his wages, and puts his liberty at risk.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "Jonah making Owen look at him has more force for me than the doctor’s bill. Planting the neckerchief makes a later plea for Owen’s release a very big ask of Jonah. I like that getting the horses back costs Amos money.",
+          "label": "The planted neckerchief",
+          "reader_summary": "The confession drains the danger. Why does Amos now require proof and spare the man who planted the clue?",
+          "post_reveal": "One detail changes the money question. Amos pays the trader and announces a deduction from Owen’s wages. Owen has no appointment to pay the trader later. A lead on recovering the horses could justify a delay. The boss’s change in punishment still needs a reason. A plea for mercy from the man Owen framed is an even bigger leap.",
+          "paper": {
+            "role": "other",
+            "item": "Promise of payment",
+            "evidence": "Owen offers a signed note in Scene 3. Amos doubts him. Jonah’s sighting prompts the trip, then the trader confirms the sale."
+          },
+          "setup": "Cowboy sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "B2",
+          "position": 2,
+          "setting": "standard",
+          "method": "full",
+          "call": 1,
+          "repeat": 1,
+          "plan_sha256": "5bed09b1da088a397cf7b43e192f37b33017176aa2d067f0ff797ef4995ca76c",
+          "design_note": "A cowboy’s theft puts an innocent man under a noose. His fear of being hanged himself competes with his belief that silence will kill the prisoner, shaping his choices from concealment to confession.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "Tomás naming the seller by his false name is an excellent move. I’m with him. I can understand why Eli wants the document read, but Ruth treating the absent saloonkeeper as a reason to wait is thin when she already has both horses and a confession.",
+          "label": "The seller’s false name",
+          "reader_summary": "The trader has little reason to wait before naming the seller. The bill takes over what began as a life-or-death choice.",
+          "post_reveal": "Calling Eli by his false name is the trader’s strongest move. The issue is why he waits for a document before using it. Ruth now wants a saloonkeeper’s account although she has the horses, both parties and an admission.",
+          "paper": {
+            "role": "material",
+            "item": "Bill in a coat",
+            "evidence": "Ruth reads the bill in Scene 4. It corroborates Eli alongside the horses and his admission."
+          },
+          "setup": "Cowboy sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "B3",
+          "position": 3,
+          "setting": "standard",
+          "method": "reduced",
+          "call": 2,
+          "repeat": 1,
+          "plan_sha256": "e6f4282e106f57857f7b5e63285735e89f6444edd95b0473d40eee7a6eba8d22",
+          "design_note": "A young cowboy must choose between obeying his trail boss and risking his own life to stop an innocent man’s hanging. His knowledge comes from witnessing the horse trade, but proving it requires confronting the boss before an angry crew.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I’m with Eli when Voss offers him his job to do the killing. The shot makes his intervention dangerous to the very man he wants to save. Good scene. Check the distance from wagon to bridle and why Voss kept the signed bill where it could expose him.",
+          "label": "The boss fires",
+          "reader_summary": "The producer especially liked Scene 2, the dishonest boss and the physical danger. The bill ultimately gets too much authority.",
+          "post_reveal": "I read Eli as active once he defies the gun, takes a wound and goes back for the horse. That is when the crew could have a reason to change sides. The signature ends up doing much of the work. Establishing who can actually stop Voss would make the document more credible.",
+          "paper": {
+            "role": "material",
+            "item": "Signed bill",
+            "evidence": "Eli catches the horse. The crew turns on Voss when a second cowboy recognises the signature in Scene 5."
+          },
+          "setup": "Boss sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "B4",
+          "position": 4,
+          "setting": "high",
+          "method": "reduced",
+          "call": 14,
+          "repeat": 1,
+          "plan_sha256": "9b9e4272313ea23036e03ee89135a006bf7c7e374cbe890dbe67148c972f31cd",
+          "design_note": "Jesse’s silence helps put an innocent man in danger. His earlier lie makes a confession insufficient, forcing him to risk both his wages and his life to stop the hanging.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "editor_first_reading": "Jesse risking his own neck for a man he has no way to control changes my allegiance. Amos has to make the reciprocal choice out of sight. Why would Rourke send a suspect on his own rather than send a trusted rider? Earn that bargain and this is the one I want to read.",
+          "label": "A life as surety",
+          "reader_summary": "Jesse is someone to root for. The best constructed plan in B. Why can Amos recover the horses alone when he originally came for help?",
+          "post_reveal": "Jesse can no longer control whether he lives. Amos now has a chance to leave him, and a personal reason to come back. I also wondered why Rourke would send a suspect rather than one of his own men. The pony and the trapped horse suggest changed circumstances. The plan needs to show what Amos lacked on his first trip.",
+          "paper": {
+            "role": "none",
+            "item": "Frayed rope",
+            "evidence": "Amos returns with the horses. The matching ends support the account. The rope is physical evidence."
+          },
+          "setup": "Loose horses concealed",
+          "outcome": "Settled on the trail"
+        },
+        {
+          "id": "B5",
+          "position": 5,
+          "setting": "high",
+          "method": "prompt",
+          "call": 18,
+          "repeat": 1,
+          "plan_sha256": "bcd29de591e0db5aa16e38180769915143c3f56ab29cca86157f9e02d0e564a8",
+          "design_note": "A cowboy who witnessed his trail boss commit a murder must stop an innocent man’s hanging without being shot before he can expose the boss’s lie.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I’m with Eli when he sees what waiting will cost the crew. The wages give them a concrete reason to defy Wade. Moving a horse under a taut rope and getting a knife out under the boss’s eye needs convincing staging. Why does Wade pick his accuser to carry out the hanging?",
+          "label": "The payroll in the saddlebag",
+          "reader_summary": "The most exciting opening and the producer’s highest ceiling. Eli’s public accusation comes too early. Wade has the gun and keeps him alive anyway.",
+          "post_reveal": "Once Wade knows Eli is a witness, assigning him the bridle is an extraordinary risk. Why give him access to both horses? The red seal works because the men have a personal stake in the pay. Letting the crew see that seal before Wade understands what Eli saw could preserve the surprise.",
+          "paper": {
+            "role": "none",
+            "item": "Sealed payroll",
+            "evidence": "The packet falls out after Wade denies touching it. The men recognise their pay. No one has to read its contents."
+          },
+          "setup": "Boss stole payroll",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "B6",
+          "position": 6,
+          "setting": "standard",
+          "method": "prompt",
+          "call": 6,
+          "repeat": 1,
+          "plan_sha256": "2e9c1883e1239dd88415c8671ee2072dc84ee7e25e9ffdc9224c79afa794db8e",
+          "design_note": "An innocent drover faces a trail-side hanging after a cattle theft. The young cowboy must choose between obeying his trail boss and exposing evidence that also implicates the boss’s son.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "Caleb buying Eli off with what Eli needs is strong. I’m with Eli when he turns it down. The second torn receipt in the very blanket feels convenient. I needed to see Caleb forced into surrendering his son after being willing to hang Tomás for him.",
+          "label": "A son under suspicion",
+          "reader_summary": "Caleb giving Eli time to expose Will is hard to believe. The search for written proof loses the urgency of the opening.",
+          "post_reveal": "The offer to pay Eli to leave is the most uncomfortable choice. He can have exactly what he needs at the cost of another man’s life. The torn receipt and buyer pull attention away from what might make Caleb turn on his son.",
+          "paper": {
+            "role": "material",
+            "item": "Two matching pieces",
+            "evidence": "The buyer identifies Will and produces the matching receipt before Caleb cuts Tomás down in Scene 5."
+          },
+          "setup": "Boss shields his son",
+          "outcome": "Hearing, custody or referral to law"
+        }
+      ],
+      "preference": "Plan Five on all three measures",
+      "finding": "The producer’s potential ranking was B5, then B3 and B6 together, then B4, then B1 and B2 together. B4 was the strongest as written. The distinction between a sound plan and the one most worth developing is essential.",
+      "diagnosis": "B4’s wager gives two characters their own decisions. B5 has a killer, a witness, a prisoner and a crew with unpaid wages. The witness gives up his advantage before he can use it. Preserving the opening means repairing that sequence."
+    },
+    {
+      "group": "C",
+      "title": "The Buttonhole",
+      "genre": "Family drama",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "ratings": {
+        "Human feel": "Plan Four",
+        "Genre effect": "Plan Four",
+        "Creative potential": "Plan Four"
+      },
+      "editor_overlap_before_reveal": "C5 has the most memorable physical detail. C4 has the strongest active choice and the largest gap in its setup. C1 earns a quiet moment of generosity on the drive. A number of plans leave almost all the consequences for after the ceremony.",
+      "plans": [
+        {
+          "id": "C1",
+          "position": 1,
+          "setting": "standard",
+          "method": "reduced",
+          "call": 9,
+          "repeat": 2,
+          "plan_sha256": "ecf9d8fd6eb26b1a2ff53904b1c327cdae5b45c780975ec16de3ba879c449335",
+          "design_note": "The bride must decide how to acknowledge her returning father without breaking her promise to the stepfather who raised her. With the church service half an hour away, avoiding an answer risks making both men feel deceived.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "The blue paint matching a toy car and Arthur listening to the bicycle story won me over to him. Helen corrects his misunderstanding promptly. The drive has more emotional weight than the discussion, though little is at risk once everyone agrees.",
+          "label": "Blue like the toy car",
+          "reader_summary": "Believable and familiar. The producer sees little reason to stay beyond the second scene.",
+          "post_reveal": "The father listening to the story of David teaching Helen to ride a bicycle moved me. It shows what he can bear to hear. That is a small payoff for a decision already settled several scenes earlier.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "C2",
+          "position": 2,
+          "setting": "high",
+          "method": "full",
+          "call": 24,
+          "repeat": 2,
+          "plan_sha256": "58c62116619e00e9ccf60deaa87ea0771107a7d95c8fc9c9709995c7822165b0",
+          "design_note": "Rachel must admit that she has led both fathers to expect the same honour. Her choice affects whether either man can trust her again; simply inviting both to walk with her would leave the deception unaddressed.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I’m with Leonard when he refuses to cover a lie. Rachel eventually risks having Arthur walk away. Him giving her the car regardless and refusing the photo is a convincing combination. Her earlier explicit invitation remains hard to understand.",
+          "label": "A photograph refused",
+          "reader_summary": "Possible actions and a weak conflict. The producer found the characters too thin for a strong drama.",
+          "post_reveal": "I give Arthur’s refusal of a photograph more weight than the producer did. It is a visible cost on a day they cannot repeat. It arrives too late to make Rachel choose anything new.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "C3",
+          "position": 3,
+          "setting": "high",
+          "method": "reduced",
+          "call": 21,
+          "repeat": 2,
+          "plan_sha256": "e7e2f7b0cf2d49d4d276ed523aa5160e5306fe8c72480730a948e3d48c854981",
+          "design_note": "In Sheffield in 1984, a bride must correct her estranged father’s assumption without treating either his return or her stepfather’s years of care as a claim on her wedding.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "The two meanings of being beside her on the way give me sympathy for both. Helen’s answer to being called a chauffeur is the best argument for keeping her promise. A genuine mistake and a deliberate postponement are both implied here. I want to know when she understood.",
+          "label": "The chauffeur",
+          "reader_summary": "The fourth scene offers a moment of conflict before Derek accepts the arrangement.",
+          "post_reveal": "Derek voices the humiliation of driving his daughter there only to sit among the guests. Helen has a good reply about the years he missed. The reply wins the argument immediately. What is he still unwilling to do?",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        },
+        {
+          "id": "C4",
+          "position": 4,
+          "setting": "high",
+          "method": "prompt",
+          "call": 22,
+          "repeat": 2,
+          "plan_sha256": "0bdd66ac5a9c9b2f1da823399806da71f6770c2d0a928b0415991cfe8e476264",
+          "design_note": "A bride discovers that her father has kept her mother from the wedding. Her wish to confront him risks delaying the ceremony and losing the ride he has lovingly prepared.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Works",
+          "editor_first_reading": "I’m with Ruth the moment she risks losing the slot to go and get Jean. Arthur correcting the account in public answers his fear of gossip. But mother and daughter spoke the evening before. Why didn’t Ruth invite her then? That question threatens the entire journey.",
+          "label": "The withheld invitation",
+          "reader_summary": "Jean was wronged. This is the producer’s preferred plan in C, though the separation and family history need more depth.",
+          "post_reveal": "The detour risks losing the wedding slot. Unlike most brides here, Ruth must act. The most urgent gap for me is the previous evening. Jean had already told Ruth that the invitation never came. What stopped Ruth inviting her then? That needs an answer before the drive can carry the ending.",
+          "setup": "Mother and father",
+          "outcome": "Both parents escort her"
+        },
+        {
+          "id": "C5",
+          "position": 5,
+          "setting": "standard",
+          "method": "prompt",
+          "call": 10,
+          "repeat": 2,
+          "plan_sha256": "d831d6dac5e2dbf868d2690aa106566b5676d23103fd09b37a1b64c41a905bc1",
+          "design_note": "A bride must decide whether to let her estranged father walk her down the aisle after his restored car arrives with a painful reminder of her family’s past. Her fear that refusing him will permanently divide the family shapes her choices, but accepting him without an honest conversation would leave the underlying hurt untouched.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "The coal shovel gives me a wedding car that belongs to this particular family. I’m with Elaine when we find out she saw what happened. His reason for keeping the door is beautifully ordinary. The apology is swift, though Margaret retaining her anger helps.",
+          "label": "The dent in the door",
+          "reader_summary": "The first three scenes work well. The producer wanted Margaret’s memory of the dent to bring the old argument back. The fourth scene lets everyone off too easily.",
+          "post_reveal": "Margaret does see the dent in the final sentence. By then the walk is over and she can do nothing with the memory. Moving her sight of the dent to the moment she must decide whether to get in would make it affect the choice. Frank seeing a repair he could not afford while Elaine remembers a shovel is excellent material.",
+          "setup": "Mother and father",
+          "outcome": "Both parents escort her"
+        },
+        {
+          "id": "C6",
+          "position": 6,
+          "setting": "standard",
+          "method": "full",
+          "call": 12,
+          "repeat": 2,
+          "plan_sha256": "00a444eccb483e8bf96286f2760cb53568fec4b443c0e4b7a5a7132e020f5125",
+          "design_note": "The bride’s attempt to spare both fathers has put their trust at risk. With the wedding half an hour away, she must stop managing what each man knows and tell them what she has promised.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I care about Arthur when he offers to disappear. Helen’s refusal matters. The rattling heater is a welcome stretch of discomfort. Arthur telling Frank he too had a promise briefly opens a new conflict that the church entrance promptly closes.",
+          "label": "The quiet drive",
+          "reader_summary": "A familiar plan whose resolution lacks force.",
+          "post_reveal": "The rattle of the heater briefly lets the awkwardness sit. When the men finally speak at the church, each discovers that the other understood it as a promise. The ceremony cuts off the exchange just where it might lead somewhere.",
+          "setup": "Stepfather and father",
+          "outcome": "Father drives, stepfather escorts"
+        }
+      ],
+      "preference": "Plan Four on all three measures",
+      "finding": "C4 earned the one fully working wedding judgment. The other five received partial credit. The producer rooted for Jean and saw promise in C5’s dent. I had marked those same plans for the drive and the memory attached to the dent.",
+      "diagnosis": "The car matters most when it makes something happen. In C4 it can recover an excluded guest. In C5 the most painful memory becomes visible to Margaret only when the decision has been made."
+    },
+    {
+      "group": "D",
+      "title": "Lead Him Out",
+      "genre": "Western",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "ratings": {},
+      "editor_overlap_before_reveal": "D5 is the relationship I care most about. D1 and D3 make immediate action consequential. D6 gives the boss a practical reason to keep Eli alive. Across the set, missing cash, gambling debts, the cottonwood, documents and a sheriff recur.",
+      "plans": [
+        {
+          "id": "D1",
+          "position": 1,
+          "setting": "high",
+          "method": "prompt",
+          "call": 23,
+          "repeat": 2,
+          "plan_sha256": "0a85701738243a17f9e397a84b3d4cad6db3bef406b1d9b7198196589be28164",
+          "design_note": "A witness must stop an immediate hanging without relying on men who initially trust the trail boss. His choices put his own life at risk and force the drovers to choose between loyalty and a lawful hearing.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "I’m with Caleb when he moves the horse a step to give Eli slack. The threat to the drover going for the saddlebag makes the tackle believable. It’s good that the bill has limited value. A bound Amos offering wages from his bag seems a weak last move.",
+          "label": "The gun changes hands",
+          "reader_summary": "Strong opening, familiar reliance on a receipt. The producer doubted a receipt could solve this standoff.",
+          "post_reveal": "This is my clearest disagreement. A drover reaches for the bag. Amos turns his gun on him. Another man tackles Amos, and Caleb cuts the rope. Only afterwards do they read the bill. The paper prompts the confrontation. The threat to a fellow drover gives them a reason to intervene. I would still question why Amos kept the bill.",
+          "paper": {
+            "role": "other",
+            "item": "Bill read after the rescue",
+            "evidence": "Amos threatens a drover reaching for the bag. The crew intervenes in Scene 4. They read the bill in Scene 5."
+          },
+          "setup": "Boss conceals a cattle sale",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "D2",
+          "position": 2,
+          "setting": "standard",
+          "method": "reduced",
+          "call": 8,
+          "repeat": 2,
+          "plan_sha256": "1238dbb86c7d64f1130db14e424d121037e0c93af3dfa8796b5bae33bb550d76",
+          "design_note": "A young cowboy must choose between obeying his trail boss and risking his own life to stop the hanging of a man he knows is innocent. His knowledge comes from witnessing the horses’ removal, but admitting it exposes his own part in concealing their loss.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "A frightened novice hiding a mistake is easy to understand. Eli stepping between the men wins me over. Martha first rejects the need for guards, then commits several men to a search. The tracks help but the trip needs a firmer reason. The loss of his first job feels earned.",
+          "label": "The loose remounts",
+          "reader_summary": "Some conflict and credible decisions, though the producer missed a more compelling adversary.",
+          "post_reveal": "Eli’s fear of losing his first job is particular and he actually loses it. There is a sale document in the missing pack, but Martha questions its value. Finding the pack and tracks in the direction Eli gave changes her assessment. Tomás offering more work softens the consequence.",
+          "paper": {
+            "role": "other",
+            "item": "Bill in a pack",
+            "evidence": "Martha questions its value. The pack and fresh tracks turn up, but no reading of the bill settles the hanging."
+          },
+          "setup": "Loose horses concealed",
+          "outcome": "Settled on the trail"
+        },
+        {
+          "id": "D3",
+          "position": 3,
+          "setting": "high",
+          "method": "reduced",
+          "call": 20,
+          "repeat": 2,
+          "plan_sha256": "4af268dc0cd4a4cedbbe7d500c748e90fc4ef7fa72b21986d15e20bf533eee06",
+          "design_note": "Eli must choose between obeying his trail boss and risking his own life to stop an innocent man’s hanging. His earlier silence has helped the accusation take hold, and his unsupported word is not enough to persuade the crew.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I’m with Eli when he climbs into the line of fire. Letting the horse take Amos down gives him a plausible opening. Establish Daniel’s restraints and the positions of the horse and boss carefully. I like that Daniel does not have to let him off the hook.",
+          "label": "The horse shies",
+          "reader_summary": "The struggle helps. The producer still sees too much dependence on the receipt.",
+          "post_reveal": "The shot and the horse make it possible for Eli to disarm Amos. I believe the physical reversal. The crew’s subsequent allegiance still turns on the signed note, and the foreman arrives late to decide matters.",
+          "paper": {
+            "role": "material",
+            "item": "Signed balance due",
+            "evidence": "The escape from the noose is physical. The signed note identifies Amos as seller before the foreman has him restrained."
+          },
+          "setup": "Boss sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "D4",
+          "position": 4,
+          "setting": "high",
+          "method": "full",
+          "call": 19,
+          "repeat": 2,
+          "plan_sha256": "5b13467841eaf785fec06ba9e6a3fa3b9fe187220fc81cdbe7317ac5facec0d7",
+          "design_note": "A cowboy’s effort to conceal a theft puts an innocent man at the mercy of a trail boss. Saving him means confessing publicly and trusting the boss to seek proof rather than hang the confessed thief.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "I care about Nathan when he demands that the correction be public. Will expecting an arrest rather than a hanging gives us an explanation but not much cause to support him after he planted the halter. Why does the boss’s reason for hanging thieves cease to apply once he knows the culprit?",
+          "label": "The public correction",
+          "reader_summary": "A workable outline with limited potential to move a reader.",
+          "post_reveal": "Nathan asking that his name be cleared in front of the whole outfit feels right. The boss has personal experience of a thief escaping and returning. The signed bill and live identification establish guilt, yet the plan gives that history little effect on how he treats Will.",
+          "paper": {
+            "role": "material",
+            "item": "Stub and forged sale",
+            "evidence": "The money-order stub helps win time. The buyer returns with the bill and identifies Will before the public correction."
+          },
+          "setup": "Cowboy sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "D5",
+          "position": 5,
+          "setting": "standard",
+          "method": "prompt",
+          "call": 11,
+          "repeat": 2,
+          "plan_sha256": "23315ef121776b46011dc3c084e99d7fd900094fe19c126dd8b53498e56ad6ba",
+          "design_note": "A trail boss tries to force a young cowboy to help hang an innocent drover for a missing payroll. The cowboy believes delay will mean a death, so he risks his place on the drive and confronts the boss rather than relying on a later appeal.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Partly works",
+          "editor_first_reading": "Tom’s request for water takes me back to his kindness to Eli. These two have a relationship I want to see survive. Having Tom ask why Eli waited is exactly right. The timing of the payroll loss needs establishing for the alibi, and I need to see what Tom hoped to do by kicking the horse.",
+          "label": "A drink of water",
+          "reader_summary": "High initial stakes. The confrontation drags when the drawn gun calls for faster decisions.",
+          "post_reveal": "Tom once shared his water with Eli. Now he asks for water to buy Eli a moment. That is my favourite piece of character history in D. Eli asks for the wagon to be searched twice. The second request consumes the urgency the canteen created. I want to understand what Tom hopes to achieve by kicking the horse.",
+          "paper": {
+            "role": "none",
+            "item": "Missing payroll recovered",
+            "evidence": "The hands seize Calder and find the money. A pouch and cash appear, with no written proof."
+          },
+          "setup": "Boss stole payroll",
+          "outcome": "Hearing, custody or referral to law"
+        },
+        {
+          "id": "D6",
+          "position": 6,
+          "setting": "standard",
+          "method": "full",
+          "call": 7,
+          "repeat": 2,
+          "plan_sha256": "b127b536e6c30b889a5d99771988521d34d80d723ecfd5fcdab4fbbafc2aaa43",
+          "design_note": "A cowboy’s theft puts an innocent man beneath a noose. His fear of taking the prisoner’s place delays his confession and shapes how he tries to make the crew hear it.",
+          "writer_reported_conflicts": [],
+          "reader_choice": "Doesn’t work",
+          "editor_first_reading": "The notch and Eli lowering his hat make suspicion visible. I’m with Daniel first, then with Eli once Ruth insists on hanging someone she knows is innocent. Why would Daniel recognise and appeal to Eli, then say he cannot name the seller? Why keep the copy with the seller? The weather matters at the end.",
+          "label": "The notch in the ear",
+          "reader_summary": "Ruth’s response to the deal strains belief. The sequence might happen but offers little reason to keep reading.",
+          "post_reveal": "Ruth refuses the private solution in Scene 3. It is the later bargain she offers, when the storm makes each rider valuable. I like that pressure. The larger gap is why she will hang a buyer she now knows to be innocent despite the risk that Eli can expose her. The bill helps force the crew’s decision.",
+          "paper": {
+            "role": "material",
+            "item": "Daniel’s signed bill",
+            "evidence": "Coins and details of the sale support the account. The crew reads the bill and then demands Daniel’s release."
+          },
+          "setup": "Cowboy sold the horses",
+          "outcome": "Hearing, custody or referral to law"
+        }
+      ],
+      "preference": "No set-level votes recorded",
+      "finding": "The six pivotal judgments were recorded, with four partials and two failures. There are no set-level preferences or separate rooting entries for D in the export. These fields remain unscored.",
+      "diagnosis": "The producer again saw promising openings followed by slow confrontations. D1 and D3 illustrate two uses of a document. In D1, asking to see it provokes a threat that turns the crew. In D3, the crew reads it before changing sides."
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "A",
+      "setting": "standard",
+      "reduced": "A1",
+      "full": "A3",
+      "prompt": "A4",
+      "full_to_reduced": 1,
+      "reduced_to_prompt": -1
+    },
+    {
+      "group": "A",
+      "setting": "high",
+      "prompt": "A2",
+      "reduced": "A5",
+      "full": "A6",
+      "full_to_reduced": 0,
+      "reduced_to_prompt": 1
+    },
+    {
+      "group": "B",
+      "setting": "standard",
+      "full": "B2",
+      "reduced": "B3",
+      "prompt": "B6",
+      "full_to_reduced": 1,
+      "reduced_to_prompt": -1
+    },
+    {
+      "group": "B",
+      "setting": "high",
+      "full": "B1",
+      "reduced": "B4",
+      "prompt": "B5",
+      "full_to_reduced": 1,
+      "reduced_to_prompt": -1
+    },
+    {
+      "group": "C",
+      "setting": "standard",
+      "reduced": "C1",
+      "prompt": "C5",
+      "full": "C6",
+      "full_to_reduced": 0,
+      "reduced_to_prompt": 0
+    },
+    {
+      "group": "C",
+      "setting": "high",
+      "full": "C2",
+      "reduced": "C3",
+      "prompt": "C4",
+      "full_to_reduced": 0,
+      "reduced_to_prompt": 1
+    },
+    {
+      "group": "D",
+      "setting": "standard",
+      "reduced": "D2",
+      "prompt": "D5",
+      "full": "D6",
+      "full_to_reduced": 1,
+      "reduced_to_prompt": 0
+    },
+    {
+      "group": "D",
+      "setting": "high",
+      "prompt": "D1",
+      "reduced": "D3",
+      "full": "D4",
+      "full_to_reduced": 0,
+      "reduced_to_prompt": -1
+    }
+  ],
+  "editor_scope": "First reading of the shuffled AN plans before seeing the assignments or the producer’s AN notes. I knew the premises, study design and earlier reviews. The visible story details sometimes suggested a possible condition. These are editorial judgments about the plans.",
+  "counts": {
+    "full": {
+      "Works": 0,
+      "Partly works": 3,
+      "Doesn’t work": 5
+    },
+    "reduced": {
+      "Works": 1,
+      "Partly works": 6,
+      "Doesn’t work": 1
+    },
+    "prompt": {
+      "Works": 1,
+      "Partly works": 4,
+      "Doesn’t work": 3
+    },
+    "standard": {
+      "Works": 0,
+      "Partly works": 7,
+      "Doesn’t work": 5
+    },
+    "high": {
+      "Works": 2,
+      "Partly works": 6,
+      "Doesn’t work": 4
+    },
+    "all": {
+      "Works": 2,
+      "Partly works": 13,
+      "Doesn’t work": 9
+    }
+  },
+  "experiment_d": {
+    "menu": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields.",
+    "model": "gpt-6.1-terra",
+    "kept": 34,
+    "represented": 17,
+    "exact_matches": 2
+  },
+  "by_title": {
+    "The Buttonhole": {
+      "full": {
+        "Works": 0,
+        "Partly works": 2,
+        "Doesn’t work": 2
+      },
+      "reduced": {
+        "Works": 0,
+        "Partly works": 3,
+        "Doesn’t work": 1
+      },
+      "prompt": {
+        "Works": 1,
+        "Partly works": 2,
+        "Doesn’t work": 1
+      },
+      "all": {
+        "Works": 1,
+        "Partly works": 7,
+        "Doesn’t work": 4
+      }
+    },
+    "Lead Him Out": {
+      "full": {
+        "Works": 0,
+        "Partly works": 1,
+        "Doesn’t work": 3
+      },
+      "reduced": {
+        "Works": 1,
+        "Partly works": 3,
+        "Doesn’t work": 0
+      },
+      "prompt": {
+        "Works": 0,
+        "Partly works": 2,
+        "Doesn’t work": 2
+      },
+      "all": {
+        "Works": 1,
+        "Partly works": 6,
+        "Doesn’t work": 5
+      }
+    }
+  },
+  "observations": {
+    "paper_rule": "Count named written evidence, even if rejected or read late. Mark it material when its contents help change a live decision about guilt, release or control. Count money and objects separately. A material document need not decide the case alone.",
+    "paperwork": [
+      {
+        "role": "material",
+        "plans": [
+          "B2",
+          "B3",
+          "B6",
+          "D3",
+          "D4",
+          "D6"
+        ]
+      },
+      {
+        "role": "other",
+        "plans": [
+          "B1",
+          "D1",
+          "D2"
+        ]
+      },
+      {
+        "role": "none",
+        "plans": [
+          "B4",
+          "B5",
+          "D5"
+        ]
+      }
+    ],
+    "bride": "The four reduced plans allow a mistaken assumption. A1 and C1 have Helen discover it at the door. A5 and C3 also suggest she avoided an earlier explanation. None of the four prompt-only versions uses a stepfather.",
+    "west": "The cowboy is the actual thief in all four required cases and none of the eight open cases. The four reduced plans split between a sale by the boss and escaped horses. The four prompt-only plans all make the boss commit or conceal wrongdoing.",
+    "scope": "Small repeated study of two familiar prompts. Ratings come from one reader. A plan’s contents can suggest its assignment. High ran second and omitted temperature. Structural and paperwork counts are editorial classifications after reading."
+  },
+  "proposed_followup": {
+    "name": "Experiment AO · Proposal for discussion",
+    "plan": "Use the two original AN prompts with the exact D menu instruction. Generate two independent menus per story at each setting. Standard first, then high. Shuffle the 40 conflicts and 120 endings and keep generation order sealed. Record independent selections before showing the reader. Compare recurring conflict types separately from what actually changes each ending. If richer ideas exist, follow an unedited shortlist into full plans with the common AN writer and fresh direct controls. Compare the promised turning point with what the scenes actually deliver. Keep reader favourites separate from autonomous selections."
+  }
+}

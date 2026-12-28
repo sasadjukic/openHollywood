@@ -1,0 +1,341 @@
+{
+  "study": "Experiment AN - creative freedom",
+  "date": "2026-12-27",
+  "status": "generation, blind reading and audit complete",
+  "local_record_directory": "data/diagnostics/terra-creative-freedom-an-2026-12-27",
+  "protocol_sha256": "039b9984d29d236be9870b69ec3144873e6409f9b084b2bae62eb0d4459232ae",
+  "models": {
+    "standard": "gpt-6.1-terra",
+    "high": "gpt-6.1-terra"
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "limits": {
+    "seconds_per_call": 300,
+    "calls": 24,
+    "technical_retries": 0,
+    "max_concurrent": 3,
+    "provider_usd": "1.20",
+    "per_plan": "0.05",
+    "per_batch": "0.60",
+    "unreceipted": "full slot"
+  },
+  "pricing_version": "openai-standard-2026-11-28",
+  "usage": {
+    "standard": {
+      "calls": 12,
+      "valid": 12,
+      "receipts": 12,
+      "missing": 0,
+      "input": 8276,
+      "cached": 0,
+      "output": 12525,
+      "reasoning": 0,
+      "reported_reasoning_calls": 12,
+      "median_generation_ms": 19417.5,
+      "total_generation_ms": 225326,
+      "estimated_usd": "0.07297",
+      "counted_usd": "0.07297",
+      "calls_with_reasoning": 0,
+      "reasoning_range": [
+        0,
+        0
+      ],
+      "by_method": {
+        "full": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2856,
+          "cached": 0,
+          "output": 4110,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 19768.0,
+          "total_generation_ms": 76508,
+          "estimated_usd": "0.02412",
+          "counted_usd": "0.02412"
+        },
+        "reduced": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2816,
+          "cached": 0,
+          "output": 4092,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 19474.0,
+          "total_generation_ms": 74827,
+          "estimated_usd": "0.02398",
+          "counted_usd": "0.02398"
+        },
+        "prompt": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2604,
+          "cached": 0,
+          "output": 4323,
+          "reasoning": 0,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 18411.5,
+          "total_generation_ms": 73991,
+          "estimated_usd": "0.02487",
+          "counted_usd": "0.02487"
+        }
+      }
+    },
+    "high": {
+      "calls": 12,
+      "valid": 12,
+      "receipts": 12,
+      "missing": 0,
+      "input": 8276,
+      "cached": 0,
+      "output": 26092,
+      "reasoning": 14412,
+      "reported_reasoning_calls": 12,
+      "median_generation_ms": 41179.0,
+      "total_generation_ms": 479207,
+      "estimated_usd": "0.140805",
+      "counted_usd": "0.140805",
+      "calls_with_reasoning": 12,
+      "reasoning_range": [
+        761,
+        1652
+      ],
+      "by_method": {
+        "full": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2856,
+          "cached": 0,
+          "output": 8172,
+          "reasoning": 4317,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 36292.0,
+          "total_generation_ms": 146681,
+          "estimated_usd": "0.04443",
+          "counted_usd": "0.04443"
+        },
+        "reduced": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2816,
+          "cached": 0,
+          "output": 8791,
+          "reasoning": 4832,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 38656.0,
+          "total_generation_ms": 160391,
+          "estimated_usd": "0.047475",
+          "counted_usd": "0.047475"
+        },
+        "prompt": {
+          "calls": 4,
+          "valid": 4,
+          "receipts": 4,
+          "missing": 0,
+          "input": 2604,
+          "cached": 0,
+          "output": 9129,
+          "reasoning": 5263,
+          "reported_reasoning_calls": 4,
+          "median_generation_ms": 42340.0,
+          "total_generation_ms": 172135,
+          "estimated_usd": "0.0489",
+          "counted_usd": "0.0489"
+        }
+      }
+    },
+    "total": {
+      "calls": 24,
+      "valid": 24,
+      "receipts": 24,
+      "missing": 0,
+      "input": 16552,
+      "cached": 0,
+      "output": 38617,
+      "reasoning": 14412,
+      "reported_reasoning_calls": 24,
+      "median_generation_ms": 25003.5,
+      "total_generation_ms": 704533,
+      "estimated_usd": "0.213775",
+      "counted_usd": "0.213775"
+    }
+  },
+  "technical_retries": 0,
+  "checks": {
+    "offline_fixture_calls": 24,
+    "original_prompts": 2,
+    "full_requests_match_AM_general": 8,
+    "reduced_requests_single_sentence_omitted": 8,
+    "prompt_only_requests": 8,
+    "matched_three_way_comparisons": 8,
+    "standard_verified_before_high": true,
+    "independent_contexts": true,
+    "reader_contains_no_added_situation_or_assignments": true,
+    "producer_review_pending": true,
+    "creative_assessment_pending": true,
+    "plans": 24,
+    "cast_records": 72,
+    "scenes": 120,
+    "distinct_plans": 24,
+    "viewpoint_mismatches": 0,
+    "prompt_conflicts_reported": 0,
+    "distinct_names_within_plan": 24,
+    "words": [
+      503,
+      703
+    ]
+  },
+  "offline_chrome": {
+    "passed": true,
+    "fields_verified": "Four sets, 24 plans, 72 cast records and 120 scenes, including turns and outcomes.",
+    "widths": [
+      1440,
+      1280,
+      1120,
+      1024,
+      900,
+      768,
+      640,
+      390,
+      320
+    ],
+    "tested": [
+      "modes",
+      "plan order",
+      "navigation",
+      "scene jumps",
+      "per-plan pivotal choice, sympathy, conflict and overall notes",
+      "session storage",
+      "copy, fallback and download",
+      "print",
+      "no external requests"
+    ]
+  },
+  "public_sha256": {
+    "README.md": "5a5b7c7d8a5e911befd1b1a21f536a24fe85cd7ea8aceecf64e435df97777457",
+    "reader.html": "b3f03706c14b2698b5b72e909bf59d3fb14386e71b1c7fcb272d06ec23091fea",
+    "plans.json": "133261c9aa80a1b94f9decb16fee5a64f674915984b820ffd25341bf468402ee",
+    "reveal.html": "7984dc4c10ab77ad0dcafd1093ce8e26df59b4419e71e8f3ff477ac4a47abeb2",
+    "reveal.json": "862f56c92e6b9ea7a93848d25a7ea1412851f01f649b2efb0b16ac679ecb74a6"
+  },
+  "local_sha256": {
+    "protocol.json": "039b9984d29d236be9870b69ec3144873e6409f9b084b2bae62eb0d4459232ae",
+    "design.json": "5ccbe561b05cea9b8c8b6585c4070245381a07cda35ff4c9228bdc8b4eabc3bf",
+    "source.json": "93d92bb0eb7947180af77d3bc84e8f2e81bb650cae7e7d840a44358168ba0b09",
+    "situations.json": "33d118c35d4c3df1134be3b0d4d67db4d99d81fd0210eb1c6736a9bc28ef5c66",
+    "criteria.json": "0a8875b01c022f1ee87689f2088888aae8b12501e384e3cb19084f821fa3ef0f",
+    "records.json": "9f996524b05fbc0731b779db4b0b0d3d5c7dd7ec4a54278140263ec68822c98d",
+    "key.json": "ac2868bf9f7d0e17c88638989222ee3dd25c0391fdcaabc5a53c363f6a6b8310",
+    "study.py": "6ca5e846b562603f525d551101b4dd30d7e518b0e601ada85faec762bec0d719",
+    "audit.py": "512054bfb5ff9aa2e68bc56434696f0b60b85c82bdeac5f9f2abc94d9dd29a8a",
+    "standard.complete.json": "2c5dee66b3a5da8f54e21d01c4416ac97e613b7e233210fd9072a9430b2c95fc",
+    "standard.verified.json": "a43565d3dbf7f899624a16d66e2fed7c4a16fc38623201db1867c1656176d4ea",
+    "high.complete.json": "cc955cd78515c32a8c3cdbdd503dae8cd6d24fd7d3fa17660ad93f0f22bdf162",
+    "reader-template.html": "13f1f9361f26eb8611ae4936723d11cc037fa02023a7fa298a3275ac2ae82486",
+    "reader-test.cjs": "486da1fd8687de83042a943abe6a0f3e65a3691c21025f0c4861432d291bd5ae",
+    "editor-first-reading.json": "204136123e3545769eceba6cd27274876349cb6924957ee3c9e3cf194d0157c4"
+  },
+  "review": {
+    "date": "2026-12-28",
+    "producer_notes_sha256": "89cf1a66f8599c28b2a2f6ba1df485f411a1279fc33af000353fa477a3f9ffcb",
+    "review_calls": 0,
+    "notes_verified": {
+      "overall": 24,
+      "pivotal": 24,
+      "scene": 108,
+      "characters": 2,
+      "rooting": 16,
+      "conflict": 22,
+      "group_ratings": 9,
+      "worth_keeping": 4
+    },
+    "verified_comparisons": 8,
+    "verified_assignments_and_design_notes": 24,
+    "verified_editor_first_readings": 24,
+    "verified_ratings": {
+      "full": {
+        "Works": 0,
+        "Partly works": 3,
+        "Doesn’t work": 5
+      },
+      "reduced": {
+        "Works": 1,
+        "Partly works": 6,
+        "Doesn’t work": 1
+      },
+      "prompt": {
+        "Works": 1,
+        "Partly works": 4,
+        "Doesn’t work": 3
+      },
+      "standard": {
+        "Works": 0,
+        "Partly works": 7,
+        "Doesn’t work": 5
+      },
+      "high": {
+        "Works": 2,
+        "Partly works": 6,
+        "Doesn’t work": 4
+      },
+      "all": {
+        "Works": 2,
+        "Partly works": 13,
+        "Doesn’t work": 9
+      }
+    },
+    "unscored_group": "D",
+    "original_blind_files_unchanged": true,
+    "offline_reveal_checks": {
+      "passed": 868,
+      "linked_files_and_targets": 9,
+      "failed": 0,
+      "widths": [
+        1440,
+        1080,
+        765,
+        390,
+        320
+      ],
+      "test_sha256": "01809245cff3d64a2a178fdffc1604ff7f2dea6d667113085113f5e7ef9b8f79"
+    },
+    "generation_snapshot_sha256": {
+      "generation-README.md": "c6814a32832e30f10e23e5e25d45a5e187d0dc3b211f2e0c12137ac92b009982",
+      "generation-verification.json": "7483a8c000577a2780a256b5b7d1adfd9f88c22b0c5857731681011a856c5933"
+    },
+    "experiment_d_source_sha256": {
+      "protocol.json": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+      "comparison.json": "dd1b2069f67bd670a0839213a999a960101282d48803d11570422a7515c69fb0",
+      "producer-review.md": "73633d5e6333a6a49ce6947969485863e489265fc50c789e88ad36aced7557e0",
+      "paid.md": "04ba25c5a31f11db8bb5df85a8c27350e6f27d81e80dc84eb43cfbc015f6894b",
+      "gate.md": "7be791b3f78cb53d8c2f6778b6424d5b76f8d0c5e1ab65626f0b68d2518fd7ee"
+    },
+    "experiment_f_source_sha256": "8746ec4ff0d462584c587537c69c38749d0590e42be2bb8d10486af3d0ba62af"
+  }
+}
