@@ -1,0 +1,111 @@
+{
+  "study": "Experiment AO",
+  "verified": 16,
+  "receipts": 16,
+  "retries": 0,
+  "unreceipted_usd": "0",
+  "cap_usd": "0.48",
+  "estimated_usd": "0.05537625",
+  "batches": {
+    "standard": {
+      "menu": {
+        "calls": 4,
+        "input": 1428,
+        "output": 2536,
+        "cached": 0,
+        "reasoning": 0,
+        "usd": "0.0144650"
+      },
+      "selection": {
+        "calls": 4,
+        "input": 3003,
+        "output": 210,
+        "cached": 0,
+        "reasoning": 0,
+        "usd": "0.00480375"
+      }
+    },
+    "high": {
+      "menu": {
+        "calls": 4,
+        "input": 1428,
+        "output": 5515,
+        "cached": 0,
+        "reasoning": 1864,
+        "usd": "0.0293600"
+      },
+      "selection": {
+        "calls": 4,
+        "input": 3866,
+        "output": 383,
+        "cached": 0,
+        "reasoning": 169,
+        "usd": "0.00674750"
+      }
+    }
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "protocol_sha256": "e0152a8d19149fb79c4cfdec83d3d6eb162281dcb9d0e71e622aab31513deeba",
+  "previous_D_protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+  "previous_AN_protocol_sha256": "039b9984d29d236be9870b69ec3144873e6409f9b084b2bae62eb0d4459232ae",
+  "reader_key_sha256": "22f23dae774161b64e53598ca3a167b7e0208abf17ff740d18a4ee1724c863aa",
+  "private_record_sha256": "224d2e56515152eb8d3dd12336c0ed2fc87c56af2a7a85e0e9cba10497a15fba",
+  "criteria_sha256": "c9519d35917a01c40b994227ea0d7f95da98bb93b6a33173ae2316a4eae03025",
+  "verification_seals": {
+    "standard": "8e8f1f239b0d57c4afc911a0752538b8a4b277d8320e84eab9dc53fcefc79110",
+    "high": "37e5ac7ca4c37fdeacb4c7fcde1eb9a63fd992c8730e2fa4f89e86f371bedfb5"
+  },
+  "inputs": [
+    "1fa14559216b40b7d87332a853731abde29ec79b6efd7a9832932a8c8be4cea8",
+    "9640558bb5aa620d75e1bad2fa73e074743712863e44fd2c1560e63d7cfafb8f"
+  ],
+  "checks": [
+    "All standard calls verified before the high batch began",
+    "Same menu and selection instructions and response schemas as D",
+    "Original AN writing prompts only",
+    "All requests reconstructed including shuffled parent menu, provider settings, schema and input digests",
+    "Each displayed label and option checked against its selector input and source",
+    "All 16 provider receipts and costs reconciled",
+    "No decision or order key in blind files"
+  ],
+  "blind_files": {
+    "reader.html": "5478d9a43fdd8ec4bc43ad813e28afe36575b173b3f0e2a165582b3893d61ada",
+    "menus.json": "ea0139ed3ea2908259ba03ffa3bd99293043333a2d303fe7d350e47f317a7cd9"
+  },
+  "first_reading_sha256": "9120392a8aae4e9ac35054ebd2d6fc1e35621b993daf5f996e2b1ad46cc3fe57",
+  "browser_checks": {
+    "mode": "offline local Chrome",
+    "widths_px": [
+      1440,
+      1024,
+      390
+    ],
+    "sets": 8,
+    "conflicts": 40,
+    "endings": 120,
+    "passed": [
+      "verbatim displayed texts and labels",
+      "selection and conflict only",
+      "notes across eight sets, clearing and session reload",
+      "simulated clipboard and fallback",
+      "downloaded file contents",
+      "print visibility"
+    ]
+  }
+}

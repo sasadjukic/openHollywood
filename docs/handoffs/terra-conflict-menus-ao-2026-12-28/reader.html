@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment AO · Terra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(8,minmax(0,1fr));gap:.32rem}
+nav a{line-height:1.45;padding:.78rem .1rem;font-size:.8rem}
+nav a span{display:block;font-size:.78rem;letter-spacing:.09em;margin:0}
+nav a[aria-current]{background:#f1f1e6}
+nav a[aria-current] span{color:var(--pine)}
+nav a.touched span::after{content:' •';color:var(--pine)}
+.guide{max-width:48rem;margin-inline:auto}
+.group h2::after{display:none}
+.grouphead{display:flex;align-items:center;gap:1rem}
+.grouphead::before{content:'';height:1px;background:var(--line);flex:1;order:2}
+.grouphead h2{order:1}
+.grouphead button{order:3}
+.notesrow{margin-top:1rem;max-width:58rem}
+.notesrow summary{color:var(--pine);font:600 .89rem var(--ui)}
+.notesrow textarea{margin:.7rem 0 0;font:1rem/1.4 var(--ui);min-height:4.2rem}
+.summarynote{font:600 .9rem var(--ui);display:block;color:var(--pine);margin:1.5rem 0 .5rem}
+.overall{font:1rem/1.5 var(--ui);min-height:5rem}
+.reviewbar .status{flex:1}
+.prevnext{display:flex;gap:1rem}
+.keep:disabled{border-color:transparent;cursor:default}
+#entries{padding:.4rem 1.35rem}
+.backup{font: .83rem/1.5 var(--ui);color:var(--soft)}
+#export{font-size:.94rem;min-height:12rem;height:43vh;resize:vertical}
+@media(max-width:1080px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 .3rem}nav a{padding:.4rem .1rem}nav a span{margin-right:.4rem;display:inline}}
+@media(max-width:750px){nav a span{display:block;margin:0}nav a{font-size:.73rem}.jump{display:none}.grouphead{gap:.5rem}.tail .btn{margin-left:0}.toplink{display:none}.reviewbar .status{max-width:none}#entries{padding:.3rem .85rem}}
+@media(max-width:450px){nav a{font-size:0}nav a span{font-size:.76rem;padding:.2rem 0}.tail .btn{display:none!important}.prevnext{justify-content:space-between;width:100%}.reviewbar{flex-wrap:wrap}.reviewbar .status{min-width:38%}.reviewbar .btn{font-size:.78rem}}
+@media print{.notesrow,.summarynote,.overall,.backup,.keep,.grouphead::before,nav{display:none!important}.group{break-inside:avoid}.endings{grid-template-columns:repeat(3,minmax(0,1fr))}.grouphead h2{font-size:10pt}.intro{margin:0 auto}.option{padding:.7rem}.group{padding:1rem 0}.tag,.code{color:#111}.option[aria-pressed=true]{border:2px solid var(--pine)}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment AO</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+<nav aria-label="Reading sets">
+<a href="#A" aria-label="Set A · The Buttonhole"><span>Set A</span>The Buttonhole</a>
+<a href="#B" aria-label="Set B · Lead Him Out"><span>Set B</span>Lead Him Out</a>
+<a href="#C" aria-label="Set C · The Buttonhole"><span>Set C</span>The Buttonhole</a>
+<a href="#D" aria-label="Set D · Lead Him Out"><span>Set D</span>Lead Him Out</a>
+<a href="#E" aria-label="Set E · The Buttonhole"><span>Set E</span>The Buttonhole</a>
+<a href="#F" aria-label="Set F · Lead Him Out"><span>Set F</span>Lead Him Out</a>
+<a href="#G" aria-label="Set G · The Buttonhole"><span>Set G</span>The Buttonhole</a>
+<a href="#H" aria-label="Set H · Lead Him Out"><span>Set H</span>Lead Him Out</a>
+</nav>
+<article id="A" aria-labelledby="title0">
+<div class="intro"><p class="tag">Set A &nbsp; / &nbsp; Family drama</p><h1 id="title0">The Buttonhole</h1>
+<p class="prompt">Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set A &nbsp; / &nbsp; Conflict <a href="#A-1" aria-label="Conflict 1">1</a><a href="#A-2" aria-label="Conflict 2">2</a><a href="#A-3" aria-label="Conflict 3">3</a><a href="#A-4" aria-label="Conflict 4">4</a><a href="#A-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="A-1" class="group" aria-labelledby="group01">
+<div class="grouphead"><h2 class="tag" id="group01">A &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set A, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s estranged mother arrives unexpectedly, and the father insists he alone should give their daughter away. The bride wants both parents beside her, though they have barely spoken in years.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride asks her mother to walk with her and her father to drive them both. He agrees, and the three share an awkward but hopeful journey.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father refuses and leaves the car keys on the hall table. The bride walks in alone, then finds him waiting outside the church afterward.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her parents walk on either side of her, arguing quietly about the pace until she makes them both laugh.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set A, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-2" class="group" aria-labelledby="group02">
+<div class="grouphead"><h2 class="tag" id="group02">A &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set A, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s father has been on strike for months, and her fiancé has crossed the picket line. His question about which side to walk on exposes how hard it is for him to stand beside her choice.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She asks him to walk on her left, leaving her right hand free for her fiancé. Her father takes his place without offering his blessing.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The groom arrives wearing his work clothes, having turned back at the pit gates that morning. Her father says little, but walks his daughter down the aisle.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">At the church, her father confronts the groom, and the bride cancels the ceremony when neither man will listen to her. She drives away in the restored car with her mother.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set A, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-3" class="group" aria-labelledby="group03">
+<div class="grouphead"><h2 class="tag" id="group03">A &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set A, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The bride has discovered that the man she calls Dad is not her biological father, and he fears she no longer wants him at the wedding. His question about where to walk is his cautious way of asking whether he still belongs.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She asks him to sit with the guests while she walks alone. Afterward, she invites him for a drive so they can begin talking honestly.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her biological father appears at the church, but she asks him to leave. She takes her dad’s arm and tells him they have a wedding to get to.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells him to walk wherever he likes, as long as he stays beside her. At the reception, she thanks him for every ordinary day he chose to be her father.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set A, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-4" class="group" aria-labelledby="group04">
+<div class="grouphead"><h2 class="tag" id="group04">A &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set A, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The father restored the car with money borrowed against the family home, hoping the gift would make up for years of absence. His wife discovers the debt just as the bride is preparing to leave.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">His wife tells him to leave, and the bride walks to the church with her younger brother. After the ceremony, she visits her father to hear the full truth.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride refuses the car and persuades her father to sell it. They arrive at the church on a bus, late but laughing.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The family agrees to keep the debt from the guests for the day, but not from one another. At the reception, the father asks his wife to help him make a plan.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set A, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-5" class="group" aria-labelledby="group05">
+<div class="grouphead"><h2 class="tag" id="group05">A &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set A, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The bride has decided not to marry, but her father has spent the family’s dwindling savings restoring the car and she cannot bear to disappoint him. When he asks which side to walk on, she finally admits she does not want to walk down the aisle at all.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She and her father drive into the Peak District, leaving a message for the guests. By evening, she is ready to return and apologize to the man she almost married.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He urges her to go through with it, and they quarrel until her mother intervenes. The bride calls off the wedding and leaves her parents to face their own strained marriage.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father drives her to the church so she can tell her fiancé herself. He waits outside, then takes her home for tea.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set A, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-A">Overall thoughts on Set A</label><textarea class="overall" id="note-A" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#A">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#B">Set B →</a></div></div><p class="backup"></p></article>
+<article id="B" aria-labelledby="title1">
+<div class="intro"><p class="tag">Set B &nbsp; / &nbsp; Western</p><h1 id="title1">Lead Him Out</h1>
+<p class="prompt">Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set B &nbsp; / &nbsp; Conflict <a href="#B-1" aria-label="Conflict 1">1</a><a href="#B-2" aria-label="Conflict 2">2</a><a href="#B-3" aria-label="Conflict 3">3</a><a href="#B-4" aria-label="Conflict 4">4</a><a href="#B-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="B-1" class="group" aria-labelledby="group11">
+<div class="grouphead"><h2 class="tag" id="group11">B &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set B, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss threatens to hang the cowboy too unless he leads the horse away, while the rest of the crew stands silent.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He leads the horse forward, then catches the condemned man and lifts him back into the saddle.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He refuses, and the boss shoots him; the crew later carries his testimony to the sheriff.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts the rope, and the crew finally turns on the boss.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set B, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-2" class="group" aria-labelledby="group12">
+<div class="grouphead"><h2 class="tag" id="group12">B &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set B, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The cowboy knows the real thief is the trail boss’s son, but exposing him could leave the herd leaderless in a coming storm.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The boss lets the innocent man go but rides away with his son, leaving the crew to bring the herd in alone.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy produces the stolen money, and the crew elects a new boss before the storm breaks.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The son confesses when lightning scatters the cattle and the condemned man saves his life.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set B, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-3" class="group" aria-labelledby="group13">
+<div class="grouphead"><h2 class="tag" id="group13">B &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set B, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The condemned man is the cowboy’s estranged father, who begs him to obey the boss rather than reveal their relationship.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The father dies protecting his son, who brings the evidence of his innocence to town.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy reveals the truth, and his father finally names the man who framed him.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts him down, and father and son escape together across the prairie.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set B, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-4" class="group" aria-labelledby="group14">
+<div class="grouphead"><h2 class="tag" id="group14">B &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set B, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The condemned man is a cook accused of poisoning a rancher, and the cowboy knows the rancher drank from a tainted water hole.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The rancher recovers and reaches the camp in time to stop the hanging.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy offers the boss water from the same hole, forcing him to reconsider.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy frees the cook, and together they return with a doctor who proves the water was poisoned.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set B, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-5" class="group" aria-labelledby="group15">
+<div class="grouphead"><h2 class="tag" id="group15">B &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set B, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The cowboy has proof of the man’s innocence in his saddlebag, but retrieving it means admitting he deserted the Army under a false name.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The boss burns the papers, but another drover witnessed the crime and speaks up.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The condemned man recognizes the cowboy’s sacrifice and promises to testify on his behalf.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He reveals the documents and his identity, saving the man before surrendering to the marshal.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set B, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-B">Overall thoughts on Set B</label><textarea class="overall" id="note-B" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#B">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#A">← Set A</a><a href="#C">Set C →</a></div></div><p class="backup"></p></article>
+<article id="C" aria-labelledby="title2">
+<div class="intro"><p class="tag">Set C &nbsp; / &nbsp; Family drama</p><h1 id="title2">The Buttonhole</h1>
+<p class="prompt">Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set C &nbsp; / &nbsp; Conflict <a href="#C-1" aria-label="Conflict 1">1</a><a href="#C-2" aria-label="Conflict 2">2</a><a href="#C-3" aria-label="Conflict 3">3</a><a href="#C-4" aria-label="Conflict 4">4</a><a href="#C-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="C-1" class="group" aria-labelledby="group21">
+<div class="grouphead"><h2 class="tag" id="group21">C &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set C, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The bride&#x27;s estranged father arrives in a car he has spent the summer restoring for her and asks which side he should walk on. Her mother then reveals a drawer of his unopened letters, returned over the years because she wanted him out of their lives.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father offers to leave, but her mother asks him to stay. The bride lets them talk while she and her new husband take the car for a drive through Sheffield.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride asks her father to walk beside her, then seats her mother at the front of the church. Afterward, she takes the letters home to read in her own time.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Angry with both parents for different reasons, she walks down the aisle alone. At the reception, she asks her father whether he will tell her about the car.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set C, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-2" class="group" aria-labelledby="group22">
+<div class="grouphead"><h2 class="tag" id="group22">C &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set C, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">After restoring a car for his daughter, a Sheffield steelworker arrives on her wedding morning and asks which side he should walk on. She discovers that years of factory noise have damaged his hearing, and her mother has been hiding how much help he needs.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father insists he needs no help, and their argument nearly makes her late. At the reception, he asks her to write down the words of her speech so he can read it later.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride chooses the side on which he can hear her best and tells him about the music as they enter the church. Before leaving for her new home, she and her siblings agree to share the visits their mother has been managing alone.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride offers to cancel her move away, but her mother refuses to let that be the only answer. Together they persuade her father to see a specialist after the wedding.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set C, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-3" class="group" aria-labelledby="group23">
+<div class="grouphead"><h2 class="tag" id="group23">C &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set C, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">A striking miner arrives at his Sheffield home in the car he restored for his daughter and asks which side he should walk on. The groom is a policeman who was on duty when her brother was arrested at Orgreave.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father refuses to enter the church when he sees the groom&#x27;s police friends. After the ceremony, the bride finds him waiting beside the car and asks him to drive her to the reception.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The groom admits he saw her brother&#x27;s arrest and did nothing to help. The bride postpones the wedding and drives her brother home in the restored car.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride asks her father to walk on her left, but stops outside the church so her brother and groom can speak. They cannot settle what happened, yet both agree not to make her choose between them.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set C, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-4" class="group" aria-labelledby="group24">
+<div class="grouphead"><h2 class="tag" id="group24">C &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set C, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The bride&#x27;s father arrives in the car he has restored for her and asks which side he should walk on. Her mother reveals that he spent their savings on the restoration, not knowing she had planned to use the money to leave their unhappy marriage.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride drives her mother to a sister&#x27;s house before returning for the ceremony. Her father attends the wedding, but she asks him to sit with the guests.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride accepts the car but sells it after the wedding, giving her mother the proceeds. Her father is hurt, though he finally understands what his gift cost.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses the keys and asks both parents to walk her down the aisle. At the reception, her mother tells her father she is leaving, with or without the money.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set C, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-5" class="group" aria-labelledby="group25">
+<div class="grouphead"><h2 class="tag" id="group25">C &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set C, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A father arrives at his daughter&#x27;s Sheffield home in the car he restored for her and asks which side he should walk on. She is in love with her female best friend and has not told her groom that she is having doubts about marrying him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The groom is devastated and leaves, while her mother blames the best friend. The bride stays to face her family and asks her father to keep the car keys until she has somewhere to live.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She speaks honestly with the groom, who admits he has sensed her uncertainty. They postpone the wedding, and her father walks beside her as she tells the waiting guests.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells the groom the truth before the ceremony, and they agree to call it off. Her father drives her and her friend away from the church, without asking where they intend to go.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set C, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-C">Overall thoughts on Set C</label><textarea class="overall" id="note-C" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#C">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#B">← Set B</a><a href="#D">Set D →</a></div></div><p class="backup"></p></article>
+<article id="D" aria-labelledby="title3">
+<div class="intro"><p class="tag">Set D &nbsp; / &nbsp; Western</p><h1 id="title3">Lead Him Out</h1>
+<p class="prompt">Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set D &nbsp; / &nbsp; Conflict <a href="#D-1" aria-label="Conflict 1">1</a><a href="#D-2" aria-label="Conflict 2">2</a><a href="#D-3" aria-label="Conflict 3">3</a><a href="#D-4" aria-label="Conflict 4">4</a><a href="#D-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="D-1" class="group" aria-labelledby="group31">
+<div class="grouphead"><h2 class="tag" id="group31">D &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set D, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss has condemned a drover for murdering a rancher, though the young cowboy knows the rancher died when his own horse fell. The boss is the dead man’s brother and would rather have vengeance than the truth.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy refuses the order, and the grieving boss draws on him. The condemned drover talks the boss down, reminding him how much his brother loved the trail.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy tells the crew what happened and offers to show them where the rancher’s horse broke its leg. At the site, the boss sees the evidence and rides away alone.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy frees the drover during a sudden storm, but lightning scatters the herd. By dawn, the two men have helped the boss recover the cattle, and he lets them go.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set D, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-2" class="group" aria-labelledby="group32">
+<div class="grouphead"><h2 class="tag" id="group32">D &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set D, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss accuses a drover of stealing the herd’s wages, though the young cowboy saw the boss take the money himself. With the crew watching, the cowboy must decide whether to expose him or save his own job.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy names the boss as the thief, but nobody believes him until the cook produces a ledger. The crew frees the drover and elects the cook to finish the drive.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy leads the horse forward, then cuts the rope before it pulls tight. He and the drover escape across the prairie, leaving the stolen wages behind.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy refuses to move the horse and calls for a search of the boss’s saddlebags. The crew finds the money and leaves the boss tied to a wagon for the marshal.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set D, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-3" class="group" aria-labelledby="group33">
+<div class="grouphead"><h2 class="tag" id="group33">D &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set D, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss plans to hang a drover for rustling, although the young cowboy knows the disputed cattle belong to the drover’s family. The boss has altered the tally and intends to sell the animals as his own.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy challenges the tally in front of the crew and produces the original count he kept in his pocket. The boss offers to split the profits, but the crew takes the cattle and the evidence to the sheriff.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy rides into town for the brand inspector while the crew delays the hanging. The inspector recognizes the family brand and orders the cattle returned.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy frees the drover, and together they stampede the disputed cattle away from the herd. They reach the family ranch with the boss in pursuit and the neighbors waiting.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set D, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-4" class="group" aria-labelledby="group34">
+<div class="grouphead"><h2 class="tag" id="group34">D &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set D, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The condemned man is a homesteader blamed for cutting the herd’s fences, but the young cowboy knows a frightened calf broke through them. The trail boss wants a hanging to intimidate settlers who oppose the drive.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts the rope and rides with the homesteader to warn the other settlers. By morning, the boss faces a line of armed farmers across the trail.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy leads the horse away, but holds the rope slack while the homesteader pretends to hang. After dark, he cuts the man loose and sends him home.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy points out the calf’s bloody hide and the broken wire still caught around its leg. Ashamed, several drovers help the homesteader down and demand the herd take another route.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set D, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-5" class="group" aria-labelledby="group35">
+<div class="grouphead"><h2 class="tag" id="group35">D &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set D, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A drover is accused of poisoning a water hole, though the young cowboy saw him trying to keep cattle away from its foul water. The trail boss fears that admitting he ignored the warning will cost him the drive.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy obeys only long enough for the drover to slip a hidden knife from his boot and cut himself free. They ride to Abilene and report the boss before he can sell the surviving cattle.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy persuades the crew to inspect the water hole, where they find a dead buffalo upstream. They free the drover and make the boss answer for the cattle already lost.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts the rope, and the drover guides the herd to a clean spring he found earlier. The grateful crew keeps the boss from punishing either man.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set D, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-D">Overall thoughts on Set D</label><textarea class="overall" id="note-D" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#D">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#C">← Set C</a><a href="#E">Set E →</a></div></div><p class="backup"></p></article>
+<article id="E" aria-labelledby="title4">
+<div class="intro"><p class="tag">Set E &nbsp; / &nbsp; Family drama</p><h1 id="title4">The Buttonhole</h1>
+<p class="prompt">Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set E &nbsp; / &nbsp; Conflict <a href="#E-1" aria-label="Conflict 1">1</a><a href="#E-2" aria-label="Conflict 2">2</a><a href="#E-3" aria-label="Conflict 3">3</a><a href="#E-4" aria-label="Conflict 4">4</a><a href="#E-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="E-1" class="group" aria-labelledby="group41">
+<div class="grouphead"><h2 class="tag" id="group41">E &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set E, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The car belonged to the bride’s late brother, and her father has restored it as a surprise without telling her mother. Her mother had hoped to sell it to help pay their mounting mortgage arrears.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride persuades her parents to sell the car and puts her wedding savings towards the arrears. They take the bus to the reception together.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father sells his tools to raise an immediate payment, giving the family time to negotiate with the lender. The bride keeps the car, promising her mother that they will decide its future together.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride refuses the gift and hands her mother the keys. After the wedding, her mother takes one last drive in the car before putting it up for sale.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set E, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-2" class="group" aria-labelledby="group42">
+<div class="grouphead"><h2 class="tag" id="group42">E &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set E, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The bride discovers that her father has been diagnosed with dementia and has told nobody else. He wants the wedding to go ahead without discussion of his illness, while she fears her family will miss the chance to support him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The couple marry as planned, but leave the reception early so the bride can take her father for a drive. He directs her through the Sheffield streets he remembers from his youth.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father chooses to tell the family himself at the reception. His wife takes his hand, and they begin planning what help they might need.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She respects his wish for privacy during the wedding. The next day, he agrees to tell her mother, with his daughter beside him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set E, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-3" class="group" aria-labelledby="group43">
+<div class="grouphead"><h2 class="tag" id="group43">E &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set E, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">As her father asks where to stand, the bride admits she is frightened of marrying a man who has begun controlling whom she sees. Her father wants to confront the groom, but she asks him to let her decide what happens next.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She calls off the wedding and drives away with her father beside her. They spend the afternoon at her aunt’s, working out where she can stay.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She goes to the registry office and tells the assembled guests there will be no ceremony. Her father offers her the car keys, and she drives herself home.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She speaks to her fiancé with her father waiting nearby and tells him the wedding is postponed. He leaves angry, but she is relieved to have made the decision herself.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set E, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-4" class="group" aria-labelledby="group44">
+<div class="grouphead"><h2 class="tag" id="group44">E &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set E, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s father is a striking miner, while her fiancé is a police officer who has worked the picket lines. When her father asks which side to walk on, she fears the ceremony will become another confrontation.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">An argument outside the registry office turns the guests against one another. The couple marry quietly that afternoon, and her father watches from across the street.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride asks both men to meet alone before the ceremony. They reach no agreement about the strike, but promise not to make her choose between them.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father walks beside her but leaves before the reception, unable to raise a glass to the groom. The bride drives the restored car to his house the next morning.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set E, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-5" class="group" aria-labelledby="group45">
+<div class="grouphead"><h2 class="tag" id="group45">E &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set E, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s father left years ago, and her mother resents his sudden return with a gleaming car and an offer to walk her down the aisle. The bride must decide whether his gift has earned him a place her mother feels should be hers.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her mother walks her down the aisle, and her father waits outside with the car. Afterwards, the bride asks him to take them both to the reception.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She walks in alone, then invites both parents to join her for a photograph. Her father stays for the reception, accepting that he cannot restore their relationship in a summer.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The bride asks her mother and father to walk on either side of her. At the reception, her mother accepts a ride home from him, though little is said.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set E, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-E">Overall thoughts on Set E</label><textarea class="overall" id="note-E" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#E">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#D">← Set D</a><a href="#F">Set F →</a></div></div><p class="backup"></p></article>
+<article id="F" aria-labelledby="title5">
+<div class="intro"><p class="tag">Set F &nbsp; / &nbsp; Western</p><h1 id="title5">Lead Him Out</h1>
+<p class="prompt">Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set F &nbsp; / &nbsp; Conflict <a href="#F-1" aria-label="Conflict 1">1</a><a href="#F-2" aria-label="Conflict 2">2</a><a href="#F-3" aria-label="Conflict 3">3</a><a href="#F-4" aria-label="Conflict 4">4</a><a href="#F-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="F-1" class="group" aria-labelledby="group51">
+<div class="grouphead"><h2 class="tag" id="group51">F &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set F, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The prisoner is the cowboy&#x27;s estranged father, accused of murdering a drover who is secretly alive. The boss has promised the cowboy a permanent place on the crew if he keeps quiet.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy sends for the missing drover, who returns in time to clear his father; the cowboy loses his job but rides away with him.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy helps his father escape, only for the missing drover to return and reveal that the older man committed another killing. The cowboy must decide whether to bring him back for trial.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy refuses the bridle, and his father names the missing drover&#x27;s hiding place. By the time the riders return with proof, father and son have had their first honest conversation in years.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set F, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-2" class="group" aria-labelledby="group52">
+<div class="grouphead"><h2 class="tag" id="group52">F &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set F, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss blames the prisoner for a stolen payroll, but the cowboy saw the boss hide the money. Speaking up means facing the boss and his armed riders.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy pulls the horse away, then digs up the money and carries it to the sheriff, too late to save the innocent man.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts the rope and flees with the prisoner, leaving the boss to claim they were both thieves.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy reveals where the money is hidden, and the riders turn on the boss before the horse can move.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set F, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-3" class="group" aria-labelledby="group53">
+<div class="grouphead"><h2 class="tag" id="group53">F &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set F, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The condemned man is a homesteader accused of poisoning a waterhole. The cowboy knows the cattle sickened upstream, but the thirsty herd is bearing down on the camp and the boss wants someone to blame.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The boss refuses to listen until the cowboy drives his own horse into the water and it drinks without harm. Ashamed, the riders lower the homesteader.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">As the herd stamps toward camp, the cowboy cuts the rope and puts the freed homesteader to work helping turn the cattle.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy convinces the riders to follow him upstream, where they find a dead buffalo fouling the water and release the homesteader.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set F, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-4" class="group" aria-labelledby="group54">
+<div class="grouphead"><h2 class="tag" id="group54">F &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set F, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The boss accuses a Black cook of selling the herd&#x27;s route to rustlers, though the cowboy knows the boss himself arranged the raid for insurance money. The cook has a pistol hidden in his boot, and both men know reaching for it will start a shooting.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cook draws his pistol and shoots the rope, scattering the riders. He and the cowboy leave the trail together, with the boss and his crew close behind.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy quietly slips the cook a knife, then distracts the riders long enough for him to cut himself down and escape.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy calls the boss&#x27;s bluff and demands that the supposed rustlers be pursued. One captured raider names the boss in exchange for leniency.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set F, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-5" class="group" aria-labelledby="group55">
+<div class="grouphead"><h2 class="tag" id="group55">F &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set F, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The prisoner is a railroad surveyor accused of burning a chuck wagon. The cowboy saw a lightning strike start the fire, but the boss hopes the hanging will scare the railroad away from the trail.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The surveyor is hanged before the cowboy finds his courage. He later testifies against the boss, though the railroad still cuts across the trail.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy tells the crew what he saw, and the cook backs him up, forcing the boss to release the surveyor.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts the surveyor loose during a thunderstorm, and the two ride to the nearest town to bring back a marshal.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set F, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-F">Overall thoughts on Set F</label><textarea class="overall" id="note-F" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#F">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#E">← Set E</a><a href="#G">Set G →</a></div></div><p class="backup"></p></article>
+<article id="G" aria-labelledby="title6">
+<div class="intro"><p class="tag">Set G &nbsp; / &nbsp; Family drama</p><h1 id="title6">The Buttonhole</h1>
+<p class="prompt">Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set G &nbsp; / &nbsp; Conflict <a href="#G-1" aria-label="Conflict 1">1</a><a href="#G-2" aria-label="Conflict 2">2</a><a href="#G-3" aria-label="Conflict 3">3</a><a href="#G-4" aria-label="Conflict 4">4</a><a href="#G-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="G-1" class="group" aria-labelledby="group61">
+<div class="grouphead"><h2 class="tag" id="group61">G &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set G, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The bride discovers that her father sold her late mother’s jewellery to restore the car, though she had hoped to wear it at the wedding.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She drives herself to the wedding, leaving him to reckon with a gift she never wanted.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses the car, but accepts a photograph of her mother tucked into its glove compartment.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father sells the car to buy back what he can, and they arrive at the ceremony on a bus.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set G, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-2" class="group" aria-labelledby="group62">
+<div class="grouphead"><h2 class="tag" id="group62">G &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set G, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The bride has secretly decided not to marry, but her father’s painstaking gift makes her afraid to tell him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She goes through with the ceremony, then leaves the reception alone in the restored car.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She confesses on the drive to church, and he takes her to her sister’s house instead.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He hands her the keys and helps her tell the waiting guests.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set G, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-3" class="group" aria-labelledby="group63">
+<div class="grouphead"><h2 class="tag" id="group63">G &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set G, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s father asks which side he should walk on because his eyesight is failing, a condition he has concealed from the family while working on the car.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">His wife reveals she has known for months, and the wedding reception becomes the first honest family conversation about his future.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She takes his arm on his stronger side, and afterward he agrees to see a specialist.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He gives up driving and teaches his daughter how to maintain the car, turning his private project into something they share.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set G, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-4" class="group" aria-labelledby="group64">
+<div class="grouphead"><h2 class="tag" id="group64">G &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set G, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">Her estranged father expects the restored car to earn him a place beside her, but her stepfather has already been asked to walk her down the aisle.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She chooses her stepfather, and her father watches from the back of the church.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father drives her to the church and leaves before the ceremony, promising to visit when there is no occasion to hide behind.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Both men walk with her, one on either side, after she makes clear that neither is giving her away.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set G, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-5" class="group" aria-labelledby="group65">
+<div class="grouphead"><h2 class="tag" id="group65">G &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set G, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The bride’s father has crossed a miners’ picket line to pay for the car, and her fiancé’s family refuse to attend if he walks her down the aisle.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father leaves the car keys on the kitchen table and goes to the picket line; she marries without him.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She walks in with both fathers, forcing the families to sit together through an uneasy reception.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She postpones the wedding until the families can speak honestly about the strike and what it has cost them.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set G, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-G">Overall thoughts on Set G</label><textarea class="overall" id="note-G" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#G">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#F">← Set F</a><a href="#H">Set H →</a></div></div><p class="backup"></p></article>
+<article id="H" aria-labelledby="title7">
+<div class="intro"><p class="tag">Set H &nbsp; / &nbsp; Western</p><h1 id="title7">Lead Him Out</h1>
+<p class="prompt">Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set H &nbsp; / &nbsp; Conflict <a href="#H-1" aria-label="Conflict 1">1</a><a href="#H-2" aria-label="Conflict 2">2</a><a href="#H-3" aria-label="Conflict 3">3</a><a href="#H-4" aria-label="Conflict 4">4</a><a href="#H-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="H-1" class="group" aria-labelledby="group71">
+<div class="grouphead"><h2 class="tag" id="group71">H &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set H, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The innocent man is the cowboy&#x27;s estranged father, and revealing their kinship could cost the cowboy his place on the drive.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">His father begs him to keep silent and survive; after the hanging, the cowboy abandons the herd to clear his name.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy cuts his father loose, and they escape together, forced to reckon with the years they lost.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy names his father and persuades the crew to hear the evidence; they spare him but drive them both off the trail.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set H, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-2" class="group" aria-labelledby="group72">
+<div class="grouphead"><h2 class="tag" id="group72">H &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set H, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The prisoner can prove the cattle were stolen, so the boss has framed him for murder to keep him quiet.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy persuades the crew to search the boss&#x27;s saddlebags, where they find the original brands recorded in a stolen ledger.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The prisoner dies before he can testify, but the cowboy drives the herd to the sheriff and risks prosecution to reveal the theft.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy frees him, and they reach the rightful owner with the bill of sale before the herd reaches market.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set H, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-3" class="group" aria-labelledby="group73">
+<div class="grouphead"><h2 class="tag" id="group73">H &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set H, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The cowboy saw the murder but knows the killer was the trail boss&#x27;s daughter, who acted in self-defense.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The daughter confesses, and the crew releases the innocent man after hearing why she shot the victim.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy tells the truth, but the boss refuses to believe him until his daughter takes the rope from the prisoner&#x27;s neck herself.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy helps the innocent man escape, leaving the daughter to decide whether to confess when the sheriff arrives.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set H, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-4" class="group" aria-labelledby="group74">
+<div class="grouphead"><h2 class="tag" id="group74">H &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set H, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">A storm is bearing down on the herd, and the boss insists on hanging the prisoner before the cattle stampede.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Lightning scatters the herd, giving the cowboy a chance to free the prisoner; they return together to help save the crew.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The boss rides after the stampeding cattle, leaving the cowboy to cut the prisoner down and face the boss when he returns.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy refuses to move the horse, and the delay forces the boss to postpone the hanging until the sheriff can hear the case.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set H, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-5" class="group" aria-labelledby="group75">
+<div class="grouphead"><h2 class="tag" id="group75">H &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set H, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The trail boss threatens to hang the cowboy too if he refuses, while the real killer rides among the crew.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The hanging goes ahead, but the cowboy later finds proof of the man&#x27;s innocence and gives it to his widow, who takes the boss to court.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy leads the horse forward, then cuts the rope as the condemned man falls. Together they expose the killer and bring him to the sheriff.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The cowboy refuses, and the crew turns on the boss when the killer panics and draws his gun.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set H, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-H">Overall thoughts on Set H</label><textarea class="overall" id="note-H" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#H">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#G">← Set G</a><button class="btn primary" data-notes>Review all notes</button></div></div><p class="backup"></p></article>
+</main>
+<dialog aria-labelledby="notes-title">
+<div class="dialogtop">
+<div class="line"><h2 id="notes-title">Reading notes</h2><button class="close" aria-label="Close reading notes">×</button></div>
+<p class="help">This preview includes all eight sets. Add or edit notes beside the conflicts or below each set. Save a text file before closing the tab.</p>
+</div>
+<div id="entries"><textarea readonly id="export" aria-label="All reading notes"></textarea></div>
+<div class="dialogfoot">
+<p class="feedback" role="status"></p>
+<div class="line"><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div>
+</div>
+</dialog>
+<script>
+(()=>{
+ const $=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>Array.from(root.querySelectorAll(s))
+ const menus=all('article'),tabs=all('nav a'),dialog=$('dialog'),feedback=$('.feedback')
+ const key='oh-terra-ao-20261228-v1'
+ let saved=true
+ const storage=()=>menus.map(m=>({
+   choices:all('[data-code][aria-pressed="true"]',m).map(x=>x.dataset.code),
+   none:$('.decline',m).getAttribute('aria-pressed')==='true',
+   notes:all('textarea',m).map(x=>x.value)
+ }))
+ function press(b,flag){
+   b.setAttribute('aria-pressed',String(flag))
+   if($('.symbol',b))$('.symbol',b).textContent=flag?'✓':'+'
+ }
+ function restore(){
+   try{
+     const last=JSON.parse(sessionStorage.getItem(key))
+     if(!last||last.length!==8)return
+     menus.forEach((m,i)=>{
+       const item=last[i]
+       press($('.decline',m),item.none)
+       all('[data-code]',m).forEach(b=>press(b,item.choices.includes(b.dataset.code)))
+       all('textarea',m).forEach((t,j)=>{
+         t.value=item.notes[j]||''
+         if(t.value&&t.closest('details'))t.closest('details').open=true
+       })
+     })
+   }catch{saved=false}
+ }
+ function refresh(){
+   const state=storage()
+   try{sessionStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}
+   let count=0
+   state.forEach((v,i)=>{
+     let labels=v.choices.map(c=>c.length===1?c+' only':c)
+     count+=labels.length
+     const m=menus[i]
+     $('.status',m).textContent=m.id+' · '+(v.none?'No preference':labels.length?labels.join(', '):'No picks yet')
+     tabs[i].classList.toggle('touched',!!(labels.length||v.none||v.notes.some(n=>n.trim())))
+     all('summary',m).forEach((s,j)=>s.textContent='Notes on conflict '+(j+1)+(v.notes[j].trim()?' · added':''))
+     $('.backup',m).textContent=saved?'Notes stay in this tab. Use Reading notes to copy or save all eight sets before closing.':'Browser storage unavailable. Save a text file before reloading or closing this tab.'
+   })
+   $('#count').textContent=count
+ }
+ function exportAll(){
+   let state=storage()
+   return 'Experiment AO · Blind reading\n\n'+state.map((v,i)=>{
+     const lines=['Set '+menus[i].id+' · '+$('h1',menus[i]).textContent]
+     const endings=v.choices.filter(c=>c.length===2)
+     const alone=v.choices.filter(c=>c.length===1)
+     if(v.none)lines.push('Choices — No preference')
+     if(endings.length)lines.push('Choices — '+endings.join(', '))
+     if(alone.length)lines.push('Conflict only — '+alone.join(', '))
+     if(!v.none&&!v.choices.length)lines.push('Choices — Unmarked')
+     v.notes.forEach((n,j)=>{if(n.trim())lines.push((j===5?'Overall':'Conflict '+(j+1))+' — '+n.trim())})
+     return lines.join('\n')
+   }).join('\n\n')
+ }
+ menus.forEach(m=>{
+   const none=$('.decline',m)
+   const buttons=all('[data-code]',m)
+   for(const b of buttons)b.onclick=()=>{
+     const enabled=b.getAttribute('aria-pressed')!=='true'
+     press(none,false)
+     const section=b.closest('section')
+     if(b.classList.contains('keep'))all('.option',section).forEach(x=>press(x,false))
+     else press($('.keep',section),false)
+     press(b,enabled)
+     refresh()
+   }
+   none.onclick=()=>{
+     if(none.getAttribute('aria-pressed')==='false'&&buttons.some(b=>b.getAttribute('aria-pressed')==='true')){
+       if(!window.confirm('Clear the selections in Set '+m.id+' and mark no preference? Your written notes will stay.'))return
+     }
+     buttons.forEach(b=>press(b,false))
+     press(none,none.getAttribute('aria-pressed')!=='true')
+     refresh()
+   }
+   m.addEventListener('input',refresh)
+ })
+ function show(){
+   const hash=location.hash.slice(1)
+   const current=menus.find(m=>m.id===hash.split('-')[0])||menus[0]
+   menus.forEach((m,i)=>{
+     m.classList.toggle('current',current===m)
+     if(m===current)tabs[i].setAttribute('aria-current','page')
+     else tabs[i].removeAttribute('aria-current')
+   })
+   const target=document.getElementById(hash)
+   if(target&&current.contains(target)&&target!==current)target.scrollIntoView()
+   else window.scrollTo(0,0)
+ }
+ window.addEventListener('hashchange',show)
+ all('a[href^="#"]').forEach(a=>a.onclick=e=>{if(a.hash===location.hash){e.preventDefault();show()}})
+ all('[data-notes]').forEach(b=>b.onclick=()=>{
+   $('#export').value=exportAll()
+   feedback.textContent=''
+   dialog.showModal()
+   $('#export').scrollTop=0
+ })
+ $('.close').onclick=()=>dialog.close()
+ $('#copy').onclick=async()=>{
+   try{
+     await navigator.clipboard.writeText(exportAll())
+     feedback.textContent='Copied all eight sets. Paste into chat when ready.'
+   }catch{
+     $('#export').focus()
+     $('#export').select()
+     feedback.textContent='Copy the selected text or save it as a file.'
+   }
+ }
+ $('#download').onclick=()=>{
+   const a=document.createElement('a')
+   const url=URL.createObjectURL(new Blob([exportAll()+'\n'],{type:'text/plain;charset=utf-8'}))
+   a.href=url
+   a.download='Experiment-AO-notes.txt'
+   document.body.appendChild(a)
+   a.click()
+   a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),5000)
+   feedback.textContent='Check your downloads for Experiment-AO-notes.txt.'
+ }
+ document.documentElement.classList.add('js')
+ restore()
+ refresh()
+ show()
+})()
+</script>
+</body>
+</html>

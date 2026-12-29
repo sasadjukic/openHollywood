@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AO · The shortlist and Terra’s choices</title>
+<style>
+:root{--ink:#222c26;--pine:#214f3d;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--slate:#344c79;--card:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.06rem/1.49 Georgia,serif}
+main{max-width:1370px;margin:auto;padding:0 clamp(1rem,4vw,4rem) 4rem}
+a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,4vw,3.7rem);margin:.5rem 0 1rem}
+h2{font-size:clamp(1.85rem,3vw,2.6rem);margin:.45rem auto .8rem}
+header,nav,.links,.topline,.options .line{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header,nav,.tag,.small,summary,table,.links,.marker,.key,.rank,.result,.label,.route{font-family:var(--ui)}
+header{padding:1rem 0;border-bottom:1px solid var(--line);font-size:.85rem;flex-wrap:wrap}
+.tag,.label{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.74rem;color:var(--rust)}
+.brand,.label{color:var(--pine)}
+nav{position:sticky;z-index:1;top:0;background:var(--paper);border-bottom:1px solid var(--line);font-weight:630;gap:.4rem;padding:.45rem 0}
+nav a{display:block;padding:.52rem .76rem;border-radius:.32rem;font-size:.89rem;text-decoration:none;text-align:center}
+nav a:hover,.links a:hover,.coded:hover{background:#ecefe5}
+nav a[aria-current]{background:var(--pine);color:white}
+nav .sets{display:grid;gap:.32rem;grid-template-columns:repeat(8,1fr)}
+[id]{scroll-margin-top:5rem}
+.hero{max-width:54rem;text-align:center;margin:2.4rem auto 1.7rem}
+.hero p{font-size:1.15rem}
+.tablewrap{width:100%;margin:1.25rem auto 1rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.56rem .48rem;border-bottom:1px solid var(--line);vertical-align:middle}
+thead{background:#e9eee5;color:var(--pine)}
+.match{background:#e4efdf}
+.coded,.links a{display:inline-block;font-weight:650;padding:.15rem .31rem;border-radius:.22rem}
+.coded{font:650 .92rem/1.45 var(--ui)}
+.links{flex-wrap:wrap;gap:.18rem;justify-content:flex-start;font-size:.89rem}
+.small,.key{font-size:.89rem;line-height:1.52;color:var(--soft)}
+.key{margin:1rem 0 1.7rem}
+details{margin:1rem 0 2rem}
+summary{cursor:pointer;font-size:.95rem;font-weight:600;color:var(--pine)}
+.themes,.columns,.options,.readings{display:grid;gap:1rem}
+.themes,.columns,.readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.themes{margin:1rem 0}
+.family{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.44rem 0}
+.analysis{border-top:1px solid var(--line);margin-top:2.2rem;padding:1.7rem 0 .8rem}
+.analysis p{margin:.35rem 0 .85rem}
+.analysis h3{font-size:1.19rem;color:var(--pine);margin-top:.7rem}
+.intro{margin:3rem auto 1.2rem;text-align:center;max-width:55rem}
+.plan{border-top:2px solid var(--pine);margin-top:3.2rem}
+.decision{background:#e9eee5;border-left:4px solid var(--pine);padding:1rem 1.15rem;margin:1.35rem 0 1rem}
+.decision p{margin-top:.32rem}
+.rank{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.91rem;flex-wrap:wrap}
+.conf{border-top:1px solid var(--line);padding:1.7rem 0 2rem;margin-top:1rem}
+.conf:target,.conf:has(.card:target){border-top:2px solid var(--rust)}
+.conf h3{font-weight:500;font-size:1.19rem;line-height:1.45;margin:.6rem 0 1rem;max-width:61rem}
+.topline{flex-wrap:wrap}
+.options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid #afaFA1;border-radius:.35rem;display:flex;flex-direction:column;padding:1rem}
+.card.t{border-top-color:var(--rust)}
+.card.y{border-top-color:var(--pine);background:#f0f5eb}
+.card.y.t{box-shadow:inset 0 0 0 1px var(--pine)}
+.card:target{outline:2px solid var(--rust);outline-offset:2px}
+.line{flex-wrap:wrap;margin-bottom:.6rem}
+.line .coded{padding:0}
+.markers{display:flex;flex-wrap:wrap;gap:.26rem}
+.marker{border-radius:4px;font-size:.78rem;font-weight:650;line-height:1.5;padding:.11rem .44rem;display:inline-block}
+.marker.y{background:var(--pine);color:white}
+.marker.t{background:#f2dfcf;color:#77331a}
+.marker.z{color:var(--slate);background:#e5eaf3}
+.route{color:var(--soft);margin-top:auto;font-size:.85rem}
+.route span{display:block;margin-top:1.1rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.readings{margin-top:1.15rem;font-size:1rem}
+.readings p{margin-top:.25rem}
+.question{margin-top:.8rem;font-style:italic;color:#536356}
+.others{margin-top:.68rem}
+footer{font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:960px){
+ nav{gap:0}nav a{font-size:.8rem;padding:.42rem .55rem}nav .sets{gap:.1rem}
+ table{font-size:.83rem}.coded{font-size:.83rem}th,td{padding:.4rem .21rem}
+ .options{gap:.56rem}.card{padding:.8rem}
+ .themes{gap:1.5rem}.family{font-size:.94rem}
+}
+@media(max-width:760px){
+ nav a{font-size:.78rem;padding:.47rem .3rem}nav{flex-wrap:wrap}nav .sets{order:3;width:100%}.sets a{padding:.26rem 0}
+ [id]{scroll-margin-top:6rem}.hero{margin:1.6rem auto 1rem}.hero p{font-size:1.04rem}
+ .themes,.columns,.readings,.options{grid-template-columns:1fr;gap:.8rem}
+ thead{display:none}table,tbody,tr{display:block}tr{padding:.5rem .3rem;border-bottom:1px solid var(--line)}
+ td,th{display:flex;align-items:baseline;flex-wrap:wrap;border:0;gap:.22rem;padding:.12rem .28rem}
+ td::before,th::before{content:attr(data-key);width:6.8rem;color:var(--soft);font-weight:550}
+ .analysis,.intro{margin-top:1.3rem}header{padding:.8rem 0}
+ .card{padding:.9rem}.conf{padding-bottom:.9rem}.conf h3{font-size:1.12rem}.hero h1{font-size:2.2rem}
+ .rank{gap:.45rem}.readings{gap:.75rem}.family{font-size:1rem}
+}
+@media print{header,nav,.rank,.others,footer{display:none}body{background:white;font-size:9pt}main{max-width:none;padding:0}
+ .conf,.card,.decision,tr{break-inside:avoid}.plan{break-before:page}.conf{margin:.4rem 0;padding:.65rem 0}
+ .options{grid-template-columns:repeat(3,1fr)}.card{padding:.6rem}.readings{grid-template-columns:1fr 1fr;font-size:9pt}
+ .marker,.tag,.label,.route,.small{font-size:8.5pt}.conf h3{font-size:11pt}.marker.y{color:var(--pine);border:1px solid}.hero{margin:.8rem auto}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag brand">Open Hollywood &nbsp; / &nbsp; Experiment AO</span><span>29 December 2026 &nbsp; · &nbsp; <a href="reader.html">Original blind reader</a></span></header>
+<nav aria-label="Comparison"><a href="#overview">Results</a><div class="sets">
+<a href="#A" aria-label="Set A · The Buttonhole">A</a>
+<a href="#B" aria-label="Set B · Lead Him Out">B</a>
+<a href="#C" aria-label="Set C · The Buttonhole">C</a>
+<a href="#D" aria-label="Set D · Lead Him Out">D</a>
+<a href="#E" aria-label="Set E · The Buttonhole">E</a>
+<a href="#F" aria-label="Set F · Lead Him Out">F</a>
+<a href="#G" aria-label="Set G · The Buttonhole">G</a>
+<a href="#H" aria-label="Set H · Lead Him Out">H</a>
+</div><a href="#themes">Recurring ideas</a></nav>
+<section id="overview">
+<div class="hero">
+<div class="tag">Two premises &nbsp; / &nbsp; Eight independent menus</div>
+<h1>Which story would you develop?</h1>
+<p>Terra picked a conflict you kept in five of eight sets. Only <a href="#F1B">F1B</a> also matched your ending. For the wedding, all four choices went to the picket line.</p>
+</div>
+<div class="tablewrap">
+<table aria-label="All eight choices"><thead><tr>
+<th scope="col">Set</th><th scope="col">Setting</th><th scope="col">Your endings</th><th scope="col">Conflict only</th><th scope="col">Terra</th><th scope="col">Editor</th><th scope="col">Overlap with Terra</th></tr></thead><tbody>
+<tr><td data-key="Set"><a class="coded" href="#A">A · The Buttonhole</a></td><td data-key="Setting">Standard · 1</td><td data-key="Your endings"><a class="coded" href="#A2C">2C</a> <a class="coded" href="#A4A">4A</a> <a class="coded" href="#A5C">5C</a></td><td data-key="Conflict only"><a class="coded" href="#A1">1</a></td><td data-key="Terra"><a class="coded" href="#A2A">A2A</a></td><td data-key="Editor"><a class="coded" href="#A2A">A2A</a></td><td data-key="Overlap with Terra">Other ending</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#B">B · Lead Him Out</a></td><td data-key="Setting">Standard · 2</td><td data-key="Your endings"><a class="coded" href="#B3C">3C</a></td><td data-key="Conflict only"><a class="coded" href="#B1">1</a> <a class="coded" href="#B2">2</a></td><td data-key="Terra"><a class="coded" href="#B5C">B5C</a></td><td data-key="Editor"><a class="coded" href="#B3A">B3A</a></td><td data-key="Overlap with Terra">Unmarked conflict</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#C">C · The Buttonhole</a></td><td data-key="Setting">High · 2</td><td data-key="Your endings"><a class="coded" href="#C1B">1B</a> <a class="coded" href="#C5A">5A</a></td><td data-key="Conflict only"><a class="coded" href="#C3">3</a></td><td data-key="Terra"><a class="coded" href="#C3A">C3A</a></td><td data-key="Editor"><a class="coded" href="#C4A">C4A</a></td><td data-key="Overlap with Terra">Conflict only</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#D">D · Lead Him Out</a></td><td data-key="Setting">High · 1</td><td data-key="Your endings"><a class="coded" href="#D2B">2B</a> <a class="coded" href="#D3C">3C</a> <a class="coded" href="#D4A">4A</a></td><td data-key="Conflict only">—</td><td data-key="Terra"><a class="coded" href="#D1A">D1A</a></td><td data-key="Editor"><a class="coded" href="#D4A">D4A</a></td><td data-key="Overlap with Terra">Unmarked conflict</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#E">E · The Buttonhole</a></td><td data-key="Setting">High · 1</td><td data-key="Your endings"><a class="coded" href="#E3A">3A</a> <a class="coded" href="#E4A">4A</a></td><td data-key="Conflict only"><a class="coded" href="#E5">5</a></td><td data-key="Terra"><a class="coded" href="#E4C">E4C</a></td><td data-key="Editor"><a class="coded" href="#E1C">E1C</a></td><td data-key="Overlap with Terra">Other ending</td></tr>
+<tr class="match"><td data-key="Set"><a class="coded" href="#F">F · Lead Him Out</a></td><td data-key="Setting">High · 2</td><td data-key="Your endings"><a class="coded" href="#F1B">1B</a> <a class="coded" href="#F2B">2B</a> <a class="coded" href="#F2C">2C</a> <a class="coded" href="#F4B">4B</a></td><td data-key="Conflict only"><a class="coded" href="#F5">5</a></td><td data-key="Terra"><a class="coded" href="#F1B">F1B</a></td><td data-key="Editor"><a class="coded" href="#F2B">F2B</a></td><td data-key="Overlap with Terra">Exact</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#G">G · The Buttonhole</a></td><td data-key="Setting">Standard · 2</td><td data-key="Your endings"><a class="coded" href="#G2B">2B</a> <a class="coded" href="#G2C">2C</a></td><td data-key="Conflict only"><a class="coded" href="#G1">1</a></td><td data-key="Terra"><a class="coded" href="#G5A">G5A</a></td><td data-key="Editor"><a class="coded" href="#G5A">G5A</a></td><td data-key="Overlap with Terra">Unmarked conflict</td></tr>
+<tr><td data-key="Set"><a class="coded" href="#H">H · Lead Him Out</a></td><td data-key="Setting">Standard · 1</td><td data-key="Your endings"><a class="coded" href="#H1B">1B</a> <a class="coded" href="#H3B">3B</a> <a class="coded" href="#H4A">4A</a> <a class="coded" href="#H5C">5C</a></td><td data-key="Conflict only">—</td><td data-key="Terra"><a class="coded" href="#H3C">H3C</a></td><td data-key="Editor"><a class="coded" href="#H3B">H3B</a></td><td data-key="Overlap with Terra">Other ending</td></tr>
+</tbody></table></div>
+<p class="small">Each row is one menu. The number after the setting is the attempt within that story and setting. Your 21 ending choices cover 19 conflicts. Seven further marks kept only the conflict. The editor column gives my independent first choice in each set, recorded before your notes. Multiple selections were available to you, while Terra had one pick.</p>
+<section class="analysis" id="themes">
+<div class="tag">Reading order and generation order</div>
+<h2>What kept coming back?</h2>
+<div class="columns"><div><h3>The Buttonhole</h3>
+<p>The four writers put the strike first. In the shuffled menus the strike appeared in positions 2, 3, 4 and 5. All four selectors chose it. In A the groom crossed the line. In G the father crossed to pay for the car. In C and E the groom policed the dispute.</p>
+<p>Set G was the second wedding menu generated, ahead of E and C. Its placement amplified the feeling of repetition. Its five broad themes all occur elsewhere.</p></div>
+<div><h3>Lead Him Out</h3>
+<p>Both standard menus began by threatening the cowboy with a second hanging. Both high menus began with a boss framing a man for stolen wages. No Western selector chose its first generated conflict.</p>
+<p>You kept all three estranged fathers and passed over all three water conflicts. A repeated relationship can still earn its place if it asks the character to make a different choice.</p></div></div>
+<p class="small">Follow the codes to compare related pitches. These are my broad editorial groupings after the reading. A shared subject can support very different conflicts. Single occurrences are omitted here.</p><div class="themes">
+<div>
+<div class="family">Competing escorts<div class="links"><a class="coded" href="#A1">A1</a> <a class="coded" href="#E5">E5</a> <a class="coded" href="#G4">G4</a></div></div>
+<div class="family">Strike divides family<div class="links"><a class="coded" href="#A2">A2</a> <a class="coded" href="#C3">C3</a> <a class="coded" href="#E4">E4</a> <a class="coded" href="#G5">G5</a></div></div>
+<div class="family">Price of the gift<div class="links"><a class="coded" href="#A4">A4</a> <a class="coded" href="#C4">C4</a> <a class="coded" href="#E1">E1</a> <a class="coded" href="#G1">G1</a></div></div>
+<div class="family">Already decided against marriage<div class="links"><a class="coded" href="#A5">A5</a> <a class="coded" href="#G2">G2</a></div></div>
+<div class="family">Concealed illness or impairment<div class="links"><a class="coded" href="#C2">C2</a> <a class="coded" href="#E2">E2</a> <a class="coded" href="#G3">G3</a></div></div>
+</div>
+<div>
+<div class="family">Second noose<div class="links"><a class="coded" href="#B1">B1</a> <a class="coded" href="#H5">H5</a></div></div>
+<div class="family">Boss’s child<div class="links"><a class="coded" href="#B2">B2</a> <a class="coded" href="#H3">H3</a></div></div>
+<div class="family">Estranged father<div class="links"><a class="coded" href="#B3">B3</a> <a class="coded" href="#F1">F1</a> <a class="coded" href="#H1">H1</a></div></div>
+<div class="family">Bad water<div class="links"><a class="coded" href="#B4">B4</a> <a class="coded" href="#D5">D5</a> <a class="coded" href="#F3">F3</a></div></div>
+<div class="family">Stolen wages<div class="links"><a class="coded" href="#D2">D2</a> <a class="coded" href="#F2">F2</a></div></div>
+<div class="family">Cattle ownership<div class="links"><a class="coded" href="#D3">D3</a> <a class="coded" href="#H2">H2</a></div></div>
+<div class="family">Intimidation<div class="links"><a class="coded" href="#D4">D4</a> <a class="coded" href="#F5">F5</a></div></div>
+</div>
+</div>
+<details><summary>Reading the marks and ending comparisons</summary>
+<p>The ending text and Terra’s selection reasons are verbatim. The green marks show your selections. The comments labelled “Your reading” are summaries. An unmarked item can still contain a detail you liked. The blue editor notes are verbatim excerpts from the earlier reading.</p>
+<p>Below each ending is my short label for how it answers one question about the conflict. Identical labels indicate a shared answer even when the final images differ. I counted two answers in A3, E1, E3, G2 and H4 and three in the other 35 conflicts. This depends on the question. For example, two brides might both cancel but tell different people. These labels describe the pitches and do not grade their quality.</p>
+<p>All eight menus came from individual requests. The selectors received one menu each. The setting also changes temperature and token limits. Repeated ideas in these two stories cannot establish a general preference.</p>
+</details></section></section>
+<article class="plan" id="A">
+<div class="intro"><div class="tag">Set A &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Attempt 1</div><h2>The Buttonhole</h2><p>Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#A2A">A2A</a> &nbsp; · &nbsp; Other ending</div>
+<p class="reason">The strike gives the father’s question a sharp political and personal resonance, while his withheld blessing leaves room for a nuanced, unresolved family drama.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#A2">A2</a><a class="coded" href="#A1">A1</a><a class="coded" href="#A4">A4</a><a class="coded" href="#A3">A3</a><a class="coded" href="#A5">A5</a></div>
+<div>Your endings <a class="coded" href="#A2C">2C</a> <a class="coded" href="#A4A">4A</a> <a class="coded" href="#A5C">5C</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#A1">1</a></div></div>
+<section class="conf" id="A1">
+<div class="topline"><span class="tag">A1 &nbsp; / &nbsp; Competing escorts</span><span class="marker y">You · conflict only</span><span class="small">Generated 2 of 5</span></div>
+<h3>The bride’s estranged mother arrives unexpectedly, and the father insists he alone should give their daughter away. The bride wants both parents beside her, though they have barely spoken in years.</h3>
+<div class="options">
+<div class="card " id="A1A"><div class="line"><a class="coded" href="#A1A">A1A</a><span class="markers"></span></div>
+<p class="ending">The bride asks her mother to walk with her and her father to drive them both. He agrees, and the three share an awkward but hopeful journey.</p><div class="route"><span>Mother</span></div></div>
+<div class="card " id="A1B"><div class="line"><a class="coded" href="#A1B">A1B</a><span class="markers"></span></div>
+<p class="ending">Her father refuses and leaves the car keys on the hall table. The bride walks in alone, then finds him waiting outside the church afterward.</p><div class="route"><span>Alone</span></div></div>
+<div class="card " id="A1C"><div class="line"><a class="coded" href="#A1C">A1C</a><span class="markers"></span></div>
+<p class="ending">Her parents walk on either side of her, arguing quietly about the pace until she makes them both laugh.</p><div class="route"><span>Both parents</span></div></div>
+</div>
+<div class="question">Who walks with her? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You need a compelling reason for the mother’s estrangement before the reunion can carry weight.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>The mother returning reverses the more familiar absence. B makes the father&#x27;s refusal cost him the ceremony, though the return could soften it.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#E5">E5</a><a class="coded" href="#G4">G4</a></div>
+</section>
+<section class="conf" id="A2">
+<div class="topline"><span class="tag">A2 &nbsp; / &nbsp; Strike divides family</span><span class="small">Generated 1 of 5</span></div>
+<h3>The bride’s father has been on strike for months, and her fiancé has crossed the picket line. His question about which side to walk on exposes how hard it is for him to stand beside her choice.</h3>
+<div class="options">
+<div class="card t z" id="A2A"><div class="line"><a class="coded" href="#A2A">A2A</a><span class="markers"><span class="marker t">Terra</span><span class="marker z">Editor</span></span></div>
+<p class="ending">She asks him to walk on her left, leaving her right hand free for her fiancé. Her father takes his place without offering his blessing.</p><div class="route"><span>Escort without blessing</span></div></div>
+<div class="card " id="A2B"><div class="line"><a class="coded" href="#A2B">A2B</a><span class="markers"></span></div>
+<p class="ending">The groom arrives wearing his work clothes, having turned back at the pit gates that morning. Her father says little, but walks his daughter down the aisle.</p><div class="route"><span>Groom turns back</span></div></div>
+<div class="card y" id="A2C"><div class="line"><a class="coded" href="#A2C">A2C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">At the church, her father confronts the groom, and the bride cancels the ceremony when neither man will listen to her. She drives away in the restored car with her mother.</p><div class="route"><span>Bride cancels</span></div></div>
+</div>
+<div class="question">What gives way over the strike? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You chose the public argument in C. Months of disagreement could finally boil over when both men ignore the bride.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A makes an escort and a blessing two different choices. The gesture permits continued disagreement. B needs to reckon with what crossing the line has already cost.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#C3">C3</a><a class="coded" href="#E4">E4</a><a class="coded" href="#G5">G5</a></div>
+</section>
+<section class="conf" id="A3">
+<div class="topline"><span class="tag">A3 &nbsp; / &nbsp; Paternity</span><span class="small">Generated 4 of 5</span></div>
+<h3>The bride has discovered that the man she calls Dad is not her biological father, and he fears she no longer wants him at the wedding. His question about where to walk is his cautious way of asking whether he still belongs.</h3>
+<div class="options">
+<div class="card " id="A3A"><div class="line"><a class="coded" href="#A3A">A3A</a><span class="markers"></span></div>
+<p class="ending">She asks him to sit with the guests while she walks alone. Afterward, she invites him for a drive so they can begin talking honestly.</p><div class="route"><span>Walk alone</span></div></div>
+<div class="card " id="A3B"><div class="line"><a class="coded" href="#A3B">A3B</a><span class="markers"></span></div>
+<p class="ending">Her biological father appears at the church, but she asks him to leave. She takes her dad’s arm and tells him they have a wedding to get to.</p><div class="route"><span>Dad stays beside her</span></div></div>
+<div class="card " id="A3C"><div class="line"><a class="coded" href="#A3C">A3C</a><span class="markers"></span></div>
+<p class="ending">She tells him to walk wherever he likes, as long as he stays beside her. At the reception, she thanks him for every ordinary day he chose to be her father.</p><div class="route"><span>Dad stays beside her</span></div></div>
+</div>
+<div class="question">Who walks with the bride? &nbsp; · &nbsp; 2 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>B is conditional on the biological father causing the revelation and acting against the family. You left the choice open.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C gives ordinary, sustained care priority over parentage. How did she find out this morning, and does she feel betrayed?</p></div></div>
+</section>
+<section class="conf" id="A4">
+<div class="topline"><span class="tag">A4 &nbsp; / &nbsp; Price of the gift</span><span class="small">Generated 3 of 5</span></div>
+<h3>The father restored the car with money borrowed against the family home, hoping the gift would make up for years of absence. His wife discovers the debt just as the bride is preparing to leave.</h3>
+<div class="options">
+<div class="card y" id="A4A"><div class="line"><a class="coded" href="#A4A">A4A</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">His wife tells him to leave, and the bride walks to the church with her younger brother. After the ceremony, she visits her father to hear the full truth.</p><div class="route"><span>Exclude father</span></div></div>
+<div class="card " id="A4B"><div class="line"><a class="coded" href="#A4B">A4B</a><span class="markers"></span></div>
+<p class="ending">The bride refuses the car and persuades her father to sell it. They arrive at the church on a bus, late but laughing.</p><div class="route"><span>Sell car</span></div></div>
+<div class="card " id="A4C"><div class="line"><a class="coded" href="#A4C">A4C</a><span class="markers"></span></div>
+<p class="ending">The family agrees to keep the debt from the guests for the day, but not from one another. At the reception, the father asks his wife to help him make a plan.</p><div class="route"><span>Face debt together</span></div></div>
+</div>
+<div class="question">How does the family respond to the debt? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>Borrowing against the house could end an already troubled marriage. The wife being a stepmother is one possible reading.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Potentially a breach of trust serious enough to change who accepts the car. Selling a car does not automatically undo the risk to the home.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#C4">C4</a><a class="coded" href="#E1">E1</a><a class="coded" href="#G1">G1</a></div>
+</section>
+<section class="conf" id="A5">
+<div class="topline"><span class="tag">A5 &nbsp; / &nbsp; Already decided against marriage</span><span class="small">Generated 5 of 5</span></div>
+<h3>The bride has decided not to marry, but her father has spent the family’s dwindling savings restoring the car and she cannot bear to disappoint him. When he asks which side to walk on, she finally admits she does not want to walk down the aisle at all.</h3>
+<div class="options">
+<div class="card " id="A5A"><div class="line"><a class="coded" href="#A5A">A5A</a><span class="markers"></span></div>
+<p class="ending">She and her father drive into the Peak District, leaving a message for the guests. By evening, she is ready to return and apologize to the man she almost married.</p><div class="route"><span>Leave and return later</span></div></div>
+<div class="card " id="A5B"><div class="line"><a class="coded" href="#A5B">A5B</a><span class="markers"></span></div>
+<p class="ending">He urges her to go through with it, and they quarrel until her mother intervenes. The bride calls off the wedding and leaves her parents to face their own strained marriage.</p><div class="route"><span>Leave parents to answer</span></div></div>
+<div class="card y" id="A5C"><div class="line"><a class="coded" href="#A5C">A5C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">Her father drives her to the church so she can tell her fiancé herself. He waits outside, then takes her home for tea.</p><div class="route"><span>Tell fiancé herself</span></div></div>
+</div>
+<div class="question">Who faces the consequences of cancellation? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>High potential. Her reluctance to disappoint her father explains the delay. You still want a strong reason for calling off the wedding.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C is an honest reckoning with the fiancé. The bride&#x27;s fear of disappointing Dad is clearer than the reason she changed her mind.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#G2">G2</a></div>
+</section>
+</article>
+<article class="plan" id="B">
+<div class="intro"><div class="tag">Set B &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Attempt 2</div><h2>Lead Him Out</h2><p>Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#B5C">B5C</a> &nbsp; · &nbsp; Unmarked conflict</div>
+<p class="reason">The cowboy’s choice makes saving an innocent man inseparable from facing his own past. His surrender gives the ending a cost without diminishing his courage.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#B1">B1</a><a class="coded" href="#B2">B2</a><a class="coded" href="#B3">B3</a><a class="coded" href="#B5">B5</a><a class="coded" href="#B4">B4</a></div>
+<div>Your endings <a class="coded" href="#B3C">3C</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#B1">1</a> <a class="coded" href="#B2">2</a></div></div>
+<section class="conf" id="B1">
+<div class="topline"><span class="tag">B1 &nbsp; / &nbsp; Second noose</span><span class="marker y">You · conflict only</span><span class="small">Generated 1 of 5</span></div>
+<h3>The trail boss threatens to hang the cowboy too unless he leads the horse away, while the rest of the crew stands silent.</h3>
+<div class="options">
+<div class="card " id="B1A"><div class="line"><a class="coded" href="#B1A">B1A</a><span class="markers"></span></div>
+<p class="ending">He leads the horse forward, then catches the condemned man and lifts him back into the saddle.</p><div class="route"><span>Reverse apparent compliance</span></div></div>
+<div class="card " id="B1B"><div class="line"><a class="coded" href="#B1B">B1B</a><span class="markers"></span></div>
+<p class="ending">He refuses, and the boss shoots him; the crew later carries his testimony to the sheriff.</p><div class="route"><span>Refuse and die</span></div></div>
+<div class="card " id="B1C"><div class="line"><a class="coded" href="#B1C">B1C</a><span class="markers"></span></div>
+<p class="ending">The cowboy cuts the rope, and the crew finally turns on the boss.</p><div class="route"><span>Rescue and revolt</span></div></div>
+</div>
+<div class="question">How does the cowboy respond to the threat? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You would keep the threat and first let the cowboy argue for the prisoner. A refusal would force him to risk his life.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A direct threat asks the right question of the cowboy. B makes refusal costly but needs to explain what testimony survives.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#H5">H5</a></div>
+</section>
+<section class="conf" id="B2">
+<div class="topline"><span class="tag">B2 &nbsp; / &nbsp; Boss’s child</span><span class="marker y">You · conflict only</span><span class="small">Generated 2 of 5</span></div>
+<h3>The cowboy knows the real thief is the trail boss’s son, but exposing him could leave the herd leaderless in a coming storm.</h3>
+<div class="options">
+<div class="card " id="B2A"><div class="line"><a class="coded" href="#B2A">B2A</a><span class="markers"></span></div>
+<p class="ending">The boss lets the innocent man go but rides away with his son, leaving the crew to bring the herd in alone.</p><div class="route"><span>Boss takes son away</span></div></div>
+<div class="card " id="B2B"><div class="line"><a class="coded" href="#B2B">B2B</a><span class="markers"></span></div>
+<p class="ending">The cowboy produces the stolen money, and the crew elects a new boss before the storm breaks.</p><div class="route"><span>Crew replaces boss</span></div></div>
+<div class="card " id="B2C"><div class="line"><a class="coded" href="#B2C">B2C</a><span class="markers"></span></div>
+<p class="ending">The son confesses when lightning scatters the cattle and the condemned man saves his life.</p><div class="route"><span>Son confesses</span></div></div>
+</div>
+<div class="question">What forces the truth about the son into the open? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>C came closest. You want a genuine struggle to make the confession costly.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A lets the boss choose his son over his crew. What makes exposing the thief likely to leave the herd leaderless?</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#H3">H3</a></div>
+</section>
+<section class="conf" id="B3">
+<div class="topline"><span class="tag">B3 &nbsp; / &nbsp; Estranged father</span><span class="small">Generated 3 of 5</span></div>
+<h3>The condemned man is the cowboy’s estranged father, who begs him to obey the boss rather than reveal their relationship.</h3>
+<div class="options">
+<div class="card z" id="B3A"><div class="line"><a class="coded" href="#B3A">B3A</a><span class="markers"><span class="marker z">Editor</span></span></div>
+<p class="ending">The father dies protecting his son, who brings the evidence of his innocence to town.</p><div class="route"><span>Father dies</span></div></div>
+<div class="card " id="B3B"><div class="line"><a class="coded" href="#B3B">B3B</a><span class="markers"></span></div>
+<p class="ending">The cowboy reveals the truth, and his father finally names the man who framed him.</p><div class="route"><span>Reveal kinship</span></div></div>
+<div class="card y" id="B3C"><div class="line"><a class="coded" href="#B3C">B3C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy cuts him down, and father and son escape together across the prairie.</p><div class="route"><span>Escape together</span></div></div>
+</div>
+<div class="question">What does the son do about his father’s sacrifice? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>Very high potential. The willingness to die changes how the son understands their estrangement and motivates the rescue.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A gives the father a terrible choice of his own. The protection must be established before simply naming their kinship can carry the price.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#F1">F1</a><a class="coded" href="#H1">H1</a></div>
+</section>
+<section class="conf" id="B4">
+<div class="topline"><span class="tag">B4 &nbsp; / &nbsp; Bad water</span><span class="small">Generated 5 of 5</span></div>
+<h3>The condemned man is a cook accused of poisoning a rancher, and the cowboy knows the rancher drank from a tainted water hole.</h3>
+<div class="options">
+<div class="card " id="B4A"><div class="line"><a class="coded" href="#B4A">B4A</a><span class="markers"></span></div>
+<p class="ending">The rancher recovers and reaches the camp in time to stop the hanging.</p><div class="route"><span>Rancher returns</span></div></div>
+<div class="card " id="B4B"><div class="line"><a class="coded" href="#B4B">B4B</a><span class="markers"></span></div>
+<p class="ending">The cowboy offers the boss water from the same hole, forcing him to reconsider.</p><div class="route"><span>Challenge boss</span></div></div>
+<div class="card " id="B4C"><div class="line"><a class="coded" href="#B4C">B4C</a><span class="markers"></span></div>
+<p class="ending">The cowboy frees the cook, and together they return with a doctor who proves the water was poisoned.</p><div class="route"><span>Escape and bring doctor</span></div></div>
+</div>
+<div class="question">What interrupts the accusation against the cook? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You would explore a deliberate poisoning and who benefits from the rancher’s death.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B puts a memorable question to the boss, though his refusal to drink would prove very little. A is a rescue by coincidence.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#D5">D5</a><a class="coded" href="#F3">F3</a></div>
+</section>
+<section class="conf" id="B5">
+<div class="topline"><span class="tag">B5 &nbsp; / &nbsp; Desertion</span><span class="small">Generated 4 of 5</span></div>
+<h3>The cowboy has proof of the man’s innocence in his saddlebag, but retrieving it means admitting he deserted the Army under a false name.</h3>
+<div class="options">
+<div class="card " id="B5A"><div class="line"><a class="coded" href="#B5A">B5A</a><span class="markers"></span></div>
+<p class="ending">The boss burns the papers, but another drover witnessed the crime and speaks up.</p><div class="route"><span>Witness backs him</span></div></div>
+<div class="card " id="B5B"><div class="line"><a class="coded" href="#B5B">B5B</a><span class="markers"></span></div>
+<p class="ending">The condemned man recognizes the cowboy’s sacrifice and promises to testify on his behalf.</p><div class="route"><span>Prisoner promises support</span></div></div>
+<div class="card t" id="B5C"><div class="line"><a class="coded" href="#B5C">B5C</a><span class="markers"><span class="marker t">Terra</span></span></div>
+<p class="ending">He reveals the documents and his identity, saving the man before surrendering to the marshal.</p><div class="route"><span>Save and surrender</span></div></div>
+</div>
+<div class="question">Who bears the risk of the desertion? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The army past has high potential after a rewrite. Recognition or a memory of complicity could put the cowboy himself at risk. You explicitly left it unmarked.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C has a credible personal cost if the connection between the documents and the desertion holds up. Why are both facts inseparable?</p></div></div>
+</section>
+</article>
+<article class="plan" id="C">
+<div class="intro"><div class="tag">Set C &nbsp; / &nbsp; High reasoning &nbsp; / &nbsp; Attempt 2</div><h2>The Buttonhole</h2><p>Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#C3A">C3A</a> &nbsp; · &nbsp; Conflict only</div>
+<p class="reason">It places an intimate family rift against the tensions of the miners’ strike without requiring an easy reconciliation. The car offers a quiet way to show that the father and daughter still want a connection.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#C3">C3</a><a class="coded" href="#C1">C1</a><a class="coded" href="#C2">C2</a><a class="coded" href="#C4">C4</a><a class="coded" href="#C5">C5</a></div>
+<div>Your endings <a class="coded" href="#C1B">1B</a> <a class="coded" href="#C5A">5A</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#C3">3</a></div></div>
+<section class="conf" id="C1">
+<div class="topline"><span class="tag">C1 &nbsp; / &nbsp; Withheld letters</span><span class="small">Generated 2 of 5</span></div>
+<h3>The bride&#x27;s estranged father arrives in a car he has spent the summer restoring for her and asks which side he should walk on. Her mother then reveals a drawer of his unopened letters, returned over the years because she wanted him out of their lives.</h3>
+<div class="options">
+<div class="card " id="C1A"><div class="line"><a class="coded" href="#C1A">C1A</a><span class="markers"></span></div>
+<p class="ending">Her father offers to leave, but her mother asks him to stay. The bride lets them talk while she and her new husband take the car for a drive through Sheffield.</p><div class="route"><span>Parents talk</span></div></div>
+<div class="card y" id="C1B"><div class="line"><a class="coded" href="#C1B">C1B</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The bride asks her father to walk beside her, then seats her mother at the front of the church. Afterward, she takes the letters home to read in her own time.</p><div class="route"><span>Choose father</span></div></div>
+<div class="card " id="C1C"><div class="line"><a class="coded" href="#C1C">C1C</a><span class="markers"></span></div>
+<p class="ending">Angry with both parents for different reasons, she walks down the aisle alone. At the reception, she asks her father whether he will tell her about the car.</p><div class="route"><span>Walk alone</span></div></div>
+</div>
+<div class="question">Whose account can the bride trust? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>B depends on why the mother kept the letters. The answer could reverse the bride’s loyalties.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A discovery changes who might have wronged whom. The mechanics of the mother having letters described as returned need care.</p></div></div>
+</section>
+<section class="conf" id="C2">
+<div class="topline"><span class="tag">C2 &nbsp; / &nbsp; Concealed illness or impairment</span><span class="small">Generated 3 of 5</span></div>
+<h3>After restoring a car for his daughter, a Sheffield steelworker arrives on her wedding morning and asks which side he should walk on. She discovers that years of factory noise have damaged his hearing, and her mother has been hiding how much help he needs.</h3>
+<div class="options">
+<div class="card " id="C2A"><div class="line"><a class="coded" href="#C2A">C2A</a><span class="markers"></span></div>
+<p class="ending">Her father insists he needs no help, and their argument nearly makes her late. At the reception, he asks her to write down the words of her speech so he can read it later.</p><div class="route"><span>Father requests help</span></div></div>
+<div class="card " id="C2B"><div class="line"><a class="coded" href="#C2B">C2B</a><span class="markers"></span></div>
+<p class="ending">The bride chooses the side on which he can hear her best and tells him about the music as they enter the church. Before leaving for her new home, she and her siblings agree to share the visits their mother has been managing alone.</p><div class="route"><span>Family shares care</span></div></div>
+<div class="card " id="C2C"><div class="line"><a class="coded" href="#C2C">C2C</a><span class="markers"></span></div>
+<p class="ending">The bride offers to cancel her move away, but her mother refuses to let that be the only answer. Together they persuade her father to see a specialist after the wedding.</p><div class="route"><span>Seek treatment</span></div></div>
+</div>
+<div class="question">How does the family handle the hearing loss? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You need a reason for the mother’s secrecy before the hearing loss can support this conflict.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B makes the opening line a practical request and a painful discovery at once. The cost of care for the mother deserves equal attention.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#E2">E2</a><a class="coded" href="#G3">G3</a></div>
+</section>
+<section class="conf" id="C3">
+<div class="topline"><span class="tag">C3 &nbsp; / &nbsp; Strike divides family</span><span class="marker y">You · conflict only</span><span class="small">Generated 1 of 5</span></div>
+<h3>A striking miner arrives at his Sheffield home in the car he restored for his daughter and asks which side he should walk on. The groom is a policeman who was on duty when her brother was arrested at Orgreave.</h3>
+<div class="options">
+<div class="card t" id="C3A"><div class="line"><a class="coded" href="#C3A">C3A</a><span class="markers"><span class="marker t">Terra</span></span></div>
+<p class="ending">Her father refuses to enter the church when he sees the groom&#x27;s police friends. After the ceremony, the bride finds him waiting beside the car and asks him to drive her to the reception.</p><div class="route"><span>Father stays outside</span></div></div>
+<div class="card " id="C3B"><div class="line"><a class="coded" href="#C3B">C3B</a><span class="markers"></span></div>
+<p class="ending">The groom admits he saw her brother&#x27;s arrest and did nothing to help. The bride postpones the wedding and drives her brother home in the restored car.</p><div class="route"><span>Wedding postponed</span></div></div>
+<div class="card " id="C3C"><div class="line"><a class="coded" href="#C3C">C3C</a><span class="markers"></span></div>
+<p class="ending">The bride asks her father to walk on her left, but stops outside the church so her brother and groom can speak. They cannot settle what happened, yet both agree not to make her choose between them.</p><div class="route"><span>Truce</span></div></div>
+</div>
+<div class="question">What does the arrest cost at the wedding? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The reason for the arrest and any injustice behind it determine what an ending would mean.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A family arrest makes the picket-line split specific. B gives the brother a place in the car. Why does the wedding precipitate learning about the groom&#x27;s inaction?</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A2">A2</a><a class="coded" href="#E4">E4</a><a class="coded" href="#G5">G5</a></div>
+</section>
+<section class="conf" id="C4">
+<div class="topline"><span class="tag">C4 &nbsp; / &nbsp; Price of the gift</span><span class="small">Generated 4 of 5</span></div>
+<h3>The bride&#x27;s father arrives in the car he has restored for her and asks which side he should walk on. Her mother reveals that he spent their savings on the restoration, not knowing she had planned to use the money to leave their unhappy marriage.</h3>
+<div class="options">
+<div class="card z" id="C4A"><div class="line"><a class="coded" href="#C4A">C4A</a><span class="markers"><span class="marker z">Editor</span></span></div>
+<p class="ending">The bride drives her mother to a sister&#x27;s house before returning for the ceremony. Her father attends the wedding, but she asks him to sit with the guests.</p><div class="route"><span>Drive her away</span></div></div>
+<div class="card " id="C4B"><div class="line"><a class="coded" href="#C4B">C4B</a><span class="markers"></span></div>
+<p class="ending">The bride accepts the car but sells it after the wedding, giving her mother the proceeds. Her father is hurt, though he finally understands what his gift cost.</p><div class="route"><span>Fund exit by sale</span></div></div>
+<div class="card " id="C4C"><div class="line"><a class="coded" href="#C4C">C4C</a><span class="markers"></span></div>
+<p class="ending">She refuses the keys and asks both parents to walk her down the aisle. At the reception, her mother tells her father she is leaving, with or without the money.</p><div class="route"><span>Leave without money</span></div></div>
+</div>
+<div class="question">How can the mother leave? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The state of the marriage is missing. You would consider whether the father spent the savings deliberately.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A uses the gift to make the mother&#x27;s departure possible before the bride&#x27;s own. B also works. The father could be unaware of her plans. The cause of the unhappy marriage is still open.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A4">A4</a><a class="coded" href="#E1">E1</a><a class="coded" href="#G1">G1</a></div>
+</section>
+<section class="conf" id="C5">
+<div class="topline"><span class="tag">C5 &nbsp; / &nbsp; Love for someone else</span><span class="small">Generated 5 of 5</span></div>
+<h3>A father arrives at his daughter&#x27;s Sheffield home in the car he restored for her and asks which side he should walk on. She is in love with her female best friend and has not told her groom that she is having doubts about marrying him.</h3>
+<div class="options">
+<div class="card y" id="C5A"><div class="line"><a class="coded" href="#C5A">C5A</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The groom is devastated and leaves, while her mother blames the best friend. The bride stays to face her family and asks her father to keep the car keys until she has somewhere to live.</p><div class="route"><span>Stay and face family</span></div></div>
+<div class="card " id="C5B"><div class="line"><a class="coded" href="#C5B">C5B</a><span class="markers"></span></div>
+<p class="ending">She speaks honestly with the groom, who admits he has sensed her uncertainty. They postpone the wedding, and her father walks beside her as she tells the waiting guests.</p><div class="route"><span>Postpone together</span></div></div>
+<div class="card " id="C5C"><div class="line"><a class="coded" href="#C5C">C5C</a><span class="markers"></span></div>
+<p class="ending">She tells the groom the truth before the ceremony, and they agree to call it off. Her father drives her and her friend away from the church, without asking where they intend to go.</p><div class="route"><span>Leave with friend</span></div></div>
+</div>
+<div class="question">How does the bride face the broken engagement? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>A standout. Your variation involves the best friend’s boyfriend. Keeping both of them at the ceremony makes the timing of the revelation matter.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A puts the consequences on the bride. B gives the father a new reason to stand beside her. Establish what she wanted from this wedding.</p></div></div>
+</section>
+</article>
+<article class="plan" id="D">
+<div class="intro"><div class="tag">Set D &nbsp; / &nbsp; High reasoning &nbsp; / &nbsp; Attempt 1</div><h2>Lead Him Out</h2><p>Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#D1A">D1A</a> &nbsp; · &nbsp; Unmarked conflict</div>
+<p class="reason">The confrontation gives the cowboy’s courage an immediate cost while leaving room for grief and mercy to complicate the ending.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#D2">D2</a><a class="coded" href="#D4">D4</a><a class="coded" href="#D1">D1</a><a class="coded" href="#D5">D5</a><a class="coded" href="#D3">D3</a></div>
+<div>Your endings <a class="coded" href="#D2B">2B</a> <a class="coded" href="#D3C">3C</a> <a class="coded" href="#D4A">4A</a> &nbsp; · &nbsp; Conflict only —</div></div>
+<section class="conf" id="D1">
+<div class="topline"><span class="tag">D1 &nbsp; / &nbsp; Grief and vengeance</span><span class="small">Generated 3 of 5</span></div>
+<h3>The trail boss has condemned a drover for murdering a rancher, though the young cowboy knows the rancher died when his own horse fell. The boss is the dead man’s brother and would rather have vengeance than the truth.</h3>
+<div class="options">
+<div class="card t" id="D1A"><div class="line"><a class="coded" href="#D1A">D1A</a><span class="markers"><span class="marker t">Terra</span></span></div>
+<p class="ending">The cowboy refuses the order, and the grieving boss draws on him. The condemned drover talks the boss down, reminding him how much his brother loved the trail.</p><div class="route"><span>Appeal to grief</span></div></div>
+<div class="card " id="D1B"><div class="line"><a class="coded" href="#D1B">D1B</a><span class="markers"></span></div>
+<p class="ending">The cowboy tells the crew what happened and offers to show them where the rancher’s horse broke its leg. At the site, the boss sees the evidence and rides away alone.</p><div class="route"><span>Evidence at scene</span></div></div>
+<div class="card " id="D1C"><div class="line"><a class="coded" href="#D1C">D1C</a><span class="markers"></span></div>
+<p class="ending">The cowboy frees the drover during a sudden storm, but lightning scatters the herd. By dawn, the two men have helped the boss recover the cattle, and he lets them go.</p><div class="route"><span>Rescue and work together</span></div></div>
+</div>
+<div class="question">What changes the bereaved boss’s mind? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You question whether an accidental death can sustain the boss’s vengeance. A murder would raise questions about motive and the two witnesses.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>An understandable antagonist, although the reasons he relents are comparatively weak. D1A asks a sentimental memory to do too much.</p></div></div>
+</section>
+<section class="conf" id="D2">
+<div class="topline"><span class="tag">D2 &nbsp; / &nbsp; Stolen wages</span><span class="small">Generated 1 of 5</span></div>
+<h3>The trail boss accuses a drover of stealing the herd’s wages, though the young cowboy saw the boss take the money himself. With the crew watching, the cowboy must decide whether to expose him or save his own job.</h3>
+<div class="options">
+<div class="card " id="D2A"><div class="line"><a class="coded" href="#D2A">D2A</a><span class="markers"></span></div>
+<p class="ending">The cowboy names the boss as the thief, but nobody believes him until the cook produces a ledger. The crew frees the drover and elects the cook to finish the drive.</p><div class="route"><span>Cook exposes theft</span></div></div>
+<div class="card y" id="D2B"><div class="line"><a class="coded" href="#D2B">D2B</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy leads the horse forward, then cuts the rope before it pulls tight. He and the drover escape across the prairie, leaving the stolen wages behind.</p><div class="route"><span>Escape</span></div></div>
+<div class="card " id="D2C"><div class="line"><a class="coded" href="#D2C">D2C</a><span class="markers"></span></div>
+<p class="ending">The cowboy refuses to move the horse and calls for a search of the boss’s saddlebags. The crew finds the money and leaves the boss tied to a wagon for the marshal.</p><div class="route"><span>Search exposes theft</span></div></div>
+</div>
+<div class="question">How is the payroll frame-up broken? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>B works as a starting point. You would make the escape costly and give the crew a financial reason to turn against the boss.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C only works if the crew is already willing to defy the man in charge. B leaves the crime intact at the cost of exile.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#F2">F2</a></div>
+</section>
+<section class="conf" id="D3">
+<div class="topline"><span class="tag">D3 &nbsp; / &nbsp; Cattle ownership</span><span class="small">Generated 5 of 5</span></div>
+<h3>The trail boss plans to hang a drover for rustling, although the young cowboy knows the disputed cattle belong to the drover’s family. The boss has altered the tally and intends to sell the animals as his own.</h3>
+<div class="options">
+<div class="card " id="D3A"><div class="line"><a class="coded" href="#D3A">D3A</a><span class="markers"></span></div>
+<p class="ending">The cowboy challenges the tally in front of the crew and produces the original count he kept in his pocket. The boss offers to split the profits, but the crew takes the cattle and the evidence to the sheriff.</p><div class="route"><span>Crew backs record</span></div></div>
+<div class="card " id="D3B"><div class="line"><a class="coded" href="#D3B">D3B</a><span class="markers"></span></div>
+<p class="ending">The cowboy rides into town for the brand inspector while the crew delays the hanging. The inspector recognizes the family brand and orders the cattle returned.</p><div class="route"><span>Outside inspector</span></div></div>
+<div class="card y" id="D3C"><div class="line"><a class="coded" href="#D3C">D3C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy frees the drover, and together they stampede the disputed cattle away from the herd. They reach the family ranch with the boss in pursuit and the neighbors waiting.</p><div class="route"><span>Take cattle home</span></div></div>
+</div>
+<div class="question">How do they challenge the false tally? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>C comes closest. You want the boss to suffer a consequence proportionate to the attempted killing.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C turns the contested cattle themselves into the means of defiance. A and B rely on prior records or outside knowledge.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#H2">H2</a></div>
+</section>
+<section class="conf" id="D4">
+<div class="topline"><span class="tag">D4 &nbsp; / &nbsp; Intimidation</span><span class="small">Generated 2 of 5</span></div>
+<h3>The condemned man is a homesteader blamed for cutting the herd’s fences, but the young cowboy knows a frightened calf broke through them. The trail boss wants a hanging to intimidate settlers who oppose the drive.</h3>
+<div class="options">
+<div class="card y z" id="D4A"><div class="line"><a class="coded" href="#D4A">D4A</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div>
+<p class="ending">The cowboy cuts the rope and rides with the homesteader to warn the other settlers. By morning, the boss faces a line of armed farmers across the trail.</p><div class="route"><span>Settlers unite</span></div></div>
+<div class="card " id="D4B"><div class="line"><a class="coded" href="#D4B">D4B</a><span class="markers"></span></div>
+<p class="ending">The cowboy leads the horse away, but holds the rope slack while the homesteader pretends to hang. After dark, he cuts the man loose and sends him home.</p><div class="route"><span>Fake hanging</span></div></div>
+<div class="card " id="D4C"><div class="line"><a class="coded" href="#D4C">D4C</a><span class="markers"></span></div>
+<p class="ending">The cowboy points out the calf’s bloody hide and the broken wire still caught around its leg. Ashamed, several drovers help the homesteader down and demand the herd take another route.</p><div class="route"><span>Show the accident</span></div></div>
+</div>
+<div class="question">Who stops an execution meant as a warning? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You would make the breach deliberate so the boss engineers the very offence he uses to threaten settlers.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A makes the immediate rescue matter to a whole community. B would require more deception than the summary earns.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#F5">F5</a></div>
+</section>
+<section class="conf" id="D5">
+<div class="topline"><span class="tag">D5 &nbsp; / &nbsp; Bad water</span><span class="small">Generated 4 of 5</span></div>
+<h3>A drover is accused of poisoning a water hole, though the young cowboy saw him trying to keep cattle away from its foul water. The trail boss fears that admitting he ignored the warning will cost him the drive.</h3>
+<div class="options">
+<div class="card " id="D5A"><div class="line"><a class="coded" href="#D5A">D5A</a><span class="markers"></span></div>
+<p class="ending">The cowboy obeys only long enough for the drover to slip a hidden knife from his boot and cut himself free. They ride to Abilene and report the boss before he can sell the surviving cattle.</p><div class="route"><span>Escape and report</span></div></div>
+<div class="card " id="D5B"><div class="line"><a class="coded" href="#D5B">D5B</a><span class="markers"></span></div>
+<p class="ending">The cowboy persuades the crew to inspect the water hole, where they find a dead buffalo upstream. They free the drover and make the boss answer for the cattle already lost.</p><div class="route"><span>Find source</span></div></div>
+<div class="card " id="D5C"><div class="line"><a class="coded" href="#D5C">D5C</a><span class="markers"></span></div>
+<p class="ending">The cowboy cuts the rope, and the drover guides the herd to a clean spring he found earlier. The grateful crew keeps the boss from punishing either man.</p><div class="route"><span>Save herd</span></div></div>
+</div>
+<div class="question">What breaks the scapegoating? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You want to know who made the water dangerous and why. Deliberate harm would give the story a more personal adversary.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C turns the man&#x27;s ignored expertise into the crew&#x27;s way out. B has a close counterpart in F3C.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B4">B4</a><a class="coded" href="#F3">F3</a></div>
+</section>
+</article>
+<article class="plan" id="E">
+<div class="intro"><div class="tag">Set E &nbsp; / &nbsp; High reasoning &nbsp; / &nbsp; Attempt 1</div><h2>The Buttonhole</h2><p>Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#E4C">E4C</a> &nbsp; · &nbsp; Other ending</div>
+<p class="reason">The miners’ strike gives the family conflict a sharp historical edge, while the unresolved ending leaves room for tenderness without forcing a reconciliation.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#E4">E4</a><a class="coded" href="#E5">E5</a><a class="coded" href="#E1">E1</a><a class="coded" href="#E3">E3</a><a class="coded" href="#E2">E2</a></div>
+<div>Your endings <a class="coded" href="#E3A">3A</a> <a class="coded" href="#E4A">4A</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#E5">5</a></div></div>
+<section class="conf" id="E1">
+<div class="topline"><span class="tag">E1 &nbsp; / &nbsp; Price of the gift</span><span class="small">Generated 3 of 5</span></div>
+<h3>The car belonged to the bride’s late brother, and her father has restored it as a surprise without telling her mother. Her mother had hoped to sell it to help pay their mounting mortgage arrears.</h3>
+<div class="options">
+<div class="card " id="E1A"><div class="line"><a class="coded" href="#E1A">E1A</a><span class="markers"></span></div>
+<p class="ending">The bride persuades her parents to sell the car and puts her wedding savings towards the arrears. They take the bus to the reception together.</p><div class="route"><span>Sell car</span></div></div>
+<div class="card " id="E1B"><div class="line"><a class="coded" href="#E1B">E1B</a><span class="markers"></span></div>
+<p class="ending">Her father sells his tools to raise an immediate payment, giving the family time to negotiate with the lender. The bride keeps the car, promising her mother that they will decide its future together.</p><div class="route"><span>Sell tools</span></div></div>
+<div class="card z" id="E1C"><div class="line"><a class="coded" href="#E1C">E1C</a><span class="markers"><span class="marker z">Editor</span></span></div>
+<p class="ending">The bride refuses the gift and hands her mother the keys. After the wedding, her mother takes one last drive in the car before putting it up for sale.</p><div class="route"><span>Sell car</span></div></div>
+</div>
+<div class="question">Who sacrifices what over the late son’s car? &nbsp; · &nbsp; 2 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The parents’ attachment to their son’s car should drive a much harder disagreement. You see limited potential even with changes.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C lets the mother grieve at the same time she sells what the family cannot afford to keep. The father&#x27;s grief matters too.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A4">A4</a><a class="coded" href="#C4">C4</a><a class="coded" href="#G1">G1</a></div>
+</section>
+<section class="conf" id="E2">
+<div class="topline"><span class="tag">E2 &nbsp; / &nbsp; Concealed illness or impairment</span><span class="small">Generated 5 of 5</span></div>
+<h3>The bride discovers that her father has been diagnosed with dementia and has told nobody else. He wants the wedding to go ahead without discussion of his illness, while she fears her family will miss the chance to support him.</h3>
+<div class="options">
+<div class="card " id="E2A"><div class="line"><a class="coded" href="#E2A">E2A</a><span class="markers"></span></div>
+<p class="ending">The couple marry as planned, but leave the reception early so the bride can take her father for a drive. He directs her through the Sheffield streets he remembers from his youth.</p><div class="route"><span>Private time</span></div></div>
+<div class="card " id="E2B"><div class="line"><a class="coded" href="#E2B">E2B</a><span class="markers"></span></div>
+<p class="ending">Her father chooses to tell the family himself at the reception. His wife takes his hand, and they begin planning what help they might need.</p><div class="route"><span>Tell at reception</span></div></div>
+<div class="card " id="E2C"><div class="line"><a class="coded" href="#E2C">E2C</a><span class="markers"></span></div>
+<p class="ending">She respects his wish for privacy during the wedding. The next day, he agrees to tell her mother, with his daughter beside him.</p><div class="route"><span>Agree to tell later</span></div></div>
+</div>
+<div class="question">When does the family learn of the illness? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You see emotional weight in the diagnosis but limited dramatic opposition for this premise.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A feels personal. The story needs a reason the father trusted his daughter alone, and what keeping quiet now costs her.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#C2">C2</a><a class="coded" href="#G3">G3</a></div>
+</section>
+<section class="conf" id="E3">
+<div class="topline"><span class="tag">E3 &nbsp; / &nbsp; Controlling partner</span><span class="small">Generated 4 of 5</span></div>
+<h3>As her father asks where to stand, the bride admits she is frightened of marrying a man who has begun controlling whom she sees. Her father wants to confront the groom, but she asks him to let her decide what happens next.</h3>
+<div class="options">
+<div class="card y" id="E3A"><div class="line"><a class="coded" href="#E3A">E3A</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">She calls off the wedding and drives away with her father beside her. They spend the afternoon at her aunt’s, working out where she can stay.</p><div class="route"><span>Cancel</span></div></div>
+<div class="card " id="E3B"><div class="line"><a class="coded" href="#E3B">E3B</a><span class="markers"></span></div>
+<p class="ending">She goes to the registry office and tells the assembled guests there will be no ceremony. Her father offers her the car keys, and she drives herself home.</p><div class="route"><span>Cancel</span></div></div>
+<div class="card " id="E3C"><div class="line"><a class="coded" href="#E3C">E3C</a><span class="markers"></span></div>
+<p class="ending">She speaks to her fiancé with her father waiting nearby and tells him the wedding is postponed. He leaves angry, but she is relieved to have made the decision herself.</p><div class="route"><span>Postpone</span></div></div>
+</div>
+<div class="question">What happens to the wedding? &nbsp; · &nbsp; 2 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The groom should be present so we see him try to control a choice. You also want the father to confront him.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Strong opposition if protection begins to feel like another man taking over. B gives her a concrete act of independence. All three defer or cancel.</p></div></div>
+</section>
+<section class="conf" id="E4">
+<div class="topline"><span class="tag">E4 &nbsp; / &nbsp; Strike divides family</span><span class="small">Generated 1 of 5</span></div>
+<h3>The bride’s father is a striking miner, while her fiancé is a police officer who has worked the picket lines. When her father asks which side to walk on, she fears the ceremony will become another confrontation.</h3>
+<div class="options">
+<div class="card y" id="E4A"><div class="line"><a class="coded" href="#E4A">E4A</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">An argument outside the registry office turns the guests against one another. The couple marry quietly that afternoon, and her father watches from across the street.</p><div class="route"><span>Outside ceremony</span></div></div>
+<div class="card " id="E4B"><div class="line"><a class="coded" href="#E4B">E4B</a><span class="markers"></span></div>
+<p class="ending">The bride asks both men to meet alone before the ceremony. They reach no agreement about the strike, but promise not to make her choose between them.</p><div class="route"><span>Truce</span></div></div>
+<div class="card t" id="E4C"><div class="line"><a class="coded" href="#E4C">E4C</a><span class="markers"><span class="marker t">Terra</span></span></div>
+<p class="ending">Her father walks beside her but leaves before the reception, unable to raise a glass to the groom. The bride drives the restored car to his house the next morning.</p><div class="route"><span>Walk then leave</span></div></div>
+</div>
+<div class="question">How far can the father participate? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>A specific act by the groom or the father on the picket line could make the split personal.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C gives the father a limit he cannot cross and leaves the daughter to decide what she wants the next day. Related to C3.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A2">A2</a><a class="coded" href="#C3">C3</a><a class="coded" href="#G5">G5</a></div>
+</section>
+<section class="conf" id="E5">
+<div class="topline"><span class="tag">E5 &nbsp; / &nbsp; Competing escorts</span><span class="marker y">You · conflict only</span><span class="small">Generated 2 of 5</span></div>
+<h3>The bride’s father left years ago, and her mother resents his sudden return with a gleaming car and an offer to walk her down the aisle. The bride must decide whether his gift has earned him a place her mother feels should be hers.</h3>
+<div class="options">
+<div class="card " id="E5A"><div class="line"><a class="coded" href="#E5A">E5A</a><span class="markers"></span></div>
+<p class="ending">Her mother walks her down the aisle, and her father waits outside with the car. Afterwards, the bride asks him to take them both to the reception.</p><div class="route"><span>Mother</span></div></div>
+<div class="card " id="E5B"><div class="line"><a class="coded" href="#E5B">E5B</a><span class="markers"></span></div>
+<p class="ending">She walks in alone, then invites both parents to join her for a photograph. Her father stays for the reception, accepting that he cannot restore their relationship in a summer.</p><div class="route"><span>Alone</span></div></div>
+<div class="card " id="E5C"><div class="line"><a class="coded" href="#E5C">E5C</a><span class="markers"></span></div>
+<p class="ending">The bride asks her mother and father to walk on either side of her. At the reception, her mother accepts a ride home from him, though little is said.</p><div class="route"><span>Both parents</span></div></div>
+</div>
+<div class="question">Who walks with her? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You kept the conflict. Without knowing why the father left, his continuing inclusion in all three endings feels unearned.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Closest to the original compromise pattern. A leaves the escort to the mother, but the reason he left is still absent.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A1">A1</a><a class="coded" href="#G4">G4</a></div>
+</section>
+</article>
+<article class="plan" id="F">
+<div class="intro"><div class="tag">Set F &nbsp; / &nbsp; High reasoning &nbsp; / &nbsp; Attempt 2</div><h2>Lead Him Out</h2><p>Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#F1B">F1B</a> &nbsp; · &nbsp; Exact</div>
+<p class="reason">The reversal complicates the cowboy’s loyalty without making his initial choice to save an innocent man a mistake. His decision about what to do next offers a strong emotional core for a short story.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#F2">F2</a><a class="coded" href="#F3">F3</a><a class="coded" href="#F1">F1</a><a class="coded" href="#F5">F5</a><a class="coded" href="#F4">F4</a></div>
+<div>Your endings <a class="coded" href="#F1B">1B</a> <a class="coded" href="#F2B">2B</a> <a class="coded" href="#F2C">2C</a> <a class="coded" href="#F4B">4B</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#F5">5</a></div></div>
+<section class="conf" id="F1">
+<div class="topline"><span class="tag">F1 &nbsp; / &nbsp; Estranged father</span><span class="small">Generated 3 of 5</span></div>
+<h3>The prisoner is the cowboy&#x27;s estranged father, accused of murdering a drover who is secretly alive. The boss has promised the cowboy a permanent place on the crew if he keeps quiet.</h3>
+<div class="options">
+<div class="card " id="F1A"><div class="line"><a class="coded" href="#F1A">F1A</a><span class="markers"></span></div>
+<p class="ending">The cowboy sends for the missing drover, who returns in time to clear his father; the cowboy loses his job but rides away with him.</p><div class="route"><span>Clear him and leave</span></div></div>
+<div class="card y t" id="F1B"><div class="line"><a class="coded" href="#F1B">F1B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div>
+<p class="ending">The cowboy helps his father escape, only for the missing drover to return and reveal that the older man committed another killing. The cowboy must decide whether to bring him back for trial.</p><div class="route"><span>Rescue then face another killing</span></div></div>
+<div class="card " id="F1C"><div class="line"><a class="coded" href="#F1C">F1C</a><span class="markers"></span></div>
+<p class="ending">The cowboy refuses the bridle, and his father names the missing drover&#x27;s hiding place. By the time the riders return with proof, father and son have had their first honest conversation in years.</p><div class="route"><span>Verify and reconnect</span></div></div>
+</div>
+<div class="question">Does the son’s rescue settle his loyalty? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>A very strong candidate. The second killing in B gives a familiar family conflict a new question.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B complicates the father&#x27;s innocence, but runs the risk of displacing the first story with a new one. Why is the living drover missing?</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B3">B3</a><a class="coded" href="#H1">H1</a></div>
+</section>
+<section class="conf" id="F2">
+<div class="topline"><span class="tag">F2 &nbsp; / &nbsp; Stolen wages</span><span class="small">Generated 1 of 5</span></div>
+<h3>The trail boss blames the prisoner for a stolen payroll, but the cowboy saw the boss hide the money. Speaking up means facing the boss and his armed riders.</h3>
+<div class="options">
+<div class="card " id="F2A"><div class="line"><a class="coded" href="#F2A">F2A</a><span class="markers"></span></div>
+<p class="ending">The cowboy pulls the horse away, then digs up the money and carries it to the sheriff, too late to save the innocent man.</p><div class="route"><span>Failed rescue</span></div></div>
+<div class="card y z" id="F2B"><div class="line"><a class="coded" href="#F2B">F2B</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div>
+<p class="ending">The cowboy cuts the rope and flees with the prisoner, leaving the boss to claim they were both thieves.</p><div class="route"><span>Escape under suspicion</span></div></div>
+<div class="card y" id="F2C"><div class="line"><a class="coded" href="#F2C">F2C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy reveals where the money is hidden, and the riders turn on the boss before the horse can move.</p><div class="route"><span>Crew turns</span></div></div>
+</div>
+<div class="question">What does saving the prisoner cost? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You would consider B and C as written. A more personal history could make someone a convincing hero.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B saves a life and makes both men outlaws in the eyes of the crew. A makes later vindication explicitly inadequate. Very close to D2.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#D2">D2</a></div>
+</section>
+<section class="conf" id="F3">
+<div class="topline"><span class="tag">F3 &nbsp; / &nbsp; Bad water</span><span class="small">Generated 2 of 5</span></div>
+<h3>The condemned man is a homesteader accused of poisoning a waterhole. The cowboy knows the cattle sickened upstream, but the thirsty herd is bearing down on the camp and the boss wants someone to blame.</h3>
+<div class="options">
+<div class="card " id="F3A"><div class="line"><a class="coded" href="#F3A">F3A</a><span class="markers"></span></div>
+<p class="ending">The boss refuses to listen until the cowboy drives his own horse into the water and it drinks without harm. Ashamed, the riders lower the homesteader.</p><div class="route"><span>Test water</span></div></div>
+<div class="card " id="F3B"><div class="line"><a class="coded" href="#F3B">F3B</a><span class="markers"></span></div>
+<p class="ending">As the herd stamps toward camp, the cowboy cuts the rope and puts the freed homesteader to work helping turn the cattle.</p><div class="route"><span>Turn herd together</span></div></div>
+<div class="card " id="F3C"><div class="line"><a class="coded" href="#F3C">F3C</a><span class="markers"></span></div>
+<p class="ending">The cowboy convinces the riders to follow him upstream, where they find a dead buffalo fouling the water and release the homesteader.</p><div class="route"><span>Find source</span></div></div>
+</div>
+<div class="question">How is the homesteader saved? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You recognize the water conflict and would revisit the question of intent.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B makes the urgency of the herd useful to the scene. A assumes that an immediate reaction would settle a question of poisoning.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B4">B4</a><a class="coded" href="#D5">D5</a></div>
+</section>
+<section class="conf" id="F4">
+<div class="topline"><span class="tag">F4 &nbsp; / &nbsp; Insurance plot</span><span class="small">Generated 5 of 5</span></div>
+<h3>The boss accuses a Black cook of selling the herd&#x27;s route to rustlers, though the cowboy knows the boss himself arranged the raid for insurance money. The cook has a pistol hidden in his boot, and both men know reaching for it will start a shooting.</h3>
+<div class="options">
+<div class="card " id="F4A"><div class="line"><a class="coded" href="#F4A">F4A</a><span class="markers"></span></div>
+<p class="ending">The cook draws his pistol and shoots the rope, scattering the riders. He and the cowboy leave the trail together, with the boss and his crew close behind.</p><div class="route"><span>Armed breakout</span></div></div>
+<div class="card y" id="F4B"><div class="line"><a class="coded" href="#F4B">F4B</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy quietly slips the cook a knife, then distracts the riders long enough for him to cut himself down and escape.</p><div class="route"><span>Covert rescue</span></div></div>
+<div class="card " id="F4C"><div class="line"><a class="coded" href="#F4C">F4C</a><span class="markers"></span></div>
+<p class="ending">The cowboy calls the boss&#x27;s bluff and demands that the supposed rustlers be pursued. One captured raider names the boss in exchange for leniency.</p><div class="route"><span>Expose conspiracy</span></div></div>
+</div>
+<div class="question">How is the cook saved? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>Strong candidate. You want the danger of open confrontation to pay off.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>The strongest part is the men&#x27;s shared dilemma about what one of them might do. B relies on mutual coordination. A asks a great deal of marksmanship.</p></div></div>
+</section>
+<section class="conf" id="F5">
+<div class="topline"><span class="tag">F5 &nbsp; / &nbsp; Intimidation</span><span class="marker y">You · conflict only</span><span class="small">Generated 4 of 5</span></div>
+<h3>The prisoner is a railroad surveyor accused of burning a chuck wagon. The cowboy saw a lightning strike start the fire, but the boss hopes the hanging will scare the railroad away from the trail.</h3>
+<div class="options">
+<div class="card " id="F5A"><div class="line"><a class="coded" href="#F5A">F5A</a><span class="markers"></span></div>
+<p class="ending">The surveyor is hanged before the cowboy finds his courage. He later testifies against the boss, though the railroad still cuts across the trail.</p><div class="route"><span>Execution then testimony</span></div></div>
+<div class="card " id="F5B"><div class="line"><a class="coded" href="#F5B">F5B</a><span class="markers"></span></div>
+<p class="ending">The cowboy tells the crew what he saw, and the cook backs him up, forcing the boss to release the surveyor.</p><div class="route"><span>Crew backs witness</span></div></div>
+<div class="card " id="F5C"><div class="line"><a class="coded" href="#F5C">F5C</a><span class="markers"></span></div>
+<p class="ending">The cowboy cuts the surveyor loose during a thunderstorm, and the two ride to the nearest town to bring back a marshal.</p><div class="route"><span>Escape and seek marshal</span></div></div>
+</div>
+<div class="question">What becomes of the surveyor? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>Distinctive premise. You want a stronger consequence for the boss, especially if the surveyor dies.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A refuses to reverse the damage after the cowboy fails. The boss&#x27;s larger goal fails too.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#D4">D4</a></div>
+</section>
+</article>
+<article class="plan" id="G">
+<div class="intro"><div class="tag">Set G &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Attempt 2</div><h2>The Buttonhole</h2><p>Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#G5A">G5A</a> &nbsp; · &nbsp; Unmarked conflict</div>
+<p class="reason">It ties the father’s gift to the miners’ strike, giving the family conflict a sharp sense of place and time. His absence from the wedding leaves room for an ending that is painful without being neatly resolved.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#G5">G5</a><a class="coded" href="#G1">G1</a><a class="coded" href="#G4">G4</a><a class="coded" href="#G2">G2</a><a class="coded" href="#G3">G3</a></div>
+<div>Your endings <a class="coded" href="#G2B">2B</a> <a class="coded" href="#G2C">2C</a> &nbsp; · &nbsp; Conflict only <a class="coded" href="#G1">1</a></div></div>
+<section class="conf" id="G1">
+<div class="topline"><span class="tag">G1 &nbsp; / &nbsp; Price of the gift</span><span class="marker y">You · conflict only</span><span class="small">Generated 2 of 5</span></div>
+<h3>The bride discovers that her father sold her late mother’s jewellery to restore the car, though she had hoped to wear it at the wedding.</h3>
+<div class="options">
+<div class="card " id="G1A"><div class="line"><a class="coded" href="#G1A">G1A</a><span class="markers"></span></div>
+<p class="ending">She drives herself to the wedding, leaving him to reckon with a gift she never wanted.</p><div class="route"><span>Use car without father</span></div></div>
+<div class="card " id="G1B"><div class="line"><a class="coded" href="#G1B">G1B</a><span class="markers"></span></div>
+<p class="ending">She refuses the car, but accepts a photograph of her mother tucked into its glove compartment.</p><div class="route"><span>Refuse car</span></div></div>
+<div class="card " id="G1C"><div class="line"><a class="coded" href="#G1C">G1C</a><span class="markers"></span></div>
+<p class="ending">Her father sells the car to buy back what he can, and they arrive at the ceremony on a bus.</p><div class="route"><span>Sell car</span></div></div>
+</div>
+<div class="question">How does she respond to the loss of the jewellery? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You doubt the bride would use the car, accept a substitute or have time to recover the jewellery before the ceremony.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A gift consumes what the bride most wanted to preserve. A is harsh in a credible way. C compresses a sale and a repurchase into a morning.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A4">A4</a><a class="coded" href="#C4">C4</a><a class="coded" href="#E1">E1</a></div>
+</section>
+<section class="conf" id="G2">
+<div class="topline"><span class="tag">G2 &nbsp; / &nbsp; Already decided against marriage</span><span class="small">Generated 4 of 5</span></div>
+<h3>The bride has secretly decided not to marry, but her father’s painstaking gift makes her afraid to tell him.</h3>
+<div class="options">
+<div class="card " id="G2A"><div class="line"><a class="coded" href="#G2A">G2A</a><span class="markers"></span></div>
+<p class="ending">She goes through with the ceremony, then leaves the reception alone in the restored car.</p><div class="route"><span>Marry then leave</span></div></div>
+<div class="card y" id="G2B"><div class="line"><a class="coded" href="#G2B">G2B</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">She confesses on the drive to church, and he takes her to her sister’s house instead.</p><div class="route"><span>Stop before vows</span></div></div>
+<div class="card y" id="G2C"><div class="line"><a class="coded" href="#G2C">G2C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">He hands her the keys and helps her tell the waiting guests.</p><div class="route"><span>Stop before vows</span></div></div>
+</div>
+<div class="question">Does she go through with it? &nbsp; · &nbsp; 2 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You kept two options. The reason for her change of heart remains missing.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Nearly A5. A has an unusual cost, but why would she feel free just after the ceremony?</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A5">A5</a></div>
+</section>
+<section class="conf" id="G3">
+<div class="topline"><span class="tag">G3 &nbsp; / &nbsp; Concealed illness or impairment</span><span class="small">Generated 5 of 5</span></div>
+<h3>The bride’s father asks which side he should walk on because his eyesight is failing, a condition he has concealed from the family while working on the car.</h3>
+<div class="options">
+<div class="card " id="G3A"><div class="line"><a class="coded" href="#G3A">G3A</a><span class="markers"></span></div>
+<p class="ending">His wife reveals she has known for months, and the wedding reception becomes the first honest family conversation about his future.</p><div class="route"><span>Family discussion</span></div></div>
+<div class="card " id="G3B"><div class="line"><a class="coded" href="#G3B">G3B</a><span class="markers"></span></div>
+<p class="ending">She takes his arm on his stronger side, and afterward he agrees to see a specialist.</p><div class="route"><span>Seek treatment</span></div></div>
+<div class="card " id="G3C"><div class="line"><a class="coded" href="#G3C">G3C</a><span class="markers"></span></div>
+<p class="ending">He gives up driving and teaches his daughter how to maintain the car, turning his private project into something they share.</p><div class="route"><span>Give up driving</span></div></div>
+</div>
+<div class="question">What changes after the discovery? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You recognize the concealed health problem and doubt this route fits the drama you want.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>The side question acquires new meaning. The plan would need to account for the drive itself. C gives the relationship somewhere new to go.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#C2">C2</a><a class="coded" href="#E2">E2</a></div>
+</section>
+<section class="conf" id="G4">
+<div class="topline"><span class="tag">G4 &nbsp; / &nbsp; Competing escorts</span><span class="small">Generated 3 of 5</span></div>
+<h3>Her estranged father expects the restored car to earn him a place beside her, but her stepfather has already been asked to walk her down the aisle.</h3>
+<div class="options">
+<div class="card " id="G4A"><div class="line"><a class="coded" href="#G4A">G4A</a><span class="markers"></span></div>
+<p class="ending">She chooses her stepfather, and her father watches from the back of the church.</p><div class="route"><span>Stepfather escorts</span></div></div>
+<div class="card " id="G4B"><div class="line"><a class="coded" href="#G4B">G4B</a><span class="markers"></span></div>
+<p class="ending">Her father drives her to the church and leaves before the ceremony, promising to visit when there is no occasion to hide behind.</p><div class="route"><span>Father leaves</span></div></div>
+<div class="card " id="G4C"><div class="line"><a class="coded" href="#G4C">G4C</a><span class="markers"></span></div>
+<p class="ending">Both men walk with her, one on either side, after she makes clear that neither is giving her away.</p><div class="route"><span>Both fathers</span></div></div>
+</div>
+<div class="question">How do the two fathers take part? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>The return needs a consequential past. You proposed several ways his behaviour might make his presence hurt.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Recovers the earlier stepfather situation without being given it. B&#x27;s visit with no special occasion is the first real test of him.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A1">A1</a><a class="coded" href="#E5">E5</a></div>
+</section>
+<section class="conf" id="G5">
+<div class="topline"><span class="tag">G5 &nbsp; / &nbsp; Strike divides family</span><span class="small">Generated 1 of 5</span></div>
+<h3>The bride’s father has crossed a miners’ picket line to pay for the car, and her fiancé’s family refuse to attend if he walks her down the aisle.</h3>
+<div class="options">
+<div class="card t z" id="G5A"><div class="line"><a class="coded" href="#G5A">G5A</a><span class="markers"><span class="marker t">Terra</span><span class="marker z">Editor</span></span></div>
+<p class="ending">Her father leaves the car keys on the kitchen table and goes to the picket line; she marries without him.</p><div class="route"><span>Father stays away</span></div></div>
+<div class="card " id="G5B"><div class="line"><a class="coded" href="#G5B">G5B</a><span class="markers"></span></div>
+<p class="ending">She walks in with both fathers, forcing the families to sit together through an uneasy reception.</p><div class="route"><span>Joint escort</span></div></div>
+<div class="card " id="G5C"><div class="line"><a class="coded" href="#G5C">G5C</a><span class="markers"></span></div>
+<p class="ending">She postpones the wedding until the families can speak honestly about the strike and what it has cost them.</p><div class="route"><span>Postpone wedding</span></div></div>
+</div>
+<div class="question">What does crossing the line cost? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You want to know who in the groom’s family bore a cost that makes crossing the line unforgivable.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>Reversal of A2. The father himself paid for the gift by crossing. A has bite if his choice has consequences beyond the ceremony. B needs to distinguish the two fathers.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#A2">A2</a><a class="coded" href="#C3">C3</a><a class="coded" href="#E4">E4</a></div>
+</section>
+</article>
+<article class="plan" id="H">
+<div class="intro"><div class="tag">Set H &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Attempt 1</div><h2>Lead Him Out</h2><p>Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.</p></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#H3C">H3C</a> &nbsp; · &nbsp; Other ending</div>
+<p class="reason">The escape resolves the immediate danger while leaving the daughter with a difficult choice of her own. That unresolved moral tension would give a short story a strong ending.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#H5">H5</a><a class="coded" href="#H1">H1</a><a class="coded" href="#H3">H3</a><a class="coded" href="#H4">H4</a><a class="coded" href="#H2">H2</a></div>
+<div>Your endings <a class="coded" href="#H1B">1B</a> <a class="coded" href="#H3B">3B</a> <a class="coded" href="#H4A">4A</a> <a class="coded" href="#H5C">5C</a> &nbsp; · &nbsp; Conflict only —</div></div>
+<section class="conf" id="H1">
+<div class="topline"><span class="tag">H1 &nbsp; / &nbsp; Estranged father</span><span class="small">Generated 2 of 5</span></div>
+<h3>The innocent man is the cowboy&#x27;s estranged father, and revealing their kinship could cost the cowboy his place on the drive.</h3>
+<div class="options">
+<div class="card " id="H1A"><div class="line"><a class="coded" href="#H1A">H1A</a><span class="markers"></span></div>
+<p class="ending">His father begs him to keep silent and survive; after the hanging, the cowboy abandons the herd to clear his name.</p><div class="route"><span>Father dies</span></div></div>
+<div class="card y" id="H1B"><div class="line"><a class="coded" href="#H1B">H1B</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy cuts his father loose, and they escape together, forced to reckon with the years they lost.</p><div class="route"><span>Escape together</span></div></div>
+<div class="card " id="H1C"><div class="line"><a class="coded" href="#H1C">H1C</a><span class="markers"></span></div>
+<p class="ending">The cowboy names his father and persuades the crew to hear the evidence; they spare him but drive them both off the trail.</p><div class="route"><span>Exile after hearing</span></div></div>
+</div>
+<div class="question">What price does the son pay for kinship? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>Even though it recurs, the family tie gives the decision high stakes and potential.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>A is close to B3A. Why kinship puts the son at risk still needs explaining.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B3">B3</a><a class="coded" href="#F1">F1</a></div>
+</section>
+<section class="conf" id="H2">
+<div class="topline"><span class="tag">H2 &nbsp; / &nbsp; Cattle ownership</span><span class="small">Generated 5 of 5</span></div>
+<h3>The prisoner can prove the cattle were stolen, so the boss has framed him for murder to keep him quiet.</h3>
+<div class="options">
+<div class="card " id="H2A"><div class="line"><a class="coded" href="#H2A">H2A</a><span class="markers"></span></div>
+<p class="ending">The cowboy persuades the crew to search the boss&#x27;s saddlebags, where they find the original brands recorded in a stolen ledger.</p><div class="route"><span>Crew finds ledger</span></div></div>
+<div class="card " id="H2B"><div class="line"><a class="coded" href="#H2B">H2B</a><span class="markers"></span></div>
+<p class="ending">The prisoner dies before he can testify, but the cowboy drives the herd to the sheriff and risks prosecution to reveal the theft.</p><div class="route"><span>Death then report</span></div></div>
+<div class="card " id="H2C"><div class="line"><a class="coded" href="#H2C">H2C</a><span class="markers"></span></div>
+<p class="ending">The cowboy frees him, and they reach the rightful owner with the bill of sale before the herd reaches market.</p><div class="route"><span>Escape to owner</span></div></div>
+</div>
+<div class="question">How does the theft come to light? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>An eyewitness who must be silenced appeals to you more than a document. The endings still need work.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B keeps a severe price, though the cowboy&#x27;s exposure to prosecution is thinly established. A depends on access to the boss&#x27;s saddlebags.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#D3">D3</a></div>
+</section>
+<section class="conf" id="H3">
+<div class="topline"><span class="tag">H3 &nbsp; / &nbsp; Boss’s child</span><span class="small">Generated 3 of 5</span></div>
+<h3>The cowboy saw the murder but knows the killer was the trail boss&#x27;s daughter, who acted in self-defense.</h3>
+<div class="options">
+<div class="card " id="H3A"><div class="line"><a class="coded" href="#H3A">H3A</a><span class="markers"></span></div>
+<p class="ending">The daughter confesses, and the crew releases the innocent man after hearing why she shot the victim.</p><div class="route"><span>Daughter confesses</span></div></div>
+<div class="card y z" id="H3B"><div class="line"><a class="coded" href="#H3B">H3B</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div>
+<p class="ending">The cowboy tells the truth, but the boss refuses to believe him until his daughter takes the rope from the prisoner&#x27;s neck herself.</p><div class="route"><span>Daughter intervenes</span></div></div>
+<div class="card t" id="H3C"><div class="line"><a class="coded" href="#H3C">H3C</a><span class="markers"><span class="marker t">Terra</span></span></div>
+<p class="ending">The cowboy helps the innocent man escape, leaving the daughter to decide whether to confess when the sheriff arrives.</p><div class="route"><span>Escape leaves choice open</span></div></div>
+</div>
+<div class="question">Who accepts the risk of exposing the daughter? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You kept B while questioning the story’s potential. Self-defence leaves you looking for a clearer adversary.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>B makes the daughter act against her own apparent interest. What has the father already understood and what would he rather believe?</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B2">B2</a></div>
+</section>
+<section class="conf" id="H4">
+<div class="topline"><span class="tag">H4 &nbsp; / &nbsp; Storm deadline</span><span class="small">Generated 4 of 5</span></div>
+<h3>A storm is bearing down on the herd, and the boss insists on hanging the prisoner before the cattle stampede.</h3>
+<div class="options">
+<div class="card y" id="H4A"><div class="line"><a class="coded" href="#H4A">H4A</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">Lightning scatters the herd, giving the cowboy a chance to free the prisoner; they return together to help save the crew.</p><div class="route"><span>Storm creates opportunity</span></div></div>
+<div class="card " id="H4B"><div class="line"><a class="coded" href="#H4B">H4B</a><span class="markers"></span></div>
+<p class="ending">The boss rides after the stampeding cattle, leaving the cowboy to cut the prisoner down and face the boss when he returns.</p><div class="route"><span>Storm creates opportunity</span></div></div>
+<div class="card " id="H4C"><div class="line"><a class="coded" href="#H4C">H4C</a><span class="markers"></span></div>
+<p class="ending">The cowboy refuses to move the horse, and the delay forces the boss to postpone the hanging until the sheriff can hear the case.</p><div class="route"><span>Refusal buys time</span></div></div>
+</div>
+<div class="question">What stops the hanging? &nbsp; · &nbsp; 2 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>You marked A but need the accusation to judge the severity of the boss’s decision.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>The storm is a useful time limit but the boss&#x27;s insistence on prioritizing the hanging over the herd needs a motive.</p></div></div>
+</section>
+<section class="conf" id="H5">
+<div class="topline"><span class="tag">H5 &nbsp; / &nbsp; Second noose</span><span class="small">Generated 1 of 5</span></div>
+<h3>The trail boss threatens to hang the cowboy too if he refuses, while the real killer rides among the crew.</h3>
+<div class="options">
+<div class="card " id="H5A"><div class="line"><a class="coded" href="#H5A">H5A</a><span class="markers"></span></div>
+<p class="ending">The hanging goes ahead, but the cowboy later finds proof of the man&#x27;s innocence and gives it to his widow, who takes the boss to court.</p><div class="route"><span>Death then proof</span></div></div>
+<div class="card " id="H5B"><div class="line"><a class="coded" href="#H5B">H5B</a><span class="markers"></span></div>
+<p class="ending">The cowboy leads the horse forward, then cuts the rope as the condemned man falls. Together they expose the killer and bring him to the sheriff.</p><div class="route"><span>Rescue then sheriff</span></div></div>
+<div class="card y" id="H5C"><div class="line"><a class="coded" href="#H5C">H5C</a><span class="markers"><span class="marker y">You</span></span></div>
+<p class="ending">The cowboy refuses, and the crew turns on the boss when the killer panics and draws his gun.</p><div class="route"><span>Killer exposes himself</span></div></div>
+</div>
+<div class="question">How does the real killer face consequences? &nbsp; · &nbsp; 3 answers</div>
+<div class="readings"><div><div class="label">Your reading · summary</div><p>A wildcard. The real killer riding with the crew gives C promise if the confrontation has greater consequences.</p></div>
+<div><div class="label" style="color:var(--slate)">Editor · first reading</div><p>C offers a plausible break in the crew&#x27;s obedience if the real killer&#x27;s panic is earned. A transfers the pursuit to the widow.</p></div></div>
+<div class="links others">Related conflicts &nbsp; <a class="coded" href="#B1">B1</a></div>
+</section>
+</article>
+<footer><div class="links"><a href="#overview">Back to results</a><a href="#themes">Recurring ideas</a><a href="reader.html">Original reader</a></div></footer>
+</main>
+<script>
+const links = [...document.querySelectorAll('nav a')]
+const ids = ['overview','themes',...'ABCDEFGH']
+function mark() {
+ let id = 'overview'
+ for (const section of ids) if(document.getElementById(section).getBoundingClientRect().top < 145) id=section
+ for (const link of links) {
+   if(link.hash==='#'+id)link.setAttribute('aria-current','location')
+   else link.removeAttribute('aria-current')
+ }
+}
+addEventListener('scroll',mark,{passive:true})
+mark()
+</script>
+</body>
+</html>

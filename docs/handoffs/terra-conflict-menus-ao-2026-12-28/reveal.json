@@ -1,0 +1,995 @@
+{
+  "study": "Experiment AO",
+  "date": "2026-12-29",
+  "counts": {
+    "all": {
+      "menus": 8,
+      "pairs": 21,
+      "paired_conflicts": 19,
+      "alone": 7,
+      "conflicts": 26,
+      "matches": 5,
+      "exact": 1
+    },
+    "The Buttonhole": {
+      "menus": 4,
+      "pairs": 9,
+      "paired_conflicts": 8,
+      "alone": 4,
+      "conflicts": 12,
+      "matches": 3,
+      "exact": 0
+    },
+    "Lead Him Out": {
+      "menus": 4,
+      "pairs": 12,
+      "paired_conflicts": 11,
+      "alone": 3,
+      "conflicts": 14,
+      "matches": 2,
+      "exact": 1
+    },
+    "standard": {
+      "menus": 4,
+      "pairs": 10,
+      "paired_conflicts": 9,
+      "alone": 4,
+      "conflicts": 13,
+      "matches": 2,
+      "exact": 0
+    },
+    "high": {
+      "menus": 4,
+      "pairs": 11,
+      "paired_conflicts": 10,
+      "alone": 3,
+      "conflicts": 13,
+      "matches": 3,
+      "exact": 1
+    }
+  },
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "profile": "standard",
+      "attempt": 1,
+      "menu_call": 1,
+      "selection_call": 5,
+      "generation_order": [
+        "A2",
+        "A1",
+        "A4",
+        "A3",
+        "A5"
+      ],
+      "producer_endings": [
+        "2C",
+        "4A",
+        "5C"
+      ],
+      "producer_conflicts_only": [
+        "1"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "terra": "2A",
+      "reason": "The strike gives the father’s question a sharp political and personal resonance, while his withheld blessing leaves room for a nuanced, unresolved family drama.",
+      "editor": "2A",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "A1",
+          "theme": "Competing escorts",
+          "producer_summary": "You need a compelling reason for the mother’s estrangement before the reunion can carry weight.",
+          "editor_observation": "The mother returning reverses the more familiar absence. B makes the father's refusal cost him the ceremony, though the return could soften it.",
+          "question": "Who walks with her?",
+          "answers": {
+            "A": "Mother",
+            "B": "Alone",
+            "C": "Both parents"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "A2",
+          "theme": "Strike divides family",
+          "producer_summary": "You chose the public argument in C. Months of disagreement could finally boil over when both men ignore the bride.",
+          "editor_observation": "A makes an escort and a blessing two different choices. The gesture permits continued disagreement. B needs to reckon with what crossing the line has already cost.",
+          "question": "What gives way over the strike?",
+          "answers": {
+            "A": "Escort without blessing",
+            "B": "Groom turns back",
+            "C": "Bride cancels"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "A3",
+          "theme": "Paternity",
+          "producer_summary": "B is conditional on the biological father causing the revelation and acting against the family. You left the choice open.",
+          "editor_observation": "C gives ordinary, sustained care priority over parentage. How did she find out this morning, and does she feel betrayed?",
+          "question": "Who walks with the bride?",
+          "answers": {
+            "A": "Walk alone",
+            "B": "Dad stays beside her",
+            "C": "Dad stays beside her"
+          },
+          "distinct_answers": 2
+        },
+        {
+          "id": "A4",
+          "theme": "Price of the gift",
+          "producer_summary": "Borrowing against the house could end an already troubled marriage. The wife being a stepmother is one possible reading.",
+          "editor_observation": "Potentially a breach of trust serious enough to change who accepts the car. Selling a car does not automatically undo the risk to the home.",
+          "question": "How does the family respond to the debt?",
+          "answers": {
+            "A": "Exclude father",
+            "B": "Sell car",
+            "C": "Face debt together"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "A5",
+          "theme": "Already decided against marriage",
+          "producer_summary": "High potential. Her reluctance to disappoint her father explains the delay. You still want a strong reason for calling off the wedding.",
+          "editor_observation": "C is an honest reckoning with the fiancé. The bride's fear of disappointing Dad is clearer than the reason she changed her mind.",
+          "question": "Who faces the consequences of cancellation?",
+          "answers": {
+            "A": "Leave and return later",
+            "B": "Leave parents to answer",
+            "C": "Tell fiancé herself"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Lead Him Out",
+      "profile": "standard",
+      "attempt": 2,
+      "menu_call": 4,
+      "selection_call": 8,
+      "generation_order": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B4"
+      ],
+      "producer_endings": [
+        "3C"
+      ],
+      "producer_conflicts_only": [
+        "1",
+        "2"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "3"
+      ],
+      "terra": "5C",
+      "reason": "The cowboy’s choice makes saving an innocent man inseparable from facing his own past. His surrender gives the ending a cost without diminishing his courage.",
+      "editor": "3A",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "B1",
+          "theme": "Second noose",
+          "producer_summary": "You would keep the threat and first let the cowboy argue for the prisoner. A refusal would force him to risk his life.",
+          "editor_observation": "A direct threat asks the right question of the cowboy. B makes refusal costly but needs to explain what testimony survives.",
+          "question": "How does the cowboy respond to the threat?",
+          "answers": {
+            "A": "Reverse apparent compliance",
+            "B": "Refuse and die",
+            "C": "Rescue and revolt"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "B2",
+          "theme": "Boss’s child",
+          "producer_summary": "C came closest. You want a genuine struggle to make the confession costly.",
+          "editor_observation": "A lets the boss choose his son over his crew. What makes exposing the thief likely to leave the herd leaderless?",
+          "question": "What forces the truth about the son into the open?",
+          "answers": {
+            "A": "Boss takes son away",
+            "B": "Crew replaces boss",
+            "C": "Son confesses"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "B3",
+          "theme": "Estranged father",
+          "producer_summary": "Very high potential. The willingness to die changes how the son understands their estrangement and motivates the rescue.",
+          "editor_observation": "A gives the father a terrible choice of his own. The protection must be established before simply naming their kinship can carry the price.",
+          "question": "What does the son do about his father’s sacrifice?",
+          "answers": {
+            "A": "Father dies",
+            "B": "Reveal kinship",
+            "C": "Escape together"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "B4",
+          "theme": "Bad water",
+          "producer_summary": "You would explore a deliberate poisoning and who benefits from the rancher’s death.",
+          "editor_observation": "B puts a memorable question to the boss, though his refusal to drink would prove very little. A is a rescue by coincidence.",
+          "question": "What interrupts the accusation against the cook?",
+          "answers": {
+            "A": "Rancher returns",
+            "B": "Challenge boss",
+            "C": "Escape and bring doctor"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "B5",
+          "theme": "Desertion",
+          "producer_summary": "The army past has high potential after a rewrite. Recognition or a memory of complicity could put the cowboy himself at risk. You explicitly left it unmarked.",
+          "editor_observation": "C has a credible personal cost if the connection between the documents and the desertion holds up. Why are both facts inseparable?",
+          "question": "Who bears the risk of the desertion?",
+          "answers": {
+            "A": "Witness backs him",
+            "B": "Prisoner promises support",
+            "C": "Save and surrender"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "The Buttonhole",
+      "profile": "high",
+      "attempt": 2,
+      "menu_call": 11,
+      "selection_call": 15,
+      "generation_order": [
+        "C3",
+        "C1",
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "producer_endings": [
+        "1B",
+        "5A"
+      ],
+      "producer_conflicts_only": [
+        "3"
+      ],
+      "producer_conflicts": [
+        "1",
+        "3",
+        "5"
+      ],
+      "terra": "3A",
+      "reason": "It places an intimate family rift against the tensions of the miners’ strike without requiring an easy reconciliation. The car offers a quiet way to show that the father and daughter still want a connection.",
+      "editor": "4A",
+      "match": "Conflict only",
+      "comparisons": [
+        {
+          "id": "C1",
+          "theme": "Withheld letters",
+          "producer_summary": "B depends on why the mother kept the letters. The answer could reverse the bride’s loyalties.",
+          "editor_observation": "A discovery changes who might have wronged whom. The mechanics of the mother having letters described as returned need care.",
+          "question": "Whose account can the bride trust?",
+          "answers": {
+            "A": "Parents talk",
+            "B": "Choose father",
+            "C": "Walk alone"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "C2",
+          "theme": "Concealed illness or impairment",
+          "producer_summary": "You need a reason for the mother’s secrecy before the hearing loss can support this conflict.",
+          "editor_observation": "B makes the opening line a practical request and a painful discovery at once. The cost of care for the mother deserves equal attention.",
+          "question": "How does the family handle the hearing loss?",
+          "answers": {
+            "A": "Father requests help",
+            "B": "Family shares care",
+            "C": "Seek treatment"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "C3",
+          "theme": "Strike divides family",
+          "producer_summary": "The reason for the arrest and any injustice behind it determine what an ending would mean.",
+          "editor_observation": "A family arrest makes the picket-line split specific. B gives the brother a place in the car. Why does the wedding precipitate learning about the groom's inaction?",
+          "question": "What does the arrest cost at the wedding?",
+          "answers": {
+            "A": "Father stays outside",
+            "B": "Wedding postponed",
+            "C": "Truce"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "C4",
+          "theme": "Price of the gift",
+          "producer_summary": "The state of the marriage is missing. You would consider whether the father spent the savings deliberately.",
+          "editor_observation": "A uses the gift to make the mother's departure possible before the bride's own. B also works. The father could be unaware of her plans. The cause of the unhappy marriage is still open.",
+          "question": "How can the mother leave?",
+          "answers": {
+            "A": "Drive her away",
+            "B": "Fund exit by sale",
+            "C": "Leave without money"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "C5",
+          "theme": "Love for someone else",
+          "producer_summary": "A standout. Your variation involves the best friend’s boyfriend. Keeping both of them at the ceremony makes the timing of the revelation matter.",
+          "editor_observation": "A puts the consequences on the bride. B gives the father a new reason to stand beside her. Establish what she wanted from this wedding.",
+          "question": "How does the bride face the broken engagement?",
+          "answers": {
+            "A": "Stay and face family",
+            "B": "Postpone together",
+            "C": "Leave with friend"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "Lead Him Out",
+      "profile": "high",
+      "attempt": 1,
+      "menu_call": 10,
+      "selection_call": 14,
+      "generation_order": [
+        "D2",
+        "D4",
+        "D1",
+        "D5",
+        "D3"
+      ],
+      "producer_endings": [
+        "2B",
+        "3C",
+        "4A"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "2",
+        "3",
+        "4"
+      ],
+      "terra": "1A",
+      "reason": "The confrontation gives the cowboy’s courage an immediate cost while leaving room for grief and mercy to complicate the ending.",
+      "editor": "4A",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "D1",
+          "theme": "Grief and vengeance",
+          "producer_summary": "You question whether an accidental death can sustain the boss’s vengeance. A murder would raise questions about motive and the two witnesses.",
+          "editor_observation": "An understandable antagonist, although the reasons he relents are comparatively weak. D1A asks a sentimental memory to do too much.",
+          "question": "What changes the bereaved boss’s mind?",
+          "answers": {
+            "A": "Appeal to grief",
+            "B": "Evidence at scene",
+            "C": "Rescue and work together"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "D2",
+          "theme": "Stolen wages",
+          "producer_summary": "B works as a starting point. You would make the escape costly and give the crew a financial reason to turn against the boss.",
+          "editor_observation": "C only works if the crew is already willing to defy the man in charge. B leaves the crime intact at the cost of exile.",
+          "question": "How is the payroll frame-up broken?",
+          "answers": {
+            "A": "Cook exposes theft",
+            "B": "Escape",
+            "C": "Search exposes theft"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "D3",
+          "theme": "Cattle ownership",
+          "producer_summary": "C comes closest. You want the boss to suffer a consequence proportionate to the attempted killing.",
+          "editor_observation": "C turns the contested cattle themselves into the means of defiance. A and B rely on prior records or outside knowledge.",
+          "question": "How do they challenge the false tally?",
+          "answers": {
+            "A": "Crew backs record",
+            "B": "Outside inspector",
+            "C": "Take cattle home"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "D4",
+          "theme": "Intimidation",
+          "producer_summary": "You would make the breach deliberate so the boss engineers the very offence he uses to threaten settlers.",
+          "editor_observation": "A makes the immediate rescue matter to a whole community. B would require more deception than the summary earns.",
+          "question": "Who stops an execution meant as a warning?",
+          "answers": {
+            "A": "Settlers unite",
+            "B": "Fake hanging",
+            "C": "Show the accident"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "D5",
+          "theme": "Bad water",
+          "producer_summary": "You want to know who made the water dangerous and why. Deliberate harm would give the story a more personal adversary.",
+          "editor_observation": "C turns the man's ignored expertise into the crew's way out. B has a close counterpart in F3C.",
+          "question": "What breaks the scapegoating?",
+          "answers": {
+            "A": "Escape and report",
+            "B": "Find source",
+            "C": "Save herd"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "title": "The Buttonhole",
+      "profile": "high",
+      "attempt": 1,
+      "menu_call": 9,
+      "selection_call": 13,
+      "generation_order": [
+        "E4",
+        "E5",
+        "E1",
+        "E3",
+        "E2"
+      ],
+      "producer_endings": [
+        "3A",
+        "4A"
+      ],
+      "producer_conflicts_only": [
+        "5"
+      ],
+      "producer_conflicts": [
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "4C",
+      "reason": "The miners’ strike gives the family conflict a sharp historical edge, while the unresolved ending leaves room for tenderness without forcing a reconciliation.",
+      "editor": "1C",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "E1",
+          "theme": "Price of the gift",
+          "producer_summary": "The parents’ attachment to their son’s car should drive a much harder disagreement. You see limited potential even with changes.",
+          "editor_observation": "C lets the mother grieve at the same time she sells what the family cannot afford to keep. The father's grief matters too.",
+          "question": "Who sacrifices what over the late son’s car?",
+          "answers": {
+            "A": "Sell car",
+            "B": "Sell tools",
+            "C": "Sell car"
+          },
+          "distinct_answers": 2
+        },
+        {
+          "id": "E2",
+          "theme": "Concealed illness or impairment",
+          "producer_summary": "You see emotional weight in the diagnosis but limited dramatic opposition for this premise.",
+          "editor_observation": "A feels personal. The story needs a reason the father trusted his daughter alone, and what keeping quiet now costs her.",
+          "question": "When does the family learn of the illness?",
+          "answers": {
+            "A": "Private time",
+            "B": "Tell at reception",
+            "C": "Agree to tell later"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "E3",
+          "theme": "Controlling partner",
+          "producer_summary": "The groom should be present so we see him try to control a choice. You also want the father to confront him.",
+          "editor_observation": "Strong opposition if protection begins to feel like another man taking over. B gives her a concrete act of independence. All three defer or cancel.",
+          "question": "What happens to the wedding?",
+          "answers": {
+            "A": "Cancel",
+            "B": "Cancel",
+            "C": "Postpone"
+          },
+          "distinct_answers": 2
+        },
+        {
+          "id": "E4",
+          "theme": "Strike divides family",
+          "producer_summary": "A specific act by the groom or the father on the picket line could make the split personal.",
+          "editor_observation": "C gives the father a limit he cannot cross and leaves the daughter to decide what she wants the next day. Related to C3.",
+          "question": "How far can the father participate?",
+          "answers": {
+            "A": "Outside ceremony",
+            "B": "Truce",
+            "C": "Walk then leave"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "E5",
+          "theme": "Competing escorts",
+          "producer_summary": "You kept the conflict. Without knowing why the father left, his continuing inclusion in all three endings feels unearned.",
+          "editor_observation": "Closest to the original compromise pattern. A leaves the escort to the mother, but the reason he left is still absent.",
+          "question": "Who walks with her?",
+          "answers": {
+            "A": "Mother",
+            "B": "Alone",
+            "C": "Both parents"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "title": "Lead Him Out",
+      "profile": "high",
+      "attempt": 2,
+      "menu_call": 12,
+      "selection_call": 16,
+      "generation_order": [
+        "F2",
+        "F3",
+        "F1",
+        "F5",
+        "F4"
+      ],
+      "producer_endings": [
+        "1B",
+        "2B",
+        "2C",
+        "4B"
+      ],
+      "producer_conflicts_only": [
+        "5"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "terra": "1B",
+      "reason": "The reversal complicates the cowboy’s loyalty without making his initial choice to save an innocent man a mistake. His decision about what to do next offers a strong emotional core for a short story.",
+      "editor": "2B",
+      "match": "Exact",
+      "comparisons": [
+        {
+          "id": "F1",
+          "theme": "Estranged father",
+          "producer_summary": "A very strong candidate. The second killing in B gives a familiar family conflict a new question.",
+          "editor_observation": "B complicates the father's innocence, but runs the risk of displacing the first story with a new one. Why is the living drover missing?",
+          "question": "Does the son’s rescue settle his loyalty?",
+          "answers": {
+            "A": "Clear him and leave",
+            "B": "Rescue then face another killing",
+            "C": "Verify and reconnect"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "F2",
+          "theme": "Stolen wages",
+          "producer_summary": "You would consider B and C as written. A more personal history could make someone a convincing hero.",
+          "editor_observation": "B saves a life and makes both men outlaws in the eyes of the crew. A makes later vindication explicitly inadequate. Very close to D2.",
+          "question": "What does saving the prisoner cost?",
+          "answers": {
+            "A": "Failed rescue",
+            "B": "Escape under suspicion",
+            "C": "Crew turns"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "F3",
+          "theme": "Bad water",
+          "producer_summary": "You recognize the water conflict and would revisit the question of intent.",
+          "editor_observation": "B makes the urgency of the herd useful to the scene. A assumes that an immediate reaction would settle a question of poisoning.",
+          "question": "How is the homesteader saved?",
+          "answers": {
+            "A": "Test water",
+            "B": "Turn herd together",
+            "C": "Find source"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "F4",
+          "theme": "Insurance plot",
+          "producer_summary": "Strong candidate. You want the danger of open confrontation to pay off.",
+          "editor_observation": "The strongest part is the men's shared dilemma about what one of them might do. B relies on mutual coordination. A asks a great deal of marksmanship.",
+          "question": "How is the cook saved?",
+          "answers": {
+            "A": "Armed breakout",
+            "B": "Covert rescue",
+            "C": "Expose conspiracy"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "F5",
+          "theme": "Intimidation",
+          "producer_summary": "Distinctive premise. You want a stronger consequence for the boss, especially if the surveyor dies.",
+          "editor_observation": "A refuses to reverse the damage after the cowboy fails. The boss's larger goal fails too.",
+          "question": "What becomes of the surveyor?",
+          "answers": {
+            "A": "Execution then testimony",
+            "B": "Crew backs witness",
+            "C": "Escape and seek marshal"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "title": "The Buttonhole",
+      "profile": "standard",
+      "attempt": 2,
+      "menu_call": 3,
+      "selection_call": 7,
+      "generation_order": [
+        "G5",
+        "G1",
+        "G4",
+        "G2",
+        "G3"
+      ],
+      "producer_endings": [
+        "2B",
+        "2C"
+      ],
+      "producer_conflicts_only": [
+        "1"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2"
+      ],
+      "terra": "5A",
+      "reason": "It ties the father’s gift to the miners’ strike, giving the family conflict a sharp sense of place and time. His absence from the wedding leaves room for an ending that is painful without being neatly resolved.",
+      "editor": "5A",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "G1",
+          "theme": "Price of the gift",
+          "producer_summary": "You doubt the bride would use the car, accept a substitute or have time to recover the jewellery before the ceremony.",
+          "editor_observation": "A gift consumes what the bride most wanted to preserve. A is harsh in a credible way. C compresses a sale and a repurchase into a morning.",
+          "question": "How does she respond to the loss of the jewellery?",
+          "answers": {
+            "A": "Use car without father",
+            "B": "Refuse car",
+            "C": "Sell car"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "G2",
+          "theme": "Already decided against marriage",
+          "producer_summary": "You kept two options. The reason for her change of heart remains missing.",
+          "editor_observation": "Nearly A5. A has an unusual cost, but why would she feel free just after the ceremony?",
+          "question": "Does she go through with it?",
+          "answers": {
+            "A": "Marry then leave",
+            "B": "Stop before vows",
+            "C": "Stop before vows"
+          },
+          "distinct_answers": 2
+        },
+        {
+          "id": "G3",
+          "theme": "Concealed illness or impairment",
+          "producer_summary": "You recognize the concealed health problem and doubt this route fits the drama you want.",
+          "editor_observation": "The side question acquires new meaning. The plan would need to account for the drive itself. C gives the relationship somewhere new to go.",
+          "question": "What changes after the discovery?",
+          "answers": {
+            "A": "Family discussion",
+            "B": "Seek treatment",
+            "C": "Give up driving"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "G4",
+          "theme": "Competing escorts",
+          "producer_summary": "The return needs a consequential past. You proposed several ways his behaviour might make his presence hurt.",
+          "editor_observation": "Recovers the earlier stepfather situation without being given it. B's visit with no special occasion is the first real test of him.",
+          "question": "How do the two fathers take part?",
+          "answers": {
+            "A": "Stepfather escorts",
+            "B": "Father leaves",
+            "C": "Both fathers"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "G5",
+          "theme": "Strike divides family",
+          "producer_summary": "You want to know who in the groom’s family bore a cost that makes crossing the line unforgivable.",
+          "editor_observation": "Reversal of A2. The father himself paid for the gift by crossing. A has bite if his choice has consequences beyond the ceremony. B needs to distinguish the two fathers.",
+          "question": "What does crossing the line cost?",
+          "answers": {
+            "A": "Father stays away",
+            "B": "Joint escort",
+            "C": "Postpone wedding"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "title": "Lead Him Out",
+      "profile": "standard",
+      "attempt": 1,
+      "menu_call": 2,
+      "selection_call": 6,
+      "generation_order": [
+        "H5",
+        "H1",
+        "H3",
+        "H4",
+        "H2"
+      ],
+      "producer_endings": [
+        "1B",
+        "3B",
+        "4A",
+        "5C"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "3C",
+      "reason": "The escape resolves the immediate danger while leaving the daughter with a difficult choice of her own. That unresolved moral tension would give a short story a strong ending.",
+      "editor": "3B",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "H1",
+          "theme": "Estranged father",
+          "producer_summary": "Even though it recurs, the family tie gives the decision high stakes and potential.",
+          "editor_observation": "A is close to B3A. Why kinship puts the son at risk still needs explaining.",
+          "question": "What price does the son pay for kinship?",
+          "answers": {
+            "A": "Father dies",
+            "B": "Escape together",
+            "C": "Exile after hearing"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "H2",
+          "theme": "Cattle ownership",
+          "producer_summary": "An eyewitness who must be silenced appeals to you more than a document. The endings still need work.",
+          "editor_observation": "B keeps a severe price, though the cowboy's exposure to prosecution is thinly established. A depends on access to the boss's saddlebags.",
+          "question": "How does the theft come to light?",
+          "answers": {
+            "A": "Crew finds ledger",
+            "B": "Death then report",
+            "C": "Escape to owner"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "H3",
+          "theme": "Boss’s child",
+          "producer_summary": "You kept B while questioning the story’s potential. Self-defence leaves you looking for a clearer adversary.",
+          "editor_observation": "B makes the daughter act against her own apparent interest. What has the father already understood and what would he rather believe?",
+          "question": "Who accepts the risk of exposing the daughter?",
+          "answers": {
+            "A": "Daughter confesses",
+            "B": "Daughter intervenes",
+            "C": "Escape leaves choice open"
+          },
+          "distinct_answers": 3
+        },
+        {
+          "id": "H4",
+          "theme": "Storm deadline",
+          "producer_summary": "You marked A but need the accusation to judge the severity of the boss’s decision.",
+          "editor_observation": "The storm is a useful time limit but the boss's insistence on prioritizing the hanging over the herd needs a motive.",
+          "question": "What stops the hanging?",
+          "answers": {
+            "A": "Storm creates opportunity",
+            "B": "Storm creates opportunity",
+            "C": "Refusal buys time"
+          },
+          "distinct_answers": 2
+        },
+        {
+          "id": "H5",
+          "theme": "Second noose",
+          "producer_summary": "A wildcard. The real killer riding with the crew gives C promise if the confrontation has greater consequences.",
+          "editor_observation": "C offers a plausible break in the crew's obedience if the real killer's panic is earned. A transfers the pursuit to the widow.",
+          "question": "How does the real killer face consequences?",
+          "answers": {
+            "A": "Death then proof",
+            "B": "Rescue then sheriff",
+            "C": "Killer exposes himself"
+          },
+          "distinct_answers": 3
+        }
+      ]
+    }
+  ],
+  "source_scope": "Producer marks and option codes transcribed exactly. All producer comments condensed. The original export remains local. The editor column gives first picks and verbatim observations from the earlier independent reading. Terra reasons are verbatim.",
+  "note_counts": {
+    "sets": 8,
+    "conflict_notes": 40,
+    "overall": 8
+  },
+  "themes": {
+    "Competing escorts": [
+      "A1",
+      "E5",
+      "G4"
+    ],
+    "Strike divides family": [
+      "A2",
+      "C3",
+      "E4",
+      "G5"
+    ],
+    "Paternity": [
+      "A3"
+    ],
+    "Price of the gift": [
+      "A4",
+      "C4",
+      "E1",
+      "G1"
+    ],
+    "Already decided against marriage": [
+      "A5",
+      "G2"
+    ],
+    "Second noose": [
+      "B1",
+      "H5"
+    ],
+    "Boss’s child": [
+      "B2",
+      "H3"
+    ],
+    "Estranged father": [
+      "B3",
+      "F1",
+      "H1"
+    ],
+    "Bad water": [
+      "B4",
+      "D5",
+      "F3"
+    ],
+    "Desertion": [
+      "B5"
+    ],
+    "Withheld letters": [
+      "C1"
+    ],
+    "Concealed illness or impairment": [
+      "C2",
+      "E2",
+      "G3"
+    ],
+    "Love for someone else": [
+      "C5"
+    ],
+    "Grief and vengeance": [
+      "D1"
+    ],
+    "Stolen wages": [
+      "D2",
+      "F2"
+    ],
+    "Cattle ownership": [
+      "D3",
+      "H2"
+    ],
+    "Intimidation": [
+      "D4",
+      "F5"
+    ],
+    "Controlling partner": [
+      "E3"
+    ],
+    "Insurance plot": [
+      "F4"
+    ],
+    "Storm deadline": [
+      "H4"
+    ]
+  },
+  "classification": "Editorial reading after the reveal. One primary theme assigned per conflict for navigation. Within each conflict the reader shows how each option answers one stated question. Equal labels collapse that answer only. Topic and ending labels are judgments, not model outputs.",
+  "routes_by_count": {
+    "3": 35,
+    "2": 5
+  },
+  "an_prompt_only": {
+    "A2": [
+      "Mother and father",
+      "Both parents escort her"
+    ],
+    "A4": [
+      "Mother and father",
+      "Both parents escort her"
+    ],
+    "B5": [
+      "Boss stole payroll",
+      "Hearing, custody or referral to law"
+    ],
+    "B6": [
+      "Boss shields his son",
+      "Hearing, custody or referral to law"
+    ],
+    "C4": [
+      "Mother and father",
+      "Both parents escort her"
+    ],
+    "C5": [
+      "Mother and father",
+      "Both parents escort her"
+    ],
+    "D1": [
+      "Boss conceals a cattle sale",
+      "Hearing, custody or referral to law"
+    ],
+    "D5": [
+      "Boss stole payroll",
+      "Hearing, custody or referral to law"
+    ]
+  },
+  "explicit_joint_escort": [
+    "A1C",
+    "C4C",
+    "E5C"
+  ],
+  "explicit_named_official": [
+    "B1B",
+    "B5C",
+    "D2C",
+    "D3A",
+    "D3B",
+    "F2A",
+    "F5C",
+    "H2B",
+    "H3C",
+    "H4C",
+    "H5B"
+  ],
+  "references": {
+    "menu_sha256": "ea0139ed3ea2908259ba03ffa3bd99293043333a2d303fe7d350e47f317a7cd9",
+    "run_verification_sha256": "ecc664cf2810ec3d04713bf2ddd2fa6fea897344d6ffe7933af177e4477cecd4",
+    "reader_export_sha256": "7b439cf46f00c8c96de3205268d4ce1991b3026fdb4b2b4cf4286cf91a16a919",
+    "reader_record_sha256": "e352e92d972eca4036976a1fb86de53d6f266e5cebd6840628e8ce89e2675752",
+    "an_sha256": "862f56c92e6b9ea7a93848d25a7ea1412851f01f649b2efb0b16ac679ecb74a6",
+    "sealed_record_sha256": "224d2e56515152eb8d3dd12336c0ed2fc87c56af2a7a85e0e9cba10497a15fba",
+    "first_reading_sha256": "9120392a8aae4e9ac35054ebd2d6fc1e35621b993daf5f996e2b1ad46cc3fe57"
+  }
+}
