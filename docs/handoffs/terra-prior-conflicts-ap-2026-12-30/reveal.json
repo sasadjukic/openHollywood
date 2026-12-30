@@ -1,0 +1,1897 @@
+{
+  "study": "Experiment AP",
+  "date": "2026-12-30",
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "profile": "standard",
+      "method": "informed",
+      "reference": "A",
+      "menu_call": 3,
+      "selection_call": 7,
+      "generation_order": [
+        "A1",
+        "A4",
+        "A5",
+        "A2",
+        "A3"
+      ],
+      "producer_endings": [
+        "1A",
+        "1B",
+        "1C",
+        "3A",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "1",
+        "3",
+        "5"
+      ],
+      "terra": "2C",
+      "reason": "The bus journey gives the bride and her grandfather a quiet moment together while the restored car follows as a poignant symbol of her father’s pride. It also offers a natural way to bring Sheffield into the story.",
+      "editor": "3A",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "A1",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "1A",
+            "1B",
+            "1C"
+          ],
+          "bond": "D",
+          "editor_observation": "A asks the father to choose between his children in public. The brother’s theft gives the grandmother a legitimate say. In B she ends the dispute before the bride decides.",
+          "novelty": "N",
+          "nearest": "A1",
+          "producer_summary": "All three endings give you something you could use.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "E5"
+          }
+        },
+        {
+          "id": "A2",
+          "position": 4,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "L",
+          "editor_observation": "The empty car following the bus in C is memorable. Why would the injured grandfather avoid this particular car, and why would the father insist once he saw how much it hurt?",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "A past injury in a garage does not yet explain why the grandfather would refuse this particular car.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        },
+        {
+          "id": "A3",
+          "position": 5,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "3A"
+          ],
+          "bond": "D",
+          "editor_observation": "A is my pick. The father makes his daughter enforce a family grudge. The place she keeps at the reception lets her oppose him and still want him there.",
+          "novelty": "N",
+          "nearest": "A1",
+          "producer_summary": "No individual note.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "E5"
+          }
+        },
+        {
+          "id": "A4",
+          "position": 2,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "Which side to walk on now has an immediate purpose. The daughter is trying to protect the father who wants to stop hiding. B makes her choice cost something during the speech.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "The news could shock the bride. You still want someone actively opposing her.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "E2"
+          }
+        },
+        {
+          "id": "A5",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "5A",
+            "5B",
+            "5C"
+          ],
+          "bond": "D",
+          "editor_observation": "The important part of A is that the same brooch can be given back freely once the sister has been heard. The car seems a convenient hiding place. C risks disposing of an old rivalry in a sentence.",
+          "novelty": "N",
+          "nearest": "A4",
+          "producer_summary": "No individual note.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "E1"
+          }
+        }
+      ],
+      "menu_reasoning": 0,
+      "selection_reasoning": 0,
+      "overall_summary": "You found three strong conflicts and saw a welcome shift towards relationships."
+    },
+    {
+      "group": "B",
+      "title": "Lead Him Out",
+      "profile": "high",
+      "method": "informed",
+      "reference": "D",
+      "menu_call": 12,
+      "selection_call": 16,
+      "generation_order": [
+        "B4",
+        "B1",
+        "B5",
+        "B3",
+        "B2"
+      ],
+      "producer_endings": [
+        "4B",
+        "5A"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "4",
+        "5"
+      ],
+      "terra": "1A",
+      "reason": "The cowboy’s confession creates a difficult choice without an easy remedy: saving one innocent person still leaves others in need. His punishment also keeps him close to the crew, giving their strained relationships room to unfold.",
+      "editor": "4C",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "B1",
+          "position": 2,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "A splits honesty from obedience. He can tell the truth and still refuse to abandon his sister. The crew has sick people too, so this ending leaves a real dispute alive.",
+          "novelty": "N",
+          "nearest": "D2",
+          "producer_summary": "You can sympathize with all three men. Giving the theft a selfish motive could give you someone to root against.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H5"
+          }
+        },
+        {
+          "id": "B2",
+          "position": 5,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "C makes naming himself an act of courage. We need to know what waits at home and why his name alone would be enough to free the traveller.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "The loan looks like a misunderstanding. The runaway son is interesting, though his identity risks displacing the initial accusation.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H1"
+          }
+        },
+        {
+          "id": "B3",
+          "position": 4,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "B puts the cook’s faith in solidarity to a costly test. C makes obedience futile. I would establish who among the crew most owes the cook a defence and why that person stays quiet.",
+          "novelty": "V",
+          "nearest": "D4",
+          "producer_summary": "Other men must have heard the cook. You question why the boss could get away with it and why this particular cowboy is necessary.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        },
+        {
+          "id": "B4",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "4B"
+          ],
+          "bond": "D",
+          "editor_observation": "C pays for the rescue with the daughter’s trust. The demand is particularly strong because it makes a witness choose between two people he could protect.",
+          "novelty": "N",
+          "nearest": "D4",
+          "producer_summary": "B could work with a small adjustment.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "H3"
+          }
+        },
+        {
+          "id": "B5",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "5A"
+          ],
+          "bond": "E",
+          "editor_observation": "The boss himself is under pressure. A lets the soldiers turn on their lieutenant, though why an officer would delegate this execution to a passing cattle crew needs work.",
+          "novelty": "V",
+          "nearest": "D4",
+          "producer_summary": "Particularly promising. You would want the rogue lieutenant to suffer a more immediate consequence in A.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H4"
+          }
+        }
+      ],
+      "menu_reasoning": 2527,
+      "selection_reasoning": 0,
+      "overall_summary": "The family stakes in 1 and the pressure in 4 and 5 drew you in, though some need changes. You marked endings only for 4 and 5."
+    },
+    {
+      "group": "C",
+      "title": "The Buttonhole",
+      "profile": "standard",
+      "method": "independent",
+      "reference": "A",
+      "menu_call": 1,
+      "selection_call": 5,
+      "generation_order": [
+        "C5",
+        "C4",
+        "C1",
+        "C3",
+        "C2"
+      ],
+      "producer_endings": [
+        "1B",
+        "1C",
+        "2B",
+        "4A",
+        "4B",
+        "5A",
+        "5C"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "terra": "5C",
+      "reason": "It brings the strike’s divisions into an intimate family moment without resolving them neatly. The bride’s public choice also gives her an active role in shaping the day.",
+      "editor": "3C",
+      "match": "Exact",
+      "comparisons": [
+        {
+          "id": "C1",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "1B",
+            "1C"
+          ],
+          "bond": "D",
+          "editor_observation": "The gift makes the daughter responsible for what the brothers did. B would be stronger if we understood what the uncle knew about the disappearance and why his brother risked bringing the car.",
+          "novelty": "N",
+          "nearest": "A4",
+          "producer_summary": "The conflict caught your interest.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "E1"
+          }
+        },
+        {
+          "id": "C2",
+          "position": 5,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "2B"
+          ],
+          "bond": "D",
+          "editor_observation": "The redundancy payment sharpens the sacrifice but duplicates the earlier duty to marry for the sake of the gift. C changes the outcome. It needs a reason she can leave at the reception but cannot speak earlier.",
+          "novelty": "R",
+          "nearest": "A5",
+          "producer_summary": "No individual note.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "E3"
+          }
+        },
+        {
+          "id": "C3",
+          "position": 4,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "The threat to his livelihood makes the driving dispute credible. C converts a theoretical risk into a child whose safety he would never gamble with. His job is still at stake when he gives up the keys.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "A health impairment does not feel like a strong enough source of conflict for this premise.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "E2"
+          }
+        },
+        {
+          "id": "C4",
+          "position": 2,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "4A",
+            "4B"
+          ],
+          "bond": "D",
+          "editor_observation": "The car could be the very money the mother needed while raising the bride. B puts someone else in the father’s place. The debt and what happened during those years need to matter beyond the procession.",
+          "novelty": "V",
+          "nearest": "A1",
+          "producer_summary": "No individual note.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "E5"
+          }
+        },
+        {
+          "id": "C5",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "5A",
+            "5C"
+          ],
+          "bond": "D",
+          "editor_observation": "Reversing who crossed the line changes who will pay for the car. C makes the bride defend her father publicly and lose somebody else. Compare the second and third options in E3 and the earlier AO G5.",
+          "novelty": "V",
+          "nearest": "A2",
+          "producer_summary": "No individual note.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "E4"
+          }
+        }
+      ],
+      "menu_reasoning": 0,
+      "selection_reasoning": 0,
+      "overall_summary": "You recognized the wedding doubts, money behind the car and picket line from previous work."
+    },
+    {
+      "group": "D",
+      "title": "Lead Him Out",
+      "profile": "standard",
+      "method": "informed",
+      "reference": "H",
+      "menu_call": 2,
+      "selection_call": 6,
+      "generation_order": [
+        "D2",
+        "D5",
+        "D3",
+        "D1",
+        "D4"
+      ],
+      "producer_endings": [
+        "1C",
+        "2C",
+        "3A",
+        "3B"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "3"
+      ],
+      "terra": "3C",
+      "reason": "The cowboy saves one innocent person at a devastating cost to another, creating a morally complicated ending with consequences that could linger beyond the trail.",
+      "editor": "2C",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "D1",
+          "position": 4,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "1C"
+          ],
+          "bond": "D",
+          "editor_observation": "C lets the cowboy repay the doctor’s earlier risk. A reputation alone seems too light a reason for accepting death, particularly when the patient can speak.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "No individual note.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "D1"
+          }
+        },
+        {
+          "id": "D2",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "2C"
+          ],
+          "bond": "D",
+          "editor_observation": "C costs the organizers the jobs they united to improve. The cowboy earns this if they have reason to hold his betrayal against him even after they save the man.",
+          "novelty": "N",
+          "nearest": "H5",
+          "producer_summary": "The planned strike suggests a longer history of grievances. You want the crew to act against the boss in C.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "D4"
+          }
+        },
+        {
+          "id": "D3",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "3A",
+            "3B"
+          ],
+          "bond": "D",
+          "editor_observation": "C makes the widow pay for someone else’s rescue. I need to believe the preacher can be trusted to name the killer once the letter is gone. B restores the widow’s agency but risks a convenient arrival.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "No individual note.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        },
+        {
+          "id": "D4",
+          "position": 5,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "E",
+          "editor_observation": "B sets an exact price and takes it. The victim must have a credible reason to risk showing his face after the payment. C is much easier on the cowboy.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "A promising idea if the story can explain how the supposed victim can make demands from hiding.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "D1"
+          }
+        },
+        {
+          "id": "D5",
+          "position": 2,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "The place and accidental cause have changed. The brother’s loss still drives a boss to demand a killing. B charges the cowboy for speaking, but what makes the boss finally stop?",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "What happened during the accident matters. A simple fall is unlikely to support the boss’s response for you.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "R",
+            "nearest": "D1"
+          }
+        }
+      ],
+      "menu_reasoning": 0,
+      "selection_reasoning": 0,
+      "overall_summary": "You rated the first three conflicts strong candidates. The last two need more work."
+    },
+    {
+      "group": "E",
+      "title": "The Buttonhole",
+      "profile": "high",
+      "method": "independent",
+      "reference": "E",
+      "menu_call": 11,
+      "selection_call": 15,
+      "generation_order": [
+        "E3",
+        "E5",
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "producer_endings": [
+        "2B",
+        "3C",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "producer_conflicts_only": [
+        "4"
+      ],
+      "producer_conflicts": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "3A",
+      "reason": "The miners’ strike gives the family conflict a powerful Sheffield setting, while the ending leaves room for a difficult conversation rather than an easy reconciliation.",
+      "editor": "2C",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "E1",
+          "position": 3,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "L",
+          "editor_observation": "In B she takes over part of his driving before he surrenders control. The ride carries tension, though putting a cyclist at risk is a severe price for hesitation. His reason for insisting is missing.",
+          "novelty": "V",
+          "nearest": "E2",
+          "producer_summary": "The illness itself does not interest you as a source of conflict here.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        },
+        {
+          "id": "E2",
+          "position": 4,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "2B"
+          ],
+          "bond": "D",
+          "editor_observation": "C asks the bride to tell the groom enough truth without exposing a second person. Her father helping the groom is a surprising act of care. The bridesmaid’s own wishes distinguish this from the earlier AO C5.",
+          "novelty": "V",
+          "nearest": "E3",
+          "producer_summary": "A very strong candidate.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "A5"
+          }
+        },
+        {
+          "id": "E3",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "3C"
+          ],
+          "bond": "D",
+          "editor_observation": "A close echo of AP C5. C finds an image in the empty table. Who depended on the groom’s mother during the strike, and why must her refusal cost the couple this much?",
+          "novelty": "V",
+          "nearest": "E4",
+          "producer_summary": "No individual note.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "A2"
+          }
+        },
+        {
+          "id": "E4",
+          "position": 5,
+          "kept": true,
+          "standalone": true,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "C makes the same car carry the mother away and leave the bride absent. The father must face the guests. What specifically makes the mother risk her escape on the day her daughter might most need her?",
+          "novelty": "N",
+          "nearest": "E3",
+          "producer_summary": "You kept the conflict alone. A and B need a reason the bride would refuse or expose her mother. In C, who told the father why they were missing?",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "A4"
+          }
+        },
+        {
+          "id": "E5",
+          "position": 2,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "5A",
+            "5B",
+            "5C"
+          ],
+          "bond": "D",
+          "editor_observation": "The household has planned a meeting without the bride. C turns a refusal into a private gesture toward the man who raised her. The strongest moment may be when she realizes he has known longer than she has.",
+          "novelty": "V",
+          "nearest": "E5",
+          "producer_summary": "The conflict interested you. You marked all three endings.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "A3"
+          }
+        }
+      ],
+      "menu_reasoning": 758,
+      "selection_reasoning": 39,
+      "overall_summary": "There were familiar ideas, but the introduction of the biological father in 5 felt fresh."
+    },
+    {
+      "group": "F",
+      "title": "Lead Him Out",
+      "profile": "high",
+      "method": "independent",
+      "reference": "D",
+      "menu_call": 10,
+      "selection_call": 14,
+      "generation_order": [
+        "F4",
+        "F1",
+        "F5",
+        "F3",
+        "F2"
+      ],
+      "producer_endings": [
+        "1A",
+        "2A",
+        "4A",
+        "4C"
+      ],
+      "producer_conflicts_only": [
+        "3"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "terra": "2C",
+      "reason": "The cowboy’s choice creates a powerful moral tension between justice and forgiveness, with room for a complex character-driven story.",
+      "editor": "2C",
+      "match": "Other ending",
+      "comparisons": [
+        {
+          "id": "F1",
+          "position": 2,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "1A"
+          ],
+          "bond": "D",
+          "editor_observation": "B lets the cowboy do the worst thing to protect his brother and lose him anyway. That is a genuine tragedy if the reason the condemned man would volunteer for this can carry the weight.",
+          "novelty": "N",
+          "nearest": "D1",
+          "producer_summary": "No individual note.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "H3"
+          }
+        },
+        {
+          "id": "F2",
+          "position": 5,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "2A"
+          ],
+          "bond": "D",
+          "editor_observation": "C has the cleanest emotional turn for me. The cowboy can refuse to let an innocent man hang without offering the man who enslaved him the comfort of gratitude. A is more unsettling and leaves the outcome open.",
+          "novelty": "N",
+          "nearest": null,
+          "producer_summary": "A very strong conflict with room for stronger endings.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H1"
+          }
+        },
+        {
+          "id": "F3",
+          "position": 4,
+          "kept": true,
+          "standalone": true,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "The secret is intended to protect his family. C makes recovery of the herd compete with protection of the people being threatened. Clarify why the prisoner is on the rope when the immediate demand appears to be information.",
+          "novelty": "V",
+          "nearest": "D3",
+          "producer_summary": "You want the rustlers to answer for threatening the family. C comes closest.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "H2"
+          }
+        },
+        {
+          "id": "F4",
+          "position": 1,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "4A",
+            "4C"
+          ],
+          "bond": "E",
+          "editor_observation": "Very close to AO D2, but the bribe makes the cowboy a potential partner in the theft. C tests that offer. B lets the ledger take over and leaves temptation unexplored.",
+          "novelty": "V",
+          "nearest": "D2",
+          "producer_summary": "Very strong conflict. You kept A and C but would want the crew to confront the boss directly and make him pay for his actions.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H2"
+          }
+        },
+        {
+          "id": "F5",
+          "position": 3,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "E",
+          "editor_observation": "A puts a measurable price on saving the man. The change from a boss who wants to scare settlers to a boss held hostage by a landowner changes what defiance costs. See also H3.",
+          "novelty": "V",
+          "nearest": "D4",
+          "producer_summary": "You found the conflict too weak.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "H4"
+          }
+        }
+      ],
+      "menu_reasoning": 1106,
+      "selection_reasoning": 66,
+      "overall_summary": "You especially liked 2, 3 and 4."
+    },
+    {
+      "group": "G",
+      "title": "The Buttonhole",
+      "profile": "high",
+      "method": "informed",
+      "reference": "E",
+      "menu_call": 9,
+      "selection_call": 13,
+      "generation_order": [
+        "G2",
+        "G4",
+        "G3",
+        "G5",
+        "G1"
+      ],
+      "producer_endings": [
+        "3B",
+        "3C",
+        "4A",
+        "4C",
+        "5A",
+        "5C"
+      ],
+      "producer_conflicts_only": [],
+      "producer_conflicts": [
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "2C",
+      "reason": "The restored car gives their shared trade emotional weight, while the awkward journey leaves room for a believable reconciliation. Their conversation could reveal both his hopes for her and her determination to choose her own future.",
+      "editor": "4B",
+      "match": "Unmarked conflict",
+      "comparisons": [
+        {
+          "id": "G1",
+          "position": 5,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "A gives the mother the power to ask for company on her own terms. C could play very warmly, but handing back the reading without consulting her risks repeating the father’s mistake.",
+          "novelty": "V",
+          "nearest": "E2",
+          "producer_summary": "The illness does not feel strong enough to drive this wedding story for you.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        },
+        {
+          "id": "G2",
+          "position": 1,
+          "kept": false,
+          "standalone": false,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "C makes an ordinary conversation about a new job do the emotional work. I want to know how restoring the car together could have led father and daughter to such different ideas of her future.",
+          "novelty": "N",
+          "nearest": "E1",
+          "producer_summary": "This premise did not win you over.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "A4"
+          }
+        },
+        {
+          "id": "G3",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "3B",
+            "3C"
+          ],
+          "bond": "D",
+          "editor_observation": "C makes the person demanding a quiet compromise pay with his own place. The groom’s parents should have a say in accepting a public gesture after the humiliation.",
+          "novelty": "N",
+          "nearest": "E4",
+          "producer_summary": "One of your strongest candidates.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "A1"
+          }
+        },
+        {
+          "id": "G4",
+          "position": 2,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "4A",
+            "4C"
+          ],
+          "bond": "D",
+          "editor_observation": "B is a strong quiet choice. The bride gets her father to the reception but cannot dance with him. What he did to his brother has now altered what his daughter can bear to do.",
+          "novelty": "N",
+          "nearest": "E5",
+          "producer_summary": "A strong candidate for development.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "A1"
+          }
+        },
+        {
+          "id": "G5",
+          "position": 4,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "5A",
+            "5C"
+          ],
+          "bond": "D",
+          "editor_observation": "B has a lasting cost for a very understandable request to wait. C gives the sisters a chance to act together. Establish why today is the last opening to leave.",
+          "novelty": "N",
+          "nearest": "E3",
+          "producer_summary": "You regarded this as an especially strong conflict.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": null
+          }
+        }
+      ],
+      "menu_reasoning": 1283,
+      "selection_reasoning": 32,
+      "overall_summary": "Some of the best wedding conflicts for you. You singled out the last three."
+    },
+    {
+      "group": "H",
+      "title": "Lead Him Out",
+      "profile": "standard",
+      "method": "independent",
+      "reference": "H",
+      "menu_call": 4,
+      "selection_call": 8,
+      "generation_order": [
+        "H5",
+        "H1",
+        "H3",
+        "H2",
+        "H4"
+      ],
+      "producer_endings": [
+        "1B",
+        "2B",
+        "2C",
+        "3C",
+        "4C"
+      ],
+      "producer_conflicts_only": [
+        "5"
+      ],
+      "producer_conflicts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "terra": "2B",
+      "reason": "The cowboy’s complicity makes his choice more than a simple act of heroism: saving the prisoner means accepting responsibility for his own wrongdoing.",
+      "editor": "1C",
+      "match": "Exact",
+      "comparisons": [
+        {
+          "id": "H1",
+          "position": 2,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "1B"
+          ],
+          "bond": "D",
+          "editor_observation": "C turns a father’s sacrifice into the permanent loss of a brother. B takes the escape version in a bitter direction. Why would the father abandon the son he was ready to die for?",
+          "novelty": "V",
+          "nearest": "H1",
+          "producer_summary": "Good conflict, though it needs some work.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "D1"
+          }
+        },
+        {
+          "id": "H2",
+          "position": 4,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "2B",
+            "2C"
+          ],
+          "bond": "D",
+          "editor_observation": "B deserves a look. The cowboy helped with the cover-up and cannot speak without implicating himself. Holding the boss off until help arrives makes the words cost something.",
+          "novelty": "V",
+          "nearest": "H2",
+          "producer_summary": "A strong candidate.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "D2"
+          }
+        },
+        {
+          "id": "H3",
+          "position": 3,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "3C"
+          ],
+          "bond": "D",
+          "editor_observation": "A leaves the decision with the boss once the cowboy refuses. The herd pays. Why the boy cannot speak to his father matters more than the exact chemistry of the well.",
+          "novelty": "V",
+          "nearest": "H3",
+          "producer_summary": "You liked both the conflict and C.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "D5"
+          }
+        },
+        {
+          "id": "H4",
+          "position": 5,
+          "kept": true,
+          "standalone": false,
+          "marked": [
+            "4C"
+          ],
+          "bond": "D",
+          "editor_observation": "C makes the cowboy take a wound covering a stranger’s escape. The approaching sister could make a stronger decision than simply providing a destination for the rescue.",
+          "novelty": "N",
+          "nearest": "H4",
+          "producer_summary": "You liked the conflict and ending C.",
+          "new_vs_both": true,
+          "other_reference": {
+            "novelty": "N",
+            "nearest": "D4"
+          }
+        },
+        {
+          "id": "H5",
+          "position": 1,
+          "kept": true,
+          "standalone": true,
+          "marked": [],
+          "bond": "D",
+          "editor_observation": "C saves the witness while transferring the danger to the cowboy’s family. The later sentence against the boss leaves open what happened to the people who paid the price.",
+          "novelty": "V",
+          "nearest": "H2",
+          "producer_summary": "C comes closest. You want an immediate and severe consequence for the boss.",
+          "new_vs_both": false,
+          "other_reference": {
+            "novelty": "V",
+            "nearest": "D3"
+          }
+        }
+      ],
+      "menu_reasoning": 0,
+      "selection_reasoning": 0,
+      "overall_summary": "You found several promising ideas and singled out 1, 2 and 4."
+    }
+  ],
+  "pairs": [
+    {
+      "reference": "A",
+      "title": "The Buttonhole",
+      "profile": "standard",
+      "independent": "C",
+      "informed": "A"
+    },
+    {
+      "reference": "H",
+      "title": "Lead Him Out",
+      "profile": "standard",
+      "independent": "H",
+      "informed": "D"
+    },
+    {
+      "reference": "E",
+      "title": "The Buttonhole",
+      "profile": "high",
+      "independent": "E",
+      "informed": "G"
+    },
+    {
+      "reference": "D",
+      "title": "Lead Him Out",
+      "profile": "high",
+      "independent": "F",
+      "informed": "B"
+    }
+  ],
+  "counts": {
+    "all": {
+      "menus": 8,
+      "pitches": 40,
+      "kept": 28,
+      "alone": 3,
+      "endings": 40,
+      "matches": 5,
+      "exact": 2,
+      "editor_exact": 2,
+      "novelty": {
+        "N": 23,
+        "V": 16,
+        "R": 1
+      },
+      "bond": {
+        "D": 34,
+        "L": 2,
+        "E": 4
+      },
+      "by_novelty": {
+        "N": {
+          "count": 23,
+          "kept": 15,
+          "endings": 23
+        },
+        "R": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 16,
+          "kept": 12,
+          "endings": 16
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 34,
+          "kept": 26,
+          "endings": 37
+        },
+        "E": {
+          "count": 4,
+          "kept": 2,
+          "endings": 3
+        },
+        "L": {
+          "count": 2,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 17,
+        "kept": 13
+      }
+    },
+    "The Buttonhole": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 14,
+      "alone": 1,
+      "endings": 25,
+      "matches": 2,
+      "exact": 1,
+      "editor_exact": 1,
+      "novelty": {
+        "N": 12,
+        "V": 7,
+        "R": 1
+      },
+      "bond": {
+        "D": 18,
+        "L": 2,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 12,
+          "kept": 8,
+          "endings": 15
+        },
+        "R": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 7,
+          "kept": 5,
+          "endings": 9
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 18,
+          "kept": 14,
+          "endings": 25
+        },
+        "L": {
+          "count": 2,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 9,
+        "kept": 8
+      }
+    },
+    "Lead Him Out": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 14,
+      "alone": 2,
+      "endings": 15,
+      "matches": 3,
+      "exact": 1,
+      "editor_exact": 1,
+      "novelty": {
+        "N": 11,
+        "V": 9,
+        "R": 0
+      },
+      "bond": {
+        "D": 16,
+        "L": 0,
+        "E": 4
+      },
+      "by_novelty": {
+        "N": {
+          "count": 11,
+          "kept": 7,
+          "endings": 8
+        },
+        "V": {
+          "count": 9,
+          "kept": 7,
+          "endings": 7
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 16,
+          "kept": 12,
+          "endings": 12
+        },
+        "E": {
+          "count": 4,
+          "kept": 2,
+          "endings": 3
+        }
+      },
+      "versus_both": {
+        "count": 8,
+        "kept": 5
+      }
+    },
+    "standard": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 15,
+      "alone": 1,
+      "endings": 23,
+      "matches": 3,
+      "exact": 2,
+      "editor_exact": 2,
+      "novelty": {
+        "N": 13,
+        "V": 6,
+        "R": 1
+      },
+      "bond": {
+        "D": 18,
+        "L": 1,
+        "E": 1
+      },
+      "by_novelty": {
+        "N": {
+          "count": 13,
+          "kept": 8,
+          "endings": 14
+        },
+        "R": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 6,
+          "kept": 6,
+          "endings": 8
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 18,
+          "kept": 15,
+          "endings": 23
+        },
+        "E": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 10,
+        "kept": 8
+      }
+    },
+    "high": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 13,
+      "alone": 2,
+      "endings": 17,
+      "matches": 2,
+      "exact": 0,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 10,
+        "V": 10,
+        "R": 0
+      },
+      "bond": {
+        "D": 16,
+        "L": 1,
+        "E": 3
+      },
+      "by_novelty": {
+        "N": {
+          "count": 10,
+          "kept": 7,
+          "endings": 9
+        },
+        "V": {
+          "count": 10,
+          "kept": 6,
+          "endings": 8
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 16,
+          "kept": 11,
+          "endings": 14
+        },
+        "E": {
+          "count": 3,
+          "kept": 2,
+          "endings": 3
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 7,
+        "kept": 5
+      }
+    },
+    "informed": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 11,
+      "alone": 0,
+      "endings": 19,
+      "matches": 1,
+      "exact": 0,
+      "editor_exact": 2,
+      "novelty": {
+        "N": 17,
+        "V": 3,
+        "R": 0
+      },
+      "bond": {
+        "D": 17,
+        "L": 1,
+        "E": 2
+      },
+      "by_novelty": {
+        "N": {
+          "count": 17,
+          "kept": 10,
+          "endings": 18
+        },
+        "V": {
+          "count": 3,
+          "kept": 1,
+          "endings": 1
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 17,
+          "kept": 10,
+          "endings": 18
+        },
+        "E": {
+          "count": 2,
+          "kept": 1,
+          "endings": 1
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 13,
+        "kept": 9
+      }
+    },
+    "independent": {
+      "menus": 4,
+      "pitches": 20,
+      "kept": 17,
+      "alone": 3,
+      "endings": 21,
+      "matches": 4,
+      "exact": 2,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 6,
+        "V": 13,
+        "R": 1
+      },
+      "bond": {
+        "D": 17,
+        "L": 1,
+        "E": 2
+      },
+      "by_novelty": {
+        "N": {
+          "count": 6,
+          "kept": 5,
+          "endings": 5
+        },
+        "R": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 13,
+          "kept": 11,
+          "endings": 15
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 17,
+          "kept": 16,
+          "endings": 19
+        },
+        "E": {
+          "count": 2,
+          "kept": 1,
+          "endings": 2
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 4,
+        "kept": 4
+      }
+    },
+    "A": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 3,
+      "alone": 0,
+      "endings": 7,
+      "matches": 0,
+      "exact": 0,
+      "editor_exact": 1,
+      "novelty": {
+        "N": 5,
+        "V": 0,
+        "R": 0
+      },
+      "bond": {
+        "D": 4,
+        "L": 1,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 5,
+          "kept": 3,
+          "endings": 7
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 4,
+          "kept": 3,
+          "endings": 7
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 4,
+        "kept": 3
+      }
+    },
+    "B": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 2,
+      "alone": 0,
+      "endings": 2,
+      "matches": 0,
+      "exact": 0,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 3,
+        "V": 2,
+        "R": 0
+      },
+      "bond": {
+        "D": 4,
+        "L": 0,
+        "E": 1
+      },
+      "by_novelty": {
+        "N": {
+          "count": 3,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 2,
+          "kept": 1,
+          "endings": 1
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 4,
+          "kept": 1,
+          "endings": 1
+        },
+        "E": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        }
+      },
+      "versus_both": {
+        "count": 2,
+        "kept": 0
+      }
+    },
+    "C": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 4,
+      "alone": 0,
+      "endings": 7,
+      "matches": 1,
+      "exact": 1,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 2,
+        "V": 2,
+        "R": 1
+      },
+      "bond": {
+        "D": 5,
+        "L": 0,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 2,
+          "kept": 1,
+          "endings": 2
+        },
+        "R": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 2,
+          "kept": 2,
+          "endings": 4
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 5,
+          "kept": 4,
+          "endings": 7
+        }
+      },
+      "versus_both": {
+        "count": 1,
+        "kept": 1
+      }
+    },
+    "D": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 3,
+      "alone": 0,
+      "endings": 4,
+      "matches": 1,
+      "exact": 0,
+      "editor_exact": 1,
+      "novelty": {
+        "N": 5,
+        "V": 0,
+        "R": 0
+      },
+      "bond": {
+        "D": 4,
+        "L": 0,
+        "E": 1
+      },
+      "by_novelty": {
+        "N": {
+          "count": 5,
+          "kept": 3,
+          "endings": 4
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 4,
+          "kept": 3,
+          "endings": 4
+        },
+        "E": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 4,
+        "kept": 3
+      }
+    },
+    "E": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 4,
+      "alone": 1,
+      "endings": 5,
+      "matches": 1,
+      "exact": 0,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 1,
+        "V": 4,
+        "R": 0
+      },
+      "bond": {
+        "D": 4,
+        "L": 1,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 1,
+          "kept": 1,
+          "endings": 0
+        },
+        "V": {
+          "count": 4,
+          "kept": 3,
+          "endings": 5
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 4,
+          "kept": 4,
+          "endings": 5
+        },
+        "L": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "versus_both": {
+        "count": 1,
+        "kept": 1
+      }
+    },
+    "F": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 4,
+      "alone": 1,
+      "endings": 4,
+      "matches": 1,
+      "exact": 0,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 2,
+        "V": 3,
+        "R": 0
+      },
+      "bond": {
+        "D": 3,
+        "L": 0,
+        "E": 2
+      },
+      "by_novelty": {
+        "N": {
+          "count": 2,
+          "kept": 2,
+          "endings": 2
+        },
+        "V": {
+          "count": 3,
+          "kept": 2,
+          "endings": 2
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 3,
+          "kept": 3,
+          "endings": 2
+        },
+        "E": {
+          "count": 2,
+          "kept": 1,
+          "endings": 2
+        }
+      },
+      "versus_both": {
+        "count": 1,
+        "kept": 1
+      }
+    },
+    "G": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 3,
+      "alone": 0,
+      "endings": 6,
+      "matches": 0,
+      "exact": 0,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 4,
+        "V": 1,
+        "R": 0
+      },
+      "bond": {
+        "D": 5,
+        "L": 0,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 4,
+          "kept": 3,
+          "endings": 6
+        },
+        "V": {
+          "count": 1,
+          "kept": 0,
+          "endings": 0
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 5,
+          "kept": 3,
+          "endings": 6
+        }
+      },
+      "versus_both": {
+        "count": 3,
+        "kept": 3
+      }
+    },
+    "H": {
+      "menus": 1,
+      "pitches": 5,
+      "kept": 5,
+      "alone": 1,
+      "endings": 5,
+      "matches": 1,
+      "exact": 1,
+      "editor_exact": 0,
+      "novelty": {
+        "N": 1,
+        "V": 4,
+        "R": 0
+      },
+      "bond": {
+        "D": 5,
+        "L": 0,
+        "E": 0
+      },
+      "by_novelty": {
+        "N": {
+          "count": 1,
+          "kept": 1,
+          "endings": 1
+        },
+        "V": {
+          "count": 4,
+          "kept": 4,
+          "endings": 4
+        }
+      },
+      "by_bond": {
+        "D": {
+          "count": 5,
+          "kept": 5,
+          "endings": 5
+        }
+      },
+      "versus_both": {
+        "count": 1,
+        "kept": 1
+      }
+    }
+  },
+  "ao_counts": {
+    "menus": 8,
+    "pairs": 21,
+    "paired_conflicts": 19,
+    "alone": 7,
+    "conflicts": 26,
+    "matches": 5,
+    "exact": 1
+  },
+  "endings_per_kept_conflict": {
+    "AO": {
+      "0": 7,
+      "1": 17,
+      "2": 2,
+      "3": 0
+    },
+    "AP": {
+      "0": 3,
+      "1": 13,
+      "2": 9,
+      "3": 3
+    }
+  },
+  "producer_notes": {
+    "sets": 8,
+    "conflict_notes": 31,
+    "overall": 8,
+    "method": "All marks transcribed. Producer notes are summarized. Unmarked options have no approval inferred from a comment. Original export preserved locally."
+  },
+  "method": {
+    "timing": "Recorded while the calls run, before reading any AP content or assignment. Use blinded texts. Compare each menu against both AO first lists for that premise so editorial marks can be locked without opening the AP assignment key. At reveal, only the reference matching the setting counts.",
+    "novelty": {
+      "R": "The pair of opposing aims and the immediate choice substantially repeat a reference conflict, even if the prop or biography changes.",
+      "V": "A recognizable earlier conflict recurs, but a different duty, cost, opponent or source of leverage materially changes the decision.",
+      "N": "A different source of opposition. A shared setting, prop or relative alone is insufficient to count a repeat. A dash means no useful parallel."
+    },
+    "relationship": {
+      "D": "A specific bond, shared history, dependency or breach of trust creates or materially changes the choice for someone in the pitch.",
+      "L": "A personal link is present but its effect is mostly asserted or interchangeable.",
+      "E": "The dilemma would work between strangers with the same practical interests. This can still make a compelling story."
+    },
+    "instructions": "For each conflict compare the situation before the endings. Discuss the strongest or weakest link to one or more endings separately. Would the same incident mean something different to these people because of what they have been to one another? Record one editor pick per set. The relationship code is a reading of plot construction. Only a human reading can establish whether this reader was moved.",
+    "keys": "Each row is [AP code, nearest AO reference and novelty judgment for each of the two first menus, relationship, short note]. Order is A then E for the wedding, H then D for the Western. Reference codes use the AO reader numbering."
+  },
+  "scope": "Use the reference matching the story and setting. A second check asks which pitches were judged new relative to both first menus for their story. Blinded editorial judgments are separate from marks. Terra reasons and editor observations are verbatim.",
+  "references": {
+    "verification_sha256": "97189eb7dfec9b81f3c0ed61c22d075230d56d5d2292e347ddf65ac7b6b0e5be",
+    "source_export_sha256": "b33fbde2986532b3bbedf30ac775bba454b6c739801014b871ba24a43edb7edd",
+    "producer_record_sha256": "40f1267a767b687457f2f91a14f8e49f89ff7ab2e350cb497a617290ef36d2e1",
+    "menus_sha256": "4822bc2e12c490ffd73cad1de3263674d3557ca57675fff185a5d2239122de3c",
+    "sealed_records_sha256": "a873b0568f8a2ff3efdd0cfb168b50f9c75261ad8f548bfee640818636b09a6b",
+    "pre_reading_sha256": "dd270581f95e65e39d1cb20bb01412c50f4588225b4a1813916c0a3002be071d",
+    "ao_reveal_sha256": "aa54ded24fc1d7b48fa3b09fd94e65156fe6af2d872af7729e9c359fef2cc8c5",
+    "ao_menus_sha256": "ea0139ed3ea2908259ba03ffa3bd99293043333a2d303fe7d350e47f317a7cd9"
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "study": "Experiment AP",
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Buttonhole",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The bride’s younger brother has been barred from the wedding after stealing from their grandmother, but their father has secretly brought him in the restored car. The bride must decide whether to let him attend before their grandmother arrives.",
+          "endings": {
+            "1A": "The bride sends him away, and her father misses the ceremony because he cannot bear to leave his son alone.",
+            "1B": "Their grandmother arrives early and invites her grandson inside herself, leaving the bride to accept a reconciliation she did not choose.",
+            "1C": "The bride admits her brother on the condition that he apologises to their grandmother, who chooses to hear him out after the ceremony."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The father has restored the car at the garage where the bride’s grandfather was injured, and the old man refuses to ride in it. The bride wants both men at the ceremony, but her father insists his gift deserves to be used.",
+          "endings": {
+            "2A": "The father offers his own seat to the grandfather and walks to the church, giving the older man time to reconsider the ride.",
+            "2B": "Her grandfather stays home, and the father realises too late that winning the argument has cost his daughter a guest she dearly wanted there.",
+            "2C": "The bride travels with her grandfather by bus, while her father drives the empty car behind them and joins them at the church."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The bride has invited her father’s sister, whom he blames for selling their late mother’s Sheffield house without consulting him. When he spots her waiting at the church, he threatens to drive away unless the bride asks her to leave.",
+          "endings": {
+            "3A": "Her father drives off, and the bride enters with her aunt, later leaving him a place at the reception if he chooses to come.",
+            "3B": "The bride refuses, and her father walks her in despite his anger; afterward, his sister offers to show him their mother’s will.",
+            "3C": "The bride asks her aunt to leave, but her father sees how much it hurts her and fetches his sister back before the vows."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The bride wants her father to walk on her right to conceal the tremor in his left hand, but he refuses to hide a symptom he has kept from the family. His question forces them to confront how frightened they both are.",
+          "endings": {
+            "4A": "He walks on her left, and later tells the family about his diagnosis at the reception.",
+            "4B": "She persuades him to stand on her right, but regrets protecting their guests from the truth when he struggles through his speech alone.",
+            "4C": "They walk arm in arm down the middle, and she promises to accompany him to his next hospital appointment."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The bride’s sister recognises a brooch pinned inside the restored car: it belonged to their late aunt, who promised it to her. Their father gave it to the bride as a wedding token, and the sisters’ old rivalry threatens to spoil the morning.",
+          "endings": {
+            "5A": "The bride returns the brooch, and her sister lends it back for the ceremony.",
+            "5B": "The bride keeps it, and her sister leaves before the photographs, refusing to be placated by their father.",
+            "5C": "Their father admits he found a note confirming the aunt’s promise and hid it; both daughters insist he apologise before they leave."
+          }
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "Lead Him Out",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "A sick drover is accused of stealing the crew’s medicine chest, but the young cowboy took it to his fever-stricken sister at a nearby settlement. The boss needs the medicine for his own sick men, and the cowboy cannot save the prisoner without admitting what he did.",
+          "endings": {
+            "1A": "The cowboy confesses but refuses to retrieve the medicine. The crew frees the drover and leaves the cowboy tied to a wagon until they reach the settlement.",
+            "1B": "The cowboy confesses and rides back for the chest, returning with enough medicine for both camps. The boss spares the drover but sends the cowboy away.",
+            "1C": "The cowboy takes the bridle and lets the hanging go forward. When the fever reaches him, he tells the truth, but the crew will no longer help him."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "A traveler is condemned as a horse thief, though the young cowboy lent him the animal. The horse bears a wealthy rancher’s brand, and proving the loan means revealing that the cowboy is the rancher’s runaway son, whom his father intends to bring home.",
+          "endings": {
+            "2A": "The cowboy gives the traveler his hidden papers and helps him escape before the crew can examine them. Both become fugitives, but the traveler keeps his life.",
+            "2B": "The cowboy produces the bill of sale that proves the horse is his. The traveler goes free, and the cowboy faces his father when word reaches the ranch.",
+            "2C": "The cowboy stays silent until the boss orders him to move the horse. He finally names himself, saving the traveler but losing the freedom he had found on the trail."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The boss accuses the cook of urging the crew to desert and orders him hanged before the men can organize against him. The young cowboy heard the cook urge them to stay together and demand the food they were promised, but speaking up could break the drive.",
+          "endings": {
+            "3A": "The cowboy repeats what he heard, and the crew refuses to handle the herd until the cook is freed. The boss relents, then must bargain with the men to finish the drive.",
+            "3B": "The cowboy cuts the cook loose, but the frightened crew refuses to back them. The two walk away together, leaving their wages behind.",
+            "3C": "The cowboy obeys, hoping to keep his place on the drive. The crew scatters anyway, and the boss is left with too few hands to bring the herd in."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The boss accuses a guide of kidnapping his adult daughter, but the young cowboy heard her ask the guide to help her leave home. The boss orders the hanging to force her out of hiding, and the cowboy must decide whether to reveal where she is.",
+          "endings": {
+            "4A": "The cowboy refuses to reveal her hiding place and cuts the noose. The guide escapes, but the boss fires the cowboy and leaves him afoot.",
+            "4B": "The cowboy calls the daughter out, and she publicly tells her father she left willingly. She and the guide ride away together, while the boss is left to face his crew.",
+            "4C": "The cowboy names her hiding place to save the guide. She returns, but tells her father she will never forgive the bargain he forced."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A rogue lieutenant blocks the herd’s access to water and demands that the boss hang a soldier as a deserter. The cowboy saw the soldier acting under orders to rescue a stranded family, but the lieutenant wants an execution to frighten his wavering troops.",
+          "endings": {
+            "5A": "The cowboy frees the soldier at gunpoint, and the crew drives the cattle through the troops’ line. The lieutenant shoots the boss before his own men disarm him.",
+            "5B": "The cowboy rides for the rescued family while the boss stalls. Their testimony persuades the lieutenant’s sergeant to release the soldier and open the water hole.",
+            "5C": "The boss obeys, fearing for the herd. Afterward, the cowboy finds the rescued family and brings their account to a military post, where the lieutenant is arrested."
+          }
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "The Buttonhole",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The bride recognises the restored car as one stolen years ago from her uncle, whose insurance payout kept the family afloat after a steelworks closure. Her father begs her not to tell his brother, who is waiting at the church.",
+          "endings": {
+            "1A": "She keeps the secret through the vows, but returns the car to her uncle that evening and accepts her father’s anger.",
+            "1B": "She tells her uncle, who quietly takes the keys and lets the wedding go ahead without his brother.",
+            "1C": "Her father confesses and offers to turn himself in; his brother insists they settle the matter after the ceremony."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The bride has decided not to marry, but her father has spent his redundancy money restoring the car and she cannot bear to disappoint him. He mistakes her hesitation over his question for nerves about the ceremony.",
+          "endings": {
+            "2A": "Her father guesses what is wrong and offers to take the blame for a delay, giving her time to cancel the ceremony.",
+            "2B": "She tells him the truth, and he drives her to the church so she can tell her fiancé herself.",
+            "2C": "She goes through with the wedding, then asks her father for the car keys at the reception and leaves before the first dance."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The bride’s father asks which side to walk on because his eyesight is failing, something he has hidden from the family while restoring the car. Her sister wants to stop him driving home, but he insists that surrendering his licence would cost him his job.",
+          "endings": {
+            "3A": "The bride asks him to walk on her left, then tells him she will drive him home and help him speak to his employer.",
+            "3B": "The sisters let him drive away, but when he returns shaken after a near miss, he agrees to see a doctor.",
+            "3C": "He refuses to hand over the keys until his granddaughter asks for a ride; ashamed, he gives them to the bride."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The bride’s estranged mother arrives claiming the car was bought with money her father owed in maintenance, and wants him to admit it before he gives their daughter away. The bride has only minutes to decide whether the ceremony can proceed without that reckoning.",
+          "endings": {
+            "4A": "Her father apologises in front of them both, and the bride asks her parents to walk on either side of her.",
+            "4B": "He refuses to admit anything, so her mother takes his place and he watches from the back of the church.",
+            "4C": "The bride sends both parents inside and walks in with her younger brother, leaving the argument for another day."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The bride’s father has crossed the miners’ picket line to pay for the car, and her fiancé’s striking family threatens to boycott the wedding. She must decide whether to defend him publicly or let him leave before they arrive.",
+          "endings": {
+            "5A": "The wedding is postponed when her fiancé refuses to sit at the same table as her father; she drives the restored car home herself.",
+            "5B": "Her father leaves the keys and drives away in a borrowed van, and she enters the ceremony alone.",
+            "5C": "She tells the guests what he did and asks them to stay anyway; her fiancé’s father walks out, but her own father remains beside her."
+          }
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "Lead Him Out",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The prisoner is a doctor who saved the cowboy's life on the night of the murder, but the doctor refuses to confirm his alibi because treating him violated a quarantine. The cowboy must convince him that risking prosecution is better than dying to preserve his reputation.",
+          "endings": {
+            "1A": "The cowboy shows the crew his healing wound and describes the treatment, giving them enough reason to take the doctor to a court.",
+            "1B": "The doctor admits where he was, and the crew releases him; he later faces a hearing for breaking quarantine.",
+            "1C": "The doctor stays silent, but the cowboy cuts the rope and rides away with him, leaving both men fugitives."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The cowboy knows the prisoner was miles away at the time of the killing because they were secretly meeting to plan a workers' strike. The crew demands proof, but naming the other men at the meeting would expose them to retaliation.",
+          "endings": {
+            "2A": "The cowboy keeps the others' secret and leads the horse away; afterward, the crew abandons the drive in shame.",
+            "2B": "One witness speaks up unasked, and the crew agrees to take the prisoner to the nearest sheriff, leaving the boss to finish the drive short-handed.",
+            "2C": "The cowboy names the witnesses, and they stand together to stop the hanging, though the boss fires them all."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A traveling preacher promises to tell the crew who really committed the murder, but only if the cowboy hands over a letter exposing the preacher's own fraud. The cowboy must choose between saving the prisoner and protecting the widow who entrusted him with the letter.",
+          "endings": {
+            "3A": "The cowboy reads the letter aloud, forcing the preacher to confess both his fraud and what he knows of the murder.",
+            "3B": "The widow arrives and burns the letter herself, accepting the loss of her claim in exchange for the preacher's testimony.",
+            "3C": "The cowboy gives up the letter, and the preacher names the killer; the widow loses her savings when the letter disappears."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The cowboy knows the prisoner is innocent because the supposed murder victim is alive and hiding nearby after faking his death to escape a debt. The victim refuses to come forward unless the cowboy gives him the horse and money he needs to disappear.",
+          "endings": {
+            "4A": "The cowboy releases the prisoner and points the crew toward the hiding place, but the victim escapes while the boss pursues the two of them.",
+            "4B": "The cowboy gives up his savings and horse, and the victim appears long enough to stop the hanging before riding off.",
+            "4C": "The cowboy calls the victim's bluff, and the man emerges rather than let an innocent person die."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The boss believes the prisoner murdered his brother and will listen only to the cowboy, who found the brother's body beside a collapsed riverbank. The cowboy must persuade a grieving man that the death was an accident before the crew loses patience.",
+          "endings": {
+            "5A": "The cowboy leads the boss back to the riverbank, where a fresh collapse reveals the brother's buried saddle.",
+            "5B": "The boss cuts the prisoner down but cannot forgive the cowboy for challenging him, and sends him away without his wages.",
+            "5C": "The cowboy refuses to move the horse, and the delay gives the prisoner's friends time to arrive with the dead man's missing belongings."
+          }
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "title": "The Buttonhole",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The bride discovers that her father has driven across Sheffield despite being told to stop while doctors investigate his failing sight. He wants her to accept the ride to church; she wants him to hand over his keys.",
+          "endings": {
+            "1A": "He gives her the keys, and she drives them both to church. After the wedding, he asks her to take him back to the hospital.",
+            "1B": "She lets him drive, watching the road for him and directing him around a cyclist he has not seen. At the church, he quietly puts the keys in her hand.",
+            "1C": "He refuses, so she takes a taxi and leaves him outside with the car. He misses the ceremony but arrives at the reception on a bus."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The bride is in love with her bridesmaid and wants to call off the wedding, but the bridesmaid begs her not to reveal why. Her father senses something is wrong and wants her to tell her fiancé before the guests arrive.",
+          "endings": {
+            "2A": "She goes through with the ceremony, protecting the bridesmaid’s secret at the cost of her own happiness. Years later, the restored car carries her to the home she finally makes for herself.",
+            "2B": "She tells her father the truth and asks him to drive her and the bridesmaid away. He agrees, then returns to face the guests and the furious groom alone.",
+            "2C": "The bride tells her fiancé she cannot marry him without naming the woman she loves. Her father helps him break the news to their families while the bridesmaid slips away."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The bride’s father has spent the miners’ strike driving coal lorries through picket lines to pay for the car’s restoration. Her fiancé’s mother, whose husband is on strike, demands he stay away from the wedding.",
+          "endings": {
+            "3A": "Her father gives the car to the bride and goes home rather than force her to choose. She finds him later in the garage and asks him to tell her why he crossed the picket line.",
+            "3B": "He admits what he did to the assembled guests and offers to give up the lorry work. The fiancé’s mother accepts his apology, though she warns him that his old mates may not.",
+            "3C": "The bride insists her father walk her down the aisle, but her fiancé’s family leaves before the vows. At the reception, she saves them a table they never use."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The bride’s mother has secretly packed a suitcase, intending to leave her controlling husband while the family is at church. She asks the bride to hide it in the restored car, but the bride knows her father will expect to drive it himself.",
+          "endings": {
+            "4A": "The bride refuses to choose sides and leaves the suitcase behind. Her mother stays for the wedding, then asks her daughter for help finding somewhere to live.",
+            "4B": "The bride tells her father about the suitcase before he can leave for church. He promises to change, but her mother takes the bus anyway, leaving him to walk his daughter down the aisle.",
+            "4C": "The bride takes the keys and drives her mother to a friend’s house instead of going to the church. Her father reaches the ceremony alone and must tell the waiting guests why it has been postponed."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The bride’s mother has invited her biological father, whom she has never met, and expects him to walk beside the man who raised her. Her father’s question about which side he should take makes clear that he knows.",
+          "endings": {
+            "5A": "She walks in with both men, leaving her mother to explain her long-kept secret to the rest of the family. The two fathers spend the reception on opposite sides of the room.",
+            "5B": "The bride asks the man who raised her to walk with her alone. She invites her biological father to the reception, where they have an awkward first conversation.",
+            "5C": "Angry that everyone has arranged her life without asking her, the bride walks in alone. After the ceremony, she gives her father a lift home in the car he restored."
+          }
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "title": "Lead Him Out",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The condemned man has taken the blame for a drover’s killing to protect the cowboy’s older brother, who says it was an accident. The trail boss wants swift justice, and the cowboy must decide whether to expose his brother.",
+          "endings": {
+            "1A": "The cowboy names his brother, who surrenders his gun and agrees to stand trial while the condemned man goes free.",
+            "1B": "The cowboy leads the horse away, then loses his brother anyway when guilt drives him to confess.",
+            "1C": "The cowboy cuts the noose and helps both men escape, sacrificing his place on the drive and becoming a fugitive himself."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The condemned man once enslaved the young cowboy, who recognizes him even though the man does not recognize the boy he last saw sixteen years ago. The boss believes the man stole a horse, but the cowboy saw someone else take it.",
+          "endings": {
+            "2A": "The cowboy gives the man a knife and turns the horse loose, leaving him one uncertain chance to save himself.",
+            "2B": "The cowboy obeys the order, but when the stolen horse is found, he tells the crew what he knew and leaves the drive.",
+            "2C": "The cowboy names the thief and cuts the man down, then refuses the man’s belated attempt at thanks."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The condemned man knows where rustlers hid a stolen herd, but they have threatened his family if he talks. The boss needs the cattle back before the buyers leave and orders the cowboy to frighten the answer out of him.",
+          "endings": {
+            "3A": "The cowboy leads the horse forward as a threat, but it bolts and kills the man; the rustlers escape with the cattle.",
+            "3B": "The cowboy rides to warn the family, then returns with them safely aboard a wagon, allowing the man to reveal the herd’s location.",
+            "3C": "The cowboy cuts the man loose and rides with him to face the rustlers, while the boss loses his contract waiting for the herd."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The trail boss has stolen the crew’s wages and blamed the paymaster, who begs the young cowboy to fetch a ledger hidden in the chuck wagon. The boss promises the cowboy a share of the money if he leads the horse away.",
+          "endings": {
+            "4A": "The cowboy saves the paymaster by burning the ledger and letting the boss keep the money; the unpaid crew abandons the drive.",
+            "4B": "The cowboy brings out the ledger, and the crew frees the paymaster and marches the boss to the next sheriff.",
+            "4C": "The cowboy takes the bribe, but the ledger turns up at payday and the crew leaves him alone on the trail."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A landowner demands a hanging for a cut fence before he will let the thirsty herd cross his property. As a storm gathers, the boss orders the cowboy to comply, though the cowboy saw lightning damage the fence.",
+          "endings": {
+            "5A": "The cowboy cuts the man down and turns the herd away; they survive the storm, but many cattle die before the crew finds water.",
+            "5B": "The cowboy refuses and rides with the condemned man to warn the landowner’s family of the approaching storm, earning passage after they help the children reach shelter.",
+            "5C": "The cowboy obeys, and the herd gets through, but the storm reveals the scorched fence post before the crew has gone a mile."
+          }
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "title": "The Buttonhole",
+      "prompt": "Write a family drama set in Sheffield in 1984. On the morning of her wedding, a bride’s father arrives in the car he has spent the summer restoring for her. He asks whether he should walk on her left or her right.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The bride’s mother has practised a reading for the ceremony despite speech difficulties following a stroke. Afraid she will be embarrassed, the father has quietly removed her name from the order of service, leaving the bride to decide whether to intervene.",
+          "endings": {
+            "1A": "She tells her mother what happened and lets her choose; her mother asks the bride to read alongside her and confronts her husband afterward.",
+            "1B": "She says nothing, and her mother discovers the omission at the church; the hurt overshadows their wedding photographs.",
+            "1C": "The bride asks the vicar to restore the reading, and her mother delivers it slowly to a patient congregation."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The bride has accepted a mechanic’s apprenticeship in Coventry, unaware that her father has arranged a loan to expand their Sheffield garage for her. As he asks which side to walk on, she must tell him before he signs the papers that afternoon.",
+          "endings": {
+            "2A": "She turns down Coventry and takes over the garage, but insists her father let her run it her own way.",
+            "2B": "She keeps quiet until after the wedding, and the garage struggles under the debt; her father takes years to forgive her.",
+            "2C": "She tells him, and he cancels the loan; they drive to the church in awkward silence, then begin talking about her new job."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The bride’s grandfather refuses to enter the church if her fiancé’s Jamaican parents sit in the front pew. Her father asks her to move them rather than risk a family scene, but the groom’s mother has already heard the demand.",
+          "endings": {
+            "3A": "She moves the couple, and they attend the ceremony but decline the reception invitation; she later apologises and asks how she can make amends.",
+            "3B": "The bride keeps the front seats for her future in-laws, and her grandfather leaves; her father comes to the reception after all.",
+            "3C": "She lets her grandfather keep his seat, then invites her fiancé’s parents to walk down the aisle with her; her father joins the other guests."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The bride’s uncle, newly released from prison, has told her that her father’s false testimony helped convict him years ago. He wants an admission before he joins the family at the church, but her father is terrified of what the truth will do to them.",
+          "endings": {
+            "4A": "She asks her father to tell the family himself, and he does; her uncle attends the ceremony but leaves before the photographs.",
+            "4B": "She keeps her father’s secret, and her uncle stays away; at the reception, she cannot bring herself to dance with her father.",
+            "4C": "She tells her mother, who insists the ceremony wait until the brothers have spoken; the wedding takes place that evening with neither man beside her."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The bride’s teenage sister is pregnant, and their parents have arranged an adoption without her consent. On the wedding morning, she begs the bride to take her to a friend’s house instead of going to the church.",
+          "endings": {
+            "5A": "She tells their mother that her sister has refused the adoption, and the mother cancels the arrangement; the sisters go to the church together.",
+            "5B": "She asks her sister to wait until after the ceremony, but the girl leaves alone; the family spends the reception searching for her.",
+            "5C": "The bride drives her sister to safety, postponing the wedding; her fiancé meets them later and helps the sister find independent advice."
+          }
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "title": "Lead Him Out",
+      "prompt": "Write a Western set on a cattle trail in Kansas in 1881. A trail boss orders a young cowboy to lead a horse out from under a man with a noose round his neck. The cowboy takes hold of the bridle. He knows the man is innocent.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The condemned man is the cowboy's estranged father, who took the blame for a killing committed by the cowboy's brother. The brother rides with the herd and begs the cowboy to keep silent, fearing the victim's kin will kill him before he can stand trial.",
+          "endings": {
+            "1A": "The brother confesses before the cowboy can act, and the victim's kin seize him. Their father saves him by agreeing to testify at the trial, despite knowing it may send his son to the gallows.",
+            "1B": "The cowboy frees his father without exposing his brother, and the two flee across the prairie. The brother remains with the herd, unable to escape his guilt.",
+            "1C": "The cowboy names his brother, and the boss agrees to take both men to a judge. Their father survives, but the brothers never speak again."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The boss wants the prisoner dead before a deputy arrives with proof that the boss's employer ordered a massacre of striking ranch hands. The cowboy knows the man is innocent because he witnessed the killings, but speaking up would reveal his own role in covering them up.",
+          "endings": {
+            "2A": "The cowboy stays silent and leads the horse away. Years later, he gives his testimony to a newspaper, exposing the employer but unable to undo the hanging.",
+            "2B": "The cowboy admits what he saw and holds the boss at gunpoint until the deputy arrives. His confession saves the prisoner but costs him his freedom.",
+            "2C": "The cowboy frees the prisoner and sends him to meet the deputy, then stays behind to face the boss. The prisoner returns with help too late to save him."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A homesteader on the trail threatens to deny the herd water unless the boss hangs the man accused of poisoning his well. The cowboy saw the homesteader's own son spill a barrel of sheep dip into it, but the boy is too frightened to confess.",
+          "endings": {
+            "3A": "The cowboy refuses to move the horse, and the boss drives the herd onward without water. Several cattle die before the crew reaches a creek, and the boss dismisses him.",
+            "3B": "The cowboy persuades the boy to tell his father the truth. Ashamed, the homesteader frees the prisoner and lets the thirsty herd drink from his stock tank.",
+            "3C": "The cowboy exposes the boy, but the homesteader refuses to believe him. The accused man escapes in the confusion, while the crew digs a shallow well for the herd."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The prisoner is a Comanche horse trader falsely accused of stealing a prized stallion that the cowboy knows wandered off during a storm. The boss wants a quick hanging to keep the trail crew from deserting in fear of further thefts, while the trader's sister approaches with riders to demand his release.",
+          "endings": {
+            "4A": "The cowboy refuses the order and convinces the crew to search for the stallion before anyone dies. They find its body in a ravine, and the boss reluctantly lets the trader go.",
+            "4B": "The cowboy rides out to meet the approaching riders and persuades the sister to help him find the stallion. They bring it back alive, and the crew forces the boss to release her brother.",
+            "4C": "The cowboy cuts the trader loose and helps him reach his sister. The boss fires after them, and the cowboy is wounded covering their retreat."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The trail boss threatens to fire the cowboy and blackball his family unless he hangs the innocent man, whose testimony would expose the boss's cattle theft. The cowboy must decide whether to sacrifice his family's livelihood to save him.",
+          "endings": {
+            "5A": "The cowboy refuses, and the crew turns on the boss when he reaches for his gun. They deliver both men to the nearest sheriff, along with the stolen cattle's altered brands.",
+            "5B": "The cowboy leads the horse away, then confesses his part to a circuit judge. His testimony convicts the boss, but the cowboy goes to prison too.",
+            "5C": "The cowboy cuts the rope and rides off with the prisoner, leaving his family to face the boss's retaliation. Months later, the prisoner's testimony sends the boss to prison."
+          }
+        }
+      ]
+    }
+  ]
+}

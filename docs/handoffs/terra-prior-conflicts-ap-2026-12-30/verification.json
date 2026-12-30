@@ -1,0 +1,128 @@
+{
+  "study": "Experiment AP",
+  "verified": 16,
+  "receipts": 16,
+  "retries": 0,
+  "unreceipted_usd": "0",
+  "cap_usd": "0.48",
+  "estimated_usd": "0.07892750",
+  "batches": {
+    "standard": {
+      "menu": {
+        "calls": 4,
+        "input": 1957,
+        "output": 3233,
+        "cached": 0,
+        "reasoning": 0,
+        "usd": "0.01861125"
+      },
+      "selection": {
+        "calls": 4,
+        "input": 3538,
+        "output": 208,
+        "cached": 0,
+        "reasoning": 0,
+        "usd": "0.00546250"
+      }
+    },
+    "high": {
+      "menu": {
+        "calls": 4,
+        "input": 2071,
+        "output": 9171,
+        "cached": 0,
+        "reasoning": 5674,
+        "usd": "0.04844375"
+      },
+      "selection": {
+        "calls": 4,
+        "input": 3712,
+        "output": 354,
+        "cached": 0,
+        "reasoning": 137,
+        "usd": "0.00641000"
+      }
+    }
+  },
+  "settings": {
+    "standard": {
+      "temperature": 0.65,
+      "reasoning": "none",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    },
+    "high": {
+      "temperature": "omitted",
+      "reasoning": "high",
+      "seed": "omitted",
+      "service_tier": "default",
+      "store": false
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "protocol_sha256": "0bd89877df3cdcc4ff6bcdbfb7b3a8f0dece957c84e2e1c5aaa7184120b1e985",
+  "previous_AO_protocol_sha256": "e0152a8d19149fb79c4cfdec83d3d6eb162281dcb9d0e71e622aab31513deeba",
+  "reference_file_sha256": "d2ca9554f94ea77c3438a19581e1d85115c9d91e089b53f7502aee8c6f15c389",
+  "previous_D_protocol_sha256": "d36cb33191c7e907c8e65a061753f25e2176e16ef04d1b96d71b8bec5744f714",
+  "previous_AN_protocol_sha256": "039b9984d29d236be9870b69ec3144873e6409f9b084b2bae62eb0d4459232ae",
+  "reader_key_sha256": "8d70ad7b7beb6e9d311688c41b979d90f896084d1c212d27af052089333bf0cb",
+  "private_record_sha256": "a873b0568f8a2ff3efdd0cfb168b50f9c75261ad8f548bfee640818636b09a6b",
+  "criteria_sha256": "eb7e0810fd346942cf3ecc56327914e87052701ea6bc188f51c564e1c93b1bc2",
+  "verification_seals": {
+    "standard": "685bc0e3228e4e151638e8fa91f65371466dea8dc85e8c575708fb62ba0d2bb4",
+    "high": "86d17828d3c04d29515ccccada59965eab57c40073b927160bded2646c267a65"
+  },
+  "inputs": [
+    "1fa14559216b40b7d87332a853731abde29ec79b6efd7a9832932a8c8be4cea8",
+    "9640558bb5aa620d75e1bad2fa73e074743712863e44fd2c1560e63d7cfafb8f"
+  ],
+  "checks": [
+    "All standard calls verified before the high batch began",
+    "D schemas and selector unchanged, one common addition to the writer instruction",
+    "All eight original premises verified, four informed inputs differ only by their five corresponding first AO conflicts",
+    "All reference endings, annotations and selections excluded",
+    "All requests reconstructed including shuffled parent menu, provider settings, schema and input digests",
+    "Each displayed label and option checked against its selector input and source",
+    "All 16 provider receipts and costs reconciled",
+    "No decision or order key in blind files"
+  ],
+  "blind_files": {
+    "reader.html": "ada7ce5562916771610510d273565e334c7b0cf7ac20b1b38a769ab3860a1e16",
+    "menus.json": "4822bc2e12c490ffd73cad1de3263674d3557ca57675fff185a5d2239122de3c"
+  },
+  "first_reading_sha256": "b0f12172d9ead8c8e991838a16c7deb8d6990362ba3f213bc468178f4e22c1dd",
+  "browser_checks": {
+    "mode": "offline local Chrome",
+    "widths_px": [
+      1440,
+      1024,
+      390
+    ],
+    "sets": 8,
+    "conflicts": 40,
+    "endings": 120,
+    "passed": [
+      "labels and verbatim text on all three widths",
+      "conflict and ending choices, no preference, clearing",
+      "reloading and all eight sets of notes",
+      "clipboard simulation, fallback, downloaded AP file and print visibility"
+    ]
+  },
+  "blind_editorial_sha256": "dd270581f95e65e39d1cb20bb01412c50f4588225b4a1813916c0a3002be071d",
+  "reasoning_usage": {
+    "menu": {
+      "configured": "high",
+      "receipts": 4,
+      "reported_positive": 4,
+      "reported_zero": 0
+    },
+    "selection": {
+      "configured": "high",
+      "receipts": 4,
+      "reported_positive": 3,
+      "reported_zero": 1
+    }
+  },
+  "blind_reading_rules_sha256": "6ecb84306eca77e50a8c7ee806f60c52d8d01d0896d9cf9bae05305d88687768"
+}
