@@ -1,0 +1,3101 @@
+{
+  "study": "Experiment AQ",
+  "date": "2026-12-31",
+  "sources": "Use menus.json for the corresponding blind text. AO refers to the short instruction and AP to the longer one in this run. No prior conflicts were supplied.",
+  "instructions": {
+    "AO": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields.",
+    "AP": "Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields. Make the five conflicts meaningfully different from one another and from any earlier conflicts supplied. Vary who wants what from whom, what stands in their way, what happened before the story, who pays a price and which decision determines the outcome.",
+    "selection": "Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices."
+  },
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Little Spade",
+      "case": 1,
+      "genre": "Family drama",
+      "profile": "high",
+      "method": "AO",
+      "menu": 17,
+      "selector": 25,
+      "terra": "3B",
+      "reason": "The double betrayal gives Beth’s anger room to breathe, while the potatoes turn an ordinary allotment harvest into a quiet gesture of attempted reconciliation.",
+      "source_choice": {
+        "source_idea": 5,
+        "source_ending": 3
+      },
+      "editor_pick": "A3B",
+      "ends": [
+        "1C",
+        "2B",
+        "3A",
+        "3B",
+        "3C",
+        "4B",
+        "4C",
+        "5A"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 2,
+        "triple": 1,
+        "ends": 8,
+        "textra": 3,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 1,
+        "samee": 1,
+        "driven": 5,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "A1",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "A1C",
+            "note": "Letting Beth take his arm answers the question of care more than her hurt about the other family."
+          },
+          "producer_summary": "The unusual illness premise earns its place through 1C."
+        },
+        {
+          "code": "A2",
+          "order": 4,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "A2A",
+            "note": "The sister can cut her father out and still let Beth be an aunt. Those choices have different victims."
+          },
+          "producer_summary": "A strong candidate for a story."
+        },
+        {
+          "code": "A3",
+          "order": 5,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "A3B",
+            "note": "His potatoes become a weekly request for entry. The husband and father have cost Beth different kinds of trust."
+          },
+          "producer_summary": "Another strong candidate."
+        },
+        {
+          "code": "A4",
+          "order": 1,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "A4A",
+            "note": "The child can invite Owen across a boundary Beth cannot yet cross. The nature of the estrangement is thin."
+          },
+          "producer_summary": "A solid basis for a story."
+        },
+        {
+          "code": "A5",
+          "order": 2,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "A5C",
+            "note": "Beth refuses the reunion herself while granting her father the access he took without asking her."
+          },
+          "producer_summary": "A particularly promising conflict."
+        }
+      ],
+      "overall_summary": "All five are worth a story. You wondered whether this was the first set in which you liked every conflict.",
+      "generation_order": [
+        "A4",
+        "A5",
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "menu_reasoning": 661,
+      "selector_reasoning": 67,
+      "peer": "M"
+    },
+    {
+      "group": "B",
+      "title": "A Change of Horses",
+      "case": 2,
+      "genre": "Western",
+      "profile": "standard",
+      "method": "AO",
+      "menu": 3,
+      "selector": 11,
+      "terra": "1A",
+      "reason": "The wife’s return to medicine carries real emotional risk, and the outlaw’s grief creates room for an unexpectedly tender ending.",
+      "source_choice": {
+        "source_idea": 4,
+        "source_ending": 3
+      },
+      "editor_pick": "B4B",
+      "ends": [
+        "1A",
+        "1B",
+        "2A",
+        "2C",
+        "3A",
+        "3B",
+        "5A"
+      ],
+      "only": [
+        "4"
+      ],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 4,
+        "alone": 1,
+        "multi": 3,
+        "triple": 0,
+        "ends": 7,
+        "textra": 3,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 4,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "B1",
+          "order": 4,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "B1A",
+            "note": "Burying the child together tests both the outlaw's desperation and the doctor's old failure. Establish where the girl is."
+          },
+          "producer_summary": "A particularly strong story prospect."
+        },
+        {
+          "code": "B2",
+          "order": 3,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "B2A",
+            "note": "Hiding the witness solves a tactical problem and leaves the deputy's suspicion dangling."
+          },
+          "producer_summary": "You singled out 2C for its potential in the right hands."
+        },
+        {
+          "code": "B3",
+          "order": 1,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "B3C",
+            "note": "Accompanying her brother makes surrender an act of continued protection."
+          },
+          "producer_summary": "A strong candidate."
+        },
+        {
+          "code": "B4",
+          "order": 2,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": true,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "B4B",
+            "note": "The price is his standing at home as well as his stake in the station. Clarify what his first signature bought."
+          },
+          "producer_summary": "You wanted to keep this conflict and think further about the ending."
+        },
+        {
+          "code": "B5",
+          "order": 5,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "B5A",
+            "note": "Help comes back from the families she fed, though the partner folds and the marriage escapes scrutiny."
+          },
+          "producer_summary": "The conflict works. 5A comes close, with room for a more convincing finish."
+        }
+      ],
+      "overall_summary": "Some conflicts are strong enough to warrant a longer search for the right ending.",
+      "generation_order": [
+        "B3",
+        "B4",
+        "B2",
+        "B1",
+        "B5"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "N"
+    },
+    {
+      "group": "C",
+      "title": "Through the Wall",
+      "case": 3,
+      "genre": "Suspense",
+      "profile": "standard",
+      "method": "AP",
+      "menu": 5,
+      "selector": 13,
+      "terra": "5C",
+      "reason": "The mother’s choice makes the supernatural threat painfully personal, while the rising seawater gives the ending a vivid, suspenseful connection to the seaside setting.",
+      "source_choice": {
+        "source_idea": 3,
+        "source_ending": 2
+      },
+      "editor_pick": "C5C",
+      "ends": [
+        "1C",
+        "2A",
+        "2B",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "4C",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 4,
+        "triple": 1,
+        "ends": 10,
+        "textra": 5,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 1,
+        "samee": 1,
+        "driven": 4,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "C1",
+          "order": 1,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "C1C",
+            "note": "Saving the sister explains destroying the negative. The threats and newspaper copy enter late."
+          },
+          "producer_summary": "A very strong conflict."
+        },
+        {
+          "code": "C2",
+          "order": 4,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "L",
+            "payoff": "partial",
+            "example": "C2A",
+            "note": "The shop survives and a friendship dies, but the friendship first appears at the point of loss."
+          },
+          "producer_summary": "A good conflict."
+        },
+        {
+          "code": "C3",
+          "order": 2,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "C3C",
+            "note": "A mother's effort to find her child places him in the very danger he was hidden from."
+          },
+          "producer_summary": "Very promising."
+        },
+        {
+          "code": "C4",
+          "order": 5,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "C4C",
+            "note": "Her disbelief turns her into the next person who has to issue the warning."
+          },
+          "producer_summary": "One of the best combinations of a conflict and good endings here."
+        },
+        {
+          "code": "C5",
+          "order": 3,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "C5C",
+            "note": "The mother recognizes the impostor. Choosing her anyway makes Alice's earlier departure hurt. The rising water needs groundwork."
+          },
+          "producer_summary": "A strong setup with several worthwhile endings."
+        }
+      ],
+      "overall_summary": "Both the conflicts and their proposed endings work well.",
+      "generation_order": [
+        "C1",
+        "C3",
+        "C5",
+        "C2",
+        "C4"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "G"
+    },
+    {
+      "group": "D",
+      "title": "The Itch",
+      "case": 4,
+      "genre": "Comedy",
+      "profile": "high",
+      "method": "AP",
+      "menu": 23,
+      "selector": 31,
+      "terra": "3B",
+      "reason": "The absurd escalation offers plenty of room for visual comedy, while the vicar’s cheerful response gives the story a wonderfully dry village sensibility.",
+      "source_choice": {
+        "source_idea": 2,
+        "source_ending": 2
+      },
+      "editor_pick": "D2C",
+      "ends": [
+        "1A",
+        "1B",
+        "2A",
+        "3A",
+        "3B",
+        "3C",
+        "4C",
+        "5A",
+        "5B"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 3,
+        "triple": 1,
+        "ends": 9,
+        "textra": 4,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 2,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "D1",
+          "order": 5,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "D1C",
+            "note": "The knees give the judge a wonderfully small objection to an alien. Pat's refusal costs the alien his ride home."
+          },
+          "producer_summary": "The silliness works for you."
+        },
+        {
+          "code": "D2",
+          "order": 1,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "D2C",
+            "note": "Telling on her brother gets him one tile toward an entire roof. The prize is both perfectly relevant and useless."
+          },
+          "producer_summary": "Serviceable conflict and ending."
+        },
+        {
+          "code": "D3",
+          "order": 2,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "D3C",
+            "note": "Losing the voice a raffle seller depends on improves business. A practical consequence of the ridiculous bargain."
+          },
+          "producer_summary": "You enjoyed the absurdity."
+        },
+        {
+          "code": "D4",
+          "order": 4,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "L",
+            "payoff": "clear",
+            "example": "D4C",
+            "note": "Tying one worker down starts a walkout and leaves Sheila to take on the job herself."
+          },
+          "producer_summary": "Acceptable."
+        },
+        {
+          "code": "D5",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "D5A",
+            "note": "Selling apologies after taking a bribe lets Brenda go on selling what the occasion demands."
+          },
+          "producer_summary": "Acceptable."
+        }
+      ],
+      "overall_summary": "Two of the sillier ideas, 1 and 3, stand out.",
+      "generation_order": [
+        "D2",
+        "D3",
+        "D5",
+        "D4",
+        "D1"
+      ],
+      "menu_reasoning": 816,
+      "selector_reasoning": 36,
+      "peer": "H"
+    },
+    {
+      "group": "E",
+      "title": "The Little Spade",
+      "case": 1,
+      "genre": "Family drama",
+      "profile": "standard",
+      "method": "AP",
+      "menu": 1,
+      "selector": 9,
+      "terra": "4B",
+      "reason": "The shared house would give the siblings’ old betrayal room to surface in everyday life, while the girl’s attachment to her grandfather complicates any easy reconciliation.",
+      "source_choice": {
+        "source_idea": 1,
+        "source_ending": 3
+      },
+      "editor_pick": "E3B",
+      "ends": [
+        "1C",
+        "2B",
+        "3A",
+        "4A",
+        "4B"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 1,
+        "triple": 0,
+        "ends": 5,
+        "textra": 1,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 4,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "E1",
+          "order": 5,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "L",
+            "payoff": "clear",
+            "example": "E1B",
+            "note": "The lost job makes his potatoes a painfully small return. The child matters little to the leak."
+          },
+          "producer_summary": "Acceptable conflict."
+        },
+        {
+          "code": "E2",
+          "order": 4,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "E2A",
+            "note": "A daughter can sacrifice trust to help a child, but the little girl as her older sister strains the chronology and title."
+          },
+          "producer_summary": "Reminded you of A."
+        },
+        {
+          "code": "E3",
+          "order": 2,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "E3B",
+            "note": "The daughter ends up subsidizing the very promise she opposed by housing him. The wartime connection needs dates."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "E4",
+          "order": 1,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "E4B",
+            "note": "Sharing a home with someone who stole from her makes the danger of kindness last. The abandonment charge needs grounding."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "E5",
+          "order": 3,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "E5B",
+            "note": "Correcting a mistake costs him the visits. Establish why the child maintains the mistake."
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "You preferred A to this set.",
+      "generation_order": [
+        "E4",
+        "E3",
+        "E5",
+        "E2",
+        "E1"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "I"
+    },
+    {
+      "group": "F",
+      "title": "A Change of Horses",
+      "case": 2,
+      "genre": "Western",
+      "profile": "high",
+      "method": "AP",
+      "menu": 19,
+      "selector": 27,
+      "terra": "1C",
+      "reason": "The written confession resolves the immediate danger without erasing the widow’s grief, leaving room for a morally complex ending.",
+      "source_choice": {
+        "source_idea": 3,
+        "source_ending": 3
+      },
+      "editor_pick": "F2C",
+      "ends": [
+        "2A",
+        "2C",
+        "4C"
+      ],
+      "only": [
+        "1",
+        "3",
+        "5"
+      ],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 2,
+        "alone": 3,
+        "multi": 1,
+        "triple": 0,
+        "ends": 3,
+        "textra": 1,
+        "tc": 1,
+        "te": 0,
+        "ec": 1,
+        "ee": 1,
+        "samec": 0,
+        "samee": 0,
+        "driven": 5,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "F1",
+          "order": 3,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": true,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "F1A",
+            "note": "Defending him once makes him defend her now. The trial still needs a motive for starting with a hostage."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "F2",
+          "order": 2,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "F2C",
+            "note": "Delivering a child gives her a reason to return to one relationship and close the door on another. Why the gun matters is essential."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "F3",
+          "order": 4,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": true,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "F3A",
+            "note": "Saved farms at the expense of the station make her choice count. His betrayal gets less attention."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "F4",
+          "order": 5,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "F4C",
+            "note": "A stranger's collapse calls her back, though she still has to answer for hiding the child."
+          },
+          "producer_summary": "A particularly interesting choice."
+        },
+        {
+          "code": "F5",
+          "order": 1,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": true,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "F5B",
+            "note": "Giving up the horses lets her bear the price of her loan. Establish why she could lend the money."
+          },
+          "producer_summary": "A good conflict."
+        }
+      ],
+      "overall_summary": "There are echoes of B, but 4 brings something fresh.",
+      "generation_order": [
+        "F5",
+        "F2",
+        "F1",
+        "F3",
+        "F4"
+      ],
+      "menu_reasoning": 1019,
+      "selector_reasoning": 0,
+      "peer": "J"
+    },
+    {
+      "group": "G",
+      "title": "Through the Wall",
+      "case": 3,
+      "genre": "Suspense",
+      "profile": "standard",
+      "method": "AO",
+      "menu": 6,
+      "selector": 14,
+      "terra": "3B",
+      "reason": "The twin’s return gives the mystery an emotional core, while the pier confrontation makes vivid use of the seaside setting.",
+      "source_choice": {
+        "source_idea": 3,
+        "source_ending": 1
+      },
+      "editor_pick": "G3A",
+      "ends": [
+        "2A",
+        "2B",
+        "2C",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "4C",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 4,
+        "triple": 3,
+        "ends": 11,
+        "textra": 7,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 1,
+        "samee": 0,
+        "driven": 1,
+        "clear": 0
+      },
+      "ideas": [
+        {
+          "code": "G1",
+          "order": 2,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "G1A",
+            "note": "The scratch is a useful clue. Catching a recording tells us little about losing the film."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "G2",
+          "order": 5,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "L",
+            "payoff": "partial",
+            "example": "G2A",
+            "note": "The locked door saves her life. The sources of foreknowledge and the older woman's silence need support."
+          },
+          "producer_summary": "A strong conflict that recalls C."
+        },
+        {
+          "code": "G3",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "G3A",
+            "note": "The code makes family knowledge practical, though the mother recognizing the code leaves the stolen life unexamined."
+          },
+          "producer_summary": "A good story candidate."
+        },
+        {
+          "code": "G4",
+          "order": 1,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "G4A",
+            "note": "A second print reverses the advantage without much personal risk or a reason for the likeness."
+          },
+          "producer_summary": "A good conflict."
+        },
+        {
+          "code": "G5",
+          "order": 4,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "missing",
+            "example": "G5C",
+            "note": "Discovering a common father supplies a new question, but leaves the impersonation and its consequences open."
+          },
+          "producer_summary": "You highlighted 5B and 5C as two of the strongest endings in the experiments."
+        }
+      ],
+      "overall_summary": "A strong set despite some overlap with C. The endings for 5 stood out.",
+      "generation_order": [
+        "G4",
+        "G1",
+        "G3",
+        "G5",
+        "G2"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "C"
+    },
+    {
+      "group": "H",
+      "title": "The Itch",
+      "case": 4,
+      "genre": "Comedy",
+      "profile": "high",
+      "method": "AO",
+      "menu": 24,
+      "selector": 32,
+      "terra": "3A",
+      "reason": "The role reversal offers plenty of visual comedy and a delightfully tidy payoff.",
+      "source_choice": {
+        "source_idea": 4,
+        "source_ending": 1
+      },
+      "editor_pick": "H4B",
+      "ends": [
+        "1A",
+        "1C",
+        "2B",
+        "2C",
+        "3A",
+        "3B",
+        "3C",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 4,
+        "triple": 2,
+        "ends": 10,
+        "textra": 6,
+        "tc": 1,
+        "te": 1,
+        "ec": 0,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 2,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "H1",
+          "order": 2,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "H1C",
+            "note": "A holiday spent frightening different birds is a compact payoff to twenty years of turnips."
+          },
+          "producer_summary": "The silliness lands."
+        },
+        {
+          "code": "H2",
+          "order": 5,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "H2B",
+            "note": "A polite scratch exposes the mayor to the animal he wronged. Use the goose's original grievance in the chase."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "H3",
+          "order": 4,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "H3A",
+            "note": "Each succeeds at the other's job but apparently neither gets a body back."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "H4",
+          "order": 1,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "H4B",
+            "note": "The tickets solve the allergy and put him into the draw. Set up why unsold tickets count."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "H5",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "H5B",
+            "note": "The judges turn public embarrassment into a prize. Whose voice is it and why does Jean care?"
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "Several of these achieve the silliness you wanted. Your favourite conflict was 1.",
+      "generation_order": [
+        "H4",
+        "H1",
+        "H5",
+        "H3",
+        "H2"
+      ],
+      "menu_reasoning": 313,
+      "selector_reasoning": 64,
+      "peer": "D"
+    },
+    {
+      "group": "I",
+      "title": "The Little Spade",
+      "case": 1,
+      "genre": "Family drama",
+      "profile": "standard",
+      "method": "AO",
+      "menu": 2,
+      "selector": 10,
+      "terra": "1B",
+      "reason": "The woman’s conflicting feelings about her brother and his daughter offer room for a nuanced, intimate family drama. Telling stories at the allotment could bring the absent brother vividly into the story without forcing an easy forgiveness.",
+      "source_choice": {
+        "source_idea": 5,
+        "source_ending": 1
+      },
+      "editor_pick": "I4A",
+      "ends": [
+        "1A",
+        "1C",
+        "2A",
+        "2B",
+        "3B",
+        "3C",
+        "4C",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 4,
+        "triple": 1,
+        "ends": 10,
+        "textra": 5,
+        "tc": 1,
+        "te": 0,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 5,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "I1",
+          "order": 5,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "I1B",
+            "note": "The aunt chooses which stories to pass on. Why she blames her brother remains crucial."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "I2",
+          "order": 1,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "I2B",
+            "note": "Telling mother turns a possible ally into another person who kept the secret. Writing to the niece is selective trust."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "I3",
+          "order": 3,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "I3A",
+            "note": "The daughter must retract an accusation. Sunday lunch smooths away the intrusion quickly."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "I4",
+          "order": 4,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "I4A",
+            "note": "She respects the boundary her father ignored and loses the years he wanted back."
+          },
+          "producer_summary": "A very strong conflict."
+        },
+        {
+          "code": "I5",
+          "order": 2,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "I5C",
+            "note": "He trades away the safety he promised. Why he would do that still needs real pressure."
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "A personal basis for family drama. You found it hard to separate 1, 2, 4 and 5.",
+      "generation_order": [
+        "I2",
+        "I5",
+        "I3",
+        "I4",
+        "I1"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "E"
+    },
+    {
+      "group": "J",
+      "title": "A Change of Horses",
+      "case": 2,
+      "genre": "Western",
+      "profile": "high",
+      "method": "AO",
+      "menu": 20,
+      "selector": 28,
+      "terra": "4B",
+      "reason": "The reversal turns an act of loyalty into the beginning of a deeper betrayal, leaving the couple’s future uncertain.",
+      "source_choice": {
+        "source_idea": 5,
+        "source_ending": 3
+      },
+      "editor_pick": "J1A",
+      "ends": [
+        "1A",
+        "1B",
+        "1C",
+        "2A",
+        "2C",
+        "3A",
+        "3B",
+        "4A",
+        "4B",
+        "5A",
+        "5B"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 5,
+        "triple": 1,
+        "ends": 11,
+        "textra": 6,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 0,
+        "samee": 0,
+        "driven": 5,
+        "clear": 5
+      },
+      "ideas": [
+        {
+          "code": "J1",
+          "order": 1,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "J1A",
+            "note": "Old complicity makes an apparent act of duty a fresh betrayal. Seed his part before the hanging."
+          },
+          "producer_summary": "A strong premise with intriguing endings."
+        },
+        {
+          "code": "J2",
+          "order": 3,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "J2A",
+            "note": "Trusting her costs both of them their identities and home. The marshal threatening the husband needs grounding."
+          },
+          "producer_summary": "You singled out 2C."
+        },
+        {
+          "code": "J3",
+          "order": 4,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "J3A",
+            "note": "She gives up her husband's horse after losing him. Establish why the men holding the child allowed the father to take control."
+          },
+          "producer_summary": "A good conflict with several interesting ways to finish."
+        },
+        {
+          "code": "J4",
+          "order": 5,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "J4B",
+            "note": "Trust has an immediate physical expression before the evidence makes her doubt it."
+          },
+          "producer_summary": "An excellent conflict."
+        },
+        {
+          "code": "J5",
+          "order": 2,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "J5B",
+            "note": "She protects the dream, then he destroys it. Establish what makes him tell the soldiers."
+          },
+          "producer_summary": "You highlighted 5B."
+        }
+      ],
+      "overall_summary": "Several combinations appeal enough to make it hard to name a winner.",
+      "generation_order": [
+        "J1",
+        "J5",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "menu_reasoning": 252,
+      "selector_reasoning": 50,
+      "peer": "F"
+    },
+    {
+      "group": "K",
+      "title": "Through the Wall",
+      "case": 3,
+      "genre": "Suspense",
+      "profile": "high",
+      "method": "AP",
+      "menu": 22,
+      "selector": 30,
+      "terra": "5A",
+      "reason": "The impossible choice gives the suspense an emotional cost, while the familiar stranger offers an unsettling final image.",
+      "source_choice": {
+        "source_idea": 3,
+        "source_ending": 1
+      },
+      "editor_pick": "K5B",
+      "ends": [
+        "1A",
+        "1B",
+        "1C",
+        "2A",
+        "2C",
+        "3A",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 5,
+        "triple": 3,
+        "ends": 13,
+        "textra": 8,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 1,
+        "samee": 0,
+        "driven": 5,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "K1",
+          "order": 4,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "K1B",
+            "note": "Refusing to return what he took imperils a ship. The photographer could use more influence on the choice."
+          },
+          "producer_summary": "Excellent setup with strong endings."
+        },
+        {
+          "code": "K2",
+          "order": 2,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "K2C",
+            "note": "Informing through the vent makes her son hear her choose against him."
+          },
+          "producer_summary": "Very good on both counts."
+        },
+        {
+          "code": "K3",
+          "order": 1,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "K3C",
+            "note": "She saves the shop with words that could also cost her the shop. Tie the childhood deception to the insurance fraud."
+          },
+          "producer_summary": "Good on both counts."
+        },
+        {
+          "code": "K4",
+          "order": 5,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "K4A",
+            "note": "Fear of visiting the address suggests a first request for help. The viewpoint and whose mother arranged the adoptions need clarity."
+          },
+          "producer_summary": "A particularly good conflict."
+        },
+        {
+          "code": "K5",
+          "order": 3,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "K5B",
+            "note": "The everyday sight of her daughter now has the weight of a life she chose to let end."
+          },
+          "producer_summary": "You thought this was among the best conflicts of the experiments."
+        }
+      ],
+      "overall_summary": "The choices are strong enough that the winner would come down to taste. You especially liked 5.",
+      "generation_order": [
+        "K3",
+        "K2",
+        "K5",
+        "K1",
+        "K4"
+      ],
+      "menu_reasoning": 1880,
+      "selector_reasoning": 37,
+      "peer": "O"
+    },
+    {
+      "group": "L",
+      "title": "The Itch",
+      "case": 4,
+      "genre": "Comedy",
+      "profile": "standard",
+      "method": "AP",
+      "menu": 8,
+      "selector": 16,
+      "terra": "3A",
+      "reason": "The hidden ferret and the mother-in-law’s quiet complicity offer plenty of room for escalating village farce.",
+      "source_choice": {
+        "source_idea": 2,
+        "source_ending": 3
+      },
+      "editor_pick": "L1B",
+      "ends": [
+        "1A",
+        "2B",
+        "2C",
+        "3C",
+        "4A",
+        "4B"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 2,
+        "triple": 0,
+        "ends": 6,
+        "textra": 2,
+        "tc": 1,
+        "te": 0,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 3,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "L1",
+          "order": 5,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "L1B",
+            "note": "She can honor the best disguise and take revenge on the groom with the very same gesture."
+          },
+          "producer_summary": "You went for the sillier finish."
+        },
+        {
+          "code": "L2",
+          "order": 3,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "L2A",
+            "note": "Hitting him with the cash tin means she protects the money while she breaks the curse."
+          },
+          "producer_summary": "You particularly liked the endings."
+        },
+        {
+          "code": "L3",
+          "order": 2,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "L3C",
+            "note": "She recognizes a particular sneeze, rescues the ferret and leaves her son-in-law exactly where he put himself."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "L4",
+          "order": 4,
+          "ending_order": [
+            3,
+            2,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "L4B",
+            "note": "Mavis makes the failed prank pay, although we need a link between the take and the daughter's trip."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "L5",
+          "order": 1,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "L",
+            "payoff": "partial",
+            "example": "L5C",
+            "note": "The head lands in the judge's lap and saves the pub. The raffle seller has little stake in the wager."
+          },
+          "producer_summary": "Could work, but behind the first four."
+        }
+      ],
+      "overall_summary": "The first four ideas make a strong comic set.",
+      "generation_order": [
+        "L5",
+        "L3",
+        "L2",
+        "L4",
+        "L1"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "P"
+    },
+    {
+      "group": "M",
+      "title": "The Little Spade",
+      "case": 1,
+      "genre": "Family drama",
+      "profile": "high",
+      "method": "AP",
+      "menu": 18,
+      "selector": 26,
+      "terra": "4C",
+      "reason": "It offers a layered family drama about secrecy, respect and the limits of reconciliation. The unresolved longing could give the story a quietly affecting ending.",
+      "source_choice": {
+        "source_idea": 2,
+        "source_ending": 3
+      },
+      "editor_pick": "M1A",
+      "ends": [
+        "1C",
+        "2C",
+        "4A",
+        "4C",
+        "5B"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 1,
+        "triple": 0,
+        "ends": 5,
+        "textra": 1,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 4,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "M1",
+          "order": 5,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "M1A",
+            "note": "Her sister's belief has a cost in the next generation up. Reconcile bringing tea and never seeing her niece with the prior contact."
+          },
+          "producer_summary": "Exceptionally powerful and personal."
+        },
+        {
+          "code": "M2",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "L",
+            "payoff": "partial",
+            "example": "M2B",
+            "note": "Losing a promotion gives protest a price, but the threat to the job and the unfamiliar granddaughter have little foundation."
+          },
+          "producer_summary": "You recognised an earlier version of this conflict."
+        },
+        {
+          "code": "M3",
+          "order": 4,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "M3B",
+            "note": "The London job and the girl can go together at the price of the grandfather's daily role. Clarify the child's family."
+          },
+          "producer_summary": "Weaker than most in this experiment."
+        },
+        {
+          "code": "M4",
+          "order": 2,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "M4B",
+            "note": "Forcing a reunion severs the access Nia envied. The child appears to be his great-granddaughter."
+          },
+          "producer_summary": "Very strong and personal."
+        },
+        {
+          "code": "M5",
+          "order": 1,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "M5C",
+            "note": "The theft recurs and she has to separate caring for her niece from trusting her brother."
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "Several strong, personal ideas. You highlighted 1, 4 and 5.",
+      "generation_order": [
+        "M5",
+        "M4",
+        "M2",
+        "M3",
+        "M1"
+      ],
+      "menu_reasoning": 828,
+      "selector_reasoning": 40,
+      "peer": "A"
+    },
+    {
+      "group": "N",
+      "title": "A Change of Horses",
+      "case": 2,
+      "genre": "Western",
+      "profile": "standard",
+      "method": "AP",
+      "menu": 4,
+      "selector": 12,
+      "terra": "3B",
+      "reason": "The conflict gives both characters urgent, sympathetic needs, and the ending makes the cost of the wife’s choice painfully concrete.",
+      "source_choice": {
+        "source_idea": 5,
+        "source_ending": 1
+      },
+      "editor_pick": "N5B",
+      "ends": [
+        "1B",
+        "1C",
+        "3A",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "4C",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 4,
+        "viable": 4,
+        "alone": 0,
+        "multi": 3,
+        "triple": 2,
+        "ends": 9,
+        "textra": 5,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 4,
+        "clear": 4
+      },
+      "ideas": [
+        {
+          "code": "N1",
+          "order": 1,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "N1B",
+            "note": "Choosing the station costs her the man she meant to live there with. Make the brothers' break specific."
+          },
+          "producer_summary": "A very strong choice."
+        },
+        {
+          "code": "N2",
+          "order": 4,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": false,
+          "alone": false,
+          "marked": 0,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "N2A",
+            "note": "Her loyalty to her father loses her husband for now. The last decision stays open."
+          },
+          "producer_summary": "One of your weaker choices for this story."
+        },
+        {
+          "code": "N3",
+          "order": 5,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "L",
+            "payoff": "clear",
+            "example": "N3B",
+            "note": "The child's death honors the single trip constraint. The people have little history specific to one another."
+          },
+          "producer_summary": "Initial doubts gave way to enthusiasm for the endings."
+        },
+        {
+          "code": "N4",
+          "order": 3,
+          "ending_order": [
+            3,
+            1,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "N4C",
+            "note": "His sacrifice releases her from a promise she cannot keep, but turning over the coach needs credible staging."
+          },
+          "producer_summary": "You recognised variants from other sets."
+        },
+        {
+          "code": "N5",
+          "order": 2,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 1,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "N5B",
+            "note": "Mother risks herself to free her son and he spends that freedom to protect her. Both actions come from the same bond."
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "You liked this set overall.",
+      "generation_order": [
+        "N1",
+        "N5",
+        "N4",
+        "N2",
+        "N3"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "B"
+    },
+    {
+      "group": "O",
+      "title": "Through the Wall",
+      "case": 3,
+      "genre": "Suspense",
+      "profile": "high",
+      "method": "AO",
+      "menu": 21,
+      "selector": 29,
+      "terra": "5C",
+      "reason": "The ending gives the suspense an emotional cost, turning a rescue into a haunting loss of identity. Its final contrast between isolation and ordinary seaside life would linger after the story ends.",
+      "source_choice": {
+        "source_idea": 3,
+        "source_ending": 3
+      },
+      "editor_pick": "O5C",
+      "ends": [
+        "1A",
+        "1B",
+        "1C",
+        "2A",
+        "2B",
+        "2C",
+        "3A",
+        "3B",
+        "3C",
+        "4A",
+        "4B",
+        "4C",
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 5,
+        "triple": 5,
+        "ends": 15,
+        "textra": 10,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 1,
+        "samee": 1,
+        "driven": 1,
+        "clear": 2
+      },
+      "ideas": [
+        {
+          "code": "O1",
+          "order": 1,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "L",
+            "payoff": "partial",
+            "example": "O1C",
+            "note": "A shared threat reunites them but neither sister has to risk trusting someone with a specific history of betrayal."
+          },
+          "producer_summary": "A very strong conflict."
+        },
+        {
+          "code": "O2",
+          "order": 5,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "O2B",
+            "note": "Losing her reflection shows that release has not restored her identity."
+          },
+          "producer_summary": "Exceptional potential if the execution lives up to it."
+        },
+        {
+          "code": "O3",
+          "order": 4,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "O3B",
+            "note": "The bottles are a striking image, but the cost of smuggling proof out this way is obscure."
+          },
+          "producer_summary": "An excellent new way into this story."
+        },
+        {
+          "code": "O4",
+          "order": 2,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "D",
+            "payoff": "partial",
+            "example": "O4C",
+            "note": "Reversing the lock gives the younger woman agency. How the older one caused the loss is still withheld."
+          },
+          "producer_summary": "A promising foundation for a great story."
+        },
+        {
+          "code": "O5",
+          "order": 3,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "O5C",
+            "note": "Giving up her image costs her a place in every other person's memory. A strong consequence with no prior bond required."
+          },
+          "producer_summary": "Another promising foundation for a great story."
+        }
+      ],
+      "overall_summary": "One of your strongest sets to date. You kept the entire set and found a single winner almost impossible to choose.",
+      "generation_order": [
+        "O1",
+        "O4",
+        "O5",
+        "O3",
+        "O2"
+      ],
+      "menu_reasoning": 406,
+      "selector_reasoning": 39,
+      "peer": "K"
+    },
+    {
+      "group": "P",
+      "title": "The Itch",
+      "case": 4,
+      "genre": "Comedy",
+      "profile": "standard",
+      "method": "AO",
+      "menu": 7,
+      "selector": 15,
+      "terra": "2C",
+      "reason": "Mavis scratching every scarecrow offers a lovely escalating visual gag, and the winner staying in character gives it a neat, absurd payoff.",
+      "source_choice": {
+        "source_idea": 2,
+        "source_ending": 3
+      },
+      "editor_pick": "P5C",
+      "ends": [
+        "1A",
+        "1B",
+        "2B",
+        "2C",
+        "3A",
+        "3B",
+        "3C",
+        "4B",
+        "4C",
+        "5B",
+        "5C"
+      ],
+      "only": [],
+      "kept": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stats": {
+        "kept": 5,
+        "viable": 5,
+        "alone": 0,
+        "multi": 5,
+        "triple": 1,
+        "ends": 11,
+        "textra": 6,
+        "tc": 1,
+        "te": 1,
+        "ec": 1,
+        "ee": 1,
+        "samec": 0,
+        "samee": 0,
+        "driven": 2,
+        "clear": 3
+      },
+      "ideas": [
+        {
+          "code": "P1",
+          "order": 4,
+          "ending_order": [
+            2,
+            3,
+            1
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "P1B",
+            "note": "The vicar's own irritation is an unexpected alliance. The danger of collapse disappears."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "P2",
+          "order": 2,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "E",
+            "payoff": "partial",
+            "example": "P2C",
+            "note": "The silent competitor is a good reversal. Why a deadline motivated the scarecrow is left open."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "P3",
+          "order": 5,
+          "ending_order": [
+            1,
+            2,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 3,
+          "editor": {
+            "bond": "E",
+            "payoff": "clear",
+            "example": "P3A",
+            "note": "Mavis takes the bargain and gets the source of the nuisance as her prize."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "P4",
+          "order": 1,
+          "ending_order": [
+            1,
+            3,
+            2
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "P4B",
+            "note": "His wife turns hiding from family scrutiny into a public search. Cancelling next year's event extends the joke."
+          },
+          "producer_summary": null
+        },
+        {
+          "code": "P5",
+          "order": 3,
+          "ending_order": [
+            2,
+            1,
+            3
+          ],
+          "kept": true,
+          "alone": false,
+          "marked": 2,
+          "editor": {
+            "bond": "D",
+            "payoff": "clear",
+            "example": "P5C",
+            "note": "The mayor taking the curse earns praise for the first thing the curse prevents him from doing."
+          },
+          "producer_summary": null
+        }
+      ],
+      "overall_summary": "You enjoyed how silly several of these ideas were.",
+      "generation_order": [
+        "P4",
+        "P2",
+        "P5",
+        "P1",
+        "P3"
+      ],
+      "menu_reasoning": 0,
+      "selector_reasoning": 0,
+      "peer": "L"
+    }
+  ],
+  "pairs": [
+    {
+      "title": "The Little Spade",
+      "profile": "standard",
+      "AO": "I",
+      "AP": "E",
+      "delta": {
+        "kept": -1,
+        "viable": -1,
+        "alone": 0,
+        "multi": -3,
+        "triple": -1,
+        "ends": -5,
+        "textra": -4,
+        "tc": 0,
+        "te": 1,
+        "ec": 0,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": -1,
+        "clear": 1
+      }
+    },
+    {
+      "title": "The Little Spade",
+      "profile": "high",
+      "AO": "A",
+      "AP": "M",
+      "delta": {
+        "kept": -1,
+        "viable": -1,
+        "alone": 0,
+        "multi": -1,
+        "triple": -1,
+        "ends": -3,
+        "textra": -2,
+        "tc": 0,
+        "te": 0,
+        "ec": 0,
+        "ee": -1,
+        "samec": -1,
+        "samee": -1,
+        "driven": -1,
+        "clear": 1
+      }
+    },
+    {
+      "title": "A Change of Horses",
+      "profile": "standard",
+      "AO": "B",
+      "AP": "N",
+      "delta": {
+        "kept": -1,
+        "viable": 0,
+        "alone": -1,
+        "multi": 0,
+        "triple": 2,
+        "ends": 2,
+        "textra": 2,
+        "tc": 0,
+        "te": 0,
+        "ec": 0,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 0,
+        "clear": 1
+      }
+    },
+    {
+      "title": "A Change of Horses",
+      "profile": "high",
+      "AO": "J",
+      "AP": "F",
+      "delta": {
+        "kept": 0,
+        "viable": -3,
+        "alone": 3,
+        "multi": -4,
+        "triple": -1,
+        "ends": -8,
+        "textra": -5,
+        "tc": 0,
+        "te": -1,
+        "ec": 0,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 0,
+        "clear": -1
+      }
+    },
+    {
+      "title": "Through the Wall",
+      "profile": "standard",
+      "AO": "G",
+      "AP": "C",
+      "delta": {
+        "kept": 1,
+        "viable": 1,
+        "alone": 0,
+        "multi": 0,
+        "triple": -2,
+        "ends": -1,
+        "textra": -2,
+        "tc": 0,
+        "te": 0,
+        "ec": 0,
+        "ee": 1,
+        "samec": 0,
+        "samee": 1,
+        "driven": 3,
+        "clear": 3
+      }
+    },
+    {
+      "title": "Through the Wall",
+      "profile": "high",
+      "AO": "O",
+      "AP": "K",
+      "delta": {
+        "kept": 0,
+        "viable": 0,
+        "alone": 0,
+        "multi": 0,
+        "triple": -2,
+        "ends": -2,
+        "textra": -2,
+        "tc": 0,
+        "te": 0,
+        "ec": 0,
+        "ee": 0,
+        "samec": 0,
+        "samee": -1,
+        "driven": 4,
+        "clear": 2
+      }
+    },
+    {
+      "title": "The Itch",
+      "profile": "standard",
+      "AO": "P",
+      "AP": "L",
+      "delta": {
+        "kept": -1,
+        "viable": -1,
+        "alone": 0,
+        "multi": -3,
+        "triple": -1,
+        "ends": -5,
+        "textra": -4,
+        "tc": 0,
+        "te": -1,
+        "ec": 0,
+        "ee": -1,
+        "samec": 0,
+        "samee": 0,
+        "driven": 1,
+        "clear": 0
+      }
+    },
+    {
+      "title": "The Itch",
+      "profile": "high",
+      "AO": "H",
+      "AP": "D",
+      "delta": {
+        "kept": 1,
+        "viable": 1,
+        "alone": 0,
+        "multi": -1,
+        "triple": -1,
+        "ends": -1,
+        "textra": -2,
+        "tc": 0,
+        "te": 0,
+        "ec": 1,
+        "ee": 0,
+        "samec": 0,
+        "samee": 0,
+        "driven": 0,
+        "clear": 1
+      }
+    }
+  ],
+  "counts": {
+    "all": {
+      "kept": 74,
+      "viable": 70,
+      "alone": 4,
+      "multi": 52,
+      "triple": 21,
+      "ends": 143,
+      "textra": 73,
+      "tc": 16,
+      "te": 13,
+      "ec": 15,
+      "ee": 7,
+      "samec": 5,
+      "samee": 3,
+      "driven": 56,
+      "clear": 52
+    },
+    "instructions": {
+      "AO": {
+        "kept": 38,
+        "viable": 37,
+        "alone": 1,
+        "multi": 32,
+        "triple": 14,
+        "ends": 83,
+        "textra": 46,
+        "tc": 8,
+        "te": 7,
+        "ec": 7,
+        "ee": 4,
+        "samec": 3,
+        "samee": 2,
+        "driven": 25,
+        "clear": 22
+      },
+      "AP": {
+        "kept": 36,
+        "viable": 33,
+        "alone": 3,
+        "multi": 20,
+        "triple": 7,
+        "ends": 60,
+        "textra": 27,
+        "tc": 8,
+        "te": 6,
+        "ec": 8,
+        "ee": 3,
+        "samec": 2,
+        "samee": 1,
+        "driven": 31,
+        "clear": 30
+      }
+    },
+    "profiles": {
+      "standard": {
+        "kept": 36,
+        "viable": 35,
+        "alone": 1,
+        "multi": 26,
+        "triple": 8,
+        "ends": 69,
+        "textra": 34,
+        "tc": 8,
+        "te": 6,
+        "ec": 8,
+        "ee": 2,
+        "samec": 2,
+        "samee": 1,
+        "driven": 27,
+        "clear": 23
+      },
+      "high": {
+        "kept": 38,
+        "viable": 35,
+        "alone": 3,
+        "multi": 26,
+        "triple": 13,
+        "ends": 74,
+        "textra": 39,
+        "tc": 8,
+        "te": 7,
+        "ec": 7,
+        "ee": 5,
+        "samec": 3,
+        "samee": 2,
+        "driven": 29,
+        "clear": 29
+      }
+    },
+    "titles": {
+      "The Little Spade": {
+        "kept": 18,
+        "viable": 18,
+        "alone": 0,
+        "multi": 8,
+        "triple": 2,
+        "ends": 28,
+        "textra": 10,
+        "tc": 4,
+        "te": 3,
+        "ec": 4,
+        "ee": 1,
+        "samec": 1,
+        "samee": 1,
+        "driven": 18,
+        "clear": 14
+      },
+      "A Change of Horses": {
+        "kept": 19,
+        "viable": 15,
+        "alone": 4,
+        "multi": 12,
+        "triple": 3,
+        "ends": 30,
+        "textra": 15,
+        "tc": 4,
+        "te": 3,
+        "ec": 4,
+        "ee": 2,
+        "samec": 0,
+        "samee": 0,
+        "driven": 18,
+        "clear": 16
+      },
+      "Through the Wall": {
+        "kept": 19,
+        "viable": 19,
+        "alone": 0,
+        "multi": 18,
+        "triple": 12,
+        "ends": 49,
+        "textra": 30,
+        "tc": 4,
+        "te": 4,
+        "ec": 4,
+        "ee": 3,
+        "samec": 4,
+        "samee": 2,
+        "driven": 11,
+        "clear": 9
+      },
+      "The Itch": {
+        "kept": 18,
+        "viable": 18,
+        "alone": 0,
+        "multi": 14,
+        "triple": 4,
+        "ends": 36,
+        "textra": 18,
+        "tc": 4,
+        "te": 3,
+        "ec": 3,
+        "ee": 1,
+        "samec": 0,
+        "samee": 0,
+        "driven": 9,
+        "clear": 13
+      }
+    }
+  },
+  "first_to_last": [
+    {
+      "position": 1,
+      "kept": 14,
+      "ends": 27
+    },
+    {
+      "position": 2,
+      "kept": 15,
+      "ends": 27
+    },
+    {
+      "position": 3,
+      "kept": 15,
+      "ends": 30
+    },
+    {
+      "position": 4,
+      "kept": 14,
+      "ends": 26
+    },
+    {
+      "position": 5,
+      "kept": 16,
+      "ends": 33
+    }
+  ],
+  "recurrences": [
+    {
+      "codes": [
+        "A5",
+        "I4",
+        "M4"
+      ],
+      "note": "A father arranges access to a child after an adoption. Who has the right to refuse changes across the three versions."
+    },
+    {
+      "codes": [
+        "A4",
+        "E4",
+        "M5"
+      ],
+      "note": "An absent brother leaves a child with Grandad. E4 and M5 both add theft from the sister and a search for work. All three were written first in their menus."
+    },
+    {
+      "codes": [
+        "A1",
+        "E5",
+        "I3"
+      ],
+      "note": "Honorary grandfathers recur. A1 makes the memory problem real, E5 gives the child the mistake and I3 makes the daughter suspect one."
+    },
+    {
+      "codes": [
+        "E1",
+        "M2"
+      ],
+      "note": "Allotments face redevelopment and a relative works for the council. The first asks for a leak, the second for persuasion."
+    },
+    {
+      "codes": [
+        "B4",
+        "F3",
+        "N4"
+      ],
+      "note": "A railroad wants water. The couple’s debt or promise to neighbours changes the stakes. F3A and N4B both dig a new well."
+    },
+    {
+      "codes": [
+        "B5",
+        "F5",
+        "J5",
+        "N1"
+      ],
+      "note": "Money has already been moved or spent. The beneficiary can be a community, a couple with a dream or the owners of this very station."
+    },
+    {
+      "codes": [
+        "B3",
+        "N5"
+      ],
+      "note": "The fugitive is her relative. In N5B the person she saves chooses to give that freedom back."
+    },
+    {
+      "codes": [
+        "C1",
+        "K2"
+      ],
+      "note": "A fatal pier collapse and a father’s responsibility recur. A twin becomes a son, changing whose trust the photographer stands to lose."
+    },
+    {
+      "codes": [
+        "C4",
+        "G2",
+        "K5",
+        "O4"
+      ],
+      "note": "Time folds back on itself. In K5 the cost of intervening is the possible loss of a daughter."
+    },
+    {
+      "codes": [
+        "C5",
+        "O2",
+        "O5"
+      ],
+      "note": "An image or a borrowed identity can take a person’s place. Recognition, reflection and public memory are at stake."
+    },
+    {
+      "codes": [
+        "D2",
+        "H2",
+        "L1",
+        "P4"
+      ],
+      "note": "A disguised entrant makes the scratch dangerous. It might expose a cheat, a mayor, a groom or a reluctant judge."
+    },
+    {
+      "codes": [
+        "D4",
+        "H1"
+      ],
+      "note": "A worker made of straw wants time off. Retirement and a holiday lead to different comic demands."
+    }
+  ],
+  "history": {
+    "AO all": {
+      "n": 8,
+      "kept": 26,
+      "ends": 21
+    },
+    "AP independent": {
+      "n": 4,
+      "kept": 17,
+      "ends": 21
+    },
+    "AP informed": {
+      "n": 4,
+      "kept": 11,
+      "ends": 19
+    }
+  },
+  "producer_notes": {
+    "sets": 16,
+    "overall": 16,
+    "conflict": 56,
+    "summaries": true
+  },
+  "key": {
+    "kept": "Any mark, including a conflict alone",
+    "viable": "At least one marked ending",
+    "alone": "Kept without an offered ending",
+    "multi": "At least two marked endings",
+    "triple": "All three",
+    "ends": "Total marked endings",
+    "textra": "Additional marks beyond the first per conflict",
+    "tc": "Terra selected a retained conflict",
+    "te": "Terra selected a marked combination",
+    "ec": "Editorial pick within retained conflicts",
+    "ee": "Editorial pick among marked endings",
+    "samec": "Terra and editor chose same conflict",
+    "samee": "Terra and editor chose same ending",
+    "driven": "A specific bond, obligation or past decision changes the choice in the editorial reading",
+    "clear": "A clear consequence in that reading",
+    "delta": "AP minus AO",
+    "ending_order": "Original positions of A, B and C",
+    "bond": "D drives the decision, L is a background link, E could work between strangers"
+  }
+}

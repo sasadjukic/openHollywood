@@ -1,0 +1,853 @@
+{
+  "study": "Experiment AQ",
+  "groups": [
+    {
+      "group": "A",
+      "title": "The Little Spade",
+      "prompt": "Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "Carys is a neighbour’s child who calls Beth’s father Grandad, though they are not related. Beth is hurt that he has made room for another family while concealing the memory lapses that now make living alone dangerous.",
+          "endings": {
+            "1A": "When he moves in with Beth, Carys brings a potato plant to his new garden and asks if she can still call him Grandad.",
+            "1B": "Beth and Carys’s mother make a rota to check on him, and he reluctantly accepts help so he can keep his allotment.",
+            "1C": "He refuses help until he gets lost on the way home from the allotment. Beth finds him and, for the first time, he lets her take his arm."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "Carys’s mother is Beth’s older sister, whom their parents gave up for adoption before Beth was born. Since their mother’s death, Beth’s father has quietly welcomed the family back, leaving both sisters furious at the years of secrecy.",
+          "endings": {
+            "2A": "Beth’s sister decides she wants no relationship with her father, but agrees to bring Carys to meet Beth.",
+            "2B": "The sisters meet without him and begin piecing together their mother’s story from letters she left behind.",
+            "2C": "Their father apologises without asking forgiveness, and the sisters invite him to join them for tea at the allotment."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "Carys is the daughter Beth’s husband had before their marriage and never mentioned. Her father learned the truth from Carys’s mother and has been helping them, while urging Beth’s husband to tell her himself.",
+          "endings": {
+            "3A": "Beth leaves her husband but stays in touch with Carys, who has done nothing to deserve losing another family.",
+            "3B": "Beth asks her husband to leave and tells her father she needs time before she can forgive his silence. He leaves a bag of potatoes on her doorstep every Sunday until she invites him in.",
+            "3C": "Beth and her husband agree to try counselling, while he takes responsibility for building a relationship with his daughter."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The girl is Carys, daughter of Beth’s estranged brother Owen, who vanished after the miners’ strike. Their father has been hiding the fact that Owen is back in Cardiff and sleeping rough.",
+          "endings": {
+            "4A": "Beth cannot forgive Owen yet, but invites Carys to Sunday lunch. Owen watches from the gate until his daughter calls him in.",
+            "4B": "Beth finds Owen outside the station and offers him a bed, but makes him promise not to disappear on Carys again.",
+            "4C": "Owen refuses to come home, so Beth and her father arrange for Carys to stay with her mother while they help him find work."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "Carys is the baby Beth was pressured to give up for adoption eight years earlier. Her father has found her and arranged visits with her adoptive parents, but never told Beth.",
+          "endings": {
+            "5A": "After confronting her father, Beth writes to Carys’s parents and asks whether she might meet her properly.",
+            "5B": "Beth breaks off contact with her father, then months later accepts an invitation from Carys’s parents to spend an afternoon together at Barry Island.",
+            "5C": "Beth cannot bear a reunion yet, but tells her father he may keep seeing Carys if everyone agrees to be honest with her."
+          }
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "title": "A Change of Horses",
+      "prompt": "Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The gunman is a wounded outlaw who needs the station's horses to reach a doctor before his young daughter dies. The only doctor for miles is the driver's wife, who gave up her practice after losing a patient.",
+          "endings": {
+            "1A": "The girl dies despite her efforts, but the outlaw lowers his gun and helps the couple bury her beneath a cottonwood.",
+            "1B": "She rides with the outlaw and saves his daughter, then returns home determined to practice medicine again.",
+            "1C": "She treats the girl at the station, and the outlaw surrenders when the marshal arrives."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The gunman is a deputy transporting a witness hidden inside the coach, and he suspects the driver has betrayed their route to hired killers. The driver's wife sees riders approaching through the dust.",
+          "endings": {
+            "2A": "The wife hides the witness in an empty water tank while the deputy and driver lead the riders away.",
+            "2B": "The witness confronts her pursuers at the station, buying the couple time to escape with the evidence she carried.",
+            "2C": "The riders prove to be the witness's family, and the deputy is revealed as the man hired to silence her."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The gunman is an escaped prisoner who forces the driver and his wife to shelter him while a posse closes in. The wife recognizes him as the brother she believed dead.",
+          "endings": {
+            "3A": "The brother steals a fresh horse, but returns to save the couple when the posse sets the station ablaze.",
+            "3B": "The wife helps him escape, only to learn the next morning that he was innocent of the crime that sent him to prison.",
+            "3C": "She persuades her brother to surrender, then rides with him to ensure the posse delivers him alive."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The gunman is a railroad agent demanding a deed to the spring that keeps the relay station alive. The driver has already signed it to settle a gambling debt, and his wife knows nothing of the bargain.",
+          "endings": {
+            "4A": "The couple burns the deed and diverts the spring, forcing the railroad to negotiate with the whole valley.",
+            "4B": "The driver gives up his share of the station to buy back the deed, and his wife decides whether he can earn his place there again.",
+            "4C": "The wife exposes the agent's forged signature before a territorial judge, keeping the spring and leaving her husband."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The gunman is the driver's former partner, seeking a cache of stolen gold buried beneath the relay station. The wife has already found it and used it to help neighboring families survive a drought.",
+          "endings": {
+            "5A": "The neighbors arrive to defend the station, and the former partner rides away with an empty saddlebag.",
+            "5B": "The wife offers the partner the last of the gold in exchange for leaving, but he chooses to stay and work for a share of the station.",
+            "5C": "The driver confesses the theft to the marshal, accepting prison while his wife keeps the station and the community's trust."
+          }
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "title": "Through the Wall",
+      "prompt": "Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.",
+      "genre": "Suspense",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "Photographer Alice discovers that her estranged twin has locked her in to steal a photograph proving their father caused a fatal pier collapse. Alice must decide whether to expose him before her sister destroys the negative.",
+          "endings": {
+            "1A": "Alice breaks through the darkroom wall and confronts her sister, only to learn that their father has already confessed. The sisters leave the shop together as police cars arrive.",
+            "1B": "Alice slips the negative beneath the door to a suspicious customer, who takes it to the police. Her sister escapes, but their father is arrested.",
+            "1C": "Alice burns the negative to save her sister from their father's threats. Years later, a survivor recognizes the photograph in an old newspaper and reopens the case."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "A visiting actress who can mimic Alice's voice locks her in to prevent her from selling compromising photographs of the actress's lover. Alice needs the money to keep her shop, while the actress fears the pictures will destroy her marriage.",
+          "endings": {
+            "2A": "The actress destroys the negatives, unaware that Alice has already mailed prints to a newspaper. The scandal saves the shop but ruins Alice's friendship with the actress.",
+            "2B": "Alice refuses the actress's money and tears up the prints. She loses the shop, but the actress helps her find work at a London studio.",
+            "2C": "Alice agrees to return the negatives in exchange for a loan, but insists the actress tell her husband the truth herself."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A tape recorder plays Alice's voice while a thief searches her shop for photographs of a missing child. The child's mother, who arranged the deception, believes Alice knows where he is.",
+          "endings": {
+            "3A": "Alice persuades the mother to fetch the local constable, who recognizes the boy in a photograph taken at the railway station.",
+            "3B": "Alice reveals that she hid the boy from his violent father, and his mother helps them flee on the morning train.",
+            "3C": "The mother finds the photographs and leads the father to the boy, only to realize too late why Alice concealed him."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "Alice's future self has come back to stop her from giving a customer a photograph that will lead him to murder his wife. The older Alice has locked her in because she remembers refusing to believe the warning.",
+          "endings": {
+            "4A": "The two women confront the customer together and discover that his wife commissioned the photograph to document his threats. They take her evidence to the police instead.",
+            "4B": "Alice trusts the warning and destroys the photograph, causing her older self to vanish. The customer leaves empty-handed, though Alice never learns what he intended.",
+            "4C": "Alice escapes and hands over the picture, convinced the stranger is mad. That evening, news of the murder sends her searching for a way back."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A double from an undeveloped photograph has taken Alice's place and intends to live the life Alice abandoned when she left the town years ago. To escape, Alice must convince her elderly mother that the woman serving customers is an impostor.",
+          "endings": {
+            "5A": "Alice bargains with the double: they will share the shop, but neither may ever be photographed again.",
+            "5B": "Alice tells her mother a childhood secret the double cannot know, and together they expose the photograph to daylight, erasing the impostor.",
+            "5C": "Her mother recognizes the double but chooses her anyway, leaving Alice trapped as the darkroom slowly fills with seawater."
+          }
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "title": "The Itch",
+      "prompt": "Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.",
+      "genre": "Comedy",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "A scarecrow asks raffle seller Pat to scratch his nose and explains that he is an alien whose spaceship is disguised as the village hall. Scratching his nose will send him home before judging begins in ten minutes, but it will also launch the hall.",
+          "endings": {
+            "1A": "Pat scratches his nose while he is standing inside the red telephone box. The telephone box flies away instead, and the village spends the prize money on a new one.",
+            "1B": "Pat scratches his nose, and the hall blasts off with the judge’s car inside. The alien returns both a week later, neatly washed.",
+            "1C": "Pat refuses, so the alien stays and enters the competition. He wins, though the judge deducts points for having too many knees."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "In 1992, raffle seller Mavis recognises the scarecrow asking her to scratch his nose as her brother Colin, who has entered himself to win money for a new roof. The judge arrives in ten minutes, and human scarecrows are strictly forbidden.",
+          "endings": {
+            "2A": "Mavis refuses to scratch, and Colin sneezes his hat straight into the judge’s tea. He loses the prize but is hired as next year’s entertainment.",
+            "2B": "Mavis scratches Colin’s nose and accidentally pulls off his moustache. He is disqualified, but the judge buys so many raffle tickets that Mavis can afford a tarpaulin.",
+            "2C": "Mavis tells the judge the truth and offers to withdraw Colin. The judge awards him a special prize for realism: a single roofing tile."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "Ten minutes before judging, a bewitched scarecrow tells raffle seller June that his nose must be scratched or he will sneeze every chicken in the village into a bishop. Unfortunately, the person who scratches it will lose her voice for a year.",
+          "endings": {
+            "3A": "June persuades the notoriously talkative judge to scratch the scarecrow. The judge loses her voice, and the competition ends in a blissfully peaceful tie.",
+            "3B": "June lets him sneeze, and the village is overrun by clucking bishops. The vicar declares it the best-attended service in years.",
+            "3C": "June scratches his nose and loses her voice, then discovers she can sell twice as many tickets by silently pointing at people."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "After asking raffle seller Sheila to scratch his nose, an elderly scarecrow announces that he is retiring immediately. Sheila needs him to stay on his post for ten more minutes, because his prize money could repair the village hall roof.",
+          "endings": {
+            "4A": "Sheila persuades him to stay by promising him a comfortable chair afterwards. He wins, then insists the chair be installed permanently behind the bar.",
+            "4B": "Sheila lets him leave, and he marches into the pub. The judge follows and awards him first prize for his exceptionally convincing impression of a regular.",
+            "4C": "Sheila ties him to the post, but the other scarecrows stage a walkout. She apologises and repairs the roof herself, assisted by a surprisingly handy scarecrow in wellingtons."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A talking scarecrow asks raffle seller Brenda to scratch his nose, then whispers that he saw the judge secretly swap the competition entries. The judge offers Brenda fifty pounds for the village hall fund if she keeps quiet for the remaining ten minutes.",
+          "endings": {
+            "5A": "Brenda accepts the money, but the scarecrow announces the fraud through a borrowed karaoke microphone. She returns the fifty pounds and spends the afternoon selling apologies for ten pence each.",
+            "5B": "Brenda exposes the swap, and the furious judge takes back his money. The villagers raise even more by charging admission to his magnificent sulk.",
+            "5C": "Brenda challenges the judge to inspect every entry again. He reluctantly agrees, and his own scarecrow comes last because its trousers are still labelled with someone else’s name."
+          }
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "title": "The Little Spade",
+      "prompt": "Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The girl is the granddaughter of a neighbour whose allotment is threatened by redevelopment, and she calls the woman's father Grandad because he has helped raise her. He wants his daughter, a council clerk, to leak a confidential report that could save the plots.",
+          "endings": {
+            "1A": "She persuades her father to challenge the plans through the council's formal process, but he misses the deadline while caring for the girl. After the allotments close, the neighbours turn an abandoned yard into a shared garden.",
+            "1B": "She copies the report, exposing a flaw in the council's plans, and loses her job when the leak is traced to her. Her father gives her his prize potatoes, a small apology he knows cannot repay her.",
+            "1C": "She refuses to leak the report but helps the allotment holders organise a public campaign. They lose some plots, including her father's, but secure a new site nearby."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The girl is the child her father and late mother gave up for adoption before their marriage, now brought back into the family by an adoptive parent seeking medical information. His daughter resents being excluded from the reunion, while he fears revealing a secret his wife wanted buried.",
+          "endings": {
+            "2A": "He refuses to discuss the past, and his daughter gives the adoptive parent the information she knows. The breach ends her father's trust in her, but the child gets the care she needs.",
+            "2B": "He shares the family medical history and tells his daughter what happened. She struggles with her mother's silence but welcomes the chance to know her older sister.",
+            "2C": "The adoptive parent decides the reunion is moving too quickly and takes the girl home. The father writes a letter she can read when she is older, while his daughter keeps a copy for her."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The girl is the daughter of a woman her father loved during the war, and he has quietly promised to look after her while her mother is in hospital. His daughter fears he is giving away the savings needed to keep his own house.",
+          "endings": {
+            "3A": "She confronts the girl's mother and learns that her father has been paying for childcare, not supporting a second family. Together they arrange help that lets him keep his home.",
+            "3B": "Her father refuses to stop paying, and the house is sold. His daughter takes him in, though she cannot yet forgive him for making the decision without her.",
+            "3C": "The girl overhears the argument and tells her mother she does not want Grandad to lose his house. The mother accepts help from a neighbour instead, leaving the father ashamed that he never asked what she wanted."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "Her father admits the girl is the daughter of the woman's estranged brother, who has left her with him while he searches for work. The woman must decide whether to help the brother who once stole from her or report him for abandoning his child.",
+          "endings": {
+            "4A": "She finds her brother sleeping in his car and agrees to care for the girl while he gets back on his feet, on the condition that he tells his daughter the truth.",
+            "4B": "Her brother returns with a job offer in Bristol, but the girl refuses to leave her grandfather. The woman offers them both a room, forcing the siblings to live with their unfinished quarrel.",
+            "4C": "She calls social services, and the girl is placed with foster carers. Months later, the woman begins visiting, hoping to become the aunt she could not be at first."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The girl has mistaken the widowed allotment holder for her own grandfather, who recently died, and he cannot bear to correct her. His daughter wants him to tell the girl's family before their kindness turns into a deception.",
+          "endings": {
+            "5A": "He insists on keeping the secret, so his daughter tells the girl's mother herself. The mother is angry but recognises his loneliness and invites him to a family Sunday lunch.",
+            "5B": "The daughter's attempt to explain frightens the girl, whose mother forbids further visits. Her father blames her until he finds a drawing the girl left for them both.",
+            "5C": "He gently tells the girl the truth, and she asks whether she can still visit. Her mother agrees, and the three plant a row of beans for the grandfather she misses."
+          }
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "title": "A Change of Horses",
+      "prompt": "Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "A widow believes the driver murdered her husband during a range dispute and demands that his wife help take him to court. The wife knows she fired the fatal shot herself when the man threatened them.",
+          "endings": {
+            "1A": "The wife confesses and stands trial, where the driver testifies that she acted to defend him.",
+            "1B": "She lets the driver be arrested, then changes her mind and tells the widow the truth before the hearing.",
+            "1C": "The widow accepts the wife’s account but cannot forgive her; she leaves with a written confession that will clear the driver."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The gunholder is the wife’s estranged son, who needs her midwifery skills to save his wife. The driver has hidden the son’s letters for years, and the journey to his ranch may take longer than the labor allows.",
+          "endings": {
+            "2A": "They arrive too late to save the baby, and mother and son agree to stay together through the winter despite their grief.",
+            "2B": "The driver volunteers to bring the nearest doctor while mother and son ride to the ranch, beginning a difficult reconciliation.",
+            "2C": "She rides with her son and delivers the baby, but refuses the driver’s attempt to explain when she returns."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A railroad agent holds the driver hostage to force his wife to sign away the station’s water rights. The driver secretly promised the railroad a sale to cover his debts, but the well also supplies nearby homesteads.",
+          "endings": {
+            "3A": "She signs, then leads the homesteaders in digging a new well, sacrificing the station to keep their farms alive.",
+            "3B": "The driver admits his deception to the railroad’s regional manager, who dismisses the agent and demands repayment through a lawful sale.",
+            "3C": "She refuses and offers to sell the station buildings instead, leaving the water rights with the homesteaders."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "A quarantine officer forces the driver to stop after smallpox breaks out aboard the coach. The wife has been hiding her own feverish daughter and fears the officer will take the girl away.",
+          "endings": {
+            "4A": "The officer agrees to let the girl remain with her mother, provided the driver warns every approaching traveler to keep away.",
+            "4B": "She tells the officer about her daughter, and they turn the station into a quarantine post while the driver fetches a doctor.",
+            "4C": "She tries to flee with the girl but turns back when a passenger collapses, choosing to help nurse everyone at the station."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A bandit demands the payroll hidden beneath the station floor, but the driver’s wife has already lent it to neighboring ranchers to buy cattle. She must decide whether to send him after them or face him herself.",
+          "endings": {
+            "5A": "She tells the bandit where the cattle are, then rides ahead to warn the ranchers, who capture him together.",
+            "5B": "She offers the bandit her own horses instead, leaving the station unable to serve the stage line but sparing her neighbors.",
+            "5C": "The driver reveals he kept back part of the payroll; the bandit takes it and rides off, leaving the couple to face the company’s questions."
+          }
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "title": "Through the Wall",
+      "prompt": "Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.",
+      "genre": "Suspense",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "An experimental recording device has captured the photographer’s voice, and someone is using it to impersonate her while stealing a roll of film from the shop.",
+          "endings": {
+            "1A": "She identifies the recording by a scratch that repeats in the same place and alerts a passerby by flashing the darkroom light.",
+            "1B": "She breaks through the door to find her estranged husband holding the recorder and a photograph of their missing son, whom he claims to have found.",
+            "1C": "The thief escapes with the film, but the photographer recognizes his distinctive cough on the abandoned tape and leads police to him."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The voice outside belongs to a future version of the photographer, who has come back to prevent a disaster but refuses to explain why the darkroom must remain locked.",
+          "endings": {
+            "2A": "The older woman keeps her there until a bomb hidden in the shop explodes; the darkroom’s reinforced walls save her younger self.",
+            "2B": "The photographer escapes early and follows her double to the harbor, where together they stop a ferry from sailing into a storm.",
+            "2C": "The older woman opens the door and hands over a photograph of the customer committing a murder. The photographer must decide whether to trust the evidence before the customer returns."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The photographer’s identical twin, presumed drowned years ago, has returned to claim the life she believes was stolen from her.",
+          "endings": {
+            "3A": "The photographer convinces the customer to open the darkroom by tapping out a childhood code. The customer is their mother, who recognizes it at once.",
+            "3B": "The sisters confront each other on the pier, where the twin admits she staged her disappearance to escape their violent father.",
+            "3C": "The twin leaves before the door is opened, taking only a family portrait. In its place she leaves an address and an invitation to meet."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "A woman who looks and sounds exactly like the photographer has locked her in the darkroom and is searching the shop for a photograph that could expose a murder.",
+          "endings": {
+            "4A": "The double finds and burns the photograph, then releases her captive. Only afterward does she discover that the photographer made a second print.",
+            "4B": "The photographer escapes through a ventilation hatch and confronts her double, who turns out to be the murderer’s daughter. The incriminating photograph is already on its way to the police.",
+            "4C": "She slips a developed print beneath the door, and the customer recognizes the victim. He bolts the shop door from outside and fetches a constable."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A photograph developed that morning shows a woman who looks exactly like the photographer standing beside a stranger on the pier, although the photographer has never met him.",
+          "endings": {
+            "5A": "The woman outside is the stranger’s accomplice, sent to retrieve evidence of a smuggling operation accidentally captured in the background.",
+            "5B": "The customer opens the darkroom and reveals that he took the photograph tomorrow. Together they race to prevent the accident it depicts.",
+            "5C": "The photographer escapes and follows her double to the pier, where she learns that the stranger is the father who abandoned them both."
+          }
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "title": "The Itch",
+      "prompt": "Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.",
+      "genre": "Comedy",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The scarecrow tells Jean he has spent twenty years guarding turnips and refuses to be judged unless the village grants him a proper holiday.",
+          "endings": {
+            "1A": "He marches out of the field, but returns when he remembers he has no idea how to operate a railway ticket machine.",
+            "1B": "Jean wheels him to the pub instead, and the judges award him first prize in the darts competition.",
+            "1C": "The villagers agree to send him to Brighton, where he spends a blissful week frightening seagulls."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The talking scarecrow is actually the mayor in disguise, hiding from an angry goose he accidentally entered in the floral arrangement competition.",
+          "endings": {
+            "2A": "Jean distracts the goose with a raffle ticket, which wins it a hamper and makes it the most popular bird in the village.",
+            "2B": "Jean scratches his nose, dislodging his false moustache, and the goose chases him straight through the judges’ tent.",
+            "2C": "The mayor stays so still that he wins first prize, then has to explain why the trophy is addressed to Mrs Puddifoot’s old trousers."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "When Jean scratches the scarecrow’s nose, a village witch’s old spell swaps their bodies, leaving Jean on a pole and the scarecrow trying to sell raffle tickets.",
+          "endings": {
+            "3A": "Jean wins the competition by remaining perfectly still, while the scarecrow sells every ticket by offering free nose scratches.",
+            "3B": "The witch reverses the spell just in time, but Jean keeps the scarecrow’s hat because it goes rather well with her coat.",
+            "3C": "The scarecrow wins the raffle and uses his prize, a new kettle, to persuade the witch to swap them back."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "In Little Wittering, raffle seller Jean scratches the talking scarecrow’s nose, only to learn that he is terribly allergic to straw and about to sneeze himself apart before the judges arrive.",
+          "endings": {
+            "4A": "Jean gives him her hanky, which the judges mistake for an exquisitely tailored cravat.",
+            "4B": "Jean replaces his straw with unsold raffle tickets, and he wins both first prize and the raffle.",
+            "4C": "His enormous sneeze blows the other scarecrows flat, leaving him the only entry still standing."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "Jean discovers that the scarecrow’s voice is coming through the church fête’s faulty public-address system, and every time he asks her to scratch his nose, the whole village hears him.",
+          "endings": {
+            "5A": "Jean unplugs the loudspeaker, only for the real vicar to begin shouting that his nose itches too.",
+            "5B": "The judges assume the broadcast is a daring new form of village theatre and give him the cup.",
+            "5C": "A passing BBC producer hears the commotion and signs the scarecrow up to present the weather, provided he stops swearing at crows."
+          }
+        }
+      ]
+    },
+    {
+      "group": "I",
+      "title": "The Little Spade",
+      "prompt": "Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The girl is her late brother's daughter, born after he left Cardiff and unknown to the family until her mother contacted their father. He has welcomed the child but concealed her existence because his daughter still blames her brother for their mother's death.",
+          "endings": {
+            "1A": "A dispute over the brother's small inheritance divides the family, until the girl asks them to spend it repairing the allotment shed he once built.",
+            "1B": "The woman tells the girl stories about her father, admitting that some are difficult. She begins to separate her anger at her brother from her affection for his child.",
+            "1C": "Unable to forgive her brother, the woman stays away from the allotment. When her father falls ill, she returns and finds the girl tending his potatoes."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "Her father admits the girl is his granddaughter from a son he abandoned before marrying her mother. When the boy's mother falls ill, he wants to bring the family together, but his daughter cannot forgive the years of lies.",
+          "endings": {
+            "2A": "Her father dies before he can make amends, leaving his allotment to both his children. They quarrel over it until the little girl asks whether she can still grow things there.",
+            "2B": "She tells her mother the truth, expecting a rupture, but discovers her mother has known for years. Hurt by both parents, she leaves Cardiff and writes first to her new niece.",
+            "2C": "She meets her half-brother at the allotment, where they plant a row of potatoes for his mother. They agree to take their time getting to know each other."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The girl is a neighbour's child whose own grandfather has died, and the woman's lonely father has encouraged her to call him Grandad. His daughter fears he is becoming confused and tries to stop the visits, angering both him and the girl's mother.",
+          "endings": {
+            "3A": "After a painful argument, the woman learns that her father understands the arrangement perfectly. She apologises and joins them for Sunday lunch.",
+            "3B": "The girl's mother moves away for work, and the woman helps her father write letters to his honorary granddaughter. Their shared task opens a conversation about his loneliness.",
+            "3C": "A doctor confirms her father's memory is failing, but the girl's visits still bring him joy. The two families agree to share his care and keep the allotment going."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The girl is the daughter the woman gave up for adoption as a teenager, a secret her father has kept from the rest of the family. He has traced the child without permission and begun meeting her, threatening the fragile trust between the woman and the girl's adoptive parents.",
+          "endings": {
+            "4A": "The adoptive parents end the visits, and the woman respects their decision despite her grief. Years later, the girl writes to her after learning the truth.",
+            "4B": "The families agree to carefully supervised meetings, while the woman tells her father he must never make such a decision for her again.",
+            "4C": "The woman confronts her father and discovers he has already told the girl who she is. Together with the adoptive parents, she helps the child make sense of the revelation."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The girl is the daughter of the woman's estranged sister, who has returned to Cardiff in secret after fleeing a violent husband. Their father has promised not to reveal where they are, even as the woman searches for her missing sister.",
+          "endings": {
+            "5A": "The woman finds her sister and helps her secure a home, accepting that reconciliation must wait until she feels safe.",
+            "5B": "The sister leaves Cardiff again, this time telling her family where she is going. Months later, a postcard arrives with a photograph of the girl beside a new vegetable patch.",
+            "5C": "Their father breaks his promise when the husband comes looking, but the sisters work together to get away before he reaches them. Their father is left to earn back their trust."
+          }
+        }
+      ]
+    },
+    {
+      "group": "J",
+      "title": "A Change of Horses",
+      "prompt": "Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The gunman is the driver’s outlaw brother, who demands fresh horses and safe passage across the border. The wife knows a posse is close behind and that her husband once swore to bring his brother in.",
+          "endings": {
+            "1A": "The driver turns his brother over to the posse, then watches him hang rather than confess his own part in their old crimes.",
+            "1B": "The brother surrenders after learning the posse has taken his young son hostage.",
+            "1C": "The wife sends the posse down a false trail, and the brothers escape together, leaving her to tend the station alone."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The gunman is a territorial marshal with a warrant for the wife, who killed a powerful rancher before she married the driver. She says she acted in self-defense, but her husband must decide whether to believe her.",
+          "endings": {
+            "2A": "The driver helps her escape, and they start over beneath assumed names in a mining town.",
+            "2B": "She returns to Santa Fe with the marshal, where a ranch hand finally agrees to testify on her behalf.",
+            "2C": "The driver shoots the marshal, only to find the warrant was forged by the rancher’s vengeful son."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The gunman has forced the driver to stop because his daughter is being held inside the coach. The wife recognizes the frightened girl as a child taken from a nearby Apache community and must choose whether to defy the armed men transporting her.",
+          "endings": {
+            "3A": "The passengers open fire, and the driver is killed shielding the girl; his wife gives the pair his fastest horse.",
+            "3B": "The wife lets the horses loose as a distraction, allowing father and daughter to escape into the hills.",
+            "3C": "The wife persuades a reluctant passenger to testify, and together they bring the child’s captors before a territorial judge."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The gunman claims the driver is an escaped prisoner who stole another man’s identity years ago. As the wife changes the horses, she must decide whether the stranger is telling the truth or setting a trap.",
+          "endings": {
+            "4A": "The wife spots a discrepancy in the stranger’s story and exposes him as a bounty hunter chasing the wrong man.",
+            "4B": "She helps her husband overpower the gunman, then finds the stolen identity papers hidden beneath the coach seat.",
+            "4C": "The driver admits his past and agrees to return to prison, trusting his wife to keep the station until he is free."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A masked robber orders the driver to hand over the Army payroll supposedly hidden aboard the coach. His wife has already found the money and buried it, hoping to buy the ranch they have long dreamed of.",
+          "endings": {
+            "5A": "She gives the robber a sack of horseshoes and cuts his cinch, buying enough time for her husband to disarm him.",
+            "5B": "The wife shoots the robber, but when the soldiers arrive, her husband confesses that they took the money.",
+            "5C": "The couple lets the robber ride away with half the payroll, only to discover he is the Army paymaster who reported it stolen."
+          }
+        }
+      ]
+    },
+    {
+      "group": "K",
+      "title": "Through the Wall",
+      "prompt": "Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.",
+      "genre": "Suspense",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "A spirit from a Dorset shipwreck locks the photographer in and borrows her voice to greet the lighthouse keeper. It wants the keeper to return a bell stolen from the wreck before high tide, threatening to extinguish the light if he refuses.",
+          "endings": {
+            "1A": "The photographer persuades the keeper to return the bell, and the light stays on as the drowned voices recede.",
+            "1B": "The keeper smashes the bell, silencing the spirit but plunging the lighthouse into darkness as a ship approaches.",
+            "1C": "She offers the spirit her voice in exchange for the keeper’s safety, and spends the rest of her life communicating through photographs."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "A Scarborough photographer’s son locks her up and plays a recording of her voice to greet a reporter while he searches for negatives. The photographs prove his father, a councillor, ignored warnings before a fatal pier collapse.",
+          "endings": {
+            "2A": "She destroys the pictures to protect her family, only for her son to confess to the reporter that he helped cover up the danger.",
+            "2B": "She persuades her son to hand over the evidence himself, and he faces prosecution alongside his father.",
+            "2C": "She sacrifices her son’s trust, directing the reporter to the negatives through the darkroom vent."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "In Brighton, a photographer’s estranged twin bolts her in the darkroom and impersonates her for a visiting solicitor, hoping to sign away the shop before their mother’s debts come due. The photographer can expose her, but only by revealing a childhood deception that could destroy them both.",
+          "endings": {
+            "3A": "She persuades the solicitor to slide the deed under the door, where she ruins it with developer before either sister can sign.",
+            "3B": "She lets her sister sign, then discovers the debts were invented to force a reunion; she leaves her sister with the shop and walks away.",
+            "3C": "She shouts the truth through the door, saving the shop but implicating herself in the insurance fraud that paid for it."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "In Margate, the daughter a photographer surrendered at birth has learned to mimic her voice and locks her in the darkroom before greeting a social worker. She wants records hidden in the shop that could reveal where her younger brother was placed, but her mother fears the search will expose the family who concealed the adoption.",
+          "endings": {
+            "4A": "She opens the safe herself and finds that her own mother arranged both adoptions, leaving an address the daughter is afraid to visit alone.",
+            "4B": "The photographer reveals the records, and the sisters’ search begins with their family’s painful history laid bare.",
+            "4C": "She destroys the records, but the social worker recognizes the daughter and offers another way to trace her brother."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "In Whitby, the bolted darkroom somehow opens onto 1946, and the photographer hears her younger self greet a boy who drowned that summer. She could warn him, but changing his fate may erase the daughter she had after the tragedy kept her in town.",
+          "endings": {
+            "5A": "She warns the boy and returns to 1966 to find her daughter gone, though a stranger’s familiar face greets her on the promenade.",
+            "5B": "She stays silent, then emerges to find her daughter waiting, carrying an old photograph of the drowned boy.",
+            "5C": "She calls a warning to her younger self instead; the boy survives, but the younger woman is swept away rescuing him."
+          }
+        }
+      ]
+    },
+    {
+      "group": "L",
+      "title": "The Itch",
+      "prompt": "Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.",
+      "genre": "Comedy",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The scarecrow is a runaway groom whose bride is judging the competition, and he asks Mavis to scratch his nose while he decides whether to apologize for abandoning their wedding that morning.",
+          "endings": {
+            "1A": "He apologizes publicly, and the bride forgives him but decides she would rather marry the woman running the coconut shy.",
+            "1B": "He stays silent and wins first prize, but the bride awards it to him by throwing the trophy into his straw-filled lap.",
+            "1C": "Mavis scratches his nose and urges him to apologize; the bride accepts, provided he wears the costume to their rescheduled ceremony."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The scarecrow claims an ancient village curse will turn everyone into turnips at noon unless Mavis scratches his nose, but she suspects he's merely trying to distract her from the raffle takings.",
+          "endings": {
+            "2A": "Mavis scratches his nose with the cash tin, breaking the curse and knocking him flat.",
+            "2B": "She guards the money, and at noon the villagers become turnips; the judge awards first prize to the only remaining human, Mavis.",
+            "2C": "Mavis calls his bluff, and he admits the curse was invented to give his accomplice time to steal the sponge cakes."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The scarecrow is actually the village postman, hiding from his mother-in-law after losing her prize ferret, and he wants Mavis to retrieve the animal from his trousers without alerting the judges.",
+          "endings": {
+            "3A": "The postman confesses, only to discover that his mother-in-law entered him in the competition and has been feeding the ferret through his trouser leg.",
+            "3B": "Mavis offers the ferret a raffle ticket, and it emerges just in time to win the hamper.",
+            "3C": "The mother-in-law recognizes her son-in-law's sneeze and retrieves the ferret, leaving him tied to the post until teatime."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The scarecrow is a television presenter filming a secret prank, but Mavis wants him to stay in character because her shy daughter built the costume and needs the prize money for a school trip.",
+          "endings": {
+            "4A": "The daughter exposes the presenter herself, earning a television appearance and enough money for the whole class to go on the trip.",
+            "4B": "He reveals the prank early, so Mavis sells tickets to watch the villagers chase his camera crew into the duck pond.",
+            "4C": "Mavis persuades him to finish the judging, and her daughter wins before the presenter reveals himself to an unimpressed village."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The scarecrow begs raffle-ticket seller Mavis to scratch his nose before he sneezes, but touching an entry means disqualification and his creator has wagered the pub on winning.",
+          "endings": {
+            "5A": "Mavis uses a raffle ticket to scratch his nose, and the judge awards her the prize for the village's most convincing mime.",
+            "5B": "Mavis refuses to touch him, so he scratches his nose on the mayor's hat and accidentally reveals that the mayor is bald.",
+            "5C": "The scarecrow sneezes his head into the judge's lap, winning first prize for a remarkably lifelike display of bad manners."
+          }
+        }
+      ]
+    },
+    {
+      "group": "M",
+      "title": "The Little Spade",
+      "prompt": "Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.",
+      "genre": "Family drama",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "Nia has avoided her father since he beat her as a teenager, but her sister insists he has changed and lets her little girl visit him. Seeing the child alone with him, Nia must decide whether to tell her sister what happened, knowing their mother once dismissed her account.",
+          "endings": {
+            "1A": "Her sister believes her and stops the visits, though their mother refuses to speak to either of them.",
+            "1B": "Her sister dismisses the warning, so Nia seeks advice from a local child-protection service and remains close to her niece.",
+            "1C": "Nia tells the family together; her father denies everything, but her sister decides the girl will see him only when she is present."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The council plans to make way for a new road through the allotments, and Nia’s father is leading the fight to save them. His granddaughter’s mother works for the council and asks Nia to persuade him to accept a replacement plot, fearing his campaign will cost her her job.",
+          "endings": {
+            "2A": "Nia persuades her father to move, and the family plants his potatoes together at the replacement site.",
+            "2B": "Nia helps organise a protest, and the council agrees to revise the road’s route, though her sister loses a promotion.",
+            "2C": "Her father refuses the offer and loses his plot; Nia gives him part of her small back garden, where his granddaughter joins him."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "After his daughter dies, Nia’s father has promised to raise his granddaughter, but his worsening arthritis makes caring for her difficult. He asks Nia to give up a nursing job in London and stay in Cardiff, though she has waited years for the opportunity.",
+          "endings": {
+            "3A": "Nia goes to London alone, and the girl moves in with her father’s old friend, visiting Grandad every weekend.",
+            "3B": "Nia takes the job and arranges for her niece to live with her, leaving her father to face an empty house.",
+            "3C": "Nia stays in Cardiff, where her father helps with childcare while she finds work at a local hospital."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The girl is Nia’s granddaughter: the daughter Nia placed for adoption years ago has contacted her grandfather but does not want to meet Nia. Her father has kept their visits secret because he fears Nia will try to force a reunion.",
+          "endings": {
+            "4A": "Nia writes her daughter one letter and leaves the decision to her; months later, a reply arrives.",
+            "4B": "Nia confronts her daughter outside her workplace, and the frightened young woman cuts off contact with the whole family.",
+            "4C": "Nia respects her daughter’s wishes but tells her father how much his secrecy hurt her, beginning a difficult reconciliation with him."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "Nia learns that her estranged brother has been released from prison and left his daughter with their father while he looks for work in Cardiff. Their father wants Nia to help, but she still blames her brother for stealing from her.",
+          "endings": {
+            "5A": "Nia refuses to let him stay, but helps him find a hostel where his daughter can visit.",
+            "5B": "Nia gives her brother a room on the condition that he repays her, and slowly comes to trust him as a father.",
+            "5C": "Her brother steals from her again, and Nia agrees to care for his daughter while he seeks help."
+          }
+        }
+      ]
+    },
+    {
+      "group": "N",
+      "title": "A Change of Horses",
+      "prompt": "Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.",
+      "genre": "Western",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The gunman is the driver's brother, whom the couple believed dead after a bank robbery, and he demands the stolen money the wife buried beneath the station. She spent it buying the station and must choose between surrendering her home and saving her husband.",
+          "endings": {
+            "1A": "She signs the station over to her brother-in-law, then slips her husband a fresh horse so they can escape together.",
+            "1B": "She refuses to give up the station, and the brothers shoot each other before she can stop them.",
+            "1C": "The driver reveals he kept a share of the money and offers it to his brother, who takes it and rides away."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "A wounded passenger holds the driver hostage because he believes the wife poisoned his sister at the station years ago. The wife knows the sister died after drinking from a contaminated spring, but admitting it would expose her father's role in concealing the danger.",
+          "endings": {
+            "2A": "She refuses to name her father, and the passenger rides away with the driver, leaving her to decide whether to follow.",
+            "2B": "She tells him the truth and leads him to her father's grave, where the old man left a written confession.",
+            "2C": "Her husband admits he helped conceal the poisoning, and the passenger takes him to face the sister's family."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The gunman is a starving ranch hand who wants the fresh horses to reach his family before a winter storm closes the pass. The wife needs those same horses to carry medicine to a sick child at the next station, and there is only time for one journey.",
+          "endings": {
+            "3A": "The ranch hand lets the driver take the medicine, then walks into the storm; the couple finds him alive the next morning.",
+            "3B": "She gives him the horses and sets out on foot with the medicine, reaching the child too late.",
+            "3C": "The wife persuades him to take the medicine first and ride on to his family, but one of the horses dies on the journey."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The gunman is a railroad agent who wants the wife's signature on a deed granting the company access to the station's well. She has promised neighboring ranchers they can keep using it, but the agent threatens to kill her husband unless she signs.",
+          "endings": {
+            "4A": "She offers the agent a lease with guaranteed access for the ranchers, and he accepts rather than return empty-handed.",
+            "4B": "She signs, then rallies the ranchers to dig a new well on land beyond the railroad's reach.",
+            "4C": "The driver overturns the coach, giving her time to seize the gun, but he is crushed beneath the wreck."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A deputy holds the driver at gunpoint, believing he helped a prisoner escape, and orders the wife to reveal where she hid the fugitive. The fugitive is her son from an earlier marriage, and a posse is close behind.",
+          "endings": {
+            "5A": "She gives up her son's hiding place after the deputy promises him a fair hearing, then rides to Santa Fe to find him a lawyer.",
+            "5B": "She sends the deputy toward an abandoned mine, but her son doubles back to surrender rather than leave her facing the posse.",
+            "5C": "The driver confesses that he freed the prisoner, drawing the deputy's attention long enough for the young man to flee."
+          }
+        }
+      ]
+    },
+    {
+      "group": "O",
+      "title": "Through the Wall",
+      "prompt": "Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.",
+      "genre": "Suspense",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "In a seaside town in 1966, a photographer recognizes the voice in her shop as her estranged twin’s. Her sister has locked her in the darkroom to steal a negative that places her at the scene of a local murder.",
+          "endings": {
+            "1A": "The photographer escapes through the coal hatch and confronts her sister on the pier, where the tide has exposed the murder weapon. Her sister confesses before a crowd of fishermen.",
+            "1B": "She slips the negative beneath the door and waits for her sister to flee. The image is a decoy; the real one is already with the police.",
+            "1C": "Her sister opens the door and reveals that the customer is the killer, who has threatened them both. The twins work together to trap him in the shop until the police arrive."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The photographer has accidentally developed a portrait that moves, and its subject has stepped out of the print wearing her face. The double bolts her in the darkroom and begins persuading a customer that the woman inside is an intruder.",
+          "endings": {
+            "2A": "She offers the double a new portrait and persuades her to step back into it. In the finished photograph, both women appear behind the darkroom door.",
+            "2B": "The customer opens the door but cannot tell the women apart. The double leaves with him, while the photographer discovers that her own reflection has disappeared.",
+            "2C": "The photographer floods the room with white light, ruining the print. Her double vanishes in front of the customer, leaving wet footprints on the shop floor."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "A spy has bolted the darkroom and is using a tape of the photographer’s voice to reassure a customer. Hidden among the negatives is evidence that a naval contractor has been dumping dangerous waste offshore.",
+          "endings": {
+            "3A": "She hides the crucial frame inside an ordinary holiday print and passes it to the spy. He leaves with the wrong negative, while the print reaches the customer in the post.",
+            "3B": "The spy burns the negatives, believing he has succeeded. Weeks later, fishermen find the photographer’s enlargements sealed inside bottles along the shore.",
+            "3C": "The photographer flashes a distress signal through the darkroom vent. The customer sees it, summons help and takes the evidence to a newspaper."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The woman outside the darkroom is the photographer herself, returned from the following morning. She has come to stop her younger self from boarding a lifeboat that will be lost in a storm.",
+          "endings": {
+            "4A": "The younger woman stays behind but alerts the coastguard in time to save the crew. At dawn, her older self fades from a photograph taken on the pier.",
+            "4B": "She escapes and boards the lifeboat anyway, only to recognize a passenger who has not yet been born. Saving him costs her the chance to return.",
+            "4C": "The older woman admits she caused the disaster and wants to keep her younger self from discovering how. The photographer locks her double in the darkroom and races to warn the crew."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "A drowned woman has borrowed the photographer’s voice and is greeting customers in her place. She wants the shop’s portrait negatives, which hold the last images of people she intends to lure into the sea.",
+          "endings": {
+            "5A": "The photographer destroys the negatives, releasing the intended victims. The drowned woman returns to the water, taking every photograph of the photographer with her.",
+            "5B": "She makes a portrait of the drowned woman through the darkroom’s serving hatch. The image binds the spirit to the paper, where she waits for someone to develop another print.",
+            "5C": "The photographer gives up her own negative in exchange for the others. By morning, no one in town remembers her, though she can still hear them laughing on the beach."
+          }
+        }
+      ]
+    },
+    {
+      "group": "P",
+      "title": "The Itch",
+      "prompt": "Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.",
+      "genre": "Comedy",
+      "ideas": [
+        {
+          "number": 1,
+          "conflict": "The scarecrow's itchy nose is a loose turnip, and if Mavis touches it, his entire outfit may collapse before the judges arrive. His creator, a fiercely competitive vicar, is watching from the tea tent.",
+          "endings": {
+            "1A": "The outfit collapses, revealing a family of mice who accept first prize on the vicar's behalf.",
+            "1B": "The vicar catches Mavis scratching the turnip and joins in, admitting it has bothered him since Tuesday.",
+            "1C": "Mavis replaces the turnip with a raffle ticket roll, and the judges award a special prize for the village's first elephant scarecrow."
+          }
+        },
+        {
+          "number": 2,
+          "conflict": "The scarecrow insists his nose must be scratched before the church clock strikes noon, but Mavis has lost her glasses and keeps scratching the wrong bit. Meanwhile, the judges are approaching.",
+          "endings": {
+            "2A": "She finally finds his nose, and he reveals that he simply wanted to look comfortable in the competition photograph.",
+            "2B": "The clock strikes, and nothing happens except that the scarecrow politely asks whether she could hurry up.",
+            "2C": "Mavis scratches every scarecrow in the field; all but one thank her, and the silent one wins for staying in character."
+          }
+        },
+        {
+          "number": 3,
+          "conflict": "The scarecrow promises Mavis the winning raffle number if she scratches his nose, but the raffle drum has already been sealed by the suspicious village constable. She must decide whether to believe a man made of straw.",
+          "endings": {
+            "3A": "She scratches his nose and receives the number, only to learn the prize is the scarecrow himself.",
+            "3B": "The constable opens the drum to investigate and finds every ticket has the same number, including his own.",
+            "3C": "Mavis refuses the bargain, wins the raffle honestly, and uses her prize, a feather duster, to scratch the scarecrow's nose."
+          }
+        },
+        {
+          "number": 4,
+          "conflict": "The raffle seller, Mavis, discovers the talking scarecrow is her husband, who has hidden inside it to avoid judging his mother's entry. With ten minutes to go, his mother arrives carrying a hatpin.",
+          "endings": {
+            "4A": "Mavis scratches his nose with a raffle ticket, making him sneeze so spectacularly that his mother awards him first prize for realism.",
+            "4B": "Mavis sells tickets to guess which scarecrow contains her husband and raises enough money to cancel next year's competition.",
+            "4C": "He confesses, only to discover his mother is also hiding inside a scarecrow to avoid judging his entry."
+          }
+        },
+        {
+          "number": 5,
+          "conflict": "The scarecrow claims he is the rightful village mayor, transformed by a disgruntled florist, and demands that Mavis stop the judging. Unfortunately, the current mayor is already giving a speech beside him.",
+          "endings": {
+            "5A": "The florist admits she made the scarecrow talk as a prank, but he wins the mayoral election anyway.",
+            "5B": "Mavis scratches his nose, breaking the spell and producing two identical mayors, who immediately argue over the ceremonial chain.",
+            "5C": "The current mayor scratches the scarecrow's nose, turns to straw himself, and is praised for his shortest speech yet."
+          }
+        }
+      ]
+    }
+  ]
+}

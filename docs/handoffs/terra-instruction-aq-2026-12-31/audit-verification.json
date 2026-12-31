@@ -1,0 +1,65 @@
+{
+  "study": "Experiment AQ · blind reading and audit",
+  "date": "2026-12-31",
+  "status": "complete",
+  "additional_model_calls": 0,
+  "generation_checks": "verification.json",
+  "generation_unchanged": true,
+  "inputs": {
+    "producer_export_sha256": "27820ccd1856f225bc30249a9eb8a1a8e0b3ad21d5340e5536ca825811bc6d87",
+    "producer_marks_sha256": "1197a8ee49e3f5ed4a8278f07b92659c93028b08d33b818d7ab99cb40ec68a8c",
+    "editorial_sha256": "0ac5c1e300db541938661a8f01345aa677c6583fbc10999794bf57bb77e301e7",
+    "protocol_sha256": "d1325664b15d87de3d563b8b0d0e9f5128d89b7d23773f65f7ad672d439c7e05",
+    "reader_key_sha256": "3ef8740e0e6cc12c0c322471e4bb5be3e1116dcb97936b40991fd73d6dc124aa"
+  },
+  "reviewed": {
+    "sets": 16,
+    "set_notes": 16,
+    "conflict_notes": 56,
+    "producer_text": "Original export retained locally. All notes summarised in comparison.",
+    "retained": 74,
+    "with_ending": 70,
+    "standalone": 4,
+    "multiple": 52,
+    "all_three": 21,
+    "marks": 143,
+    "selections": 16,
+    "selected_conflicts_kept": 16,
+    "selected_endings_marked": 13,
+    "editorial_picks_marked": 7
+  },
+  "checks": [
+    "Original records and pre-reading fingerprints match generation seals",
+    "All 16 sets reconstructed line for line from the submitted marks and comments after normalising line endings and outer whitespace",
+    "Verified source conflicts, all 240 original ending positions, menu instructions, blinded combinations and selectors against archived requests",
+    "Recomputed eight paired comparisons independently, including order, multiple endings and matches",
+    "Historical settings, schemas, adapter hashes and wording checked against saved studies",
+    "Links, section anchors, UTF-8 and source checks passed"
+  ],
+  "browser": {
+    "mode": "Offline headless Chrome",
+    "widths": [
+      1440,
+      1024,
+      820,
+      768,
+      390
+    ],
+    "passed": [
+      "All text and option labels, notes and choices matched",
+      "Filter counts 80, 16, 3 and 52",
+      "Cross-links and deep links",
+      "Responsive columns and print visibility",
+      "No network requests or script errors"
+    ]
+  },
+  "artifacts": {
+    "menus.json": "83947648f9d8c38d053a19684b51a87a269253c343d7c6f81dca9d2e756d896d",
+    "producer-review.md": "bbedaa9a14c7564bdccc4f8df5c6b2d0579ba5d892c0bddbaada5fafd9f42f97",
+    "reader.html": "fecbf3b57c1b82ed9e29b530f81fe5eac5dd112dd3f55627ef7bd030c73e6b3c",
+    "README.md": "5b55fb0739dbe5f8b20fb449acca734961e8185edaeca337731a4b0095a12167",
+    "reveal.html": "47cafad51fac6368580411caaffb3cc657048ef74662f141fd59af7311df42e2",
+    "reveal.json": "6bf7ee4e4b96d147db5f979faa883016e33e4ef9b3abf611a96efb46a2bb9759",
+    "verification.json": "8040e85bad53da99c34e81ee47781d5bfcf7cc8076d9172db772d98901cf3e61"
+  }
+}

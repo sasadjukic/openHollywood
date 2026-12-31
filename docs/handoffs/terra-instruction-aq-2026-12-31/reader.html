@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Experiment AQ · Terra · Open Hollywood</title>
+<style>
+:root{color-scheme:light;--ink:#222c26;--pine:#214f3d;--forest:#173b2e;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.55 Georgia,"Times New Roman",serif}
+main{max-width:1390px;margin:auto;padding:0 clamp(1rem,4.5vw,4.6rem) 3rem}
+h1,h2,h3,p{margin:0}
+a,button{color:var(--pine);text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+header,nav,.tag,.meta,.guide,.reviewbar,.code,.tail,dialog,.jump{font-family:var(--ui)}
+header,.line,.reviewbar,.tail,.code,.entryhead{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1rem 0 .88rem}
+.brand,.tag,.code,.meta{font-size:.75rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--rust)}
+.brand,.btn,.label,.jump,.none{display:inline-flex;align-items:center;gap:.6rem}
+.brand{color:var(--pine)}
+.brand .series{color:var(--rust);letter-spacing:.04em}
+.btn,.jump a{background:transparent;border:1px solid #b9c6bb;color:var(--pine);padding:.59rem .95rem;border-radius:.38rem;font:600 .89rem/1.26 var(--ui);justify-content:center}
+.btn:hover,.jump a:hover,nav a:hover,.tail a:hover,.none:hover{background:#f1efe3}
+.btn.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn.primary:hover{background:var(--forest)}
+.counter{background:#f7f5ec;color:var(--pine);border-radius:1rem;min-width:1.5rem;line-height:1.5rem;text-align:center;font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;border-bottom:1px solid var(--line)}
+nav a{display:block;text-align:center;font-size:.96rem;line-height:1.4;font-weight:590;padding:1rem .25rem .82rem;border-bottom:3px solid transparent;color:var(--soft)}
+nav a span{color:var(--rust);margin-right:.6rem;font-size:.84rem}
+nav a[aria-current]{border-color:var(--pine);color:var(--forest)}
+.js article:not(.current){display:none}
+.intro{max-width:53rem;text-align:center;margin:2rem auto}
+h1{font-weight:400;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.07;letter-spacing:-.04em;margin:.55rem auto .8rem}
+.prompt{font-size:1.18em;line-height:1.46}
+.guide{text-align:center;font-size:.92rem;line-height:1.5;color:var(--soft);margin:-.45rem auto 1.6rem}
+.reviewbar{background:#edf0e9;padding:.7rem 1rem;font-size:.9rem;border-top:1px solid #d3ddcf;border-bottom:1px solid #d3ddcf;flex-wrap:wrap;color:var(--forest);position:sticky;top:0;z-index:2}
+.jump{font-weight:600;gap:.3rem;font-size:.85rem}
+.jump a{padding:.34rem .55rem;background:var(--paper);text-align:center;min-width:2rem}
+.reviewbar .status{margin-right:auto;font-weight:600;overflow-wrap:anywhere}
+.none{padding:.35rem .58rem;border-radius:.3rem;border:1px solid #b8c5b8;font:600 .84rem/1.3 var(--ui);color:var(--pine)}
+.none[aria-pressed=true]{background:var(--pine);color:white}
+.group{scroll-margin-top:5rem;padding:1.9rem 0 2rem;border-bottom:1px solid var(--line)}
+.group h2{display:flex;align-items:center;gap:.85rem;line-height:1.35}
+.group h2:after{content:'';height:1px;background:var(--line);flex:1}
+.conflict{max-width:58em;font-size:1.19em;line-height:1.45;margin:.55rem 0 1.1rem}
+.endings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.option{background:#fffefa;border:1px solid var(--line);border-top:3px solid #97ad9b;border-radius:.35rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;height:100%;padding:1rem 1.17rem 1.25rem;overflow-wrap:anywhere;align-content:start}
+.code{color:var(--pine);margin-bottom:.6rem}
+.code .symbol{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #859f8d;width:1.46rem;height:1.46rem;font:500 1.08rem/1 var(--ui)}
+.option .text{display:block}
+.option[aria-pressed=true]{background:#e6efe4;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.option[aria-pressed=true] .symbol{background:var(--pine);color:white;border-color:var(--pine)}
+@media(hover:hover){.option:hover{border-color:var(--pine);background:#f2f4eb}.option[aria-pressed=true]:hover{background:#e0ecdd}}
+.tail{font-size:.92rem;padding:1.25rem 0;flex-wrap:wrap}
+.tail a{font-weight:600;padding:.5rem .1rem}
+.tail .btn{margin-left:auto}
+dialog{background:var(--paper);color:var(--ink);border:1px solid #c7c8bb;border-radius:.7rem;padding:0;box-shadow:0 24px 80px #112b2142;width:min(45rem,94vw);max-height:92vh;font-size:.94rem}
+dialog::backdrop{background:#172c24aa}
+.dialogtop,.dialogfoot{padding:1rem 1.5rem;position:sticky;background:var(--paper);z-index:2}
+.dialogtop{top:0;border-bottom:1px solid var(--line)}
+.dialogfoot{bottom:0;border-top:1px solid var(--line)}
+.dialogtop h2{font:2rem/1.25 Georgia,serif;letter-spacing:-.035em}
+.close{font-size:1.7rem;color:var(--pine);padding:0 .4rem}
+.help,.feedback{color:var(--soft);font-size:.86rem}
+.help{padding-top:.55rem}
+.feedback:not(:empty){padding-bottom:.65rem}
+textarea{padding:.65rem;border-radius:.34rem;border:1px solid #b5c1b5;display:block;width:100%;min-height:5rem;resize:vertical;line-height:1.4;background:white}
+.entry{padding:1rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry.focused{background:#edf1e8}
+.entryhead{margin-bottom:.65rem;flex-wrap:wrap}
+.entryhead h3{font:1.34rem/1.2 Georgia,serif}
+.result{font-weight:600;font-size:.86rem;color:var(--pine)}
+#fallback{min-height:7rem;margin-bottom:.7rem}
+.hidejs{display:none}
+.js .hidejs{display:flex}
+@media(max-width:940px){main{padding-inline:1.3rem}body{font-size:1rem}nav a{font-size:.86rem}nav a span{display:none}.endings{gap:.65rem}.option{padding:.8rem}.brand{font-size:.7rem}.jump{display:none}}
+@media(max-width:750px){main{padding-inline:1rem}.brand .series{display:none}header{padding:.78rem 0}.brand{letter-spacing:.06em;gap:.4rem}.btn{padding:.55rem .64rem;font-size:.82rem}nav{grid-template-columns:1fr 1fr;gap:0 .3rem}nav a{padding:.6rem .2rem}.intro{margin:1.65rem auto}.prompt{font-size:1.08rem}.guide{font-size:.86rem;margin-bottom:1.1rem}.endings{grid-template-columns:1fr}.group{padding:1.4rem 0}.conflict{font-size:1.11em}.option{padding:.86rem 1rem 1rem}.code{margin-bottom:.3rem}.reviewbar{padding:.54rem .5rem;font-size:.8rem;gap:.45rem}.none{font-size:.77rem}.tail{font-size:.83rem}.toplink{display:none}.entry,.dialogtop,.dialogfoot{padding:.85rem 1rem}.entryhead h3{font-size:1.15rem}.dialogtop h2{font-size:1.6rem}}
+@media(max-width:440px){.brand svg{display:none}.brand{font-size:.64rem}header .btn{gap:.33rem}.counter{min-width:1.28rem;line-height:1.28rem}.jump{display:none}.reviewbar .status{max-width:48%}.tail .btn{margin-left:0}}
+@media print{header,nav,.tail,.guide,.js .hidejs,.symbol,.code .symbol,dialog{display:none!important}main{padding:0;max-width:none}body{font-size:9.5pt;background:white}.js article:not(.current),article{display:block!important;break-before:page}article:first-of-type{break-before:auto}.intro{margin:.5rem auto}h1{font-size:22pt}.group{break-inside:avoid;padding:.75rem 0}.endings{grid-template-columns:repeat(3,1fr)}.option{padding:.6rem}.conflict{margin:.4rem 0}.code{margin-bottom:.25rem}}
+
+nav{grid-template-columns:repeat(8,minmax(0,1fr));gap:.32rem}
+nav a{line-height:1.45;padding:.78rem .1rem;font-size:.8rem}
+nav a span{display:block;font-size:.78rem;letter-spacing:.09em;margin:0}
+nav a[aria-current]{background:#f1f1e6}
+nav a[aria-current] span{color:var(--pine)}
+nav a.touched span::after{content:' •';color:var(--pine)}
+.guide{max-width:48rem;margin-inline:auto}
+.group h2::after{display:none}
+.grouphead{display:flex;align-items:center;gap:1rem}
+.grouphead::before{content:'';height:1px;background:var(--line);flex:1;order:2}
+.grouphead h2{order:1}
+.grouphead button{order:3}
+.notesrow{margin-top:1rem;max-width:58rem}
+.notesrow summary{color:var(--pine);font:600 .89rem var(--ui)}
+.notesrow textarea{margin:.7rem 0 0;font:1rem/1.4 var(--ui);min-height:4.2rem}
+.summarynote{font:600 .9rem var(--ui);display:block;color:var(--pine);margin:1.5rem 0 .5rem}
+.overall{font:1rem/1.5 var(--ui);min-height:5rem}
+.reviewbar .status{flex:1}
+.prevnext{display:flex;gap:1rem}
+.keep:disabled{border-color:transparent;cursor:default}
+#entries{padding:.4rem 1.35rem}
+.backup{font: .83rem/1.5 var(--ui);color:var(--soft)}
+#export{font-size:.94rem;min-height:12rem;height:43vh;resize:vertical}
+@media(max-width:1080px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 .3rem}nav a{padding:.4rem .1rem}nav a span{margin-right:.4rem;display:inline}}
+@media(max-width:750px){nav a span{display:block;margin:0}nav a{font-size:.73rem}.jump{display:none}.grouphead{gap:.5rem}.tail .btn{margin-left:0}.toplink{display:none}.reviewbar .status{max-width:none}#entries{padding:.3rem .85rem}}
+@media(max-width:450px){nav a{font-size:0}nav a span{font-size:.76rem;padding:.2rem 0}.tail .btn{display:none!important}.prevnext{justify-content:space-between;width:100%}.reviewbar{flex-wrap:wrap}.reviewbar .status{min-width:38%}.reviewbar .btn{font-size:.78rem}}
+@media print{.notesrow,.summarynote,.overall,.backup,.keep,.grouphead::before,nav{display:none!important}.group{break-inside:avoid}.endings{grid-template-columns:repeat(3,minmax(0,1fr))}.grouphead h2{font-size:10pt}.intro{margin:0 auto}.option{padding:.7rem}.group{padding:1rem 0}.tag,.code{color:#111}.option[aria-pressed=true]{border:2px solid var(--pine)}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="brand"><svg width="29" height="24" viewBox="0 0 29 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6.5Q9.5 3 2 3v15q8 .3 12.5 3.5V21"/><path d="M6 7q3 0 5 1M6 10q3 0 5 1m7-3q2-1 5-1m-5 4q2-1 5-1"/></svg>Open Hollywood <span class="series"> / Terra · Experiment AQ</span></div>
+<button type="button" class="btn primary hidejs" data-notes>Reading notes <span id="count" class="counter">0</span></button>
+</header>
+<nav aria-label="Reading sets">
+<a href="#A" aria-label="Set A · The Little Spade"><span>Set A</span>The Little Spade</a>
+<a href="#B" aria-label="Set B · A Change of Horses"><span>Set B</span>A Change of Horses</a>
+<a href="#C" aria-label="Set C · Through the Wall"><span>Set C</span>Through the Wall</a>
+<a href="#D" aria-label="Set D · The Itch"><span>Set D</span>The Itch</a>
+<a href="#E" aria-label="Set E · The Little Spade"><span>Set E</span>The Little Spade</a>
+<a href="#F" aria-label="Set F · A Change of Horses"><span>Set F</span>A Change of Horses</a>
+<a href="#G" aria-label="Set G · Through the Wall"><span>Set G</span>Through the Wall</a>
+<a href="#H" aria-label="Set H · The Itch"><span>Set H</span>The Itch</a>
+<a href="#I" aria-label="Set I · The Little Spade"><span>Set I</span>The Little Spade</a>
+<a href="#J" aria-label="Set J · A Change of Horses"><span>Set J</span>A Change of Horses</a>
+<a href="#K" aria-label="Set K · Through the Wall"><span>Set K</span>Through the Wall</a>
+<a href="#L" aria-label="Set L · The Itch"><span>Set L</span>The Itch</a>
+<a href="#M" aria-label="Set M · The Little Spade"><span>Set M</span>The Little Spade</a>
+<a href="#N" aria-label="Set N · A Change of Horses"><span>Set N</span>A Change of Horses</a>
+<a href="#O" aria-label="Set O · Through the Wall"><span>Set O</span>Through the Wall</a>
+<a href="#P" aria-label="Set P · The Itch"><span>Set P</span>The Itch</a>
+</nav>
+<article id="A" aria-labelledby="title0">
+<div class="intro"><p class="tag">Set A &nbsp; / &nbsp; Family drama</p><h1 id="title0">The Little Spade</h1>
+<p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set A &nbsp; / &nbsp; Conflict <a href="#A-1" aria-label="Conflict 1">1</a><a href="#A-2" aria-label="Conflict 2">2</a><a href="#A-3" aria-label="Conflict 3">3</a><a href="#A-4" aria-label="Conflict 4">4</a><a href="#A-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="A-1" class="group" aria-labelledby="group01">
+<div class="grouphead"><h2 class="tag" id="group01">A &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set A, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">Carys is a neighbour’s child who calls Beth’s father Grandad, though they are not related. Beth is hurt that he has made room for another family while concealing the memory lapses that now make living alone dangerous.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">When he moves in with Beth, Carys brings a potato plant to his new garden and asks if she can still call him Grandad.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth and Carys’s mother make a rota to check on him, and he reluctantly accepts help so he can keep his allotment.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He refuses help until he gets lost on the way home from the allotment. Beth finds him and, for the first time, he lets her take his arm.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set A, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-2" class="group" aria-labelledby="group02">
+<div class="grouphead"><h2 class="tag" id="group02">A &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set A, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">Carys’s mother is Beth’s older sister, whom their parents gave up for adoption before Beth was born. Since their mother’s death, Beth’s father has quietly welcomed the family back, leaving both sisters furious at the years of secrecy.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth’s sister decides she wants no relationship with her father, but agrees to bring Carys to meet Beth.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The sisters meet without him and begin piecing together their mother’s story from letters she left behind.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Their father apologises without asking forgiveness, and the sisters invite him to join them for tea at the allotment.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set A, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-3" class="group" aria-labelledby="group03">
+<div class="grouphead"><h2 class="tag" id="group03">A &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set A, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">Carys is the daughter Beth’s husband had before their marriage and never mentioned. Her father learned the truth from Carys’s mother and has been helping them, while urging Beth’s husband to tell her himself.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth leaves her husband but stays in touch with Carys, who has done nothing to deserve losing another family.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth asks her husband to leave and tells her father she needs time before she can forgive his silence. He leaves a bag of potatoes on her doorstep every Sunday until she invites him in.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth and her husband agree to try counselling, while he takes responsibility for building a relationship with his daughter.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set A, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-4" class="group" aria-labelledby="group04">
+<div class="grouphead"><h2 class="tag" id="group04">A &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set A, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The girl is Carys, daughter of Beth’s estranged brother Owen, who vanished after the miners’ strike. Their father has been hiding the fact that Owen is back in Cardiff and sleeping rough.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth cannot forgive Owen yet, but invites Carys to Sunday lunch. Owen watches from the gate until his daughter calls him in.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth finds Owen outside the station and offers him a bed, but makes him promise not to disappear on Carys again.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Owen refuses to come home, so Beth and her father arrange for Carys to stay with her mother while they help him find work.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set A, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="A-5" class="group" aria-labelledby="group05">
+<div class="grouphead"><h2 class="tag" id="group05">A &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set A, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">Carys is the baby Beth was pressured to give up for adoption eight years earlier. Her father has found her and arranged visits with her adoptive parents, but never told Beth.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">After confronting her father, Beth writes to Carys’s parents and asks whether she might meet her properly.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth breaks off contact with her father, then months later accepts an invitation from Carys’s parents to spend an afternoon together at Barry Island.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Beth cannot bear a reunion yet, but tells her father he may keep seeing Carys if everyone agrees to be honest with her.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set A, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-A">Overall thoughts on Set A</label><textarea class="overall" id="note-A" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#A">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#B">Set B →</a></div></div><p class="backup"></p></article>
+<article id="B" aria-labelledby="title1">
+<div class="intro"><p class="tag">Set B &nbsp; / &nbsp; Western</p><h1 id="title1">A Change of Horses</h1>
+<p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set B &nbsp; / &nbsp; Conflict <a href="#B-1" aria-label="Conflict 1">1</a><a href="#B-2" aria-label="Conflict 2">2</a><a href="#B-3" aria-label="Conflict 3">3</a><a href="#B-4" aria-label="Conflict 4">4</a><a href="#B-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="B-1" class="group" aria-labelledby="group11">
+<div class="grouphead"><h2 class="tag" id="group11">B &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set B, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a wounded outlaw who needs the station&#x27;s horses to reach a doctor before his young daughter dies. The only doctor for miles is the driver&#x27;s wife, who gave up her practice after losing a patient.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The girl dies despite her efforts, but the outlaw lowers his gun and helps the couple bury her beneath a cottonwood.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She rides with the outlaw and saves his daughter, then returns home determined to practice medicine again.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She treats the girl at the station, and the outlaw surrenders when the marshal arrives.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set B, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-2" class="group" aria-labelledby="group12">
+<div class="grouphead"><h2 class="tag" id="group12">B &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set B, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a deputy transporting a witness hidden inside the coach, and he suspects the driver has betrayed their route to hired killers. The driver&#x27;s wife sees riders approaching through the dust.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife hides the witness in an empty water tank while the deputy and driver lead the riders away.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The witness confronts her pursuers at the station, buying the couple time to escape with the evidence she carried.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The riders prove to be the witness&#x27;s family, and the deputy is revealed as the man hired to silence her.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set B, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-3" class="group" aria-labelledby="group13">
+<div class="grouphead"><h2 class="tag" id="group13">B &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set B, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is an escaped prisoner who forces the driver and his wife to shelter him while a posse closes in. The wife recognizes him as the brother she believed dead.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The brother steals a fresh horse, but returns to save the couple when the posse sets the station ablaze.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife helps him escape, only to learn the next morning that he was innocent of the crime that sent him to prison.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She persuades her brother to surrender, then rides with him to ensure the posse delivers him alive.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set B, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-4" class="group" aria-labelledby="group14">
+<div class="grouphead"><h2 class="tag" id="group14">B &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set B, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a railroad agent demanding a deed to the spring that keeps the relay station alive. The driver has already signed it to settle a gambling debt, and his wife knows nothing of the bargain.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The couple burns the deed and diverts the spring, forcing the railroad to negotiate with the whole valley.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver gives up his share of the station to buy back the deed, and his wife decides whether he can earn his place there again.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife exposes the agent&#x27;s forged signature before a territorial judge, keeping the spring and leaving her husband.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set B, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="B-5" class="group" aria-labelledby="group15">
+<div class="grouphead"><h2 class="tag" id="group15">B &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set B, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is the driver&#x27;s former partner, seeking a cache of stolen gold buried beneath the relay station. The wife has already found it and used it to help neighboring families survive a drought.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The neighbors arrive to defend the station, and the former partner rides away with an empty saddlebag.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife offers the partner the last of the gold in exchange for leaving, but he chooses to stay and work for a share of the station.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver confesses the theft to the marshal, accepting prison while his wife keeps the station and the community&#x27;s trust.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set B, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-B">Overall thoughts on Set B</label><textarea class="overall" id="note-B" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#B">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#A">← Set A</a><a href="#C">Set C →</a></div></div><p class="backup"></p></article>
+<article id="C" aria-labelledby="title2">
+<div class="intro"><p class="tag">Set C &nbsp; / &nbsp; Suspense</p><h1 id="title2">Through the Wall</h1>
+<p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set C &nbsp; / &nbsp; Conflict <a href="#C-1" aria-label="Conflict 1">1</a><a href="#C-2" aria-label="Conflict 2">2</a><a href="#C-3" aria-label="Conflict 3">3</a><a href="#C-4" aria-label="Conflict 4">4</a><a href="#C-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="C-1" class="group" aria-labelledby="group21">
+<div class="grouphead"><h2 class="tag" id="group21">C &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set C, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">Photographer Alice discovers that her estranged twin has locked her in to steal a photograph proving their father caused a fatal pier collapse. Alice must decide whether to expose him before her sister destroys the negative.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice breaks through the darkroom wall and confronts her sister, only to learn that their father has already confessed. The sisters leave the shop together as police cars arrive.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice slips the negative beneath the door to a suspicious customer, who takes it to the police. Her sister escapes, but their father is arrested.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice burns the negative to save her sister from their father&#x27;s threats. Years later, a survivor recognizes the photograph in an old newspaper and reopens the case.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set C, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-2" class="group" aria-labelledby="group22">
+<div class="grouphead"><h2 class="tag" id="group22">C &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set C, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">A visiting actress who can mimic Alice&#x27;s voice locks her in to prevent her from selling compromising photographs of the actress&#x27;s lover. Alice needs the money to keep her shop, while the actress fears the pictures will destroy her marriage.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The actress destroys the negatives, unaware that Alice has already mailed prints to a newspaper. The scandal saves the shop but ruins Alice&#x27;s friendship with the actress.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice refuses the actress&#x27;s money and tears up the prints. She loses the shop, but the actress helps her find work at a London studio.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice agrees to return the negatives in exchange for a loan, but insists the actress tell her husband the truth herself.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set C, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-3" class="group" aria-labelledby="group23">
+<div class="grouphead"><h2 class="tag" id="group23">C &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set C, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">A tape recorder plays Alice&#x27;s voice while a thief searches her shop for photographs of a missing child. The child&#x27;s mother, who arranged the deception, believes Alice knows where he is.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice persuades the mother to fetch the local constable, who recognizes the boy in a photograph taken at the railway station.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice reveals that she hid the boy from his violent father, and his mother helps them flee on the morning train.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mother finds the photographs and leads the father to the boy, only to realize too late why Alice concealed him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set C, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-4" class="group" aria-labelledby="group24">
+<div class="grouphead"><h2 class="tag" id="group24">C &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set C, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">Alice&#x27;s future self has come back to stop her from giving a customer a photograph that will lead him to murder his wife. The older Alice has locked her in because she remembers refusing to believe the warning.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The two women confront the customer together and discover that his wife commissioned the photograph to document his threats. They take her evidence to the police instead.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice trusts the warning and destroys the photograph, causing her older self to vanish. The customer leaves empty-handed, though Alice never learns what he intended.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice escapes and hands over the picture, convinced the stranger is mad. That evening, news of the murder sends her searching for a way back.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set C, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="C-5" class="group" aria-labelledby="group25">
+<div class="grouphead"><h2 class="tag" id="group25">C &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set C, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A double from an undeveloped photograph has taken Alice&#x27;s place and intends to live the life Alice abandoned when she left the town years ago. To escape, Alice must convince her elderly mother that the woman serving customers is an impostor.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice bargains with the double: they will share the shop, but neither may ever be photographed again.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Alice tells her mother a childhood secret the double cannot know, and together they expose the photograph to daylight, erasing the impostor.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her mother recognizes the double but chooses her anyway, leaving Alice trapped as the darkroom slowly fills with seawater.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set C, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-C">Overall thoughts on Set C</label><textarea class="overall" id="note-C" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#C">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#B">← Set B</a><a href="#D">Set D →</a></div></div><p class="backup"></p></article>
+<article id="D" aria-labelledby="title3">
+<div class="intro"><p class="tag">Set D &nbsp; / &nbsp; Comedy</p><h1 id="title3">The Itch</h1>
+<p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set D &nbsp; / &nbsp; Conflict <a href="#D-1" aria-label="Conflict 1">1</a><a href="#D-2" aria-label="Conflict 2">2</a><a href="#D-3" aria-label="Conflict 3">3</a><a href="#D-4" aria-label="Conflict 4">4</a><a href="#D-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="D-1" class="group" aria-labelledby="group31">
+<div class="grouphead"><h2 class="tag" id="group31">D &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set D, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">A scarecrow asks raffle seller Pat to scratch his nose and explains that he is an alien whose spaceship is disguised as the village hall. Scratching his nose will send him home before judging begins in ten minutes, but it will also launch the hall.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Pat scratches his nose while he is standing inside the red telephone box. The telephone box flies away instead, and the village spends the prize money on a new one.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Pat scratches his nose, and the hall blasts off with the judge’s car inside. The alien returns both a week later, neatly washed.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Pat refuses, so the alien stays and enters the competition. He wins, though the judge deducts points for having too many knees.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set D, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-2" class="group" aria-labelledby="group32">
+<div class="grouphead"><h2 class="tag" id="group32">D &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set D, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">In 1992, raffle seller Mavis recognises the scarecrow asking her to scratch his nose as her brother Colin, who has entered himself to win money for a new roof. The judge arrives in ten minutes, and human scarecrows are strictly forbidden.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis refuses to scratch, and Colin sneezes his hat straight into the judge’s tea. He loses the prize but is hired as next year’s entertainment.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches Colin’s nose and accidentally pulls off his moustache. He is disqualified, but the judge buys so many raffle tickets that Mavis can afford a tarpaulin.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis tells the judge the truth and offers to withdraw Colin. The judge awards him a special prize for realism: a single roofing tile.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set D, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-3" class="group" aria-labelledby="group33">
+<div class="grouphead"><h2 class="tag" id="group33">D &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set D, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">Ten minutes before judging, a bewitched scarecrow tells raffle seller June that his nose must be scratched or he will sneeze every chicken in the village into a bishop. Unfortunately, the person who scratches it will lose her voice for a year.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">June persuades the notoriously talkative judge to scratch the scarecrow. The judge loses her voice, and the competition ends in a blissfully peaceful tie.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">June lets him sneeze, and the village is overrun by clucking bishops. The vicar declares it the best-attended service in years.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">June scratches his nose and loses her voice, then discovers she can sell twice as many tickets by silently pointing at people.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set D, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-4" class="group" aria-labelledby="group34">
+<div class="grouphead"><h2 class="tag" id="group34">D &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set D, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">After asking raffle seller Sheila to scratch his nose, an elderly scarecrow announces that he is retiring immediately. Sheila needs him to stay on his post for ten more minutes, because his prize money could repair the village hall roof.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Sheila persuades him to stay by promising him a comfortable chair afterwards. He wins, then insists the chair be installed permanently behind the bar.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Sheila lets him leave, and he marches into the pub. The judge follows and awards him first prize for his exceptionally convincing impression of a regular.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Sheila ties him to the post, but the other scarecrows stage a walkout. She apologises and repairs the roof herself, assisted by a surprisingly handy scarecrow in wellingtons.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set D, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="D-5" class="group" aria-labelledby="group35">
+<div class="grouphead"><h2 class="tag" id="group35">D &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set D, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A talking scarecrow asks raffle seller Brenda to scratch his nose, then whispers that he saw the judge secretly swap the competition entries. The judge offers Brenda fifty pounds for the village hall fund if she keeps quiet for the remaining ten minutes.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Brenda accepts the money, but the scarecrow announces the fraud through a borrowed karaoke microphone. She returns the fifty pounds and spends the afternoon selling apologies for ten pence each.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Brenda exposes the swap, and the furious judge takes back his money. The villagers raise even more by charging admission to his magnificent sulk.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Brenda challenges the judge to inspect every entry again. He reluctantly agrees, and his own scarecrow comes last because its trousers are still labelled with someone else’s name.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set D, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-D">Overall thoughts on Set D</label><textarea class="overall" id="note-D" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#D">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#C">← Set C</a><a href="#E">Set E →</a></div></div><p class="backup"></p></article>
+<article id="E" aria-labelledby="title4">
+<div class="intro"><p class="tag">Set E &nbsp; / &nbsp; Family drama</p><h1 id="title4">The Little Spade</h1>
+<p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set E &nbsp; / &nbsp; Conflict <a href="#E-1" aria-label="Conflict 1">1</a><a href="#E-2" aria-label="Conflict 2">2</a><a href="#E-3" aria-label="Conflict 3">3</a><a href="#E-4" aria-label="Conflict 4">4</a><a href="#E-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="E-1" class="group" aria-labelledby="group41">
+<div class="grouphead"><h2 class="tag" id="group41">E &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set E, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The girl is the granddaughter of a neighbour whose allotment is threatened by redevelopment, and she calls the woman&#x27;s father Grandad because he has helped raise her. He wants his daughter, a council clerk, to leak a confidential report that could save the plots.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She persuades her father to challenge the plans through the council&#x27;s formal process, but he misses the deadline while caring for the girl. After the allotments close, the neighbours turn an abandoned yard into a shared garden.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She copies the report, exposing a flaw in the council&#x27;s plans, and loses her job when the leak is traced to her. Her father gives her his prize potatoes, a small apology he knows cannot repay her.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses to leak the report but helps the allotment holders organise a public campaign. They lose some plots, including her father&#x27;s, but secure a new site nearby.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set E, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-2" class="group" aria-labelledby="group42">
+<div class="grouphead"><h2 class="tag" id="group42">E &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set E, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The girl is the child her father and late mother gave up for adoption before their marriage, now brought back into the family by an adoptive parent seeking medical information. His daughter resents being excluded from the reunion, while he fears revealing a secret his wife wanted buried.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He refuses to discuss the past, and his daughter gives the adoptive parent the information she knows. The breach ends her father&#x27;s trust in her, but the child gets the care she needs.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He shares the family medical history and tells his daughter what happened. She struggles with her mother&#x27;s silence but welcomes the chance to know her older sister.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The adoptive parent decides the reunion is moving too quickly and takes the girl home. The father writes a letter she can read when she is older, while his daughter keeps a copy for her.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set E, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-3" class="group" aria-labelledby="group43">
+<div class="grouphead"><h2 class="tag" id="group43">E &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set E, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The girl is the daughter of a woman her father loved during the war, and he has quietly promised to look after her while her mother is in hospital. His daughter fears he is giving away the savings needed to keep his own house.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She confronts the girl&#x27;s mother and learns that her father has been paying for childcare, not supporting a second family. Together they arrange help that lets him keep his home.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father refuses to stop paying, and the house is sold. His daughter takes him in, though she cannot yet forgive him for making the decision without her.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The girl overhears the argument and tells her mother she does not want Grandad to lose his house. The mother accepts help from a neighbour instead, leaving the father ashamed that he never asked what she wanted.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set E, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-4" class="group" aria-labelledby="group44">
+<div class="grouphead"><h2 class="tag" id="group44">E &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set E, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">Her father admits the girl is the daughter of the woman&#x27;s estranged brother, who has left her with him while he searches for work. The woman must decide whether to help the brother who once stole from her or report him for abandoning his child.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She finds her brother sleeping in his car and agrees to care for the girl while he gets back on his feet, on the condition that he tells his daughter the truth.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her brother returns with a job offer in Bristol, but the girl refuses to leave her grandfather. The woman offers them both a room, forcing the siblings to live with their unfinished quarrel.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She calls social services, and the girl is placed with foster carers. Months later, the woman begins visiting, hoping to become the aunt she could not be at first.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set E, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="E-5" class="group" aria-labelledby="group45">
+<div class="grouphead"><h2 class="tag" id="group45">E &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set E, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The girl has mistaken the widowed allotment holder for her own grandfather, who recently died, and he cannot bear to correct her. His daughter wants him to tell the girl&#x27;s family before their kindness turns into a deception.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He insists on keeping the secret, so his daughter tells the girl&#x27;s mother herself. The mother is angry but recognises his loneliness and invites him to a family Sunday lunch.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The daughter&#x27;s attempt to explain frightens the girl, whose mother forbids further visits. Her father blames her until he finds a drawing the girl left for them both.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He gently tells the girl the truth, and she asks whether she can still visit. Her mother agrees, and the three plant a row of beans for the grandfather she misses.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set E, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-E">Overall thoughts on Set E</label><textarea class="overall" id="note-E" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#E">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#D">← Set D</a><a href="#F">Set F →</a></div></div><p class="backup"></p></article>
+<article id="F" aria-labelledby="title5">
+<div class="intro"><p class="tag">Set F &nbsp; / &nbsp; Western</p><h1 id="title5">A Change of Horses</h1>
+<p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set F &nbsp; / &nbsp; Conflict <a href="#F-1" aria-label="Conflict 1">1</a><a href="#F-2" aria-label="Conflict 2">2</a><a href="#F-3" aria-label="Conflict 3">3</a><a href="#F-4" aria-label="Conflict 4">4</a><a href="#F-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="F-1" class="group" aria-labelledby="group51">
+<div class="grouphead"><h2 class="tag" id="group51">F &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set F, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">A widow believes the driver murdered her husband during a range dispute and demands that his wife help take him to court. The wife knows she fired the fatal shot herself when the man threatened them.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife confesses and stands trial, where the driver testifies that she acted to defend him.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She lets the driver be arrested, then changes her mind and tells the widow the truth before the hearing.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The widow accepts the wife’s account but cannot forgive her; she leaves with a written confession that will clear the driver.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set F, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-2" class="group" aria-labelledby="group52">
+<div class="grouphead"><h2 class="tag" id="group52">F &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set F, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The gunholder is the wife’s estranged son, who needs her midwifery skills to save his wife. The driver has hidden the son’s letters for years, and the journey to his ranch may take longer than the labor allows.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">They arrive too late to save the baby, and mother and son agree to stay together through the winter despite their grief.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver volunteers to bring the nearest doctor while mother and son ride to the ranch, beginning a difficult reconciliation.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She rides with her son and delivers the baby, but refuses the driver’s attempt to explain when she returns.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set F, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-3" class="group" aria-labelledby="group53">
+<div class="grouphead"><h2 class="tag" id="group53">F &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set F, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">A railroad agent holds the driver hostage to force his wife to sign away the station’s water rights. The driver secretly promised the railroad a sale to cover his debts, but the well also supplies nearby homesteads.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She signs, then leads the homesteaders in digging a new well, sacrificing the station to keep their farms alive.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver admits his deception to the railroad’s regional manager, who dismisses the agent and demands repayment through a lawful sale.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses and offers to sell the station buildings instead, leaving the water rights with the homesteaders.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set F, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-4" class="group" aria-labelledby="group54">
+<div class="grouphead"><h2 class="tag" id="group54">F &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set F, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">A quarantine officer forces the driver to stop after smallpox breaks out aboard the coach. The wife has been hiding her own feverish daughter and fears the officer will take the girl away.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The officer agrees to let the girl remain with her mother, provided the driver warns every approaching traveler to keep away.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells the officer about her daughter, and they turn the station into a quarantine post while the driver fetches a doctor.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tries to flee with the girl but turns back when a passenger collapses, choosing to help nurse everyone at the station.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set F, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="F-5" class="group" aria-labelledby="group55">
+<div class="grouphead"><h2 class="tag" id="group55">F &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set F, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A bandit demands the payroll hidden beneath the station floor, but the driver’s wife has already lent it to neighboring ranchers to buy cattle. She must decide whether to send him after them or face him herself.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells the bandit where the cattle are, then rides ahead to warn the ranchers, who capture him together.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She offers the bandit her own horses instead, leaving the station unable to serve the stage line but sparing her neighbors.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver reveals he kept back part of the payroll; the bandit takes it and rides off, leaving the couple to face the company’s questions.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set F, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-F">Overall thoughts on Set F</label><textarea class="overall" id="note-F" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#F">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#E">← Set E</a><a href="#G">Set G →</a></div></div><p class="backup"></p></article>
+<article id="G" aria-labelledby="title6">
+<div class="intro"><p class="tag">Set G &nbsp; / &nbsp; Suspense</p><h1 id="title6">Through the Wall</h1>
+<p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set G &nbsp; / &nbsp; Conflict <a href="#G-1" aria-label="Conflict 1">1</a><a href="#G-2" aria-label="Conflict 2">2</a><a href="#G-3" aria-label="Conflict 3">3</a><a href="#G-4" aria-label="Conflict 4">4</a><a href="#G-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="G-1" class="group" aria-labelledby="group61">
+<div class="grouphead"><h2 class="tag" id="group61">G &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set G, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">An experimental recording device has captured the photographer’s voice, and someone is using it to impersonate her while stealing a roll of film from the shop.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She identifies the recording by a scratch that repeats in the same place and alerts a passerby by flashing the darkroom light.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She breaks through the door to find her estranged husband holding the recorder and a photograph of their missing son, whom he claims to have found.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The thief escapes with the film, but the photographer recognizes his distinctive cough on the abandoned tape and leads police to him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set G, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-2" class="group" aria-labelledby="group62">
+<div class="grouphead"><h2 class="tag" id="group62">G &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set G, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The voice outside belongs to a future version of the photographer, who has come back to prevent a disaster but refuses to explain why the darkroom must remain locked.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The older woman keeps her there until a bomb hidden in the shop explodes; the darkroom’s reinforced walls save her younger self.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer escapes early and follows her double to the harbor, where together they stop a ferry from sailing into a storm.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The older woman opens the door and hands over a photograph of the customer committing a murder. The photographer must decide whether to trust the evidence before the customer returns.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set G, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-3" class="group" aria-labelledby="group63">
+<div class="grouphead"><h2 class="tag" id="group63">G &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set G, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The photographer’s identical twin, presumed drowned years ago, has returned to claim the life she believes was stolen from her.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer convinces the customer to open the darkroom by tapping out a childhood code. The customer is their mother, who recognizes it at once.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The sisters confront each other on the pier, where the twin admits she staged her disappearance to escape their violent father.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The twin leaves before the door is opened, taking only a family portrait. In its place she leaves an address and an invitation to meet.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set G, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-4" class="group" aria-labelledby="group64">
+<div class="grouphead"><h2 class="tag" id="group64">G &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set G, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">A woman who looks and sounds exactly like the photographer has locked her in the darkroom and is searching the shop for a photograph that could expose a murder.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The double finds and burns the photograph, then releases her captive. Only afterward does she discover that the photographer made a second print.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer escapes through a ventilation hatch and confronts her double, who turns out to be the murderer’s daughter. The incriminating photograph is already on its way to the police.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She slips a developed print beneath the door, and the customer recognizes the victim. He bolts the shop door from outside and fetches a constable.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set G, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="G-5" class="group" aria-labelledby="group65">
+<div class="grouphead"><h2 class="tag" id="group65">G &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set G, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A photograph developed that morning shows a woman who looks exactly like the photographer standing beside a stranger on the pier, although the photographer has never met him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The woman outside is the stranger’s accomplice, sent to retrieve evidence of a smuggling operation accidentally captured in the background.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The customer opens the darkroom and reveals that he took the photograph tomorrow. Together they race to prevent the accident it depicts.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer escapes and follows her double to the pier, where she learns that the stranger is the father who abandoned them both.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set G, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-G">Overall thoughts on Set G</label><textarea class="overall" id="note-G" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#G">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#F">← Set F</a><a href="#H">Set H →</a></div></div><p class="backup"></p></article>
+<article id="H" aria-labelledby="title7">
+<div class="intro"><p class="tag">Set H &nbsp; / &nbsp; Comedy</p><h1 id="title7">The Itch</h1>
+<p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set H &nbsp; / &nbsp; Conflict <a href="#H-1" aria-label="Conflict 1">1</a><a href="#H-2" aria-label="Conflict 2">2</a><a href="#H-3" aria-label="Conflict 3">3</a><a href="#H-4" aria-label="Conflict 4">4</a><a href="#H-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="H-1" class="group" aria-labelledby="group71">
+<div class="grouphead"><h2 class="tag" id="group71">H &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set H, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow tells Jean he has spent twenty years guarding turnips and refuses to be judged unless the village grants him a proper holiday.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He marches out of the field, but returns when he remembers he has no idea how to operate a railway ticket machine.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean wheels him to the pub instead, and the judges award him first prize in the darts competition.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The villagers agree to send him to Brighton, where he spends a blissful week frightening seagulls.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set H, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-2" class="group" aria-labelledby="group72">
+<div class="grouphead"><h2 class="tag" id="group72">H &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set H, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The talking scarecrow is actually the mayor in disguise, hiding from an angry goose he accidentally entered in the floral arrangement competition.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean distracts the goose with a raffle ticket, which wins it a hamper and makes it the most popular bird in the village.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean scratches his nose, dislodging his false moustache, and the goose chases him straight through the judges’ tent.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mayor stays so still that he wins first prize, then has to explain why the trophy is addressed to Mrs Puddifoot’s old trousers.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set H, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-3" class="group" aria-labelledby="group73">
+<div class="grouphead"><h2 class="tag" id="group73">H &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set H, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">When Jean scratches the scarecrow’s nose, a village witch’s old spell swaps their bodies, leaving Jean on a pole and the scarecrow trying to sell raffle tickets.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean wins the competition by remaining perfectly still, while the scarecrow sells every ticket by offering free nose scratches.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The witch reverses the spell just in time, but Jean keeps the scarecrow’s hat because it goes rather well with her coat.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The scarecrow wins the raffle and uses his prize, a new kettle, to persuade the witch to swap them back.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set H, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-4" class="group" aria-labelledby="group74">
+<div class="grouphead"><h2 class="tag" id="group74">H &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set H, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">In Little Wittering, raffle seller Jean scratches the talking scarecrow’s nose, only to learn that he is terribly allergic to straw and about to sneeze himself apart before the judges arrive.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean gives him her hanky, which the judges mistake for an exquisitely tailored cravat.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean replaces his straw with unsold raffle tickets, and he wins both first prize and the raffle.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">His enormous sneeze blows the other scarecrows flat, leaving him the only entry still standing.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set H, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="H-5" class="group" aria-labelledby="group75">
+<div class="grouphead"><h2 class="tag" id="group75">H &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set H, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">Jean discovers that the scarecrow’s voice is coming through the church fête’s faulty public-address system, and every time he asks her to scratch his nose, the whole village hears him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Jean unplugs the loudspeaker, only for the real vicar to begin shouting that his nose itches too.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The judges assume the broadcast is a daring new form of village theatre and give him the cup.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">A passing BBC producer hears the commotion and signs the scarecrow up to present the weather, provided he stops swearing at crows.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set H, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-H">Overall thoughts on Set H</label><textarea class="overall" id="note-H" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#H">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#G">← Set G</a><a href="#I">Set I →</a></div></div><p class="backup"></p></article>
+<article id="I" aria-labelledby="title8">
+<div class="intro"><p class="tag">Set I &nbsp; / &nbsp; Family drama</p><h1 id="title8">The Little Spade</h1>
+<p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set I &nbsp; / &nbsp; Conflict <a href="#I-1" aria-label="Conflict 1">1</a><a href="#I-2" aria-label="Conflict 2">2</a><a href="#I-3" aria-label="Conflict 3">3</a><a href="#I-4" aria-label="Conflict 4">4</a><a href="#I-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="I-1" class="group" aria-labelledby="group81">
+<div class="grouphead"><h2 class="tag" id="group81">I &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set I, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The girl is her late brother&#x27;s daughter, born after he left Cardiff and unknown to the family until her mother contacted their father. He has welcomed the child but concealed her existence because his daughter still blames her brother for their mother&#x27;s death.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">A dispute over the brother&#x27;s small inheritance divides the family, until the girl asks them to spend it repairing the allotment shed he once built.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The woman tells the girl stories about her father, admitting that some are difficult. She begins to separate her anger at her brother from her affection for his child.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Unable to forgive her brother, the woman stays away from the allotment. When her father falls ill, she returns and finds the girl tending his potatoes.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set I, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="I-2" class="group" aria-labelledby="group82">
+<div class="grouphead"><h2 class="tag" id="group82">I &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set I, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">Her father admits the girl is his granddaughter from a son he abandoned before marrying her mother. When the boy&#x27;s mother falls ill, he wants to bring the family together, but his daughter cannot forgive the years of lies.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father dies before he can make amends, leaving his allotment to both his children. They quarrel over it until the little girl asks whether she can still grow things there.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells her mother the truth, expecting a rupture, but discovers her mother has known for years. Hurt by both parents, she leaves Cardiff and writes first to her new niece.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She meets her half-brother at the allotment, where they plant a row of potatoes for his mother. They agree to take their time getting to know each other.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set I, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="I-3" class="group" aria-labelledby="group83">
+<div class="grouphead"><h2 class="tag" id="group83">I &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set I, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The girl is a neighbour&#x27;s child whose own grandfather has died, and the woman&#x27;s lonely father has encouraged her to call him Grandad. His daughter fears he is becoming confused and tries to stop the visits, angering both him and the girl&#x27;s mother.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">After a painful argument, the woman learns that her father understands the arrangement perfectly. She apologises and joins them for Sunday lunch.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The girl&#x27;s mother moves away for work, and the woman helps her father write letters to his honorary granddaughter. Their shared task opens a conversation about his loneliness.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">A doctor confirms her father&#x27;s memory is failing, but the girl&#x27;s visits still bring him joy. The two families agree to share his care and keep the allotment going.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set I, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="I-4" class="group" aria-labelledby="group84">
+<div class="grouphead"><h2 class="tag" id="group84">I &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set I, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The girl is the daughter the woman gave up for adoption as a teenager, a secret her father has kept from the rest of the family. He has traced the child without permission and begun meeting her, threatening the fragile trust between the woman and the girl&#x27;s adoptive parents.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The adoptive parents end the visits, and the woman respects their decision despite her grief. Years later, the girl writes to her after learning the truth.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The families agree to carefully supervised meetings, while the woman tells her father he must never make such a decision for her again.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The woman confronts her father and discovers he has already told the girl who she is. Together with the adoptive parents, she helps the child make sense of the revelation.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set I, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="I-5" class="group" aria-labelledby="group85">
+<div class="grouphead"><h2 class="tag" id="group85">I &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set I, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The girl is the daughter of the woman&#x27;s estranged sister, who has returned to Cardiff in secret after fleeing a violent husband. Their father has promised not to reveal where they are, even as the woman searches for her missing sister.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The woman finds her sister and helps her secure a home, accepting that reconciliation must wait until she feels safe.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The sister leaves Cardiff again, this time telling her family where she is going. Months later, a postcard arrives with a photograph of the girl beside a new vegetable patch.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Their father breaks his promise when the husband comes looking, but the sisters work together to get away before he reaches them. Their father is left to earn back their trust.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set I, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-I">Overall thoughts on Set I</label><textarea class="overall" id="note-I" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#I">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#H">← Set H</a><a href="#J">Set J →</a></div></div><p class="backup"></p></article>
+<article id="J" aria-labelledby="title9">
+<div class="intro"><p class="tag">Set J &nbsp; / &nbsp; Western</p><h1 id="title9">A Change of Horses</h1>
+<p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set J &nbsp; / &nbsp; Conflict <a href="#J-1" aria-label="Conflict 1">1</a><a href="#J-2" aria-label="Conflict 2">2</a><a href="#J-3" aria-label="Conflict 3">3</a><a href="#J-4" aria-label="Conflict 4">4</a><a href="#J-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="J-1" class="group" aria-labelledby="group91">
+<div class="grouphead"><h2 class="tag" id="group91">J &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set J, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is the driver’s outlaw brother, who demands fresh horses and safe passage across the border. The wife knows a posse is close behind and that her husband once swore to bring his brother in.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver turns his brother over to the posse, then watches him hang rather than confess his own part in their old crimes.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The brother surrenders after learning the posse has taken his young son hostage.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife sends the posse down a false trail, and the brothers escape together, leaving her to tend the station alone.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set J, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="J-2" class="group" aria-labelledby="group92">
+<div class="grouphead"><h2 class="tag" id="group92">J &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set J, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a territorial marshal with a warrant for the wife, who killed a powerful rancher before she married the driver. She says she acted in self-defense, but her husband must decide whether to believe her.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver helps her escape, and they start over beneath assumed names in a mining town.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She returns to Santa Fe with the marshal, where a ranch hand finally agrees to testify on her behalf.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver shoots the marshal, only to find the warrant was forged by the rancher’s vengeful son.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set J, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="J-3" class="group" aria-labelledby="group93">
+<div class="grouphead"><h2 class="tag" id="group93">J &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set J, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The gunman has forced the driver to stop because his daughter is being held inside the coach. The wife recognizes the frightened girl as a child taken from a nearby Apache community and must choose whether to defy the armed men transporting her.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The passengers open fire, and the driver is killed shielding the girl; his wife gives the pair his fastest horse.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife lets the horses loose as a distraction, allowing father and daughter to escape into the hills.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife persuades a reluctant passenger to testify, and together they bring the child’s captors before a territorial judge.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set J, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="J-4" class="group" aria-labelledby="group94">
+<div class="grouphead"><h2 class="tag" id="group94">J &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set J, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The gunman claims the driver is an escaped prisoner who stole another man’s identity years ago. As the wife changes the horses, she must decide whether the stranger is telling the truth or setting a trap.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife spots a discrepancy in the stranger’s story and exposes him as a bounty hunter chasing the wrong man.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She helps her husband overpower the gunman, then finds the stolen identity papers hidden beneath the coach seat.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver admits his past and agrees to return to prison, trusting his wife to keep the station until he is free.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set J, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="J-5" class="group" aria-labelledby="group95">
+<div class="grouphead"><h2 class="tag" id="group95">J &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set J, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A masked robber orders the driver to hand over the Army payroll supposedly hidden aboard the coach. His wife has already found the money and buried it, hoping to buy the ranch they have long dreamed of.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She gives the robber a sack of horseshoes and cuts his cinch, buying enough time for her husband to disarm him.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife shoots the robber, but when the soldiers arrive, her husband confesses that they took the money.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The couple lets the robber ride away with half the payroll, only to discover he is the Army paymaster who reported it stolen.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set J, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-J">Overall thoughts on Set J</label><textarea class="overall" id="note-J" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#J">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#I">← Set I</a><a href="#K">Set K →</a></div></div><p class="backup"></p></article>
+<article id="K" aria-labelledby="title10">
+<div class="intro"><p class="tag">Set K &nbsp; / &nbsp; Suspense</p><h1 id="title10">Through the Wall</h1>
+<p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set K &nbsp; / &nbsp; Conflict <a href="#K-1" aria-label="Conflict 1">1</a><a href="#K-2" aria-label="Conflict 2">2</a><a href="#K-3" aria-label="Conflict 3">3</a><a href="#K-4" aria-label="Conflict 4">4</a><a href="#K-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="K-1" class="group" aria-labelledby="group101">
+<div class="grouphead"><h2 class="tag" id="group101">K &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set K, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">A spirit from a Dorset shipwreck locks the photographer in and borrows her voice to greet the lighthouse keeper. It wants the keeper to return a bell stolen from the wreck before high tide, threatening to extinguish the light if he refuses.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer persuades the keeper to return the bell, and the light stays on as the drowned voices recede.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The keeper smashes the bell, silencing the spirit but plunging the lighthouse into darkness as a ship approaches.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She offers the spirit her voice in exchange for the keeper’s safety, and spends the rest of her life communicating through photographs.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set K, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="K-2" class="group" aria-labelledby="group102">
+<div class="grouphead"><h2 class="tag" id="group102">K &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set K, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">A Scarborough photographer’s son locks her up and plays a recording of her voice to greet a reporter while he searches for negatives. The photographs prove his father, a councillor, ignored warnings before a fatal pier collapse.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She destroys the pictures to protect her family, only for her son to confess to the reporter that he helped cover up the danger.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She persuades her son to hand over the evidence himself, and he faces prosecution alongside his father.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She sacrifices her son’s trust, directing the reporter to the negatives through the darkroom vent.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set K, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="K-3" class="group" aria-labelledby="group103">
+<div class="grouphead"><h2 class="tag" id="group103">K &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set K, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">In Brighton, a photographer’s estranged twin bolts her in the darkroom and impersonates her for a visiting solicitor, hoping to sign away the shop before their mother’s debts come due. The photographer can expose her, but only by revealing a childhood deception that could destroy them both.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She persuades the solicitor to slide the deed under the door, where she ruins it with developer before either sister can sign.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She lets her sister sign, then discovers the debts were invented to force a reunion; she leaves her sister with the shop and walks away.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She shouts the truth through the door, saving the shop but implicating herself in the insurance fraud that paid for it.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set K, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="K-4" class="group" aria-labelledby="group104">
+<div class="grouphead"><h2 class="tag" id="group104">K &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set K, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">In Margate, the daughter a photographer surrendered at birth has learned to mimic her voice and locks her in the darkroom before greeting a social worker. She wants records hidden in the shop that could reveal where her younger brother was placed, but her mother fears the search will expose the family who concealed the adoption.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She opens the safe herself and finds that her own mother arranged both adoptions, leaving an address the daughter is afraid to visit alone.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer reveals the records, and the sisters’ search begins with their family’s painful history laid bare.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She destroys the records, but the social worker recognizes the daughter and offers another way to trace her brother.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set K, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="K-5" class="group" aria-labelledby="group105">
+<div class="grouphead"><h2 class="tag" id="group105">K &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set K, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">In Whitby, the bolted darkroom somehow opens onto 1946, and the photographer hears her younger self greet a boy who drowned that summer. She could warn him, but changing his fate may erase the daughter she had after the tragedy kept her in town.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She warns the boy and returns to 1966 to find her daughter gone, though a stranger’s familiar face greets her on the promenade.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She stays silent, then emerges to find her daughter waiting, carrying an old photograph of the drowned boy.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">She calls a warning to her younger self instead; the boy survives, but the younger woman is swept away rescuing him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set K, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-K">Overall thoughts on Set K</label><textarea class="overall" id="note-K" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#K">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#J">← Set J</a><a href="#L">Set L →</a></div></div><p class="backup"></p></article>
+<article id="L" aria-labelledby="title11">
+<div class="intro"><p class="tag">Set L &nbsp; / &nbsp; Comedy</p><h1 id="title11">The Itch</h1>
+<p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set L &nbsp; / &nbsp; Conflict <a href="#L-1" aria-label="Conflict 1">1</a><a href="#L-2" aria-label="Conflict 2">2</a><a href="#L-3" aria-label="Conflict 3">3</a><a href="#L-4" aria-label="Conflict 4">4</a><a href="#L-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="L-1" class="group" aria-labelledby="group111">
+<div class="grouphead"><h2 class="tag" id="group111">L &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set L, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow is a runaway groom whose bride is judging the competition, and he asks Mavis to scratch his nose while he decides whether to apologize for abandoning their wedding that morning.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">He apologizes publicly, and the bride forgives him but decides she would rather marry the woman running the coconut shy.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He stays silent and wins first prize, but the bride awards it to him by throwing the trophy into his straw-filled lap.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches his nose and urges him to apologize; the bride accepts, provided he wears the costume to their rescheduled ceremony.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set L, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="L-2" class="group" aria-labelledby="group112">
+<div class="grouphead"><h2 class="tag" id="group112">L &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set L, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow claims an ancient village curse will turn everyone into turnips at noon unless Mavis scratches his nose, but she suspects he&#x27;s merely trying to distract her from the raffle takings.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches his nose with the cash tin, breaking the curse and knocking him flat.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She guards the money, and at noon the villagers become turnips; the judge awards first prize to the only remaining human, Mavis.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis calls his bluff, and he admits the curse was invented to give his accomplice time to steal the sponge cakes.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set L, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="L-3" class="group" aria-labelledby="group113">
+<div class="grouphead"><h2 class="tag" id="group113">L &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set L, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow is actually the village postman, hiding from his mother-in-law after losing her prize ferret, and he wants Mavis to retrieve the animal from his trousers without alerting the judges.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The postman confesses, only to discover that his mother-in-law entered him in the competition and has been feeding the ferret through his trouser leg.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis offers the ferret a raffle ticket, and it emerges just in time to win the hamper.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The mother-in-law recognizes her son-in-law&#x27;s sneeze and retrieves the ferret, leaving him tied to the post until teatime.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set L, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="L-4" class="group" aria-labelledby="group114">
+<div class="grouphead"><h2 class="tag" id="group114">L &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set L, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow is a television presenter filming a secret prank, but Mavis wants him to stay in character because her shy daughter built the costume and needs the prize money for a school trip.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The daughter exposes the presenter herself, earning a television appearance and enough money for the whole class to go on the trip.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">He reveals the prank early, so Mavis sells tickets to watch the villagers chase his camera crew into the duck pond.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis persuades him to finish the judging, and her daughter wins before the presenter reveals himself to an unimpressed village.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set L, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="L-5" class="group" aria-labelledby="group115">
+<div class="grouphead"><h2 class="tag" id="group115">L &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set L, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow begs raffle-ticket seller Mavis to scratch his nose before he sneezes, but touching an entry means disqualification and his creator has wagered the pub on winning.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis uses a raffle ticket to scratch his nose, and the judge awards her the prize for the village&#x27;s most convincing mime.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis refuses to touch him, so he scratches his nose on the mayor&#x27;s hat and accidentally reveals that the mayor is bald.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The scarecrow sneezes his head into the judge&#x27;s lap, winning first prize for a remarkably lifelike display of bad manners.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set L, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-L">Overall thoughts on Set L</label><textarea class="overall" id="note-L" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#L">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#K">← Set K</a><a href="#M">Set M →</a></div></div><p class="backup"></p></article>
+<article id="M" aria-labelledby="title12">
+<div class="intro"><p class="tag">Set M &nbsp; / &nbsp; Family drama</p><h1 id="title12">The Little Spade</h1>
+<p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set M &nbsp; / &nbsp; Conflict <a href="#M-1" aria-label="Conflict 1">1</a><a href="#M-2" aria-label="Conflict 2">2</a><a href="#M-3" aria-label="Conflict 3">3</a><a href="#M-4" aria-label="Conflict 4">4</a><a href="#M-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="M-1" class="group" aria-labelledby="group121">
+<div class="grouphead"><h2 class="tag" id="group121">M &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set M, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">Nia has avoided her father since he beat her as a teenager, but her sister insists he has changed and lets her little girl visit him. Seeing the child alone with him, Nia must decide whether to tell her sister what happened, knowing their mother once dismissed her account.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her sister believes her and stops the visits, though their mother refuses to speak to either of them.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her sister dismisses the warning, so Nia seeks advice from a local child-protection service and remains close to her niece.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia tells the family together; her father denies everything, but her sister decides the girl will see him only when she is present.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set M, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="M-2" class="group" aria-labelledby="group122">
+<div class="grouphead"><h2 class="tag" id="group122">M &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set M, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The council plans to make way for a new road through the allotments, and Nia’s father is leading the fight to save them. His granddaughter’s mother works for the council and asks Nia to persuade him to accept a replacement plot, fearing his campaign will cost her her job.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia persuades her father to move, and the family plants his potatoes together at the replacement site.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia helps organise a protest, and the council agrees to revise the road’s route, though her sister loses a promotion.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her father refuses the offer and loses his plot; Nia gives him part of her small back garden, where his granddaughter joins him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set M, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="M-3" class="group" aria-labelledby="group123">
+<div class="grouphead"><h2 class="tag" id="group123">M &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set M, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">After his daughter dies, Nia’s father has promised to raise his granddaughter, but his worsening arthritis makes caring for her difficult. He asks Nia to give up a nursing job in London and stay in Cardiff, though she has waited years for the opportunity.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia goes to London alone, and the girl moves in with her father’s old friend, visiting Grandad every weekend.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia takes the job and arranges for her niece to live with her, leaving her father to face an empty house.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia stays in Cardiff, where her father helps with childcare while she finds work at a local hospital.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set M, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="M-4" class="group" aria-labelledby="group124">
+<div class="grouphead"><h2 class="tag" id="group124">M &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set M, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The girl is Nia’s granddaughter: the daughter Nia placed for adoption years ago has contacted her grandfather but does not want to meet Nia. Her father has kept their visits secret because he fears Nia will try to force a reunion.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia writes her daughter one letter and leaves the decision to her; months later, a reply arrives.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia confronts her daughter outside her workplace, and the frightened young woman cuts off contact with the whole family.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia respects her daughter’s wishes but tells her father how much his secrecy hurt her, beginning a difficult reconciliation with him.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set M, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="M-5" class="group" aria-labelledby="group125">
+<div class="grouphead"><h2 class="tag" id="group125">M &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set M, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">Nia learns that her estranged brother has been released from prison and left his daughter with their father while he looks for work in Cardiff. Their father wants Nia to help, but she still blames her brother for stealing from her.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia refuses to let him stay, but helps him find a hostel where his daughter can visit.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Nia gives her brother a room on the condition that he repays her, and slowly comes to trust him as a father.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her brother steals from her again, and Nia agrees to care for his daughter while he seeks help.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set M, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-M">Overall thoughts on Set M</label><textarea class="overall" id="note-M" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#M">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#L">← Set L</a><a href="#N">Set N →</a></div></div><p class="backup"></p></article>
+<article id="N" aria-labelledby="title13">
+<div class="intro"><p class="tag">Set N &nbsp; / &nbsp; Western</p><h1 id="title13">A Change of Horses</h1>
+<p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set N &nbsp; / &nbsp; Conflict <a href="#N-1" aria-label="Conflict 1">1</a><a href="#N-2" aria-label="Conflict 2">2</a><a href="#N-3" aria-label="Conflict 3">3</a><a href="#N-4" aria-label="Conflict 4">4</a><a href="#N-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="N-1" class="group" aria-labelledby="group131">
+<div class="grouphead"><h2 class="tag" id="group131">N &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set N, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is the driver&#x27;s brother, whom the couple believed dead after a bank robbery, and he demands the stolen money the wife buried beneath the station. She spent it buying the station and must choose between surrendering her home and saving her husband.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She signs the station over to her brother-in-law, then slips her husband a fresh horse so they can escape together.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses to give up the station, and the brothers shoot each other before she can stop them.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver reveals he kept a share of the money and offers it to his brother, who takes it and rides away.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set N, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="N-2" class="group" aria-labelledby="group132">
+<div class="grouphead"><h2 class="tag" id="group132">N &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set N, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">A wounded passenger holds the driver hostage because he believes the wife poisoned his sister at the station years ago. The wife knows the sister died after drinking from a contaminated spring, but admitting it would expose her father&#x27;s role in concealing the danger.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She refuses to name her father, and the passenger rides away with the driver, leaving her to decide whether to follow.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She tells him the truth and leads him to her father&#x27;s grave, where the old man left a written confession.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her husband admits he helped conceal the poisoning, and the passenger takes him to face the sister&#x27;s family.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set N, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="N-3" class="group" aria-labelledby="group133">
+<div class="grouphead"><h2 class="tag" id="group133">N &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set N, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a starving ranch hand who wants the fresh horses to reach his family before a winter storm closes the pass. The wife needs those same horses to carry medicine to a sick child at the next station, and there is only time for one journey.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The ranch hand lets the driver take the medicine, then walks into the storm; the couple finds him alive the next morning.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She gives him the horses and sets out on foot with the medicine, reaching the child too late.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The wife persuades him to take the medicine first and ride on to his family, but one of the horses dies on the journey.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set N, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="N-4" class="group" aria-labelledby="group134">
+<div class="grouphead"><h2 class="tag" id="group134">N &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set N, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The gunman is a railroad agent who wants the wife&#x27;s signature on a deed granting the company access to the station&#x27;s well. She has promised neighboring ranchers they can keep using it, but the agent threatens to kill her husband unless she signs.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She offers the agent a lease with guaranteed access for the ranchers, and he accepts rather than return empty-handed.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She signs, then rallies the ranchers to dig a new well on land beyond the railroad&#x27;s reach.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver overturns the coach, giving her time to seize the gun, but he is crushed beneath the wreck.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set N, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="N-5" class="group" aria-labelledby="group135">
+<div class="grouphead"><h2 class="tag" id="group135">N &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set N, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A deputy holds the driver at gunpoint, believing he helped a prisoner escape, and orders the wife to reveal where she hid the fugitive. The fugitive is her son from an earlier marriage, and a posse is close behind.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She gives up her son&#x27;s hiding place after the deputy promises him a fair hearing, then rides to Santa Fe to find him a lawyer.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She sends the deputy toward an abandoned mine, but her son doubles back to surrender rather than leave her facing the posse.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The driver confesses that he freed the prisoner, drawing the deputy&#x27;s attention long enough for the young man to flee.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set N, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-N">Overall thoughts on Set N</label><textarea class="overall" id="note-N" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#N">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#M">← Set M</a><a href="#O">Set O →</a></div></div><p class="backup"></p></article>
+<article id="O" aria-labelledby="title14">
+<div class="intro"><p class="tag">Set O &nbsp; / &nbsp; Suspense</p><h1 id="title14">Through the Wall</h1>
+<p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set O &nbsp; / &nbsp; Conflict <a href="#O-1" aria-label="Conflict 1">1</a><a href="#O-2" aria-label="Conflict 2">2</a><a href="#O-3" aria-label="Conflict 3">3</a><a href="#O-4" aria-label="Conflict 4">4</a><a href="#O-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="O-1" class="group" aria-labelledby="group141">
+<div class="grouphead"><h2 class="tag" id="group141">O &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set O, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">In a seaside town in 1966, a photographer recognizes the voice in her shop as her estranged twin’s. Her sister has locked her in the darkroom to steal a negative that places her at the scene of a local murder.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer escapes through the coal hatch and confronts her sister on the pier, where the tide has exposed the murder weapon. Her sister confesses before a crowd of fishermen.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She slips the negative beneath the door and waits for her sister to flee. The image is a decoy; the real one is already with the police.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Her sister opens the door and reveals that the customer is the killer, who has threatened them both. The twins work together to trap him in the shop until the police arrive.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set O, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="O-2" class="group" aria-labelledby="group142">
+<div class="grouphead"><h2 class="tag" id="group142">O &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set O, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The photographer has accidentally developed a portrait that moves, and its subject has stepped out of the print wearing her face. The double bolts her in the darkroom and begins persuading a customer that the woman inside is an intruder.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She offers the double a new portrait and persuades her to step back into it. In the finished photograph, both women appear behind the darkroom door.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The customer opens the door but cannot tell the women apart. The double leaves with him, while the photographer discovers that her own reflection has disappeared.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer floods the room with white light, ruining the print. Her double vanishes in front of the customer, leaving wet footprints on the shop floor.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set O, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="O-3" class="group" aria-labelledby="group143">
+<div class="grouphead"><h2 class="tag" id="group143">O &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set O, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">A spy has bolted the darkroom and is using a tape of the photographer’s voice to reassure a customer. Hidden among the negatives is evidence that a naval contractor has been dumping dangerous waste offshore.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She hides the crucial frame inside an ordinary holiday print and passes it to the spy. He leaves with the wrong negative, while the print reaches the customer in the post.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The spy burns the negatives, believing he has succeeded. Weeks later, fishermen find the photographer’s enlargements sealed inside bottles along the shore.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer flashes a distress signal through the darkroom vent. The customer sees it, summons help and takes the evidence to a newspaper.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set O, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="O-4" class="group" aria-labelledby="group144">
+<div class="grouphead"><h2 class="tag" id="group144">O &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set O, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The woman outside the darkroom is the photographer herself, returned from the following morning. She has come to stop her younger self from boarding a lifeboat that will be lost in a storm.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The younger woman stays behind but alerts the coastguard in time to save the crew. At dawn, her older self fades from a photograph taken on the pier.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She escapes and boards the lifeboat anyway, only to recognize a passenger who has not yet been born. Saving him costs her the chance to return.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The older woman admits she caused the disaster and wants to keep her younger self from discovering how. The photographer locks her double in the darkroom and races to warn the crew.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set O, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="O-5" class="group" aria-labelledby="group145">
+<div class="grouphead"><h2 class="tag" id="group145">O &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set O, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">A drowned woman has borrowed the photographer’s voice and is greeting customers in her place. She wants the shop’s portrait negatives, which hold the last images of people she intends to lure into the sea.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer destroys the negatives, releasing the intended victims. The drowned woman returns to the water, taking every photograph of the photographer with her.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">She makes a portrait of the drowned woman through the darkroom’s serving hatch. The image binds the spirit to the paper, where she waits for someone to develop another print.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The photographer gives up her own negative in exchange for the others. By morning, no one in town remembers her, though she can still hear them laughing on the beach.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set O, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-O">Overall thoughts on Set O</label><textarea class="overall" id="note-O" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#O">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#N">← Set N</a><a href="#P">Set P →</a></div></div><p class="backup"></p></article>
+<article id="P" aria-labelledby="title15">
+<div class="intro"><p class="tag">Set P &nbsp; / &nbsp; Comedy</p><h1 id="title15">The Itch</h1>
+<p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<p class="guide">Select any endings you’d develop. If the conflict appeals to you on its own, choose <strong>Keep conflict only</strong>. Select again to undo.</p>
+<div class="reviewbar hidejs"><div class="jump">Set P &nbsp; / &nbsp; Conflict <a href="#P-1" aria-label="Conflict 1">1</a><a href="#P-2" aria-label="Conflict 2">2</a><a href="#P-3" aria-label="Conflict 3">3</a><a href="#P-4" aria-label="Conflict 4">4</a><a href="#P-5" aria-label="Conflict 5">5</a></div>
+<span class="status" aria-live="polite">Nothing selected</span>
+<button class="none decline" aria-pressed="false">No preference</button>
+<button class="btn" data-notes>Notes</button></div>
+<section id="P-1" class="group" aria-labelledby="group151">
+<div class="grouphead"><h2 class="tag" id="group151">P &nbsp; / &nbsp; Conflict 1</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="1" aria-label="Set P, conflict 1 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow&#x27;s itchy nose is a loose turnip, and if Mavis touches it, his entire outfit may collapse before the judges arrive. His creator, a fiercely competitive vicar, is watching from the tea tent.</p>
+<div class="endings">
+<button class="option" type="button" data-code="1A" aria-pressed="false"><span class="code">Ending 1A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The outfit collapses, revealing a family of mice who accept first prize on the vicar&#x27;s behalf.</span></button>
+<button class="option" type="button" data-code="1B" aria-pressed="false"><span class="code">Ending 1B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The vicar catches Mavis scratching the turnip and joins in, admitting it has bothered him since Tuesday.</span></button>
+<button class="option" type="button" data-code="1C" aria-pressed="false"><span class="code">Ending 1C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis replaces the turnip with a raffle ticket roll, and the judges award a special prize for the village&#x27;s first elephant scarecrow.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 1</summary><textarea rows="2" aria-label="Set P, conflict 1 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="P-2" class="group" aria-labelledby="group152">
+<div class="grouphead"><h2 class="tag" id="group152">P &nbsp; / &nbsp; Conflict 2</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="2" aria-label="Set P, conflict 2 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow insists his nose must be scratched before the church clock strikes noon, but Mavis has lost her glasses and keeps scratching the wrong bit. Meanwhile, the judges are approaching.</p>
+<div class="endings">
+<button class="option" type="button" data-code="2A" aria-pressed="false"><span class="code">Ending 2A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She finally finds his nose, and he reveals that he simply wanted to look comfortable in the competition photograph.</span></button>
+<button class="option" type="button" data-code="2B" aria-pressed="false"><span class="code">Ending 2B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The clock strikes, and nothing happens except that the scarecrow politely asks whether she could hurry up.</span></button>
+<button class="option" type="button" data-code="2C" aria-pressed="false"><span class="code">Ending 2C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches every scarecrow in the field; all but one thank her, and the silent one wins for staying in character.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 2</summary><textarea rows="2" aria-label="Set P, conflict 2 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="P-3" class="group" aria-labelledby="group153">
+<div class="grouphead"><h2 class="tag" id="group153">P &nbsp; / &nbsp; Conflict 3</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="3" aria-label="Set P, conflict 3 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow promises Mavis the winning raffle number if she scratches his nose, but the raffle drum has already been sealed by the suspicious village constable. She must decide whether to believe a man made of straw.</p>
+<div class="endings">
+<button class="option" type="button" data-code="3A" aria-pressed="false"><span class="code">Ending 3A<span class="symbol" aria-hidden="true">+</span></span><span class="text">She scratches his nose and receives the number, only to learn the prize is the scarecrow himself.</span></button>
+<button class="option" type="button" data-code="3B" aria-pressed="false"><span class="code">Ending 3B<span class="symbol" aria-hidden="true">+</span></span><span class="text">The constable opens the drum to investigate and finds every ticket has the same number, including his own.</span></button>
+<button class="option" type="button" data-code="3C" aria-pressed="false"><span class="code">Ending 3C<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis refuses the bargain, wins the raffle honestly, and uses her prize, a feather duster, to scratch the scarecrow&#x27;s nose.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 3</summary><textarea rows="2" aria-label="Set P, conflict 3 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="P-4" class="group" aria-labelledby="group154">
+<div class="grouphead"><h2 class="tag" id="group154">P &nbsp; / &nbsp; Conflict 4</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="4" aria-label="Set P, conflict 4 only">Keep conflict only</button></div>
+<p class="conflict">The raffle seller, Mavis, discovers the talking scarecrow is her husband, who has hidden inside it to avoid judging his mother&#x27;s entry. With ten minutes to go, his mother arrives carrying a hatpin.</p>
+<div class="endings">
+<button class="option" type="button" data-code="4A" aria-pressed="false"><span class="code">Ending 4A<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches his nose with a raffle ticket, making him sneeze so spectacularly that his mother awards him first prize for realism.</span></button>
+<button class="option" type="button" data-code="4B" aria-pressed="false"><span class="code">Ending 4B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis sells tickets to guess which scarecrow contains her husband and raises enough money to cancel next year&#x27;s competition.</span></button>
+<button class="option" type="button" data-code="4C" aria-pressed="false"><span class="code">Ending 4C<span class="symbol" aria-hidden="true">+</span></span><span class="text">He confesses, only to discover his mother is also hiding inside a scarecrow to avoid judging his entry.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 4</summary><textarea rows="2" aria-label="Set P, conflict 4 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<section id="P-5" class="group" aria-labelledby="group155">
+<div class="grouphead"><h2 class="tag" id="group155">P &nbsp; / &nbsp; Conflict 5</h2>
+<button class="none keep hidejs" aria-pressed="false" data-code="5" aria-label="Set P, conflict 5 only">Keep conflict only</button></div>
+<p class="conflict">The scarecrow claims he is the rightful village mayor, transformed by a disgruntled florist, and demands that Mavis stop the judging. Unfortunately, the current mayor is already giving a speech beside him.</p>
+<div class="endings">
+<button class="option" type="button" data-code="5A" aria-pressed="false"><span class="code">Ending 5A<span class="symbol" aria-hidden="true">+</span></span><span class="text">The florist admits she made the scarecrow talk as a prank, but he wins the mayoral election anyway.</span></button>
+<button class="option" type="button" data-code="5B" aria-pressed="false"><span class="code">Ending 5B<span class="symbol" aria-hidden="true">+</span></span><span class="text">Mavis scratches his nose, breaking the spell and producing two identical mayors, who immediately argue over the ceremonial chain.</span></button>
+<button class="option" type="button" data-code="5C" aria-pressed="false"><span class="code">Ending 5C<span class="symbol" aria-hidden="true">+</span></span><span class="text">The current mayor scratches the scarecrow&#x27;s nose, turns to straw himself, and is praised for his shortest speech yet.</span></button>
+</div><details class="notesrow"><summary>Notes on conflict 5</summary><textarea rows="2" aria-label="Set P, conflict 5 notes" placeholder="Optional thoughts about this conflict or its endings"></textarea></details></section>
+<label class="summarynote" for="note-P">Overall thoughts on Set P</label><textarea class="overall" id="note-P" rows="3" placeholder="Optional notes on this set"></textarea>
+<div class="tail"><a class="toplink" href="#P">↑ Top</a><button class="btn hidejs" data-notes>Reading notes</button><div class="prevnext"><a href="#O">← Set O</a><button class="btn primary" data-notes>Review all notes</button></div></div><p class="backup"></p></article>
+</main>
+<dialog aria-labelledby="notes-title">
+<div class="dialogtop">
+<div class="line"><h2 id="notes-title">Reading notes</h2><button class="close" aria-label="Close reading notes">×</button></div>
+<p class="help">Save all 16 sets before closing this tab. To continue later, open the reader with blank notes and load your saved text file.</p>
+</div>
+<div id="entries"><textarea readonly id="export" aria-label="All reading notes"></textarea></div>
+<div class="dialogfoot">
+<p class="feedback" role="status"></p>
+<div class="line" style="flex-wrap:wrap"><input type="file" accept=".txt,text/plain" id="resume" hidden><button class="btn" id="load">Load notes</button><button id="download" class="btn">Save text file</button><button id="copy" class="btn primary">Copy all notes</button></div>
+</div>
+</dialog>
+<script>
+(()=>{
+ const $=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>Array.from(root.querySelectorAll(s))
+ const menus=all('article'),tabs=all('nav a'),dialog=$('dialog'),feedback=$('.feedback')
+ const key='oh-terra-aq-20261231-v1'
+ let saved=true
+ const storage=()=>menus.map(m=>({
+   choices:all('[data-code][aria-pressed="true"]',m).map(x=>x.dataset.code),
+   none:$('.decline',m).getAttribute('aria-pressed')==='true',
+   notes:all('textarea',m).map(x=>x.value)
+ }))
+ function press(b,flag){
+   b.setAttribute('aria-pressed',String(flag))
+   if($('.symbol',b))$('.symbol',b).textContent=flag?'✓':'+'
+ }
+ function restore(){
+   try{
+     const last=JSON.parse(sessionStorage.getItem(key))
+     if(!last||last.length!==16)return
+     apply(last)
+   }catch{saved=false}
+ }
+ function apply(last){
+     menus.forEach((m,i)=>{
+       const item=last[i]
+       press($('.decline',m),item.none)
+       all('[data-code]',m).forEach(b=>press(b,item.choices.includes(b.dataset.code)))
+       all('textarea',m).forEach((t,j)=>{
+         t.value=item.notes[j]||''
+         if(t.value&&t.closest('details'))t.closest('details').open=true
+       })
+     })
+ }
+ function refresh(){
+   const state=storage()
+   try{sessionStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}
+   let count=0
+   state.forEach((v,i)=>{
+     let labels=v.choices.map(c=>c.length===1?c+' only':c)
+     count+=labels.length
+     const m=menus[i]
+     $('.status',m).textContent=m.id+' · '+(v.none?'No preference':labels.length?labels.join(', '):'No picks yet')
+     tabs[i].classList.toggle('touched',!!(labels.length||v.none||v.notes.some(n=>n.trim())))
+     all('summary',m).forEach((s,j)=>s.textContent='Notes on conflict '+(j+1)+(v.notes[j].trim()?' · added':''))
+     $('.backup',m).textContent=saved?'Notes stay in this tab. Use Reading notes to copy or save all 16 sets before closing.':'Browser storage unavailable. Save a text file before reloading or closing this tab.'
+   })
+   $('#count').textContent=count
+ }
+ function exportAll(state=storage()){
+   return 'Experiment AQ · Blind reading\n\n'+state.map((v,i)=>{
+     const lines=['Set '+menus[i].id+' · '+$('h1',menus[i]).textContent]
+     const endings=v.choices.filter(c=>c.length===2)
+     const alone=v.choices.filter(c=>c.length===1)
+     if(v.none)lines.push('Choices — No preference')
+     if(endings.length)lines.push('Choices — '+endings.join(', '))
+     if(alone.length)lines.push('Conflict only — '+alone.join(', '))
+     if(!v.none&&!v.choices.length)lines.push('Choices — Unmarked')
+     v.notes.forEach((n,j)=>{if(n.trim())lines.push((j===5?'Overall':'Conflict '+(j+1))+' — '+n.trim())})
+     return lines.join('\n')
+   }).join('\n\n')
+ }
+ menus.forEach(m=>{
+   const none=$('.decline',m)
+   const buttons=all('[data-code]',m)
+   for(const b of buttons)b.onclick=()=>{
+     const enabled=b.getAttribute('aria-pressed')!=='true'
+     press(none,false)
+     const section=b.closest('section')
+     if(b.classList.contains('keep'))all('.option',section).forEach(x=>press(x,false))
+     else press($('.keep',section),false)
+     press(b,enabled)
+     refresh()
+   }
+   none.onclick=()=>{
+     if(none.getAttribute('aria-pressed')==='false'&&buttons.some(b=>b.getAttribute('aria-pressed')==='true')){
+       if(!window.confirm('Clear the selections in Set '+m.id+' and mark no preference? Your written notes will stay.'))return
+     }
+     buttons.forEach(b=>press(b,false))
+     press(none,none.getAttribute('aria-pressed')!=='true')
+     refresh()
+   }
+   m.addEventListener('input',refresh)
+ })
+ function show(){
+   const hash=location.hash.slice(1)
+   const current=menus.find(m=>m.id===hash.split('-')[0])||menus[0]
+   menus.forEach((m,i)=>{
+     m.classList.toggle('current',current===m)
+     if(m===current)tabs[i].setAttribute('aria-current','page')
+     else tabs[i].removeAttribute('aria-current')
+   })
+   const target=document.getElementById(hash)
+   if(target&&current.contains(target)&&target!==current)target.scrollIntoView()
+   else window.scrollTo(0,0)
+ }
+ window.addEventListener('hashchange',show)
+ all('a[href^="#"]').forEach(a=>a.onclick=e=>{if(a.hash===location.hash){e.preventDefault();show()}})
+ all('[data-notes]').forEach(b=>b.onclick=()=>{
+   $('#export').value=exportAll()
+   feedback.textContent=''
+   dialog.showModal()
+   $('#export').scrollTop=0
+ })
+ $('.close').onclick=()=>dialog.close()
+ $('#copy').onclick=async()=>{
+   try{
+     await navigator.clipboard.writeText(exportAll())
+     feedback.textContent='Copied all 16 sets. Paste into chat when ready.'
+   }catch{
+     $('#export').focus()
+     $('#export').select()
+     feedback.textContent='Copy the selected text or save it as a file.'
+   }
+ }
+ $('#load').onclick=()=>$('#resume').click()
+ $('#resume').onchange=async e=>{
+   const file=e.target.files[0]
+   e.target.value=''
+   if(!file)return
+   try{
+     const raw=(await file.text()).replace(/\r\n?/g,'\n').trim()
+     if(storage().some(v=>v.none||v.choices.length||v.notes.some(n=>n.trim()))){
+       feedback.textContent='Your current notes are safe. Load a file in a blank reader tab.'
+       return
+     }
+     const parts=raw.split(/\n\n(?=Set [A-P] · )/)
+     if(parts.length!==17||parts.shift()!=='Experiment AQ · Blind reading')throw Error()
+     const next=menus.map((m,i)=>{
+       const [title,...fields]=parts[i].split(/\n(?=(?:Choices|Conflict only|Conflict [1-5]|Overall) — )/)
+       if(title!=='Set '+m.id+' · '+$('h1',m).textContent)throw Error()
+       const v={choices:[],notes:Array(6).fill(''),none:false}
+       for(const field of fields){
+         const label=field.slice(0,field.indexOf(' — ')),value=field.slice(label.length+3)
+         if(label==='Choices'&&value==='No preference')v.none=true
+         else if(label==='Choices'&&value==='Unmarked')continue
+         else if(label==='Choices'||label==='Conflict only')v.choices.push(...value.split(', '))
+         else v.notes[label==='Overall'?5:Number(label.slice(-1))-1]=value
+       }
+       if(v.choices.some(x=>!/^[1-5][A-C]?$/.test(x)||x.length===2&&v.choices.includes(x[0]))||
+           new Set(v.choices).size!==v.choices.length||v.none&&v.choices.length)throw Error()
+       return v
+     })
+     if(exportAll(next)!==raw)throw Error()
+     apply(next)
+     refresh()
+     $('#export').value=exportAll()
+     feedback.textContent='Restored all 16 sets. Close this panel to continue reading.'
+   }catch{feedback.textContent='Could not read this file. Choose the original AQ text export.'}
+ }
+ $('#download').onclick=()=>{
+   const a=document.createElement('a')
+   const url=URL.createObjectURL(new Blob([exportAll()+'\n'],{type:'text/plain;charset=utf-8'}))
+   a.href=url
+   a.download='Experiment-AQ-notes.txt'
+   document.body.appendChild(a)
+   a.click()
+   a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),5000)
+   feedback.textContent='Check your downloads for Experiment-AQ-notes.txt.'
+ }
+ document.documentElement.classList.add('js')
+ restore()
+ refresh()
+ show()
+})()
+</script>
+</body>
+</html>

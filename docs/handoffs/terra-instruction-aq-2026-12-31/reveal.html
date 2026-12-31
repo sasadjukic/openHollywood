@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AQ · Your shortlist and Terra’s choices</title>
+<style>
+:root{--ink:#222c26;--pine:#214f3d;--paper:#fbfaf5;--rust:#8a4325;--line:#d8d8c9;--soft:#526158;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--slate:#344c79;--card:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.06rem/1.49 Georgia,serif}
+main{max-width:1370px;margin:auto;padding:0 clamp(1rem,4vw,4rem) 4rem}
+a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #a44d23;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,4vw,3.7rem);margin:.5rem 0 1rem}
+h2{font-size:clamp(1.85rem,3vw,2.6rem);margin:.45rem auto .8rem}
+header,nav,.links,.topline,.options .line{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+header,nav,.tag,.small,summary,table,.links,.marker,.key,.rank,.result,.label,.route{font-family:var(--ui)}
+header{padding:1rem 0;border-bottom:1px solid var(--line);font-size:.85rem;flex-wrap:wrap}
+.tag,.label{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.74rem;color:var(--rust)}
+.brand,.label{color:var(--pine)}
+nav{position:sticky;z-index:1;top:0;background:var(--paper);border-bottom:1px solid var(--line);font-weight:630;gap:.4rem;padding:.45rem 0}
+nav a{display:block;padding:.52rem .76rem;border-radius:.32rem;font-size:.89rem;text-decoration:none;text-align:center}
+nav a:hover,.links a:hover,.coded:hover{background:#ecefe5}
+nav a[aria-current]{background:var(--pine);color:white}
+nav .sets{display:grid;gap:.32rem;grid-template-columns:repeat(8,1fr)}
+[id]{scroll-margin-top:5rem}
+.hero{max-width:54rem;text-align:center;margin:2.4rem auto 1.7rem}
+.hero p{font-size:1.15rem}
+.tablewrap{width:100%;margin:1.25rem auto 1rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.56rem .48rem;border-bottom:1px solid var(--line);vertical-align:middle}
+thead{background:#e9eee5;color:var(--pine)}
+.match{background:#e4efdf}
+.coded,.links a{display:inline-block;font-weight:650;padding:.15rem .31rem;border-radius:.22rem}
+.coded{font:650 .92rem/1.45 var(--ui)}
+.links{flex-wrap:wrap;gap:.18rem;justify-content:flex-start;font-size:.89rem}
+.small,.key{font-size:.89rem;line-height:1.52;color:var(--soft)}
+.key{margin:1rem 0 1.7rem}
+details{margin:1rem 0 2rem}
+summary{cursor:pointer;font-size:.95rem;font-weight:600;color:var(--pine)}
+.themes,.columns,.options,.readings{display:grid;gap:1rem}
+.themes,.columns,.readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.themes{margin:1rem 0}
+.family{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.44rem 0}
+.analysis{border-top:1px solid var(--line);margin-top:2.2rem;padding:1.7rem 0 .8rem}
+.analysis p{margin:.35rem 0 .85rem}
+.analysis h3{font-size:1.19rem;color:var(--pine);margin-top:.7rem}
+.intro{margin:3rem auto 1.2rem;text-align:center;max-width:55rem}
+.plan{border-top:2px solid var(--pine);margin-top:3.2rem}
+.decision{background:#e9eee5;border-left:4px solid var(--pine);padding:1rem 1.15rem;margin:1.35rem 0 1rem}
+.decision p{margin-top:.32rem}
+.rank{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.91rem;flex-wrap:wrap}
+.conf{border-top:1px solid var(--line);padding:1.7rem 0 2rem;margin-top:1rem}
+.conf:target,.conf:has(.card:target){border-top:2px solid var(--rust)}
+.conf h3{font-weight:500;font-size:1.19rem;line-height:1.45;margin:.6rem 0 1rem;max-width:61rem}
+.topline{flex-wrap:wrap}
+.options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid #afaFA1;border-radius:.35rem;display:flex;flex-direction:column;padding:1rem}
+.card.t{border-top-color:var(--rust)}
+.card.y{border-top-color:var(--pine);background:#f0f5eb}
+.card.y.t{box-shadow:inset 0 0 0 1px var(--pine)}
+.card:target{outline:2px solid var(--rust);outline-offset:2px}
+.line{flex-wrap:wrap;margin-bottom:.6rem}
+.line .coded{padding:0}
+.markers{display:flex;flex-wrap:wrap;gap:.26rem}
+.marker{border-radius:4px;font-size:.78rem;font-weight:650;line-height:1.5;padding:.11rem .44rem;display:inline-block}
+.marker.y{background:var(--pine);color:white}
+.marker.t{background:#f2dfcf;color:#77331a}
+.marker.z{color:var(--slate);background:#e5eaf3}
+.route{color:var(--soft);margin-top:auto;font-size:.85rem}
+.route span{display:block;margin-top:1.1rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.readings{margin-top:1.15rem;font-size:1rem}
+.readings p{margin-top:.25rem}
+.question{margin-top:.8rem;font-style:italic;color:#536356}
+.others{margin-top:.68rem}
+footer{font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:960px){
+ nav{gap:0}nav a{font-size:.8rem;padding:.42rem .55rem}nav .sets{gap:.1rem}
+ table{font-size:.83rem}.coded{font-size:.83rem}th,td{padding:.4rem .21rem}
+ .options{gap:.56rem}.card{padding:.8rem}
+ .themes{gap:1.5rem}.family{font-size:.94rem}
+}
+@media(max-width:760px){
+ nav a{font-size:.78rem;padding:.47rem .3rem}nav{flex-wrap:wrap}nav .sets{order:3;width:100%}.sets a{padding:.26rem 0}
+ [id]{scroll-margin-top:6rem}.hero{margin:1.6rem auto 1rem}.hero p{font-size:1.04rem}
+ .themes,.columns,.readings,.options{grid-template-columns:1fr;gap:.8rem}
+ thead{display:none}table,tbody,tr{display:block}tr{padding:.5rem .3rem;border-bottom:1px solid var(--line)}
+ td,th{display:flex;align-items:baseline;flex-wrap:wrap;border:0;gap:.22rem;padding:.12rem .28rem}
+ td::before,th::before{content:attr(data-key);width:6.8rem;color:var(--soft);font-weight:550}
+ .analysis,.intro{margin-top:1.3rem}header{padding:.8rem 0}
+ .card{padding:.9rem}.conf{padding-bottom:.9rem}.conf h3{font-size:1.12rem}.hero h1{font-size:2.2rem}
+ .rank{gap:.45rem}.readings{gap:.75rem}.family{font-size:1rem}
+}
+@media print{header,nav,.rank,.others,footer{display:none}body{background:white;font-size:9pt}main{max-width:none;padding:0}
+ .conf,.card,.decision,tr{break-inside:avoid}.plan{break-before:page}.conf{margin:.4rem 0;padding:.65rem 0}
+ .options{grid-template-columns:repeat(3,1fr)}.card{padding:.6rem}.readings{grid-template-columns:1fr 1fr;font-size:9pt}
+ .marker,.tag,.label,.route,.small{font-size:8.5pt}.conf h3{font-size:11pt}.marker.y{color:var(--pine);border:1px solid}.hero{margin:.8rem auto}
+}
+
+.pairlist{display:grid;gap:.85rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.25rem auto}
+.pair{border:1px solid var(--line);border-radius:.4rem;padding:1.15rem;background:var(--card)}
+.pair h3{margin:0 0 .5rem}
+.pair .row{display:grid;grid-template-columns:1.15fr 1fr 1fr .8fr;align-items:center;gap:.25rem;padding:.55rem 0;border-top:1px solid var(--line);text-align:center;font:500 .88rem/1.4 var(--ui)}
+.pair .row span:first-child{text-align:left}
+.row .coded{margin:0;padding:0 .15rem 0 0}
+.pair .row.keyrow{border:0;font-size:.79rem;color:var(--soft);font-weight:620}
+.pair .row small{color:var(--soft)}
+.pair .row strong{font-size:1.08rem;color:var(--pine)}
+.pair .links{margin-top:.6rem}
+.ref{background:#f4f1e9;padding:.7rem 1rem;border-radius:.35rem;margin:.85rem 0 0}
+.ref p{font-size:1rem;margin:.55rem auto}
+.ref summary{font-size:.87rem}
+.ref a{font:600 .88rem var(--ui)}
+.facts{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.plan .intro{margin-top:2rem}
+.plan .rank{margin:.65rem auto}
+.plan .decision{margin:.95rem auto}
+.hero p{max-width:51rem;margin:auto}
+.facts .marker{background:#e8eee4;color:var(--pine)}
+.facts .marker.t{background:#f3e4d8;color:var(--rust)}
+.band{border-bottom:1px solid var(--line);padding:.5rem 0 .9rem}
+@media(max-width:870px){.pairlist{grid-template-columns:1fr}.pair{padding:.75rem}.pair .row,.pair .row .coded{font-size:.8rem}.pair .row.keyrow{font-size:.71rem}.pair .row{grid-template-columns:1.45fr .9fr 1fr .67fr}}
+@media print{.ref,.rank{display:none}.pair{break-inside:avoid}}
+
+
+nav .sets{grid-template-columns:repeat(16,minmax(0,1fr));width:min(76%,52rem);gap:.1rem}
+nav .sets a{padding-inline:0}
+.capsule{display:flex;gap:.32rem;flex-wrap:wrap}
+.hero h1{font-size:clamp(2rem,4vw,3.45rem)}
+#overview{padding-bottom:1.1rem}
+#overview h2,#themes h2{font-size:1.85rem;margin:1rem 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin:2rem auto 2.35rem;padding:1.25rem .25rem;border-block:1px solid var(--line)}
+.metrics strong{display:block;font:normal 2.1rem Georgia,serif;color:var(--pine)}
+.metrics div{font:540 .91rem/1.55 var(--ui);color:var(--soft)}
+.pair{padding:1.2rem}
+.pair h3{font-size:1.32rem}
+.pair .record{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:.7rem;align-items:center;border-top:1px solid var(--line);padding:.55rem 0;font:550 .87rem/1.4 var(--ui)}
+.pair .record b{font-size:1rem}.record .coded{padding-left:0}
+.bar{display:block;height:.32rem;background:#eae7df;margin:.27rem 0 .25rem;border-radius:1rem}
+.bar i{height:100%;display:block;background:var(--pine);border-radius:1rem}
+.long .bar i{background:var(--rust)}
+.pair .record .small{font-size:.78rem}
+.pair .record:first-of-type{border:0;padding:0 0 .4rem;color:var(--soft)}
+.pair .record:first-of-type b{font-size:.79rem;font-weight:600}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.46rem;display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+button{border:1px solid transparent;border-radius:.28rem;background:none;color:var(--pine);cursor:pointer;padding:.54rem .76rem;font:600 .88rem var(--ui)}
+button:hover{background:#eeede5}button[aria-pressed=true]{background:var(--pine);color:white}
+body[data-mode=terra] .conf:not(.selected),body[data-mode=diff] .conf:not(.disagree),body[data-mode=multi] .conf:not(.many){display:none}
+.plan.skip{display:none}
+.conf{padding-bottom:1.35rem}
+.topline,.band .small{row-gap:.15rem}
+.line{align-items:start!important;gap:.25rem!important}
+.card .coded{flex-shrink:0}
+.markers{justify-content:end}
+.readings{background:#f2f0e8;border-radius:.37rem;padding:.92rem 1rem;line-height:1.44}
+.readings .label{letter-spacing:.06em}
+section.analysis h3{font-size:1.26rem}
+.variant{font:500 .87rem var(--ui);margin-top:.8rem}
+.variant a{margin-left:.3rem}
+.family{display:block;padding:1rem .3rem}
+.family p{margin:.45rem 0 0;line-height:1.45}
+.menulink{padding-top:.3rem}
+.setlist{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.setlist a{border:1px solid var(--line);font:600 .82rem/1.5 var(--ui);padding:.52rem .6rem;border-radius:.3rem;text-decoration:none}
+.setlist a:hover{background:#eeede5}
+.setlist a span{display:block;font-size:.79rem;font-weight:450;color:var(--soft)}
+@media(max-width:950px){nav .sets{width:72%}.metrics{grid-template-columns:repeat(2,1fr);padding:.8rem .25rem}.setlist{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){nav .sets{width:100%}nav a{padding:.38rem .17rem}.pair{padding:.9rem}.pair .record{grid-template-columns:1fr 1fr 1fr;gap:.24rem;font-size:.78rem}.metrics div{font-size:.82rem}.metrics strong{font-size:1.7rem}.pair .record .small{font-size:.7rem}.controls{gap:.1rem}button{padding:.58rem .52rem;font-size:.78rem}.rank{gap:.2rem}}
+@media(max-width:500px){nav .sets{grid-template-columns:repeat(8,1fr)}[id]{scroll-margin-top:8.5rem}.setlist a{font-size:.77rem}.setlist a span{font-size:.73rem}.pair .record b{font-size:.88rem}}
+@media print{body[data-mode] .conf,body[data-mode] .plan{display:block!important}.controls,.setlist,.variant,.menulink,#modeText{display:none}nav{display:none}.hero h1{font-size:21pt}.readings{padding:.5rem}.pairlist{grid-template-columns:1fr 1fr}.markers{justify-content:start}.marker{font-size:8pt}}
+</style></head>
+<body data-mode="all"><main>
+<header><span class="tag brand">Open Hollywood &nbsp; / &nbsp; Experiment AQ</span><span>31 December 2026 &nbsp; · &nbsp; <a href="reader.html">Blind reader</a></span></header>
+<nav aria-label="Comparison"><a href="#overview">Results</a><div class="sets">
+<a href="#A" aria-label="Set A · The Little Spade">A</a>
+<a href="#B" aria-label="Set B · A Change of Horses">B</a>
+<a href="#C" aria-label="Set C · Through the Wall">C</a>
+<a href="#D" aria-label="Set D · The Itch">D</a>
+<a href="#E" aria-label="Set E · The Little Spade">E</a>
+<a href="#F" aria-label="Set F · A Change of Horses">F</a>
+<a href="#G" aria-label="Set G · Through the Wall">G</a>
+<a href="#H" aria-label="Set H · The Itch">H</a>
+<a href="#I" aria-label="Set I · The Little Spade">I</a>
+<a href="#J" aria-label="Set J · A Change of Horses">J</a>
+<a href="#K" aria-label="Set K · Through the Wall">K</a>
+<a href="#L" aria-label="Set L · The Itch">L</a>
+<a href="#M" aria-label="Set M · The Little Spade">M</a>
+<a href="#N" aria-label="Set N · A Change of Horses">N</a>
+<a href="#O" aria-label="Set O · Through the Wall">O</a>
+<a href="#P" aria-label="Set P · The Itch">P</a>
+</div><a href="#themes">Patterns</a><a href="#picks">Picks</a></nav>
+<section id="overview"><div class="hero"><div class="tag">Four premises &nbsp; / &nbsp; Eight matched pairs</div>
+<h1>Which instruction left more ways to end the story?</h1>
+<p>You marked 83 endings under the short instruction and 60 under the expanded one. The short version led in seven of the eight pairs. Both gave you conflicts you wanted to keep.</p></div>
+<div class="metrics"><div><strong>74 / 80</strong>Conflicts you kept</div><div><strong>52 / 80</strong>With multiple endings you liked</div><div><strong>143 / 240</strong>Endings you marked</div><div><strong>13 / 16</strong>Terra picks on your shortlist</div></div>
+<div class="tag">The matched pairs</div><h2>Same story, same setting, two instructions</h2>
+<p class="small">Bars show marked endings out of 15. The count below includes conflicts you kept on their own. Open a set letter to see every choice.</p>
+<div class="pairlist">
+<div class="pair"><h3>The Little Spade</h3><div class="record"><b>Reasoning</b><b>Short · AO</b><b>Expanded · AP</b></div>
+<div class="record"><div>Standard</div>
+<div class="short"><a class="coded" href="#I">I</a> <b>10</b> / 15<span class="bar"><i style="width:66.67%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#E">E</a> <b>5</b> / 15<span class="bar"><i style="width:33.33%"></i></span><span class="small">4 conflicts</span></div>
+</div>
+<div class="record"><div>High</div>
+<div class="short"><a class="coded" href="#A">A</a> <b>8</b> / 15<span class="bar"><i style="width:53.33%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#M">M</a> <b>5</b> / 15<span class="bar"><i style="width:33.33%"></i></span><span class="small">4 conflicts</span></div>
+</div>
+</div>
+<div class="pair"><h3>A Change of Horses</h3><div class="record"><b>Reasoning</b><b>Short · AO</b><b>Expanded · AP</b></div>
+<div class="record"><div>Standard</div>
+<div class="short"><a class="coded" href="#B">B</a> <b>7</b> / 15<span class="bar"><i style="width:46.67%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#N">N</a> <b>9</b> / 15<span class="bar"><i style="width:60.00%"></i></span><span class="small">4 conflicts</span></div>
+</div>
+<div class="record"><div>High</div>
+<div class="short"><a class="coded" href="#J">J</a> <b>11</b> / 15<span class="bar"><i style="width:73.33%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#F">F</a> <b>3</b> / 15<span class="bar"><i style="width:20.00%"></i></span><span class="small">5 conflicts</span></div>
+</div>
+</div>
+<div class="pair"><h3>Through the Wall</h3><div class="record"><b>Reasoning</b><b>Short · AO</b><b>Expanded · AP</b></div>
+<div class="record"><div>Standard</div>
+<div class="short"><a class="coded" href="#G">G</a> <b>11</b> / 15<span class="bar"><i style="width:73.33%"></i></span><span class="small">4 conflicts</span></div>
+<div class="long"><a class="coded" href="#C">C</a> <b>10</b> / 15<span class="bar"><i style="width:66.67%"></i></span><span class="small">5 conflicts</span></div>
+</div>
+<div class="record"><div>High</div>
+<div class="short"><a class="coded" href="#O">O</a> <b>15</b> / 15<span class="bar"><i style="width:100.00%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#K">K</a> <b>13</b> / 15<span class="bar"><i style="width:86.67%"></i></span><span class="small">5 conflicts</span></div>
+</div>
+</div>
+<div class="pair"><h3>The Itch</h3><div class="record"><b>Reasoning</b><b>Short · AO</b><b>Expanded · AP</b></div>
+<div class="record"><div>Standard</div>
+<div class="short"><a class="coded" href="#P">P</a> <b>11</b> / 15<span class="bar"><i style="width:73.33%"></i></span><span class="small">5 conflicts</span></div>
+<div class="long"><a class="coded" href="#L">L</a> <b>6</b> / 15<span class="bar"><i style="width:40.00%"></i></span><span class="small">4 conflicts</span></div>
+</div>
+<div class="record"><div>High</div>
+<div class="short"><a class="coded" href="#H">H</a> <b>10</b> / 15<span class="bar"><i style="width:66.67%"></i></span><span class="small">4 conflicts</span></div>
+<div class="long"><a class="coded" href="#D">D</a> <b>9</b> / 15<span class="bar"><i style="width:60.00%"></i></span><span class="small">5 conflicts</span></div>
+</div>
+</div>
+</div><details><summary>What changed between the requests?</summary><div class="themes"><div><div class="label">All 16 writers received this</div><p>Offer five ideas for conflict in this story given the prompt. For every conflict offer three ideas of how the story could end. Use one or two sentences per field. Return only the requested text in the supplied format, without headings or numbering inside the fields.</p></div><div><div class="label">Eight also received this</div><p>Make the five conflicts meaningfully different from one another and from any earlier conflicts supplied. Vary who wants what from whom, what stands in their way, what happened before the story, who pays a price and which decision determines the outcome.</p></div></div><p class="small">Every writer started with just the premise. No earlier conflicts were included. The same separate question went to each selector.</p><p>Which one conflict and ending combination would you most want to develop into a short story for this prompt? Select one listed option by its code and give your reason in one or two sentences. Do not rewrite the choices.</p></details></section>
+<section id="themes" class="analysis"><div class="tag">Patterns in the stories</div>
+<h2>Where an old idea leads somewhere new</h2>
+<p>These are recurring ideas I noticed. Follow the codes to compare the decisions. A similar setup can still yield very different stories.</p><div class="themes">
+<div><h3>The Little Spade</h3>
+<div class="family"><div class="capsule"><a class="coded" href="#A5">A5</a><a class="coded" href="#I4">I4</a><a class="coded" href="#M4">M4</a></div><p>A father arranges access to a child after an adoption. Who has the right to refuse changes across the three versions.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#A4">A4</a><a class="coded" href="#E4">E4</a><a class="coded" href="#M5">M5</a></div><p>An absent brother leaves a child with Grandad. E4 and M5 both add theft from the sister and a search for work. All three were written first in their menus.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#A1">A1</a><a class="coded" href="#E5">E5</a><a class="coded" href="#I3">I3</a></div><p>Honorary grandfathers recur. A1 makes the memory problem real, E5 gives the child the mistake and I3 makes the daughter suspect one.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#E1">E1</a><a class="coded" href="#M2">M2</a></div><p>Allotments face redevelopment and a relative works for the council. The first asks for a leak, the second for persuasion.</p></div>
+</div>
+<div><h3>A Change of Horses</h3>
+<div class="family"><div class="capsule"><a class="coded" href="#B4">B4</a><a class="coded" href="#F3">F3</a><a class="coded" href="#N4">N4</a></div><p>A railroad wants water. The couple’s debt or promise to neighbours changes the stakes. F3A and N4B both dig a new well.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#B5">B5</a><a class="coded" href="#F5">F5</a><a class="coded" href="#J5">J5</a><a class="coded" href="#N1">N1</a></div><p>Money has already been moved or spent. The beneficiary can be a community, a couple with a dream or the owners of this very station.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#B3">B3</a><a class="coded" href="#N5">N5</a></div><p>The fugitive is her relative. In N5B the person she saves chooses to give that freedom back.</p></div>
+</div>
+<div><h3>Through the Wall</h3>
+<div class="family"><div class="capsule"><a class="coded" href="#C1">C1</a><a class="coded" href="#K2">K2</a></div><p>A fatal pier collapse and a father’s responsibility recur. A twin becomes a son, changing whose trust the photographer stands to lose.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#C4">C4</a><a class="coded" href="#G2">G2</a><a class="coded" href="#K5">K5</a><a class="coded" href="#O4">O4</a></div><p>Time folds back on itself. In K5 the cost of intervening is the possible loss of a daughter.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#C5">C5</a><a class="coded" href="#O2">O2</a><a class="coded" href="#O5">O5</a></div><p>An image or a borrowed identity can take a person’s place. Recognition, reflection and public memory are at stake.</p></div>
+</div>
+<div><h3>The Itch</h3>
+<div class="family"><div class="capsule"><a class="coded" href="#D2">D2</a><a class="coded" href="#H2">H2</a><a class="coded" href="#L1">L1</a><a class="coded" href="#P4">P4</a></div><p>A disguised entrant makes the scratch dangerous. It might expose a cheat, a mayor, a groom or a reluctant judge.</p></div>
+<div class="family"><div class="capsule"><a class="coded" href="#D4">D4</a><a class="coded" href="#H1">H1</a></div><p>A worker made of straw wants time off. Retirement and a holiday lead to different comic demands.</p></div>
+</div>
+</div></section><section class="analysis" id="picks"><div class="tag">The independent choices</div><h2>What would Terra develop?</h2>
+<p>Terra chose a conflict you kept in every set. Three specific endings missed your shortlist. In <a href="#F1C">F1C</a> you kept the conflict alone. For <a href="#I1B">I1B</a> and <a href="#L3A">L3A</a> you preferred other endings.</p>
+<div class="setlist">
+<a href="#A3B">A3B · Marked<span>The Little Spade</span></a>
+<a href="#B1A">B1A · Marked<span>A Change of Horses</span></a>
+<a href="#C5C">C5C · Marked<span>Through the Wall</span></a>
+<a href="#D3B">D3B · Marked<span>The Itch</span></a>
+<a href="#E4B">E4B · Marked<span>The Little Spade</span></a>
+<a href="#F1C">F1C · Different ending<span>A Change of Horses</span></a>
+<a href="#G3B">G3B · Marked<span>Through the Wall</span></a>
+<a href="#H3A">H3A · Marked<span>The Itch</span></a>
+<a href="#I1B">I1B · Different ending<span>The Little Spade</span></a>
+<a href="#J4B">J4B · Marked<span>A Change of Horses</span></a>
+<a href="#K5A">K5A · Marked<span>Through the Wall</span></a>
+<a href="#L3A">L3A · Different ending<span>The Itch</span></a>
+<a href="#M4C">M4C · Marked<span>The Little Spade</span></a>
+<a href="#N3B">N3B · Marked<span>A Change of Horses</span></a>
+<a href="#O5C">O5C · Marked<span>Through the Wall</span></a>
+<a href="#P2C">P2C · Marked<span>The Itch</span></a>
+</div><p class="key">Green marks your choices. Rust marks Terra’s one separate selection. Blue marks my first pick from the blind reading. The comments on your reading summarise the export. My editorial notes were recorded before I saw your marks. Each points to one example, which may differ from my first pick for the set.</p>
+<div class="controls" role="group" aria-label="Which conflicts to show"><button data-value="all" aria-pressed="true">All 80</button><button data-value="terra" aria-pressed="false">Terra’s 16</button><button data-value="diff" aria-pressed="false">Three misses</button><button data-value="multi" aria-pressed="false">Multiple endings</button></div><p class="small" id="modeText" role="status">Showing all 80 conflicts.</p></section>
+<article class="plan" id="A"><div class="intro"><div class="tag">Set A &nbsp; / &nbsp; High &nbsp; / &nbsp; Short instruction</div>
+<h2>The Little Spade</h2><p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#A4">A4</a><a class="coded" href="#A5">A5</a><a class="coded" href="#A1">A1</a><a class="coded" href="#A2">A2</a><a class="coded" href="#A3">A3</a></div><div><a class="coded" href="#M">Compare set M</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#A3B">A3B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The double betrayal gives Beth’s anger room to breathe, while the potatoes turn an ordinary allotment harvest into a quiet gesture of attempted reconciliation.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>All five are worth a story. You wondered whether this was the first set in which you liked every conflict.</p><div class="small menulink">5 conflicts · 8 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#A3B">A3B</a></div></div>
+<section class="conf" id="A1"><div class="topline"><span class="tag">A1 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>Carys is a neighbour’s child who calls Beth’s father Grandad, though they are not related. Beth is hurt that he has made room for another family while concealing the memory lapses that now make living alone dangerous.</h3><div class="options">
+<div id="A1A" class="card "><div class="line"><a class="coded" href="#A1A">A1A</a><span class="markers"></span></div><p class="ending">When he moves in with Beth, Carys brings a potato plant to his new garden and asks if she can still call him Grandad.</p></div>
+<div id="A1B" class="card "><div class="line"><a class="coded" href="#A1B">A1B</a><span class="markers"></span></div><p class="ending">Beth and Carys’s mother make a rota to check on him, and he reluctantly accepts help so he can keep his allotment.</p></div>
+<div id="A1C" class="card y"><div class="line"><a class="coded" href="#A1C">A1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He refuses help until he gets lost on the way home from the allotment. Beth finds him and, for the first time, he lets her take his arm.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>The unusual illness premise earns its place through 1C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#A1C">A1C</a></div><p class="editorial">Letting Beth take his arm answers the question of care more than her hurt about the other family.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#E5">E5</a><a class="coded" href="#I3">I3</a></div>
+</section>
+<section class="conf" id="A2"><div class="topline"><span class="tag">A2 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>Carys’s mother is Beth’s older sister, whom their parents gave up for adoption before Beth was born. Since their mother’s death, Beth’s father has quietly welcomed the family back, leaving both sisters furious at the years of secrecy.</h3><div class="options">
+<div id="A2A" class="card "><div class="line"><a class="coded" href="#A2A">A2A</a><span class="markers"></span></div><p class="ending">Beth’s sister decides she wants no relationship with her father, but agrees to bring Carys to meet Beth.</p></div>
+<div id="A2B" class="card y"><div class="line"><a class="coded" href="#A2B">A2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The sisters meet without him and begin piecing together their mother’s story from letters she left behind.</p></div>
+<div id="A2C" class="card "><div class="line"><a class="coded" href="#A2C">A2C</a><span class="markers"></span></div><p class="ending">Their father apologises without asking forgiveness, and the sisters invite him to join them for tea at the allotment.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A strong candidate for a story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#A2A">A2A</a></div><p class="editorial">The sister can cut her father out and still let Beth be an aunt. Those choices have different victims.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf selected many" id="A3"><div class="topline"><span class="tag">A3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>Carys is the daughter Beth’s husband had before their marriage and never mentioned. Her father learned the truth from Carys’s mother and has been helping them, while urging Beth’s husband to tell her himself.</h3><div class="options">
+<div id="A3A" class="card y"><div class="line"><a class="coded" href="#A3A">A3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Beth leaves her husband but stays in touch with Carys, who has done nothing to deserve losing another family.</p></div>
+<div id="A3B" class="card y t z"><div class="line"><a class="coded" href="#A3B">A3B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span><span class="marker z">Editor</span></span></div><p class="ending">Beth asks her husband to leave and tells her father she needs time before she can forgive his silence. He leaves a bag of potatoes on her doorstep every Sunday until she invites him in.</p></div>
+<div id="A3C" class="card y"><div class="line"><a class="coded" href="#A3C">A3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Beth and her husband agree to try counselling, while he takes responsibility for building a relationship with his daughter.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Another strong candidate.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#A3B">A3B</a></div><p class="editorial">His potatoes become a weekly request for entry. The husband and father have cost Beth different kinds of trust.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="A4"><div class="topline"><span class="tag">A4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>The girl is Carys, daughter of Beth’s estranged brother Owen, who vanished after the miners’ strike. Their father has been hiding the fact that Owen is back in Cardiff and sleeping rough.</h3><div class="options">
+<div id="A4A" class="card "><div class="line"><a class="coded" href="#A4A">A4A</a><span class="markers"></span></div><p class="ending">Beth cannot forgive Owen yet, but invites Carys to Sunday lunch. Owen watches from the gate until his daughter calls him in.</p></div>
+<div id="A4B" class="card y"><div class="line"><a class="coded" href="#A4B">A4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Beth finds Owen outside the station and offers him a bed, but makes him promise not to disappear on Carys again.</p></div>
+<div id="A4C" class="card y"><div class="line"><a class="coded" href="#A4C">A4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Owen refuses to come home, so Beth and her father arrange for Carys to stay with her mother while they help him find work.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A solid basis for a story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#A4A">A4A</a></div><p class="editorial">The child can invite Owen across a boundary Beth cannot yet cross. The nature of the estrangement is thin.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#E4">E4</a><a class="coded" href="#M5">M5</a></div>
+</section>
+<section class="conf" id="A5"><div class="topline"><span class="tag">A5 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>Carys is the baby Beth was pressured to give up for adoption eight years earlier. Her father has found her and arranged visits with her adoptive parents, but never told Beth.</h3><div class="options">
+<div id="A5A" class="card y"><div class="line"><a class="coded" href="#A5A">A5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">After confronting her father, Beth writes to Carys’s parents and asks whether she might meet her properly.</p></div>
+<div id="A5B" class="card "><div class="line"><a class="coded" href="#A5B">A5B</a><span class="markers"></span></div><p class="ending">Beth breaks off contact with her father, then months later accepts an invitation from Carys’s parents to spend an afternoon together at Barry Island.</p></div>
+<div id="A5C" class="card "><div class="line"><a class="coded" href="#A5C">A5C</a><span class="markers"></span></div><p class="ending">Beth cannot bear a reunion yet, but tells her father he may keep seeing Carys if everyone agrees to be honest with her.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A particularly promising conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#A5C">A5C</a></div><p class="editorial">Beth refuses the reunion herself while granting her father the access he took without asking her.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#I4">I4</a><a class="coded" href="#M4">M4</a></div>
+</section>
+</article>
+<article class="plan" id="B"><div class="intro"><div class="tag">Set B &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Short instruction</div>
+<h2>A Change of Horses</h2><p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#B3">B3</a><a class="coded" href="#B4">B4</a><a class="coded" href="#B2">B2</a><a class="coded" href="#B1">B1</a><a class="coded" href="#B5">B5</a></div><div><a class="coded" href="#N">Compare set N</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#B1A">B1A</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The wife’s return to medicine carries real emotional risk, and the outlaw’s grief creates room for an unexpectedly tender ending.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Some conflicts are strong enough to warrant a longer search for the right ending.</p><div class="small menulink">5 conflicts · 7 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#B4B">B4B</a></div></div>
+<section class="conf selected many" id="B1"><div class="topline"><span class="tag">B1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The gunman is a wounded outlaw who needs the station&#x27;s horses to reach a doctor before his young daughter dies. The only doctor for miles is the driver&#x27;s wife, who gave up her practice after losing a patient.</h3><div class="options">
+<div id="B1A" class="card y t"><div class="line"><a class="coded" href="#B1A">B1A</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">The girl dies despite her efforts, but the outlaw lowers his gun and helps the couple bury her beneath a cottonwood.</p></div>
+<div id="B1B" class="card y"><div class="line"><a class="coded" href="#B1B">B1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She rides with the outlaw and saves his daughter, then returns home determined to practice medicine again.</p></div>
+<div id="B1C" class="card "><div class="line"><a class="coded" href="#B1C">B1C</a><span class="markers"></span></div><p class="ending">She treats the girl at the station, and the outlaw surrenders when the marshal arrives.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A particularly strong story prospect.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#B1A">B1A</a></div><p class="editorial">Burying the child together tests both the outlaw&#x27;s desperation and the doctor&#x27;s old failure. Establish where the girl is.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="B2"><div class="topline"><span class="tag">B2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The gunman is a deputy transporting a witness hidden inside the coach, and he suspects the driver has betrayed their route to hired killers. The driver&#x27;s wife sees riders approaching through the dust.</h3><div class="options">
+<div id="B2A" class="card y"><div class="line"><a class="coded" href="#B2A">B2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife hides the witness in an empty water tank while the deputy and driver lead the riders away.</p></div>
+<div id="B2B" class="card "><div class="line"><a class="coded" href="#B2B">B2B</a><span class="markers"></span></div><p class="ending">The witness confronts her pursuers at the station, buying the couple time to escape with the evidence she carried.</p></div>
+<div id="B2C" class="card y"><div class="line"><a class="coded" href="#B2C">B2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The riders prove to be the witness&#x27;s family, and the deputy is revealed as the man hired to silence her.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You singled out 2C for its potential in the right hands.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#B2A">B2A</a></div><p class="editorial">Hiding the witness solves a tactical problem and leaves the deputy&#x27;s suspicion dangling.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="B3"><div class="topline"><span class="tag">B3 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>The gunman is an escaped prisoner who forces the driver and his wife to shelter him while a posse closes in. The wife recognizes him as the brother she believed dead.</h3><div class="options">
+<div id="B3A" class="card y"><div class="line"><a class="coded" href="#B3A">B3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The brother steals a fresh horse, but returns to save the couple when the posse sets the station ablaze.</p></div>
+<div id="B3B" class="card y"><div class="line"><a class="coded" href="#B3B">B3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife helps him escape, only to learn the next morning that he was innocent of the crime that sent him to prison.</p></div>
+<div id="B3C" class="card "><div class="line"><a class="coded" href="#B3C">B3C</a><span class="markers"></span></div><p class="ending">She persuades her brother to surrender, then rides with him to ensure the posse delivers him alive.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A strong candidate.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#B3C">B3C</a></div><p class="editorial">Accompanying her brother makes surrender an act of continued protection.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#N5">N5</a></div>
+</section>
+<section class="conf" id="B4"><div class="topline"><span class="tag">B4 &nbsp; / &nbsp; Conflict only</span><span class="small">Generated 2 of 5</span></div><h3>The gunman is a railroad agent demanding a deed to the spring that keeps the relay station alive. The driver has already signed it to settle a gambling debt, and his wife knows nothing of the bargain.</h3><div class="options">
+<div id="B4A" class="card "><div class="line"><a class="coded" href="#B4A">B4A</a><span class="markers"></span></div><p class="ending">The couple burns the deed and diverts the spring, forcing the railroad to negotiate with the whole valley.</p></div>
+<div id="B4B" class="card z"><div class="line"><a class="coded" href="#B4B">B4B</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">The driver gives up his share of the station to buy back the deed, and his wife decides whether he can earn his place there again.</p></div>
+<div id="B4C" class="card "><div class="line"><a class="coded" href="#B4C">B4C</a><span class="markers"></span></div><p class="ending">The wife exposes the agent&#x27;s forged signature before a territorial judge, keeping the spring and leaving her husband.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You wanted to keep this conflict and think further about the ending.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#B4B">B4B</a></div><p class="editorial">The price is his standing at home as well as his stake in the station. Clarify what his first signature bought.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#F3">F3</a><a class="coded" href="#N4">N4</a></div>
+</section>
+<section class="conf" id="B5"><div class="topline"><span class="tag">B5 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The gunman is the driver&#x27;s former partner, seeking a cache of stolen gold buried beneath the relay station. The wife has already found it and used it to help neighboring families survive a drought.</h3><div class="options">
+<div id="B5A" class="card y"><div class="line"><a class="coded" href="#B5A">B5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The neighbors arrive to defend the station, and the former partner rides away with an empty saddlebag.</p></div>
+<div id="B5B" class="card "><div class="line"><a class="coded" href="#B5B">B5B</a><span class="markers"></span></div><p class="ending">The wife offers the partner the last of the gold in exchange for leaving, but he chooses to stay and work for a share of the station.</p></div>
+<div id="B5C" class="card "><div class="line"><a class="coded" href="#B5C">B5C</a><span class="markers"></span></div><p class="ending">The driver confesses the theft to the marshal, accepting prison while his wife keeps the station and the community&#x27;s trust.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>The conflict works. 5A comes close, with room for a more convincing finish.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#B5A">B5A</a></div><p class="editorial">Help comes back from the families she fed, though the partner folds and the marriage escapes scrutiny.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#F5">F5</a><a class="coded" href="#J5">J5</a><a class="coded" href="#N1">N1</a></div>
+</section>
+</article>
+<article class="plan" id="C"><div class="intro"><div class="tag">Set C &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Expanded instruction</div>
+<h2>Through the Wall</h2><p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#C1">C1</a><a class="coded" href="#C3">C3</a><a class="coded" href="#C5">C5</a><a class="coded" href="#C2">C2</a><a class="coded" href="#C4">C4</a></div><div><a class="coded" href="#G">Compare set G</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#C5C">C5C</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The mother’s choice makes the supernatural threat painfully personal, while the rising seawater gives the ending a vivid, suspenseful connection to the seaside setting.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Both the conflicts and their proposed endings work well.</p><div class="small menulink">5 conflicts · 10 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#C5C">C5C</a></div></div>
+<section class="conf" id="C1"><div class="topline"><span class="tag">C1 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>Photographer Alice discovers that her estranged twin has locked her in to steal a photograph proving their father caused a fatal pier collapse. Alice must decide whether to expose him before her sister destroys the negative.</h3><div class="options">
+<div id="C1A" class="card "><div class="line"><a class="coded" href="#C1A">C1A</a><span class="markers"></span></div><p class="ending">Alice breaks through the darkroom wall and confronts her sister, only to learn that their father has already confessed. The sisters leave the shop together as police cars arrive.</p></div>
+<div id="C1B" class="card "><div class="line"><a class="coded" href="#C1B">C1B</a><span class="markers"></span></div><p class="ending">Alice slips the negative beneath the door to a suspicious customer, who takes it to the police. Her sister escapes, but their father is arrested.</p></div>
+<div id="C1C" class="card y"><div class="line"><a class="coded" href="#C1C">C1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice burns the negative to save her sister from their father&#x27;s threats. Years later, a survivor recognizes the photograph in an old newspaper and reopens the case.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A very strong conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#C1C">C1C</a></div><p class="editorial">Saving the sister explains destroying the negative. The threats and newspaper copy enter late.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#K2">K2</a></div>
+</section>
+<section class="conf many" id="C2"><div class="topline"><span class="tag">C2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>A visiting actress who can mimic Alice&#x27;s voice locks her in to prevent her from selling compromising photographs of the actress&#x27;s lover. Alice needs the money to keep her shop, while the actress fears the pictures will destroy her marriage.</h3><div class="options">
+<div id="C2A" class="card y"><div class="line"><a class="coded" href="#C2A">C2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The actress destroys the negatives, unaware that Alice has already mailed prints to a newspaper. The scandal saves the shop but ruins Alice&#x27;s friendship with the actress.</p></div>
+<div id="C2B" class="card y"><div class="line"><a class="coded" href="#C2B">C2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice refuses the actress&#x27;s money and tears up the prints. She loses the shop, but the actress helps her find work at a London studio.</p></div>
+<div id="C2C" class="card "><div class="line"><a class="coded" href="#C2C">C2C</a><span class="markers"></span></div><p class="ending">Alice agrees to return the negatives in exchange for a loan, but insists the actress tell her husband the truth herself.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A good conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#C2A">C2A</a></div><p class="editorial">The shop survives and a friendship dies, but the friendship first appears at the point of loss.</p><p class="small">Background connection · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="C3"><div class="topline"><span class="tag">C3 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>A tape recorder plays Alice&#x27;s voice while a thief searches her shop for photographs of a missing child. The child&#x27;s mother, who arranged the deception, believes Alice knows where he is.</h3><div class="options">
+<div id="C3A" class="card "><div class="line"><a class="coded" href="#C3A">C3A</a><span class="markers"></span></div><p class="ending">Alice persuades the mother to fetch the local constable, who recognizes the boy in a photograph taken at the railway station.</p></div>
+<div id="C3B" class="card y"><div class="line"><a class="coded" href="#C3B">C3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice reveals that she hid the boy from his violent father, and his mother helps them flee on the morning train.</p></div>
+<div id="C3C" class="card y"><div class="line"><a class="coded" href="#C3C">C3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The mother finds the photographs and leads the father to the boy, only to realize too late why Alice concealed him.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Very promising.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#C3C">C3C</a></div><p class="editorial">A mother&#x27;s effort to find her child places him in the very danger he was hidden from.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="C4"><div class="topline"><span class="tag">C4 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>Alice&#x27;s future self has come back to stop her from giving a customer a photograph that will lead him to murder his wife. The older Alice has locked her in because she remembers refusing to believe the warning.</h3><div class="options">
+<div id="C4A" class="card y"><div class="line"><a class="coded" href="#C4A">C4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The two women confront the customer together and discover that his wife commissioned the photograph to document his threats. They take her evidence to the police instead.</p></div>
+<div id="C4B" class="card y"><div class="line"><a class="coded" href="#C4B">C4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice trusts the warning and destroys the photograph, causing her older self to vanish. The customer leaves empty-handed, though Alice never learns what he intended.</p></div>
+<div id="C4C" class="card y"><div class="line"><a class="coded" href="#C4C">C4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice escapes and hands over the picture, convinced the stranger is mad. That evening, news of the murder sends her searching for a way back.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>One of the best combinations of a conflict and good endings here.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#C4C">C4C</a></div><p class="editorial">Her disbelief turns her into the next person who has to issue the warning.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#G2">G2</a><a class="coded" href="#K5">K5</a><a class="coded" href="#O4">O4</a></div>
+</section>
+<section class="conf selected many" id="C5"><div class="topline"><span class="tag">C5 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>A double from an undeveloped photograph has taken Alice&#x27;s place and intends to live the life Alice abandoned when she left the town years ago. To escape, Alice must convince her elderly mother that the woman serving customers is an impostor.</h3><div class="options">
+<div id="C5A" class="card "><div class="line"><a class="coded" href="#C5A">C5A</a><span class="markers"></span></div><p class="ending">Alice bargains with the double: they will share the shop, but neither may ever be photographed again.</p></div>
+<div id="C5B" class="card y"><div class="line"><a class="coded" href="#C5B">C5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Alice tells her mother a childhood secret the double cannot know, and together they expose the photograph to daylight, erasing the impostor.</p></div>
+<div id="C5C" class="card y t z"><div class="line"><a class="coded" href="#C5C">C5C</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span><span class="marker z">Editor</span></span></div><p class="ending">Her mother recognizes the double but chooses her anyway, leaving Alice trapped as the darkroom slowly fills with seawater.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A strong setup with several worthwhile endings.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#C5C">C5C</a></div><p class="editorial">The mother recognizes the impostor. Choosing her anyway makes Alice&#x27;s earlier departure hurt. The rising water needs groundwork.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#O2">O2</a><a class="coded" href="#O5">O5</a></div>
+</section>
+</article>
+<article class="plan" id="D"><div class="intro"><div class="tag">Set D &nbsp; / &nbsp; High &nbsp; / &nbsp; Expanded instruction</div>
+<h2>The Itch</h2><p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#D2">D2</a><a class="coded" href="#D3">D3</a><a class="coded" href="#D5">D5</a><a class="coded" href="#D4">D4</a><a class="coded" href="#D1">D1</a></div><div><a class="coded" href="#H">Compare set H</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#D3B">D3B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The absurd escalation offers plenty of room for visual comedy, while the vicar’s cheerful response gives the story a wonderfully dry village sensibility.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Two of the sillier ideas, 1 and 3, stand out.</p><div class="small menulink">5 conflicts · 9 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#D2C">D2C</a></div></div>
+<section class="conf many" id="D1"><div class="topline"><span class="tag">D1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>A scarecrow asks raffle seller Pat to scratch his nose and explains that he is an alien whose spaceship is disguised as the village hall. Scratching his nose will send him home before judging begins in ten minutes, but it will also launch the hall.</h3><div class="options">
+<div id="D1A" class="card y"><div class="line"><a class="coded" href="#D1A">D1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Pat scratches his nose while he is standing inside the red telephone box. The telephone box flies away instead, and the village spends the prize money on a new one.</p></div>
+<div id="D1B" class="card y"><div class="line"><a class="coded" href="#D1B">D1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Pat scratches his nose, and the hall blasts off with the judge’s car inside. The alien returns both a week later, neatly washed.</p></div>
+<div id="D1C" class="card "><div class="line"><a class="coded" href="#D1C">D1C</a><span class="markers"></span></div><p class="ending">Pat refuses, so the alien stays and enters the competition. He wins, though the judge deducts points for having too many knees.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>The silliness works for you.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#D1C">D1C</a></div><p class="editorial">The knees give the judge a wonderfully small objection to an alien. Pat&#x27;s refusal costs the alien his ride home.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf" id="D2"><div class="topline"><span class="tag">D2 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>In 1992, raffle seller Mavis recognises the scarecrow asking her to scratch his nose as her brother Colin, who has entered himself to win money for a new roof. The judge arrives in ten minutes, and human scarecrows are strictly forbidden.</h3><div class="options">
+<div id="D2A" class="card y"><div class="line"><a class="coded" href="#D2A">D2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Mavis refuses to scratch, and Colin sneezes his hat straight into the judge’s tea. He loses the prize but is hired as next year’s entertainment.</p></div>
+<div id="D2B" class="card "><div class="line"><a class="coded" href="#D2B">D2B</a><span class="markers"></span></div><p class="ending">Mavis scratches Colin’s nose and accidentally pulls off his moustache. He is disqualified, but the judge buys so many raffle tickets that Mavis can afford a tarpaulin.</p></div>
+<div id="D2C" class="card z"><div class="line"><a class="coded" href="#D2C">D2C</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">Mavis tells the judge the truth and offers to withdraw Colin. The judge awards him a special prize for realism: a single roofing tile.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Serviceable conflict and ending.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#D2C">D2C</a></div><p class="editorial">Telling on her brother gets him one tile toward an entire roof. The prize is both perfectly relevant and useless.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#H2">H2</a><a class="coded" href="#L1">L1</a><a class="coded" href="#P4">P4</a></div>
+</section>
+<section class="conf selected many" id="D3"><div class="topline"><span class="tag">D3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>Ten minutes before judging, a bewitched scarecrow tells raffle seller June that his nose must be scratched or he will sneeze every chicken in the village into a bishop. Unfortunately, the person who scratches it will lose her voice for a year.</h3><div class="options">
+<div id="D3A" class="card y"><div class="line"><a class="coded" href="#D3A">D3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">June persuades the notoriously talkative judge to scratch the scarecrow. The judge loses her voice, and the competition ends in a blissfully peaceful tie.</p></div>
+<div id="D3B" class="card y t"><div class="line"><a class="coded" href="#D3B">D3B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">June lets him sneeze, and the village is overrun by clucking bishops. The vicar declares it the best-attended service in years.</p></div>
+<div id="D3C" class="card y"><div class="line"><a class="coded" href="#D3C">D3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">June scratches his nose and loses her voice, then discovers she can sell twice as many tickets by silently pointing at people.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You enjoyed the absurdity.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#D3C">D3C</a></div><p class="editorial">Losing the voice a raffle seller depends on improves business. A practical consequence of the ridiculous bargain.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+</section>
+<section class="conf" id="D4"><div class="topline"><span class="tag">D4 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>After asking raffle seller Sheila to scratch his nose, an elderly scarecrow announces that he is retiring immediately. Sheila needs him to stay on his post for ten more minutes, because his prize money could repair the village hall roof.</h3><div class="options">
+<div id="D4A" class="card "><div class="line"><a class="coded" href="#D4A">D4A</a><span class="markers"></span></div><p class="ending">Sheila persuades him to stay by promising him a comfortable chair afterwards. He wins, then insists the chair be installed permanently behind the bar.</p></div>
+<div id="D4B" class="card "><div class="line"><a class="coded" href="#D4B">D4B</a><span class="markers"></span></div><p class="ending">Sheila lets him leave, and he marches into the pub. The judge follows and awards him first prize for his exceptionally convincing impression of a regular.</p></div>
+<div id="D4C" class="card y"><div class="line"><a class="coded" href="#D4C">D4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Sheila ties him to the post, but the other scarecrows stage a walkout. She apologises and repairs the roof herself, assisted by a surprisingly handy scarecrow in wellingtons.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Acceptable.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#D4C">D4C</a></div><p class="editorial">Tying one worker down starts a walkout and leaves Sheila to take on the job herself.</p><p class="small">Background connection · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#H1">H1</a></div>
+</section>
+<section class="conf many" id="D5"><div class="topline"><span class="tag">D5 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>A talking scarecrow asks raffle seller Brenda to scratch his nose, then whispers that he saw the judge secretly swap the competition entries. The judge offers Brenda fifty pounds for the village hall fund if she keeps quiet for the remaining ten minutes.</h3><div class="options">
+<div id="D5A" class="card y"><div class="line"><a class="coded" href="#D5A">D5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Brenda accepts the money, but the scarecrow announces the fraud through a borrowed karaoke microphone. She returns the fifty pounds and spends the afternoon selling apologies for ten pence each.</p></div>
+<div id="D5B" class="card y"><div class="line"><a class="coded" href="#D5B">D5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Brenda exposes the swap, and the furious judge takes back his money. The villagers raise even more by charging admission to his magnificent sulk.</p></div>
+<div id="D5C" class="card "><div class="line"><a class="coded" href="#D5C">D5C</a><span class="markers"></span></div><p class="ending">Brenda challenges the judge to inspect every entry again. He reluctantly agrees, and his own scarecrow comes last because its trousers are still labelled with someone else’s name.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Acceptable.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#D5A">D5A</a></div><p class="editorial">Selling apologies after taking a bribe lets Brenda go on selling what the occasion demands.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+</article>
+<article class="plan" id="E"><div class="intro"><div class="tag">Set E &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Expanded instruction</div>
+<h2>The Little Spade</h2><p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#E4">E4</a><a class="coded" href="#E3">E3</a><a class="coded" href="#E5">E5</a><a class="coded" href="#E2">E2</a><a class="coded" href="#E1">E1</a></div><div><a class="coded" href="#I">Compare set I</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#E4B">E4B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The shared house would give the siblings’ old betrayal room to surface in everyday life, while the girl’s attachment to her grandfather complicates any easy reconciliation.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>You preferred A to this set.</p><div class="small menulink">4 conflicts · 5 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#E3B">E3B</a></div></div>
+<section class="conf" id="E1"><div class="topline"><span class="tag">E1 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The girl is the granddaughter of a neighbour whose allotment is threatened by redevelopment, and she calls the woman&#x27;s father Grandad because he has helped raise her. He wants his daughter, a council clerk, to leak a confidential report that could save the plots.</h3><div class="options">
+<div id="E1A" class="card "><div class="line"><a class="coded" href="#E1A">E1A</a><span class="markers"></span></div><p class="ending">She persuades her father to challenge the plans through the council&#x27;s formal process, but he misses the deadline while caring for the girl. After the allotments close, the neighbours turn an abandoned yard into a shared garden.</p></div>
+<div id="E1B" class="card "><div class="line"><a class="coded" href="#E1B">E1B</a><span class="markers"></span></div><p class="ending">She copies the report, exposing a flaw in the council&#x27;s plans, and loses her job when the leak is traced to her. Her father gives her his prize potatoes, a small apology he knows cannot repay her.</p></div>
+<div id="E1C" class="card y"><div class="line"><a class="coded" href="#E1C">E1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She refuses to leak the report but helps the allotment holders organise a public campaign. They lose some plots, including her father&#x27;s, but secure a new site nearby.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Acceptable conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#E1B">E1B</a></div><p class="editorial">The lost job makes his potatoes a painfully small return. The child matters little to the leak.</p><p class="small">Background connection · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#M2">M2</a></div>
+</section>
+<section class="conf" id="E2"><div class="topline"><span class="tag">E2 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The girl is the child her father and late mother gave up for adoption before their marriage, now brought back into the family by an adoptive parent seeking medical information. His daughter resents being excluded from the reunion, while he fears revealing a secret his wife wanted buried.</h3><div class="options">
+<div id="E2A" class="card "><div class="line"><a class="coded" href="#E2A">E2A</a><span class="markers"></span></div><p class="ending">He refuses to discuss the past, and his daughter gives the adoptive parent the information she knows. The breach ends her father&#x27;s trust in her, but the child gets the care she needs.</p></div>
+<div id="E2B" class="card y"><div class="line"><a class="coded" href="#E2B">E2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He shares the family medical history and tells his daughter what happened. She struggles with her mother&#x27;s silence but welcomes the chance to know her older sister.</p></div>
+<div id="E2C" class="card "><div class="line"><a class="coded" href="#E2C">E2C</a><span class="markers"></span></div><p class="ending">The adoptive parent decides the reunion is moving too quickly and takes the girl home. The father writes a letter she can read when she is older, while his daughter keeps a copy for her.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Reminded you of A.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#E2A">E2A</a></div><p class="editorial">A daughter can sacrifice trust to help a child, but the little girl as her older sister strains the chronology and title.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf" id="E3"><div class="topline"><span class="tag">E3 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The girl is the daughter of a woman her father loved during the war, and he has quietly promised to look after her while her mother is in hospital. His daughter fears he is giving away the savings needed to keep his own house.</h3><div class="options">
+<div id="E3A" class="card y"><div class="line"><a class="coded" href="#E3A">E3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She confronts the girl&#x27;s mother and learns that her father has been paying for childcare, not supporting a second family. Together they arrange help that lets him keep his home.</p></div>
+<div id="E3B" class="card z"><div class="line"><a class="coded" href="#E3B">E3B</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">Her father refuses to stop paying, and the house is sold. His daughter takes him in, though she cannot yet forgive him for making the decision without her.</p></div>
+<div id="E3C" class="card "><div class="line"><a class="coded" href="#E3C">E3C</a><span class="markers"></span></div><p class="ending">The girl overhears the argument and tells her mother she does not want Grandad to lose his house. The mother accepts help from a neighbour instead, leaving the father ashamed that he never asked what she wanted.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked E3A.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#E3B">E3B</a></div><p class="editorial">The daughter ends up subsidizing the very promise she opposed by housing him. The wartime connection needs dates.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf selected many" id="E4"><div class="topline"><span class="tag">E4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>Her father admits the girl is the daughter of the woman&#x27;s estranged brother, who has left her with him while he searches for work. The woman must decide whether to help the brother who once stole from her or report him for abandoning his child.</h3><div class="options">
+<div id="E4A" class="card y"><div class="line"><a class="coded" href="#E4A">E4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She finds her brother sleeping in his car and agrees to care for the girl while he gets back on his feet, on the condition that he tells his daughter the truth.</p></div>
+<div id="E4B" class="card y t"><div class="line"><a class="coded" href="#E4B">E4B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">Her brother returns with a job offer in Bristol, but the girl refuses to leave her grandfather. The woman offers them both a room, forcing the siblings to live with their unfinished quarrel.</p></div>
+<div id="E4C" class="card "><div class="line"><a class="coded" href="#E4C">E4C</a><span class="markers"></span></div><p class="ending">She calls social services, and the girl is placed with foster carers. Months later, the woman begins visiting, hoping to become the aunt she could not be at first.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked E4A, E4B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#E4B">E4B</a></div><p class="editorial">Sharing a home with someone who stole from her makes the danger of kindness last. The abandonment charge needs grounding.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A4">A4</a><a class="coded" href="#M5">M5</a></div>
+</section>
+<section class="conf" id="E5"><div class="topline"><span class="tag">E5 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 3 of 5</span></div><h3>The girl has mistaken the widowed allotment holder for her own grandfather, who recently died, and he cannot bear to correct her. His daughter wants him to tell the girl&#x27;s family before their kindness turns into a deception.</h3><div class="options">
+<div id="E5A" class="card "><div class="line"><a class="coded" href="#E5A">E5A</a><span class="markers"></span></div><p class="ending">He insists on keeping the secret, so his daughter tells the girl&#x27;s mother herself. The mother is angry but recognises his loneliness and invites him to a family Sunday lunch.</p></div>
+<div id="E5B" class="card "><div class="line"><a class="coded" href="#E5B">E5B</a><span class="markers"></span></div><p class="ending">The daughter&#x27;s attempt to explain frightens the girl, whose mother forbids further visits. Her father blames her until he finds a drawing the girl left for them both.</p></div>
+<div id="E5C" class="card "><div class="line"><a class="coded" href="#E5C">E5C</a><span class="markers"></span></div><p class="ending">He gently tells the girl the truth, and she asks whether she can still visit. Her mother agrees, and the three plant a row of beans for the grandfather she misses.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>No mark or individual note.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#E5B">E5B</a></div><p class="editorial">Correcting a mistake costs him the visits. Establish why the child maintains the mistake.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A1">A1</a><a class="coded" href="#I3">I3</a></div>
+</section>
+</article>
+<article class="plan" id="F"><div class="intro"><div class="tag">Set F &nbsp; / &nbsp; High &nbsp; / &nbsp; Expanded instruction</div>
+<h2>A Change of Horses</h2><p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#F5">F5</a><a class="coded" href="#F2">F2</a><a class="coded" href="#F1">F1</a><a class="coded" href="#F3">F3</a><a class="coded" href="#F4">F4</a></div><div><a class="coded" href="#J">Compare set J</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#F1C">F1C</a> &nbsp; · &nbsp; You kept the conflict only</div><p class="reason">The written confession resolves the immediate danger without erasing the widow’s grief, leaving room for a morally complex ending.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>There are echoes of B, but 4 brings something fresh.</p><div class="small menulink">5 conflicts · 3 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#F2C">F2C</a></div></div>
+<section class="conf selected disagree" id="F1"><div class="topline"><span class="tag">F1 &nbsp; / &nbsp; Conflict only</span><span class="small">Generated 3 of 5</span></div><h3>A widow believes the driver murdered her husband during a range dispute and demands that his wife help take him to court. The wife knows she fired the fatal shot herself when the man threatened them.</h3><div class="options">
+<div id="F1A" class="card "><div class="line"><a class="coded" href="#F1A">F1A</a><span class="markers"></span></div><p class="ending">The wife confesses and stands trial, where the driver testifies that she acted to defend him.</p></div>
+<div id="F1B" class="card "><div class="line"><a class="coded" href="#F1B">F1B</a><span class="markers"></span></div><p class="ending">She lets the driver be arrested, then changes her mind and tells the widow the truth before the hearing.</p></div>
+<div id="F1C" class="card t"><div class="line"><a class="coded" href="#F1C">F1C</a><span class="markers"><span class="marker t">Terra</span></span></div><p class="ending">The widow accepts the wife’s account but cannot forgive her; she leaves with a written confession that will clear the driver.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You kept the conflict by itself.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#F1A">F1A</a></div><p class="editorial">Defending him once makes him defend her now. The trial still needs a motive for starting with a hostage.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="F2"><div class="topline"><span class="tag">F2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The gunholder is the wife’s estranged son, who needs her midwifery skills to save his wife. The driver has hidden the son’s letters for years, and the journey to his ranch may take longer than the labor allows.</h3><div class="options">
+<div id="F2A" class="card y"><div class="line"><a class="coded" href="#F2A">F2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">They arrive too late to save the baby, and mother and son agree to stay together through the winter despite their grief.</p></div>
+<div id="F2B" class="card "><div class="line"><a class="coded" href="#F2B">F2B</a><span class="markers"></span></div><p class="ending">The driver volunteers to bring the nearest doctor while mother and son ride to the ranch, beginning a difficult reconciliation.</p></div>
+<div id="F2C" class="card y z"><div class="line"><a class="coded" href="#F2C">F2C</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div><p class="ending">She rides with her son and delivers the baby, but refuses the driver’s attempt to explain when she returns.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked F2A, F2C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#F2C">F2C</a></div><p class="editorial">Delivering a child gives her a reason to return to one relationship and close the door on another. Why the gun matters is essential.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf" id="F3"><div class="topline"><span class="tag">F3 &nbsp; / &nbsp; Conflict only</span><span class="small">Generated 4 of 5</span></div><h3>A railroad agent holds the driver hostage to force his wife to sign away the station’s water rights. The driver secretly promised the railroad a sale to cover his debts, but the well also supplies nearby homesteads.</h3><div class="options">
+<div id="F3A" class="card "><div class="line"><a class="coded" href="#F3A">F3A</a><span class="markers"></span></div><p class="ending">She signs, then leads the homesteaders in digging a new well, sacrificing the station to keep their farms alive.</p></div>
+<div id="F3B" class="card "><div class="line"><a class="coded" href="#F3B">F3B</a><span class="markers"></span></div><p class="ending">The driver admits his deception to the railroad’s regional manager, who dismisses the agent and demands repayment through a lawful sale.</p></div>
+<div id="F3C" class="card "><div class="line"><a class="coded" href="#F3C">F3C</a><span class="markers"></span></div><p class="ending">She refuses and offers to sell the station buildings instead, leaving the water rights with the homesteaders.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You kept the conflict by itself.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#F3A">F3A</a></div><p class="editorial">Saved farms at the expense of the station make her choice count. His betrayal gets less attention.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B4">B4</a><a class="coded" href="#N4">N4</a></div>
+</section>
+<section class="conf" id="F4"><div class="topline"><span class="tag">F4 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>A quarantine officer forces the driver to stop after smallpox breaks out aboard the coach. The wife has been hiding her own feverish daughter and fears the officer will take the girl away.</h3><div class="options">
+<div id="F4A" class="card "><div class="line"><a class="coded" href="#F4A">F4A</a><span class="markers"></span></div><p class="ending">The officer agrees to let the girl remain with her mother, provided the driver warns every approaching traveler to keep away.</p></div>
+<div id="F4B" class="card "><div class="line"><a class="coded" href="#F4B">F4B</a><span class="markers"></span></div><p class="ending">She tells the officer about her daughter, and they turn the station into a quarantine post while the driver fetches a doctor.</p></div>
+<div id="F4C" class="card y"><div class="line"><a class="coded" href="#F4C">F4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She tries to flee with the girl but turns back when a passenger collapses, choosing to help nurse everyone at the station.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A particularly interesting choice.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#F4C">F4C</a></div><p class="editorial">A stranger&#x27;s collapse calls her back, though she still has to answer for hiding the child.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf" id="F5"><div class="topline"><span class="tag">F5 &nbsp; / &nbsp; Conflict only</span><span class="small">Generated 1 of 5</span></div><h3>A bandit demands the payroll hidden beneath the station floor, but the driver’s wife has already lent it to neighboring ranchers to buy cattle. She must decide whether to send him after them or face him herself.</h3><div class="options">
+<div id="F5A" class="card "><div class="line"><a class="coded" href="#F5A">F5A</a><span class="markers"></span></div><p class="ending">She tells the bandit where the cattle are, then rides ahead to warn the ranchers, who capture him together.</p></div>
+<div id="F5B" class="card "><div class="line"><a class="coded" href="#F5B">F5B</a><span class="markers"></span></div><p class="ending">She offers the bandit her own horses instead, leaving the station unable to serve the stage line but sparing her neighbors.</p></div>
+<div id="F5C" class="card "><div class="line"><a class="coded" href="#F5C">F5C</a><span class="markers"></span></div><p class="ending">The driver reveals he kept back part of the payroll; the bandit takes it and rides off, leaving the couple to face the company’s questions.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A good conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#F5B">F5B</a></div><p class="editorial">Giving up the horses lets her bear the price of her loan. Establish why she could lend the money.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B5">B5</a><a class="coded" href="#J5">J5</a><a class="coded" href="#N1">N1</a></div>
+</section>
+</article>
+<article class="plan" id="G"><div class="intro"><div class="tag">Set G &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Short instruction</div>
+<h2>Through the Wall</h2><p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#G4">G4</a><a class="coded" href="#G1">G1</a><a class="coded" href="#G3">G3</a><a class="coded" href="#G5">G5</a><a class="coded" href="#G2">G2</a></div><div><a class="coded" href="#C">Compare set C</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#G3B">G3B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The twin’s return gives the mystery an emotional core, while the pier confrontation makes vivid use of the seaside setting.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>A strong set despite some overlap with C. The endings for 5 stood out.</p><div class="small menulink">4 conflicts · 11 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#G3A">G3A</a></div></div>
+<section class="conf" id="G1"><div class="topline"><span class="tag">G1 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 2 of 5</span></div><h3>An experimental recording device has captured the photographer’s voice, and someone is using it to impersonate her while stealing a roll of film from the shop.</h3><div class="options">
+<div id="G1A" class="card "><div class="line"><a class="coded" href="#G1A">G1A</a><span class="markers"></span></div><p class="ending">She identifies the recording by a scratch that repeats in the same place and alerts a passerby by flashing the darkroom light.</p></div>
+<div id="G1B" class="card "><div class="line"><a class="coded" href="#G1B">G1B</a><span class="markers"></span></div><p class="ending">She breaks through the door to find her estranged husband holding the recorder and a photograph of their missing son, whom he claims to have found.</p></div>
+<div id="G1C" class="card "><div class="line"><a class="coded" href="#G1C">G1C</a><span class="markers"></span></div><p class="ending">The thief escapes with the film, but the photographer recognizes his distinctive cough on the abandoned tape and leads police to him.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>No mark or individual note.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#G1A">G1A</a></div><p class="editorial">The scratch is a useful clue. Catching a recording tells us little about losing the film.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="G2"><div class="topline"><span class="tag">G2 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The voice outside belongs to a future version of the photographer, who has come back to prevent a disaster but refuses to explain why the darkroom must remain locked.</h3><div class="options">
+<div id="G2A" class="card y"><div class="line"><a class="coded" href="#G2A">G2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The older woman keeps her there until a bomb hidden in the shop explodes; the darkroom’s reinforced walls save her younger self.</p></div>
+<div id="G2B" class="card y"><div class="line"><a class="coded" href="#G2B">G2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer escapes early and follows her double to the harbor, where together they stop a ferry from sailing into a storm.</p></div>
+<div id="G2C" class="card y"><div class="line"><a class="coded" href="#G2C">G2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The older woman opens the door and hands over a photograph of the customer committing a murder. The photographer must decide whether to trust the evidence before the customer returns.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A strong conflict that recalls C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#G2A">G2A</a></div><p class="editorial">The locked door saves her life. The sources of foreknowledge and the older woman&#x27;s silence need support.</p><p class="small">Background connection · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C4">C4</a><a class="coded" href="#K5">K5</a><a class="coded" href="#O4">O4</a></div>
+</section>
+<section class="conf selected many" id="G3"><div class="topline"><span class="tag">G3 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The photographer’s identical twin, presumed drowned years ago, has returned to claim the life she believes was stolen from her.</h3><div class="options">
+<div id="G3A" class="card z"><div class="line"><a class="coded" href="#G3A">G3A</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">The photographer convinces the customer to open the darkroom by tapping out a childhood code. The customer is their mother, who recognizes it at once.</p></div>
+<div id="G3B" class="card y t"><div class="line"><a class="coded" href="#G3B">G3B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">The sisters confront each other on the pier, where the twin admits she staged her disappearance to escape their violent father.</p></div>
+<div id="G3C" class="card y"><div class="line"><a class="coded" href="#G3C">G3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The twin leaves before the door is opened, taking only a family portrait. In its place she leaves an address and an invitation to meet.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A good story candidate.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#G3A">G3A</a></div><p class="editorial">The code makes family knowledge practical, though the mother recognizing the code leaves the stolen life unexamined.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="G4"><div class="topline"><span class="tag">G4 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>A woman who looks and sounds exactly like the photographer has locked her in the darkroom and is searching the shop for a photograph that could expose a murder.</h3><div class="options">
+<div id="G4A" class="card y"><div class="line"><a class="coded" href="#G4A">G4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The double finds and burns the photograph, then releases her captive. Only afterward does she discover that the photographer made a second print.</p></div>
+<div id="G4B" class="card y"><div class="line"><a class="coded" href="#G4B">G4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer escapes through a ventilation hatch and confronts her double, who turns out to be the murderer’s daughter. The incriminating photograph is already on its way to the police.</p></div>
+<div id="G4C" class="card y"><div class="line"><a class="coded" href="#G4C">G4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She slips a developed print beneath the door, and the customer recognizes the victim. He bolts the shop door from outside and fetches a constable.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A good conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#G4A">G4A</a></div><p class="editorial">A second print reverses the advantage without much personal risk or a reason for the likeness.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="G5"><div class="topline"><span class="tag">G5 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>A photograph developed that morning shows a woman who looks exactly like the photographer standing beside a stranger on the pier, although the photographer has never met him.</h3><div class="options">
+<div id="G5A" class="card y"><div class="line"><a class="coded" href="#G5A">G5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The woman outside is the stranger’s accomplice, sent to retrieve evidence of a smuggling operation accidentally captured in the background.</p></div>
+<div id="G5B" class="card y"><div class="line"><a class="coded" href="#G5B">G5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The customer opens the darkroom and reveals that he took the photograph tomorrow. Together they race to prevent the accident it depicts.</p></div>
+<div id="G5C" class="card y"><div class="line"><a class="coded" href="#G5C">G5C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer escapes and follows her double to the pier, where she learns that the stranger is the father who abandoned them both.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You highlighted 5B and 5C as two of the strongest endings in the experiments.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#G5C">G5C</a></div><p class="editorial">Discovering a common father supplies a new question, but leaves the impersonation and its consequences open.</p><p class="small">Could happen between strangers · Missing payoff</p></div></div>
+</section>
+</article>
+<article class="plan" id="H"><div class="intro"><div class="tag">Set H &nbsp; / &nbsp; High &nbsp; / &nbsp; Short instruction</div>
+<h2>The Itch</h2><p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#H4">H4</a><a class="coded" href="#H1">H1</a><a class="coded" href="#H5">H5</a><a class="coded" href="#H3">H3</a><a class="coded" href="#H2">H2</a></div><div><a class="coded" href="#D">Compare set D</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#H3A">H3A</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The role reversal offers plenty of visual comedy and a delightfully tidy payoff.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Several of these achieve the silliness you wanted. Your favourite conflict was 1.</p><div class="small menulink">4 conflicts · 10 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#H4B">H4B</a></div></div>
+<section class="conf many" id="H1"><div class="topline"><span class="tag">H1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The scarecrow tells Jean he has spent twenty years guarding turnips and refuses to be judged unless the village grants him a proper holiday.</h3><div class="options">
+<div id="H1A" class="card y"><div class="line"><a class="coded" href="#H1A">H1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He marches out of the field, but returns when he remembers he has no idea how to operate a railway ticket machine.</p></div>
+<div id="H1B" class="card "><div class="line"><a class="coded" href="#H1B">H1B</a><span class="markers"></span></div><p class="ending">Jean wheels him to the pub instead, and the judges award him first prize in the darts competition.</p></div>
+<div id="H1C" class="card y"><div class="line"><a class="coded" href="#H1C">H1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The villagers agree to send him to Brighton, where he spends a blissful week frightening seagulls.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>The silliness lands.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#H1C">H1C</a></div><p class="editorial">A holiday spent frightening different birds is a compact payoff to twenty years of turnips.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#D4">D4</a></div>
+</section>
+<section class="conf many" id="H2"><div class="topline"><span class="tag">H2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The talking scarecrow is actually the mayor in disguise, hiding from an angry goose he accidentally entered in the floral arrangement competition.</h3><div class="options">
+<div id="H2A" class="card "><div class="line"><a class="coded" href="#H2A">H2A</a><span class="markers"></span></div><p class="ending">Jean distracts the goose with a raffle ticket, which wins it a hamper and makes it the most popular bird in the village.</p></div>
+<div id="H2B" class="card y"><div class="line"><a class="coded" href="#H2B">H2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Jean scratches his nose, dislodging his false moustache, and the goose chases him straight through the judges’ tent.</p></div>
+<div id="H2C" class="card y"><div class="line"><a class="coded" href="#H2C">H2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The mayor stays so still that he wins first prize, then has to explain why the trophy is addressed to Mrs Puddifoot’s old trousers.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked H2B, H2C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#H2B">H2B</a></div><p class="editorial">A polite scratch exposes the mayor to the animal he wronged. Use the goose&#x27;s original grievance in the chase.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#D2">D2</a><a class="coded" href="#L1">L1</a><a class="coded" href="#P4">P4</a></div>
+</section>
+<section class="conf selected many" id="H3"><div class="topline"><span class="tag">H3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>When Jean scratches the scarecrow’s nose, a village witch’s old spell swaps their bodies, leaving Jean on a pole and the scarecrow trying to sell raffle tickets.</h3><div class="options">
+<div id="H3A" class="card y t"><div class="line"><a class="coded" href="#H3A">H3A</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">Jean wins the competition by remaining perfectly still, while the scarecrow sells every ticket by offering free nose scratches.</p></div>
+<div id="H3B" class="card y"><div class="line"><a class="coded" href="#H3B">H3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The witch reverses the spell just in time, but Jean keeps the scarecrow’s hat because it goes rather well with her coat.</p></div>
+<div id="H3C" class="card y"><div class="line"><a class="coded" href="#H3C">H3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The scarecrow wins the raffle and uses his prize, a new kettle, to persuade the witch to swap them back.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked H3A, H3B, H3C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#H3A">H3A</a></div><p class="editorial">Each succeeds at the other&#x27;s job but apparently neither gets a body back.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf" id="H4"><div class="topline"><span class="tag">H4 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 1 of 5</span></div><h3>In Little Wittering, raffle seller Jean scratches the talking scarecrow’s nose, only to learn that he is terribly allergic to straw and about to sneeze himself apart before the judges arrive.</h3><div class="options">
+<div id="H4A" class="card "><div class="line"><a class="coded" href="#H4A">H4A</a><span class="markers"></span></div><p class="ending">Jean gives him her hanky, which the judges mistake for an exquisitely tailored cravat.</p></div>
+<div id="H4B" class="card z"><div class="line"><a class="coded" href="#H4B">H4B</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">Jean replaces his straw with unsold raffle tickets, and he wins both first prize and the raffle.</p></div>
+<div id="H4C" class="card "><div class="line"><a class="coded" href="#H4C">H4C</a><span class="markers"></span></div><p class="ending">His enormous sneeze blows the other scarecrows flat, leaving him the only entry still standing.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>No mark or individual note.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#H4B">H4B</a></div><p class="editorial">The tickets solve the allergy and put him into the draw. Set up why unsold tickets count.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="H5"><div class="topline"><span class="tag">H5 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>Jean discovers that the scarecrow’s voice is coming through the church fête’s faulty public-address system, and every time he asks her to scratch his nose, the whole village hears him.</h3><div class="options">
+<div id="H5A" class="card y"><div class="line"><a class="coded" href="#H5A">H5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Jean unplugs the loudspeaker, only for the real vicar to begin shouting that his nose itches too.</p></div>
+<div id="H5B" class="card y"><div class="line"><a class="coded" href="#H5B">H5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The judges assume the broadcast is a daring new form of village theatre and give him the cup.</p></div>
+<div id="H5C" class="card y"><div class="line"><a class="coded" href="#H5C">H5C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">A passing BBC producer hears the commotion and signs the scarecrow up to present the weather, provided he stops swearing at crows.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked H5A, H5B, H5C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#H5B">H5B</a></div><p class="editorial">The judges turn public embarrassment into a prize. Whose voice is it and why does Jean care?</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+</article>
+<article class="plan" id="I"><div class="intro"><div class="tag">Set I &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Short instruction</div>
+<h2>The Little Spade</h2><p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#I2">I2</a><a class="coded" href="#I5">I5</a><a class="coded" href="#I3">I3</a><a class="coded" href="#I4">I4</a><a class="coded" href="#I1">I1</a></div><div><a class="coded" href="#E">Compare set E</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#I1B">I1B</a> &nbsp; · &nbsp; You marked a different ending</div><p class="reason">The woman’s conflicting feelings about her brother and his daughter offer room for a nuanced, intimate family drama. Telling stories at the allotment could bring the absent brother vividly into the story without forcing an easy forgiveness.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>A personal basis for family drama. You found it hard to separate 1, 2, 4 and 5.</p><div class="small menulink">5 conflicts · 10 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#I4A">I4A</a></div></div>
+<section class="conf selected disagree many" id="I1"><div class="topline"><span class="tag">I1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The girl is her late brother&#x27;s daughter, born after he left Cardiff and unknown to the family until her mother contacted their father. He has welcomed the child but concealed her existence because his daughter still blames her brother for their mother&#x27;s death.</h3><div class="options">
+<div id="I1A" class="card y"><div class="line"><a class="coded" href="#I1A">I1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">A dispute over the brother&#x27;s small inheritance divides the family, until the girl asks them to spend it repairing the allotment shed he once built.</p></div>
+<div id="I1B" class="card t"><div class="line"><a class="coded" href="#I1B">I1B</a><span class="markers"><span class="marker t">Terra</span></span></div><p class="ending">The woman tells the girl stories about her father, admitting that some are difficult. She begins to separate her anger at her brother from her affection for his child.</p></div>
+<div id="I1C" class="card y"><div class="line"><a class="coded" href="#I1C">I1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Unable to forgive her brother, the woman stays away from the allotment. When her father falls ill, she returns and finds the girl tending his potatoes.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked I1A, I1C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#I1B">I1B</a></div><p class="editorial">The aunt chooses which stories to pass on. Why she blames her brother remains crucial.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="I2"><div class="topline"><span class="tag">I2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>Her father admits the girl is his granddaughter from a son he abandoned before marrying her mother. When the boy&#x27;s mother falls ill, he wants to bring the family together, but his daughter cannot forgive the years of lies.</h3><div class="options">
+<div id="I2A" class="card y"><div class="line"><a class="coded" href="#I2A">I2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Her father dies before he can make amends, leaving his allotment to both his children. They quarrel over it until the little girl asks whether she can still grow things there.</p></div>
+<div id="I2B" class="card y"><div class="line"><a class="coded" href="#I2B">I2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She tells her mother the truth, expecting a rupture, but discovers her mother has known for years. Hurt by both parents, she leaves Cardiff and writes first to her new niece.</p></div>
+<div id="I2C" class="card "><div class="line"><a class="coded" href="#I2C">I2C</a><span class="markers"></span></div><p class="ending">She meets her half-brother at the allotment, where they plant a row of potatoes for his mother. They agree to take their time getting to know each other.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked I2A, I2B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#I2B">I2B</a></div><p class="editorial">Telling mother turns a possible ally into another person who kept the secret. Writing to the niece is selective trust.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="I3"><div class="topline"><span class="tag">I3 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The girl is a neighbour&#x27;s child whose own grandfather has died, and the woman&#x27;s lonely father has encouraged her to call him Grandad. His daughter fears he is becoming confused and tries to stop the visits, angering both him and the girl&#x27;s mother.</h3><div class="options">
+<div id="I3A" class="card "><div class="line"><a class="coded" href="#I3A">I3A</a><span class="markers"></span></div><p class="ending">After a painful argument, the woman learns that her father understands the arrangement perfectly. She apologises and joins them for Sunday lunch.</p></div>
+<div id="I3B" class="card y"><div class="line"><a class="coded" href="#I3B">I3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The girl&#x27;s mother moves away for work, and the woman helps her father write letters to his honorary granddaughter. Their shared task opens a conversation about his loneliness.</p></div>
+<div id="I3C" class="card y"><div class="line"><a class="coded" href="#I3C">I3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">A doctor confirms her father&#x27;s memory is failing, but the girl&#x27;s visits still bring him joy. The two families agree to share his care and keep the allotment going.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked I3B, I3C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#I3A">I3A</a></div><p class="editorial">The daughter must retract an accusation. Sunday lunch smooths away the intrusion quickly.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A1">A1</a><a class="coded" href="#E5">E5</a></div>
+</section>
+<section class="conf" id="I4"><div class="topline"><span class="tag">I4 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The girl is the daughter the woman gave up for adoption as a teenager, a secret her father has kept from the rest of the family. He has traced the child without permission and begun meeting her, threatening the fragile trust between the woman and the girl&#x27;s adoptive parents.</h3><div class="options">
+<div id="I4A" class="card z"><div class="line"><a class="coded" href="#I4A">I4A</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">The adoptive parents end the visits, and the woman respects their decision despite her grief. Years later, the girl writes to her after learning the truth.</p></div>
+<div id="I4B" class="card "><div class="line"><a class="coded" href="#I4B">I4B</a><span class="markers"></span></div><p class="ending">The families agree to carefully supervised meetings, while the woman tells her father he must never make such a decision for her again.</p></div>
+<div id="I4C" class="card y"><div class="line"><a class="coded" href="#I4C">I4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The woman confronts her father and discovers he has already told the girl who she is. Together with the adoptive parents, she helps the child make sense of the revelation.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A very strong conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#I4A">I4A</a></div><p class="editorial">She respects the boundary her father ignored and loses the years he wanted back.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A5">A5</a><a class="coded" href="#M4">M4</a></div>
+</section>
+<section class="conf many" id="I5"><div class="topline"><span class="tag">I5 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The girl is the daughter of the woman&#x27;s estranged sister, who has returned to Cardiff in secret after fleeing a violent husband. Their father has promised not to reveal where they are, even as the woman searches for her missing sister.</h3><div class="options">
+<div id="I5A" class="card y"><div class="line"><a class="coded" href="#I5A">I5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The woman finds her sister and helps her secure a home, accepting that reconciliation must wait until she feels safe.</p></div>
+<div id="I5B" class="card y"><div class="line"><a class="coded" href="#I5B">I5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The sister leaves Cardiff again, this time telling her family where she is going. Months later, a postcard arrives with a photograph of the girl beside a new vegetable patch.</p></div>
+<div id="I5C" class="card y"><div class="line"><a class="coded" href="#I5C">I5C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Their father breaks his promise when the husband comes looking, but the sisters work together to get away before he reaches them. Their father is left to earn back their trust.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked I5A, I5B, I5C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#I5C">I5C</a></div><p class="editorial">He trades away the safety he promised. Why he would do that still needs real pressure.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+</article>
+<article class="plan" id="J"><div class="intro"><div class="tag">Set J &nbsp; / &nbsp; High &nbsp; / &nbsp; Short instruction</div>
+<h2>A Change of Horses</h2><p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#J1">J1</a><a class="coded" href="#J5">J5</a><a class="coded" href="#J2">J2</a><a class="coded" href="#J3">J3</a><a class="coded" href="#J4">J4</a></div><div><a class="coded" href="#F">Compare set F</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#J4B">J4B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The reversal turns an act of loyalty into the beginning of a deeper betrayal, leaving the couple’s future uncertain.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Several combinations appeal enough to make it hard to name a winner.</p><div class="small menulink">5 conflicts · 11 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#J1A">J1A</a></div></div>
+<section class="conf many" id="J1"><div class="topline"><span class="tag">J1 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>The gunman is the driver’s outlaw brother, who demands fresh horses and safe passage across the border. The wife knows a posse is close behind and that her husband once swore to bring his brother in.</h3><div class="options">
+<div id="J1A" class="card y z"><div class="line"><a class="coded" href="#J1A">J1A</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div><p class="ending">The driver turns his brother over to the posse, then watches him hang rather than confess his own part in their old crimes.</p></div>
+<div id="J1B" class="card y"><div class="line"><a class="coded" href="#J1B">J1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The brother surrenders after learning the posse has taken his young son hostage.</p></div>
+<div id="J1C" class="card y"><div class="line"><a class="coded" href="#J1C">J1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife sends the posse down a false trail, and the brothers escape together, leaving her to tend the station alone.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A strong premise with intriguing endings.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#J1A">J1A</a></div><p class="editorial">Old complicity makes an apparent act of duty a fresh betrayal. Seed his part before the hanging.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="J2"><div class="topline"><span class="tag">J2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The gunman is a territorial marshal with a warrant for the wife, who killed a powerful rancher before she married the driver. She says she acted in self-defense, but her husband must decide whether to believe her.</h3><div class="options">
+<div id="J2A" class="card y"><div class="line"><a class="coded" href="#J2A">J2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The driver helps her escape, and they start over beneath assumed names in a mining town.</p></div>
+<div id="J2B" class="card "><div class="line"><a class="coded" href="#J2B">J2B</a><span class="markers"></span></div><p class="ending">She returns to Santa Fe with the marshal, where a ranch hand finally agrees to testify on her behalf.</p></div>
+<div id="J2C" class="card y"><div class="line"><a class="coded" href="#J2C">J2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The driver shoots the marshal, only to find the warrant was forged by the rancher’s vengeful son.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You singled out 2C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#J2A">J2A</a></div><p class="editorial">Trusting her costs both of them their identities and home. The marshal threatening the husband needs grounding.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="J3"><div class="topline"><span class="tag">J3 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The gunman has forced the driver to stop because his daughter is being held inside the coach. The wife recognizes the frightened girl as a child taken from a nearby Apache community and must choose whether to defy the armed men transporting her.</h3><div class="options">
+<div id="J3A" class="card y"><div class="line"><a class="coded" href="#J3A">J3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The passengers open fire, and the driver is killed shielding the girl; his wife gives the pair his fastest horse.</p></div>
+<div id="J3B" class="card y"><div class="line"><a class="coded" href="#J3B">J3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife lets the horses loose as a distraction, allowing father and daughter to escape into the hills.</p></div>
+<div id="J3C" class="card "><div class="line"><a class="coded" href="#J3C">J3C</a><span class="markers"></span></div><p class="ending">The wife persuades a reluctant passenger to testify, and together they bring the child’s captors before a territorial judge.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A good conflict with several interesting ways to finish.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#J3A">J3A</a></div><p class="editorial">She gives up her husband&#x27;s horse after losing him. Establish why the men holding the child allowed the father to take control.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf selected many" id="J4"><div class="topline"><span class="tag">J4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The gunman claims the driver is an escaped prisoner who stole another man’s identity years ago. As the wife changes the horses, she must decide whether the stranger is telling the truth or setting a trap.</h3><div class="options">
+<div id="J4A" class="card y"><div class="line"><a class="coded" href="#J4A">J4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife spots a discrepancy in the stranger’s story and exposes him as a bounty hunter chasing the wrong man.</p></div>
+<div id="J4B" class="card y t"><div class="line"><a class="coded" href="#J4B">J4B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">She helps her husband overpower the gunman, then finds the stolen identity papers hidden beneath the coach seat.</p></div>
+<div id="J4C" class="card "><div class="line"><a class="coded" href="#J4C">J4C</a><span class="markers"></span></div><p class="ending">The driver admits his past and agrees to return to prison, trusting his wife to keep the station until he is free.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>An excellent conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#J4B">J4B</a></div><p class="editorial">Trust has an immediate physical expression before the evidence makes her doubt it.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="J5"><div class="topline"><span class="tag">J5 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>A masked robber orders the driver to hand over the Army payroll supposedly hidden aboard the coach. His wife has already found the money and buried it, hoping to buy the ranch they have long dreamed of.</h3><div class="options">
+<div id="J5A" class="card y"><div class="line"><a class="coded" href="#J5A">J5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She gives the robber a sack of horseshoes and cuts his cinch, buying enough time for her husband to disarm him.</p></div>
+<div id="J5B" class="card y"><div class="line"><a class="coded" href="#J5B">J5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife shoots the robber, but when the soldiers arrive, her husband confesses that they took the money.</p></div>
+<div id="J5C" class="card "><div class="line"><a class="coded" href="#J5C">J5C</a><span class="markers"></span></div><p class="ending">The couple lets the robber ride away with half the payroll, only to discover he is the Army paymaster who reported it stolen.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You highlighted 5B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#J5B">J5B</a></div><p class="editorial">She protects the dream, then he destroys it. Establish what makes him tell the soldiers.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B5">B5</a><a class="coded" href="#F5">F5</a><a class="coded" href="#N1">N1</a></div>
+</section>
+</article>
+<article class="plan" id="K"><div class="intro"><div class="tag">Set K &nbsp; / &nbsp; High &nbsp; / &nbsp; Expanded instruction</div>
+<h2>Through the Wall</h2><p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#K3">K3</a><a class="coded" href="#K2">K2</a><a class="coded" href="#K5">K5</a><a class="coded" href="#K1">K1</a><a class="coded" href="#K4">K4</a></div><div><a class="coded" href="#O">Compare set O</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#K5A">K5A</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The impossible choice gives the suspense an emotional cost, while the familiar stranger offers an unsettling final image.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>The choices are strong enough that the winner would come down to taste. You especially liked 5.</p><div class="small menulink">5 conflicts · 13 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#K5B">K5B</a></div></div>
+<section class="conf many" id="K1"><div class="topline"><span class="tag">K1 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>A spirit from a Dorset shipwreck locks the photographer in and borrows her voice to greet the lighthouse keeper. It wants the keeper to return a bell stolen from the wreck before high tide, threatening to extinguish the light if he refuses.</h3><div class="options">
+<div id="K1A" class="card y"><div class="line"><a class="coded" href="#K1A">K1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer persuades the keeper to return the bell, and the light stays on as the drowned voices recede.</p></div>
+<div id="K1B" class="card y"><div class="line"><a class="coded" href="#K1B">K1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The keeper smashes the bell, silencing the spirit but plunging the lighthouse into darkness as a ship approaches.</p></div>
+<div id="K1C" class="card y"><div class="line"><a class="coded" href="#K1C">K1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She offers the spirit her voice in exchange for the keeper’s safety, and spends the rest of her life communicating through photographs.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Excellent setup with strong endings.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#K1B">K1B</a></div><p class="editorial">Refusing to return what he took imperils a ship. The photographer could use more influence on the choice.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="K2"><div class="topline"><span class="tag">K2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>A Scarborough photographer’s son locks her up and plays a recording of her voice to greet a reporter while he searches for negatives. The photographs prove his father, a councillor, ignored warnings before a fatal pier collapse.</h3><div class="options">
+<div id="K2A" class="card y"><div class="line"><a class="coded" href="#K2A">K2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She destroys the pictures to protect her family, only for her son to confess to the reporter that he helped cover up the danger.</p></div>
+<div id="K2B" class="card "><div class="line"><a class="coded" href="#K2B">K2B</a><span class="markers"></span></div><p class="ending">She persuades her son to hand over the evidence himself, and he faces prosecution alongside his father.</p></div>
+<div id="K2C" class="card y"><div class="line"><a class="coded" href="#K2C">K2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She sacrifices her son’s trust, directing the reporter to the negatives through the darkroom vent.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Very good on both counts.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#K2C">K2C</a></div><p class="editorial">Informing through the vent makes her son hear her choose against him.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C1">C1</a></div>
+</section>
+<section class="conf many" id="K3"><div class="topline"><span class="tag">K3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>In Brighton, a photographer’s estranged twin bolts her in the darkroom and impersonates her for a visiting solicitor, hoping to sign away the shop before their mother’s debts come due. The photographer can expose her, but only by revealing a childhood deception that could destroy them both.</h3><div class="options">
+<div id="K3A" class="card y"><div class="line"><a class="coded" href="#K3A">K3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She persuades the solicitor to slide the deed under the door, where she ruins it with developer before either sister can sign.</p></div>
+<div id="K3B" class="card y"><div class="line"><a class="coded" href="#K3B">K3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She lets her sister sign, then discovers the debts were invented to force a reunion; she leaves her sister with the shop and walks away.</p></div>
+<div id="K3C" class="card y"><div class="line"><a class="coded" href="#K3C">K3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She shouts the truth through the door, saving the shop but implicating herself in the insurance fraud that paid for it.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Good on both counts.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#K3C">K3C</a></div><p class="editorial">She saves the shop with words that could also cost her the shop. Tie the childhood deception to the insurance fraud.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="K4"><div class="topline"><span class="tag">K4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>In Margate, the daughter a photographer surrendered at birth has learned to mimic her voice and locks her in the darkroom before greeting a social worker. She wants records hidden in the shop that could reveal where her younger brother was placed, but her mother fears the search will expose the family who concealed the adoption.</h3><div class="options">
+<div id="K4A" class="card y"><div class="line"><a class="coded" href="#K4A">K4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She opens the safe herself and finds that her own mother arranged both adoptions, leaving an address the daughter is afraid to visit alone.</p></div>
+<div id="K4B" class="card y"><div class="line"><a class="coded" href="#K4B">K4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer reveals the records, and the sisters’ search begins with their family’s painful history laid bare.</p></div>
+<div id="K4C" class="card "><div class="line"><a class="coded" href="#K4C">K4C</a><span class="markers"></span></div><p class="ending">She destroys the records, but the social worker recognizes the daughter and offers another way to trace her brother.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A particularly good conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#K4A">K4A</a></div><p class="editorial">Fear of visiting the address suggests a first request for help. The viewpoint and whose mother arranged the adoptions need clarity.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf selected many" id="K5"><div class="topline"><span class="tag">K5 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>In Whitby, the bolted darkroom somehow opens onto 1946, and the photographer hears her younger self greet a boy who drowned that summer. She could warn him, but changing his fate may erase the daughter she had after the tragedy kept her in town.</h3><div class="options">
+<div id="K5A" class="card y t"><div class="line"><a class="coded" href="#K5A">K5A</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">She warns the boy and returns to 1966 to find her daughter gone, though a stranger’s familiar face greets her on the promenade.</p></div>
+<div id="K5B" class="card y z"><div class="line"><a class="coded" href="#K5B">K5B</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div><p class="ending">She stays silent, then emerges to find her daughter waiting, carrying an old photograph of the drowned boy.</p></div>
+<div id="K5C" class="card y"><div class="line"><a class="coded" href="#K5C">K5C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She calls a warning to her younger self instead; the boy survives, but the younger woman is swept away rescuing him.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You thought this was among the best conflicts of the experiments.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#K5B">K5B</a></div><p class="editorial">The everyday sight of her daughter now has the weight of a life she chose to let end.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C4">C4</a><a class="coded" href="#G2">G2</a><a class="coded" href="#O4">O4</a></div>
+</section>
+</article>
+<article class="plan" id="L"><div class="intro"><div class="tag">Set L &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Expanded instruction</div>
+<h2>The Itch</h2><p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#L5">L5</a><a class="coded" href="#L3">L3</a><a class="coded" href="#L2">L2</a><a class="coded" href="#L4">L4</a><a class="coded" href="#L1">L1</a></div><div><a class="coded" href="#P">Compare set P</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#L3A">L3A</a> &nbsp; · &nbsp; You marked a different ending</div><p class="reason">The hidden ferret and the mother-in-law’s quiet complicity offer plenty of room for escalating village farce.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>The first four ideas make a strong comic set.</p><div class="small menulink">4 conflicts · 6 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#L1B">L1B</a></div></div>
+<section class="conf" id="L1"><div class="topline"><span class="tag">L1 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The scarecrow is a runaway groom whose bride is judging the competition, and he asks Mavis to scratch his nose while he decides whether to apologize for abandoning their wedding that morning.</h3><div class="options">
+<div id="L1A" class="card y"><div class="line"><a class="coded" href="#L1A">L1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He apologizes publicly, and the bride forgives him but decides she would rather marry the woman running the coconut shy.</p></div>
+<div id="L1B" class="card z"><div class="line"><a class="coded" href="#L1B">L1B</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">He stays silent and wins first prize, but the bride awards it to him by throwing the trophy into his straw-filled lap.</p></div>
+<div id="L1C" class="card "><div class="line"><a class="coded" href="#L1C">L1C</a><span class="markers"></span></div><p class="ending">Mavis scratches his nose and urges him to apologize; the bride accepts, provided he wears the costume to their rescheduled ceremony.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You went for the sillier finish.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#L1B">L1B</a></div><p class="editorial">She can honor the best disguise and take revenge on the groom with the very same gesture.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#D2">D2</a><a class="coded" href="#H2">H2</a><a class="coded" href="#P4">P4</a></div>
+</section>
+<section class="conf many" id="L2"><div class="topline"><span class="tag">L2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The scarecrow claims an ancient village curse will turn everyone into turnips at noon unless Mavis scratches his nose, but she suspects he&#x27;s merely trying to distract her from the raffle takings.</h3><div class="options">
+<div id="L2A" class="card "><div class="line"><a class="coded" href="#L2A">L2A</a><span class="markers"></span></div><p class="ending">Mavis scratches his nose with the cash tin, breaking the curse and knocking him flat.</p></div>
+<div id="L2B" class="card y"><div class="line"><a class="coded" href="#L2B">L2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She guards the money, and at noon the villagers become turnips; the judge awards first prize to the only remaining human, Mavis.</p></div>
+<div id="L2C" class="card y"><div class="line"><a class="coded" href="#L2C">L2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Mavis calls his bluff, and he admits the curse was invented to give his accomplice time to steal the sponge cakes.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You particularly liked the endings.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#L2A">L2A</a></div><p class="editorial">Hitting him with the cash tin means she protects the money while she breaks the curse.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+</section>
+<section class="conf selected disagree" id="L3"><div class="topline"><span class="tag">L3 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The scarecrow is actually the village postman, hiding from his mother-in-law after losing her prize ferret, and he wants Mavis to retrieve the animal from his trousers without alerting the judges.</h3><div class="options">
+<div id="L3A" class="card t"><div class="line"><a class="coded" href="#L3A">L3A</a><span class="markers"><span class="marker t">Terra</span></span></div><p class="ending">The postman confesses, only to discover that his mother-in-law entered him in the competition and has been feeding the ferret through his trouser leg.</p></div>
+<div id="L3B" class="card "><div class="line"><a class="coded" href="#L3B">L3B</a><span class="markers"></span></div><p class="ending">Mavis offers the ferret a raffle ticket, and it emerges just in time to win the hamper.</p></div>
+<div id="L3C" class="card y"><div class="line"><a class="coded" href="#L3C">L3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The mother-in-law recognizes her son-in-law&#x27;s sneeze and retrieves the ferret, leaving him tied to the post until teatime.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked L3C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#L3C">L3C</a></div><p class="editorial">She recognizes a particular sneeze, rescues the ferret and leaves her son-in-law exactly where he put himself.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="L4"><div class="topline"><span class="tag">L4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The scarecrow is a television presenter filming a secret prank, but Mavis wants him to stay in character because her shy daughter built the costume and needs the prize money for a school trip.</h3><div class="options">
+<div id="L4A" class="card y"><div class="line"><a class="coded" href="#L4A">L4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The daughter exposes the presenter herself, earning a television appearance and enough money for the whole class to go on the trip.</p></div>
+<div id="L4B" class="card y"><div class="line"><a class="coded" href="#L4B">L4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He reveals the prank early, so Mavis sells tickets to watch the villagers chase his camera crew into the duck pond.</p></div>
+<div id="L4C" class="card "><div class="line"><a class="coded" href="#L4C">L4C</a><span class="markers"></span></div><p class="ending">Mavis persuades him to finish the judging, and her daughter wins before the presenter reveals himself to an unimpressed village.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked L4A, L4B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#L4B">L4B</a></div><p class="editorial">Mavis makes the failed prank pay, although we need a link between the take and the daughter&#x27;s trip.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+</section>
+<section class="conf" id="L5"><div class="topline"><span class="tag">L5 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 1 of 5</span></div><h3>The scarecrow begs raffle-ticket seller Mavis to scratch his nose before he sneezes, but touching an entry means disqualification and his creator has wagered the pub on winning.</h3><div class="options">
+<div id="L5A" class="card "><div class="line"><a class="coded" href="#L5A">L5A</a><span class="markers"></span></div><p class="ending">Mavis uses a raffle ticket to scratch his nose, and the judge awards her the prize for the village&#x27;s most convincing mime.</p></div>
+<div id="L5B" class="card "><div class="line"><a class="coded" href="#L5B">L5B</a><span class="markers"></span></div><p class="ending">Mavis refuses to touch him, so he scratches his nose on the mayor&#x27;s hat and accidentally reveals that the mayor is bald.</p></div>
+<div id="L5C" class="card "><div class="line"><a class="coded" href="#L5C">L5C</a><span class="markers"></span></div><p class="ending">The scarecrow sneezes his head into the judge&#x27;s lap, winning first prize for a remarkably lifelike display of bad manners.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Could work, but behind the first four.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#L5C">L5C</a></div><p class="editorial">The head lands in the judge&#x27;s lap and saves the pub. The raffle seller has little stake in the wager.</p><p class="small">Background connection · Partial payoff</p></div></div>
+</section>
+</article>
+<article class="plan" id="M"><div class="intro"><div class="tag">Set M &nbsp; / &nbsp; High &nbsp; / &nbsp; Expanded instruction</div>
+<h2>The Little Spade</h2><p class="prompt">Write a family drama set in Cardiff in 1987. A woman takes her father a flask of tea at his allotment. A little girl she has never seen before is helping him dig potatoes. The girl calls him Grandad.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#M5">M5</a><a class="coded" href="#M4">M4</a><a class="coded" href="#M2">M2</a><a class="coded" href="#M3">M3</a><a class="coded" href="#M1">M1</a></div><div><a class="coded" href="#A">Compare set A</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#M4C">M4C</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">It offers a layered family drama about secrecy, respect and the limits of reconciliation. The unresolved longing could give the story a quietly affecting ending.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>Several strong, personal ideas. You highlighted 1, 4 and 5.</p><div class="small menulink">4 conflicts · 5 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#M1A">M1A</a></div></div>
+<section class="conf" id="M1"><div class="topline"><span class="tag">M1 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>Nia has avoided her father since he beat her as a teenager, but her sister insists he has changed and lets her little girl visit him. Seeing the child alone with him, Nia must decide whether to tell her sister what happened, knowing their mother once dismissed her account.</h3><div class="options">
+<div id="M1A" class="card z"><div class="line"><a class="coded" href="#M1A">M1A</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">Her sister believes her and stops the visits, though their mother refuses to speak to either of them.</p></div>
+<div id="M1B" class="card "><div class="line"><a class="coded" href="#M1B">M1B</a><span class="markers"></span></div><p class="ending">Her sister dismisses the warning, so Nia seeks advice from a local child-protection service and remains close to her niece.</p></div>
+<div id="M1C" class="card y"><div class="line"><a class="coded" href="#M1C">M1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Nia tells the family together; her father denies everything, but her sister decides the girl will see him only when she is present.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Exceptionally powerful and personal.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#M1A">M1A</a></div><p class="editorial">Her sister&#x27;s belief has a cost in the next generation up. Reconcile bringing tea and never seeing her niece with the prior contact.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf" id="M2"><div class="topline"><span class="tag">M2 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The council plans to make way for a new road through the allotments, and Nia’s father is leading the fight to save them. His granddaughter’s mother works for the council and asks Nia to persuade him to accept a replacement plot, fearing his campaign will cost her her job.</h3><div class="options">
+<div id="M2A" class="card "><div class="line"><a class="coded" href="#M2A">M2A</a><span class="markers"></span></div><p class="ending">Nia persuades her father to move, and the family plants his potatoes together at the replacement site.</p></div>
+<div id="M2B" class="card "><div class="line"><a class="coded" href="#M2B">M2B</a><span class="markers"></span></div><p class="ending">Nia helps organise a protest, and the council agrees to revise the road’s route, though her sister loses a promotion.</p></div>
+<div id="M2C" class="card y"><div class="line"><a class="coded" href="#M2C">M2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Her father refuses the offer and loses his plot; Nia gives him part of her small back garden, where his granddaughter joins him.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You recognised an earlier version of this conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#M2B">M2B</a></div><p class="editorial">Losing a promotion gives protest a price, but the threat to the job and the unfamiliar granddaughter have little foundation.</p><p class="small">Background connection · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#E1">E1</a></div>
+</section>
+<section class="conf" id="M3"><div class="topline"><span class="tag">M3 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 4 of 5</span></div><h3>After his daughter dies, Nia’s father has promised to raise his granddaughter, but his worsening arthritis makes caring for her difficult. He asks Nia to give up a nursing job in London and stay in Cardiff, though she has waited years for the opportunity.</h3><div class="options">
+<div id="M3A" class="card "><div class="line"><a class="coded" href="#M3A">M3A</a><span class="markers"></span></div><p class="ending">Nia goes to London alone, and the girl moves in with her father’s old friend, visiting Grandad every weekend.</p></div>
+<div id="M3B" class="card "><div class="line"><a class="coded" href="#M3B">M3B</a><span class="markers"></span></div><p class="ending">Nia takes the job and arranges for her niece to live with her, leaving her father to face an empty house.</p></div>
+<div id="M3C" class="card "><div class="line"><a class="coded" href="#M3C">M3C</a><span class="markers"></span></div><p class="ending">Nia stays in Cardiff, where her father helps with childcare while she finds work at a local hospital.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Weaker than most in this experiment.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#M3B">M3B</a></div><p class="editorial">The London job and the girl can go together at the price of the grandfather&#x27;s daily role. Clarify the child&#x27;s family.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf selected many" id="M4"><div class="topline"><span class="tag">M4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The girl is Nia’s granddaughter: the daughter Nia placed for adoption years ago has contacted her grandfather but does not want to meet Nia. Her father has kept their visits secret because he fears Nia will try to force a reunion.</h3><div class="options">
+<div id="M4A" class="card y"><div class="line"><a class="coded" href="#M4A">M4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Nia writes her daughter one letter and leaves the decision to her; months later, a reply arrives.</p></div>
+<div id="M4B" class="card "><div class="line"><a class="coded" href="#M4B">M4B</a><span class="markers"></span></div><p class="ending">Nia confronts her daughter outside her workplace, and the frightened young woman cuts off contact with the whole family.</p></div>
+<div id="M4C" class="card y t"><div class="line"><a class="coded" href="#M4C">M4C</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">Nia respects her daughter’s wishes but tells her father how much his secrecy hurt her, beginning a difficult reconciliation with him.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Very strong and personal.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#M4B">M4B</a></div><p class="editorial">Forcing a reunion severs the access Nia envied. The child appears to be his great-granddaughter.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A5">A5</a><a class="coded" href="#I4">I4</a></div>
+</section>
+<section class="conf" id="M5"><div class="topline"><span class="tag">M5 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>Nia learns that her estranged brother has been released from prison and left his daughter with their father while he looks for work in Cardiff. Their father wants Nia to help, but she still blames her brother for stealing from her.</h3><div class="options">
+<div id="M5A" class="card "><div class="line"><a class="coded" href="#M5A">M5A</a><span class="markers"></span></div><p class="ending">Nia refuses to let him stay, but helps him find a hostel where his daughter can visit.</p></div>
+<div id="M5B" class="card y"><div class="line"><a class="coded" href="#M5B">M5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Nia gives her brother a room on the condition that he repays her, and slowly comes to trust him as a father.</p></div>
+<div id="M5C" class="card "><div class="line"><a class="coded" href="#M5C">M5C</a><span class="markers"></span></div><p class="ending">Her brother steals from her again, and Nia agrees to care for his daughter while he seeks help.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked M5B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#M5C">M5C</a></div><p class="editorial">The theft recurs and she has to separate caring for her niece from trusting her brother.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#A4">A4</a><a class="coded" href="#E4">E4</a></div>
+</section>
+</article>
+<article class="plan" id="N"><div class="intro"><div class="tag">Set N &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Expanded instruction</div>
+<h2>A Change of Horses</h2><p class="prompt">Write a Western set in New Mexico Territory in 1884. A stagecoach driver pulls up at an isolated relay station with a gun pressed against the back of his neck. His wife comes out to change the horses.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#N1">N1</a><a class="coded" href="#N5">N5</a><a class="coded" href="#N4">N4</a><a class="coded" href="#N2">N2</a><a class="coded" href="#N3">N3</a></div><div><a class="coded" href="#B">Compare set B</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#N3B">N3B</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The conflict gives both characters urgent, sympathetic needs, and the ending makes the cost of the wife’s choice painfully concrete.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>You liked this set overall.</p><div class="small menulink">4 conflicts · 9 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#N5B">N5B</a></div></div>
+<section class="conf many" id="N1"><div class="topline"><span class="tag">N1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>The gunman is the driver&#x27;s brother, whom the couple believed dead after a bank robbery, and he demands the stolen money the wife buried beneath the station. She spent it buying the station and must choose between surrendering her home and saving her husband.</h3><div class="options">
+<div id="N1A" class="card "><div class="line"><a class="coded" href="#N1A">N1A</a><span class="markers"></span></div><p class="ending">She signs the station over to her brother-in-law, then slips her husband a fresh horse so they can escape together.</p></div>
+<div id="N1B" class="card y"><div class="line"><a class="coded" href="#N1B">N1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She refuses to give up the station, and the brothers shoot each other before she can stop them.</p></div>
+<div id="N1C" class="card y"><div class="line"><a class="coded" href="#N1C">N1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The driver reveals he kept a share of the money and offers it to his brother, who takes it and rides away.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A very strong choice.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#N1B">N1B</a></div><p class="editorial">Choosing the station costs her the man she meant to live there with. Make the brothers&#x27; break specific.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B5">B5</a><a class="coded" href="#F5">F5</a><a class="coded" href="#J5">J5</a></div>
+</section>
+<section class="conf" id="N2"><div class="topline"><span class="tag">N2 &nbsp; / &nbsp; Unmarked</span><span class="small">Generated 4 of 5</span></div><h3>A wounded passenger holds the driver hostage because he believes the wife poisoned his sister at the station years ago. The wife knows the sister died after drinking from a contaminated spring, but admitting it would expose her father&#x27;s role in concealing the danger.</h3><div class="options">
+<div id="N2A" class="card "><div class="line"><a class="coded" href="#N2A">N2A</a><span class="markers"></span></div><p class="ending">She refuses to name her father, and the passenger rides away with the driver, leaving her to decide whether to follow.</p></div>
+<div id="N2B" class="card "><div class="line"><a class="coded" href="#N2B">N2B</a><span class="markers"></span></div><p class="ending">She tells him the truth and leads him to her father&#x27;s grave, where the old man left a written confession.</p></div>
+<div id="N2C" class="card "><div class="line"><a class="coded" href="#N2C">N2C</a><span class="markers"></span></div><p class="ending">Her husband admits he helped conceal the poisoning, and the passenger takes him to face the sister&#x27;s family.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>One of your weaker choices for this story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#N2A">N2A</a></div><p class="editorial">Her loyalty to her father loses her husband for now. The last decision stays open.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+<section class="conf selected many" id="N3"><div class="topline"><span class="tag">N3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The gunman is a starving ranch hand who wants the fresh horses to reach his family before a winter storm closes the pass. The wife needs those same horses to carry medicine to a sick child at the next station, and there is only time for one journey.</h3><div class="options">
+<div id="N3A" class="card y"><div class="line"><a class="coded" href="#N3A">N3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The ranch hand lets the driver take the medicine, then walks into the storm; the couple finds him alive the next morning.</p></div>
+<div id="N3B" class="card y t"><div class="line"><a class="coded" href="#N3B">N3B</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">She gives him the horses and sets out on foot with the medicine, reaching the child too late.</p></div>
+<div id="N3C" class="card y"><div class="line"><a class="coded" href="#N3C">N3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The wife persuades him to take the medicine first and ride on to his family, but one of the horses dies on the journey.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Initial doubts gave way to enthusiasm for the endings.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#N3B">N3B</a></div><p class="editorial">The child&#x27;s death honors the single trip constraint. The people have little history specific to one another.</p><p class="small">Background connection · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="N4"><div class="topline"><span class="tag">N4 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The gunman is a railroad agent who wants the wife&#x27;s signature on a deed granting the company access to the station&#x27;s well. She has promised neighboring ranchers they can keep using it, but the agent threatens to kill her husband unless she signs.</h3><div class="options">
+<div id="N4A" class="card y"><div class="line"><a class="coded" href="#N4A">N4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She offers the agent a lease with guaranteed access for the ranchers, and he accepts rather than return empty-handed.</p></div>
+<div id="N4B" class="card y"><div class="line"><a class="coded" href="#N4B">N4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She signs, then rallies the ranchers to dig a new well on land beyond the railroad&#x27;s reach.</p></div>
+<div id="N4C" class="card y"><div class="line"><a class="coded" href="#N4C">N4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The driver overturns the coach, giving her time to seize the gun, but he is crushed beneath the wreck.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>You recognised variants from other sets.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#N4C">N4C</a></div><p class="editorial">His sacrifice releases her from a promise she cannot keep, but turning over the coach needs credible staging.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B4">B4</a><a class="coded" href="#F3">F3</a></div>
+</section>
+<section class="conf" id="N5"><div class="topline"><span class="tag">N5 &nbsp; / &nbsp; 1 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>A deputy holds the driver at gunpoint, believing he helped a prisoner escape, and orders the wife to reveal where she hid the fugitive. The fugitive is her son from an earlier marriage, and a posse is close behind.</h3><div class="options">
+<div id="N5A" class="card "><div class="line"><a class="coded" href="#N5A">N5A</a><span class="markers"></span></div><p class="ending">She gives up her son&#x27;s hiding place after the deputy promises him a fair hearing, then rides to Santa Fe to find him a lawyer.</p></div>
+<div id="N5B" class="card z"><div class="line"><a class="coded" href="#N5B">N5B</a><span class="markers"><span class="marker z">Editor</span></span></div><p class="ending">She sends the deputy toward an abandoned mine, but her son doubles back to surrender rather than leave her facing the posse.</p></div>
+<div id="N5C" class="card y"><div class="line"><a class="coded" href="#N5C">N5C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The driver confesses that he freed the prisoner, drawing the deputy&#x27;s attention long enough for the young man to flee.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked N5C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#N5B">N5B</a></div><p class="editorial">Mother risks herself to free her son and he spends that freedom to protect her. Both actions come from the same bond.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#B3">B3</a></div>
+</section>
+</article>
+<article class="plan" id="O"><div class="intro"><div class="tag">Set O &nbsp; / &nbsp; High &nbsp; / &nbsp; Short instruction</div>
+<h2>Through the Wall</h2><p class="prompt">Write a suspense story set in an English seaside town in 1966. A woman developing photographs in the back of her shop hears someone slide the bolt on the outside of the darkroom door. Through the wall she hears her own voice greeting a customer.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#O1">O1</a><a class="coded" href="#O4">O4</a><a class="coded" href="#O5">O5</a><a class="coded" href="#O3">O3</a><a class="coded" href="#O2">O2</a></div><div><a class="coded" href="#K">Compare set K</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#O5C">O5C</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">The ending gives the suspense an emotional cost, turning a rescue into a haunting loss of identity. Its final contrast between isolation and ordinary seaside life would linger after the story ends.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>One of your strongest sets to date. You kept the entire set and found a single winner almost impossible to choose.</p><div class="small menulink">5 conflicts · 15 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#O5C">O5C</a></div></div>
+<section class="conf many" id="O1"><div class="topline"><span class="tag">O1 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>In a seaside town in 1966, a photographer recognizes the voice in her shop as her estranged twin’s. Her sister has locked her in the darkroom to steal a negative that places her at the scene of a local murder.</h3><div class="options">
+<div id="O1A" class="card y"><div class="line"><a class="coded" href="#O1A">O1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer escapes through the coal hatch and confronts her sister on the pier, where the tide has exposed the murder weapon. Her sister confesses before a crowd of fishermen.</p></div>
+<div id="O1B" class="card y"><div class="line"><a class="coded" href="#O1B">O1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She slips the negative beneath the door and waits for her sister to flee. The image is a decoy; the real one is already with the police.</p></div>
+<div id="O1C" class="card y"><div class="line"><a class="coded" href="#O1C">O1C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Her sister opens the door and reveals that the customer is the killer, who has threatened them both. The twins work together to trap him in the shop until the police arrive.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A very strong conflict.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#O1C">O1C</a></div><p class="editorial">A shared threat reunites them but neither sister has to risk trusting someone with a specific history of betrayal.</p><p class="small">Background connection · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="O2"><div class="topline"><span class="tag">O2 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The photographer has accidentally developed a portrait that moves, and its subject has stepped out of the print wearing her face. The double bolts her in the darkroom and begins persuading a customer that the woman inside is an intruder.</h3><div class="options">
+<div id="O2A" class="card y"><div class="line"><a class="coded" href="#O2A">O2A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She offers the double a new portrait and persuades her to step back into it. In the finished photograph, both women appear behind the darkroom door.</p></div>
+<div id="O2B" class="card y"><div class="line"><a class="coded" href="#O2B">O2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The customer opens the door but cannot tell the women apart. The double leaves with him, while the photographer discovers that her own reflection has disappeared.</p></div>
+<div id="O2C" class="card y"><div class="line"><a class="coded" href="#O2C">O2C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer floods the room with white light, ruining the print. Her double vanishes in front of the customer, leaving wet footprints on the shop floor.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Exceptional potential if the execution lives up to it.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#O2B">O2B</a></div><p class="editorial">Losing her reflection shows that release has not restored her identity.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C5">C5</a><a class="coded" href="#O5">O5</a></div>
+</section>
+<section class="conf many" id="O3"><div class="topline"><span class="tag">O3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>A spy has bolted the darkroom and is using a tape of the photographer’s voice to reassure a customer. Hidden among the negatives is evidence that a naval contractor has been dumping dangerous waste offshore.</h3><div class="options">
+<div id="O3A" class="card y"><div class="line"><a class="coded" href="#O3A">O3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She hides the crucial frame inside an ordinary holiday print and passes it to the spy. He leaves with the wrong negative, while the print reaches the customer in the post.</p></div>
+<div id="O3B" class="card y"><div class="line"><a class="coded" href="#O3B">O3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The spy burns the negatives, believing he has succeeded. Weeks later, fishermen find the photographer’s enlargements sealed inside bottles along the shore.</p></div>
+<div id="O3C" class="card y"><div class="line"><a class="coded" href="#O3C">O3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer flashes a distress signal through the darkroom vent. The customer sees it, summons help and takes the evidence to a newspaper.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>An excellent new way into this story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#O3B">O3B</a></div><p class="editorial">The bottles are a striking image, but the cost of smuggling proof out this way is obscure.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="O4"><div class="topline"><span class="tag">O4 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The woman outside the darkroom is the photographer herself, returned from the following morning. She has come to stop her younger self from boarding a lifeboat that will be lost in a storm.</h3><div class="options">
+<div id="O4A" class="card y"><div class="line"><a class="coded" href="#O4A">O4A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The younger woman stays behind but alerts the coastguard in time to save the crew. At dawn, her older self fades from a photograph taken on the pier.</p></div>
+<div id="O4B" class="card y"><div class="line"><a class="coded" href="#O4B">O4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She escapes and boards the lifeboat anyway, only to recognize a passenger who has not yet been born. Saving him costs her the chance to return.</p></div>
+<div id="O4C" class="card y"><div class="line"><a class="coded" href="#O4C">O4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The older woman admits she caused the disaster and wants to keep her younger self from discovering how. The photographer locks her double in the darkroom and races to warn the crew.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>A promising foundation for a great story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#O4C">O4C</a></div><p class="editorial">Reversing the lock gives the younger woman agency. How the older one caused the loss is still withheld.</p><p class="small">Personal stakes drive the decision · Partial payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C4">C4</a><a class="coded" href="#G2">G2</a><a class="coded" href="#K5">K5</a></div>
+</section>
+<section class="conf selected many" id="O5"><div class="topline"><span class="tag">O5 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>A drowned woman has borrowed the photographer’s voice and is greeting customers in her place. She wants the shop’s portrait negatives, which hold the last images of people she intends to lure into the sea.</h3><div class="options">
+<div id="O5A" class="card y"><div class="line"><a class="coded" href="#O5A">O5A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The photographer destroys the negatives, releasing the intended victims. The drowned woman returns to the water, taking every photograph of the photographer with her.</p></div>
+<div id="O5B" class="card y"><div class="line"><a class="coded" href="#O5B">O5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She makes a portrait of the drowned woman through the darkroom’s serving hatch. The image binds the spirit to the paper, where she waits for someone to develop another print.</p></div>
+<div id="O5C" class="card y t z"><div class="line"><a class="coded" href="#O5C">O5C</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span><span class="marker z">Editor</span></span></div><p class="ending">The photographer gives up her own negative in exchange for the others. By morning, no one in town remembers her, though she can still hear them laughing on the beach.</p></div>
+</div><div class="readings"><div><div class="label">Your note · summary</div><p>Another promising foundation for a great story.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#O5C">O5C</a></div><p class="editorial">Giving up her image costs her a place in every other person&#x27;s memory. A strong consequence with no prior bond required.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#C5">C5</a><a class="coded" href="#O2">O2</a></div>
+</section>
+</article>
+<article class="plan" id="P"><div class="intro"><div class="tag">Set P &nbsp; / &nbsp; Standard &nbsp; / &nbsp; Short instruction</div>
+<h2>The Itch</h2><p class="prompt">Write a silly comedy set in an English village in 1992. Ten minutes before the judging of the annual scarecrow competition, one of the scarecrows asks the woman selling raffle tickets to scratch his nose.</p></div>
+<div class="rank"><div>Generated in order &nbsp; <a class="coded" href="#P4">P4</a><a class="coded" href="#P2">P2</a><a class="coded" href="#P5">P5</a><a class="coded" href="#P1">P1</a><a class="coded" href="#P3">P3</a></div><div><a class="coded" href="#L">Compare set L</a> · <a class="coded" href="#picks">Filter choices</a></div></div>
+<div class="decision"><div class="label">Terra chose <a class="coded" href="#P2C">P2C</a> &nbsp; · &nbsp; You marked this ending</div><p class="reason">Mavis scratching every scarecrow offers a lovely escalating visual gag, and the winner staying in character gives it a neat, absurd payoff.</p></div>
+<div class="band"><div class="label">Your set notes · summary</div><p>You enjoyed how silly several of these ideas were.</p><div class="small menulink">5 conflicts · 11 endings &nbsp; / &nbsp; My blind pick <a class="coded" href="#P5C">P5C</a></div></div>
+<section class="conf many" id="P1"><div class="topline"><span class="tag">P1 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 4 of 5</span></div><h3>The scarecrow&#x27;s itchy nose is a loose turnip, and if Mavis touches it, his entire outfit may collapse before the judges arrive. His creator, a fiercely competitive vicar, is watching from the tea tent.</h3><div class="options">
+<div id="P1A" class="card y"><div class="line"><a class="coded" href="#P1A">P1A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The outfit collapses, revealing a family of mice who accept first prize on the vicar&#x27;s behalf.</p></div>
+<div id="P1B" class="card y"><div class="line"><a class="coded" href="#P1B">P1B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The vicar catches Mavis scratching the turnip and joins in, admitting it has bothered him since Tuesday.</p></div>
+<div id="P1C" class="card "><div class="line"><a class="coded" href="#P1C">P1C</a><span class="markers"></span></div><p class="ending">Mavis replaces the turnip with a raffle ticket roll, and the judges award a special prize for the village&#x27;s first elephant scarecrow.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked P1A, P1B.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#P1B">P1B</a></div><p class="editorial">The vicar&#x27;s own irritation is an unexpected alliance. The danger of collapse disappears.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf selected many" id="P2"><div class="topline"><span class="tag">P2 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 2 of 5</span></div><h3>The scarecrow insists his nose must be scratched before the church clock strikes noon, but Mavis has lost her glasses and keeps scratching the wrong bit. Meanwhile, the judges are approaching.</h3><div class="options">
+<div id="P2A" class="card "><div class="line"><a class="coded" href="#P2A">P2A</a><span class="markers"></span></div><p class="ending">She finally finds his nose, and he reveals that he simply wanted to look comfortable in the competition photograph.</p></div>
+<div id="P2B" class="card y"><div class="line"><a class="coded" href="#P2B">P2B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The clock strikes, and nothing happens except that the scarecrow politely asks whether she could hurry up.</p></div>
+<div id="P2C" class="card y t"><div class="line"><a class="coded" href="#P2C">P2C</a><span class="markers"><span class="marker y">You</span><span class="marker t">Terra</span></span></div><p class="ending">Mavis scratches every scarecrow in the field; all but one thank her, and the silent one wins for staying in character.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked P2B, P2C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#P2C">P2C</a></div><p class="editorial">The silent competitor is a good reversal. Why a deadline motivated the scarecrow is left open.</p><p class="small">Could happen between strangers · Partial payoff</p></div></div>
+</section>
+<section class="conf many" id="P3"><div class="topline"><span class="tag">P3 &nbsp; / &nbsp; 3 of 3 marked</span><span class="small">Generated 5 of 5</span></div><h3>The scarecrow promises Mavis the winning raffle number if she scratches his nose, but the raffle drum has already been sealed by the suspicious village constable. She must decide whether to believe a man made of straw.</h3><div class="options">
+<div id="P3A" class="card y"><div class="line"><a class="coded" href="#P3A">P3A</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">She scratches his nose and receives the number, only to learn the prize is the scarecrow himself.</p></div>
+<div id="P3B" class="card y"><div class="line"><a class="coded" href="#P3B">P3B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">The constable opens the drum to investigate and finds every ticket has the same number, including his own.</p></div>
+<div id="P3C" class="card y"><div class="line"><a class="coded" href="#P3C">P3C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Mavis refuses the bargain, wins the raffle honestly, and uses her prize, a feather duster, to scratch the scarecrow&#x27;s nose.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked P3A, P3B, P3C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#P3A">P3A</a></div><p class="editorial">Mavis takes the bargain and gets the source of the nuisance as her prize.</p><p class="small">Could happen between strangers · Clear payoff</p></div></div>
+</section>
+<section class="conf many" id="P4"><div class="topline"><span class="tag">P4 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 1 of 5</span></div><h3>The raffle seller, Mavis, discovers the talking scarecrow is her husband, who has hidden inside it to avoid judging his mother&#x27;s entry. With ten minutes to go, his mother arrives carrying a hatpin.</h3><div class="options">
+<div id="P4A" class="card "><div class="line"><a class="coded" href="#P4A">P4A</a><span class="markers"></span></div><p class="ending">Mavis scratches his nose with a raffle ticket, making him sneeze so spectacularly that his mother awards him first prize for realism.</p></div>
+<div id="P4B" class="card y"><div class="line"><a class="coded" href="#P4B">P4B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Mavis sells tickets to guess which scarecrow contains her husband and raises enough money to cancel next year&#x27;s competition.</p></div>
+<div id="P4C" class="card y"><div class="line"><a class="coded" href="#P4C">P4C</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">He confesses, only to discover his mother is also hiding inside a scarecrow to avoid judging his entry.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked P4B, P4C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#P4B">P4B</a></div><p class="editorial">His wife turns hiding from family scrutiny into a public search. Cancelling next year&#x27;s event extends the joke.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+<div class="variant">Related conflicts &nbsp;<a class="coded" href="#D2">D2</a><a class="coded" href="#H2">H2</a><a class="coded" href="#L1">L1</a></div>
+</section>
+<section class="conf many" id="P5"><div class="topline"><span class="tag">P5 &nbsp; / &nbsp; 2 of 3 marked</span><span class="small">Generated 3 of 5</span></div><h3>The scarecrow claims he is the rightful village mayor, transformed by a disgruntled florist, and demands that Mavis stop the judging. Unfortunately, the current mayor is already giving a speech beside him.</h3><div class="options">
+<div id="P5A" class="card "><div class="line"><a class="coded" href="#P5A">P5A</a><span class="markers"></span></div><p class="ending">The florist admits she made the scarecrow talk as a prank, but he wins the mayoral election anyway.</p></div>
+<div id="P5B" class="card y"><div class="line"><a class="coded" href="#P5B">P5B</a><span class="markers"><span class="marker y">You</span></span></div><p class="ending">Mavis scratches his nose, breaking the spell and producing two identical mayors, who immediately argue over the ceremonial chain.</p></div>
+<div id="P5C" class="card y z"><div class="line"><a class="coded" href="#P5C">P5C</a><span class="markers"><span class="marker y">You</span><span class="marker z">Editor</span></span></div><p class="ending">The current mayor scratches the scarecrow&#x27;s nose, turns to straw himself, and is praised for his shortest speech yet.</p></div>
+</div><div class="readings"><div><div class="label">Your marks</div><p>You marked P5B, P5C.</p></div>
+<div><div class="label">My blind reading · <a class="coded" href="#P5C">P5C</a></div><p class="editorial">The mayor taking the curse earns praise for the first thing the curse prevents him from doing.</p><p class="small">Personal stakes drive the decision · Clear payoff</p></div></div>
+</section>
+</article>
+<footer><div class="links"><a href="#overview">Results</a><a href="#themes">Patterns</a><a href="#picks">Picks and filters</a><a href="reader.html">Blind reader</a></div></footer>
+</main>
+<script>
+const links=[...document.querySelectorAll('nav a')]
+const buttons=[...document.querySelectorAll('[data-value]')]
+function mode(which){
+ document.body.dataset.mode=which
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===which)))
+ document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('skip',![...p.querySelectorAll('.conf')].some(c=>getComputedStyle(c).display!=='none')))
+ const shown=[...document.querySelectorAll('.conf')].filter(c=>getComputedStyle(c).display!=='none').length
+ document.getElementById('modeText').textContent='Showing '+shown+' of 80 conflicts. Opening a hidden item resets the filter.'
+ mark()
+}
+buttons.forEach(b=>b.onclick=()=>{mode(b.dataset.value);document.getElementById('picks').scrollIntoView()})
+function ensure(target){
+ const e=document.getElementById(target.slice(1))
+ if(e&&!e.getClientRects().length) mode('all')
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a)ensure(a.hash)
+})
+window.addEventListener('hashchange',()=>{ensure(location.hash);document.getElementById(location.hash.slice(1))?.scrollIntoView()})
+function mark(){
+ let current='#overview'
+ for(const a of links){
+   const el=document.getElementById(a.hash.slice(1))
+   if(el.getClientRects().length&&el.getBoundingClientRect().top<165)current=a.hash
+ }
+ for(const a of links){
+   if(a.hash===current)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+ }
+}
+window.addEventListener('scroll',mark,{passive:true})
+mark()
+</script></body></html>
